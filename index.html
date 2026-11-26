@@ -564,7 +564,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 </script>
 <link rel="stylesheet" href="/css/ln-deck.css?v=2026.11.26">
 <link rel="stylesheet" href="/css/cs-elite.css?v=2026.11.27a">
-<link rel="stylesheet" href="/css/cs-dash.css?v=2026.11.27a">
+<link rel="stylesheet" href="/css/cs-dash.css?v=2026.11.27b">
 <script src="/js/portal-gate.js?v=2026.10.23-dashboard"></script>
 <script src="/js/cs-decks.js?v=2026.11.27a"></script>
 <script src="/js/cs-practice.js?v=2026.11.27a"></script>
@@ -584,7 +584,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
    repo) expects of an engine: state, render(), goto(), authStatus(), logout(), setAdminToken(),
    setTraineeToken(), submitLogin() and resumeWhereLeftOff().
    ============================================================ */
-const APP_BUILD = "2026.11.27-1";
+const APP_BUILD = "2026.11.27-2";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/logo.svg";
 const COURSE = window.LN_COURSE;
@@ -874,7 +874,7 @@ function viewDashboard(){
       <div class="module-head"><div class="mh-title">Day ${d.day} · ${esc(d.title)}</div></div>
       <div class="module-body">
         <div class="module-icon" aria-hidden="true">${d.icon}</div>
-        <div class="dc-theme">${esc(d.theme)}</div>
+        <div class="module-theme tk-pill dc-theme" style="--tkd:${(d.day - 1) * 0.6}s"><span class="tk-name">${esc(d.theme)}</span></div>
       </div>
       <div class="dc-status${line ? "" : " dc-status-empty"}">${line || "&nbsp;"}</div>
       <div class="mc-grid">

@@ -31,7 +31,7 @@ main.main-dash .module-card.dc-cm:hover{transform:none;filter:saturate(1.08);}
 .dc-cm .module-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px 14px 12px;text-align:center;}
 .dc-cm .module-icon{font-size:30px;line-height:1;}
 .dc-cm .dc-theme{font:600 15px/1.4 'Poppins','Inter',sans-serif;color:var(--cm-ink);}
-.dc-cm .dc-theme::after{content:"";display:block;width:38px;height:3px;border-radius:2px;background:var(--cm-gold);margin:12px auto 0;}
+.dc-cm .dc-theme:not(.tk-pill)::after{content:"";display:block;width:38px;height:3px;border-radius:2px;background:var(--cm-gold);margin:12px auto 0;}
 .dc-cm .dc-status{padding:6px 16px 12px;font-size:13px;font-weight:600;color:var(--cm-ink2);}
 .dc-cm .dc-status b{color:var(--cm-ink);}
 .dc-cm .dc-status-empty{visibility:hidden;}
@@ -67,3 +67,34 @@ button.db-stat{cursor:pointer;}
 .footer-note.lsh-foot b{color:#fff;font-size:14px;}
 .footer-note.lsh-foot .mono{color:#9EA3BD;}
 @media (prefers-reduced-motion: reduce){ main.main-dash .module-card.dc-cm:hover{filter:none;} }
+
+/* wide: the dashboard runs nearly edge to edge, with bigger type on the cards and in the band */
+main.main-dash{max-width:none;padding-left:28px;padding-right:28px;}
+.dc-cm .module-head{padding:18px 14px;}
+.dc-cm .module-head .mh-title{font-size:18px;}
+.dc-cm .module-icon{font-size:40px;}
+.dc-cm .module-theme.tk-pill.dc-theme{font-size:17px;line-height:1.35;padding:11px 18px;margin:4px 6px 0;}
+.dc-cm .dc-status{font-size:15px;}
+.dc-cm .mc-grid > .module-start-btn{font-size:18px;padding:14px 10px;}
+.dc-cm .mc-grid > button:not(.module-start-btn){font-size:15px;padding:12px 6px;}
+.dc-cm .dc-foot{font-size:18px;padding:14px 10px;}
+.kt-card b{font-size:27px;} .kt-card small{font-size:18px;}
+.db-stat b{font-size:27px;} .db-stat span{font-size:13px;} .db-stat small{font-size:13px;}
+.footer-note.lsh-foot{font-size:13.5px;} .footer-note.lsh-foot b{font-size:15.5px;}
+@media (max-width:1500px){ .dc-cm .module-head .mh-title{font-size:16px;} .dc-cm .module-theme.tk-pill.dc-theme{font-size:15.5px;} .dc-cm .mc-grid > button:not(.module-start-btn){font-size:13.5px;} }
+#app:has(main.main-dash) .topbar-inner{max-width:none;padding-left:28px;padding-right:28px;}
+
+/* the top bar, the LSH standard (as on the CM course): the logo and the course's name at the left, the tabs in one
+   row at the right, with the soft light fade behind the logo */
+.topbar::before{content:"";position:absolute;left:0;top:0;bottom:0;pointer-events:none;width:calc(max(0px, (100vw - 1400px) / 2) + 150px);
+  background:linear-gradient(to right,rgba(210,223,239,.50) 0,rgba(210,223,239,.50) 26%,rgba(210,223,239,.41) 44%,rgba(210,223,239,.26) 60%,rgba(210,223,239,.13) 76%,rgba(210,223,239,.045) 88%,rgba(210,223,239,0) 100%);}
+#app:has(main.main-dash) .topbar::before{width:180px;}
+@media (min-width:1440px){
+  .topbar-inner{padding-top:14px;padding-bottom:14px;flex-wrap:nowrap;}
+  .brand{gap:26px;flex:0 0 auto;}
+  .brand-mark{height:52px;}
+  .topbar-right{display:flex;align-items:center;gap:14px;flex:1 1 auto;justify-content:flex-end;min-width:0;flex-wrap:nowrap;}
+  .topbar .nav{flex-wrap:nowrap;}
+  .nav button{white-space:nowrap;}
+}
+main.main-player ~ .footer-note.lsh-foot{margin-top:0;padding:5px 24px 7px;font-size:11.5px;} main.main-player ~ .footer-note.lsh-foot b{font-size:12.5px;}
