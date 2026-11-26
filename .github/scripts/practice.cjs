@@ -17,7 +17,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   const mods = await p.evaluate(() => COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === 'practice').map((m) => ({ day: d.day, id: m.id, label: m.label }))));
   assert.equal(mods.length, 5, 'a practice session on every day');
   for (const [n, m] of mods.entries()) {
-    await p.click(`.nav button:has-text("Day ${m.day}")`); await p.waitForSelector('.obj-list');
+    await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card'); await p.click(`#day-${m.day} .module-start-btn`); await p.waitForSelector('.obj-list');
     await p.click('.stage-bar .btn-primary'); await p.click('text=Slide Map');
     await p.locator('#overlay .map-list button', { hasText: m.label }).first().click();
     await p.waitForSelector(`#px-${m.id}`);

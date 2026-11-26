@@ -185,3 +185,9 @@ main.main-player ~ .footer-note.lsh-foot{margin-top:0;padding:5px 24px 7px;font-
 .topbar .nav button:not(.active):hover{background:rgba(219,132,55,.38) !important;border-color:#F0C08A !important;}
 .topbar .nav button.active{background:var(--btn-gold) !important;border-color:#e0a43a !important;color:var(--btn-gold-ink) !important;font-weight:800;}
 .topbar .nav button:focus-visible{outline:none;box-shadow:0 0 0 3px #F0C08A;}
+/* the theme tile's words: solid black, as bold as the font goes (no shine over them) */
+.dc-cm .module-theme.tk-pill.dc-theme .tk-name,.dc-cm.mc-done .module-theme.tk-pill.dc-theme .tk-name{background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  color:#0B0F1E;-webkit-text-fill-color:#0B0F1E;font-weight:900;animation:none;letter-spacing:.005em;}
+/* the top bar's buttons always sit at the right, whatever the window's width */
+.topbar-right{flex:1 1 auto;justify-content:flex-end !important;margin-left:auto;}
+.topbar .nav{justify-content:flex-end;}

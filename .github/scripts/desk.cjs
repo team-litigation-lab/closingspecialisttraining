@@ -119,7 +119,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   assert.equal(g3.items.find((i) => /conventions/.test(i.label)).got, 4); assert.equal(g3.score, 94); assert.ok(g3.pass);
   await tab('Tasks'); assert.match(await p.textContent('.ld-grade:last-child'), /94/);
   // the Final Net Sheet, embedded in Day 5's step: the same sheet, with its figures
-  await p.click('.nav button:has-text("Day 5")'); await p.waitForSelector('.obj-list');
+  await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card'); await p.click('#day-5 .module-start-btn'); await p.waitForSelector('.obj-list');
   await p.click('.stage-bar .btn-primary'); await p.click('text=Slide Map');
   await p.locator('#overlay .map-list button', { hasText: 'Final Net Sheet' }).click();
   await p.waitForSelector('.ns-embed .ld-sheet');
@@ -129,7 +129,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   assert.match(await p.textContent('.ns-embed .ld-check'), /ties out/);
 
   // the course's Day 5 step follows the desk
-  await p.click('.nav button:has-text("Day 5")'); await p.waitForSelector('.obj-list');
+  await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card'); await p.click('#day-5 .module-start-btn'); await p.waitForSelector('.obj-list');
   await p.click('.stage-bar .btn-primary'); await p.click('text=Slide Map');
   await p.locator('#overlay .map-list button', { hasText: 'Case Activity' }).click();
   assert.equal(await p.locator('.lab-tasks li.ok').count(), 6);

@@ -70,12 +70,16 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
         if (await p.locator('.frame iframe').count()) assert.match(await p.getAttribute('.frame iframe', 'src'), new RegExp(`${DECK.source}|${VIDEO.source}`), what);
         if (await p.locator('.slide-frame').count()) {
           // a lesson deck kept on this site: the slide shows alone (no chip, caption or buttons), and its right half pages it
-          assert.match(await p.getAttribute('.slide-frame img', 'src'), /^\/decks\/[a-z-]+\/01\.webp$/, what);
+          const first = /\/01\.webp$/.test(await p.getAttribute('.slide-frame img', 'src'));
+          assert.match(await p.getAttribute('.slide-frame img', 'src'), /^\/decks\/[a-z-]+\/\d\d\.webp$/, what);
           await p.waitForFunction(() => { const i = document.querySelector('.slide-frame img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 10000 }).catch(() => assert.fail(what + ': the slide image loads'));
-          await p.click('.slide-nav.next');
-          assert.match(await p.textContent('[id^="sl-cap-"]'), /Slide 2 of \d+/, what + ': › pages the deck');
           assert.equal(await p.locator('.stage-body .frame-actions, .stage-body .frame-btns').count(), 0, what + ': nothing but the slide');
-          await p.click('.slide-nav.prev');
+          if (first) {   // one slide per step: the slide's right half is the next step, its left half the one before
+            await p.click('.slide-nav.next');
+            assert.match(await p.textContent('[id^="sl-cap-"]'), /Slide 2 of \d+/, what + ': › pages the deck');
+            assert.match(await p.textContent('.step-count'), new RegExp(`Step ${i + 1} of ${total}`), what + ': each slide is a step');
+            await p.click('.slide-nav.prev');
+          }
         }
         if (await p.locator('.doc-frame').count()) {
           // a Drive file, or a handout PDF kept on this site (which must load)
@@ -127,7 +131,7 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
     await p.click('#day-3 .module-start-btn'); await p.waitForSelector('.obj-list li');
     await p.click('.stage-bar .btn-primary'); await p.waitForSelector('.stage');
     await p.click('text=Slide Map'); await p.click('#overlay .map-list li:nth-child(3) button');
-    await p.waitForSelector('.stage-module'); assert.match(await p.textContent(".step-count"), /Step 3 of 7/);
+    await p.waitForSelector('.stage-module'); assert.match(await p.textContent('.stage-title'), /Know Your Tools/, 'the Slide Map jumps to a module');
     await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card');
     await p.waitForTimeout(600);   // the save is debounced
     await p.reload();
@@ -162,7 +166,7 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
   await a.fill('#cl-d1-video', 'https://example.com/not-drive');
   await a.click('text=Save course links');
   await a.waitForSelector('#toast.show:has-text("drive.google.com")');
-  await a.click('.nav button:has-text("Day 1")'); await a.waitForSelector('.obj-list');
+  await a.click('.nav button:has-text("Dashboard")'); await a.waitForSelector('.day-card'); await a.click('#day-1 .module-start-btn'); await a.waitForSelector('.obj-list');
   await a.click('.stage-bar .btn-primary'); await a.waitForSelector('.stage-agenda');
   // 🖥 Presenter view: the trainer's notes and the speaker's notes, in a second window that follows the lesson.
   const [pv] = await Promise.all([a.context().waitForEvent('page'), a.click('.pb-pres')]);
