@@ -185,8 +185,8 @@ window.LN_COURSE = {
               ["Request it in writing", "Request the corrected or final lien in writing, and keep it with the file"]
             ] }
           ] },
-        { id: "d2-practice", kind: "practice", sim: "plans", title: "Simulation: Health Plan Triage", label: "Simulation",
-          note: "Sort real-looking EOBs and lien letters by plan type and the rules that govern them, then audit a plan's itemization." },
+        { id: "d2-practice", kind: "practice", sim: "plans", title: "Simulation: Health Subrogation", label: "Simulation",
+          note: "Work Global Health Blue-Shield's Notice of Lien to the final payoff, put the HI Subro workflow in order, then sort six plans' documents by the rules that govern them." },
         { id: "d2-handouts", kind: "files", title: "Handouts", label: "Handouts",
           note: "The full decks, to keep and read after the session.",
           items: [
