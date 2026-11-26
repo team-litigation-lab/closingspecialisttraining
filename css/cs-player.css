@@ -1,0 +1,43 @@
+/* ============================================================
+   The lesson player: the stage across the full width (no side panel), with Objectives, Full screen and 🖥 Presenter
+   view in the bar under it; everything on the stage centred; the Training Agenda's topics fill the stage.
+   Loaded after css/ln-deck.css and css/cs-elite.css.
+   ============================================================ */
+.player,main.main-player > .player{grid-template-columns:minmax(0,1fr) !important;}
+.player-side{display:none !important;}
+
+/* the bar under the lesson */
+.player-bar{flex-wrap:wrap;justify-content:center;}
+.player-bar .step-count{margin:0 auto;}
+.player-bar .pb-obj,.player-bar .pb-full,.player-bar .pb-pres{white-space:nowrap;}
+@media (max-width:1100px){ .player-bar .pb-obj{display:none;} }
+
+/* everything on the stage centred: the kicker, the title, the chips, the captions and buttons under a deck or video */
+.stage-banner{align-self:center !important;text-align:center !important;}
+.stage-title{text-align:center;}
+.stage-chiprow{justify-content:center;}
+.agenda-mods{justify-content:center;}
+.frame-actions{flex-direction:column;justify-content:center;text-align:center;gap:8px;}
+.frame-actions .frame-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;}
+.frame-note,.vc-note,.lab-note{text-align:center;}
+.agenda-theme p{text-align:center !important;-webkit-line-clamp:3 !important;}
+
+/* the Training Agenda: the topic tiles fill the stage, centred in each tile */
+.agenda-grid{grid-template-columns:repeat(var(--cols,4),minmax(0,1fr)) !important;}
+.agenda-item{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px;padding:12px 14px !important;}
+.agenda-item > div{display:flex;flex-direction:column;align-items:center;gap:4px;}
+@media (min-width:1001px) and (min-height:600px){
+  .stage-agenda .stage-body{display:flex;flex-direction:column;}
+  .stage-agenda .agenda-grid{flex:1;min-height:0;grid-auto-rows:minmax(0,1fr);}
+}
+@media (max-width:900px){ .agenda-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;} }
+
+/* a lesson deck shows the slide alone: no chip, caption or buttons on it. Clicking its left or right half (or ← →, or
+   🖥 Presenter view) pages it; the two halves are invisible click areas, outlined only for keyboard focus */
+.stage-module:has(.slide-frame) .stage-chiprow{display:none;}
+.slide-frame .slide-nav,.slide-frame .slide-nav:hover:not(:disabled),.slide-frame .slide-nav:active:not(:disabled){top:0;bottom:0;height:auto;width:50%;transform:none;border-radius:0;
+  background:transparent;box-shadow:none;color:transparent;font-size:0;opacity:1;}
+.slide-frame .slide-nav.prev{left:0;cursor:w-resize;} .slide-frame .slide-nav.next{right:0;cursor:e-resize;}
+.slide-frame .slide-nav:disabled{cursor:default;opacity:0;}
+.slide-frame .slide-nav:focus-visible{box-shadow:inset 0 0 0 3px #F0C08A;background:transparent;}
+.sr-only{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}

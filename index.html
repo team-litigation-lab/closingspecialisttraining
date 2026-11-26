@@ -564,10 +564,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 </script>
 <link rel="stylesheet" href="/css/ln-deck.css?v=2026.11.26">
 <link rel="stylesheet" href="/css/cs-elite.css?v=2026.11.27a">
-<link rel="stylesheet" href="/css/cs-dash.css?v=2026.11.27f">
+<link rel="stylesheet" href="/css/cs-dash.css?v=2026.11.27g">
+<link rel="stylesheet" href="/css/cs-player.css?v=2026.11.27h">
 <script src="/js/portal-gate.js?v=2026.10.23-dashboard"></script>
-<script src="/js/cs-decks.js?v=2026.11.27a"></script>
+<script src="/js/cs-decks.js?v=2026.11.27g"></script>
 <script src="/js/cs-practice.js?v=2026.11.27a"></script>
+<script src="/js/cs-presenter.js?v=2026.11.27h"></script>
 <script src="/js/cs-scorecard.js?v=2026.11.27a"></script>
 <script src="/js/cs-course.js?v=2026.11.27a"></script>
 <script src="/js/ln-desk-cases.js?v=2026.11.12"></script>
@@ -584,7 +586,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
    repo) expects of an engine: state, render(), goto(), authStatus(), logout(), setAdminToken(),
    setTraineeToken(), submitLogin() and resumeWhereLeftOff().
    ============================================================ */
-const APP_BUILD = "2026.11.27-7";
+const APP_BUILD = "2026.11.27-9";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/logo.svg";
 const COURSE = window.LN_COURSE;
@@ -942,8 +944,8 @@ function showSlideMap(){
 function frameFull(id){ const el = document.getElementById(id), req = el && (el.requestFullscreen || el.webkitRequestFullscreen); if(req) try{ const r = req.call(el); if(r && r.catch) r.catch(() => {}); }catch(e){} }
 function stageFullScreen(){ const el = document.querySelector(".stage"); if(el && el.requestFullscreen) el.requestFullscreen().catch(() => {}); }
 
-// The day's steps, one at a time, in the CM course's player: the stage, Previous · Slide Map · Step n of N · Next, and the
-// side panel (the day, Objectives, Full screen).
+// The day's steps, one at a time, in the CM course's player: the stage across the full width, and under it one bar:
+// Previous · Objectives · Slide Map · Step n of N · Full screen · Presenter view · Next.
 function viewPlayer(){
   const d = dayByNum(state.dayNum), steps = stepsOf(d);
   const i = Math.max(0, Math.min(steps.length - 1, state.step || 0)), s = steps[i];
@@ -951,7 +953,7 @@ function viewPlayer(){
   if(s.type === "agenda"){
     head = "Closing Specialist Track"; banner = `Day ${d.day} · Training Agenda`; chip = "📅 Training Agenda";
     body = `<div class="agenda-theme"><span class="theme-tag">${esc(d.theme)}</span><p>${esc(d.objectives.join("; "))}.</p></div>
-      <div class="agenda-grid">${d.topics.map((t, k) => `<div class="agenda-item"><span class="agenda-n">${String(k + 1).padStart(2, "0")}</span><div><b>${esc(t.h)}</b>${t.slides ? `<small>📚 slides ${esc(t.slides)}</small>` : ""}</div></div>`).join("")}</div>
+      <div class="agenda-grid" style="--cols:${Math.min(5, Math.ceil(d.topics.length / Math.ceil(d.topics.length / 5)))}">${d.topics.map((t, k) => `<div class="agenda-item"><span class="agenda-n">${String(k + 1).padStart(2, "0")}</span><div><b>${esc(t.h)}</b>${t.slides ? `<small>📚 slides ${esc(t.slides)}</small>` : ""}</div></div>`).join("")}</div>
 `;
     chipExtra = `<div class="agenda-mods">${d.modules.length > 4
       ? `<span class="agenda-mod">🧭 ${d.modules.length} modules</span>${d.modules.some((m) => m.kind === "video") ? `<span class="agenda-mod">▶ ${d.modules.filter((m) => m.kind === "video").length} videos</span>` : ""}`
@@ -984,20 +986,14 @@ function viewPlayer(){
       </section>
       <div class="player-bar">
         <button class="btn btn-ghost" ${i === 0 ? "disabled" : ""} onclick="stepTo(${i - 1})">← Previous</button>
+        <button class="btn btn-ghost pb-obj" onclick="goto('day',${d.day})">📋 Objectives</button>
         <button class="btn btn-orange" onclick="showSlideMap()">🗺 Slide Map</button>
         <span class="mono step-count">Step ${i + 1} of ${steps.length}</span>
+        <button class="btn btn-ghost pb-full" onclick="stageFullScreen()">⛶ Full screen</button>
+        <button class="btn btn-ghost pb-pres" onclick="openPresenter()">🖥 Presenter view</button>
         ${i < steps.length - 1 ? `<button class="btn btn-primary next-btn" onclick="stepTo(${i + 1})">Next →</button>` : `<button class="btn btn-primary next-btn" onclick="goto('dashboard')">Finish →</button>`}
       </div>
     </div>
-    <aside class="player-side">
-      <span class="mono side-day">Day ${d.day} of ${COURSE.days.length}</span>
-      <h2>Day ${d.day} · ${esc(d.title)}</h2>
-      <button class="side-btn" onclick="goto('day',${d.day})">📋 Objectives</button>
-      <button class="side-btn side-dark" onclick="stageFullScreen()">⛶ Full screen</button>
-      <p class="side-tip">Tip: use ← → keys to move between steps.</p>
-      ${s.type === "module" && s.module.note && (s.module.kind === "video" || s.module.kind === "deck" || s.module.kind === "slides" || s.module.kind === "practice") ? `<div class="side-note-box">📌 ${esc(s.module.note)}</div>` : ""}
-      ${trainerNotes(d, s)}
-    </aside>
   </div>`;
 }
 // What a module's step shows, by its kind.
@@ -1017,10 +1013,9 @@ function moduleBody(m){
     if(!deck) return `<div class="empty">This deck isn't set up yet. Please tell your trainer.</div>`;
     const i = slideAt(m), sl = deck.slides[i], fid = "fr-" + m.id;
     return `<div class="frame-box"><div class="frame slide-frame" id="${fid}"><img id="sl-img-${m.id}" src="${esc(sl.img)}" alt="${esc(sl.title)}">
-        <button class="slide-nav prev" id="sl-prev-${m.id}" type="button" onclick="slideGo('${m.id}', -1)" aria-label="Previous slide"${i === 0 ? " disabled" : ""}>‹</button>
-        <button class="slide-nav next" id="sl-next-${m.id}" type="button" onclick="slideGo('${m.id}', 1)" aria-label="Next slide"${i === deck.slides.length - 1 ? " disabled" : ""}>›</button></div></div>
-      <div class="frame-actions"><span id="sl-cap-${m.id}" aria-live="polite">${slideCaption(deck, i)}</span>
-        <span class="frame-btns"><a class="btn btn-sm btn-ghost" id="sl-ho-${m.id}" href="${esc(sl.handout || "#")}" target="_blank" rel="noopener" title="${esc(sl.from || "")}"${sl.handout ? "" : " hidden"}>📄 Full deck</a><button class="btn btn-sm btn-ghost" type="button" onclick="slideText('${m.id}')">📝 Slide text</button><button class="btn btn-sm btn-ghost" type="button" onclick="frameFull('${fid}')">⛶ Full screen</button></span></div>`;
+        <button class="slide-nav prev" id="sl-prev-${m.id}" type="button" onclick="slideGo('${m.id}', -1)" aria-label="Previous slide"${i === 0 ? " disabled" : ""}></button>
+        <button class="slide-nav next" id="sl-next-${m.id}" type="button" onclick="slideGo('${m.id}', 1)" aria-label="Next slide"${i === deck.slides.length - 1 ? " disabled" : ""}></button></div></div>
+      <span class="sr-only" id="sl-cap-${m.id}" aria-live="polite">${slideCaption(deck, i)}</span>`;
   }
   if(m.kind === "deck" || m.kind === "video"){
     const link = linkOf(m), src = lnEmbed.embed(m.kind, link), page = lnEmbed.page(m.kind, link);
@@ -1139,6 +1134,7 @@ function slideGo(id, delta){
   const p = document.getElementById("sl-prev-" + id), n = document.getElementById("sl-next-" + id);
   if(p) p.disabled = j === 0; if(n) n.disabled = j === deck.slides.length - 1;
   if(deck.slides[j + 1]) (new Image()).src = deck.slides[j + 1].img;
+  if(window.CSPresenter) CSPresenter.refresh();
   return true;
 }
 function slideText(id){
@@ -1292,6 +1288,7 @@ function render(){
   else if(state.view === "scorecard" && !state.isAdmin) main = CSScore.view();
   else { state.view = "dashboard"; main = viewDashboard(); }
   app.innerHTML = (state.view === "pendingApproval" ? "" : topbar()) + `<main class="${state.view === "desk" ? "main-wide" : state.view === "player" || state.view === "day" ? "main-player" : state.view === "dashboard" ? "main-dash" : ""}">${main}</main>` + footer();
+  if(window.CSPresenter) CSPresenter.refresh();
   if(document.querySelector(".ld-sheet")) LNDesk.after();   // the Lien Desk, or a Net Sheet embedded in a day's step
 }
 

@@ -69,12 +69,12 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
         const what = `${tag} day ${day} step ${i}`;
         if (await p.locator('.frame iframe').count()) assert.match(await p.getAttribute('.frame iframe', 'src'), new RegExp(`${DECK.source}|${VIDEO.source}`), what);
         if (await p.locator('.slide-frame').count()) {
-          // a lesson deck kept on this site: the slide shows, › pages it, and the slide text opens
+          // a lesson deck kept on this site: the slide shows alone (no chip, caption or buttons), and its right half pages it
           assert.match(await p.getAttribute('.slide-frame img', 'src'), /^\/decks\/[a-z-]+\/01\.webp$/, what);
           await p.waitForFunction(() => { const i = document.querySelector('.slide-frame img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 10000 }).catch(() => assert.fail(what + ': the slide image loads'));
           await p.click('.slide-nav.next');
           assert.match(await p.textContent('[id^="sl-cap-"]'), /Slide 2 of \d+/, what + ': › pages the deck');
-          await p.click('button:has-text("Slide text")'); await p.waitForSelector('#overlay .mh-title'); await p.click('#overlay .btn');
+          assert.equal(await p.locator('.stage-body .frame-actions, .stage-body .frame-btns').count(), 0, what + ': nothing but the slide');
           await p.click('.slide-nav.prev');
         }
         if (await p.locator('.doc-frame').count()) {
@@ -162,9 +162,17 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
   await a.fill('#cl-d1-video', 'https://example.com/not-drive');
   await a.click('text=Save course links');
   await a.waitForSelector('#toast.show:has-text("drive.google.com")');
-  await a.click('.nav button:has-text("Day 5")'); await a.waitForSelector('.obj-list');
+  await a.click('.nav button:has-text("Day 1")'); await a.waitForSelector('.obj-list');
   await a.click('.stage-bar .btn-primary'); await a.waitForSelector('.stage-agenda');
-  assert.equal(await a.locator('.trainer-notes').count(), 1, 'a trainer sees the trainer notes');
+  // 🖥 Presenter view: the trainer's notes and the speaker's notes, in a second window that follows the lesson.
+  const [pv] = await Promise.all([a.context().waitForEvent('page'), a.click('.pb-pres')]);
+  await pv.waitForSelector('#pv-side .notes');
+  assert.match(await pv.textContent('#pv-side'), /Trainer notes/, 'a trainer sees the trainer notes in Presenter view');
+  await a.click('.next-btn'); await pv.waitForTimeout(300);
+  assert.equal(await pv.locator('.slide img').count(), 1, 'Presenter view shows the slide that is up');
+  assert.ok((await pv.textContent('.notes')).length > 80, 'Presenter view shows the speaker\'s notes');
+  const before = await pv.textContent('#pv-count'); await pv.click('#pv-next'); await pv.waitForTimeout(300);
+  assert.notEqual(await pv.textContent('#pv-count'), before, 'Next in Presenter view moves the lesson');
 
   await browser.close();
   if (errors.length) { console.error('Page errors:\n' + errors.join('\n')); process.exit(1); }
