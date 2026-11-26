@@ -35,7 +35,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.55fr) min
 .notes .empty{color:#5A6078;font-style:italic;text-align:center;}
 footer{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 18px;background:#1A1F38;border-top:1px solid rgba(255,255,255,.12);}
 footer button{font:inherit;font-weight:800;font-size:16px;border-radius:999px;padding:10px 26px;cursor:pointer;border:1.5px solid rgba(240,192,138,.75);background:rgba(219,132,55,.18);color:#fff;}
-footer button.go{background:#DB8437;border-color:#DB8437;color:#241304;}
+footer button.go{background:linear-gradient(180deg, #fde7b0 0%, #f5c451 50%, #e0a43a 100%);border-color:#e0a43a;color:#1E2340;}
+footer button.go:hover{background:linear-gradient(180deg, #ffefc4 0%, #f7cf6a 50%, #e8b04a 100%);filter:none;}
 footer button:hover{filter:brightness(1.12);}
 footer .count{font-family:'IBM Plex Mono',monospace;font-size:15px;color:#D9DCEA;min-width:150px;text-align:center;}
 .step{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:24px;}
