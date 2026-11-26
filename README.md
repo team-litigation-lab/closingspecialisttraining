@@ -54,9 +54,9 @@ The player wears the Training Portal's elevated look (`css/ln-deck.css`, the sam
 
 Every graded piece of the course in one place, against a pass mark of **80** (`js/cs-scorecard.js`):
 
-- **Trainees:** **🏅 Scorecard** in the top bar. Totals (days completed, average score, graded pieces passed, the result) and a row per day: **Practice** (the session's best run), **Case work** (the Lien Desk's automated grader, Days 3 and 5), **Process questions** (the answer grader, Day 4), the **Day score** (their average), the **Result** (Passed · Needs work · In progress · Not started) and a **Remark** written from the scores (what to redo, or what's left). Every day Passed reads **Ready for certification**.
-- **Trainers:** Admin → **🏅 Scorecards**: the batch, a row per trainee with each day's score, days done, the average and the result; **View** opens the trainee's card.
-- Nothing new is saved: it reads the trainee record (`dayProgress`, with each day's done flag and the Lien Desk's `deskScore`) and the progress record (`practice`, `answerGrades`). `.github/scripts/scorecard.cjs` checks it.
+- **Trainees:** **🏅 Scorecard** in the top bar. Totals (days completed, average score, graded pieces passed, the result) and a row per day: **Practice** (the session's best run), **Case work** (the Lien Desk's automated grader, Days 3 and 5), **Process questions** (the answer grader, Day 4), the **Day score** (their average), the **Result** (Passed · Needs work · In progress · Not started) and a **Remark** written from the scores (what to redo, or what's left). Every day Passed reads **Ready for certification**. Under each day, the standard **why this score** table: a row per graded piece with its **Score**, **🧾 Why this score** (best of N runs, the Lien Desk's points by part, key concepts covered, against the pass mark), **⭐ What you did great**, **❌ What was wrong** and **💡 What could have been done better**, written from what the graders saved; where a detail wasn't saved (a practice run's steps), it says so rather than guessing.
+- **Trainers:** Admin → **🏅 Scorecards**: the batch, a row per trainee with each day's score, days done, the average and the result; **View** opens the trainee's card, with the same why-this-score table.
+- Nothing new is saved: it reads the trainee record (`dayProgress`, with each day's done flag and the Lien Desk's `deskScore`) and the progress record (`practice`, `answerGrades` and the saved answers, the Lien Desk's `desk` grade). `.github/scripts/scorecard.cjs` checks it.
 
 ## 🎯 Practice sessions and simulations
 
