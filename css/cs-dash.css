@@ -164,3 +164,15 @@ main.main-player ~ .footer-note.lsh-foot{margin-top:0;padding:5px 24px 7px;font-
   .topbar .who{display:none;}
   .nav button{padding:7px 7px;font-size:12.5px;white-space:nowrap;}
 }
+
+/* the theme tile on each Day card: a gold gradient with bold type */
+.dc-cm .module-theme.tk-pill.dc-theme{--tk-ink:#5A2E08;
+  background:linear-gradient(135deg,#FFF6EA 0%,#FBDDB8 45%,#F4B878 100%) padding-box,
+             linear-gradient(120deg,#C8702A 0%,#F0C08A 50%,#A8692F 100%) border-box;}
+.dc-cm .module-theme.tk-pill.dc-theme .tk-name{font-weight:900;}
+.dc-cm.mc-done .module-theme.tk-pill.dc-theme{--tk-ink:#0B4A30;
+  background:linear-gradient(135deg,#F1FBF5 0%,#CDEFDB 45%,#9FDDB9 100%) padding-box,
+             linear-gradient(120deg,#11734b 0%,#8FD6AE 50%,#0B5A3A 100%) border-box;}
+.dc-cm .module-head .mh-title{font-weight:800;}
+.dc-cm .mc-grid > .module-start-btn,.dc-cm .dc-foot{font-weight:900;}
+.dc-cm .mc-grid > button:not(.module-start-btn){font-weight:800;}

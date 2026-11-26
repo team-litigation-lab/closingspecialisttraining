@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* The base tokens and building blocks are the CM course's (Case-Management-Training/index.html), so the two
    programs look the same; the classes keep their names there (.topbar, .card, .module-card, .page-hero). */
@@ -564,7 +564,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 </script>
 <link rel="stylesheet" href="/css/ln-deck.css?v=2026.11.26">
 <link rel="stylesheet" href="/css/cs-elite.css?v=2026.11.27a">
-<link rel="stylesheet" href="/css/cs-dash.css?v=2026.11.27d">
+<link rel="stylesheet" href="/css/cs-dash.css?v=2026.11.27e">
 <script src="/js/portal-gate.js?v=2026.10.23-dashboard"></script>
 <script src="/js/cs-decks.js?v=2026.11.27a"></script>
 <script src="/js/cs-practice.js?v=2026.11.27a"></script>
@@ -584,7 +584,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
    repo) expects of an engine: state, render(), goto(), authStatus(), logout(), setAdminToken(),
    setTraineeToken(), submitLogin() and resumeWhereLeftOff().
    ============================================================ */
-const APP_BUILD = "2026.11.27-4";
+const APP_BUILD = "2026.11.27-5";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/logo.svg";
 const COURSE = window.LN_COURSE;
@@ -754,7 +754,7 @@ function topbar(){
     nav.push(`<button class="${state.view === "dashboard" ? "active" : ""}" onclick="goto('dashboard')">Dashboard</button>`);
     COURSE.days.forEach((d) => nav.push(`<button class="${(state.view === "day" || state.view === "player") && state.dayNum === d.day ? "active" : ""}" onclick="goto('day',${d.day})">Day ${d.day}</button>`));
     nav.push(`<button class="${state.view === "desk" ? "active" : ""}" onclick="goto('desk')">🗂 Lien Desk</button>`);
-    if(!state.isAdmin) nav.push(`<button class="${state.view === "scorecard" ? "active" : ""}" onclick="goto('scorecard')">🏅 Scorecard</button>`);
+    nav.push(state.isAdmin ? `<button onclick="CSScore.openAdmin()">🏅 Scorecards</button>` : `<button class="${state.view === "scorecard" ? "active" : ""}" onclick="goto('scorecard')">🏅 Scorecard</button>`);
     if(state.isAdmin) nav.push(`<button class="${state.view === "admin" ? "active" : ""}" onclick="goto('admin')">🛡 Admin</button>`);
     nav.push(`<a class="nav-out" href="${PORTAL_HOME}">← 🎓 LSH Academy Index</a>`);
     nav.push(`<button onclick="logout()">Sign out</button>`);
