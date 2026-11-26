@@ -998,8 +998,8 @@ function moduleBody(m){
   if(m.kind === "files"){
     const k = Math.max(0, Math.min(m.items.length - 1, (state.sub[m.id] || 0))), it = m.items[k];
     return `<div class="doc-tabs" role="tablist">${m.items.map((x, j) => `<button role="tab" aria-selected="${j === k}" class="${j === k ? "on" : ""}" onclick="state.sub['${m.id}']=${j};render()">📄 ${esc(x.title)}</button>`).join("")}</div>
-      <div class="doc-frame"><iframe src="${esc(lnEmbed.video(it.link))}" title="${esc(it.title)}" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>`
-      + frameNote(`${m.note ? m.note + " " : ""}${it.title}: ${k + 1} of ${m.items.length}.`, lnEmbed.page("video", it.link));
+      <div class="doc-frame"><iframe src="${esc(fileSrc(it.link))}" title="${esc(it.title)}" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>`
+      + frameNote(`${m.note ? m.note + " " : ""}${it.title}: ${k + 1} of ${m.items.length}.`, fileSrc(it.link, true));
   }
   if(m.kind === "questions"){
     const a = answersOf(m.id);
@@ -1073,6 +1073,8 @@ function copyText(t){ try{ navigator.clipboard.writeText(t).then(() => toast("Co
 function copyAnswers(id){ const m = moduleById(id); copyText(answersText(m, answersOf(id))); }
 
 /* ---------- 📚 lesson decks kept on this site (kind "slides", js/cs-decks.js) ---------- */
+// A handout kept on this site ("/handouts/…pdf") opens as it is; a Drive file opens in Drive's viewer.
+function fileSrc(link, page){ const l = String(link || ""); return /^\/[a-z0-9/_.-]+\.pdf$/i.test(l) ? l : page ? lnEmbed.page("video", l) : lnEmbed.video(l); }
 function deckOf(m){ return (window.CS_DECKS || {})[m.deck] || null; }
 function slideAt(m){ const d = deckOf(m), n = d ? d.slides.length : 1; state.slideAt = state.slideAt || {}; return Math.max(0, Math.min(n - 1, state.slideAt[m.id] || 0)); }
 function slideCaption(deck, i){ const sl = deck.slides[i]; return `📚 Slide ${i + 1} of ${deck.slides.length}${sl.section ? " · " + esc(sl.section) : ""}`; }

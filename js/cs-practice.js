@@ -70,9 +70,73 @@ window.CS_PRACTICE = {
   },
 
   plans: {
-    title: "Health Plan Triage",
-    intro: "Six documents from the health plans on your cases, then one plan's itemization to audit. For each, decide what kind of plan or program you are dealing with and what that means for the reduction.",
+    title: "Health Subrogation Simulation",
+    intro: "Work a health plan's lien from the Notice of Lien to the final payoff, the HI Subro workflow in order, then sort six plans' documents by the rules that govern them and audit one plan's itemization.",
     scenarios: [
+      {
+        title: "The Notice of Lien: Global Health Blue-Shield",
+        brief: ["Client: John Doe · Date of loss: 02/14/2026",
+          "Global Health Blue-Shield's Subrogation Dept. asserts a First-Priority Lien for DOS 02/14/2026 – 05/30/2026:",
+          "02/14/2026 Metro General ER · Emergency trauma care · $4,200.00",
+          "03/10/2026 Metropolis Radiology · MRI lumbar/cervical · $850.00",
+          "05/12/2026 Metro Surgical Ctr · Microdiscectomy (facility) · $6,150.00",
+          "\"Do not issue settlement proceeds without a final payoff letter from this office.\""],
+        steps: [
+          { t: "choice", q: "What is this notice telling the firm?", options: [
+            { a: "The plan paid accident-related claims and will be repaid from the settlement; it's a lien on the settlement", ok: true, fb: "Right. A Notice of Lien says the plan paid claims for the accident and waits to be reimbursed when the case resolves." },
+            { a: "The plan is denying the client's claims", fb: "It's the opposite: the plan paid, and wants that money back from the settlement." },
+            { a: "The client owes the plan now, before the case settles", fb: "The plan waits for the firm to reimburse it from the settlement, when the case resolves." }
+          ] },
+          { t: "number", q: "Check the plan's total. What does the lien come to?", answer: 11200, tol: 0.01, unit: "$", fb: "$4,200.00 + $850.00 + $6,150.00 = $11,200.00. It matches the notice's total, so save it in the health insurance tab and update the lien amount." },
+          { t: "choice", who: "Member services", line: "Thanks for calling. Can you give me the other driver's insurance company and claim number?", q: "What do you say?", options: [
+            { a: "You can't give out the defendant's insurance or claim number; you're calling about sending the LOR and HIPAA and whether they handle subrogation", ok: true, fb: "Right. Never provide the defendant's insurance, claim number or other pertinent information." },
+            { a: "Give it to them: it helps the plan", fb: "Do not provide the defendant's insurance, claim number or other pertinent information." },
+            { a: "Hang up", fb: "Stay on the call: you need to know how to send the LOR and HIPAA, and whether they handle subrogation." }
+          ] },
+          { t: "choice", q: "John's orthopedic bill shows Global Health paid $1,320.00 on 04/02/2026, but that claim isn't on the lien. What do you send?", options: [
+            { a: "An Abundance Letter with the medical bill", ok: true, fb: "Right. When a bill shows a health insurance payment that isn't on the lien, send an Abundance Letter with the bill." },
+            { a: "A Removal Request", fb: "A Removal Request takes an unrelated claim off. This one is related and missing." },
+            { a: "Nothing: a smaller lien is better for the client", fb: "Every related claim belongs on the lien. Leaving one off now means a surprise at the final payoff." }
+          ] },
+          { t: "choice", q: "The updated ledger adds a 01/20/2026 dermatology visit, $1,450.00, from before the accident. What do you do?", options: [
+            { a: "Send a Subrogation Removal Request for the unrelated claim", ok: true, fb: "Right. Unrelated claims come off the lien with a Removal Request." },
+            { a: "Leave it: the plan decides what's on its lien", fb: "Dates and services must link to the incident. Ask for the unrelated claim to be removed." },
+            { a: "Subtract it yourself on the Net Sheet", fb: "Get it removed in writing by the plan; the Net Sheet follows the plan's corrected lien." }
+          ] },
+          { t: "choice", q: "A $38.00 pharmacy charge looks unrelated, but proving it means requesting records that take weeks. What do you do?", options: [
+            { a: "Weigh the cost-benefit: if removing it costs more time than it's worth, let it go and note why", ok: true, fb: "Right. Pick your battles: some bills cost more in time to remove than they're worth." },
+            { a: "Always fight every unrelated charge, whatever it takes", fb: "Do a cost-benefit analysis: a $38.00 charge isn't worth weeks of records requests." },
+            { a: "Ask the client to pay it separately", fb: "Weigh whether it's worth removing; don't hand the client a bill." }
+          ] },
+          { t: "choice", q: "The case moves to settlement. What's next with Global Health?", options: [
+            { a: "Request the final lien (with the settlement information if they ask), and update the disbursement sheet", ok: true, fb: "Right. The final lien letter confirms the amount to repay; no proceeds go out without the final payoff letter." },
+            { a: "Pay the $11,200.00 from the first notice", fb: "The notice says the amount is subject to update. Request the final lien first." },
+            { a: "Disburse to the client and pay Global Health later", fb: "The notice is clear: no settlement proceeds without a final payoff letter." }
+          ] },
+          { t: "choice", who: "Global Health Subrogation Dept.", line: "We can't accept your reduction as asked. We'll take $9,000.00 if you send us the settlement information.", q: "Which reduction outcome is this, and what do you do?", options: [
+            { a: "A counter offer: decide whether to provide the settlement information and accept, within your authority", ok: true, fb: "Right. The three outcomes are an approved reduction, a rejected request, or a counter offer like this one." },
+            { a: "An approved reduction: pay $9,000.00 now", fb: "They've countered with a condition. Decide on the settlement information first, and get the agreed figure in writing." },
+            { a: "A rejection: pay the full lien", fb: "It's a counter offer, not a rejection. Work it." }
+          ] }
+        ]
+      },
+      {
+        title: "The HI Subro workflow",
+        brief: ["Put the workflow in order, from the new case to the final lien."],
+        steps: [
+          { t: "order", q: "Put the steps in order.", items: [
+            "Check the intake for the MVA questionnaire",
+            "Confirm whether the client was transported to the hospital",
+            "Get the health insurance information from member services",
+            "Set up the health subro in the CMS",
+            "Generate the Letter of Subrogation with the signed HIPAA",
+            "Send the letter with the HI card",
+            "Confirm receipt within 15 to 30 days",
+            "Review the subro lien against the bills",
+            "Request the final lien when the case moves to settlement"
+          ] }
+        ]
+      },
       {
         title: "Who is asking to be repaid?",
         brief: ["Read each document as it would arrive on the file."],

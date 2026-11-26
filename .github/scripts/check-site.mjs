@@ -59,7 +59,7 @@ for (const d of LN_COURSE.days) {
     if (m.kind === 'videos' && (!Array.isArray(m.items) || !m.items.length || m.items.some((x) => !x.title || !lnEmbed.video(x.link)))) fail.push(`js/cs-course.js: ${m.id} needs items, each a title and a drive.google.com/file/d/… link`);
     if (m.kind === 'lab' && !['day2', 'day3'].includes(m.stage)) fail.push(`js/cs-course.js: ${m.id} (lab) needs stage "day2" or "day3"`);
     else if ((m.kind === 'deck' || m.kind === 'video') && !lnEmbed.embed(m.kind, m.link)) fail.push(`js/cs-course.js: ${m.id} is not a ${m.kind === 'video' ? 'drive.google.com/file/d/…' : 'canva.com/design/…'} link: ${m.link}`);
-    if (m.kind === 'files' && (!Array.isArray(m.items) || !m.items.length || m.items.some((x) => !x.title || !lnEmbed.video(x.link)))) fail.push(`js/cs-course.js: ${m.id} needs items, each a title and a drive.google.com/file/d/… link`);
+    if (m.kind === 'files' && (!Array.isArray(m.items) || !m.items.length || m.items.some((x) => !x.title || !(lnEmbed.video(x.link) || (/^\/[a-z0-9/_.-]+\.pdf$/i.test(x.link || '') && fs.existsSync(path.join(ROOT, x.link.slice(1)))))))) fail.push(`js/cs-course.js: ${m.id} needs items, each a title and a drive.google.com/file/d/… link or a PDF kept on this site that exists`);
     if (m.kind === 'questions' && (!Array.isArray(m.questions) || !m.questions.length || m.questions.some((q) => !q.q))) fail.push(`js/cs-course.js: ${m.id} needs questions`);
     if (m.kind === 'guide' && (!Array.isArray(m.sections) || !m.sections.length)) fail.push(`js/cs-course.js: ${m.id} needs sections`);
     if (m.kind === 'deck' && /\/edit\b/.test(m.link)) fail.push(`js/cs-course.js: ${m.id} is a Canva editor link; use the /view link`);

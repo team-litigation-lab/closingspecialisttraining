@@ -115,30 +115,55 @@ window.LN_COURSE = {
     {
       day: 2,
       title: "Health Subrogation",
-      theme: "ERISA & Government Plan Liens",
+      theme: "The HI Subro Workflow, ERISA & Government Plans",
       icon: "💊",
       objectives: [
-        "Explain why ERISA liens are different, and where the Made Whole and Common Fund doctrines stop",
-        "Tell a self-funded ERISA plan from a fully insured one, and whose law governs each reduction",
-        "Confirm an ERISA lien with the spotting checklist and the six-step verification flowchart",
-        "Recognize TPAs, ASO carriers and recovery vendors on EOBs, liens and subrogation letters",
-        "Negotiate an ERISA reduction, and escalate a denial step by step",
-        "Work Medicare, Medicaid, VA and TRICARE liens step by step"
+        "Explain a Notice of Lien: why the health plan waits to be repaid from the settlement, and what it covers",
+        "Set up a health insurance subrogation claim from intake: the MVA questionnaire, transport, the HI card and member services",
+        "Generate and send the Letter of Subrogation with a signed HIPAA and the HI card, and say how it was sent",
+        "Confirm receipt within 15 to 30 days, and send a Lien Protection Letter when the company asks for 1P/3P information",
+        "Review the subro lien against the bills: send an Abundance Letter for a missing claim, and a Removal Request for an unrelated one",
+        "Request the final lien when the case moves to settlement, update the disbursement sheet, and weigh a cost-benefit analysis before fighting a bill",
+        "Request a reduction and handle each outcome: approved, rejected or a counter offer",
+        "Tell a self-funded ERISA plan from a fully insured one, and work Medicare, Medicaid, VA and TRICARE liens step by step"
       ],
       topics: [
-        { h: "ERISA Liens: the Basics", slides: "1–6" },
-        { h: "Identifying and Confirming ERISA Liens", slides: "7–10" },
-        { h: "The ERISA Verification Flowchart", slides: "11–20" },
-        { h: "How Plans and Vendors Appear on EOBs, Liens & Letters", slides: "21–30" },
-        { h: "ERISA Negotiation Strategy & Escalating a Denial", slides: "31–39" },
-        { h: "The ERISA Workflow, Do's and Don'ts, and Roles", slides: "40–43" },
-        { h: "Cheat Sheets & Key Takeaways", slides: "44–52" },
-        { h: "Samples: Reduction Form, Final Lien & Medical Benefit", slides: "53–56" },
-        { h: "Medicare, Medicaid, VA & TRICARE Lien Workflows", slides: "57–66" },
-        { h: "Samples: TRICARE, VA Lien Discovery & the Subrogation Lien Packet", slides: "67–72" },
+        { h: "Fundamentals: the Notice of Lien", slides: "HI 7–9" },
+        { h: "The HI Subro Workflow & the Subro Checklist", slides: "HI 4–6" },
+        { h: "Steps 1–4: Intake, Transport, the Health Insurance Information and the CMS", slides: "HI 10–16" },
+        { h: "Steps 5–6: the Letter of Subrogation with a Signed HIPAA, Sent with the HI Card", slides: "HI 17–24" },
+        { h: "Step 7: Confirm Receipt & the Lien Protection Letter", slides: "HI 25–27" },
+        { h: "Step 8: Review the Subro Lien (Abundance Letter, Removal Request)", slides: "HI 28–33" },
+        { h: "Step 9: the Final Lien, the Updated Ledger and the Cost-Benefit Analysis", slides: "HI 34–46" },
+        { h: "The Subrogation Lien Ledger", slides: "HI 47–49" },
+        { h: "ERISA Liens: Basics, Verification and Negotiation", slides: "ERISA 1–39" },
+        { h: "Medicare, Medicaid, VA & TRICARE Lien Workflows", slides: "ERISA 57–72" },
         { h: "Health Plan Guide: Whose Law Governs the Reduction" }
       ],
       modules: [
+        { id: "d2-hi-deck", kind: "slides", deck: "hi-subro", title: "Health Insurance Subrogation: the Workflow", slides: 51 },
+        { id: "d2-hi-guide", kind: "guide", title: "HI Subro Guide", label: "HI Subro Guide",
+          sections: [
+            { h: "The Notice of Lien", p: "A health plan's notice that it paid accident-related claims and expects to be repaid from the settlement. It is a lien on the settlement: the plan waits for the firm to reimburse it when the case resolves.",
+              links: [ { t: "📄 Sample: Notice of Statutory Subrogation Lien (Global Health Blue-Shield)", u: "/decks/docs/notice-of-statutory-subrogation-lien.pdf" } ] },
+            { h: "The workflow, step by step", rows: [
+              ["1 · Intake", "Check the intake for the MVA questionnaire"],
+              ["2 · Transport", "Confirm whether the client was transported to the hospital"],
+              ["3 · HI information", "Call member services (the number on the back of the HI card): how to send the LOR and HIPAA, and whether they handle subrogation. Never give out the defendant's insurance or claim number."],
+              ["4 · CMS", "Set up the health subro information in the CMS"],
+              ["5 · Letter of Subrogation", "Generate it, attach the signed HIPAA, and state how it's sent (fax, first-class mail or email)"],
+              ["6 · Send", "Send the letter with the HI card by fax, email or regular mail"],
+              ["7 · Confirm receipt", "Verify within 15 to 30 days that it was received and a case set up (the initial lien typically takes 30 days). If the company requires 1P/3P information, send a Lien Protection Letter."],
+              ["8 · Review the lien", "Save it in the health insurance tab and update the amount. Every claim (hospital, ER physician, radiology, ambulance) must match the bills. Missing but paid → Abundance Letter. Unrelated → Removal Request."],
+              ["9 · Final lien", "When the case moves to settlement, request the final lien (some companies want the settlement information first), and update the disbursement sheet"]
+            ] },
+            { h: "Before you fight a bill", rows: [
+              ["Cost-benefit analysis", "Weigh the bill's amount against the work it takes to remove it. Pick your battles."],
+              ["The ledger", "Dates and services must link to the incident; check for missing bills, and request bills and records only when you need them"],
+              ["Reduction outcomes", "Approved (pay the reduced amount) · Rejected · Counter offer (they may ask for the settlement information)"],
+              ["Before disbursing", "Never issue settlement proceeds without the final payoff letter"]
+            ] }
+          ] },
         { id: "d2-deck", kind: "slides", deck: "health-subro", title: "Health Subrogation: ERISA & Government Plan Liens", slides: 72 },
         { id: "d2-video", kind: "video", title: "Health Subrogation: ERISA & Government Plan Liens",
           link: "https://drive.google.com/file/d/1sUjQCpEqkrvf802Ck23aajx4Z2ox8zgE/view" },
