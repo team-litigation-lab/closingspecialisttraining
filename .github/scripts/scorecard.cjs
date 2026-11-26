@@ -1,5 +1,6 @@
 // 🏅 The Scorecard (js/cs-scorecard.js): a trainee's page reads their practice, case work and process-question
-// scores against the pass mark (Passed, Needs work, In progress, Not started, with remarks and totals), and a
+// scores against the pass mark (Passed, Needs work, In progress, Not started, with remarks and totals) and explains
+// each score in the standard why-this-score table, and a
 // trainer's Admin → 🏅 Scorecards lists the batch with each day's score and opens a trainee's card.
 // Usage: node .github/scripts/scorecard.cjs http://localhost:8787/   (the site served by .github/scripts/server.mjs)
 const { chromium } = require('playwright');
@@ -18,19 +19,28 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   // Day 1: steps done, practice 92 → Passed. Day 2: practice 70 → Needs work. Day 4: questions graded 85, practice not yet → In progress.
   await p.evaluate(() => {
     state.progress.practice = { 'd1-practice': { best: 92, last: 92, runs: 2 }, 'd2-practice': { best: 70, last: 70, runs: 1 } };
-    state.progress.answerGrades = { 'd4-questions': { score: 85, covered: 50, total: 60 } };
+    state.progress.answerGrades = { 'd4-questions': { score: 85, covered: 50, total: 60, per: [{ c: 6, t: 6, w: 40 }, { c: 3, t: 6, w: 30 }, { c: 4, t: 4, w: 12 }] } };
     state.trainee.dayProgress[1] = Object.assign({}, state.trainee.dayProgress[1], { done: true });
     saveProgress();
   });
   await p.click('.nav button:has-text("Scorecard")');
-  await p.waitForSelector('.sc-table');
-  const rows = await p.$$eval('.sc-table tbody tr', (trs) => trs.map((tr) => [...tr.children].map((td) => td.textContent.trim())));
-  assert.equal(rows.length, 5, 'a row per day');
-  assert.match(rows[0][1], /92/); assert.match(rows[0][5], /Passed/, 'Day 1 passed');
-  assert.match(rows[1][5], /Needs work/, 'Day 2 below the pass mark'); assert.match(rows[1][6], /practice \(70\)/, 'the remark names what to redo');
-  assert.match(rows[3][3], /85/); assert.match(rows[3][5], /In progress/, 'Day 4 has its practice still to do'); assert.match(rows[3][6], /Still to do: practice/);
-  assert.match(rows[4][5], /Not started/);
-  assert.match(rows[2][2], /Not yet/, 'Day 3 has case work, not done yet'); assert.match(rows[0][2], /·/, 'Day 1 has no case work');
+  await p.waitForSelector('.sc-st-t');
+  const heads = await p.$$eval('.sc-st-t thead th', (ths) => ths.map((th) => th.textContent.trim()));
+  assert.deepEqual(heads, ['Activity', 'Score', '🧾 Why this score', '⭐ What you did great', '❌ What was wrong', '💡 What could have been done better'], 'the standard column headings');
+  const days = await p.$$eval('.sc-st-t tr.sc-day', (trs) => trs.map((tr) => tr.textContent.replace(/\s+/g, ' ').trim()));
+  assert.equal(days.length, 5, 'a group per day');
+  assert.match(days[0], /Day score 92/); assert.match(days[0], /Passed/, 'Day 1 passed');
+  assert.match(days[1], /Needs work/, 'Day 2 below the pass mark'); assert.match(days[1], /practice \(70\)/, 'the remark names what to redo');
+  assert.match(days[3], /In progress/, 'Day 4 has its practice still to do'); assert.match(days[3], /Still to do: practice/);
+  assert.match(days[4], /Not started/);
+  const acts = await p.$$eval('.sc-st-t tbody', (tbs) => tbs.map((tb) => [...tb.querySelectorAll('tr.sc-act')].map((tr) => [...tr.children].map((td) => td.textContent.replace(/\s+/g, ' ').trim()))));
+  assert.equal(acts[0].length, 1, 'Day 1 has one graded piece (no case work)');
+  assert.match(acts[0][0][1], /92/); assert.match(acts[0][0][2], /Best of 2 runs/); assert.match(acts[0][0][4], /8 of the 100 points were lost.*wasn't recorded/, 'says honestly the run details were not saved');
+  assert.match(acts[1][0][2], /below the pass mark/); assert.match(acts[1][0][5], /aim for 80/);
+  assert.match(acts[2].map((r) => r[0]).join(' '), /Case work · not graded yet/, 'Day 3 has case work, not done yet');
+  const q = acts[3].find((r) => /Process questions/.test(r[0]));
+  assert.match(q[1], /85/); assert.match(q[2], /50 of 60 key concepts/); assert.match(q[4], /Q2: 3 of 6 key concepts/); assert.match(q[4], /Q3: under 25 words/); assert.match(q[3], /Q1: every key concept covered/);
+  for(const r of acts.flat()) for(const c of r.slice(2)) assert.ok(c.length, 'no blank cell');
   const tiles = await p.$$eval('.sc-tile', (ts) => ts.map((t) => t.textContent.replace(/\s+/g, ' ').trim()));
   assert.match(tiles[0], /1\s*\/5/); assert.match(tiles[3], /Needs work/);
   // the trainer's view: the same results, computed from a trainee's two records
@@ -52,8 +62,9 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await row.waitFor();
   assert.match(await row.textContent(), /92/); assert.match(await row.textContent(), /Needs work/);
   await row.locator('button:has-text("View")').click();
-  await a.waitForSelector('#overlay .sc-table');
-  assert.equal(await a.locator('#overlay .sc-table tbody tr').count(), 5);
+  await a.waitForSelector('#overlay .sc-st-t');
+  assert.equal(await a.locator('#overlay .sc-st-t tr.sc-day').count(), 5);
+  assert.match(await a.locator('#overlay .sc-st-t tr.sc-act').first().textContent(), /Best of 2 runs/, 'the trainer sees the same explanation');
   assert.deepEqual(errors, [], 'no page errors');
   await browser.close();
   console.log('OK: the Scorecard reads every graded piece against the pass mark, for the trainee and the trainer.');
