@@ -584,7 +584,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
    repo) expects of an engine: state, render(), goto(), authStatus(), logout(), setAdminToken(),
    setTraineeToken(), submitLogin() and resumeWhereLeftOff().
    ============================================================ */
-const APP_BUILD = "2026.11.27-6";
+const APP_BUILD = "2026.11.27-7";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/logo.svg";
 const COURSE = window.LN_COURSE;
@@ -903,14 +903,7 @@ function showTopics(n){
 
 // A day's Objectives page: what the trainee will be able to do, and the day's outline (the CM course's day page).
 function viewDay(){
-  const d = dayByNum(state.dayNum), half = Math.ceil(d.topics.length / 2);
-  const outline = (topics) => topics.map((t) => `<li>📘 <b>${esc(t.h)}</b>${slidesOf(t)}</li>`).join("");
-  const done = (m) => !state.isAdmin && moduleDone(Object.assign({ day: d.day }, m));
-  const groups = [...new Set(d.modules.map((m) => m.group).filter(Boolean))];
-  const mods = d.modules.length > 4 && groups.length
-    ? groups.map((g) => { const ms = d.modules.filter((m) => m.group === g);
-        return `<li>${KIND[ms[0].kind].icon} <b>${esc(g)}</b> <span>${ms.length} module${ms.length === 1 ? "" : "s"}${state.isAdmin ? "" : ` · ${ms.filter(done).length}/${ms.length} done`}</span></li>`; }).join("")
-    : d.modules.map((m, j) => `<li>${KIND[m.kind].icon} <b>Module ${j + 1}: ${esc(modLabel(m))}</b> <span>${m.slides ? m.slides + " slides" : m.kind === "video" ? "the recorded class" : esc(m.title)}${done(m) ? " · ✓ done" : ""}</span></li>`).join("");
+  const d = dayByNum(state.dayNum);
   const p = dayProg(d), resume = !state.isAdmin && p.step && !p.done;
   return `<div class="day-headline"><span class="mono">Day ${d.day} of ${COURSE.days.length}</span><h1>Day ${d.day} · ${esc(d.title)}</h1></div>
     <section class="stage-shell">
@@ -918,10 +911,6 @@ function viewDay(){
         <div class="obj-box">
           <h2>🎯 By the end of today you'll be able to</h2>
           <ul class="obj-list">${d.objectives.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
-        </div>
-        <div class="obj-cols">
-          <div class="obj-box obj-navy"><h2>📘 The Lesson</h2><ul class="outline">${outline(d.topics.slice(0, half))}</ul></div>
-          <div class="obj-box"><h2>📘 The Lesson, continued</h2><ul class="outline">${outline(d.topics.slice(half))}</ul><h2 style="margin-top:8px">🧭 Today's Modules</h2><ul class="outline">${mods}</ul></div>
         </div>
       </div>
       <div class="stage-bar">
