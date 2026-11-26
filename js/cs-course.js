@@ -17,6 +17,8 @@
                   kind "slides" — a lesson deck kept on this site: deck is its id in
                                  js/cs-decks.js (the slide images in decks/<deck>/,
                                  built by decks/build_decks.py).
+                  kind "practice" — a practice session or simulation, played on the
+                                 stage: sim is its id in js/cs-practice.js.
                   kind "deck"  — a Canva deck. link: the Canva view link
                                  (canva.com/design/<id>/<token>/view); the page
                                  embeds it as …/view?embed, so trainees see the
@@ -103,6 +105,8 @@ window.LN_COURSE = {
               ["Be ready", "A demo missed because you weren't prepared counts as a missed performance and is not rescheduled."]
             ] }
           ] },
+        { id: "d1-practice", kind: "practice", sim: "lv", title: "Practice Session: LV Request Drill", label: "Practice Session",
+          note: "Practice the LV request before your recorded demo: the file name, the subject line and the Notes and Tasks entries, checked as you go." },
         { id: "d1-lv-demo", kind: "video", title: "Recorded Demo: Sending a Lien Balance Verification Request", label: "LV Recorded Demo",
           note: "Watch this while you wait for your turn to perform your own LV demo.",
           link: "https://drive.google.com/file/d/1Q55zhsC-Oi2A1kQSo-CoBr3C7DsFmFmv/view" }
@@ -150,7 +154,9 @@ window.LN_COURSE = {
               ["Unrelated charges", "Ask for any charge unrelated to the accident to be removed"],
               ["Request it in writing", "Request the corrected or final lien in writing, and keep it with the file"]
             ] }
-          ] }
+          ] },
+        { id: "d2-practice", kind: "practice", sim: "plans", title: "Simulation: Health Plan Triage", label: "Simulation",
+          note: "Sort real-looking EOBs and lien letters by plan type and the rules that govern them, then audit a plan's itemization." }
       ]
     },
     {
@@ -184,6 +190,8 @@ window.LN_COURSE = {
             { icon: "🔎", name: "NPI Lookup", what: "Find a provider that isn't easily identifiable.", how: "npino.com, or npidb.org.", link: "https://npino.com/" },
             { icon: "🏅", name: "Automated Grader", what: "Scores each round of case work out of 100, with what earned and missed points.", how: "Lien Desk → 📋 Tasks shows your score; it updates as you work." }
           ] },
+        { id: "d3-practice", kind: "practice", sim: "negotiation", title: "Simulation: Reduction Call with a Provider", label: "Simulation",
+          note: "Work out the pro-rata figures, then take the call with Riverton Spine & Rehab's billing office: every reduction needs a reason and the math, in writing." },
         { id: "d3-lab", kind: "lab", stage: "day2", title: "Your Case: the Release, the Initial Net Sheet and the Reduction Request", label: "Case Activity",
           note: "You're assigned a settled case. Download the Settlement Release(s) and handle the process from there: email the release(s) to your trainer, who sends back the fully executed release. Once it's in, draft the initial Net Sheet, up to the point where you'll send the Reduction Request." },
         { id: "d3-netsheet", kind: "netsheet", stage: "initial", title: "The Initial Net Sheet", label: "Initial Net Sheet",
@@ -231,6 +239,8 @@ window.LN_COURSE = {
             { title: "Net Sheet", link: "https://drive.google.com/file/d/1DoNix0hVil6jPpcPQoiuOd8D4ZhGZ4fC/view" },
             { title: "Closing Statement", link: "https://drive.google.com/file/d/1Mj926nXo1mZoRFFuhfeGdD8xROHX0j4H/view" }
           ] },
+        { id: "d4-practice", kind: "practice", sim: "settlement", title: "Simulation: Settlement Negotiation", label: "Simulation", group: "AM · Answering Process Questions",
+          note: "An offer comes in: prepare what the attorney needs, handle a resistant client and review the release, within your role." },
         { id: "d4-questions", kind: "questions", title: "Process Questions", label: "Process Questions", group: "AM · Answering Process Questions",
           naming: "Closing_Specialist_Process_Questions_Answers (your name)",
           // core: the five the facilitator uses when time is limited. keys: the automated grader's key concepts, each
@@ -309,6 +319,8 @@ window.LN_COURSE = {
               ["Example", "DOE, JOHN TEST - Closing Statement and Settlement Release Form/s"]
             ], pre: "Good day!\n\nCongratulations on your case settlement! I hope this message finds you well. Please find attached your closing statement and settlement release for your review and signature. Kindly review the documents, sign them, and return them to me once completed.\n\nIf you have any questions, please feel free to reach out.\n\nThank you for your prompt attention.\n\nBest regards," }
           ] },
+        { id: "d5-practice", kind: "practice", sim: "disbursement", title: "Simulation: Closing & Disbursement", label: "Simulation", group: "Live Demo · Your Case",
+          note: "Before your own case: the order of closing work, the trust ledger to $0.00, and the mistakes that stop a disbursement." },
         { id: "d5-lab", kind: "lab", stage: "day3", title: "Your Case: Updated Bills, Reductions and the Closing Statement", label: "Case Activity", group: "Live Demo · Your Case",
           note: "Continue your case, step by step, just like the demo: request updated bills and payoffs where the file is out of date (the provider sends the corrected bill), send your Reduction Requests, finalize the Net Sheet, draft the Closing Statement, and send it with the Settlement Release Form(s) to the client." },
         { id: "d5-netsheet", kind: "netsheet", stage: "final", title: "The Final Net Sheet", label: "Final Net Sheet", group: "Live Demo · Your Case",

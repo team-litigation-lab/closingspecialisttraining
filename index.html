@@ -303,6 +303,34 @@ main.main-wide{max-width:1600px;}
 .slide-nav:disabled{opacity:.25;cursor:default;}
 .slide-nav.prev{left:8px;} .slide-nav.next{right:8px;}
 .slide-text{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;}
+/* 🎯 a practice session or simulation (kind "practice", js/cs-practice.js), played on the stage */
+.stage-module:has(.px-box) .stage-body{overflow-y:auto;}
+.px-box{display:flex;flex-direction:column;gap:10px;color:var(--ink);}
+.px-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#E3E6F2;font-size:13px;}
+.px-card{background:#FBF9F6;border-radius:12px;padding:12px 16px;}
+.px-card h3{margin:0 0 6px;font-size:20px;color:var(--navy);}
+.px-card p{margin:0 0 8px;}
+.px-meta{font-size:13.5px;color:#4A5160;}
+.px-brief ul{margin:6px 0 0;padding-left:18px;font-size:14px;}
+.px-line{display:flex;flex-direction:column;gap:2px;margin-bottom:8px;padding:8px 12px;border-left:4px solid var(--orange);background:#F1EEE8;border-radius:6px;}
+.px-who{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#7A4A1D;}
+.px-say{font-size:15px;font-style:italic;}
+.px-q{font-weight:700;font-size:15.5px;}
+.px-opts{display:flex;flex-direction:column;gap:6px;}
+.px-opt{text-align:left;padding:10px 14px;border-radius:10px;border:1.5px solid #CFC9BF;background:#fff;color:var(--ink);font:inherit;font-size:14.5px;cursor:pointer;min-height:44px;}
+.px-opt:hover:not(:disabled),.px-opt:focus-visible{border-color:var(--orange);outline:none;}
+.px-opt:disabled{cursor:default;opacity:.75;}
+.px-opt.ok{border-color:#11734b;background:#E3F3EA;opacity:1;}
+.px-opt.bad{border-color:#b10202;background:#FBE4E1;opacity:1;}
+.px-fb{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:14px;}
+.px-fb.ok{background:#E3F3EA;color:#0E5A3A;}
+.px-fb.bad{background:#FBE4E1;color:#8A1C12;}
+.px-fields{display:flex;flex-direction:column;gap:6px;}
+.px-fields .field input,.px-num input{width:100%;}
+.px-order{margin:0 0 8px;padding-left:22px;display:flex;flex-direction:column;gap:4px;font-size:14.5px;}
+.px-order li.ok{color:#0E5A3A;} .px-order li.bad{color:#8A1C12;}
+.px-should{font-size:13px;color:#4A5160;}
+.px-next{display:flex;justify-content:flex-end;margin-top:10px;}
 .frame-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:#C9CDE3;font-weight:600;}
 .frame-btns{display:flex;gap:6px;flex-wrap:wrap;}
 .frame-actions .btn-ghost{background:rgba(255,255,255,.92);color:var(--navy);border-color:transparent;}
@@ -534,6 +562,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 </script>
 <script src="/js/portal-gate.js?v=2026.10.23-dashboard"></script>
 <script src="/js/cs-decks.js?v=2026.11.26"></script>
+<script src="/js/cs-practice.js?v=2026.11.26"></script>
 <script src="/js/cs-course.js?v=2026.11.26"></script>
 <script src="/js/ln-desk-cases.js?v=2026.11.12"></script>
 <style>html.lsh-booting #app{visibility:hidden;}</style>
@@ -670,6 +699,7 @@ function linkOf(m){ const o = (state.courseLinks || {})[m.id]; return (o && o.li
 const KIND = {
   deck: { icon: "🎞", label: "Slide Deck", chip: "📚 The Slides" },
   slides: { icon: "🎞", label: "Slide Deck", chip: "📚 The Slides" },
+  practice: { icon: "🎯", label: "Practice Session", chip: "🎯 Practice" },
   video: { icon: "▶", label: "Recorded Session", chip: "🎬 The Video" },
   files: { icon: "📄", label: "Handouts", chip: "📄 The Handouts" },
   questions: { icon: "✍️", label: "Process Questions", chip: "✍️ Your Answers" },
@@ -916,7 +946,7 @@ function viewPlayer(){
       <button class="side-btn" onclick="goto('day',${d.day})">📋 Objectives</button>
       <button class="side-btn side-dark" onclick="stageFullScreen()">⛶ Full screen</button>
       <p class="side-tip">Tip: use ← → keys to move between steps.</p>
-      ${s.type === "module" && s.module.note && (s.module.kind === "video" || s.module.kind === "deck" || s.module.kind === "slides") ? `<div class="side-note-box">📌 ${esc(s.module.note)}</div>` : ""}
+      ${s.type === "module" && s.module.note && (s.module.kind === "video" || s.module.kind === "deck" || s.module.kind === "slides" || s.module.kind === "practice") ? `<div class="side-note-box">📌 ${esc(s.module.note)}</div>` : ""}
       ${trainerNotes(d, s)}
     </aside>
   </div>`;
@@ -932,6 +962,7 @@ function moduleBody(m){
       <div class="lab-foot"><span class="mono">${done}/${list.length} done</span><button class="btn btn-primary" onclick="goto('desk')">🗂 Open the Lien Desk →</button></div></div>
       ${state.isAdmin ? "" : LNDesk.gradeCard(m.stage, `Day ${deskDay(m.stage)} score (automated grader)`)}`;
   }
+  if(m.kind === "practice") return CSPractice.html(m);
   if(m.kind === "slides"){
     const deck = deckOf(m);
     if(!deck) return `<div class="empty">This deck isn't set up yet. Please tell your trainer.</div>`;
@@ -1102,10 +1133,14 @@ async function loadAdmin(){
   state.admin.loading = false; render();
 }
 const QUESTION_MODULES = ALL_MODULES.filter((m) => m.kind === "questions");
+// 🎯 A trainee's practice sessions (progress:<id> practice), best score per day: "🎯 D1 90 · D3 100".
+const PRACTICE_MODULES = ALL_MODULES.filter((m) => m.kind === "practice");
+function practiceLine(p){ const px = (p || {}).practice || {}; const got = PRACTICE_MODULES.filter((m) => px[m.id]); return got.length ? "🎯 " + got.map((m) => `D${m.day} ${px[m.id].best}`).join(" · ") : ""; }
 function showAnswers(id){
-  const r = (state.admin.rows || []).find((x) => x.id === id), p = (state.admin.progress || {})[id];
+  const r = (state.admin.rows || []).find((x) => x.id === id), p = (state.admin.progress || {})[id], px = (p || {}).practice || {};
+  const prac = PRACTICE_MODULES.filter((m) => px[m.id]).map((m) => `<li><b>Day ${m.day} · ${esc(m.title)}</b>: best ${px[m.id].best}/100, last ${px[m.id].last}/100 · ${px[m.id].runs} run${px[m.id].runs === 1 ? "" : "s"}</li>`).join("");
   overlay(`<div class="mh-day">${esc(r ? r.batch || "" : "")}</div><div class="mh-title">${esc(r ? r.name || id : id)}: answers</div>`,
-    QUESTION_MODULES.map((m) => `<h3 style="margin:4px 0 8px;color:var(--navy)">Day ${m.day} · ${esc(m.title)}${p && p.answerGrades && p.answerGrades[m.id] ? ` · 🏅 ${p.answerGrades[m.id].score}/100` : ""}</h3><ol class="topic-list">${m.questions.map((q, j) => `<li><b>${q.core ? "★ " : ""}${esc(q.q)}</b><div class="ans">${esc((answersOf(m.id, p)[j] || "").trim() || "(no answer)")}</div></li>`).join("")}</ol>`).join(""));
+    (prac ? `<h3 style="margin:4px 0 8px;color:var(--navy)">🎯 Practice sessions & simulations</h3><ul class="topic-list">${prac}</ul>` : "") + QUESTION_MODULES.map((m) => `<h3 style="margin:4px 0 8px;color:var(--navy)">Day ${m.day} · ${esc(m.title)}${p && p.answerGrades && p.answerGrades[m.id] ? ` · 🏅 ${p.answerGrades[m.id].score}/100` : ""}</h3><ol class="topic-list">${m.questions.map((q, j) => `<li><b>${q.core ? "★ " : ""}${esc(q.q)}</b><div class="ans">${esc((answersOf(m.id, p)[j] || "").trim() || "(no answer)")}</div></li>`).join("")}</ol>`).join(""));
 }
 async function assignCase(id, caseId){
   const a = Object.assign({}, (state.admin.assign || {})[id] || {}, { caseId });
@@ -1155,7 +1190,7 @@ function viewAdmin(){
         <td>${esc(r.name || r.id)}</td><td class="mono">${esc(r.batch || "")}</td>
         ${COURSE.days.map((d) => `<td>${pillFor(dayStatus(d, r))} <span class="mono" style="font-size:11.5px">${dayCount(d, r)}/${d.modules.length}</span></td>`).join("")}
         <td style="font-weight:500">${r.lastActive ? esc(new Date(r.lastActive).toLocaleString()) : "—"}</td>
-        <td>${QUESTION_MODULES.some((m) => answersOf(m.id, state.admin.progress && state.admin.progress[r.id]).some((x) => (x || "").trim())) ? `<button class="btn btn-ghost btn-sm" onclick="showAnswers('${esc(r.id)}')">✍️ Answers</button>` : "—"}</td>
+        <td>${QUESTION_MODULES.some((m) => answersOf(m.id, state.admin.progress && state.admin.progress[r.id]).some((x) => (x || "").trim())) || practiceLine(state.admin.progress && state.admin.progress[r.id]) ? `<button class="btn btn-ghost btn-sm" onclick="showAnswers('${esc(r.id)}')">✍️ Answers</button>` : "—"}${practiceLine(state.admin.progress && state.admin.progress[r.id]) ? `<div style="font-size:12px;margin-top:4px">${practiceLine(state.admin.progress[r.id])}</div>` : ""}</td>
         <td>${r.archived || r.rejected ? `<button class="btn btn-ghost btn-sm" onclick="setTraineeFlag('${esc(r.id)}','restore')">Restore access</button>` : `<button class="btn btn-ghost btn-sm" onclick="setTraineeFlag('${esc(r.id)}','archive')">Remove access</button>`}</td>
       </tr>`).join("");
   const links = COURSE.days.map((d) => `<h3 style="margin:14px 0 8px;font-size:16px;color:var(--navy)">Day ${d.day}: ${esc(d.title)}</h3>`

@@ -1,0 +1,60 @@
+// 🎯 The practice sessions and simulations (js/cs-practice.js): every sim plays end to end in the day's step with the
+// right answers and scores 100, a wrong answer shows its correction, and the best score is saved to the trainee's account.
+// Usage: node .github/scripts/practice.cjs http://localhost:8787/   (the site served by .github/scripts/server.mjs)
+const { chromium } = require('playwright');
+const crypto = require('node:crypto');
+const assert = require('node:assert/strict');
+const BASE = process.argv[2] || 'http://localhost:8787/';
+const b64u = (b) => Buffer.from(b).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(crypto.createHmac('sha256', 'portal-sso:ci-portal').update(p).digest())}`; };
+
+(async () => {
+  const browser = await chromium.launch();
+  const p = await browser.newPage({ viewport: { width: 1366, height: 768 } });
+  const errors = []; p.on('pageerror', (e) => errors.push(e.message));
+  await p.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Pat', last: 'Practice', b: 'B100926', exp: Date.now() + 300000 })));
+  await p.waitForSelector('.day-card');
+  const mods = await p.evaluate(() => COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === 'practice').map((m) => ({ day: d.day, id: m.id, label: m.label }))));
+  assert.equal(mods.length, 5, 'a practice session on every day');
+  for (const [n, m] of mods.entries()) {
+    await p.click(`.nav button:has-text("Day ${m.day}")`); await p.waitForSelector('.obj-list');
+    await p.click('.stage-bar .btn-primary'); await p.click('text=Slide Map');
+    await p.locator('#overlay .map-list button', { hasText: m.label }).first().click();
+    await p.waitForSelector(`#px-${m.id}`);
+    await p.click(`#px-${m.id} button:has-text("Start the practice")`);
+    let wrongShown = false;
+    for (;;) {
+      const w = await p.evaluate((id) => CSPractice.where(id), m.id);
+      if (w.at >= w.n) break;
+      const st = w.step, box = `#px-${m.id}`;
+      if (st.t === 'choice') {
+        // On the first sim, answer one question wrong on purpose: its correction shows, and the score drops below 100.
+        const right = st.options.findIndex((o) => o.ok), pick = n === 0 && !wrongShown && st.options.length > 1 ? (right + 1) % st.options.length : right;
+        await p.locator(`${box} .px-opt`).nth(pick).click();
+        if (pick !== right) { wrongShown = true; assert.match(await p.textContent(`${box} .px-fb.bad`), /✗/, 'a wrong answer shows its correction'); }
+      } else if (st.t === 'fields') {
+        for (const [i, f] of st.fields.entries()) await p.fill(`#px-${m.id}-f${i}`, f.answer.replace(/\(your first name\)/, '(Pat)'));
+        await p.click(`${box} button:has-text("Check")`);
+        assert.equal(await p.locator(`${box} .px-fb.bad`).count(), 0, `${m.id}: the model answers pass their rules`);
+      } else if (st.t === 'number') {
+        await p.fill(`#px-${m.id}-n`, String(st.answer)); await p.click(`${box} button:has-text("Check")`);
+      } else if (st.t === 'order') {
+        for (const item of st.items) await p.locator(`${box} .px-opt`, { hasText: item }).first().click();
+      }
+      await p.click(`${box} .px-next button`);
+    }
+    const score = await p.evaluate((id) => CSPractice.score(id), m.id);
+    assert.equal(score, n === 0 ? Math.round(100 * (await p.evaluate((id) => { const sim = CS_PRACTICE[COURSE.days.flatMap((d) => d.modules).find((x) => x.id === id).sim]; const w = CSPractice.steps(sim).reduce((a, s) => a + (s.st.t === 'fields' ? s.st.fields.length : s.st.t === 'order' ? s.st.items.length : 1), 0); return (w - 1) / w; }, m.id))) : 100, `${m.id}: scored`);
+    assert.match(await p.textContent(`#px-${m.id} .px-done h3`), /\/100/);
+    await p.click(`#px-${m.id} button:has-text("Practice again")`);
+    assert.equal(await p.locator(`#px-${m.id} .px-step`).count(), 1, 'Practice again starts over');
+  }
+  await p.waitForTimeout(900);   // the save is debounced
+  await p.reload(); await p.waitForFunction(() => window.state && state.progress && state.progress.practice);   // (it resumes on the last step)
+  const saved = await p.evaluate(() => state.progress.practice);
+  assert.equal(Object.keys(saved).length, 5, 'every run is saved to the account');
+  assert.equal(saved['d2-practice'].best, 100);
+  assert.deepEqual(errors, [], 'no page errors');
+  await browser.close();
+  console.log('OK: every practice session plays end to end, corrects a wrong answer and saves the best score.');
+})().catch((e) => { console.error(e); process.exit(1); });

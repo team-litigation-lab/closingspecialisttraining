@@ -42,6 +42,22 @@ The Day 1 and Day 2 decks are this site's own, in the CM course's format: each s
 
 To change a deck: replace its slide images and `text.json`, adjust its sections in `decks/build_decks.py`, then `python3 decks/build_decks.py`.
 
+## 🎯 Practice sessions and simulations
+
+Every day has a scored practice session, played on the stage as one of the day's steps, placed after the lesson it practises and before the graded work (`js/cs-practice.js`, module kind `"practice"`):
+
+| Day | Session | What the trainee does |
+|---|---|---|
+| 1 | **Practice Session: LV Request Drill** (after the LV Guide, before the recorded demo) | Three cases: types the file name, subject line, Notes and Tasks entries (checked against the naming rules, NPIM included), then the demo rules |
+| 2 | **Simulation: Health Plan Triage** | Six EOBs and lien letters: ERISA self-funded, fully insured, Medicare, Medicaid, a recovery vendor, the VA; then audits Peach State's itemization ($2,070.00 → $1,860.00) |
+| 3 | **Simulation: Reduction Call with a Provider** (before the Case Activity) | Works the pro-rata figures (35.93%, $4,100.27), then a branching call with Tammy Greer at Riverton Spine & Rehab, within the Net Sheet's max offer, to a written payoff |
+| 4 | **Simulation: Settlement Negotiation** | Handles a $40,000.00 offer within the role (the decision is the attorney's), works the client's net ($20,359.92), orders the settlement steps, handles settlement resistance and an indemnity clause in the release |
+| 5 | **Simulation: Closing & Disbursement** (before the Case Activity) | Orders the closing steps, reconciles the trust ledger to $0.00, and stops the disbursement mistakes: uncleared funds, a closing statement that doesn't match the payoff, a missing payoff letter |
+
+- Each step gives feedback straight away (what was right, or the correction). The run is scored out of 100, and **Practice again** starts over.
+- The best score, the last score and the number of runs are saved to the trainee's account (`progress:<id>` → `practice`). Admin → Trainees shows the best per day (🎯 D1 90 · D3 100), and **✍️ Answers** lists them.
+- Step kinds: `choice` (with a line someone says to you, for the calls), `fields` (typed answers checked by a rule), `number` (a figure to work out) and `order` (steps to put in order). The checks refuse a sim with a question without exactly one right answer or feedback on every option, and `.github/scripts/practice.cjs` plays every sim end to end.
+
 ## 🔐 Sign in on the Main Portal only
 
 As in every LSH program: trainees sign in once, on the LSH Training Portal, and open this program from LSH Academy Index. The Portal sends them here with a signed, short-lived ticket (`?ticket=…`); `js/portal-gate.js` posts it to `/api/auth/portal`, and the Worker signs the trainee in and approves them. Someone who opens this site's link directly gets the *Admin* sign-in (`MASTER_ADMIN_PASSWORD`); a name + batch typed here is refused.

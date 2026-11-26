@@ -26,7 +26,19 @@ JSON.parse(fs.readFileSync(path.join(ROOT, 'wrangler.json'), 'utf8'));
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js/cs-course.js'), 'utf8'), ctx);
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js/cs-decks.js'), 'utf8'), ctx);
-const { LN_COURSE, lnEmbed, CS_DECKS } = ctx.window;
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js/cs-practice.js'), 'utf8'), ctx);
+const { LN_COURSE, lnEmbed, CS_DECKS, CS_PRACTICE } = ctx.window;
+// Every practice sim is complete: scenarios with a title, brief and steps; every step answerable.
+for (const [k, sim] of Object.entries(CS_PRACTICE || {})) for (const sc of sim.scenarios || []) {
+  if (!sc.title || !Array.isArray(sc.brief) || !Array.isArray(sc.steps) || !sc.steps.length) fail.push(`js/cs-practice.js ${k}: every scenario needs a title, a brief and steps`);
+  for (const st of sc.steps || []) {
+    if (!['choice', 'fields', 'number', 'order'].includes(st.t)) fail.push(`js/cs-practice.js ${k}: unknown step kind ${st.t}`);
+    if (st.t === 'choice' && ((st.options || []).filter((o) => o.ok).length !== 1 || st.options.some((o) => !o.fb))) fail.push(`js/cs-practice.js ${k}: "${st.q}" needs exactly one right option, and feedback on every option`);
+    if (st.t === 'fields' && (st.fields || []).some((f) => { try { new RegExp(f.re, 'i'); return !f.answer; } catch (e) { return true; } })) fail.push(`js/cs-practice.js ${k}: "${st.q}" has a box without a valid rule or answer`);
+    if (st.t === 'number' && (typeof st.answer !== 'number' || typeof st.tol !== 'number')) fail.push(`js/cs-practice.js ${k}: "${st.q}" needs a numeric answer and tol`);
+    if (st.t === 'order' && !((st.items || []).length > 2)) fail.push(`js/cs-practice.js ${k}: "${st.q}" needs at least 3 items`);
+  }
+}
 const ids = new Set(), days = new Set();
 let n = 0;
 for (const d of LN_COURSE.days) {
@@ -38,7 +50,8 @@ for (const d of LN_COURSE.days) {
     n++;
     if (ids.has(m.id)) fail.push(`js/cs-course.js: module id ${m.id} repeats`);
     ids.add(m.id);
-    if (!['slides', 'deck', 'video', 'files', 'questions', 'guide', 'lab', 'videos', 'tools', 'netsheet'].includes(m.kind)) fail.push(`js/cs-course.js: ${m.id} kind must be slides, deck, video, files, questions, guide, lab, videos, tools or netsheet`);
+    if (!['practice', 'slides', 'deck', 'video', 'files', 'questions', 'guide', 'lab', 'videos', 'tools', 'netsheet'].includes(m.kind)) fail.push(`js/cs-course.js: ${m.id} kind must be practice, slides, deck, video, files, questions, guide, lab, videos, tools or netsheet`);
+    if (m.kind === 'practice' && !(CS_PRACTICE || {})[m.sim]) fail.push(`js/cs-course.js: ${m.id} names sim "${m.sim}", which isn't in js/cs-practice.js`);
     if (m.kind === 'slides') { const dk = (CS_DECKS || {})[m.deck]; if (!dk || !dk.slides.length) fail.push(`js/cs-course.js: ${m.id} names deck "${m.deck}", which isn't in js/cs-decks.js`); else for (const sl of dk.slides) if (!fs.existsSync(path.join(ROOT, sl.img.replace(/^\//, '')))) fail.push(`js/cs-decks.js: ${m.deck} slide ${sl.n}: ${sl.img} doesn't exist`); }
     if (m.kind === 'netsheet' && !['initial', 'final'].includes(m.stage)) fail.push(`js/cs-course.js: ${m.id} (netsheet) needs stage "initial" or "final"`);
     if (m.kind === 'tools' && (!Array.isArray(m.items) || m.items.some((t) => !t.name || !t.what))) fail.push(`js/cs-course.js: ${m.id} needs items, each a name and what it does`);
