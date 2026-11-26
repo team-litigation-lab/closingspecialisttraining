@@ -177,11 +177,11 @@ main.main-player ~ .footer-note.lsh-foot{margin-top:0;padding:5px 24px 7px;font-
 .dc-cm .mc-grid > .module-start-btn,.dc-cm .dc-foot{font-weight:900;}
 .dc-cm .mc-grid > button:not(.module-start-btn){font-weight:800;}
 
-/* the top bar's buttons: orange pills (the page you are on, solid orange) */
+/* the top bar's buttons: orange pills (the page you are on, solid gold: the Training Portal's gold button) */
 .topbar .nav{background:transparent;gap:6px;padding:0;}
 .topbar .nav a.nav-out{display:inline-flex;align-items:center;margin-left:0;padding:8px 12px;border-radius:999px !important;border:1.5px solid rgba(240,192,138,.75) !important;background:rgba(219,132,55,.16) !important;color:#fff !important;font-weight:700;text-decoration:none;}
 .topbar .nav a.nav-out:hover{background:rgba(219,132,55,.38) !important;border-color:#F0C08A !important;}
 .topbar .nav button{border-radius:999px !important;border:1.5px solid rgba(240,192,138,.75) !important;background:rgba(219,132,55,.16) !important;color:#fff !important;font-weight:700;}
 .topbar .nav button:not(.active):hover{background:rgba(219,132,55,.38) !important;border-color:#F0C08A !important;}
-.topbar .nav button.active{background:#DB8437 !important;border-color:#DB8437 !important;color:#241304 !important;font-weight:800;}
+.topbar .nav button.active{background:var(--btn-gold) !important;border-color:#e0a43a !important;color:var(--btn-gold-ink) !important;font-weight:800;}
 .topbar .nav button:focus-visible{outline:none;box-shadow:0 0 0 3px #F0C08A;}
