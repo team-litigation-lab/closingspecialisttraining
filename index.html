@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closing Specialist Training</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap">
+<style>
+:root {
+  --bg: #1F232B; --panel: #282D37; --line: #3A414E;
+  --ink: #FFFFFF; --soft: #C3C8D2; --muted: #9AA2B1; --accent: #D48B54;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Barlow', system-ui, sans-serif; }
+a { color: var(--accent); }
+header { padding: 40px 16px 24px; max-width: 1312px; margin: 0 auto; }
+.eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 6px 0 8px; font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
+.lede { margin: 0; max-width: 70ch; color: var(--soft); font-size: 16px; line-height: 1.5; }
+nav { position: sticky; top: 0; z-index: 2; background: rgba(31, 35, 43, .94); border-block: 1px solid var(--line); }
+nav ul { list-style: none; margin: 0 auto; padding: 10px 16px; max-width: 1312px; display: flex; gap: 8px; overflow-x: auto; }
+nav a { display: inline-block; white-space: nowrap; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--soft); font-size: 13.5px; font-weight: 700; text-decoration: none; }
+nav a:hover, nav a:focus-visible { border-color: var(--accent); color: var(--ink); outline: none; }
+main { max-width: 1312px; margin: 0 auto; padding: 24px 16px 64px; display: flex; flex-direction: column; gap: 40px; }
+section h2 { margin: 0 0 10px; font-size: 15px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+section h2 b { color: var(--ink); }
+.frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--panel); }
+.frame iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 720px; border: 0; transform-origin: 0 0; }
+.open { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; }
+footer { max-width: 1312px; margin: 0 auto; padding: 0 16px 48px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">LSH · Closing Specialist Track</div>
+  <h1>Closing Specialist Training</h1>
+  <p class="lede">Five days, from lien verification to a $0.00 trust ledger: Lien Verification, Health Subrogation, Lien Negotiation, Settlement Negotiation, then Closing and Disbursement. The full schedule is in the <a href="plan/closing-specialist-training-plan.md">training plan</a>.</p>
+</header>
+
+<nav aria-label="Lesson cards">
+  <ul>
+    <li><a href="#day-1">Day 1 · Lien Verification</a></li>
+    <li><a href="#day-2">Day 2 · Health Subrogation</a></li>
+    <li><a href="#day-3">Day 3 · Lien Negotiation</a></li>
+    <li><a href="#day-4">Day 4 · Settlement Negotiation</a></li>
+    <li><a href="#day-5">Day 5 · Closing &amp; Settlement</a></li>
+    <li><a href="#discussion">Discussion Template</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section id="day-1">
+    <h2><b>Day 1</b> · Role Foundations &amp; Lien Balance Verification</h2>
+    <div class="frame"><iframe src="pages/Main.html" title="Day 1 lesson card: Role Foundations and Lien Balance Verification" loading="lazy"></iframe></div>
+    <a class="open" href="pages/Main.html">Open full size</a>
+  </section>
+  <section id="day-2">
+    <h2><b>Day 2</b> · Health Subrogation</h2>
+    <div class="frame"><iframe src="pages/Day2.html" title="Day 2 lesson card: Health Subrogation" loading="lazy"></iframe></div>
+    <a class="open" href="pages/Day2.html">Open full size</a>
+  </section>
+  <section id="day-3">
+    <h2><b>Day 3</b> · Lien Negotiation &amp; Reductions</h2>
+    <div class="frame"><iframe src="pages/Day3.html" title="Day 3 lesson card: Lien Negotiation and Reductions" loading="lazy"></iframe></div>
+    <a class="open" href="pages/Day3.html">Open full size</a>
+  </section>
+  <section id="day-4">
+    <h2><b>Day 4</b> · Settlement Negotiation</h2>
+    <div class="frame"><iframe src="pages/Day4.html" title="Day 4 lesson card: Settlement Negotiation" loading="lazy"></iframe></div>
+    <a class="open" href="pages/Day4.html">Open full size</a>
+  </section>
+  <section id="day-5">
+    <h2><b>Day 5</b> · Closing &amp; Settlement Demo</h2>
+    <div class="frame"><iframe src="pages/Day5.html" title="Day 5 lesson card: Closing and Settlement Demo" loading="lazy"></iframe></div>
+    <a class="open" href="pages/Day5.html">Open full size</a>
+  </section>
+  <section id="discussion">
+    <h2><b>Template</b> · Classroom Discussion &amp; Media Player</h2>
+    <div class="frame"><iframe src="pages/Discussion.html" title="Classroom Discussion and Media Player template" loading="lazy"></iframe></div>
+    <a class="open" href="pages/Discussion.html">Open full size</a>
+  </section>
+</main>
+
+<footer>Cards are built from <code>cards/</code> by <code>scripts/build_pages.py</code>. Edit a card on the Design canvas, copy it into <code>cards/</code>, then rebuild.</footer>
+
+<script>
+// Scale each 1280x720 card to fit its frame's width.
+(function () {
+  var frames = document.querySelectorAll('.frame');
+  function fit(frame) {
+    frame.querySelector('iframe').style.transform = 'scale(' + (frame.clientWidth / 1280) + ')';
+  }
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(function (entries) { entries.forEach(function (e) { fit(e.target); }); });
+    frames.forEach(function (f) { ro.observe(f); });
+  } else {
+    var all = function () { frames.forEach(fit); };
+    window.addEventListener('resize', all); all();
+  }
+})();
+</script>
+</body>
+</html>

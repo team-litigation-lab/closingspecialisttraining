@@ -15,6 +15,16 @@ A 5-day Closing Specialist course for LSH. It combines Lien Verification, Health
 | `cards/Discussion.dc.html` | Template · Classroom Discussion & Media Player |
 | `cards/canvas.json` | Canvas index: card positions, titles and order |
 
+## Viewing the cards
+
+`index.html` embeds every card on one page, scaled to fit the window, with a day-by-day menu. It loads the plain HTML versions in `pages/`. Open it locally, or turn on GitHub Pages (Settings › Pages › Deploy from branch › `main` / root) to get a shareable link.
+
+After updating a card in `cards/`, rebuild the pages:
+
+```bash
+python3 scripts/build_pages.py
+```
+
 ## About the card files
 
 The cards are Design canvas artboards (`.dc.html`), each 1280×720. They render in the Claude Design canvas, which supplies `support.js` and the template runtime. Opened directly in a browser, they show unrendered `{{ }}` placeholders.
