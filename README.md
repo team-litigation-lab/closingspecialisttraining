@@ -1,40 +1,89 @@
-# Closing Specialist Training
+# LSH Closing Specialist Track
 
-A 5-day Closing Specialist course for LSH. It combines Lien Verification, Health Subrogation, Lien Negotiation, Settlement Negotiation, and Closing and Disbursement. The course reuses material from the Foundational Training Guide and the Case Management course. It is built in the same lesson card format as the Foundational Training Cards.
+The Closing Specialist program, built the same way as the Lien Negotiator program (`LienNegotiatorTraining`, itself in the Case Management course's format): its own Cloudflare Worker, opened from the LSH Training Portal's **💰 SETTLEMENTS CLOSING** tile with single sign-on, trainee records in the shared `LSH_KV` namespace under its own **`cs:`** prefix, and the LSH standard page style.
 
-## What's here
+Five days, from lien verification to a closed file: Lien Verification, Health Subrogation, Lien Negotiation, Settlement Negotiation, then Closing and Disbursement. The material is reused from the programs we already run.
 
-| Path | What it is |
-| --- | --- |
-| `plan/closing-specialist-training-plan.md` | The 5-day plan: schedule, sources reused, graded items and sign-off |
-| `cards/Main.dc.html` | Day 1 · Role Foundations & Lien Balance Verification |
-| `cards/Day2.dc.html` | Day 2 · Health Subrogation |
-| `cards/Day3.dc.html` | Day 3 · Lien Negotiation & Reductions |
-| `cards/Day4.dc.html` | Day 4 · Settlement Negotiation |
-| `cards/Day5.dc.html` | Day 5 · Closing & Settlement Demo |
-| `cards/Discussion.dc.html` | Template · Classroom Discussion & Media Player |
-| `cards/canvas.json` | Canvas index: card positions, titles and order |
+## What's in it
 
-## Viewing the cards
+The same screens as Lien Negotiator: **Day cards** on the dashboard → the day's **Objectives** page → the day's **steps**, played one at a time (Training Agenda → each module → Day Complete), with **☰ Topics**, the **🗺 Slide Map**, **🗂 Lien Desk** and **🛡 Admin**.
 
-`index.html` embeds every card on one page, scaled to fit the window, with a day-by-day menu. It loads the plain HTML versions in `pages/`. Open it locally, or turn on GitHub Pages (Settings › Pages › Deploy from branch › `main` / root) to get a shareable link.
+| Day | Theme | Modules | Reused from |
+|---|---|---|---|
+| **1 · Liens & Lien Balance Verification** | Liens, Lien Holders & the LV Request | Liens deck (34 slides) · recorded session · **LV Tutorial Video** · **LV Guide** (naming, NPIM, Notes/Tasks templates, subject line, the 45-minute demo rule) · **LV Recorded Demo** | Lien Negotiator Day 1; Foundational Training Day 16 |
+| **2 · Health Subrogation** | ERISA & Government Plan Liens | ERISA & government plan liens deck (72 slides) · recorded session · **Health Plan Guide** (fully insured vs. ERISA self-funded vs. Medicare/Medicaid/VA/TRICARE; auditing the lien) | Lien Negotiator Day 2; CM course's health subrogation rules |
+| **3 · Lien Negotiation & Reductions** | Reduction Requests & the Initial Net Sheet | Know Your Tools · **Case Activity** (Lien Desk, first round) · **Initial Net Sheet** · Reduction & Disbursement Training video | Lien Negotiator Days 2–3 |
+| **4 · Settlement Negotiation** | Releases, Settlement Resistance & Process Questions | **Digital Handouts** (Required Documents, Settlement Resistance, Settlement Release, Net Sheet, Closing Statement) · the 12 **Process Questions** with the automated grader · Exercise | Lien Negotiator Day 3 (AM) |
+| **5 · Closing & Settlement Demo** | Final Net Sheet, Closing Statement & Disbursement | Tutorial Demo Recording · **Demo Guide** · **Case Activity** (Lien Desk, second round) · **Final Net Sheet** · shadowing and reference videos | Lien Negotiator Day 3 (Live Demo, PM) |
 
-After updating a card in `cards/`, rebuild the pages:
+- **The Lien Desk** is Lien Negotiator's case activity, unchanged: 12 settled cases, each with a health subrogation lien and a pre-settlement funding lien. Its two rounds of work count on **Day 3** and **Day 5** here (`deskDays` in `js/cs-course.js`; Lien Negotiator keeps its Days 2 and 3). The letters it drafts are signed *Closing Specialist* (`role`).
+- **Trainer notes** show in the side panel to a trainer only: the LV demo rules (Day 1), which five questions to use when time is short (Day 4), and the demo materials (Day 5). The demo answer keys are not in this repository.
+- **Process questions** are saved as `Closing_Specialist_Process_Questions_Answers (your name)`; Admin → Trainees → **✍️ Answers** shows them.
+
+| File | What it is |
+|---|---|
+| `js/cs-course.js` | **The course content.** The days, in order: title, theme, objectives, topics and modules, plus `role` and `deskDays`. |
+| `index.html` | The page (the Lien Negotiator engine): the Day cards, the Objectives page, the day's player and Admin. |
+| `js/ln-desk.js`, `js/ln-desk-cases.js` | The Lien Desk and its cases, shared with Lien Negotiator (the only change: the desk's days and signature come from the course file). |
+| `js/portal-gate.js` | The Portal sign-in screen, **the same file as in every LSH course repo**; change it in all of them. |
+| `worker.js` | The Worker: sign-in (tokens, admin password, Portal tickets, Batch IDs), progress storage and the automatic Time In, under `cs:`. |
+| `wrangler.json` | The Worker's name (`closingspecialisttraining`) and its `LSH_KV` binding. |
+| `cards/` | The **Closing Specialist Lesson Cards** in the Foundational Training Card format, and `cards/index.html`, which shows them all (served at `/cards/`). |
+| `plan/closing-specialist-training-plan.md` | The 5-day plan: schedule, sources, graded items and sign-off. |
+
+## 🔐 Sign in on the Main Portal only
+
+As in every LSH program: trainees sign in once, on the LSH Training Portal, and open this program from LSH Academy Index. The Portal sends them here with a signed, short-lived ticket (`?ticket=…`); `js/portal-gate.js` posts it to `/api/auth/portal`, and the Worker signs the trainee in and approves them. Someone who opens this site's link directly gets the *Admin* sign-in (`MASTER_ADMIN_PASSWORD`); a name + batch typed here is refused.
+
+## What's saved
+
+Everything is in `LSH_KV` under the **`cs:`** prefix, so it never mixes with Lien Negotiator (`ln:`), CM (`cm:`) or any other program.
+
+- `trainee:<id>`: the trainee (name + Batch ID), `approved`, `lastActive`, and **`dayProgress`**, one entry per day, which the Portal's progress and attendance pages read.
+- `checkin:<date>:<id>`: the automatic Time In on a trainee's first visit of the day.
+- `settings:course`: the admin's replacement addresses, by module id (Admin → Course links).
+
+## ✍️ Editing the course
+
+- **Change a deck or video:** Admin → **Course links**, paste the new address, **Save course links**. It takes effect at once, no deploy. To change it for good, edit `js/cs-course.js`.
+- **Add a module or a day:** in `js/cs-course.js`. Never reuse or renumber a module `id` or a `day`: progress is saved against them.
+- **Deck links:** the Canva **view** link. **Video links:** the Drive file link, shared with the legalsupporthelp.com Workspace.
+
+## Checks (GitHub Actions)
+
+`.github/workflows/checks.yml` runs the same checks as Lien Negotiator on every pull request and push to `main`: syntax and files, single sign-on and storage rules (every key under `cs:`), the Worker build (dry run), the browser smoke test (all five days, desktop and phone), every step fitting on one screen, the Lien Desk played end to end (its rounds on Days 3 and 5), and WCAG AA contrast.
 
 ```bash
-python3 scripts/build_pages.py
+node .github/scripts/check-site.mjs && node .github/scripts/sso.cjs
 ```
 
-## About the card files
+```bash
+MASTER_ADMIN_PASSWORD=ci-admin PORTAL_SSO_SECRET=ci-portal node .github/scripts/server.mjs 8787 &
+node .github/scripts/smoke.cjs http://localhost:8787/ && node .github/scripts/fit.cjs http://localhost:8787/ && node .github/scripts/desk.cjs http://localhost:8787/
+```
 
-The cards are Design canvas artboards (`.dc.html`), each 1280×720. They render in the Claude Design canvas, which supplies `support.js` and the template runtime. Opened directly in a browser, they show unrendered `{{ }}` placeholders.
+## Deploy (Cloudflare Workers)
 
-Live canvas: https://claude.ai/artifact/NUFX9RnDKNCEaLdxJRZH1L (private until shared from its Share menu).
+1. Cloudflare → Workers & Pages → Create → import this repository (root directory: the repository root). The Worker is `closingspecialisttraining`, so the program is at `https://closingspecialisttraining.legalsupporthelp.workers.dev`.
+2. KV: the same `LSH_KV` namespace as the other programs (already in `wrangler.json`); every key is under `cs:`.
+3. Secrets (Settings → Variables and Secrets): `MASTER_ADMIN_PASSWORD` and `PORTAL_SSO_SECRET`, the same values as the Portal's.
+4. `/version` shows the deployed build and whether both secrets are set.
 
-To change a card, edit it on the canvas, then copy the updated file back here. You can also edit the file here and republish it to the canvas.
+`.assetsignore` keeps `worker.js`, `wrangler.json`, the Markdown files, `.github/`, `plan/` and `cards/build_pages.py` out of the published site.
+
+### On the Training Portal
+
+The Training-Portal repo connects the **💰 SETTLEMENTS CLOSING** tile to this Worker: `functions/_programs.js` (`{ topic: 'SETTLEMENTS CLOSING', id: 'cs', prefix: 'cs:' }`), `functions/api/launch.js` (its address), `functions/api/program-progress.js` and `functions/_attendance.js`.
+
+## 🗂 The Lesson Cards
+
+`cards/` holds the five day cards and the Classroom Discussion template, in the Foundational Training Card format (1280×720 Design-canvas artboards, `.dc.html`). Live canvas: https://claude.ai/artifact/NUFX9RnDKNCEaLdxJRZH1L (private until shared). The `.dc.html` files render only in the canvas, so `cards/build_pages.py` turns them into plain pages in `cards/pages/`, which `cards/index.html` embeds. After copying an updated card into `cards/`:
+
+```bash
+python3 cards/build_pages.py
+```
 
 ## Open items
 
-- Links for the LV Tutorial Video, the Day 18 handouts (Required Documents, Settlement Resistance, Settlement Release, Net Sheet, Closing Statement) and the ERISA lecture.
+- Standalone Lien Verification and Health Subro decks: the `LienVerificationTraining` and `HealthSubroTraining` repos are empty, so Days 1–2 use the Lien Negotiator and Foundational Training material. Add a dedicated deck with Admin → Course links or in `js/cs-course.js`.
 - Named trainer and sign-off owner for the course.
-- Any standalone Lien Nego, Lien Verif or Health Subro decks or SOPs, if they exist, to slot into Days 1–3.

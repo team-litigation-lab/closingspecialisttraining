@@ -5,15 +5,15 @@ The .dc.html files need the canvas runtime (support.js, {{ }} holes, <sc-if>).
 This script fills each {{ hole }} with the card's data-props default, drops the
 runtime wrappers, and writes a plain page that index.html can embed.
 
-Run after copying updated cards from the canvas:  python3 scripts/build_pages.py
+Run after copying updated cards from the canvas:  python3 cards/build_pages.py
 """
 import html
 import json
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-CARDS = ROOT / "cards"
+ROOT = Path(__file__).resolve().parent
+CARDS = ROOT
 PAGES = ROOT / "pages"
 
 PAGE = """<!doctype html>
