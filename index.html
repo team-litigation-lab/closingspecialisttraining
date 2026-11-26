@@ -467,7 +467,63 @@ body::before{opacity:.40;}
   main.main-player .obj-list li,main.main-player .outline{font-size:14.5px;}
   main.main-player ~ .footer-note{padding:6px 24px 10px;}
 }
+/* ---------- phones ----------
+   The safety net that keeps every view usable on a phone, as in the Training Portal. The rules
+   above already lay each view out for a narrow screen; these only catch what they miss, so the
+   general ones are wrapped in :where() (no specificity) and any rule above still wins.
+     - the brand name can shrink (and end in "…") instead of running off the right edge;
+     - the Day cards fill the width of a phone rather than stopping at 300px;
+     - pictures, frames and long unbroken words (an address, a claim number) stay inside the screen;
+     - a table wider than the screen (the Net Sheet's) scrolls sideways in its own box: the script
+       below wraps each one that has no scrolling box of its own in a .pn-scroll div. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+.pn-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+@media(max-width:760px){
+  .brand-text{min-width:0;}
+  :where(body){overflow-wrap:break-word;}
+  :where(img,video,iframe,embed,object){max-width:100%;}
+  :where(img,video){height:auto;}
+  :where(pre){white-space:pre-wrap;}
+  :where(input,select,textarea){max-width:100%;}
+}
+@media(max-width:640px){.module-grid{grid-template-columns:minmax(0,1fr);}}
+@media print{.pn-scroll{overflow:visible;}}
 </style>
+<script>
+// Phones: a table wider than the screen scrolls sideways inside its own box instead of pushing the
+// page off the right edge. Only tables that overflow, with no scrolling box around them already, are
+// wrapped (in a .pn-scroll div); tables drawn later (the Lien Desk, a day's Net Sheet) are caught as they appear.
+(function(){
+  var NARROW = window.matchMedia("(max-width: 760px)");
+  function scrolls(el){
+    for(var a = el.parentElement; a && a !== document.body; a = a.parentElement){
+      var o = getComputedStyle(a).overflowX;
+      if(o === "auto" || o === "scroll" || o === "hidden" || o === "clip") return true;
+    }
+    return false;
+  }
+  function fit(){
+    if(!NARROW.matches) return;
+    document.querySelectorAll("table:not([data-pn-fit])").forEach(function(t){
+      var p = t.parentElement;
+      if(!p || !t.offsetWidth) return;
+      t.setAttribute("data-pn-fit", "");
+      if(t.offsetWidth <= p.clientWidth + 1 || scrolls(t)) return;
+      var box = document.createElement("div");
+      box.className = "pn-scroll";
+      p.insertBefore(box, t); box.appendChild(t);
+    });
+  }
+  var queued = false;
+  function soon(){ if(!queued){ queued = true; requestAnimationFrame(function(){ queued = false; fit(); }); } }
+  function start(){
+    fit();
+    new MutationObserver(soon).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:["class","style","hidden"]});
+    window.addEventListener("resize", soon);
+  }
+  if(document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+</script>
 <script src="/js/portal-gate.js?v=2026.10.23-dashboard"></script>
 <script src="/js/cs-course.js?v=2026.11.11"></script>
 <script src="/js/ln-desk-cases.js?v=2026.11.12"></script>
