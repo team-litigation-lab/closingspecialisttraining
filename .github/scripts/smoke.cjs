@@ -105,6 +105,7 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
       }
       await p.click('.next-btn');
       await p.waitForSelector('.stage-done');
+      assert.doesNotMatch(await p.textContent('.stage-banner'), /&amp;|&lt;|&gt;|&#39;|&quot;/, `day ${day}: the wrap-up banner shows its title once escaped`);
       // Days 3 and 5 have a Case Activity: clicking past it doesn't finish the case, so the day isn't complete yet
       // (.github/scripts/desk.cjs plays the case itself). Days 1, 2 and 4 complete on their steps alone.
       const hasLab = day === 3 || day === 5;
