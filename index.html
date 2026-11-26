@@ -561,9 +561,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 })();
 </script>
 <script src="/js/portal-gate.js?v=2026.10.23-dashboard"></script>
-<script src="/js/cs-decks.js?v=2026.11.26"></script>
-<script src="/js/cs-practice.js?v=2026.11.26"></script>
-<script src="/js/cs-course.js?v=2026.11.26"></script>
+<script src="/js/cs-decks.js?v=2026.11.26b"></script>
+<script src="/js/cs-practice.js?v=2026.11.26b"></script>
+<script src="/js/cs-course.js?v=2026.11.26b"></script>
 <script src="/js/ln-desk-cases.js?v=2026.11.12"></script>
 <style>html.lsh-booting #app{visibility:hidden;}</style>
 <script>document.documentElement.classList.add("lsh-booting");setTimeout(function(){document.documentElement.classList.remove("lsh-booting");},4000);</script>
@@ -971,7 +971,7 @@ function moduleBody(m){
         <button class="slide-nav prev" id="sl-prev-${m.id}" type="button" onclick="slideGo('${m.id}', -1)" aria-label="Previous slide"${i === 0 ? " disabled" : ""}>‹</button>
         <button class="slide-nav next" id="sl-next-${m.id}" type="button" onclick="slideGo('${m.id}', 1)" aria-label="Next slide"${i === deck.slides.length - 1 ? " disabled" : ""}>›</button></div></div>
       <div class="frame-actions"><span id="sl-cap-${m.id}" aria-live="polite">${slideCaption(deck, i)}</span>
-        <span class="frame-btns"><button class="btn btn-sm btn-ghost" type="button" onclick="slideText('${m.id}')">📝 Slide text</button><button class="btn btn-sm btn-ghost" type="button" onclick="frameFull('${fid}')">⛶ Full screen</button></span></div>`;
+        <span class="frame-btns"><a class="btn btn-sm btn-ghost" id="sl-ho-${m.id}" href="${esc(sl.handout || "#")}" target="_blank" rel="noopener" title="${esc(sl.from || "")}"${sl.handout ? "" : " hidden"}>📄 Full deck</a><button class="btn btn-sm btn-ghost" type="button" onclick="slideText('${m.id}')">📝 Slide text</button><button class="btn btn-sm btn-ghost" type="button" onclick="frameFull('${fid}')">⛶ Full screen</button></span></div>`;
   }
   if(m.kind === "deck" || m.kind === "video"){
     const link = linkOf(m), src = lnEmbed.embed(m.kind, link), page = lnEmbed.page(m.kind, link);
@@ -1086,6 +1086,7 @@ function slideGo(id, delta){
   const img = document.getElementById("sl-img-" + id), sl = deck.slides[j];
   if(img){ img.src = sl.img; img.alt = sl.title; }
   const cap = document.getElementById("sl-cap-" + id); if(cap) cap.innerHTML = slideCaption(deck, j);
+  const ho = document.getElementById("sl-ho-" + id); if(ho){ ho.href = sl.handout || "#"; ho.title = sl.from || ""; ho.hidden = !sl.handout; }
   const p = document.getElementById("sl-prev-" + id), n = document.getElementById("sl-next-" + id);
   if(p) p.disabled = j === 0; if(n) n.disabled = j === deck.slides.length - 1;
   if(deck.slides[j + 1]) (new Image()).src = deck.slides[j + 1].img;
@@ -1094,7 +1095,7 @@ function slideGo(id, delta){
 function slideText(id){
   const m = moduleById(id), deck = m && deckOf(m); if(!deck) return;
   const sl = deck.slides[slideAt(m)];
-  overlay(`<div class="mh-day">📝 Slide ${sl.n} of ${deck.slides.length}${sl.section ? " · " + esc(sl.section) : ""}</div><div class="mh-title">${esc(sl.title)}</div>`, sl.text.length ? `<ul class="slide-text">${sl.text.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : `<p>This slide is a picture with no text of its own.</p>`);
+  overlay(`<div class="mh-day">📝 Slide ${sl.n} of ${deck.slides.length}${sl.section ? " · " + esc(sl.section) : ""}</div><div class="mh-title">${esc(sl.title)}</div>`, (sl.text.length ? `<ul class="slide-text">${sl.text.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : `<p>This slide is a picture with no text of its own.</p>`) + (sl.from ? `<p style="margin-top:10px;font-size:13px">From <b>${esc(sl.from)}</b>${sl.handout ? ` · <a href="${esc(sl.handout)}" target="_blank" rel="noopener">open the full deck ↗</a>` : ""}</p>` : ""));
 }
 function curSlidesModule(){ const d = dayByNum(state.dayNum), s = d && stepsOf(d)[state.step || 0]; return s && s.type === "module" && s.module.kind === "slides" ? s.module : null; }
 

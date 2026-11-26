@@ -60,12 +60,10 @@ window.LN_COURSE = {
         "Complete the recorded LV demo in 45 minutes or less"
       ],
       topics: [
-        { h: "What Are Liens?", slides: "2–3" },
-        { h: "Possible Lien Holders", slides: "4" },
-        { h: "How to Identify Liens: Health Insurance, Medicare, Medicaid & VA", slides: "5–7" },
-        { h: "How to Identify Liens: Workers' Compensation & Child Support", slides: "8–9" },
-        { h: "How to Identify Liens: Funding Companies & Prior Attorneys", slides: "10–12" },
-        { h: "Subrogation and Reduction", slides: "18–19" },
+        { h: "What Liens Are and Who Holds Them", slides: "1–6" },
+        { h: "Lien Negotiation, Subrogation and Reduction", slides: "7–9" },
+        { h: "The Eight Steps: Third-Party Payors to Close-Out", slides: "10–15" },
+        { h: "Medical Bill Reductions", slides: "16–17" },
         { h: "Tutorial Video: Lien Balance Verification Request" },
         { h: "LV Guide: Naming Convention, Notes & Tasks Templates, Subject Line" },
         { h: "Recorded Demo: Sending a Lien Balance Verification Request" }
@@ -79,7 +77,8 @@ window.LN_COURSE = {
         ]
       },
       modules: [
-        { id: "d1-deck", kind: "slides", deck: "liens", title: "Liens, Lien Holders & Reductions", slides: 34 },
+        { id: "d1-deck", kind: "slides", deck: "liens-key", title: "Liens, Lien Holders & Reductions", slides: 17,
+          note: "The key slides. The full deck is in this day's handouts." },
         { id: "d1-video", kind: "video", title: "Liens, Lien Holders & Reductions",
           link: "https://drive.google.com/file/d/1rmdqifC5m_3c9FYDZkrzsUampVKmUMaY/view" },
         { id: "d1-lv-tutorial", kind: "video", title: "Tutorial Video: Lien Balance Verification Request", label: "LV Tutorial",
@@ -109,7 +108,12 @@ window.LN_COURSE = {
           note: "Practice the LV request before your recorded demo: the file name, the subject line and the Notes and Tasks entries, checked as you go." },
         { id: "d1-lv-demo", kind: "video", title: "Recorded Demo: Sending a Lien Balance Verification Request", label: "LV Recorded Demo",
           note: "Watch this while you wait for your turn to perform your own LV demo.",
-          link: "https://drive.google.com/file/d/1Q55zhsC-Oi2A1kQSo-CoBr3C7DsFmFmv/view" }
+          link: "https://drive.google.com/file/d/1Q55zhsC-Oi2A1kQSo-CoBr3C7DsFmFmv/view" },
+        { id: "d1-handouts", kind: "files", title: "Handouts", label: "Handouts",
+          note: "The full deck, to keep and read after the session.",
+          items: [
+            { title: "Liens, Lien Holders & Reductions (full deck)", link: "/handouts/liens-lien-holders-reductions.pdf" }
+          ] }
       ]
     },
     {
@@ -128,20 +132,20 @@ window.LN_COURSE = {
         "Tell a self-funded ERISA plan from a fully insured one, and work Medicare, Medicaid, VA and TRICARE liens step by step"
       ],
       topics: [
-        { h: "Fundamentals: the Notice of Lien", slides: "HI 7–9" },
-        { h: "The HI Subro Workflow & the Subro Checklist", slides: "HI 4–6" },
-        { h: "Steps 1–4: Intake, Transport, the Health Insurance Information and the CMS", slides: "HI 10–16" },
-        { h: "Steps 5–6: the Letter of Subrogation with a Signed HIPAA, Sent with the HI Card", slides: "HI 17–24" },
-        { h: "Step 7: Confirm Receipt & the Lien Protection Letter", slides: "HI 25–27" },
-        { h: "Step 8: Review the Subro Lien (Abundance Letter, Removal Request)", slides: "HI 28–33" },
-        { h: "Step 9: the Final Lien, the Updated Ledger and the Cost-Benefit Analysis", slides: "HI 34–46" },
-        { h: "The Subrogation Lien Ledger", slides: "HI 47–49" },
-        { h: "ERISA Liens: Basics, Verification and Negotiation", slides: "ERISA 1–39" },
-        { h: "Medicare, Medicaid, VA & TRICARE Lien Workflows", slides: "ERISA 57–72" },
+        { h: "What Health Insurance Subrogation Is", slides: "Essentials 1–6" },
+        { h: "Types of Health Insurance", slides: "Essentials 7–10" },
+        { h: "Initiating Subrogation", slides: "Essentials 11–14" },
+        { h: "LOR, HIPAA & Critical Details", slides: "Essentials 15–18" },
+        { h: "The HI Subro Workflow: Notice of Lien to the Final Lien and the Ledger", slides: "Essentials 19–28" },
+        { h: "Medicare & Medicaid", slides: "Essentials 29–36" },
+        { h: "Reductions, PIP & UM/UIM", slides: "Essentials 37–43" },
+        { h: "ERISA Liens: Basics, Verification and Negotiation", slides: "ERISA 1–13" },
+        { h: "Government Plans: Medicare, Medicaid & the VA", slides: "ERISA 14–18" },
         { h: "Health Plan Guide: Whose Law Governs the Reduction" }
       ],
       modules: [
-        { id: "d2-hi-deck", kind: "slides", deck: "hi-subro", title: "Health Insurance Subrogation: the Workflow", slides: 51 },
+        { id: "d2-hs-deck", kind: "slides", deck: "hs-essentials", title: "Health Subrogation Essentials", slides: 43,
+          note: "The key slides of the five-day Health Insurance Subrogation Training. Each full deck is in this day's handouts." },
         { id: "d2-hi-guide", kind: "guide", title: "HI Subro Guide", label: "HI Subro Guide",
           sections: [
             { h: "The Notice of Lien", p: "A health plan's notice that it paid accident-related claims and expects to be repaid from the settlement. It is a lien on the settlement: the plan waits for the firm to reimburse it when the case resolves.",
@@ -164,7 +168,8 @@ window.LN_COURSE = {
               ["Before disbursing", "Never issue settlement proceeds without the final payoff letter"]
             ] }
           ] },
-        { id: "d2-deck", kind: "slides", deck: "health-subro", title: "Health Subrogation: ERISA & Government Plan Liens", slides: 72 },
+        { id: "d2-deck", kind: "slides", deck: "erisa-key", title: "ERISA & Government Plan Liens", slides: 18,
+          note: "The key slides. The full deck is in this day's handouts." },
         { id: "d2-video", kind: "video", title: "Health Subrogation: ERISA & Government Plan Liens",
           link: "https://drive.google.com/file/d/1sUjQCpEqkrvf802Ck23aajx4Z2ox8zgE/view" },
         { id: "d2-plan-guide", kind: "guide", title: "Health Plan Guide", label: "Health Plan Guide",
@@ -181,7 +186,18 @@ window.LN_COURSE = {
             ] }
           ] },
         { id: "d2-practice", kind: "practice", sim: "plans", title: "Simulation: Health Plan Triage", label: "Simulation",
-          note: "Sort real-looking EOBs and lien letters by plan type and the rules that govern them, then audit a plan's itemization." }
+          note: "Sort real-looking EOBs and lien letters by plan type and the rules that govern them, then audit a plan's itemization." },
+        { id: "d2-handouts", kind: "files", title: "Handouts", label: "Handouts",
+          note: "The full decks, to keep and read after the session.",
+          items: [
+            { title: "Health Insurance Subrogation Training · Day 1", link: "/handouts/health-subrogation-day-1.pdf" },
+            { title: "Health Insurance Subrogation Training · Day 2", link: "/handouts/health-subrogation-day-2.pdf" },
+            { title: "Health Insurance Subrogation Training · Day 3", link: "/handouts/health-subrogation-day-3.pdf" },
+            { title: "Health Insurance Subrogation Training · Day 4", link: "/handouts/health-subrogation-day-4.pdf" },
+            { title: "Health Insurance Subrogation Training · Day 5", link: "/handouts/health-subrogation-day-5.pdf" },
+            { title: "ERISA & Government Plan Liens (full deck)", link: "/handouts/erisa-government-plan-liens.pdf" },
+            { title: "Sample: Notice of Statutory Subrogation Lien", link: "/decks/docs/notice-of-statutory-subrogation-lien.pdf" }
+          ] }
       ]
     },
     {

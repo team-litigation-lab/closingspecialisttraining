@@ -31,16 +31,19 @@ The same screens as Lien Negotiator: **Day cards** on the dashboard → the day'
 | `cards/` | The **Closing Specialist Lesson Cards** in the Foundational Training Card format, and `cards/index.html`, which shows them all (served at `/cards/`). |
 | `plan/closing-specialist-training-plan.md` | The 5-day plan: schedule, sources, graded items and sign-off. |
 
-## 📚 The lesson decks (kept on this site, not in Canva)
+## 📚 The lesson decks and the handouts
 
-The Day 1 and Day 2 decks are this site's own, in the CM course's format: each slide is an image in `decks/<deck>/NN.webp` with its text in `decks/<deck>/text.json`, and `decks/build_decks.py` builds `js/cs-decks.js` (each slide's title, section and text). A `"slides"` module (`deck: "<id>"`) shows the deck with ‹ › (and the arrow keys), the slide's section, **📝 Slide text** and **⛶ Full screen**. Nothing loads from Canva, so trainees need no Canva access.
+Each lesson deck holds **only the most important slides**; the full decks are **PDF handouts** (`handouts/`), in each day's 📄 Handouts step. Every slide says where it comes from, and **📄 Full deck** opens that handout.
 
-| Deck | Slides | Day |
-|---|---|---|
-| `liens` | 34 | Day 1 · Liens, Lien Holders & Reductions |
-| `health-subro` | 72 | Day 2 · ERISA & Government Plan Liens |
+| Lesson deck | Slides | Day | Drawn from (full decks in `handouts/`) |
+|---|---|---|---|
+| `liens-key` | 17 | Day 1 · Liens, Lien Holders & Reductions | `liens-lien-holders-reductions.pdf` (34 slides) |
+| `hs-essentials` | 43 | Day 2 · Health Subrogation Essentials | `health-subrogation-day-1.pdf` … `day-5.pdf` (49, 55, 51, 61, 59 slides) |
+| `erisa-key` | 18 | Day 2 · ERISA & Government Plan Liens | `erisa-government-plan-liens.pdf` (72 slides) |
 
-To change a deck: replace its slide images and `text.json`, adjust its sections in `decks/build_decks.py`, then `python3 decks/build_decks.py`.
+Health Subrogation Essentials runs in seven sections: what health insurance subrogation is; types of health insurance; initiating subrogation; LOR, HIPAA & critical details; the HI Subro workflow (Notice of Lien to the final lien and the ledger); Medicare & Medicaid; reductions, PIP & UM/UIM. The sample **Notice of Statutory Subrogation Lien** (`decks/docs/`) is in the HI Subro Guide, the handouts and the Day 2 simulation.
+
+A deck is a folder: `decks/<deck>/NN.webp` (1280×720), `text.json` (each slide's text) and `deck.json` (title, sections, each slide's source deck and slide number, its own title where needed, and the handouts). `decks/build_decks.py` builds `js/cs-decks.js` from them; a `"slides"` module (`deck: "<id>"`) shows the deck with ‹ › and the arrow keys, the section, **📄 Full deck**, **📝 Slide text** and **⛶ Full screen**. Nothing loads from Canva. The checks confirm every slide image and handout exists.
 
 ## 🎯 Practice sessions and simulations
 

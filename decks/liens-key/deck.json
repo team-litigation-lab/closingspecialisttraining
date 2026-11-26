@@ -1,0 +1,123 @@
+{
+ "title": "Liens, Lien Holders & Reductions: Key Slides",
+ "sections": [
+  [
+   1,
+   6,
+   "What Liens Are and Who Holds Them"
+  ],
+  [
+   7,
+   9,
+   "Lien Negotiation, Subrogation and Reduction"
+  ],
+  [
+   10,
+   15,
+   "The Eight Steps: Third-Party Payors to Close-Out"
+  ],
+  [
+   16,
+   17,
+   "Medical Bill Reductions"
+  ]
+ ],
+ "sources": [
+  {
+   "src": "liens",
+   "n": 3
+  },
+  {
+   "src": "liens",
+   "n": 4
+  },
+  {
+   "src": "liens",
+   "n": 5
+  },
+  {
+   "src": "liens",
+   "n": 6
+  },
+  {
+   "src": "liens",
+   "n": 7
+  },
+  {
+   "src": "liens",
+   "n": 10
+  },
+  {
+   "src": "liens",
+   "n": 13
+  },
+  {
+   "src": "liens",
+   "n": 18
+  },
+  {
+   "src": "liens",
+   "n": 19
+  },
+  {
+   "src": "liens",
+   "n": 20
+  },
+  {
+   "src": "liens",
+   "n": 21
+  },
+  {
+   "src": "liens",
+   "n": 22
+  },
+  {
+   "src": "liens",
+   "n": 24
+  },
+  {
+   "src": "liens",
+   "n": 25
+  },
+  {
+   "src": "liens",
+   "n": 26
+  },
+  {
+   "src": "liens",
+   "n": 28
+  },
+  {
+   "src": "liens",
+   "n": 32
+  }
+ ],
+ "titles": [
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null
+ ],
+ "handouts": {
+  "hs1": "/handouts/health-subrogation-day-1.pdf",
+  "hs2": "/handouts/health-subrogation-day-2.pdf",
+  "hs3": "/handouts/health-subrogation-day-3.pdf",
+  "hs4": "/handouts/health-subrogation-day-4.pdf",
+  "hs5": "/handouts/health-subrogation-day-5.pdf",
+  "liens": "/handouts/liens-lien-holders-reductions.pdf",
+  "erisa": "/handouts/erisa-government-plan-liens.pdf"
+ }
+}

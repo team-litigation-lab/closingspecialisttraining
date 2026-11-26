@@ -78,9 +78,16 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
           await p.click('.slide-nav.prev');
         }
         if (await p.locator('.doc-frame').count()) {
-          assert.match(await p.getAttribute('.doc-frame iframe', 'src'), VIDEO, what);
-          await p.click('.doc-tabs button:nth-child(2)');
-          assert.match(await p.getAttribute('.doc-tabs button.on', 'aria-selected'), /true/);
+          // a Drive file, or a handout PDF kept on this site (which must load)
+          const src = await p.getAttribute('.doc-frame iframe', 'src');
+          if (/^\/handouts\/|^\/decks\/docs\//.test(src)) {
+            const r = await p.request.get(new URL(src, BASE).href);
+            assert.equal(r.status(), 200, what + ': the handout loads'); assert.match(r.headers()['content-type'] || '', /pdf/, what + ': the handout is a PDF');
+          } else assert.match(src, VIDEO, what);
+          if (await p.locator('.doc-tabs button').count() > 1) {
+            await p.click('.doc-tabs button:nth-child(2)');
+            assert.match(await p.getAttribute('.doc-tabs button.on', 'aria-selected'), /true/);
+          }
         }
         if (await p.locator('.tool-card').count()) assert.ok((await p.locator('.tool-card').count()) >= 6, what + ': Know Your Tools');
         if (await p.locator('.ns-embed').count()) assert.equal(await p.locator('.ns-embed .ld-sheet').count(), 1, what + ': the embedded Net Sheet');

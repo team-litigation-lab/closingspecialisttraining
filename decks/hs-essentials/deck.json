@@ -1,0 +1,268 @@
+{
+ "title": "Health Subrogation Essentials",
+ "sections": [
+  [
+   1,
+   6,
+   "What Health Insurance Subrogation Is"
+  ],
+  [
+   7,
+   10,
+   "Types of Health Insurance"
+  ],
+  [
+   11,
+   14,
+   "Initiating Subrogation"
+  ],
+  [
+   15,
+   18,
+   "LOR, HIPAA & Critical Details"
+  ],
+  [
+   19,
+   28,
+   "The HI Subro Workflow"
+  ],
+  [
+   29,
+   36,
+   "Medicare & Medicaid"
+  ],
+  [
+   37,
+   43,
+   "Reductions, PIP & UM/UIM"
+  ]
+ ],
+ "sources": [
+  {
+   "src": "hs1",
+   "n": 6
+  },
+  {
+   "src": "hs1",
+   "n": 7
+  },
+  {
+   "src": "hs1",
+   "n": 8
+  },
+  {
+   "src": "hs2",
+   "n": 13
+  },
+  {
+   "src": "hs2",
+   "n": 45
+  },
+  {
+   "src": "hs2",
+   "n": 53
+  },
+  {
+   "src": "hs2",
+   "n": 15
+  },
+  {
+   "src": "hs2",
+   "n": 17
+  },
+  {
+   "src": "hs5",
+   "n": 9
+  },
+  {
+   "src": "hs5",
+   "n": 16
+  },
+  {
+   "src": "hs1",
+   "n": 10
+  },
+  {
+   "src": "hs1",
+   "n": 14
+  },
+  {
+   "src": "hs1",
+   "n": 17
+  },
+  {
+   "src": "hs1",
+   "n": 25
+  },
+  {
+   "src": "hs1",
+   "n": 26
+  },
+  {
+   "src": "hs1",
+   "n": 27
+  },
+  {
+   "src": "hs1",
+   "n": 30
+  },
+  {
+   "src": "hs1",
+   "n": 32
+  },
+  {
+   "src": "hs3",
+   "n": 4
+  },
+  {
+   "src": "hs3",
+   "n": 5
+  },
+  {
+   "src": "hs3",
+   "n": 7
+  },
+  {
+   "src": "hs3",
+   "n": 25
+  },
+  {
+   "src": "hs3",
+   "n": 26
+  },
+  {
+   "src": "hs3",
+   "n": 29
+  },
+  {
+   "src": "hs3",
+   "n": 31
+  },
+  {
+   "src": "hs3",
+   "n": 35
+  },
+  {
+   "src": "hs3",
+   "n": 42
+  },
+  {
+   "src": "hs3",
+   "n": 48
+  },
+  {
+   "src": "hs4",
+   "n": 12
+  },
+  {
+   "src": "hs4",
+   "n": 15
+  },
+  {
+   "src": "hs4",
+   "n": 17
+  },
+  {
+   "src": "hs4",
+   "n": 20
+  },
+  {
+   "src": "hs4",
+   "n": 31
+  },
+  {
+   "src": "hs4",
+   "n": 32
+  },
+  {
+   "src": "hs4",
+   "n": 50
+  },
+  {
+   "src": "hs4",
+   "n": 54
+  },
+  {
+   "src": "hs5",
+   "n": 29
+  },
+  {
+   "src": "hs5",
+   "n": 31
+  },
+  {
+   "src": "hs5",
+   "n": 34
+  },
+  {
+   "src": "hs5",
+   "n": 37
+  },
+  {
+   "src": "hs5",
+   "n": 42
+  },
+  {
+   "src": "hs5",
+   "n": 48
+  },
+  {
+   "src": "hs5",
+   "n": 50
+  }
+ ],
+ "titles": [
+  "What Health Insurance Subrogation Is",
+  "The Right to Recover from the At-Fault Party",
+  "Remember: Health Insurance Pays a Discounted Amount",
+  "The Workflow: Accident, Health Insurance, Subrogation",
+  "How Subrogation Companies Reclaim Expenses",
+  "Finding the Subrogation Company for a Plan",
+  "Employer-Sponsored Insurance",
+  "Government Programs: Medicare, Medicaid, CHIP",
+  "ERISA Plans",
+  "Personal Insurance: Often No Subrogation Claim",
+  "Identifying a Subrogation Opportunity",
+  "Providers Have a Limited Time to Submit Claims",
+  "The Key Objective: Every Hospital Bill to Health Insurance",
+  "Exemption: Medicare Clients",
+  "Send the LOR with a Signed HIPAA",
+  "Confirm the Subrogation Department Received the LOR",
+  "Never Share the Defendant's Auto Insurance Details",
+  "The Letter of Representation",
+  "The HI Subro Workflow",
+  "The Subro Checklist",
+  "The Notice of Lien",
+  "Step 7: Confirm Receipt in 15 to 30 Days",
+  "Step 7: The Lien Protection Letter",
+  "Step 8: The Abundance Letter",
+  "Step 8: The Removal Request",
+  "Step 9: Request the Final Lien",
+  "Cost-Benefit Analysis: Pick Your Battles",
+  "The Subrogation Lien Ledger",
+  "Opening Medicare Subrogation",
+  "Medicare's Conditional Payment Letter",
+  "The Medicare Secondary Payer Statute",
+  "Treble Damages: Why Medicare Lien Letters Matter",
+  "Medicare's Final Demand Amount",
+  "Medicare's Fixed 25% Option",
+  "Medicaid: an Example Process",
+  "Medicaid vs. Medicare",
+  "Requesting a Reduction: Identify the Lien Holder",
+  "Requesting a Reduction: Prepare the Request",
+  "Reduction Outcomes: Approved, Rejected, Counter Offer",
+  "UM/UIM Subrogation",
+  "PIP and Health Insurance: Coordination of Benefits",
+  "Subrogation Involving PIP",
+  "Summary: Paying Off Subrogation Liens"
+ ],
+ "handouts": {
+  "hs1": "/handouts/health-subrogation-day-1.pdf",
+  "hs2": "/handouts/health-subrogation-day-2.pdf",
+  "hs3": "/handouts/health-subrogation-day-3.pdf",
+  "hs4": "/handouts/health-subrogation-day-4.pdf",
+  "hs5": "/handouts/health-subrogation-day-5.pdf",
+  "liens": "/handouts/liens-lien-holders-reductions.pdf",
+  "erisa": "/handouts/erisa-government-plan-liens.pdf"
+ }
+}
