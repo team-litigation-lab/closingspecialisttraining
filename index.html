@@ -564,14 +564,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 </script>
 <link rel="stylesheet" href="/css/ln-deck.css?v=2026.11.26">
 <link rel="stylesheet" href="/css/cs-elite.css?v=2026.11.27a">
-<link rel="stylesheet" href="/css/cs-dash.css?v=2026.11.27h">
-<link rel="stylesheet" href="/css/cs-player.css?v=2026.11.27h">
+<link rel="stylesheet" href="/css/cs-dash.css?v=2026.11.27i">
+<link rel="stylesheet" href="/css/cs-player.css?v=2026.11.27i">
 <script src="/js/portal-gate.js?v=2026.10.23-dashboard"></script>
-<script src="/js/cs-decks.js?v=2026.11.27g"></script>
+<script src="/js/cs-decks.js?v=2026.11.27j"></script>
 <script src="/js/cs-practice.js?v=2026.11.27a"></script>
 <script src="/js/cs-presenter.js?v=2026.11.27h"></script>
 <script src="/js/cs-scorecard.js?v=2026.11.27h"></script>
-<script src="/js/cs-course.js?v=2026.11.27a"></script>
+<script src="/js/cs-course.js?v=2026.11.27i"></script>
 <script src="/js/ln-desk-cases.js?v=2026.11.12"></script>
 <style>html.lsh-booting #app{visibility:hidden;}</style>
 <script>document.documentElement.classList.add("lsh-booting");setTimeout(function(){document.documentElement.classList.remove("lsh-booting");},4000);</script>
@@ -586,7 +586,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
    repo) expects of an engine: state, render(), goto(), authStatus(), logout(), setAdminToken(),
    setTraineeToken(), submitLogin() and resumeWhereLeftOff().
    ============================================================ */
-const APP_BUILD = "2026.11.27-10";
+const APP_BUILD = "2026.11.27-12";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/logo.svg";
 const COURSE = window.LN_COURSE;
@@ -725,7 +725,13 @@ const slidesOf = (t) => t.slides ? ` <span>slides ${esc(t.slides)}</span>` : "";
 // A day's steps, as the CM course plays a day: the Training Agenda, each module, then Day complete.
 function stepsOf(d){
   return [{ type: "agenda", title: "Training Agenda" }]
-    .concat(d.modules.map((m, j) => ({ type: "module", module: Object.assign({ day: d.day }, m), n: j + 1, title: `Module ${j + 1} · ${modLabel(m)}` })))
+    .concat(d.modules.flatMap((m, j) => {
+      const mm = Object.assign({ day: d.day }, m), deck = m.kind === "slides" ? deckOf(m) : null;
+      // a lesson deck is embedded one slide per step: Next moves slide by slide, and Step n of N counts every slide
+      if(deck) return deck.slides.map((sl, k) => ({ type: "module", module: mm, n: j + 1, slide: k, last: k === deck.slides.length - 1,
+        title: `Module ${j + 1} · Slide ${k + 1} of ${deck.slides.length} · ${sl.title}` }));
+      return [{ type: "module", module: mm, n: j + 1, title: `Module ${j + 1} · ${modLabel(m)}` }];
+    }))
     .concat([{ type: "done", title: "Day Complete" }]);
 }
 function dayProg(d, rec){ const dp = ((rec || state.trainee) || {}).dayProgress || {}; return dp[d.day] || dp[String(d.day)] || {}; }
@@ -739,7 +745,7 @@ function recordStep(d, from, to){
   if(state.isAdmin || !state.trainee) return;
   const steps = stepsOf(d), dp = state.trainee.dayProgress;
   const p = Object.assign({}, dp[d.day] || {}); p.modules = Object.assign({}, p.modules || {});
-  if(to > from && steps[from] && steps[from].type === "module"){ const m = steps[from].module; if((m.kind !== "lab" || LNDesk.stageDone(m.stage)) && (m.kind !== "netsheet" || LNDesk.sheetOk(m.stage))) p.modules[m.id] = true; }
+  if(to > from && steps[from] && steps[from].type === "module" && (steps[from].slide == null || steps[from].last)){ const m = steps[from].module; if((m.kind !== "lab" || LNDesk.stageDone(m.stage)) && (m.kind !== "netsheet" || LNDesk.sheetOk(m.stage))) p.modules[m.id] = true; }
   p.step = to;
   const was = !!p.done;
   if(steps[to] && steps[to].type === "done" && d.modules.every((m) => p.modules[m.id])) p.done = true;
@@ -754,7 +760,6 @@ function topbar(){
   const nav = [];
   if(state.isAdmin || state.traineeId){
     nav.push(`<button class="${state.view === "dashboard" ? "active" : ""}" onclick="goto('dashboard')">Dashboard</button>`);
-    COURSE.days.forEach((d) => nav.push(`<button class="${(state.view === "day" || state.view === "player") && state.dayNum === d.day ? "active" : ""}" onclick="goto('day',${d.day})">Day ${d.day}</button>`));
     nav.push(`<button class="${state.view === "desk" ? "active" : ""}" onclick="goto('desk')">🗂 Lien Desk</button>`);
     nav.push(state.isAdmin ? `<button onclick="CSScore.openAdmin()">🏅 Scorecards</button>` : `<button class="${state.view === "scorecard" ? "active" : ""}" onclick="goto('scorecard')">🏅 Scorecard</button>`);
     if(state.isAdmin) nav.push(`<button class="${state.view === "admin" ? "active" : ""}" onclick="goto('admin')">🛡 Admin</button>`);
@@ -939,7 +944,7 @@ function stepTo(i){
 function showSlideMap(){
   const d = dayByNum(state.dayNum);
   overlay(`<div class="mh-day">Day ${d.day} · Slide Map</div><div class="mh-title">${esc(d.title)}</div>`,
-    `<ol class="topic-list map-list">${stepsOf(d).map((s, i) => `<li><button class="${i === state.step ? "on" : ""}" onclick="closeOverlay();stepTo(${i})"><b>${esc(s.title)}</b>${s.type === "module" && !state.isAdmin && moduleDone(s.module) ? " <span>✓ done</span>" : ""}</button></li>`).join("")}</ol>`);
+    `<ol class="topic-list map-list">${stepsOf(d).map((s, i) => s.slide > 0 ? "" : `<li><button class="${i === state.step ? "on" : ""}" onclick="closeOverlay();stepTo(${i})"><b>${esc(s.slide === 0 ? `Module ${s.n} · ${modLabel(s.module)} · ${deckOf(s.module).slides.length} slides` : s.title)}</b>${s.type === "module" && !state.isAdmin && moduleDone(s.module) ? " <span>✓ done</span>" : ""}</button></li>`).join("")}</ol>`);
 }
 function frameFull(id){ const el = document.getElementById(id), req = el && (el.requestFullscreen || el.webkitRequestFullscreen); if(req) try{ const r = req.call(el); if(r && r.catch) r.catch(() => {}); }catch(e){} }
 function stageFullScreen(){ const el = document.querySelector(".stage"); if(el && el.requestFullscreen) el.requestFullscreen().catch(() => {}); }
@@ -960,7 +965,8 @@ function viewPlayer(){
       : d.modules.map((m, j) => `<span class="agenda-mod">${KIND[m.kind].icon} Module ${j + 1}: ${esc(modLabel(m))}${m.slides ? ` · ${m.slides} slides` : ""}</span>`).join("")}</div>`;
   } else if(s.type === "module"){
     const m = s.module;
-    head = m.title; banner = `Day ${d.day} · Module ${s.n} · ${m.group ? m.group : modLabel(m)}`; chip = m.kind === "video" && m.label ? `▶ ${m.label}` : KIND[m.kind].chip;
+    if(s.slide != null){ state.slideAt = state.slideAt || {}; state.slideAt[m.id] = s.slide; }
+    head = m.title; banner = `Day ${d.day} · Module ${s.n} · ${m.group ? m.group : modLabel(m)}${s.slide != null ? ` · Slide ${s.slide + 1} of ${deckOf(m).slides.length}` : ""}`; chip = m.kind === "video" && m.label ? `▶ ${m.label}` : KIND[m.kind].chip;
     body = moduleBody(m);
   } else {
     const all = d.modules.every((m) => moduleDone(Object.assign({ day: d.day }, m)));
@@ -1124,18 +1130,9 @@ function slideAt(m){ const d = deckOf(m), n = d ? d.slides.length : 1; state.sli
 function slideCaption(deck, i){ const sl = deck.slides[i]; return `📚 Slide ${i + 1} of ${deck.slides.length}${sl.section ? " · " + esc(sl.section) : ""}`; }
 // Moves the deck by one slide; false at either end (so the arrow keys move on to the next step).
 function slideGo(id, delta){
-  const m = moduleById(id), deck = m && deckOf(m); if(!deck) return false;
-  const i = slideAt(m), j = i + delta; if(j < 0 || j >= deck.slides.length) return false;
-  state.slideAt[id] = j;
-  const img = document.getElementById("sl-img-" + id), sl = deck.slides[j];
-  if(img){ img.src = sl.img; img.alt = sl.title; }
-  const cap = document.getElementById("sl-cap-" + id); if(cap) cap.innerHTML = slideCaption(deck, j);
-  const ho = document.getElementById("sl-ho-" + id); if(ho){ ho.href = sl.handout || "#"; ho.title = sl.from || ""; ho.hidden = !sl.handout; }
-  const p = document.getElementById("sl-prev-" + id), n = document.getElementById("sl-next-" + id);
-  if(p) p.disabled = j === 0; if(n) n.disabled = j === deck.slides.length - 1;
-  if(deck.slides[j + 1]) (new Image()).src = deck.slides[j + 1].img;
-  if(window.CSPresenter) CSPresenter.refresh();
-  return true;
+  const d = dayByNum(state.dayNum), steps = d ? stepsOf(d) : [], j = (state.step || 0) + delta, t = steps[j];
+  if(!t || t.type !== "module" || t.module.id !== id) return false;
+  stepTo(j); return true;
 }
 function slideText(id){
   const m = moduleById(id), deck = m && deckOf(m); if(!deck) return;

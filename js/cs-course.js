@@ -220,12 +220,15 @@ window.LN_COURSE = {
         "Give every reduction a reason and the math, in writing, and get a written payoff"
       ],
       topics: [
+        { h: "Reductions: Subrogation vs. Reduction, the Eight Steps and Medical Bill Reductions", slides: "1–18" },
         { h: "Know Your Tools: the Lien Desk, Case File, PIP Log, Net Sheet, Email and Drafts" },
         { h: "Your Case: the Release, the Initial Net Sheet and the Reduction Request" },
         { h: "The Initial Net Sheet" },
         { h: "Reduction & Disbursement Training" }
       ],
       modules: [
+        { id: "d3-deck", kind: "slides", deck: "reductions-key", title: "Reductions", slides: 18,
+          note: "The reduction lessons from the Lien Negotiator deck: when lien negotiation starts, subrogation vs. reduction, the eight steps from the third-party payors to close-out, and medical bill reductions." },
         { id: "d3-tools", kind: "tools", title: "Know Your Tools", label: "Know Your Tools",
           note: "Everything you use to work a settled case, before you start yours.",
           items: [
