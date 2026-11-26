@@ -567,6 +567,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/portal-gate.js?v=2026.10.23-dashboard"></script>
 <script src="/js/cs-decks.js?v=2026.11.26b"></script>
 <script src="/js/cs-practice.js?v=2026.11.26b"></script>
+<script src="/js/cs-scorecard.js?v=2026.11.26"></script>
 <script src="/js/cs-course.js?v=2026.11.26b"></script>
 <script src="/js/ln-desk-cases.js?v=2026.11.12"></script>
 <style>html.lsh-booting #app{visibility:hidden;}</style>
@@ -752,6 +753,7 @@ function topbar(){
     nav.push(`<button class="${state.view === "dashboard" ? "active" : ""}" onclick="goto('dashboard')">Dashboard</button>`);
     COURSE.days.forEach((d) => nav.push(`<button class="${(state.view === "day" || state.view === "player") && state.dayNum === d.day ? "active" : ""}" onclick="goto('day',${d.day})">Day ${d.day}</button>`));
     nav.push(`<button class="${state.view === "desk" ? "active" : ""}" onclick="goto('desk')">🗂 Lien Desk</button>`);
+    if(!state.isAdmin) nav.push(`<button class="${state.view === "scorecard" ? "active" : ""}" onclick="goto('scorecard')">🏅 Scorecard</button>`);
     if(state.isAdmin) nav.push(`<button class="${state.view === "admin" ? "active" : ""}" onclick="goto('admin')">🛡 Admin</button>`);
     nav.push(`<a class="nav-out" href="${PORTAL_HOME}">← 🎓 LSH Academy Index</a>`);
     nav.push(`<button onclick="logout()">Sign out</button>`);
@@ -1208,6 +1210,7 @@ function viewAdmin(){
       <p>Trainees are approved on the LSH Training Portal; removing access here stops them opening this course only.</p>
       <div class="table-wrap"><table class="admin-table"><thead><tr><th>Name</th><th>Batch</th>${COURSE.days.map((d) => `<th>Day ${d.day}</th>`).join("")}<th>Last active</th><th>Answers</th><th></th></tr></thead><tbody>${body}</tbody></table></div>
     </section>
+    ${CSScore.adminSection()}
     <section class="card sec">
       <h2>🗂 Lien Desk</h2>
       <p>Each trainee works one case on Days 2 and 3. Assign one, or leave it on "Their own case" (each trainee gets one of the ${LNDesk.cases.length}, the same every time). Upload a fully executed release to send it to the trainee's inbox (the simulator sends one too).</p>
@@ -1243,6 +1246,7 @@ function render(){
   else if(state.view === "day" && dayByNum(state.dayNum)) main = viewDay();
   else if(state.view === "player" && dayByNum(state.dayNum)) main = viewPlayer();
   else if(state.view === "desk") main = LNDesk.view();
+  else if(state.view === "scorecard" && !state.isAdmin) main = CSScore.view();
   else { state.view = "dashboard"; main = viewDashboard(); }
   app.innerHTML = (state.view === "pendingApproval" ? "" : topbar()) + `<main class="${state.view === "desk" ? "main-wide" : state.view === "player" || state.view === "day" ? "main-player" : ""}">${main}</main>` + footer();
   if(document.querySelector(".ld-sheet")) LNDesk.after();   // the Lien Desk, or a Net Sheet embedded in a day's step

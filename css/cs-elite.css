@@ -97,3 +97,23 @@
   .module-card,.px-opt,.slide-nav,.doc-tabs button,.stage .btn-primary{transition:none;}
   .module-card:hover,.px-opt:hover:not(:disabled){transform:none;}
 }
+
+/* ---------- 🏅 the Scorecard (js/cs-scorecard.js) ---------- */
+.sc-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px;}
+.sc-tile{background:var(--el-card);border:1px solid var(--el-line);border-radius:14px;padding:12px 16px;box-shadow:var(--el-keel),var(--el-lift);display:flex;flex-direction:column;gap:6px;}
+.sc-tile > span:first-child{font-family:var(--dk-mono);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4A5160;}
+.sc-tile b{font-size:28px;font-weight:900;color:var(--dk-navy);line-height:1;}
+.sc-tile small{font-size:15px;font-weight:700;color:#4A5160;margin-left:2px;}
+.sc-pill{display:inline-block;align-self:flex-start;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap;border:1px solid transparent;}
+.sc-ok{background:#E3F3EA;color:#0E5A3A;border-color:rgba(17,115,75,.35);}
+.sc-bad{background:#FBE4E1;color:#8A1C12;border-color:rgba(177,2,2,.3);}
+.sc-mid{background:#FFF4E3;color:#7A4A1D;border-color:rgba(219,132,55,.45);}
+.sc-none{background:#EEF0F6;color:#3E4558;border-color:rgba(30,35,64,.15);}
+.sc-num{font-size:15px;font-weight:900;}
+.sc-ok-t{color:#0E5A3A;} .sc-bad-t{color:#8A1C12;}
+.sc-dash{color:#5B6274;font-weight:600;font-size:12.5px;}
+.sc-na{color:#9AA0AE;}
+.sc-sub{display:block;font-size:12px;font-weight:600;color:#4A5160;margin-top:2px;}
+.sc-remark{font-weight:500;font-size:13px;line-height:1.4;min-width:220px;}
+.sc-note{font-size:13px;color:#4A5160;margin:10px 2px 0;}
+.sc-card .table-wrap{overflow-x:auto;}

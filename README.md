@@ -49,6 +49,14 @@ A deck is a folder: `decks/<deck>/NN.webp` (1280×720), `text.json` (each slide'
 
 The player wears the Training Portal's elevated look (`css/ln-deck.css`, the same file as the Lien Negotiator Track, with `js/ln-deck.js` drawing the progress track under Previous / Next), and `css/cs-elite.css` carries that language onto every module: the dashboard's Day cards (the navy-to-gold top rule, the dark-navy Start button with its gold keel), the lesson decks, the practice sessions, the guides, tools, handouts, process questions and the case activity: one card surface with the gold keel, one radius, pill buttons and tabs, mono tags, the orange focus ring. Design only; the checks hold every text to WCAG AA and every step to one screen.
 
+## 🏅 The Scorecard
+
+Every graded piece of the course in one place, against a pass mark of **80** (`js/cs-scorecard.js`):
+
+- **Trainees:** **🏅 Scorecard** in the top bar. Totals (days completed, average score, graded pieces passed, the result) and a row per day: **Practice** (the session's best run), **Case work** (the Lien Desk's automated grader, Days 3 and 5), **Process questions** (the answer grader, Day 4), the **Day score** (their average), the **Result** (Passed · Needs work · In progress · Not started) and a **Remark** written from the scores (what to redo, or what's left). Every day Passed reads **Ready for certification**.
+- **Trainers:** Admin → **🏅 Scorecards**: the batch, a row per trainee with each day's score, days done, the average and the result; **View** opens the trainee's card.
+- Nothing new is saved: it reads the trainee record (`dayProgress`, with each day's done flag and the Lien Desk's `deskScore`) and the progress record (`practice`, `answerGrades`). `.github/scripts/scorecard.cjs` checks it.
+
 ## 🎯 Practice sessions and simulations
 
 Every day has a scored practice session, played on the stage as one of the day's steps, placed after the lesson it practises and before the graded work (`js/cs-practice.js`, module kind `"practice"`):

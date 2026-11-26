@@ -151,7 +151,7 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
   await a.waitForSelector('.admin-table td:has-text("Ada Lovelace1366")');
   assert.equal(await a.locator('.admin-table').first().locator('tbody tr').count(), 2);
   // 🗂 Lien Desk: a trainer assigns a case
-  const desk = a.locator('.admin-table').nth(1);
+  const desk = a.locator('section:has(h2:has-text("Lien Desk")) .admin-table');
   assert.equal(await desk.locator('tbody tr').count(), 2);
   await desk.locator('tbody tr').first().locator('select').selectOption('miller');
   await a.waitForSelector('#toast.show:has-text("Case assigned")');
