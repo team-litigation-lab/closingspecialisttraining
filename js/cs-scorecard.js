@@ -105,7 +105,7 @@ function adminSection(){
     const s = compute(r, P[r.id]);
     return `<tr><td>${E(r.name || r.id)}</td><td class="mono">${E(r.batch || "")}</td>${s.days.map((x) => `<td title="${E(x.result)}">${num(x.score)}</td>`).join("")}<td>${s.daysDone}/${s.days.length}</td><td>${num(s.average)}</td><td>${pill(s.result)}</td><td><button class="btn btn-ghost btn-sm" onclick="CSScore.show('${E(r.id)}')">View</button></td></tr>`;
   }).join("");
-  return `<section class="card sec"><h2>🏅 Scorecards</h2>
+  return `<section class="card sec" id="sc-admin"><h2>🏅 Scorecards</h2>
       <p class="sc-note">Each day's score is the average of its graded pieces (practice, case work, process questions); pass mark ${PASS}.</p>
       <div class="table-wrap"><table class="admin-table"><thead><tr><th>Name</th><th>Batch</th>${COURSE().days.map((d) => `<th>Day ${d.day}</th>`).join("")}<th>Days done</th><th>Average</th><th>Result</th><th></th></tr></thead><tbody>${body}</tbody></table></div>
     </section>`;
@@ -115,5 +115,14 @@ function show(id){
   window.overlay(`<div class="mh-day">${E(r.batch || "")} · Scorecard</div><div class="mh-title">${E(r.name || r.id)}</div>`, `<div class="sc-card">${cardHtml(r, (S.admin.progress || {})[id])}</div>`);
 }
 
-window.CSScore = { PASS, compute, view, adminSection, show };
+// 🏅 the dashboard band's pill, as on the EA / PA Track: a trainee's own Scorecard, or the batch's for a trainer.
+function dashPill(){
+  const S = window.state;
+  if(S.isAdmin) return `<button type="button" class="dash-sc-pill" onclick="CSScore.openAdmin()">🏅 Scorecards<span>The batch · each day's score · result</span></button>`;
+  const s = compute(S.trainee, S.progress);
+  return `<button type="button" class="dash-sc-pill" onclick="goto('scorecard')">🏅 My Scorecard<span>${s.average == null ? "Practice · Case work · Process questions" : `Average ${s.average} · ${s.daysDone}/${s.days.length} days · ${E(s.result)}`}</span></button>`;
+}
+function openAdmin(){ window.goto("admin"); setTimeout(() => { const el = document.getElementById("sc-admin"); if(el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 350); }
+
+window.CSScore = { PASS, compute, view, adminSection, show, dashPill, openAdmin };
 })();

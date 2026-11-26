@@ -117,3 +117,20 @@
 .sc-remark{font-weight:500;font-size:13px;line-height:1.4;min-width:220px;}
 .sc-note{font-size:13px;color:#4A5160;margin:10px 2px 0;}
 .sc-card .table-wrap{overflow-x:auto;}
+
+/* ---------- the dashboard: wide enough for every Day card in one row ---------- */
+main.main-dash{max-width:1640px;}
+@media (min-width:1280px){ main.main-dash .module-grid{grid-template-columns:repeat(var(--days,5),minmax(0,1fr));} }
+main.main-dash .module-card{min-width:0;}
+/* the Day card's theme: a pill, as the pills across the platform (EA / PA, CM, the Academy Index) */
+.module-theme{display:inline-flex;align-items:center;justify-content:center;align-self:center;max-width:100%;border-radius:999px;padding:8px 18px;
+  font-family:var(--font-ui);font-size:13.5px;font-weight:800;letter-spacing:.005em;line-height:1.3;text-wrap:balance;}
+/* 🏅 the Scorecard pill in the dashboard band (as EA / PA's My Scorecard) */
+.dash-sc-pill{display:inline-flex;align-items:baseline;gap:8px;max-width:100%;border-radius:999px;padding:7px 16px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;
+  background:#fff;color:var(--dk-navy);border:1px solid rgba(245,201,154,.7);box-shadow:inset 0 -2px 0 var(--dk-gold),0 8px 18px -10px rgba(0,0,0,.6);
+  transition:transform .12s var(--el-ease),background .18s var(--el-ease);}
+.dash-sc-pill span{font-size:12px;font-weight:600;color:#4A5160;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;}
+.dash-sc-pill span::before{content:"· ";}
+.dash-sc-pill:hover{background:#FFF7EE;transform:translateY(-1px);}
+.dash-sc-pill:focus-visible{outline:none;box-shadow:var(--el-ring);}
+@media (max-width:760px){ .dash-sc-pill{white-space:normal;flex-wrap:wrap;justify-content:center;} .dash-sc-pill span{white-space:normal;} }

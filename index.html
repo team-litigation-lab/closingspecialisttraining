@@ -813,13 +813,13 @@ function dashBanner(){
         <h1>${SPARK(true)}Closing Specialist Professional Development Workshop${SPARK(false)}</h1>
       </div>
     </div>
-    ${r ? `<div class="dash-hero-row"><button type="button" class="dash-resume-btn" onclick="resumeDay()" title="Back to ${esc(r.label)}">▶ Continue where you left off<span>${esc(r.label)}</span></button></div>` : ""}
+    <div class="dash-hero-row">${r ? `<button type="button" class="dash-resume-btn" onclick="resumeDay()" title="Back to ${esc(r.label)}">▶ Continue where you left off<span>${esc(r.label)}</span></button>` : ""}${CSScore.dashPill()}</div>
   </div>`;
 }
 // The dashboard: one Day card per day, as the CM course draws them (Day n · title in the head, the icon and the theme
 // in the middle, Start, then ☰ Topics).
 function viewDashboard(){
-  return dashBanner() + `<div class="module-grid day-grid">${COURSE.days.map((d) => {
+  return dashBanner() + `<div class="module-grid day-grid" style="--days:${COURSE.days.length}">${COURSE.days.map((d) => {
     const st = state.isAdmin ? "new" : dayStatus(d);
     return `<article class="module-card day-card mc-${st}" id="day-${d.day}">
       <div class="module-head"><div class="mh-title">Day ${d.day} · ${esc(d.title)}</div>${st === "done" ? `<div class="mh-day">✓ Completed</div>` : ""}</div>
@@ -1248,7 +1248,7 @@ function render(){
   else if(state.view === "desk") main = LNDesk.view();
   else if(state.view === "scorecard" && !state.isAdmin) main = CSScore.view();
   else { state.view = "dashboard"; main = viewDashboard(); }
-  app.innerHTML = (state.view === "pendingApproval" ? "" : topbar()) + `<main class="${state.view === "desk" ? "main-wide" : state.view === "player" || state.view === "day" ? "main-player" : ""}">${main}</main>` + footer();
+  app.innerHTML = (state.view === "pendingApproval" ? "" : topbar()) + `<main class="${state.view === "desk" ? "main-wide" : state.view === "player" || state.view === "day" ? "main-player" : state.view === "dashboard" ? "main-dash" : ""}">${main}</main>` + footer();
   if(document.querySelector(".ld-sheet")) LNDesk.after();   // the Lien Desk, or a Net Sheet embedded in a day's step
 }
 
