@@ -134,3 +134,24 @@ main.main-dash .module-card{min-width:0;}
 .dash-sc-pill:hover{background:#FFF7EE;transform:translateY(-1px);}
 .dash-sc-pill:focus-visible{outline:none;box-shadow:var(--el-ring);}
 @media (max-width:760px){ .dash-sc-pill{white-space:normal;flex-wrap:wrap;justify-content:center;} .dash-sc-pill span{white-space:normal;} }
+
+/* ---------- the Day card's theme: the LSH Academy Index's track pill ----------
+   As programs.html draws a track's title: a glossy frame (a pale wash of the track's colour, near-white at the
+   top-left) inside a gradient border of that colour (deep, light, deep), with a white highlight along its top; the
+   words in the colour, deeper, with a light shine passing over them, and a soft glow. The Closing Specialist's colour
+   is its gold. Motion stops for anyone whose system asks for reduced motion. */
+.module-theme.tk-pill{--tk:#C8702A;--tk-ink:color-mix(in srgb,var(--tk) 72%,#0f172a);
+  border:2px solid transparent;border-radius:12px;padding:9px 16px;color:var(--tk-ink);
+  background:linear-gradient(135deg,rgba(255,255,255,.95) 0%,color-mix(in srgb,var(--tk) 7%,#fff) 38%,color-mix(in srgb,var(--tk) 14%,#fff) 100%) padding-box,
+             linear-gradient(120deg,var(--tk) 0%,color-mix(in srgb,var(--tk) 35%,#fff) 50%,var(--tk) 100%) border-box;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 14px -10px color-mix(in srgb,var(--tk) 55%,transparent);
+  animation:csTkGlow 3.2s ease-in-out infinite;animation-delay:var(--tkd,0s);}
+.module-theme.tk-pill .tk-name{font-family:var(--font-ui);font-weight:900;letter-spacing:.005em;
+  background:linear-gradient(100deg,var(--tk-ink) 0%,var(--tk-ink) 38%,color-mix(in srgb,var(--tk) 45%,#fff) 50%,var(--tk-ink) 62%,var(--tk-ink) 100%);
+  background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:var(--tk-ink);-webkit-text-fill-color:transparent;
+  animation:csTkShine 4.5s ease-in-out infinite;animation-delay:var(--tkd,0s);}
+@keyframes csTkShine{0%,45%{background-position:100% 0;}85%,100%{background-position:0 0;}}
+@keyframes csTkGlow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 14px -10px color-mix(in srgb,var(--tk) 55%,transparent);}
+  50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 3px color-mix(in srgb,var(--tk) 18%,transparent),0 0 16px color-mix(in srgb,var(--tk) 32%,transparent);}}
+.day-card.mc-done .module-theme.tk-pill{--tk:#11734b;}
+@media (prefers-reduced-motion: reduce){ .module-theme.tk-pill,.module-theme.tk-pill .tk-name{animation:none;} .module-theme.tk-pill .tk-name{background-position:0 0;} }

@@ -1510,5 +1510,530 @@ window.CS_DECKS = {
     "handout": "/handouts/liens-lien-holders-reductions.pdf"
    }
   ]
+ },
+ "lv-essentials": {
+  "title": "Lien Balance Verification Essentials",
+  "slides": [
+   {
+    "n": 1,
+    "img": "/decks/lv-essentials/01.webp",
+    "title": "Why Lien Balance Verification Matters",
+    "section": "Why Verify Lien Balances",
+    "text": [
+     "This essential step guarantees protection for both",
+     "the firm and the client from medical expenses that",
+     "surpass the established limits, which could result in",
+     "increased losses or liability during the claim’s",
+     "settlement process."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 4",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 2,
+    "img": "/decks/lv-essentials/02.webp",
+    "title": "Purpose and Relevance",
+    "section": "Why Verify Lien Balances",
+    "text": [
+     "Verifying lien balances is essential in legal and financial",
+     "cases involving medical treatments. A lien is a legal claim",
+     "on part of the settlement owed to healthcare providers",
+     "before the client receives their net amount. This verification",
+     "nsures accurate allocation of funds, safeguarding both th",
+     "client and the company from discrepancies."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 3, slide 39",
+    "handout": "/handouts/lien-balance-verification-day-3.pdf"
+   },
+   {
+    "n": 3,
+    "img": "/decks/lv-essentials/03.webp",
+    "title": "Impact on Settlements",
+    "section": "Why Verify Lien Balances",
+    "text": [
+     "Unverified liens can significantly reduce the final amount",
+     "the client takes home. Therefore, the verification process",
+     "nsures all bills and liens are legitimate and accounted for, @",
+     "preventing overpayment or double payment."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 3, slide 40",
+    "handout": "/handouts/lien-balance-verification-day-3.pdf"
+   },
+   {
+    "n": 4,
+    "img": "/decks/lv-essentials/04.webp",
+    "title": "Step 1: Gather the Relevant Information",
+    "section": "The LBV Request, Step by Step",
+    "text": [
+     "Step 1: Gather Relevant Information",
+     "Client Details: Full name, claim number, date of birth, and cas",
+     "number.",
+     "Lienholder Information: Name of the lienholder (e.g., attorney,",
+     "health insurance provider, medical provider, or hospital).",
+     "Service Details: The dates of service or treatment, and the total .",
+     "amount claimed to be owed. <"
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 5",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 5,
+    "img": "/decks/lv-essentials/05.webp",
+    "title": "Step 2: Draft the Lien Balance Verification Request",
+    "section": "The LBV Request, Step by Step",
+    "text": [
+     "The request should be formal, concise, and provide the essential",
+     "information needed by the lienholder to process the verification."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 6",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 6,
+    "img": "/decks/lv-essentials/06.webp",
+    "title": "Liens Sent to Collections Agencies",
+    "section": "The LBV Request, Step by Step",
+    "text": [
+     "When contacting collections agencies regarding",
+     "liens that have been sent to them, be sure to",
+     "inquire about the clients' balances. Additionally,",
+     "request an email or fax confirmation that clearly",
+     "displays the clients' balances."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 8",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 7,
+    "img": "/decks/lv-essentials/07.webp",
+    "title": "Sample: Request Letter for Lien Verification",
+    "section": "The LBV Request, Step by Step",
+    "text": [
+     "Request Letter for",
+     "ntact me at (7",
+     "Day Of Treatment"
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 9",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 8,
+    "img": "/decks/lv-essentials/08.webp",
+    "title": "Step 3: Send the Request",
+    "section": "The LBV Request, Step by Step",
+    "text": [
+     "Send the request via certified mail, email, or fax (depending on th",
+     "ntity’s preference ) ensuring you have a record of the request for",
+     "tracking and follow-up."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 10",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 9,
+    "img": "/decks/lv-essentials/09.webp",
+    "title": "Step 4: Review the Lienholder's Response",
+    "section": "The LBV Request, Step by Step",
+    "text": [
+     "Step 4: Review the Lienholder’s",
+     "Once you receive the response, review the balance details and",
+     "nsure all charges are accurate and consistent with what has been",
+     "documented in your records."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 11",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 10,
+    "img": "/decks/lv-essentials/10.webp",
+    "title": "Verified by Phone? Confirm It in Writing",
+    "section": "The LBV Request, Step by Step",
+    "text": [
+     "If you received a verified information via phone, proceed",
+     "to sending a _ confirmation § letter or email for",
+     "documentation purposes."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 12",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 11,
+    "img": "/decks/lv-essentials/11.webp",
+    "title": "Step 5: Negotiate if Necessary",
+    "section": "The LBV Request, Step by Step",
+    "text": [
+     "If discrepancies are found or if the lien amount is higher",
+     "than expected, engage in negotiations with th",
+     "lienholder to resolve any issues or disputes."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 14",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 12,
+    "img": "/decks/lv-essentials/12.webp",
+    "title": "Step 1: Find the Provider in the Meds Tab",
+    "section": "In the CMS",
+    "text": [
+     "Access your CMS and navigate to",
+     "the Meds Tab to locate the '",
+     "provider to whom you will be gy.",
+     "sending the request to. “"
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 16",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 13,
+    "img": "/decks/lv-essentials/13.webp",
+    "title": "Step 3: The Lien BV Template",
+    "section": "In the CMS",
+    "text": [
+     "Navigate to the Medical LOR & Lien Balanc",
+     "Verification section within the Meds Tab.",
+     "Then, proceed to the Lien BV for Provider and",
+     "Lien Holder, and select the “Lien BV v2",
+     "Provider and Lien Holder (date)” template."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 20",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 14,
+    "img": "/decks/lv-essentials/14.webp",
+    "title": "Sample: Healthcare Provider Balance Verification",
+    "section": "In the CMS",
+    "text": [
+     "PHILLIPS LAW FIRM",
+     "MEDICAL RELEASE ENCLOSED “URGENT: PLEASE EXPEDITE",
+     "RETURN EAX LO7Sarah Vanessa Andador| Email addres: udador@justiceforyou.com",
+     "HEALTH CARE PROVIDER BALANCE VERIFICATION",
+     "THIS FORM IS NOT A MEDICAL RECORDS OR BILLS REQUEST",
+     "Facility / Clinic: Create Wellness Center - Bellevu",
+     "Our Client / Your Patient: Aaron Agnew",
+     "Chiropractic offices — if massage or physical therapy is billed separately, please let our office knows",
+     "1. The Total Amount for Services on this a $",
+     "2. Insurance Available to Pay Claims:",
+     "Insurer (Health).",
+     "Insurer (Auto - PIP):",
+     "Is there available insurance that has not been billed? Yes: No: If Yes, please explain why",
+     "3. The portion already paid on this account is: $",
+     "4. The payor(s) on this account are (e.g. Farmer's PIP, Regence Blue Shield, Patient):"
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 28",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 15,
+    "img": "/decks/lv-essentials/15.webp",
+    "title": "Step 6: Save the Letter",
+    "section": "In the CMS",
+    "text": [
+     "Save the letter in your CMS or Drive, adhering",
+     "to your firm's established protocols."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 31",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 16,
+    "img": "/decks/lv-essentials/16.webp",
+    "title": "What a Final Lien Ledger Is",
+    "section": "The Final Lien Ledger",
+    "text": [
+     "A Final Lien Ledger is a detailed document that summarizes all",
+     "transactions related to the lien, including charges, credits,",
+     "payments, and adjustments. This ledger is typically used to ensur",
+     "that all financial aspects of the lien have been accounted for",
+     "accurately before closing out the lien with a final payment."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 38",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 17,
+    "img": "/decks/lv-essentials/17.webp",
+    "title": "Verify It and Save It",
+    "section": "The Final Lien Ledger",
+    "text": [
+     "Once received, Verify the accuracy of the document and sav",
+     "accordingly:",
+     "Name of the Client",
+     "Name of the Medical Provider",
+     "LDT (Last Day of Treatment)",
+     "Final Lien Balance Amount"
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 39",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 18,
+    "img": "/decks/lv-essentials/18.webp",
+    "title": "Key Points of a Final Lien Ledger",
+    "section": "The Final Lien Ledger",
+    "text": [
+     "Key Points (aR SURRCRNORRP",
+     "Outstanding Charges: Detail any original charges that contributed to th",
+     "lien balance.",
+     "Payments: Include all payments made to the lienholder, specifying dates",
+     "and amounts.",
+     "Adjustments: If any reductions or adjustments were applied to the lien",
+     "(e.g., negotiated discounts), those should be documented.",
+     "Final Payment: Once the lien has been fully paid, the balance should",
+     "reflect $0, signifying that the lien has been satisfied."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 40",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 19,
+    "img": "/decks/lv-essentials/19.webp",
+    "title": "Free of Discrepancies",
+    "section": "The Final Lien Ledger",
+    "text": [
+     "Ensure that the Final Lien Ledger is free of",
+     "discrepancies, as it will serve as the partial referenc",
+     "for fully resolving the case. It is essential that all",
+     "parties involved are fully informed of the final balanc",
+     "to maintain transparency."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 41",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 20,
+    "img": "/decks/lv-essentials/20.webp",
+    "title": "Keep the CRM Updated",
+    "section": "Tracking",
+    "text": [
+     "Ensure your CRM or tracking system is updated",
+     "with each client's balance as per their respectiv",
+     "provider.",
+     "Store all confirmation documents and files from",
+     "providers—whether received via email, fax, or",
+     "portal—within your CRM. _"
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 43",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 21,
+    "img": "/decks/lv-essentials/21.webp",
+    "title": "The Balance Verification Tracker",
+    "section": "Tracking",
+    "text": [
+     "Process Flow aL. i",
+     "Update the Balance Verification Tracker to ensur",
+     "that requests were sent for balance verification for",
+     "all the clients. Make certain that the notes on the p",
+     "trackers are precise and accurate for more ><)",
+     "straightforward tracking in the future, especially if = /¥",
+     "there are changes to the balances for each",
+     "provider in relation to the client's case. i"
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 49",
+    "handout": "/handouts/lien-balance-verification-day-2.pdf"
+   },
+   {
+    "n": 22,
+    "img": "/decks/lv-essentials/22.webp",
+    "title": "Who Can Place a Lien on a Claim",
+    "section": "Who Can Place a Lien",
+    "text": [
+     "Several entities can place a lien on a client's injury",
+     "claim to ensure they are reimbursed once a",
+     "settlement is reached. These liens represent a",
+     "legal right to a portion of the settlement funds for",
+     "the payment of services rendered or costs",
+     "incurred."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 3, slide 4",
+    "handout": "/handouts/lien-balance-verification-day-3.pdf"
+   },
+   {
+    "n": 23,
+    "img": "/decks/lv-essentials/23.webp",
+    "title": "Medical Providers",
+    "section": "Who Can Place a Lien",
+    "text": [
+     "?: e e e 9 titi sy",
+     "Doctors, chiropractors, and other medical",
+     "professionals who provided care on a lien basis can",
+     "claim reimbursement for their services from th",
+     "settlement. These liens ensure that the medical",
+     "professionals are compensated for the treatments",
+     "provided to the client without upfront payment."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 3, slide 5",
+    "handout": "/handouts/lien-balance-verification-day-3.pdf"
+   },
+   {
+    "n": 24,
+    "img": "/decks/lv-essentials/24.webp",
+    "title": "Hospitals",
+    "section": "Who Can Place a Lien",
+    "text": [
+     "Hospitals can place liens for the services they rendered,",
+     "including emergency care, surgeries, and any other",
+     "medical treatments. In some cases, the hospital may",
+     "place a lien even if health insurance covered som",
+     "costs, depending on state laws and _=e specific",
+     "agreements."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 3, slide 6",
+    "handout": "/handouts/lien-balance-verification-day-3.pdf"
+   },
+   {
+    "n": 25,
+    "img": "/decks/lv-essentials/25.webp",
+    "title": "Third-Party Lien Funders",
+    "section": "Who Can Place a Lien",
+    "text": [
+     "Third Party Lien Funders",
+     "Private companies that provide loans or cash",
+     "advances for medical bills or legal fees in",
+     "xchange for a claim against the settlement."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 3, slide 11",
+    "handout": "/handouts/lien-balance-verification-day-3.pdf"
+   },
+   {
+    "n": 26,
+    "img": "/decks/lv-essentials/26.webp",
+    "title": "When a Lien Is Held by a Funder (RDG Holdings)",
+    "section": "Duplicate Liens",
+    "text": [
+     "Observe that in this instance, the liens are handled by",
+     "RDG Holdings, LLC instead of the facility itself.",
+     "This scenario occurs when medical providers sell their",
+     "invoices, transferring their rights to reimbursement to",
+     "a third-party entity, typically a lienholder or a medical",
+     "finance company. ‘"
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 3, slide 15",
+    "handout": "/handouts/lien-balance-verification-day-3.pdf"
+   },
+   {
+    "n": 27,
+    "img": "/decks/lv-essentials/27.webp",
+    "title": "Check for Duplicate Liens",
+    "section": "Duplicate Liens",
+    "text": [
+     "In some cases, the same medical bill may be sold to",
+     "multiple parties, resulting in duplicate liens. Ensure a9",
+     "that there is only one valid lienholder for the same set ,",
+     "of services. :"
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 3, slide 18",
+    "handout": "/handouts/lien-balance-verification-day-3.pdf"
+   },
+   {
+    "n": 28,
+    "img": "/decks/lv-essentials/28.webp",
+    "title": "Request Documentation from Every Claimant",
+    "section": "Duplicate Liens",
+    "text": [
+     "Request lien documentation from all lien claimants,",
+     "including the lien agreement, proof of assignment from th",
+     "medical provider, and supporting filings or notices.",
+     "Compare dates and details to find inconsistencies or",
+     "duplications."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 3, slide 19",
+    "handout": "/handouts/lien-balance-verification-day-3.pdf"
+   },
+   {
+    "n": 29,
+    "img": "/decks/lv-essentials/29.webp",
+    "title": "Verify the Assigned Debt Party with the Provider",
+    "section": "Duplicate Liens",
+    "text": [
+     "Contact the original medical provider to verify the assigned",
+     "debt party. Clarify if multiple lienholders were assigned or if",
+     "an administrative error occurred, ensuring only legitimat",
+     "lienholders claim the payment."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 3, slide 20",
+    "handout": "/handouts/lien-balance-verification-day-3.pdf"
+   },
+   {
+    "n": 30,
+    "img": "/decks/lv-essentials/30.webp",
+    "title": "ChartSwap",
+    "section": "ChartSwap",
+    "text": [
+     "ChartSwap is a secure, HIPAA-compliant platform",
+     "designed to facilitate the exchange of medical",
+     "records, bills, and other related documents",
+     "between requesting parties and _ healthcar",
+     "providers. It streamlines the process of fulfilling",
+     "medical records requests, especially in the context",
+     "of insurance claims, personal injury cases, and",
+     "legal proceedings."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 3, slide 26",
+    "handout": "/handouts/lien-balance-verification-day-3.pdf"
+   },
+   {
+    "n": 31,
+    "img": "/decks/lv-essentials/31.webp",
+    "title": "ChartSwap for Lien Documents",
+    "section": "ChartSwap",
+    "text": [
+     "In cases where medical providers have placed liens",
+     "on settlements or judgments (common in personal",
+     "injury claims), ChartSwap facilitates the exchange p",
+     "of lien-related documents. Providers can upload ><)",
+     "bills or lien information, and lienholders or law — a",
+     "firms can access and download them for",
+     "verification. —_—— an"
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 3, slide 27",
+    "handout": "/handouts/lien-balance-verification-day-3.pdf"
+   },
+   {
+    "n": 32,
+    "img": "/decks/lv-essentials/32.webp",
+    "title": "Accuracy Is Key",
+    "section": "Key Takeaways",
+    "text": [
+     "Key Take Aways",
+     "Accuracy is Key: Keeping accurate records and verifying",
+     "liens ensures that settlements are processed smoothly,",
+     "reducing the risk of disputes or overpayments."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 3, slide 45",
+    "handout": "/handouts/lien-balance-verification-day-3.pdf"
+   },
+   {
+    "n": 33,
+    "img": "/decks/lv-essentials/33.webp",
+    "title": "Communication Matters",
+    "section": "Key Takeaways",
+    "text": [
+     "Key Take Aways",
+     "Communication Matters: Regular and clear communication",
+     "with lienholders, healthcare providers, and third-party",
+     "handlers is essential to the lien verification process."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 3, slide 46",
+    "handout": "/handouts/lien-balance-verification-day-3.pdf"
+   },
+   {
+    "n": 34,
+    "img": "/decks/lv-essentials/34.webp",
+    "title": "Preparedness",
+    "section": "Key Takeaways",
+    "text": [
+     "Key Take Aways",
+     "Preparedness: Having a separate tracker and",
+     "documentation for each case ensures that you are always",
+     "ready to resolve discrepancies if something goes wrong",
+     "during the process."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 3, slide 47",
+    "handout": "/handouts/lien-balance-verification-day-3.pdf"
+   }
+  ]
  }
 };

@@ -55,7 +55,8 @@ window.LN_COURSE = {
         "Identify liens from intake: health insurance, Medicare, Medicaid, VA, Workers' Compensation and Child Support",
         "Spot pre-settlement funding, third-party funding and prior attorney liens",
         "Tell subrogation from a reduction",
-        "Draft and send a Lien Balance Verification (LV) request by e-mail or e-filing",
+        "Draft and send a Lien Balance Verification (LV) request by e-mail or e-filing, and confirm a balance given by phone in writing",
+        "Read a Final Lien Ledger, spot duplicate liens, and keep the balance verification tracker current",
         "Name the LV file and log it with the Notes and Tasks templates",
         "Complete the recorded LV demo in 45 minutes or less"
       ],
@@ -64,6 +65,8 @@ window.LN_COURSE = {
         { h: "Lien Negotiation, Subrogation and Reduction", slides: "7–9" },
         { h: "The Eight Steps: Third-Party Payors to Close-Out", slides: "10–15" },
         { h: "Medical Bill Reductions", slides: "16–17" },
+        { h: "Lien Balance Verification Essentials: Why Verify, the Request Step by Step, the CMS, the Final Lien Ledger and Tracking", slides: "LV 1–21" },
+        { h: "Who Can Place a Lien, Duplicate Liens, ChartSwap and Key Takeaways", slides: "LV 22–34" },
         { h: "Tutorial Video: Lien Balance Verification Request" },
         { h: "LV Guide: Naming Convention, Notes & Tasks Templates, Subject Line" },
         { h: "Recorded Demo: Sending a Lien Balance Verification Request" }
@@ -81,6 +84,8 @@ window.LN_COURSE = {
           note: "The key slides. The full deck is in this day's handouts." },
         { id: "d1-video", kind: "video", title: "Liens, Lien Holders & Reductions",
           link: "https://drive.google.com/file/d/1rmdqifC5m_3c9FYDZkrzsUampVKmUMaY/view" },
+        { id: "d1-lv-deck", kind: "slides", deck: "lv-essentials", title: "Lien Balance Verification Essentials", slides: 34,
+          note: "The key slides of the Medical Lien Balance Verification Training (Days 2 and 3). Both full decks are in this day's handouts." },
         { id: "d1-lv-tutorial", kind: "video", title: "Tutorial Video: Lien Balance Verification Request", label: "LV Tutorial",
           note: "Take notes as you watch: they become your process guide for the demo.",
           link: "https://drive.google.com/file/d/1wRXRh8TySsosyxurXzhtCYwbXDJyN9A9/view" },
@@ -112,7 +117,9 @@ window.LN_COURSE = {
         { id: "d1-handouts", kind: "files", title: "Handouts", label: "Handouts",
           note: "The full deck, to keep and read after the session.",
           items: [
-            { title: "Liens, Lien Holders & Reductions (full deck)", link: "/handouts/liens-lien-holders-reductions.pdf" }
+            { title: "Liens, Lien Holders & Reductions (full deck)", link: "/handouts/liens-lien-holders-reductions.pdf" },
+            { title: "Medical Lien Balance Verification Training · Day 2", link: "/handouts/lien-balance-verification-day-2.pdf" },
+            { title: "Medical Lien Balance Verification Training · Day 3", link: "/handouts/lien-balance-verification-day-3.pdf" }
           ] }
       ]
     },

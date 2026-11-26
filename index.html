@@ -825,7 +825,7 @@ function viewDashboard(){
       <div class="module-head"><div class="mh-title">Day ${d.day} · ${esc(d.title)}</div>${st === "done" ? `<div class="mh-day">✓ Completed</div>` : ""}</div>
       <div class="module-body">
         <div class="module-icon" aria-hidden="true">${d.icon}</div>
-        <div class="module-theme">${esc(d.theme)}</div>
+        <div class="module-theme tk-pill" style="--tkd:${(d.day - 1) * 0.6}s"><span class="tk-name">${esc(d.theme)}</span></div>
       </div>
       <button class="module-start-btn" onclick="goto('day',${d.day})">${st === "done" ? "Review" : st === "open" ? "Continue" : "Start"}</button>
       <div class="mc-row"><button class="module-topics-btn" onclick="showTopics(${d.day})">☰ Topics <span>· ${d.topics.length}</span></button>${st !== "new" ? `<span class="mc-count">${dayCount(d)}/${d.modules.length} modules</span>` : `<span class="mc-count">${d.modules.length} modules</span>`}</div>

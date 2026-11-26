@@ -25,6 +25,8 @@ SOURCE_NAMES = {
     "hs3": "Health Insurance Subrogation Training · Day 3",
     "hs4": "Health Insurance Subrogation Training · Day 4",
     "hs5": "Health Insurance Subrogation Training · Day 5",
+    "lv2": "Medical Lien Balance Verification Training · Day 2",
+    "lv3": "Medical Lien Balance Verification Training · Day 3",
     "liens": "Liens, Lien Holders & Reductions",
     "erisa": "ERISA & Government Plan Liens",
 }

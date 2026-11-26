@@ -38,6 +38,7 @@ Each lesson deck holds **only the most important slides**; the full decks are **
 | Lesson deck | Slides | Day | Drawn from (full decks in `handouts/`) |
 |---|---|---|---|
 | `liens-key` | 17 | Day 1 · Liens, Lien Holders & Reductions | `liens-lien-holders-reductions.pdf` (34 slides) |
+| `lv-essentials` | 34 | Day 1 · Lien Balance Verification Essentials | `lien-balance-verification-day-2.pdf`, `day-3.pdf` (54 and 49 slides) |
 | `hs-essentials` | 43 | Day 2 · Health Subrogation Essentials | `health-subrogation-day-1.pdf` … `day-5.pdf` (49, 55, 51, 61, 59 slides) |
 | `erisa-key` | 18 | Day 2 · ERISA & Government Plan Liens | `erisa-government-plan-liens.pdf` (72 slides) |
 

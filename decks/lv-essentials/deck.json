@@ -1,0 +1,235 @@
+{
+ "title": "Lien Balance Verification Essentials",
+ "sections": [
+  [
+   1,
+   3,
+   "Why Verify Lien Balances"
+  ],
+  [
+   4,
+   11,
+   "The LBV Request, Step by Step"
+  ],
+  [
+   12,
+   15,
+   "In the CMS"
+  ],
+  [
+   16,
+   19,
+   "The Final Lien Ledger"
+  ],
+  [
+   20,
+   21,
+   "Tracking"
+  ],
+  [
+   22,
+   25,
+   "Who Can Place a Lien"
+  ],
+  [
+   26,
+   29,
+   "Duplicate Liens"
+  ],
+  [
+   30,
+   31,
+   "ChartSwap"
+  ],
+  [
+   32,
+   34,
+   "Key Takeaways"
+  ]
+ ],
+ "sources": [
+  {
+   "src": "lv2",
+   "n": 4
+  },
+  {
+   "src": "lv3",
+   "n": 39
+  },
+  {
+   "src": "lv3",
+   "n": 40
+  },
+  {
+   "src": "lv2",
+   "n": 5
+  },
+  {
+   "src": "lv2",
+   "n": 6
+  },
+  {
+   "src": "lv2",
+   "n": 8
+  },
+  {
+   "src": "lv2",
+   "n": 9
+  },
+  {
+   "src": "lv2",
+   "n": 10
+  },
+  {
+   "src": "lv2",
+   "n": 11
+  },
+  {
+   "src": "lv2",
+   "n": 12
+  },
+  {
+   "src": "lv2",
+   "n": 14
+  },
+  {
+   "src": "lv2",
+   "n": 16
+  },
+  {
+   "src": "lv2",
+   "n": 20
+  },
+  {
+   "src": "lv2",
+   "n": 28
+  },
+  {
+   "src": "lv2",
+   "n": 31
+  },
+  {
+   "src": "lv2",
+   "n": 38
+  },
+  {
+   "src": "lv2",
+   "n": 39
+  },
+  {
+   "src": "lv2",
+   "n": 40
+  },
+  {
+   "src": "lv2",
+   "n": 41
+  },
+  {
+   "src": "lv2",
+   "n": 43
+  },
+  {
+   "src": "lv2",
+   "n": 49
+  },
+  {
+   "src": "lv3",
+   "n": 4
+  },
+  {
+   "src": "lv3",
+   "n": 5
+  },
+  {
+   "src": "lv3",
+   "n": 6
+  },
+  {
+   "src": "lv3",
+   "n": 11
+  },
+  {
+   "src": "lv3",
+   "n": 15
+  },
+  {
+   "src": "lv3",
+   "n": 18
+  },
+  {
+   "src": "lv3",
+   "n": 19
+  },
+  {
+   "src": "lv3",
+   "n": 20
+  },
+  {
+   "src": "lv3",
+   "n": 26
+  },
+  {
+   "src": "lv3",
+   "n": 27
+  },
+  {
+   "src": "lv3",
+   "n": 45
+  },
+  {
+   "src": "lv3",
+   "n": 46
+  },
+  {
+   "src": "lv3",
+   "n": 47
+  }
+ ],
+ "titles": [
+  "Why Lien Balance Verification Matters",
+  "Purpose and Relevance",
+  "Impact on Settlements",
+  "Step 1: Gather the Relevant Information",
+  "Step 2: Draft the Lien Balance Verification Request",
+  "Liens Sent to Collections Agencies",
+  "Sample: Request Letter for Lien Verification",
+  "Step 3: Send the Request",
+  "Step 4: Review the Lienholder's Response",
+  "Verified by Phone? Confirm It in Writing",
+  "Step 5: Negotiate if Necessary",
+  "Step 1: Find the Provider in the Meds Tab",
+  "Step 3: The Lien BV Template",
+  "Sample: Healthcare Provider Balance Verification",
+  "Step 6: Save the Letter",
+  "What a Final Lien Ledger Is",
+  "Verify It and Save It",
+  "Key Points of a Final Lien Ledger",
+  "Free of Discrepancies",
+  "Keep the CRM Updated",
+  "The Balance Verification Tracker",
+  "Who Can Place a Lien on a Claim",
+  "Medical Providers",
+  "Hospitals",
+  "Third-Party Lien Funders",
+  "When a Lien Is Held by a Funder (RDG Holdings)",
+  "Check for Duplicate Liens",
+  "Request Documentation from Every Claimant",
+  "Verify the Assigned Debt Party with the Provider",
+  "ChartSwap",
+  "ChartSwap for Lien Documents",
+  "Accuracy Is Key",
+  "Communication Matters",
+  "Preparedness"
+ ],
+ "handouts": {
+  "lv2": "/handouts/lien-balance-verification-day-2.pdf",
+  "lv3": "/handouts/lien-balance-verification-day-3.pdf",
+  "hs1": "/handouts/health-subrogation-day-1.pdf",
+  "hs2": "/handouts/health-subrogation-day-2.pdf",
+  "hs3": "/handouts/health-subrogation-day-3.pdf",
+  "hs4": "/handouts/health-subrogation-day-4.pdf",
+  "hs5": "/handouts/health-subrogation-day-5.pdf",
+  "liens": "/handouts/liens-lien-holders-reductions.pdf",
+  "erisa": "/handouts/erisa-government-plan-liens.pdf"
+ }
+}
