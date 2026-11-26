@@ -295,6 +295,14 @@ main.main-wide{max-width:1600px;}
 
 /* ---------- videos, as in the Legal VA Foundational Track: cards that play in the pop-out viewer (js/ln-viewer.js),
    and the action row under a deck or video (⛶ Full screen · ⧉ Pop out · Open ↗) ---------- */
+/* 📚 a lesson deck kept on this site (kind "slides"): the slide image fills the 16:9 frame, with ‹ › to page through it */
+.slide-frame{background:#fff;}
+.slide-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.slide-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:10px;background:rgba(31,36,64,.55);color:#fff;font-size:30px;font-weight:700;line-height:1;cursor:pointer;}
+.slide-nav:hover,.slide-nav:focus-visible{background:rgba(31,36,64,.85);outline:none;}
+.slide-nav:disabled{opacity:.25;cursor:default;}
+.slide-nav.prev{left:8px;} .slide-nav.next{right:8px;}
+.slide-text{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;}
 .frame-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:#C9CDE3;font-weight:600;}
 .frame-btns{display:flex;gap:6px;flex-wrap:wrap;}
 .frame-actions .btn-ghost{background:rgba(255,255,255,.92);color:var(--navy);border-color:transparent;}
@@ -469,7 +477,8 @@ body::before{opacity:.40;}
 }
 </style>
 <script src="/js/portal-gate.js?v=2026.10.23-dashboard"></script>
-<script src="/js/cs-course.js?v=2026.11.11"></script>
+<script src="/js/cs-decks.js?v=2026.11.26"></script>
+<script src="/js/cs-course.js?v=2026.11.26"></script>
 <script src="/js/ln-desk-cases.js?v=2026.11.12"></script>
 <style>html.lsh-booting #app{visibility:hidden;}</style>
 <script>document.documentElement.classList.add("lsh-booting");setTimeout(function(){document.documentElement.classList.remove("lsh-booting");},4000);</script>
@@ -604,6 +613,7 @@ function moduleById(id){ return ALL_MODULES.find((m) => m.id === id); }
 function linkOf(m){ const o = (state.courseLinks || {})[m.id]; return (o && o.link) || m.link; }
 const KIND = {
   deck: { icon: "🎞", label: "Slide Deck", chip: "📚 The Slides" },
+  slides: { icon: "🎞", label: "Slide Deck", chip: "📚 The Slides" },
   video: { icon: "▶", label: "Recorded Session", chip: "🎬 The Video" },
   files: { icon: "📄", label: "Handouts", chip: "📄 The Handouts" },
   questions: { icon: "✍️", label: "Process Questions", chip: "✍️ Your Answers" },
@@ -850,7 +860,7 @@ function viewPlayer(){
       <button class="side-btn" onclick="goto('day',${d.day})">📋 Objectives</button>
       <button class="side-btn side-dark" onclick="stageFullScreen()">⛶ Full screen</button>
       <p class="side-tip">Tip: use ← → keys to move between steps.</p>
-      ${s.type === "module" && s.module.note && (s.module.kind === "video" || s.module.kind === "deck") ? `<div class="side-note-box">📌 ${esc(s.module.note)}</div>` : ""}
+      ${s.type === "module" && s.module.note && (s.module.kind === "video" || s.module.kind === "deck" || s.module.kind === "slides") ? `<div class="side-note-box">📌 ${esc(s.module.note)}</div>` : ""}
       ${trainerNotes(d, s)}
     </aside>
   </div>`;
@@ -865,6 +875,16 @@ function moduleBody(m){
       <ol class="lab-tasks">${list.map((t) => `<li class="${t.ok ? "ok" : ""}">${t.ok ? "✅" : "⬜"} ${esc(t.t)}</li>`).join("")}</ol>
       <div class="lab-foot"><span class="mono">${done}/${list.length} done</span><button class="btn btn-primary" onclick="goto('desk')">🗂 Open the Lien Desk →</button></div></div>
       ${state.isAdmin ? "" : LNDesk.gradeCard(m.stage, `Day ${deskDay(m.stage)} score (automated grader)`)}`;
+  }
+  if(m.kind === "slides"){
+    const deck = deckOf(m);
+    if(!deck) return `<div class="empty">This deck isn't set up yet. Please tell your trainer.</div>`;
+    const i = slideAt(m), sl = deck.slides[i], fid = "fr-" + m.id;
+    return `<div class="frame-box"><div class="frame slide-frame" id="${fid}"><img id="sl-img-${m.id}" src="${esc(sl.img)}" alt="${esc(sl.title)}">
+        <button class="slide-nav prev" id="sl-prev-${m.id}" type="button" onclick="slideGo('${m.id}', -1)" aria-label="Previous slide"${i === 0 ? " disabled" : ""}>‹</button>
+        <button class="slide-nav next" id="sl-next-${m.id}" type="button" onclick="slideGo('${m.id}', 1)" aria-label="Next slide"${i === deck.slides.length - 1 ? " disabled" : ""}>›</button></div></div>
+      <div class="frame-actions"><span id="sl-cap-${m.id}" aria-live="polite">${slideCaption(deck, i)}</span>
+        <span class="frame-btns"><button class="btn btn-sm btn-ghost" type="button" onclick="slideText('${m.id}')">📝 Slide text</button><button class="btn btn-sm btn-ghost" type="button" onclick="frameFull('${fid}')">⛶ Full screen</button></span></div>`;
   }
   if(m.kind === "deck" || m.kind === "video"){
     const link = linkOf(m), src = lnEmbed.embed(m.kind, link), page = lnEmbed.page(m.kind, link);
@@ -965,10 +985,35 @@ function answersText(m, a){ return m.questions.map((q, j) => `${j + 1}. ${q.q}\n
 function copyText(t){ try{ navigator.clipboard.writeText(t).then(() => toast("Copied."), () => toast("Couldn't copy. Select the text and copy it.")); }catch(e){ toast("Couldn't copy. Select the text and copy it."); } }
 function copyAnswers(id){ const m = moduleById(id); copyText(answersText(m, answersOf(id))); }
 
+/* ---------- 📚 lesson decks kept on this site (kind "slides", js/cs-decks.js) ---------- */
+function deckOf(m){ return (window.CS_DECKS || {})[m.deck] || null; }
+function slideAt(m){ const d = deckOf(m), n = d ? d.slides.length : 1; state.slideAt = state.slideAt || {}; return Math.max(0, Math.min(n - 1, state.slideAt[m.id] || 0)); }
+function slideCaption(deck, i){ const sl = deck.slides[i]; return `📚 Slide ${i + 1} of ${deck.slides.length}${sl.section ? " · " + esc(sl.section) : ""}`; }
+// Moves the deck by one slide; false at either end (so the arrow keys move on to the next step).
+function slideGo(id, delta){
+  const m = moduleById(id), deck = m && deckOf(m); if(!deck) return false;
+  const i = slideAt(m), j = i + delta; if(j < 0 || j >= deck.slides.length) return false;
+  state.slideAt[id] = j;
+  const img = document.getElementById("sl-img-" + id), sl = deck.slides[j];
+  if(img){ img.src = sl.img; img.alt = sl.title; }
+  const cap = document.getElementById("sl-cap-" + id); if(cap) cap.innerHTML = slideCaption(deck, j);
+  const p = document.getElementById("sl-prev-" + id), n = document.getElementById("sl-next-" + id);
+  if(p) p.disabled = j === 0; if(n) n.disabled = j === deck.slides.length - 1;
+  if(deck.slides[j + 1]) (new Image()).src = deck.slides[j + 1].img;
+  return true;
+}
+function slideText(id){
+  const m = moduleById(id), deck = m && deckOf(m); if(!deck) return;
+  const sl = deck.slides[slideAt(m)];
+  overlay(`<div class="mh-day">📝 Slide ${sl.n} of ${deck.slides.length}${sl.section ? " · " + esc(sl.section) : ""}</div><div class="mh-title">${esc(sl.title)}</div>`, sl.text.length ? `<ul class="slide-text">${sl.text.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : `<p>This slide is a picture with no text of its own.</p>`);
+}
+function curSlidesModule(){ const d = dayByNum(state.dayNum), s = d && stepsOf(d)[state.step || 0]; return s && s.type === "module" && s.module.kind === "slides" ? s.module : null; }
+
 document.addEventListener("keydown", (e) => {
   if(state.view !== "player" || document.getElementById("overlay") || /INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || "")) return;
-  if(e.key === "ArrowRight") stepTo((state.step || 0) + 1);
-  if(e.key === "ArrowLeft") stepTo((state.step || 0) - 1);
+  const sm = curSlidesModule();
+  if(e.key === "ArrowRight"){ if(sm && slideGo(sm.id, 1)) return; stepTo((state.step || 0) + 1); }
+  if(e.key === "ArrowLeft"){ if(sm && slideGo(sm.id, -1)) return; stepTo((state.step || 0) - 1); }
 });
 
 /* ---------- Admin: trainees and their progress, and the course links ---------- */

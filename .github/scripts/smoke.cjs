@@ -68,6 +68,15 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
         assert.match(await p.textContent('.step-count'), new RegExp(`Step ${i} of ${total}`));
         const what = `${tag} day ${day} step ${i}`;
         if (await p.locator('.frame iframe').count()) assert.match(await p.getAttribute('.frame iframe', 'src'), new RegExp(`${DECK.source}|${VIDEO.source}`), what);
+        if (await p.locator('.slide-frame').count()) {
+          // a lesson deck kept on this site: the slide shows, › pages it, and the slide text opens
+          assert.match(await p.getAttribute('.slide-frame img', 'src'), /^\/decks\/[a-z-]+\/01\.webp$/, what);
+          await p.waitForFunction(() => { const i = document.querySelector('.slide-frame img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 10000 }).catch(() => assert.fail(what + ': the slide image loads'));
+          await p.click('.slide-nav.next');
+          assert.match(await p.textContent('[id^="sl-cap-"]'), /Slide 2 of \d+/, what + ': › pages the deck');
+          await p.click('button:has-text("Slide text")'); await p.waitForSelector('#overlay .mh-title'); await p.click('#overlay .btn');
+          await p.click('.slide-nav.prev');
+        }
         if (await p.locator('.doc-frame').count()) {
           assert.match(await p.getAttribute('.doc-frame iframe', 'src'), VIDEO, what);
           await p.click('.doc-tabs button:nth-child(2)');
@@ -142,9 +151,9 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
   await a.click('.admin-table button:has-text("Answers")');
   assert.match(await a.textContent('#overlay'), /Answer from 1366px/, 'a trainer reads the trainee\'s answers');
   await a.click('#overlay .btn');
-  await a.fill('#cl-d1-deck', 'https://example.com/not-canva');
+  await a.fill('#cl-d1-video', 'https://example.com/not-drive');
   await a.click('text=Save course links');
-  await a.waitForSelector('#toast.show:has-text("canva.com/design")');
+  await a.waitForSelector('#toast.show:has-text("drive.google.com")');
   await a.click('.nav button:has-text("Day 5")'); await a.waitForSelector('.obj-list');
   await a.click('.stage-bar .btn-primary'); await a.waitForSelector('.stage-agenda');
   assert.equal(await a.locator('.trainer-notes').count(), 1, 'a trainer sees the trainer notes');

@@ -14,6 +14,9 @@
    topics     — the day's outline, in deck order, with the slides each covers.
    modules    — the day's modules, in order. Each has a stable id (progress is
                 saved against it too) and is one of:
+                  kind "slides" — a lesson deck kept on this site: deck is its id in
+                                 js/cs-decks.js (the slide images in decks/<deck>/,
+                                 built by decks/build_decks.py).
                   kind "deck"  — a Canva deck. link: the Canva view link
                                  (canva.com/design/<id>/<token>/view); the page
                                  embeds it as …/view?embed, so trainees see the
@@ -74,8 +77,7 @@ window.LN_COURSE = {
         ]
       },
       modules: [
-        { id: "d1-deck", kind: "deck", title: "Liens, Lien Holders & Reductions", slides: 34,
-          link: "https://www.canva.com/design/DAGthtOQUg4/8AoCnBiC8yWJGOM_zLUXjg/view" },
+        { id: "d1-deck", kind: "slides", deck: "liens", title: "Liens, Lien Holders & Reductions", slides: 34 },
         { id: "d1-video", kind: "video", title: "Liens, Lien Holders & Reductions",
           link: "https://drive.google.com/file/d/1rmdqifC5m_3c9FYDZkrzsUampVKmUMaY/view" },
         { id: "d1-lv-tutorial", kind: "video", title: "Tutorial Video: Lien Balance Verification Request", label: "LV Tutorial",
@@ -133,8 +135,7 @@ window.LN_COURSE = {
         { h: "Health Plan Guide: Whose Law Governs the Reduction" }
       ],
       modules: [
-        { id: "d2-deck", kind: "deck", title: "Health Subrogation: ERISA & Government Plan Liens", slides: 72,
-          link: "https://www.canva.com/design/DAHabx7BhKE/BPidIfAISKJuol56ntSmZg/view" },
+        { id: "d2-deck", kind: "slides", deck: "health-subro", title: "Health Subrogation: ERISA & Government Plan Liens", slides: 72 },
         { id: "d2-video", kind: "video", title: "Health Subrogation: ERISA & Government Plan Liens",
           link: "https://drive.google.com/file/d/1sUjQCpEqkrvf802Ck23aajx4Z2ox8zgE/view" },
         { id: "d2-plan-guide", kind: "guide", title: "Health Plan Guide", label: "Health Plan Guide",

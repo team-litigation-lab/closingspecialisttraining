@@ -31,6 +31,17 @@ The same screens as Lien Negotiator: **Day cards** on the dashboard → the day'
 | `cards/` | The **Closing Specialist Lesson Cards** in the Foundational Training Card format, and `cards/index.html`, which shows them all (served at `/cards/`). |
 | `plan/closing-specialist-training-plan.md` | The 5-day plan: schedule, sources, graded items and sign-off. |
 
+## 📚 The lesson decks (kept on this site, not in Canva)
+
+The Day 1 and Day 2 decks are this site's own, in the CM course's format: each slide is an image in `decks/<deck>/NN.webp` with its text in `decks/<deck>/text.json`, and `decks/build_decks.py` builds `js/cs-decks.js` (each slide's title, section and text). A `"slides"` module (`deck: "<id>"`) shows the deck with ‹ › (and the arrow keys), the slide's section, **📝 Slide text** and **⛶ Full screen**. Nothing loads from Canva, so trainees need no Canva access.
+
+| Deck | Slides | Day |
+|---|---|---|
+| `liens` | 34 | Day 1 · Liens, Lien Holders & Reductions |
+| `health-subro` | 72 | Day 2 · ERISA & Government Plan Liens |
+
+To change a deck: replace its slide images and `text.json`, adjust its sections in `decks/build_decks.py`, then `python3 decks/build_decks.py`.
+
 ## 🔐 Sign in on the Main Portal only
 
 As in every LSH program: trainees sign in once, on the LSH Training Portal, and open this program from LSH Academy Index. The Portal sends them here with a signed, short-lived ticket (`?ticket=…`); `js/portal-gate.js` posts it to `/api/auth/portal`, and the Worker signs the trainee in and approves them. Someone who opens this site's link directly gets the *Admin* sign-in (`MASTER_ADMIN_PASSWORD`); a name + batch typed here is refused.
