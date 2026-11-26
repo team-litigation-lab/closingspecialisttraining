@@ -115,14 +115,8 @@ function show(id){
   window.overlay(`<div class="mh-day">${E(r.batch || "")} · Scorecard</div><div class="mh-title">${E(r.name || r.id)}</div>`, `<div class="sc-card">${cardHtml(r, (S.admin.progress || {})[id])}</div>`);
 }
 
-// 🏅 the dashboard band's pill, as on the EA / PA Track: a trainee's own Scorecard, or the batch's for a trainer.
-function dashPill(){
-  const S = window.state;
-  if(S.isAdmin) return `<button type="button" class="dash-sc-pill" onclick="CSScore.openAdmin()">🏅 Scorecards<span>The batch · each day's score · result</span></button>`;
-  const s = compute(S.trainee, S.progress);
-  return `<button type="button" class="dash-sc-pill" onclick="goto('scorecard')">🏅 My Scorecard<span>${s.average == null ? "Practice · Case work · Process questions" : `Average ${s.average} · ${s.daysDone}/${s.days.length} days · ${E(s.result)}`}</span></button>`;
-}
+// Trainers open the batch's Scorecards from 🏅 Scorecards in the top bar.
 function openAdmin(){ window.goto("admin"); setTimeout(() => { const el = document.getElementById("sc-admin"); if(el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 350); }
 
-window.CSScore = { PASS, compute, view, adminSection, show, dashPill, openAdmin };
+window.CSScore = { PASS, compute, view, adminSection, show, openAdmin };
 })();
