@@ -36,13 +36,13 @@ CSS = """
 body{background:#0E1124;font-family:'Montserrat',Arial,sans-serif;}
 section{position:relative;width:1920px;height:1080px;overflow:hidden;background:#1F2440;color:#fff;margin:0 auto 40px;}
 .lines{position:absolute;right:60px;top:40px;width:280px;height:200px;}
-.band{position:absolute;left:-200px;right:-200px;height:90px;background:#DB8437;transform:rotate(-8deg);}
-.band2{position:absolute;left:-200px;right:-200px;height:14px;background:#A8592A;transform:rotate(-8deg);}
+.band{position:absolute;left:-200px;right:-200px;height:18px;background:#DB8437;transform:rotate(-8deg);}
+.band2{position:absolute;left:-200px;right:-200px;height:8px;background:#3A4170;transform:rotate(-8deg);}
 .logo{position:absolute;right:56px;bottom:40px;width:150px;height:92px;background:#fff;border-radius:12px;padding:8px 12px;}
 .logo img{width:100%;height:100%;object-fit:contain;display:block;}
 .foot{position:absolute;left:96px;bottom:56px;font-size:20px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#8E93B2;}
-.topbar{position:absolute;left:0;top:0;width:180px;height:10px;background:#DB8437;}
-.kicker{font-size:24px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#DB8437;}
+.topbar{display:none;}
+.kicker{font-size:24px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#AEB3CF;}
 .title{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1;color:#fff;}
 .rule{width:100px;height:7px;background:#DB8437;margin:26px 0 36px;}
 /* cover and section */
@@ -60,25 +60,25 @@ ul,ol{list-style:none;}
 li{position:relative;font-size:37px;line-height:1.45;font-weight:600;color:#fff;padding-left:52px;margin-bottom:22px;max-width:1600px;}
 ul li::before{content:"";position:absolute;left:6px;top:20px;width:16px;height:16px;background:#DB8437;}
 ol{counter-reset:n;} ol li{counter-increment:n;padding-left:84px;}
-ol li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:-4px;font-family:'Bebas Neue',Impact,sans-serif;font-size:56px;color:#DB8437;}
+ol li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:-4px;font-family:'Bebas Neue',Impact,sans-serif;font-size:56px;color:#F0C08A;}
 ul.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:80px;}
-.ex{border-left:8px solid #DB8437;background:#2A3058;border-radius:0 16px 16px 0;padding:28px 36px;max-width:1500px;}
-.ex b{display:block;font-size:24px;letter-spacing:.18em;text-transform:uppercase;color:#F0C08A;margin-bottom:14px;}
+.ex{border-left:6px solid #DB8437;background:#2A3058;border-radius:0 16px 16px 0;padding:28px 36px;max-width:1500px;}
+.ex b{display:block;font-size:24px;letter-spacing:.18em;text-transform:uppercase;color:#AEB3CF;margin-bottom:14px;}
 .ex li{font-size:34px;margin-bottom:12px;}
-.big{position:absolute;right:120px;top:300px;font-family:'Bebas Neue',Impact,sans-serif;font-size:420px;line-height:1;color:#DB8437;opacity:.22;}
+.big{position:absolute;right:120px;top:300px;font-family:'Bebas Neue',Impact,sans-serif;font-size:420px;line-height:1;color:#FFFFFF;opacity:.07;}
 .has-big .lead{max-width:1240px;}
-table{border-collapse:collapse;width:100%;font-size:27px;}
-th{background:#DB8437;color:#fff;text-align:left;padding:16px 18px;font-weight:800;}
-td{padding:16px 18px;color:#fff;font-weight:600;border-bottom:1px solid #3A4170;}
+table{border-collapse:collapse;width:100%;font-size:25px;}
+th{background:#2E3560;color:#fff;text-align:left;padding:12px 16px;font-weight:800;border-bottom:4px solid #DB8437;}
+td{padding:11px 16px;color:#fff;font-weight:600;border-bottom:1px solid #3A4170;}
 tr:nth-child(even) td{background:#262C50;}
 td:first-child{font-weight:800;}
-.letter{background:#fff;color:#1F2440;border-radius:16px;padding:40px 56px;max-width:1500px;border-top:10px solid #DB8437;}
+.letter{background:#fff;color:#1F2440;border-radius:16px;padding:40px 56px;max-width:1500px;border-top:6px solid #DB8437;}
 .letter p{font-size:29px;line-height:1.55;font-weight:500;margin-bottom:16px;}
 .letter p:first-child{font-weight:800;}
 """
 
 LINES = ('<svg class="lines" viewBox="0 0 280 200"><line x1="20" y1="190" x2="270" y2="20" stroke="#DB8437" stroke-width="7"/>'
-         '<line x1="60" y1="200" x2="280" y2="52" stroke="#A8592A" stroke-width="5"/></svg>')
+         '<line x1="60" y1="200" x2="280" y2="52" stroke="#3A4170" stroke-width="5"/></svg>')
 
 
 def body(s):
@@ -108,7 +108,7 @@ def page(s, deck, logo):
         size = "cover" if kind == "cover" else "section"
         lead = f'<p class="lead">{E(s["lead"])}</p>' if s.get("lead") else ""
         return (f'<section class="{size}" {attrs}>{LINES}'
-                f'<div class="band" style="bottom:170px"></div><div class="band2" style="bottom:120px"></div>'
+                f'<div class="band" style="bottom:230px"></div><div class="band2" style="bottom:200px"></div>'
                 f'<div class="wrap"><p class="kicker">{E(s["kicker"])}</p><h1 class="title">{E(s["title"])}</h1>{lead}</div>'
                 f'{logo_html}</section>')
     big = f'<div class="big">{E(s["big"])}</div>' if s.get("big") else ""
