@@ -1,0 +1,69 @@
+/* ============================================================
+   The dashboard in the LSH standard elite design, as the Case Management course draws it:
+   🧰 Know Your Tools (a navy banner with a gold edge and a white-outlined Review), the Day cards in the LSH Academy
+   Index frame (navy along the top fading to gold, on a white card) with a grey head, the icon and the theme with a short
+   orange rule, the day's status, Start / Review filling a grey row over ☰ Topics | 🏅 Scorecard and the day's ▶ Video in
+   a cream row at the foot; then the stats band (progress, scores, My Score Card) in navy under the cards, and the navy
+   footer. Loaded after css/cs-elite.css.
+   ============================================================ */
+:root{--cm-navy:#1E2340;--cm-navy2:#343C66;--cm-gold:#DB8437;--cm-ink:#141A2E;--cm-ink2:#2A3048;--cm-line:#9CA3B8;}
+
+/* 🧰 Know Your Tools */
+main.main-dash .kt-card{display:flex;align-items:center;gap:20px;margin:0 0 16px;padding:22px 28px;min-height:104px;border-radius:16px;
+  background:linear-gradient(135deg,var(--cm-navy) 0%,var(--cm-navy2) 100%);border:1px solid #2C335A;border-left:7px solid var(--cm-gold);
+  box-shadow:0 10px 24px -16px rgba(38,43,69,.6);}
+.kt-card-ic{font-size:42px;line-height:1;color:#fff;}
+.kt-card > div{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.kt-card b{font:800 24px 'Poppins','Inter',sans-serif;color:#fff;}
+.kt-card small{font:600 16.5px/1.45 'Inter',sans-serif;color:#D9DCEA;}
+.kt-card .btn.btn-ghost{padding:12px 30px;font-size:17px;font-weight:800;border-radius:12px;color:#fff;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.75);}
+.kt-card .btn.btn-ghost:hover{background:#fff;color:var(--cm-navy);}
+@media (max-width:700px){ .kt-card{flex-wrap:wrap;padding:18px;} .kt-card .btn{width:100%;} }
+
+/* the Day cards */
+main.main-dash .module-card.dc-cm{display:flex;flex-direction:column;overflow:hidden;padding:0;transform:none;
+  border:6px solid transparent;border-radius:22px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(180deg,#1E2340 0%,#2c3360 30%,#a8692f 78%,#DB8437 100%) border-box;
+  box-shadow:0 16px 30px -16px rgba(30,35,64,.45),0 4px 10px -6px rgba(30,35,64,.2);}
+main.main-dash .module-card.dc-cm::before{display:none;}
+main.main-dash .module-card.dc-cm:hover{transform:none;filter:saturate(1.08);}
+.dc-cm .module-head{background:#F4F5F9;border-bottom:1px solid var(--cm-line);padding:16px 12px;text-align:center;}
+.dc-cm .module-head .mh-title{color:var(--cm-ink);font:700 15.5px 'Poppins','Inter',sans-serif;}
+.dc-cm .module-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:26px 14px 12px;text-align:center;}
+.dc-cm .module-icon{font-size:30px;line-height:1;}
+.dc-cm .dc-theme{font:600 15px/1.4 'Poppins','Inter',sans-serif;color:var(--cm-ink);}
+.dc-cm .dc-theme::after{content:"";display:block;width:38px;height:3px;border-radius:2px;background:var(--cm-gold);margin:12px auto 0;}
+.dc-cm .dc-status{padding:6px 16px 12px;font-size:13px;font-weight:600;color:var(--cm-ink2);}
+.dc-cm .dc-status b{color:var(--cm-ink);}
+.dc-cm .dc-status-empty{visibility:hidden;}
+.dc-cm .mc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--cm-line);}
+.dc-cm .mc-grid > button{margin:0;border:0;border-radius:0;box-shadow:none;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;font-family:inherit;}
+.dc-cm .mc-grid > .module-start-btn{grid-column:1 / -1;padding:12px 10px;font-size:15px;font-weight:800;background:#E9EBF2;color:var(--cm-ink);}
+.dc-cm .mc-grid > .module-start-btn:hover,.dc-cm:hover .mc-grid > .module-start-btn{background:#353B57;color:#fff;}
+.dc-cm .mc-grid > button:not(.module-start-btn){padding:10px 6px;font-size:12.5px;font-weight:700;background:#fff;color:var(--cm-ink2);border-top:1px solid var(--cm-line);}
+.dc-cm .mc-grid > button:not(.module-start-btn):first-of-type,.dc-cm .mc-grid > .module-topics-btn{border-right:1px solid var(--cm-line);}
+.dc-cm .mc-grid > button:not(.module-start-btn):hover{background:#F3F4F8;color:var(--cm-ink);}
+.dc-cm .mc-grid .module-topics-btn span{color:#4A5070;}
+.dc-cm .dc-foot{display:block;width:100%;margin:0;padding:12px 10px;border:0;border-top:1px solid var(--cm-line);border-radius:0;background:#FFF5E8;
+  color:var(--cm-ink);font:800 15px 'Poppins','Inter',sans-serif;cursor:pointer;}
+.dc-cm .dc-foot:hover{background:#FBE6CF;}
+.dc-cm.mc-done .module-head{background:#EAF4EE;}
+.dc-cm button:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--cm-gold);}
+
+/* the stats band under the cards */
+.dash-band{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:16px 0 4px;padding:10px;border-radius:16px;
+  background:linear-gradient(135deg,var(--cm-navy) 0%,var(--cm-navy2) 100%);border:1px solid #2C335A;}
+.db-stat{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;padding:12px 16px;border-radius:12px;text-align:left;font:inherit;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff;}
+.db-stat b{font:800 21px 'Poppins','Inter',sans-serif;color:#fff;}
+.db-stat span{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#C9CCDD;}
+.db-stat small{font-size:11.5px;color:#C9CCDD;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+button.db-stat{cursor:pointer;}
+.db-score{background:rgba(219,132,55,.22);border-color:rgba(240,192,138,.55);}
+.db-score:hover{background:rgba(219,132,55,.36);}
+.db-score:focus-visible{outline:none;box-shadow:0 0 0 3px #F0C08A;}
+
+/* the footer */
+.footer-note.lsh-foot{margin-top:18px;padding:12px 16px;background:var(--cm-navy);border-top:3px solid var(--cm-gold);color:#C9CCDD;text-align:center;font-size:12px;}
+.footer-note.lsh-foot b{color:#fff;font-size:14px;}
+.footer-note.lsh-foot .mono{color:#9EA3BD;}
+@media (prefers-reduced-motion: reduce){ main.main-dash .module-card.dc-cm:hover{filter:none;} }

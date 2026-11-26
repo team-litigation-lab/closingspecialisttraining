@@ -563,12 +563,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 })();
 </script>
 <link rel="stylesheet" href="/css/ln-deck.css?v=2026.11.26">
-<link rel="stylesheet" href="/css/cs-elite.css?v=2026.11.26">
+<link rel="stylesheet" href="/css/cs-elite.css?v=2026.11.27a">
+<link rel="stylesheet" href="/css/cs-dash.css?v=2026.11.27a">
 <script src="/js/portal-gate.js?v=2026.10.23-dashboard"></script>
-<script src="/js/cs-decks.js?v=2026.11.26b"></script>
-<script src="/js/cs-practice.js?v=2026.11.26b"></script>
-<script src="/js/cs-scorecard.js?v=2026.11.26"></script>
-<script src="/js/cs-course.js?v=2026.11.26b"></script>
+<script src="/js/cs-decks.js?v=2026.11.27a"></script>
+<script src="/js/cs-practice.js?v=2026.11.27a"></script>
+<script src="/js/cs-scorecard.js?v=2026.11.27a"></script>
+<script src="/js/cs-course.js?v=2026.11.27a"></script>
 <script src="/js/ln-desk-cases.js?v=2026.11.12"></script>
 <style>html.lsh-booting #app{visibility:hidden;}</style>
 <script>document.documentElement.classList.add("lsh-booting");setTimeout(function(){document.documentElement.classList.remove("lsh-booting");},4000);</script>
@@ -583,7 +584,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
    repo) expects of an engine: state, render(), goto(), authStatus(), logout(), setAdminToken(),
    setTraineeToken(), submitLogin() and resumeWhereLeftOff().
    ============================================================ */
-const APP_BUILD = "2026.11.12-4";
+const APP_BUILD = "2026.11.27-1";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/logo.svg";
 const COURSE = window.LN_COURSE;
@@ -764,7 +765,7 @@ function topbar(){
     <div class="topbar-right">${who ? `<span class="who">${esc(who)}</span>` : ""}${nav.length ? `<nav class="nav">${nav.join("")}</nav>` : ""}</div>
   </div></header>`;
 }
-function footer(){ return `<div class="footer-note">LSH Closing Specialist Track · Internal Training Portal · <span class="mono">build ${APP_BUILD}</span></div>`; }
+function footer(){ return `<footer class="footer-note lsh-foot"><b>© ${new Date().getFullYear()} Legal Support Help. All Rights Reserved.</b> · LSH Closing Specialist Track · Internal Training Portal · Progress saves to your account once you sign in · <span class="mono">build ${APP_BUILD}</span></footer>`; }
 
 // The dashboard banner, as the CM course draws it: the completion ribbon (its completionRibbonSvg), the eyebrow and the
 // title between two sparks, then ▶ Continue where you left off (once a day has been started).
@@ -816,21 +817,74 @@ function dashBanner(){
     <div class="dash-hero-row">${r ? `<button type="button" class="dash-resume-btn" onclick="resumeDay()" title="Back to ${esc(r.label)}">▶ Continue where you left off<span>${esc(r.label)}</span></button>` : ""}${CSScore.dashPill()}</div>
   </div>`;
 }
-// The dashboard: one Day card per day, as the CM course draws them (Day n · title in the head, the icon and the theme
-// in the middle, Start, then ☰ Topics).
+// The dashboard, in the CM course's standard: the banner, 🧰 Know Your Tools, one framed Day card per day (Day n · title in
+// the head; the icon, the theme and the day's status in the middle; Start / Review over ☰ Topics and 🏅 Scorecard; the day's
+// recorded class at the foot), then the stats band (progress, scores and My Score Card) under the cards.
+function openModule(day, id){
+  const d = dayByNum(day); if(!d) return;
+  const i = d.modules.findIndex((m) => m.id === id); if(i < 0) return;
+  state.dayNum = day; state.step = i + 1; goto("player");
+}
+function footModule(d){ return d.modules.find((m) => m.kind === "video") || d.modules.find((m) => m.kind === "practice"); }
+function dayStatusLine(d, st, sc){
+  if(state.isAdmin) return `<b>${d.modules.length}</b> modules · <b>${d.topics.length}</b> topics`;
+  const x = sc && sc.days.find((y) => y.day === d.day);
+  if(x && typeof x.score === "number") return `Day score <b>${x.score}%</b> · ${x.result === "Passed" ? "✓ passed" : x.result === "Needs work" ? `${CSScore.PASS}% to pass` : "in progress"}`;
+  if(st === "open") return `<b>${dayCount(d)}/${d.modules.length}</b> modules done`;
+  if(st === "done") return "✓ Completed";
+  return "";
+}
+function ktBanner(){
+  const d = COURSE.days.find((x) => x.modules.some((m) => m.kind === "tools")); if(!d) return "";
+  const m = d.modules.find((x) => x.kind === "tools");
+  return `<div class="kt-card"><span class="kt-card-ic" aria-hidden="true">🧰</span><div><b>Know Your Tools</b><small>Every tool the Closing Specialist uses, and the ones to open every time you log in.</small></div>
+    <button type="button" class="btn btn-ghost" onclick="openModule(${d.day},'${m.id}')">Review</button></div>`;
+}
+function statsBand(sc){
+  const n = COURSE.days.length;
+  if(state.isAdmin){
+    const mods = COURSE.days.reduce((a, d) => a + d.modules.length, 0), px = COURSE.days.reduce((a, d) => a + d.modules.filter((m) => m.kind === "practice").length, 0);
+    return `<aside class="dash-band" aria-label="Course at a glance">
+      <div class="db-stat"><b>${n}</b><span>Training days</span></div>
+      <div class="db-stat"><b>${mods}</b><span>Modules</span></div>
+      <div class="db-stat"><b>${px}</b><span>Practice sessions &amp; simulations</span></div>
+      <div class="db-stat"><b>${CSScore.PASS}%</b><span>Pass mark</span><small>On every graded piece</small></div>
+      <button type="button" class="db-stat db-score" onclick="CSScore.openAdmin()"><b>🏅 Scorecards</b><span>The batch</span><small>Each trainee's day scores and result →</small></button>
+    </aside>`;
+  }
+  const all = sc.days.flatMap((x) => x.pieces);
+  const avgOf = (k) => { const v = all.filter((p) => p.kind === k && typeof p.score === "number").map((p) => p.score); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : null; };
+  const px = all.filter((p) => p.kind === "practice"), pxRun = px.filter((p) => typeof p.score === "number").length;
+  const pct = Math.round(sc.daysDone / n * 100), pr = avgOf("practice"), cw = avgOf("case");
+  const pc = (v) => v == null ? "—" : v + "%";
+  return `<aside class="dash-band" aria-label="Your progress">
+    <div class="db-stat"><b>${pct}%</b><span>Program complete</span></div>
+    <div class="db-stat"><b>${pc(sc.average)}</b><span>Average day score</span><small>Pass mark ${CSScore.PASS}%</small></div>
+    <div class="db-stat"><b>${sc.daysDone} / ${n}</b><span>Days completed</span></div>
+    <div class="db-stat"><b>${pc(pr)}</b><span>Practice &amp; simulations</span><small>${pxRun} of ${px.length} run · best scores</small></div>
+    <div class="db-stat"><b>${pc(cw)}</b><span>Lien Desk case work</span><small>Automated grader</small></div>
+    <button type="button" class="db-stat db-score" onclick="goto('scorecard')"><b>${pc(sc.average)}</b><span>🏅 My Score Card</span><small>${esc(sc.result)} · ${sc.piecesPassed}/${sc.piecesTotal} graded pieces passed →</small></button>
+  </aside>`;
+}
 function viewDashboard(){
-  return dashBanner() + `<div class="module-grid day-grid" style="--days:${COURSE.days.length}">${COURSE.days.map((d) => {
-    const st = state.isAdmin ? "new" : dayStatus(d);
-    return `<article class="module-card day-card mc-${st}" id="day-${d.day}">
-      <div class="module-head"><div class="mh-title">Day ${d.day} · ${esc(d.title)}</div>${st === "done" ? `<div class="mh-day">✓ Completed</div>` : ""}</div>
+  const sc = state.isAdmin ? null : CSScore.compute(state.trainee, state.progress);
+  return dashBanner() + ktBanner() + `<div class="module-grid day-grid" style="--days:${COURSE.days.length}">${COURSE.days.map((d) => {
+    const st = state.isAdmin ? "new" : dayStatus(d), line = dayStatusLine(d, st, sc), f = footModule(d);
+    return `<article class="module-card day-card dc-cm mc-${st}" id="day-${d.day}">
+      <div class="module-head"><div class="mh-title">Day ${d.day} · ${esc(d.title)}</div></div>
       <div class="module-body">
         <div class="module-icon" aria-hidden="true">${d.icon}</div>
-        <div class="module-theme tk-pill" style="--tkd:${(d.day - 1) * 0.6}s"><span class="tk-name">${esc(d.theme)}</span></div>
+        <div class="dc-theme">${esc(d.theme)}</div>
       </div>
-      <button class="module-start-btn" onclick="goto('day',${d.day})">${st === "done" ? "Review" : st === "open" ? "Continue" : "Start"}</button>
-      <div class="mc-row"><button class="module-topics-btn" onclick="showTopics(${d.day})">☰ Topics <span>· ${d.topics.length}</span></button>${st !== "new" ? `<span class="mc-count">${dayCount(d)}/${d.modules.length} modules</span>` : `<span class="mc-count">${d.modules.length} modules</span>`}</div>
+      <div class="dc-status${line ? "" : " dc-status-empty"}">${line || "&nbsp;"}</div>
+      <div class="mc-grid">
+        <button class="module-start-btn" onclick="goto('day',${d.day})">${st === "done" ? "Review" : st === "open" ? "Continue" : "Start"}</button>
+        <button class="module-topics-btn" onclick="showTopics(${d.day})">☰ Topics <span>· ${d.topics.length}</span></button>
+        <button class="dc-sc-btn" onclick="${state.isAdmin ? "CSScore.openAdmin()" : "goto('scorecard')"}">🏅 Scorecard</button>
+      </div>
+      ${f ? `<button class="dc-foot" onclick="openModule(${d.day},'${f.id}')">${f.kind === "video" ? "▶ Video" : "🧪 Practice"}</button>` : ""}
     </article>`;
-  }).join("")}</div>`;
+  }).join("")}</div>` + statsBand(sc);
 }
 function closeOverlay(){ const o = document.getElementById("overlay"); if(o) o.remove(); }
 function overlay(head, body){
