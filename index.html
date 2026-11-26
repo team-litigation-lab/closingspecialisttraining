@@ -564,7 +564,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 </script>
 <link rel="stylesheet" href="/css/ln-deck.css?v=2026.11.26">
 <link rel="stylesheet" href="/css/cs-elite.css?v=2026.11.27a">
-<link rel="stylesheet" href="/css/cs-dash.css?v=2026.11.27c">
+<link rel="stylesheet" href="/css/cs-dash.css?v=2026.11.27d">
 <script src="/js/portal-gate.js?v=2026.10.23-dashboard"></script>
 <script src="/js/cs-decks.js?v=2026.11.27a"></script>
 <script src="/js/cs-practice.js?v=2026.11.27a"></script>
@@ -584,7 +584,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
    repo) expects of an engine: state, render(), goto(), authStatus(), logout(), setAdminToken(),
    setTraineeToken(), submitLogin() and resumeWhereLeftOff().
    ============================================================ */
-const APP_BUILD = "2026.11.27-3";
+const APP_BUILD = "2026.11.27-4";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/logo.svg";
 const COURSE = window.LN_COURSE;
@@ -814,7 +814,7 @@ function dashBanner(){
         <h1>${SPARK(true)}Closing Specialist Professional Development Workshop${SPARK(false)}</h1>
       </div>
     </div>
-    <div class="dash-hero-row">${r ? `<button type="button" class="dash-resume-btn" onclick="resumeDay()" title="Back to ${esc(r.label)}">▶ Continue where you left off<span>${esc(r.label)}</span></button>` : ""}${CSScore.dashPill()}</div>
+    ${r ? `<div class="dash-hero-row"><button type="button" class="dash-resume-btn" onclick="resumeDay()" title="Back to ${esc(r.label)}">▶ Continue where you left off<span>${esc(r.label)}</span></button></div>` : ""}
   </div>`;
 }
 // The dashboard, in the CM course's standard: the banner, 🧰 Know Your Tools, one framed Day card per day (Day n · title in
