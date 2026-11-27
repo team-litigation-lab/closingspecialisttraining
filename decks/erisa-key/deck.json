@@ -3,126 +3,220 @@
  "sections": [
   [
    1,
+   1,
+   "ERISA Liens"
+  ],
+  [
+   2,
+   2,
+   "State Law Doctrines vs. ERISA"
+  ],
+  [
    3,
-   "ERISA Liens: the Basics"
+   3,
+   "ERISA Liens"
   ],
   [
    4,
+   4,
+   "Identifying and Confirming ERISA Liens"
+  ],
+  [
+   5,
+   5,
+   "ERISA Verification Flowchart (Step-by-Step)"
+  ],
+  [
+   6,
+   7,
+   "ERISA Verification"
+  ],
+  [
    8,
-   "Identifying and Verifying ERISA Liens"
+   8,
+   "Quick Reference"
   ],
   [
    9,
+   9,
+   "ERISA Negotiation Strategy (High-Level)"
+  ],
+  [
+   10,
+   12,
+   "ERISA Workflow"
+  ],
+  [
    13,
-   "Negotiating ERISA Liens"
+   13,
+   "Wrap-Up"
   ],
   [
    14,
-   18,
-   "Government Plans: Medicare, Medicaid & the VA"
+   14,
+   "ERISA vs Government Health Plans – Key Differences"
+  ],
+  [
+   15,
+   15,
+   "How Medicare, Medicaid, VA, and ERISA Plans are Processed in PI Cases"
+  ],
+  [
+   16,
+   16,
+   "Government Health Plans & Lien Management"
+  ],
+  [
+   17,
+   22,
+   "Medicaid Lien Workflow – Step by Step"
+  ],
+  [
+   23,
+   27,
+   "VA Health Care Lien Workflow – Step By Step"
   ]
  ],
  "sources": [
   {
-   "src": "erisa",
-   "n": 3
-  },
-  {
-   "src": "erisa",
+   "src": "ln2",
    "n": 4
   },
   {
-   "src": "erisa",
-   "n": 6
+   "src": "ln2",
+   "n": 5
   },
   {
-   "src": "erisa",
+   "src": "ln2",
    "n": 7
   },
   {
-   "src": "erisa",
-   "n": 11
+   "src": "ln2",
+   "n": 8
   },
   {
-   "src": "erisa",
-   "n": 19
+   "src": "ln2",
+   "n": 12
   },
   {
-   "src": "erisa",
+   "src": "ln2",
    "n": 20
   },
   {
-   "src": "erisa",
-   "n": 29
+   "src": "ln2",
+   "n": 21
   },
   {
-   "src": "erisa",
-   "n": 31
+   "src": "ln2",
+   "n": 30
   },
   {
-   "src": "erisa",
-   "n": 40
+   "src": "ln2",
+   "n": 32
   },
   {
-   "src": "erisa",
+   "src": "ln2",
    "n": 41
   },
   {
-   "src": "erisa",
-   "n": 43
+   "src": "ln2",
+   "n": 42
   },
   {
-   "src": "erisa",
-   "n": 52
+   "src": "ln2",
+   "n": 44
   },
   {
-   "src": "erisa",
-   "n": 50
+   "src": "ln2",
+   "n": 53
   },
   {
-   "src": "erisa",
-   "n": 57
+   "src": "ln2",
+   "n": 51
   },
   {
-   "src": "erisa",
-   "n": 60
+   "src": "ln2",
+   "n": 58
   },
   {
-   "src": "erisa",
-   "n": 62
+   "src": "ln2",
+   "n": 61
   },
   {
-   "src": "erisa",
+   "src": "ln2",
    "n": 63
+  },
+  {
+   "src": "ln2",
+   "n": 63
+  },
+  {
+   "src": "ln2",
+   "n": 63
+  },
+  {
+   "src": "ln2",
+   "n": 63
+  },
+  {
+   "src": "ln2",
+   "n": 63
+  },
+  {
+   "src": "ln2",
+   "n": 63
+  },
+  {
+   "src": "ln2",
+   "n": 64
+  },
+  {
+   "src": "ln2",
+   "n": 64
+  },
+  {
+   "src": "ln2",
+   "n": 64
+  },
+  {
+   "src": "ln2",
+   "n": 64
+  },
+  {
+   "src": "ln2",
+   "n": 64
   }
  ],
  "titles": [
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null
+  "Why ERISA Liens Are Different",
+  "Made Whole Doctrine",
+  "Self-Funded vs. Fully Insured Plans",
+  "Simple ERISA Spotting Checklist (1 of 3)",
+  "Step 1: Identify the Source Document",
+  "Quick Decision Rules",
+  "Common Pitfalls",
+  "Quick Reference - ERISA Administrator Guide",
+  "1. Reviewing plan language for ambiguity",
+  "ERISA Lien Processing Workflow (Step by Step)",
+  "ERISA Do’s and Don’ts",
+  "Real-World Negotiation Tips",
+  "Key Takeaways",
+  "Section 3 – Quick Comparison Table",
+  "Government Health Plans & Lien Management",
+  "Medicare Lien Workflow – Step by Step",
+  "Identify Medicaid Coverage",
+  "Notify the State Medicaid Agency",
+  "Request Medicaid Lien Amount",
+  "Apply State-Specific Rules",
+  "Negotiate (If Allowed)",
+  "Payment & Case Closure",
+  "Identify Medicaid Coverage",
+  "VA Assertion of Claim",
+  "Request Itemized Charges",
+  "Limited Negotiation",
+  "Payment & Case Closure"
  ],
  "handouts": {
-  "hs1": "/handouts/health-subrogation-day-1.pdf",
-  "hs2": "/handouts/health-subrogation-day-2.pdf",
-  "hs3": "/handouts/health-subrogation-day-3.pdf",
-  "hs4": "/handouts/health-subrogation-day-4.pdf",
-  "hs5": "/handouts/health-subrogation-day-5.pdf",
-  "liens": "/handouts/liens-lien-holders-reductions.pdf",
-  "erisa": "/handouts/erisa-government-plan-liens.pdf"
+  "ln2": "/handouts/std-ln2.pdf"
  }
 }

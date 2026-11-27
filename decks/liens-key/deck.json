@@ -3,121 +3,200 @@
  "sections": [
   [
    1,
-   6,
-   "What Liens Are and Who Holds Them"
+   3,
+   "Liens"
   ],
   [
-   7,
-   9,
-   "Lien Negotiation, Subrogation and Reduction"
+   4,
+   4,
+   "Part One"
   ],
   [
-   10,
+   5,
+   11,
+   "How to Identify Liens"
+  ],
+  [
+   12,
+   12,
+   "Introduction"
+  ],
+  [
+   13,
+   13,
+   "Part Two"
+  ],
+  [
+   14,
    15,
-   "The Eight Steps: Third-Party Payors to Close-Out"
+   "Subrogation and Reduction"
   ],
   [
    16,
+   16,
+   "Subrogation and Reduction · Step 1 of 8"
+  ],
+  [
    17,
+   17,
+   "Subrogation and Reduction · Step 2 of 8"
+  ],
+  [
+   18,
+   18,
+   "Subrogation and Reduction · Step 3 of 8"
+  ],
+  [
+   19,
+   19,
+   "Subrogation and Reduction · Step 5 of 8"
+  ],
+  [
+   20,
+   20,
+   "Subrogation and Reduction · Step 6 of 8"
+  ],
+  [
+   21,
+   21,
+   "Subrogation and Reduction · Step 7 of 8"
+  ],
+  [
+   22,
+   22,
+   "Part Three"
+  ],
+  [
+   23,
+   24,
    "Medical Bill Reductions"
   ]
  ],
  "sources": [
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 3
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 4
   },
   {
-   "src": "liens",
+   "src": "ln1",
+   "n": 4
+  },
+  {
+   "src": "ln1",
    "n": 5
   },
   {
-   "src": "liens",
+   "src": "ln1",
+   "n": 5
+  },
+  {
+   "src": "ln1",
+   "n": 5
+  },
+  {
+   "src": "ln1",
    "n": 6
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 7
   },
   {
-   "src": "liens",
+   "src": "ln1",
+   "n": 7
+  },
+  {
+   "src": "ln1",
    "n": 10
   },
   {
-   "src": "liens",
+   "src": "ln1",
+   "n": 10
+  },
+  {
+   "src": "ln1",
    "n": 13
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 18
   },
   {
-   "src": "liens",
+   "src": "ln1",
+   "n": 18
+  },
+  {
+   "src": "ln1",
    "n": 19
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 20
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 21
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 22
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 24
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 25
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 26
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 28
   },
   {
-   "src": "liens",
+   "src": "ln1",
+   "n": 28
+  },
+  {
+   "src": "ln1",
    "n": 32
   }
  ],
  "titles": [
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null,
-  null
+  "What Are Liens?",
+  "Possible Lien Holders (1 of 2)",
+  "Possible Lien Holders (2 of 2)",
+  "How to Identify Liens",
+  "Case Audit (1 of 2)",
+  "Case Audit (2 of 2)",
+  "Health Insurance Providers",
+  "Medicare",
+  "Veterans Affairs",
+  "Pre- Settlement Funding Companies",
+  "Pre- Settlement Funding Companies: How to Identify",
+  "Lien Negotiation",
+  "Subrogation and Reduction",
+  "What Is Subrogation?",
+  "What Is a Reduction?",
+  "Identify Third-Party Payors",
+  "Confirm Subrogation Rights or Liens",
+  "Track Payments and Build a Subrogation Log",
+  "Assist with Requesting Reductions",
+  "Obtain Written Confirmation of the Reduction",
+  "Reflect Reductions in the Net Sheet and Disburse Funds",
+  "Medical Bill Reductions",
+  "Medical Bill Reductions",
+  "Sample Request"
  ],
  "handouts": {
-  "hs1": "/handouts/health-subrogation-day-1.pdf",
-  "hs2": "/handouts/health-subrogation-day-2.pdf",
-  "hs3": "/handouts/health-subrogation-day-3.pdf",
-  "hs4": "/handouts/health-subrogation-day-4.pdf",
-  "hs5": "/handouts/health-subrogation-day-5.pdf",
-  "liens": "/handouts/liens-lien-holders-reductions.pdf",
-  "erisa": "/handouts/erisa-government-plan-liens.pdf"
+  "ln1": "/handouts/std-ln1.pdf"
  }
 }

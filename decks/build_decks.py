@@ -29,6 +29,9 @@ SOURCE_NAMES = {
     "lv2": "Medical Lien Balance Verification Training · Day 2",
     "lv3": "Medical Lien Balance Verification Training · Day 3",
     "liens": "Liens, Lien Holders & Reductions",
+    "ln1": "The Lien Negotiator Role · Part 1",
+    "ln2": "The Lien Negotiator Role · Part 2: ERISA & Government Plans",
+    "lv1": "Medical Lien Balance Verification Training · Day 1",
     "erisa": "ERISA & Government Plan Liens",
 }
 # headers repeated on every slide of a deck, which aren't a slide's own title

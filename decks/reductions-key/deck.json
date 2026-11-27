@@ -3,120 +3,200 @@
  "sections": [
   [
    1,
+   1,
+   "Introduction"
+  ],
+  [
+   2,
+   2,
+   "Settlement"
+  ],
+  [
    3,
-   "Lien Negotiation, Settlement and Disbursement"
+   3,
+   "Checklist"
   ],
   [
    4,
+   4,
+   "Part Two"
+  ],
+  [
    5,
+   6,
    "Subrogation and Reduction"
   ],
   [
-   6,
+   7,
+   7,
+   "Subrogation and Reduction · Step 1 of 8"
+  ],
+  [
+   8,
+   8,
+   "Subrogation and Reduction · Step 2 of 8"
+  ],
+  [
+   9,
+   9,
+   "Subrogation and Reduction · Step 3 of 8"
+  ],
+  [
+   10,
+   10,
+   "Subrogation and Reduction · Step 4 of 8"
+  ],
+  [
+   11,
+   11,
+   "Subrogation and Reduction · Step 5 of 8"
+  ],
+  [
+   12,
+   12,
+   "Subrogation and Reduction · Step 6 of 8"
+  ],
+  [
    13,
-   "The Eight Steps: Third-Party Payors to Close-Out"
+   13,
+   "Subrogation and Reduction · Step 7 of 8"
   ],
   [
    14,
-   18,
+   14,
+   "Subrogation and Reduction · Step 8 of 8"
+  ],
+  [
+   15,
+   15,
+   "Part Three"
+  ],
+  [
+   16,
+   23,
    "Medical Bill Reductions"
   ]
  ],
  "sources": [
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 15
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 16
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 17
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 18
   },
   {
-   "src": "liens",
+   "src": "ln1",
+   "n": 18
+  },
+  {
+   "src": "ln1",
    "n": 19
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 20
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 21
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 22
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 23
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 24
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 25
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 26
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 27
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 28
   },
   {
-   "src": "liens",
+   "src": "ln1",
+   "n": 28
+  },
+  {
+   "src": "ln1",
    "n": 29
   },
   {
-   "src": "liens",
+   "src": "ln1",
    "n": 30
   },
   {
-   "src": "liens",
+   "src": "ln1",
+   "n": 30
+  },
+  {
+   "src": "ln1",
+   "n": 30
+  },
+  {
+   "src": "ln1",
    "n": 31
   },
   {
-   "src": "liens",
+   "src": "ln1",
+   "n": 31
+  },
+  {
+   "src": "ln1",
    "n": 32
   }
  ],
  "titles": [
-  "Lien Negotiation: When It Starts and Ends",
+  "Lien Negotiation",
   "Settlement",
   "Settlement and Disbursement",
+  "Subrogation and Reduction",
   "What Is Subrogation?",
   "What Is a Reduction?",
-  "Step 1: Identify Third-Party Payors",
-  "Step 2: Confirm Subrogation Rights or Liens",
-  "Step 3: Track Payments and Build a Subrogation Log",
-  "Step 4: Prepare for Negotiation",
-  "Step 5: Assist with Requesting Reductions",
-  "Step 6: Obtain Written Confirmation of the Reduction",
-  "Step 7: Reflect Reductions in the Net Sheet and Disburse Funds",
-  "Step 8: Close Out and Document Everything",
-  "Medical Bill Reductions: Letters of Protection and Liens",
-  "Why Reductions Matter to the Client",
-  "Identify the Final Bill or Lien",
-  "Treatment Prices: Cash vs. LOP, by State",
-  "Sample Reduction Request Letter"
+  "Identify Third-Party Payors",
+  "Confirm Subrogation Rights or Liens",
+  "Track Payments and Build a Subrogation Log",
+  "Prepare for Negotiation",
+  "Assist with Requesting Reductions",
+  "Obtain Written Confirmation of the Reduction",
+  "Reflect Reductions in the Net Sheet and Disburse Funds",
+  "Close Out and Document Everything",
+  "Medical Bill Reductions",
+  "Medical Bill Reductions",
+  "Why Reductions Matter",
+  "How to Request for a Reduction",
+  "Why LOP Prices Are Higher",
+  "Important Notes",
+  "Multi-State Treatment Price Comparison: Cash vs. LOP (1 of 2)",
+  "Multi-State Treatment Price Comparison: Cash vs. LOP (2 of 2)",
+  "Sample Request"
  ],
  "handouts": {
-  "liens": "/handouts/liens-lien-holders-reductions.pdf"
+  "ln1": "/handouts/std-ln1.pdf"
  }
 }

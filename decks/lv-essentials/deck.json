@@ -3,48 +3,88 @@
  "sections": [
   [
    1,
+   1,
+   "Lien Balance Verification Request"
+  ],
+  [
+   2,
    3,
-   "Why Verify Lien Balances"
+   "Summary"
   ],
   [
    4,
+   5,
+   "Process Flow"
+  ],
+  [
+   6,
+   6,
+   "Lien Balance Verification Request"
+  ],
+  [
+   7,
+   9,
+   "Process Flow"
+  ],
+  [
+   10,
+   10,
+   "Step 4: Review the Lienholder’s Response"
+  ],
+  [
    11,
-   "The LBV Request, Step by Step"
+   13,
+   "Process Flow"
   ],
   [
-   12,
+   14,
+   14,
+   "Step 6"
+  ],
+  [
    15,
-   "In the CMS"
+   16,
+   "Process Flow"
   ],
   [
-   16,
+   17,
    19,
-   "The Final Lien Ledger"
+   "Final Lien Ledger"
   ],
   [
    20,
+   20,
+   "Process Flow"
+  ],
+  [
+   21,
    21,
    "Tracking"
   ],
   [
    22,
+   22,
+   "Entities Involved"
+  ],
+  [
+   23,
    25,
-   "Who Can Place a Lien"
+   "Participating Entities"
   ],
   [
    26,
    29,
-   "Duplicate Liens"
+   "Process Flow"
   ],
   [
    30,
    31,
-   "ChartSwap"
+   "Chartswap"
   ],
   [
    32,
    34,
-   "Key Takeaways"
+   "Summary"
   ]
  ],
  "sources": [
@@ -186,50 +226,43 @@
   }
  ],
  "titles": [
-  "Why Lien Balance Verification Matters",
+  "Process Flow",
   "Purpose and Relevance",
   "Impact on Settlements",
-  "Step 1: Gather the Relevant Information",
+  "Step 1: Gather Relevant Information",
   "Step 2: Draft the Lien Balance Verification Request",
-  "Liens Sent to Collections Agencies",
-  "Sample: Request Letter for Lien Verification",
-  "Step 3: Send the Request",
-  "Step 4: Review the Lienholder's Response",
-  "Verified by Phone? Confirm It in Writing",
+  "Process Flow",
+  "Request Letter for Lien Verification",
+  "Step 3: Send the Lien Balance Verification Request",
+  "Step 4: Review the Lienholder’s Response",
+  "Process Flow",
   "Step 5: Negotiate if Necessary",
-  "Step 1: Find the Provider in the Meds Tab",
-  "Step 3: The Lien BV Template",
-  "Sample: Healthcare Provider Balance Verification",
-  "Step 6: Save the Letter",
-  "What a Final Lien Ledger Is",
-  "Verify It and Save It",
-  "Key Points of a Final Lien Ledger",
-  "Free of Discrepancies",
-  "Keep the CRM Updated",
-  "The Balance Verification Tracker",
-  "Who Can Place a Lien on a Claim",
+  "Step 1",
+  "Step 3",
+  "Process Flow",
+  "Step 6",
+  "Final Lien Ledger",
+  "Process Flow",
+  "Key Points",
+  "Process Flow",
+  "Tracking",
+  "Process Flow",
+  "Participating Entities",
   "Medical Providers",
   "Hospitals",
-  "Third-Party Lien Funders",
-  "When a Lien Is Held by a Funder (RDG Holdings)",
+  "Third Party Lien Funders",
+  "When a Lien Is Held by a Funder",
   "Check for Duplicate Liens",
-  "Request Documentation from Every Claimant",
-  "Verify the Assigned Debt Party with the Provider",
-  "ChartSwap",
+  "Request Lien Documentation",
+  "Verify with the Original Provider",
+  "What Is ChartSwap?",
   "ChartSwap for Lien Documents",
-  "Accuracy Is Key",
-  "Communication Matters",
-  "Preparedness"
+  "Key Take Aways (1 of 3)",
+  "Key Take Aways (2 of 3)",
+  "Key Take Aways (3 of 3)"
  ],
  "handouts": {
-  "lv2": "/handouts/lien-balance-verification-day-2.pdf",
-  "lv3": "/handouts/lien-balance-verification-day-3.pdf",
-  "hs1": "/handouts/health-subrogation-day-1.pdf",
-  "hs2": "/handouts/health-subrogation-day-2.pdf",
-  "hs3": "/handouts/health-subrogation-day-3.pdf",
-  "hs4": "/handouts/health-subrogation-day-4.pdf",
-  "hs5": "/handouts/health-subrogation-day-5.pdf",
-  "liens": "/handouts/liens-lien-holders-reductions.pdf",
-  "erisa": "/handouts/erisa-government-plan-liens.pdf"
+  "lv2": "/handouts/std-lv2.pdf",
+  "lv3": "/handouts/std-lv3.pdf"
  }
 }
