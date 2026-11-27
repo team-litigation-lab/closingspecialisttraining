@@ -26,6 +26,7 @@ The same screens as Lien Negotiator: **Day cards** on the dashboard → the day'
 | `index.html` | The page (the Lien Negotiator engine): the Day cards, the Objectives page, the day's player and Admin. |
 | `js/ln-desk.js`, `js/ln-desk-cases.js` | The Lien Desk and its cases, shared with Lien Negotiator (the only change: the desk's days and signature come from the course file). |
 | `js/portal-gate.js` | The Portal sign-in screen, **the same file as in every LSH course repo**; change it in all of them. |
+| `js/lsh-session.js` | 🔓 Signed in until 8 hours with no activity: renews the session while a page is open and in view, and drops a stored sign-in that has run out. **The same file in every LSH course repo**; change it in all of them. |
 | `worker.js` | The Worker: sign-in (tokens, admin password, Portal tickets, Batch IDs), progress storage and the automatic Time In, under `cs:`. |
 | `wrangler.json` | The Worker's name (`closingspecialisttraining`) and its `LSH_KV` binding. |
 | `cards/` | The **Closing Specialist Lesson Cards** in the Foundational Training Card format, and `cards/index.html`, which shows them all (served at `/cards/`). |
@@ -77,6 +78,8 @@ Every day has a scored practice session, played on the stage as one of the day's
 ## 🔐 Sign in on the Main Portal only
 
 As in every LSH program: trainees sign in once, on the LSH Training Portal, and open this program from LSH Academy Index. The Portal sends them here with a signed, short-lived ticket (`?ticket=…`); `js/portal-gate.js` posts it to `/api/auth/portal`, and the Worker signs the trainee in and approves them. Someone who opens this site's link directly gets the *Admin* sign-in (`MASTER_ADMIN_PASSWORD`); a name + batch typed here is refused.
+
+- **🔓 Signed in until 8 hours with no activity** (the Training Portal's rule): closing the tab or the browser doesn't sign anyone out, a trainer or a trainee. A session token lasts 8 hours (`SESSION_IDLE_HOURS` in `worker.js`), and a page of the course that is open and in view renews it every 10 minutes (`/api/auth/refresh`, `js/lsh-session.js`, loaded in `<head>`; it asks nothing while the tab is in the background). 8 hours with no page of the course open, **Log out**, or access revoked on the Portal ends it; a token that has run out is never renewed (the trainee comes back in from the Portal, a trainer signs in again), and a page opens signed out instead of failing. A trainee's ticket on that device drops a trainer's token kept there. (It was 12 hours for a trainer however busy, and 30 days for a trainee, renewed for 60 days more.) `js/lsh-session.js` is the same file in every LSH course repo; change it in all of them. The Portal's ticket itself is still good for a few minutes, once. `.github/scripts/sso.cjs` checks 7 hours idle signed in and 9 hours idle signed out.
 
 ## What's saved
 
