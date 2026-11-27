@@ -30,6 +30,9 @@ import json
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from icons import icon_for, svg  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "decks" / "canva"
 OUT = ROOT / "canva"
@@ -80,6 +83,21 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
 .imgbox img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
 .img-side{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px;justify-content:flex-start;}
 .img-side .lead{font-size:32px;} .img-side li{font-size:30px;}
+/* visual aids: an icon badge by every title, icon cards for the key points, a numbered chip per step, an icon callout */
+.head{display:flex;align-items:center;gap:26px;}
+.badge{flex:none;width:104px;height:104px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(210,118,43,.22);}
+.head .htext{min-width:0;flex:1;}
+.cards{display:flex;flex-direction:column;gap:16px;list-style:none;padding:0;}
+.cards li{display:flex;align-items:center;gap:24px;background:#2E3549;border-left:8px solid #D2762B;border-radius:0 18px 18px 0;padding:16px 24px;margin:0;font-size:35px;}
+.cards li::marker{content:"";}
+.chip{flex:none;width:76px;height:76px;border-radius:16px;background:#D2762B;display:flex;align-items:center;justify-content:center;
+  font-family:'League Spartan',Arial,sans-serif;font-weight:800;font-size:40px;color:#fff;}
+.cards .txt{flex:1;min-width:0;}
+.callout{display:flex;align-items:center;gap:36px;background:#2E3549;border-radius:22px;padding:34px 40px;border-left:10px solid #D2762B;}
+.callout .big-ic{flex:none;width:150px;height:150px;border-radius:50%;background:#23293A;border:4px solid #D2762B;display:flex;align-items:center;justify-content:center;}
+.callout .lead{flex:1;}
+.ex b{display:flex;align-items:center;gap:12px;}
+.sec-ic{margin-top:46px;width:180px;height:180px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(210,118,43,.22);}
 """
 
 # the stripe and the wedge beside it, as on the Lien Negotiator slides (navy right of the stripe)
@@ -88,17 +106,44 @@ DECO = ('<svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 191
 BRAND = SITE + "/decks/canva/brand/"
 
 
+def items_html(items, numbered=False, start=1):
+    """Up to 3 key points as icon cards (a numbered chip for a step); longer lists stay plain lists."""
+    if len(items) > 3:
+        tag = "ol" if numbered else "ul"
+        st = f' start="{start}"' if numbered and start > 1 else ""
+        return f"<{tag}{st}>" + "".join(f"<li>{E(b)}</li>" for b in items) + f"</{tag}>"
+    used, out = set(), []
+    for i, b in enumerate(items):
+        if numbered:
+            chip = f'<span class="chip">{start + i}</span>'
+        else:
+            name = icon_for(b)
+            if name in used:
+                name = "circle-check"
+            used.add(name)
+            chip = f'<span class="chip">{svg(name, 44)}</span>'
+        out.append(f'<li>{chip}<span class="txt">{E(b)}</span></li>')
+    return '<ul class="cards">' + "".join(out) + "</ul>"
+
+
 def body(s):
     out = []
+    only_lead = s.get("lead") and len(s["lead"].split()) <= 50 and not any(s.get(k) for k in ("bullets", "example", "table", "letter", "image"))
+    if only_lead:
+        return f'<div class="callout"><span class="big-ic">{svg(icon_for(s["title"], s.get("kicker"), s["lead"]), 80, "#D2762B", 1.6)}</span><p class="lead">{E(s["lead"])}</p></div>'
     if s.get("lead"):
         out.append(f'<p class="lead">{E(s["lead"])}</p>')
     if s.get("bullets"):
-        tag = "ol" if s.get("numbered") else "ul"
-        cls = ' class="cols"' if s.get("cols") == 2 else ""
-        start = f' start="{int(s["start"])}"' if s.get("numbered") and s.get("start") else ""
-        out.append(f"<{tag}{cls}{start}>" + "".join(f"<li>{E(b)}</li>" for b in s["bullets"]) + f"</{tag}>")
+        if s.get("cols") == 2:
+            out.append('<ul class="cols">' + "".join(f"<li>{E(b)}</li>" for b in s["bullets"]) + "</ul>")
+        elif s.get("image"):   # beside a picture, a plain list leaves the picture its room
+            tag = "ol" if s.get("numbered") else "ul"
+            st = f' start="{int(s["start"])}"' if s.get("numbered") and s.get("start") else ""
+            out.append(f"<{tag}{st}>" + "".join(f"<li>{E(b)}</li>" for b in s["bullets"]) + f"</{tag}>")
+        else:
+            out.append(items_html(s["bullets"], s.get("numbered"), int(s.get("start") or 1)))
     if s.get("example"):
-        out.append('<div class="ex"><b>Example</b><ul>' + "".join(f"<li>{E(b)}</li>" for b in s["example"]) + "</ul></div>")
+        out.append(f'<div class="ex"><b>{svg("bulb", 30, "#E8955A")} Example</b><ul>' + "".join(f"<li>{E(b)}</li>" for b in s["example"]) + "</ul></div>")
     if s.get("table"):
         t = s["table"]
         wide = ' class="wide"' if len(t["head"]) >= 5 or max(len(str(c).split()) for r in t["rows"] for c in r) > 14 else ""
@@ -112,26 +157,38 @@ def body(s):
     return "".join(out)
 
 
-def page(s, deck, logo):
+PANELS = ["panel.jpg", "panel-scales.jpg", "panel-office.jpg"]
+
+
+def page(s, deck, logo, panel="panel.jpg"):
     kind = s.get("type", "content")
     attrs = f'data-document-role="page" data-label="{E(s["title"])}" data-speaker-notes="{E(s.get("notes", ""))}"'
     if kind in ("cover", "section"):
         lead = f'<p class="lead">{E(s["lead"])}</p>' if s.get("lead") else ""
         return (f'<section class="{kind}" {attrs}><img class="bg" src="{BRAND}cover.jpg" alt="">'
-                f'<div class="wrap"><p class="kicker">{E(s.get("kicker", ""))}</p><h1 class="title">{E(s["title"])}</h1>{lead}</div></section>')
+                f'<div class="wrap"><p class="kicker">{E(s.get("kicker", ""))}</p><h1 class="title">{E(s["title"])}</h1>{lead}'
+                f'<div class="sec-ic">{svg(icon_for(s["title"], s.get("lead"), default="book-2"), 104)}</div></div></section>')
     big = f'<div class="big">{E(s["big"])}</div>' if s.get("big") else ""
     cls = "content has-big" if s.get("big") else "content"
     if s.get("image") and not (s.get("lead") or s.get("bullets") or s.get("example") or s.get("table") or s.get("letter")):
         cls += " img-only"
-    return (f'<section class="{cls}" {attrs}><img class="panel" src="{BRAND}panel.jpg" alt="Legal Support Help">{DECO}{big}'
-            f'<div class="wrap"><p class="kicker">{E(s.get("kicker", ""))}</p><h2 class="title">{E(s["title"])}</h2><div class="bar"></div>'
+    ic = svg(icon_for(s["title"], s.get("kicker")), 58)
+    return (f'<section class="{cls}" {attrs}><img class="panel" src="{BRAND}{panel}" alt="Legal Support Help">{DECO}{big}'
+            f'<div class="wrap"><div class="head"><span class="badge">{ic}</span><div class="htext"><p class="kicker">{E(s.get("kicker", ""))}</p><h2 class="title">{E(s["title"])}</h2></div></div><div class="bar"></div>'
             f'<div class="bodyc">{body(s)}</div></div></section>')
 
 
 def build(path):
     deck = json.loads(path.read_text(encoding="utf-8"))
     logo = deck.get("logo", "https://closingspecialisttraining.legalsupporthelp.workers.dev/js/lsh-logo-dark.png")
-    pages = "\n".join(page(s, deck, logo) for s in deck["slides"])
+    pages, sec, last = [], 0, None
+    for s in deck["slides"]:
+        k = s.get("kicker") or ""
+        if s.get("type") == "section" or (k and k.split(" ·")[0] != last):
+            sec += 1
+            last = k.split(" ·")[0]
+        pages.append(page(s, deck, logo, PANELS[sec % len(PANELS)]))
+    pages = "\n".join(pages)
     doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{E(deck["title"])}</title>'
            f"<style>{CSS}</style></head><body>\n{pages}\n</body></html>\n")
     OUT.mkdir(exist_ok=True)
