@@ -16,19 +16,33 @@
   {
    "type": "content",
    "kicker": "Course Outline",
-   "title": "Course Outline:",
-   "bullets": [
-    "Introduction and Overview",
-    "Types of Liens",
-    "Framework",
-    "Identifying Potential Medical Liens"
-   ],
+   "title": "Course Outline: (1 of 2)",
    "numbered": true,
    "src": [
     "lv1",
     2
    ],
-   "notes": "Here is our path for today. We start with an introduction and overview, so everyone shares the same definitions. Then we look at the types of liens a specialist may run into. Next comes the framework we follow, and finally we cover how to identify potential medical liens in a file. Each part builds on the one before, so hold your questions on later topics until we get there."
+   "notes": "Here is our path for today. We start with an introduction and overview, so everyone shares the same definitions. Then we look at the types of liens a specialist may run into. Next comes the framework we follow, and finally we cover how to identify potential medical liens in a file. Each part builds on the one before, so hold your questions on later topics until we get there.",
+   "bullets": [
+    "Introduction and Overview",
+    "Types of Liens"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Course Outline",
+   "title": "Course Outline: (2 of 2)",
+   "numbered": true,
+   "src": [
+    "lv1",
+    2
+   ],
+   "notes": "Here is our path for today. We start with an introduction and overview, so everyone shares the same definitions. Then we look at the types of liens a specialist may run into. Next comes the framework we follow, and finally we cover how to identify potential medical liens in a file. Each part builds on the one before, so hold your questions on later topics until we get there.",
+   "bullets": [
+    "Framework",
+    "Identifying Potential Medical Liens"
+   ],
+   "start": 3
   },
   {
    "type": "section",
@@ -54,30 +68,50 @@
   {
    "type": "content",
    "kicker": "Overview",
-   "title": "What Is a Lien?",
-   "lead": "A lien in the context of a Personal Injury case represents a claim by healthcare providers, insurers, or other third parties who have provided services or coverage to the injured party.",
-   "bullets": [
-    "These lienholders, such as hospitals, doctors, or insurance companies (including government programs like Medicare or Medicaid), have a right to be reimbursed for the costs they incurred while treating or covering the injured client."
-   ],
+   "title": "What Is a Lien? (1 of 2)",
    "src": [
     "lv1",
     5
    ],
-   "notes": "So what is a lien in our world? It is a claim by a healthcare provider, insurer or other third party that provided services or coverage to the injured client. Lienholders include hospitals, doctors and insurance companies, and that includes government programs like Medicare and Medicaid. They have a right to be reimbursed for what they spent treating or covering our client. As a Closing Specialist, you will deal with every one of these."
+   "notes": "So what is a lien in our world? It is a claim by a healthcare provider, insurer or other third party that provided services or coverage to the injured client. Lienholders include hospitals, doctors and insurance companies, and that includes government programs like Medicare and Medicaid. They have a right to be reimbursed for what they spent treating or covering our client. As a Closing Specialist, you will deal with every one of these.",
+   "lead": "A lien in the context of a Personal Injury case represents a claim by healthcare providers, insurers, or other third parties who have provided services or coverage to the injured party."
   },
   {
    "type": "content",
    "kicker": "Overview",
-   "title": "How the Lien Works",
-   "lead": "The lien serves as a legal mechanism to ensure that these providers are paid from the settlement or judgment the client receives. The settlement effectively becomes the asset against which the lien is placed.",
-   "bullets": [
-    "Once the personal injury claim is settled, the funds from the settlement are used to pay off the lienholders before the remaining amount is disbursed to the client."
+   "title": "What Is a Lien? (2 of 2)",
+   "src": [
+    "lv1",
+    5
    ],
+   "notes": "So what is a lien in our world? It is a claim by a healthcare provider, insurer or other third party that provided services or coverage to the injured client. Lienholders include hospitals, doctors and insurance companies, and that includes government programs like Medicare and Medicaid. They have a right to be reimbursed for what they spent treating or covering our client. As a Closing Specialist, you will deal with every one of these.",
+   "bullets": [
+    "These lienholders, such as hospitals, doctors, or insurance companies (including government programs like Medicare or Medicaid), have a right to be reimbursed for the costs they incurred while treating or covering the injured client."
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Overview",
+   "title": "How the Lien Works (1 of 2)",
    "src": [
     "lv1",
     6
    ],
-   "notes": "Here is how a lien actually works. It is a legal mechanism that makes sure providers are paid from the settlement or judgment the client receives. In effect, the settlement becomes the asset the lien is placed against. Once the case settles, the lienholders are paid from those funds first, and only then is the remaining amount disbursed to the client. That order is why verified balances must be ready before disbursement."
+   "notes": "Here is how a lien actually works. It is a legal mechanism that makes sure providers are paid from the settlement or judgment the client receives. In effect, the settlement becomes the asset the lien is placed against. Once the case settles, the lienholders are paid from those funds first, and only then is the remaining amount disbursed to the client. That order is why verified balances must be ready before disbursement.",
+   "lead": "The lien serves as a legal mechanism to ensure that these providers are paid from the settlement or judgment the client receives. The settlement effectively becomes the asset against which the lien is placed."
+  },
+  {
+   "type": "content",
+   "kicker": "Overview",
+   "title": "How the Lien Works (2 of 2)",
+   "src": [
+    "lv1",
+    6
+   ],
+   "notes": "Here is how a lien actually works. It is a legal mechanism that makes sure providers are paid from the settlement or judgment the client receives. In effect, the settlement becomes the asset the lien is placed against. Once the case settles, the lienholders are paid from those funds first, and only then is the remaining amount disbursed to the client. That order is why verified balances must be ready before disbursement.",
+   "bullets": [
+    "Once the personal injury claim is settled, the funds from the settlement are used to pay off the lienholders before the remaining amount is disbursed to the client."
+   ]
   },
   {
    "type": "content",
@@ -114,20 +148,32 @@
   {
    "type": "content",
    "kicker": "Types of Liens",
-   "title": "Types of Liens",
-   "lead": "A specialist may encounter various types of liens, including:",
-   "bullets": [
-    "Medical Liens",
-    "Attorney Liens",
-    "Pre-Settlement Liens",
-    "Worker's Compensation Liens",
-    "Miscellaneous Liens"
-   ],
+   "title": "Types of Liens (1 of 2)",
    "src": [
     "lv1",
     10
    ],
-   "notes": "A specialist may encounter several types of liens: medical liens, attorney liens, pre-settlement liens, worker's compensation liens and miscellaneous liens. Medical liens will be most of your daily work, but the others can show up on the same file. A common mistake is focusing only on medical bills and missing, say, a pre-settlement funding lien. We will look at each type next, so keep this list in mind."
+   "notes": "A specialist may encounter several types of liens: medical liens, attorney liens, pre-settlement liens, worker's compensation liens and miscellaneous liens. Medical liens will be most of your daily work, but the others can show up on the same file. A common mistake is focusing only on medical bills and missing, say, a pre-settlement funding lien. We will look at each type next, so keep this list in mind.",
+   "lead": "A specialist may encounter various types of liens, including:",
+   "bullets": [
+    "Medical Liens",
+    "Attorney Liens",
+    "Pre-Settlement Liens"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Types of Liens",
+   "title": "Types of Liens (2 of 2)",
+   "src": [
+    "lv1",
+    10
+   ],
+   "notes": "A specialist may encounter several types of liens: medical liens, attorney liens, pre-settlement liens, worker's compensation liens and miscellaneous liens. Medical liens will be most of your daily work, but the others can show up on the same file. A common mistake is focusing only on medical bills and missing, say, a pre-settlement funding lien. We will look at each type next, so keep this list in mind.",
+   "bullets": [
+    "Worker's Compensation Liens",
+    "Miscellaneous Liens"
+   ]
   },
   {
    "type": "content",
@@ -262,21 +308,35 @@
   {
    "type": "content",
    "kicker": "Workflow",
-   "title": "The Process",
-   "lead": "Date of Loss",
-   "bullets": [
-    "Case Set UP",
-    "Treatment",
-    "Settlement",
-    "Lien Negotiation",
-    "Disbursement"
-   ],
+   "title": "The Process (1 of 2)",
    "numbered": true,
    "src": [
     "lv1",
     23
    ],
-   "notes": "Here is the life of a case, starting from the date of loss, the day of the accident. From there the case is set up, the client goes through treatment, the case settles, liens are negotiated, and finally funds are disbursed. Our work in lien verification sits between settlement and disbursement, but it depends on everything recorded earlier, especially the treatment history and the date of loss itself."
+   "notes": "Here is the life of a case, starting from the date of loss, the day of the accident. From there the case is set up, the client goes through treatment, the case settles, liens are negotiated, and finally funds are disbursed. Our work in lien verification sits between settlement and disbursement, but it depends on everything recorded earlier, especially the treatment history and the date of loss itself.",
+   "lead": "Date of Loss",
+   "bullets": [
+    "Case Set UP",
+    "Treatment",
+    "Settlement"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Workflow",
+   "title": "The Process (2 of 2)",
+   "numbered": true,
+   "src": [
+    "lv1",
+    23
+   ],
+   "notes": "Here is the life of a case, starting from the date of loss, the day of the accident. From there the case is set up, the client goes through treatment, the case settles, liens are negotiated, and finally funds are disbursed. Our work in lien verification sits between settlement and disbursement, but it depends on everything recorded earlier, especially the treatment history and the date of loss itself.",
+   "bullets": [
+    "Lien Negotiation",
+    "Disbursement"
+   ],
+   "start": 4
   },
   {
    "type": "content",
@@ -292,19 +352,33 @@
   {
    "type": "content",
    "kicker": "Purpose",
-   "title": "Non - Negotiables",
-   "bullets": [
-    "Accurately identify and compile liens.",
-    "Verify the liens.",
-    "Resolve any discrepancies.",
-    "Conduct an accurate final review."
-   ],
+   "title": "Non - Negotiables (1 of 2)",
    "numbered": true,
    "src": [
     "lv1",
     25
    ],
-   "notes": "These are the non-negotiables, the four things that must happen on every file without exception. First, accurately identify and compile the liens. Second, verify them. Third, resolve any discrepancies you find. Fourth, conduct an accurate final review before anything is paid. Skipping any one of these is how overpayments, missed liens and delays happen. If you are short on time, these four still get done."
+   "notes": "These are the non-negotiables, the four things that must happen on every file without exception. First, accurately identify and compile the liens. Second, verify them. Third, resolve any discrepancies you find. Fourth, conduct an accurate final review before anything is paid. Skipping any one of these is how overpayments, missed liens and delays happen. If you are short on time, these four still get done.",
+   "bullets": [
+    "Accurately identify and compile liens.",
+    "Verify the liens."
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Purpose",
+   "title": "Non - Negotiables (2 of 2)",
+   "numbered": true,
+   "src": [
+    "lv1",
+    25
+   ],
+   "notes": "These are the non-negotiables, the four things that must happen on every file without exception. First, accurately identify and compile the liens. Second, verify them. Third, resolve any discrepancies you find. Fourth, conduct an accurate final review before anything is paid. Skipping any one of these is how overpayments, missed liens and delays happen. If you are short on time, these four still get done.",
+   "bullets": [
+    "Resolve any discrepancies.",
+    "Conduct an accurate final review."
+   ],
+   "start": 3
   },
   {
    "type": "section",
@@ -379,20 +453,34 @@
   {
    "type": "content",
    "kicker": "Framework",
-   "title": "Framework",
-   "bullets": [
-    "Medical Treatment and Services Provided",
-    "Lien Established",
-    "Case Settlement",
-    "Lien Payment",
-    "Disbursement"
-   ],
+   "title": "Framework (1 of 2)",
    "numbered": true,
    "src": [
     "lv1",
     32
    ],
-   "notes": "Here is the whole framework in one view. Medical treatment and services are provided, the lien is established, the case settles, the liens are paid, and then the client's share is disbursed. Five stages, always in this order. When you open any file, ask yourself which stage it is in. That tells you what has already happened and what needs to happen next."
+   "notes": "Here is the whole framework in one view. Medical treatment and services are provided, the lien is established, the case settles, the liens are paid, and then the client's share is disbursed. Five stages, always in this order. When you open any file, ask yourself which stage it is in. That tells you what has already happened and what needs to happen next.",
+   "bullets": [
+    "Medical Treatment and Services Provided",
+    "Lien Established",
+    "Case Settlement"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Framework",
+   "title": "Framework (2 of 2)",
+   "numbered": true,
+   "src": [
+    "lv1",
+    32
+   ],
+   "notes": "Here is the whole framework in one view. Medical treatment and services are provided, the lien is established, the case settles, the liens are paid, and then the client's share is disbursed. Five stages, always in this order. When you open any file, ask yourself which stage it is in. That tells you what has already happened and what needs to happen next.",
+   "bullets": [
+    "Lien Payment",
+    "Disbursement"
+   ],
+   "start": 4
   },
   {
    "type": "section",
@@ -407,36 +495,90 @@
   {
    "type": "content",
    "kicker": "Do the Math",
-   "title": "Sample Scenario",
-   "lead": "The client's personal injury case was settled for $25,000.00.",
-   "bullets": [
-    "Medical bills owed: $10,000.00",
-    "Miscellaneous liens: $1,000.00",
-    "Attorney's fees: $2,000.00",
-    "Net Proceeds for the client: $12,000.00"
-   ],
+   "title": "Sample Scenario (1 of 2)",
    "src": [
     "lv1",
     34
    ],
-   "notes": "Let's do the math. The client's case settled for twenty-five thousand dollars. Medical bills owed are ten thousand, miscellaneous liens are one thousand, and attorney's fees are two thousand. Take all three from the settlement and the net proceeds for the client are twelve thousand dollars. Try it yourself: twenty-five thousand minus thirteen thousand. Notice how much the medical bills drive the result, which is why verifying them matters."
+   "notes": "Let's do the math. The client's case settled for twenty-five thousand dollars. Medical bills owed are ten thousand, miscellaneous liens are one thousand, and attorney's fees are two thousand. Take all three from the settlement and the net proceeds for the client are twelve thousand dollars. Try it yourself: twenty-five thousand minus thirteen thousand. Notice how much the medical bills drive the result, which is why verifying them matters.",
+   "lead": "The client's personal injury case was settled for $25,000.00.",
+   "bullets": [
+    "Medical bills owed: $10,000.00",
+    "Miscellaneous liens: $1,000.00"
+   ]
   },
   {
    "type": "content",
    "kicker": "Do the Math",
-   "title": "Settlement Calculation",
-   "bullets": [
-    "Total Settlement Amount -This is the total amount awarded to the client after the settlement of their claim.",
-    "(-) Medical Bills and Expenses -The costs incurred for medical treatments that may not be covered under liens, such as out-of-pocket expenses or costs that must be paid directly by the client.",
-    "(-) Liens - The amounts owed to lienholders, such as medical providers or financing companies, which are deducted from the settlement before the client receives their portion.",
-    "(-) Attorney's Fees - The legal fees agreed upon, typically calculated as a percentage of the total settlement."
+   "title": "Sample Scenario (2 of 2)",
+   "src": [
+    "lv1",
+    34
    ],
+   "notes": "Let's do the math. The client's case settled for twenty-five thousand dollars. Medical bills owed are ten thousand, miscellaneous liens are one thousand, and attorney's fees are two thousand. Take all three from the settlement and the net proceeds for the client are twelve thousand dollars. Try it yourself: twenty-five thousand minus thirteen thousand. Notice how much the medical bills drive the result, which is why verifying them matters.",
+   "bullets": [
+    "Attorney's fees: $2,000.00",
+    "Net Proceeds for the client: $12,000.00"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Do the Math",
+   "title": "Settlement Calculation (1 of 4)",
    "numbered": true,
    "src": [
     "lv1",
     35
    ],
-   "notes": "Here is the settlement calculation step by step. Start with the total settlement amount. Subtract medical bills and expenses, the costs not covered under liens, such as out-of-pocket costs the client pays directly. Subtract liens, the amounts owed to lienholders like medical providers or financing companies. Then subtract attorney's fees, typically a percentage of the total settlement. What remains is the client's net, and every figure in it should be verified, not estimated."
+   "notes": "Here is the settlement calculation step by step. Start with the total settlement amount. Subtract medical bills and expenses, the costs not covered under liens, such as out-of-pocket costs the client pays directly. Subtract liens, the amounts owed to lienholders like medical providers or financing companies. Then subtract attorney's fees, typically a percentage of the total settlement. What remains is the client's net, and every figure in it should be verified, not estimated.",
+   "bullets": [
+    "Total Settlement Amount -This is the total amount awarded to the client after the settlement of their claim."
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Do the Math",
+   "title": "Settlement Calculation (2 of 4)",
+   "numbered": true,
+   "src": [
+    "lv1",
+    35
+   ],
+   "notes": "Here is the settlement calculation step by step. Start with the total settlement amount. Subtract medical bills and expenses, the costs not covered under liens, such as out-of-pocket costs the client pays directly. Subtract liens, the amounts owed to lienholders like medical providers or financing companies. Then subtract attorney's fees, typically a percentage of the total settlement. What remains is the client's net, and every figure in it should be verified, not estimated.",
+   "bullets": [
+    "(-) Medical Bills and Expenses -The costs incurred for medical treatments that may not be covered under liens, such as out-of-pocket expenses or costs that must be paid directly by the client."
+   ],
+   "start": 2
+  },
+  {
+   "type": "content",
+   "kicker": "Do the Math",
+   "title": "Settlement Calculation (3 of 4)",
+   "numbered": true,
+   "src": [
+    "lv1",
+    35
+   ],
+   "notes": "Here is the settlement calculation step by step. Start with the total settlement amount. Subtract medical bills and expenses, the costs not covered under liens, such as out-of-pocket costs the client pays directly. Subtract liens, the amounts owed to lienholders like medical providers or financing companies. Then subtract attorney's fees, typically a percentage of the total settlement. What remains is the client's net, and every figure in it should be verified, not estimated.",
+   "bullets": [
+    "(-) Liens - The amounts owed to lienholders, such as medical providers or financing companies, which are deducted from the settlement before the client receives their portion."
+   ],
+   "start": 3
+  },
+  {
+   "type": "content",
+   "kicker": "Do the Math",
+   "title": "Settlement Calculation (4 of 4)",
+   "numbered": true,
+   "src": [
+    "lv1",
+    35
+   ],
+   "notes": "Here is the settlement calculation step by step. Start with the total settlement amount. Subtract medical bills and expenses, the costs not covered under liens, such as out-of-pocket costs the client pays directly. Subtract liens, the amounts owed to lienholders like medical providers or financing companies. Then subtract attorney's fees, typically a percentage of the total settlement. What remains is the client's net, and every figure in it should be verified, not estimated.",
+   "bullets": [
+    "(-) Attorney's Fees - The legal fees agreed upon, typically calculated as a percentage of the total settlement."
+   ],
+   "start": 4
   },
   {
    "type": "content",

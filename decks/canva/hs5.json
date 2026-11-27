@@ -16,23 +16,35 @@
   },
   {
    "kicker": "Day 5",
-   "title": "Table of Contents",
-   "bullets": [
-    "Most Common Health Insurances",
-    "Reduction",
-    "UM / UIM Subrogation",
-    "PIP Insurance vs Health Insurances"
-   ],
+   "title": "Table of Contents (1 of 2)",
    "notes": "Here is our road map for today. First, the most common health insurances and how each handles subrogation. Second, reductions: when PIP can be waived and how to ask a lien holder to reduce. Third, UM and UIM subrogation. Fourth, how PIP insurance and health insurance work together. We finish with a summary. Each topic connects to the same goal: resolving every lien correctly before disbursement.",
    "type": "content",
    "src": [
     "hs5",
     3
+   ],
+   "bullets": [
+    "Most Common Health Insurances",
+    "Reduction"
+   ]
+  },
+  {
+   "kicker": "Day 5",
+   "title": "Table of Contents (2 of 2)",
+   "notes": "Here is our road map for today. First, the most common health insurances and how each handles subrogation. Second, reductions: when PIP can be waived and how to ask a lien holder to reduce. Third, UM and UIM subrogation. Fourth, how PIP insurance and health insurance work together. We finish with a summary. Each topic connects to the same goal: resolving every lien correctly before disbursement.",
+   "type": "content",
+   "src": [
+    "hs5",
+    3
+   ],
+   "bullets": [
+    "UM / UIM Subrogation",
+    "PIP Insurance vs Health Insurances"
    ]
   },
   {
    "kicker": "Health Insurances",
-   "title": "Tricare",
+   "title": "Tricare (1 of 3)",
    "lead": "Provides civilian health benefits for",
    "bullets": [
     "U.S. armed forces military personnel",
@@ -48,7 +60,7 @@
   },
   {
    "kicker": "Health Insurances",
-   "title": "Tricare",
+   "title": "Tricare (2 of 3)",
    "lead": "TRICARE is the healthcare program serving uniformed service members, retirees, and their families worldwide. It provides comprehensive coverage including medical, dental, and pharmacy benefits.",
    "notes": "This slide describes TRICARE in a bit more detail. It is the healthcare program serving uniformed service members, retirees and their families worldwide, and it provides comprehensive coverage including medical, dental and pharmacy benefits. For our files, that means TRICARE may have paid for a wide range of accident-related treatment. When you review its payments, make sure every charge actually relates to the accident.",
    "type": "content",
@@ -59,7 +71,7 @@
   },
   {
    "kicker": "Health Insurances",
-   "title": "Tricare",
+   "title": "Tricare (3 of 3)",
    "lead": "TRICARE offers several health plan options, such as TRICARE Prime, TRICARE Select, TRICARE Reserve Select, and TRICARE For Life, each tailored to meet the different needs and circumstances of beneficiaries. It's managed by the Defense Health Agency (DHA) under the Department of Defense (DoD).",
    "notes": "TRICARE comes in several plan options: TRICARE Prime, TRICARE Select, TRICARE Reserve Select and TRICARE For Life, each built for different beneficiaries. The program is managed by the Defense Health Agency under the Department of Defense. You do not need to memorize the plan names, but note which one appears on the client's card. If anything about TRICARE is unclear on a file, ask before you act.",
    "type": "content",
@@ -111,7 +123,7 @@
   },
   {
    "kicker": "Health Insurances",
-   "title": "Erisa",
+   "title": "Erisa (1 of 7)",
    "lead": "ERISA Plans - Commonly referred to as Employee Retirement and Income Security Act plans, these are “employer-sponsored health plans.” It can be challenging to determine whether your client is an ERISA member, as their health insurance card resembles standard HMO health insurance cards. As highlighted in the case of US Airways v. McCutchen, it is essential to request the plan documents for clarification.",
    "notes": "This slide covers ERISA plans, which are employer-sponsored health plans. The tricky part is identifying them, because an ERISA member's card often looks just like an ordinary HMO card. That is why we request the plan documents. The US Airways v. McCutchen case is the reminder that the plan's terms matter, so we need to see them before assuming anything about the lien. Ask the group: what do we request when we suspect ERISA?",
    "type": "content",
@@ -122,7 +134,7 @@
   },
   {
    "kicker": "Health Insurances",
-   "title": "Erisa",
+   "title": "Erisa (2 of 7)",
    "lead": "Types of ERISA Plans:",
    "bullets": [
     "Health Insurance Plans: Includes medical, dental, and vision coverage provided by an employer.",
@@ -138,7 +150,7 @@
   },
   {
    "kicker": "Health Insurances",
-   "title": "Erisa",
+   "title": "Erisa (3 of 7)",
    "lead": "Regulations:",
    "bullets": [
     "Governance: ERISA sets standards for the administration of these plans, including fiduciary responsibilities, reporting and disclosure requirements, and participant rights.",
@@ -153,7 +165,7 @@
   },
   {
    "kicker": "Health Insurances",
-   "title": "Erisa",
+   "title": "Erisa (4 of 7)",
    "lead": "Subrogation Rights:",
    "bullets": [
     "ERISA health plans often include subrogation clauses that allow the plan to recover costs from a third party responsible for a beneficiary's injury or illness.",
@@ -168,7 +180,7 @@
   },
   {
    "kicker": "Health Insurances",
-   "title": "Erisa (1 of 2)",
+   "title": "Erisa (5 of 7)",
    "lead": "Subrogation Process:",
    "bullets": [
     "Claim Identification: The plan identifies potential subrogation cases when a claim is made for injuries caused by a third party.",
@@ -183,7 +195,7 @@
   },
   {
    "kicker": "Health Insurances",
-   "title": "Erisa (2 of 2)",
+   "title": "Erisa (6 of 7)",
    "lead": "Subrogation Process:",
    "bullets": [
     "Recovery: The plan seeks to recover the costs it has paid on behalf of the beneficiary from the responsible party or their insurer.",
@@ -198,7 +210,7 @@
   },
   {
    "kicker": "Health Insurances",
-   "title": "Erisa",
+   "title": "Erisa (7 of 7)",
    "lead": "For specific details about an ERISA plan's subrogation provisions, beneficiaries should refer to their plan's SPD or consult with a benefits administrator or legal advisor.",
    "notes": "The takeaway for ERISA is simple. For the specific subrogation provisions of any plan, go to the plan's SPD, or consult a benefits administrator or legal advisor. On our files, the legal advisor is the attorney. Do not guess at an ERISA plan's rights from memory or from another client's plan; each plan's own documents control.",
    "type": "content",
@@ -304,7 +316,7 @@
   },
   {
    "kicker": "Reduction",
-   "title": "Requesting for Reduction",
+   "title": "Requesting for Reduction (1 of 6)",
    "lead": "Typically, when clients receive more treatment and follow-up recommendations, we can completely waive PIP. Conversely, if a client undergoes less treatment, the chances of waiving PIP decrease significantly.",
    "notes": "Now we move to reductions, starting with PIP. According to this slide, when clients receive more treatment and follow-up recommendations, we can often get PIP completely waived. When a client has less treatment, the chances of a waiver drop significantly. So the treatment picture on the file matters when you ask. Check with your attorney on how this applies before making a waiver request.",
    "type": "content",
@@ -315,7 +327,7 @@
   },
   {
    "kicker": "Reduction",
-   "title": "Requesting for Reduction",
+   "title": "Requesting for Reduction (2 of 6)",
    "lead": "Personal Injury Protection (PIP) is a type of auto insurance coverage that helps cover medical expenses and other related costs following a car accident, regardless of who is at fault.",
    "notes": "A quick definition to anchor this section. Personal Injury Protection, or PIP, is auto insurance coverage that helps pay medical expenses and related costs after a car accident, regardless of who is at fault. Because PIP pays first and without regard to fault, the PIP carrier may later look to the settlement for repayment. That is why PIP shows up in our reduction work.",
    "type": "content",
@@ -326,7 +338,7 @@
   },
   {
    "kicker": "Reduction",
-   "title": "Requesting for Reduction",
+   "title": "Requesting for Reduction (3 of 6)",
    "lead": "Mahler reduction is typically the standard practice. However, if you believe a more extensive reduction is necessary, you can make that request. Just keep in mind that the PIP adjuster will ask for specific details, including bills, third-party offers, and other pertinent information.",
    "notes": "The slide says a Mahler reduction is typically the standard practice. If you believe a larger reduction is justified, you can ask for it, but be ready: the PIP adjuster will want specific details, including bills, third-party offers and other pertinent information. So gather that support before you send the request. A request without documents usually just comes back with questions.",
    "type": "content",
@@ -337,7 +349,7 @@
   },
   {
    "kicker": "Reduction",
-   "title": "Requesting for Reduction",
+   "title": "Requesting for Reduction (4 of 6)",
    "lead": "The PIP will only be waived once it is completely exhausted and third-party limits are submitted. To initiate the waiver, you need to send a request to the PIP adjuster. Generally, the adjuster will require the signed third-party release and the total billed amount for review.",
    "notes": "Timing matters for a PIP waiver. PIP will only be waived once it is completely exhausted and the third-party limits are submitted. To start the waiver, send a request to the PIP adjuster. Generally, the adjuster will want the signed third-party release and the total billed amount. Have both ready when you send the request, so it is not delayed waiting on documents.",
    "type": "content",
@@ -348,7 +360,7 @@
   },
   {
    "kicker": "Reduction",
-   "title": "Requesting for Reduction",
+   "title": "Requesting for Reduction (5 of 6)",
    "lead": "When UM/UIM first party limits are tendered, it usually results in an automatic PIP waiver. However, it's essential to verify this in writing.",
    "notes": "One more PIP point. When UM or UIM first-party limits are tendered, it usually results in an automatic PIP waiver. Usually is the key word. Never assume it: verify the waiver in writing and put that confirmation in the file. An unconfirmed waiver can turn into a PIP claim after the client has already been paid.",
    "type": "content",
@@ -359,7 +371,7 @@
   },
   {
    "kicker": "Reduction",
-   "title": "Requesting for Reduction",
+   "title": "Requesting for Reduction (6 of 6)",
    "lead": "Requesting reductions in a subrogation lien involves negotiating with the insurance company or lien holder to reduce the amount they are seeking to recover.",
    "notes": "Now to subrogation lien reductions in general. Requesting a reduction means negotiating with the insurance company or lien holder to lower the amount they are seeking to recover. It is a negotiation, not a formality, so it needs a reason and support. Over the next slides we walk through the steps for doing it properly.",
    "type": "content",
@@ -370,7 +382,7 @@
   },
   {
    "kicker": "Reduction",
-   "title": "Steps to Request a Reduction (1 of 5)",
+   "title": "Steps to Request a Reduction (1 of 6)",
    "lead": "To request a reduction on subrogation liens, you generally need to follow these steps:",
    "bullets": [
     "Identify the Subrogation Lien Holder: Determine which insurance company or entity holds the lien. This could be the client's health insurance company, auto insurer, or another party involved."
@@ -384,7 +396,7 @@
   },
   {
    "kicker": "Reduction",
-   "title": "Steps to Request a Reduction (2 of 5)",
+   "title": "Steps to Request a Reduction (2 of 6)",
    "lead": "To request a reduction on subrogation liens, you generally need to follow these steps:",
    "bullets": [
     "Review the Lien Details: Gather all relevant documents related to the lien, including the lien amount, the basis for the lien, and any correspondence from the lien holder."
@@ -398,23 +410,35 @@
   },
   {
    "kicker": "Reduction",
-   "title": "Steps to Request a Reduction (3 of 5)",
-   "lead": "To request a reduction on subrogation liens, you generally need to follow these steps:",
-   "bullets": [
-    "Prepare a Reduction Request: Draft a formal request for a reduction in the lien amount. This request should include:",
-    "The reason for the reduction (e.g., financial hardship, portion of the settlement used for medical expenses).",
-    "Supporting documentation to justify the request (e.g., financial statements, medical bills, settlement details)."
-   ],
+   "title": "Steps to Request a Reduction (3 of 6)",
    "notes": "Step three is preparing the request. Draft a formal request that states the reason for the reduction, such as financial hardship or the portion of the settlement used for medical expenses, and attach supporting documents such as financial statements, medical bills and settlement details. A specific, documented request is far more persuasive than a one-line email asking for a discount.",
    "type": "content",
    "src": [
     "hs5",
     31
+   ],
+   "lead": "To request a reduction on subrogation liens, you generally need to follow these steps:",
+   "bullets": [
+    "Prepare a Reduction Request: Draft a formal request for a reduction in the lien amount. This request should include:",
+    "The reason for the reduction (e.g., financial hardship, portion of the settlement used for medical expenses)."
    ]
   },
   {
    "kicker": "Reduction",
-   "title": "Steps to Request a Reduction (4 of 5)",
+   "title": "Steps to Request a Reduction (4 of 6)",
+   "notes": "Step three is preparing the request. Draft a formal request that states the reason for the reduction, such as financial hardship or the portion of the settlement used for medical expenses, and attach supporting documents such as financial statements, medical bills and settlement details. A specific, documented request is far more persuasive than a one-line email asking for a discount.",
+   "type": "content",
+   "src": [
+    "hs5",
+    31
+   ],
+   "bullets": [
+    "Supporting documentation to justify the request (e.g., financial statements, medical bills, settlement details)."
+   ]
+  },
+  {
+   "kicker": "Reduction",
+   "title": "Steps to Request a Reduction (5 of 6)",
    "lead": "To request a reduction on subrogation liens, you generally need to follow these steps:",
    "bullets": [
     "Submit the Request: Send the reduction request to the lien holder. This can typically be done via mail, email, or through their designated online portal. Ensure you follow any specific submission instructions provided by the lien holder."
@@ -428,7 +452,7 @@
   },
   {
    "kicker": "Reduction",
-   "title": "Steps to Request a Reduction (5 of 5)",
+   "title": "Steps to Request a Reduction (6 of 6)",
    "lead": "To request a reduction on subrogation liens, you generally need to follow these steps:",
    "bullets": [
     "Document Everything: Keep detailed records of all communications and documents related to the lien reduction request for future reference and to ensure you have a complete trail of the process."
@@ -458,7 +482,7 @@
   },
   {
    "kicker": "UM / UIM",
-   "title": "Who is not entitled to UM/UIM subrogation? (1 of 4)",
+   "title": "Who is not entitled to UM/UIM subrogation? (1 of 5)",
    "lead": "Medicare/Medicaid - This applies, but it's essential to ensure that the client pays only their proportional share of the settlement if funds are limited.",
    "notes": "Now UM and UIM. This slide addresses Medicare and Medicaid. The slide says subrogation does apply to them here, but it is essential that the client pays only their proportional share of the settlement if funds are limited. So when the recovery is small compared with the medical bills, raise the proportional-share question with the attorney before paying a government lien in full.",
    "type": "content",
@@ -469,18 +493,29 @@
   },
   {
    "kicker": "UM / UIM",
-   "title": "Who is not entitled to UM/UIM subrogation? (2 of 4)",
-   "lead": "Referencing the Ahlborn case, in Farmers Ins. Exch. v. Forkey, the Department of Health and Human Services (HHS) sought full reimbursement for accident-related medical costs that were conditionally paid for by a Medicare beneficiary. The proceeds from the uninsured motorist clause of the beneficiary's auto insurance policy took priority over the claims made by the beneficiary's widow as an \"additional insured\" under Nevada's wrongful death law. Medicare holds priority over all other claims and also has a stake in UM/UIM coverage.",
+   "title": "Who is not entitled to UM/UIM subrogation? (2 of 5)",
    "notes": "This slide gives the case background. Referencing the Ahlborn case, it describes Farmers Insurance Exchange v. Forkey, where HHS sought full reimbursement for accident-related medical costs Medicare had conditionally paid. Medicare's claim to the uninsured motorist proceeds took priority over the widow's claim under Nevada's wrongful death law. The point for us: Medicare holds priority and has a stake in UM and UIM recoveries.",
    "type": "content",
    "src": [
     "hs5",
     35
-   ]
+   ],
+   "lead": "Referencing the Ahlborn case, in Farmers Ins. Exch. v. Forkey, the Department of Health and Human Services (HHS) sought full reimbursement for accident-related medical costs that were conditionally paid for by a Medicare beneficiary. The proceeds from the uninsured motorist clause of the beneficiary's auto insurance policy took priority over the claims made by the beneficiary's widow as an \"additional insured\" under Nevada's wrongful death law."
   },
   {
    "kicker": "UM / UIM",
-   "title": "Who is not entitled to UM/UIM subrogation? (3 of 4)",
+   "title": "Who is not entitled to UM/UIM subrogation? (3 of 5)",
+   "notes": "This slide gives the case background. Referencing the Ahlborn case, it describes Farmers Insurance Exchange v. Forkey, where HHS sought full reimbursement for accident-related medical costs Medicare had conditionally paid. Medicare's claim to the uninsured motorist proceeds took priority over the widow's claim under Nevada's wrongful death law. The point for us: Medicare holds priority and has a stake in UM and UIM recoveries.",
+   "type": "content",
+   "src": [
+    "hs5",
+    35
+   ],
+   "lead": "Medicare holds priority over all other claims and also has a stake in UM/UIM coverage."
+  },
+  {
+   "kicker": "UM / UIM",
+   "title": "Who is not entitled to UM/UIM subrogation? (4 of 5)",
    "lead": "Generally :",
    "bullets": [
     "ERISA - If plan expressly states UIM then it applies",
@@ -495,7 +530,7 @@
   },
   {
    "kicker": "UM / UIM",
-   "title": "Who is not entitled to UM/UIM subrogation? (4 of 4)",
+   "title": "Who is not entitled to UM/UIM subrogation? (5 of 5)",
    "bullets": [
     "NON-ERISA (NV) - Unless plan language expressly excludes, make whole doctrine, etc. applies (see Canfora v. Coast Hotels and Casinos). The Plan language will determine UM/UIM applicability.",
     "Workers Compensation - 616.215 lien applies to employer's UM/UIM only, not UM/UIM paid by employees"
@@ -509,7 +544,7 @@
   },
   {
    "kicker": "UM / UIM",
-   "title": "UM / UIM",
+   "title": "UM / UIM (1 of 5)",
    "lead": "Subrogation Process:",
    "bullets": [
     "After paying the medical expenses, the health insurer will assert a subrogation claim to recover the amounts paid from any UM/UIM coverage that might be available."
@@ -523,21 +558,33 @@
   },
   {
    "kicker": "UM / UIM",
-   "title": "UM / UIM",
-   "bullets": [
-    "Client's Recovery: The UM/UIM settlement might be used to reimburse health insurance before the client receives any remaining funds. This ensures that health insurance is compensated for the medical expenses it covered.",
-    "Resolution of Liens: Health insurance liens must be resolved before the final settlement can be disbursed to the client. This involves ensuring that the subrogation claim is satisfied according to the terms of the insurance policy and legal requirements."
-   ],
+   "title": "UM / UIM (2 of 5)",
    "notes": "Two consequences for the client. First, the UM or UIM settlement might be used to reimburse health insurance before the client receives the remaining funds. Second, health insurance liens must be resolved before the final settlement is disbursed, according to the policy terms and legal requirements. For you, that means no disbursement until each health lien is confirmed in writing.",
    "type": "content",
    "src": [
     "hs5",
     38
+   ],
+   "bullets": [
+    "Client's Recovery: The UM/UIM settlement might be used to reimburse health insurance before the client receives any remaining funds. This ensures that health insurance is compensated for the medical expenses it covered."
    ]
   },
   {
    "kicker": "UM / UIM",
-   "title": "UM / UIM",
+   "title": "UM / UIM (3 of 5)",
+   "notes": "Two consequences for the client. First, the UM or UIM settlement might be used to reimburse health insurance before the client receives the remaining funds. Second, health insurance liens must be resolved before the final settlement is disbursed, according to the policy terms and legal requirements. For you, that means no disbursement until each health lien is confirmed in writing.",
+   "type": "content",
+   "src": [
+    "hs5",
+    38
+   ],
+   "bullets": [
+    "Resolution of Liens: Health insurance liens must be resolved before the final settlement can be disbursed to the client. This involves ensuring that the subrogation claim is satisfied according to the terms of the insurance policy and legal requirements."
+   ]
+  },
+  {
+   "kicker": "UM / UIM",
+   "title": "UM / UIM (4 of 5)",
    "lead": "State Regulations: The handling of health insurance subrogation in UM/UIM cases can vary based on state laws and regulations, including rules about subrogation rights and lien recovery.",
    "notes": "A short but important point. How health insurance subrogation is handled in UM and UIM cases can vary from state to state, including the rules on subrogation rights and lien recovery. The Nevada examples we just saw are one state's rules. Never carry a rule from one state's file to another; confirm with the attorney which state's law applies.",
    "type": "content",
@@ -548,7 +595,7 @@
   },
   {
    "kicker": "UM / UIM",
-   "title": "UM / UIM",
+   "title": "UM / UIM (5 of 5)",
    "lead": "In UM/UIM claims, health insurance may seek reimbursement through subrogation for the medical expenses it has paid. This involves coordinating with UM/UIM coverage to recover the costs, handling legal and administrative aspects, and ensuring that the client's settlement is processed appropriately. Proper management of this process ensures that health insurance claims are addressed and that the client's recovery is maximized.",
    "notes": "To wrap up UM and UIM: health insurance may seek reimbursement through subrogation for the medical expenses it paid. That means coordinating with the UM or UIM coverage, handling the legal and administrative side, and processing the client's settlement properly. Done well, the health insurance claim is addressed and the client's recovery is maximized. That is the balance we aim for on every file.",
    "type": "content",
@@ -670,7 +717,7 @@
   },
   {
    "kicker": "Summary",
-   "title": "Summary",
+   "title": "Summary (1 of 10)",
    "lead": "Handling the payoff of subrogation liens involves identifying and calculating all liens, negotiating reductions if needed, preparing and issuing payments, and ensuring proper documentation and client communication. By carefully managing these steps, a law firm ensures that all liens are resolved correctly, allowing the client to receive their settlement efficiently and without complications.",
    "notes": "Let's summarize. Paying off subrogation liens means identifying and calculating every lien, negotiating reductions where needed, preparing and issuing payments, and keeping proper documentation and client communication throughout. Done carefully, every lien is resolved correctly and the client receives their settlement efficiently and without complications. The next few slides recap the key points of today's material.",
    "type": "content",
@@ -681,37 +728,61 @@
   },
   {
    "kicker": "Summary",
-   "title": "Summary",
-   "lead": "Understanding Subrogation:",
-   "bullets": [
-    "Definition: Subrogation is the process by which a health insurer seeks reimbursement from another party (like an at-fault driver's insurance) for the medical expenses it has covered.",
-    "Purpose: The goal is to recover costs that the health insurer paid out due to an accident, which is typically the responsibility of the at-fault party or their insurer."
-   ],
+   "title": "Summary (2 of 10)",
    "notes": "First, understanding subrogation. It is the process by which a health insurer seeks reimbursement from another party, such as an at-fault driver's insurance, for the medical expenses it covered. The purpose is to recover costs the insurer paid because of an accident that is typically the responsibility of the at-fault party or their insurer. Everything else today builds on this definition.",
    "type": "content",
    "src": [
     "hs5",
     51
+   ],
+   "lead": "Understanding Subrogation:",
+   "bullets": [
+    "Definition: Subrogation is the process by which a health insurer seeks reimbursement from another party (like an at-fault driver's insurance) for the medical expenses it has covered."
    ]
   },
   {
    "kicker": "Summary",
-   "title": "Summary",
-   "lead": "Coordination with UM/UIM Claims:",
-   "bullets": [
-    "Primary vs. Secondary Coverage: Health insurance often acts as primary coverage for medical expenses, while UM/UIM coverage can provide additional recovery if the at-fault party is uninsured or underinsured.",
-    "Subrogation Rights: Health insurers may assert subrogation rights to recover expenses from UM/UIM coverage, coordinating with the UM/UIM insurer to seek reimbursement."
+   "title": "Summary (3 of 10)",
+   "notes": "First, understanding subrogation. It is the process by which a health insurer seeks reimbursement from another party, such as an at-fault driver's insurance, for the medical expenses it covered. The purpose is to recover costs the insurer paid because of an accident that is typically the responsibility of the at-fault party or their insurer. Everything else today builds on this definition.",
+   "type": "content",
+   "src": [
+    "hs5",
+    51
    ],
+   "bullets": [
+    "Purpose: The goal is to recover costs that the health insurer paid out due to an accident, which is typically the responsibility of the at-fault party or their insurer."
+   ]
+  },
+  {
+   "kicker": "Summary",
+   "title": "Summary (4 of 10)",
    "notes": "Second, coordination with UM and UIM claims. Health insurance often acts as primary coverage for medical expenses, while UM or UIM can provide additional recovery when the at-fault party is uninsured or underinsured. And health insurers may assert subrogation rights against that UM or UIM coverage. So remember to check for a health lien on every UM or UIM recovery.",
    "type": "content",
    "src": [
     "hs5",
     52
+   ],
+   "lead": "Coordination with UM/UIM Claims:",
+   "bullets": [
+    "Primary vs. Secondary Coverage: Health insurance often acts as primary coverage for medical expenses, while UM/UIM coverage can provide additional recovery if the at-fault party is uninsured or underinsured."
    ]
   },
   {
    "kicker": "Summary",
-   "title": "Summary",
+   "title": "Summary (5 of 10)",
+   "notes": "Second, coordination with UM and UIM claims. Health insurance often acts as primary coverage for medical expenses, while UM or UIM can provide additional recovery when the at-fault party is uninsured or underinsured. And health insurers may assert subrogation rights against that UM or UIM coverage. So remember to check for a health lien on every UM or UIM recovery.",
+   "type": "content",
+   "src": [
+    "hs5",
+    52
+   ],
+   "bullets": [
+    "Subrogation Rights: Health insurers may assert subrogation rights to recover expenses from UM/UIM coverage, coordinating with the UM/UIM insurer to seek reimbursement."
+   ]
+  },
+  {
+   "kicker": "Summary",
+   "title": "Summary (6 of 10)",
    "lead": "Subrogation Process:",
    "bullets": [
     "Claim Submission: Health insurers submit a subrogation claim to the at-fault party's insurance or UM/UIM coverage, detailing the medical expenses and payments made.",
@@ -726,7 +797,7 @@
   },
   {
    "kicker": "Summary",
-   "title": "Summary",
+   "title": "Summary (7 of 10)",
    "lead": "Payoff of Subrogation Liens:",
    "bullets": [
     "Identify Liens: Gather and review all lien information from health insurance and other insurers involved.",
@@ -741,7 +812,7 @@
   },
   {
    "kicker": "Summary",
-   "title": "Summary",
+   "title": "Summary (8 of 10)",
    "lead": "Legal and Administrative Considerations:",
    "bullets": [
     "State Laws: Be aware of state-specific laws and regulations governing subrogation and lien recovery.",
@@ -756,7 +827,7 @@
   },
   {
    "kicker": "Summary",
-   "title": "Summary",
+   "title": "Summary (9 of 10)",
    "lead": "Client Communication:",
    "bullets": [
     "Transparency: Keep clients informed about the status of their subrogation claims and any impacts on their settlement.",
@@ -771,7 +842,7 @@
   },
   {
    "kicker": "Summary",
-   "title": "Summary",
+   "title": "Summary (10 of 10)",
    "lead": "Handling Complex Cases:",
    "bullets": [
     "Coordination: Ensure proper coordination between health insurance, UM/UIM coverage, and other insurers to manage complex subrogation scenarios.",

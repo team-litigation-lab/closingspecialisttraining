@@ -16,20 +16,34 @@
   },
   {
    "kicker": "Day 3",
-   "title": "Course Outline",
-   "bullets": [
-    "Entities Involved",
-    "Duplicate Liens",
-    "Chartswap",
-    "Summary and Key Takeaways"
-   ],
+   "title": "Course Outline (1 of 2)",
    "numbered": true,
    "notes": "Here is our roadmap for today. First, the entities involved, meaning everyone who can place a lien on a client's claim. Second, duplicate liens, where more than one party claims the same bill. Third, ChartSwap, the platform we use to request and download records, bills and lien documents. Finally, a summary and key takeaways that pull the whole lien balance verification training together. As we go, think about which of these you have already seen on a file.",
    "type": "content",
    "src": [
     "lv3",
     2
+   ],
+   "bullets": [
+    "Entities Involved",
+    "Duplicate Liens"
    ]
+  },
+  {
+   "kicker": "Day 3",
+   "title": "Course Outline (2 of 2)",
+   "numbered": true,
+   "notes": "Here is our roadmap for today. First, the entities involved, meaning everyone who can place a lien on a client's claim. Second, duplicate liens, where more than one party claims the same bill. Third, ChartSwap, the platform we use to request and download records, bills and lien documents. Finally, a summary and key takeaways that pull the whole lien balance verification training together. As we go, think about which of these you have already seen on a file.",
+   "type": "content",
+   "src": [
+    "lv3",
+    2
+   ],
+   "bullets": [
+    "Chartswap",
+    "Summary and Key Takeaways"
+   ],
+   "start": 3
   },
   {
    "type": "section",
@@ -367,19 +381,33 @@
   },
   {
    "kicker": "Chartswap · Process Flow",
-   "title": "Start a New Request (Steps)",
-   "bullets": [
-    "Start a New Request: Select the option to create a new request for medical records or bills.",
-    "Enter Patient Information: Provide details about the patient, including their full name, date of birth, and any other identifying information.",
-    "Specify Records Needed: Indicate the types of records or bills required and the date range if applicable."
-   ],
+   "title": "Start a New Request (Steps) (1 of 2)",
    "numbered": true,
    "notes": "Here are the steps from that screen. Start a new request by selecting the option to create a request for medical records or bills. Enter the patient information, including full name, date of birth and any other identifying details. Then specify the records needed, meaning the types of records or bills and the date range if it applies. Accurate patient details keep the provider from returning the wrong records.",
    "type": "content",
    "src": [
     "lv3",
     31
+   ],
+   "bullets": [
+    "Start a New Request: Select the option to create a new request for medical records or bills.",
+    "Enter Patient Information: Provide details about the patient, including their full name, date of birth, and any other identifying information."
    ]
+  },
+  {
+   "kicker": "Chartswap · Process Flow",
+   "title": "Start a New Request (Steps) (2 of 2)",
+   "numbered": true,
+   "notes": "Here are the steps from that screen. Start a new request by selecting the option to create a request for medical records or bills. Enter the patient information, including full name, date of birth and any other identifying details. Then specify the records needed, meaning the types of records or bills and the date range if it applies. Accurate patient details keep the provider from returning the wrong records.",
+   "type": "content",
+   "src": [
+    "lv3",
+    31
+   ],
+   "bullets": [
+    "Specify Records Needed: Indicate the types of records or bills required and the date range if applicable."
+   ],
+   "start": 3
   },
   {
    "kicker": "Chartswap · Process Flow",

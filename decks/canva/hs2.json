@@ -16,18 +16,30 @@
   },
   {
    "kicker": "Day 2",
-   "title": "Table of Contents",
-   "bullets": [
-    "Health Plan Providers",
-    "Health Insurances",
-    "In and Out of Network Providers",
-    "Subrogation Companies"
-   ],
+   "title": "Table of Contents (1 of 2)",
    "notes": "Here is our road map for today. We start with health plan providers, meaning the doctors and hospitals who treat our clients. Then we cover health insurances and the different types of coverage. Next we look at in-network and out-of-network providers, because that affects what gets billed and paid. Finally we spend real time on subrogation companies, the outside vendors who usually send us the lien letters. Keep these four groups in mind as we go.",
    "type": "content",
    "src": [
     "hs2",
     3
+   ],
+   "bullets": [
+    "Health Plan Providers",
+    "Health Insurances"
+   ]
+  },
+  {
+   "kicker": "Day 2",
+   "title": "Table of Contents (2 of 2)",
+   "notes": "Here is our road map for today. We start with health plan providers, meaning the doctors and hospitals who treat our clients. Then we cover health insurances and the different types of coverage. Next we look at in-network and out-of-network providers, because that affects what gets billed and paid. Finally we spend real time on subrogation companies, the outside vendors who usually send us the lien letters. Keep these four groups in mind as we go.",
+   "type": "content",
+   "src": [
+    "hs2",
+    3
+   ],
+   "bullets": [
+    "In and Out of Network Providers",
+    "Subrogation Companies"
    ]
   },
   {
@@ -98,24 +110,38 @@
   },
   {
    "kicker": "How It Works",
-   "title": "Health Providers, Health Insurances and Subrogation Companies",
-   "lead": "The connection among these entities involves:",
+   "title": "Health Providers, Health Insurances and Subrogation Companies (1 of 3)",
    "numbered": true,
-   "bullets": [
-    "A healthcare provider billing the health insurance company post-accident for treatment.",
-    "The health insurance company covers expenses and may collaborate with a subrogation company to recover costs from a liable third party.",
-    "The Subrogation Company placing a lien on any settlement to ensure reimbursement for the insurance payments."
-   ],
    "notes": "Now let's connect the three players. First, the healthcare provider bills the health insurance company for treatment after the accident. Second, the health insurance company covers those expenses and may work with a subrogation company to recover the costs from a liable third party. Third, the subrogation company places a lien on any settlement so the insurer is reimbursed. When you open a file, try to name all three: who treated, who paid, and who is collecting.",
    "type": "content",
    "src": [
     "hs2",
     10
+   ],
+   "lead": "The connection among these entities involves:",
+   "bullets": [
+    "A healthcare provider billing the health insurance company post-accident for treatment.",
+    "The health insurance company covers expenses and may collaborate with a subrogation company to recover costs from a liable third party."
    ]
   },
   {
    "kicker": "How It Works",
-   "title": "Health Providers, Health Insurances and Subrogation Companies",
+   "title": "Health Providers, Health Insurances and Subrogation Companies (2 of 3)",
+   "numbered": true,
+   "notes": "Now let's connect the three players. First, the healthcare provider bills the health insurance company for treatment after the accident. Second, the health insurance company covers those expenses and may work with a subrogation company to recover the costs from a liable third party. Third, the subrogation company places a lien on any settlement so the insurer is reimbursed. When you open a file, try to name all three: who treated, who paid, and who is collecting.",
+   "type": "content",
+   "src": [
+    "hs2",
+    10
+   ],
+   "bullets": [
+    "The Subrogation Company placing a lien on any settlement to ensure reimbursement for the insurance payments."
+   ],
+   "start": 3
+  },
+  {
+   "kicker": "How It Works",
+   "title": "Health Providers, Health Insurances and Subrogation Companies (3 of 3)",
    "lead": "Understanding this dynamic is critical in managing personal injury claims, where subrogation often comes into play as health insurers seek reimbursement from settlements or judgments while ensuring the injured party isn't overburdened with unpaid medical bills.",
    "notes": "This is why the relationship matters to us. In personal injury claims, subrogation often comes into play because health insurers seek reimbursement from settlements or judgments. At the same time, the goal is that the injured party is not left overburdened with unpaid medical bills. As Closing Specialists we sit right in the middle of that balance. We make sure valid claims are handled, and we work to protect the client's recovery.",
    "type": "content",
@@ -196,17 +222,29 @@
   },
   {
    "kicker": "Types of Health Insurance",
-   "title": "Government Programs",
-   "bullets": [
-    "Medicare: Federal program for people aged 65 and older, and some younger individuals with disabilities.",
-    "Medicaid: Joint federal and state program providing health coverage to low-income individuals and families.",
-    "CHIP (Children's Health Insurance Program): Covers children in low-income families who do not qualify for Medicaid but need affordable coverage."
-   ],
+   "title": "Government Programs (1 of 2)",
    "notes": "Here are the government programs. Medicare is the federal program for people sixty-five and older and some younger people with disabilities. Medicaid is a joint federal and state program for low-income individuals and families. CHIP, the Children's Health Insurance Program, covers children in low-income families who do not qualify for Medicaid but still need affordable coverage. A common mistake is mixing up Medicare and Medicaid when talking to clients, so be careful with those two names.",
    "type": "content",
    "src": [
     "hs2",
     17
+   ],
+   "bullets": [
+    "Medicare: Federal program for people aged 65 and older, and some younger individuals with disabilities.",
+    "Medicaid: Joint federal and state program providing health coverage to low-income individuals and families."
+   ]
+  },
+  {
+   "kicker": "Types of Health Insurance",
+   "title": "Government Programs (2 of 2)",
+   "notes": "Here are the government programs. Medicare is the federal program for people sixty-five and older and some younger people with disabilities. Medicaid is a joint federal and state program for low-income individuals and families. CHIP, the Children's Health Insurance Program, covers children in low-income families who do not qualify for Medicaid but still need affordable coverage. A common mistake is mixing up Medicare and Medicaid when talking to clients, so be careful with those two names.",
+   "type": "content",
+   "src": [
+    "hs2",
+    17
+   ],
+   "bullets": [
+    "CHIP (Children's Health Insurance Program): Covers children in low-income families who do not qualify for Medicaid but need affordable coverage."
    ]
   },
   {
