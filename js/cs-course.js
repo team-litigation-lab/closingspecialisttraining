@@ -38,6 +38,8 @@
    ============================================================ */
 window.LN_COURSE = {
   title: "Closing Specialist Training",
+  track: "Closing Specialist Track",
+  headline: "Closing Specialist Professional Development Workshop",
   // The trainee's role, as it signs the Lien Desk's letters.
   role: "Closing Specialist",
   // The Lien Desk's two rounds of case work count on these days: the release, initial Net Sheet and Reduction Requests

@@ -596,6 +596,7 @@ const APP_BUILD = "2026.11.27-16";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/js/lsh-logo-dark.png";
 const COURSE = window.LN_COURSE;
+if(COURSE.track) document.title = "LSH " + COURSE.track;
 const TOKEN_KEYS = { admin: "ln.adminToken", trainee: "ln.traineeToken", last: "ln.last" };
 
 const state = {
@@ -766,7 +767,7 @@ function topbar(){
   const nav = [];
   if(state.isAdmin || state.traineeId){
     nav.push(`<button class="${state.view === "dashboard" ? "active" : ""}" onclick="goto('dashboard')">Dashboard</button>`);
-    nav.push(`<button class="${state.view === "desk" ? "active" : ""}" onclick="goto('desk')">🗂 Lien Desk</button>`);
+    if(HAS_DESK()) nav.push(`<button class="${state.view === "desk" ? "active" : ""}" onclick="goto('desk')">🗂 Lien Desk</button>`);
     nav.push(state.isAdmin ? `<button onclick="CSScore.openAdmin()">🏅 Scorecards</button>` : `<button class="${state.view === "scorecard" ? "active" : ""}" onclick="goto('scorecard')">🏅 Scorecard</button>`);
     if(state.isAdmin) nav.push(`<button class="${state.view === "admin" ? "active" : ""}" onclick="goto('admin')">🛡 Admin</button>`);
     nav.push(`<a class="nav-out" href="${PORTAL_HOME}">← 🎓 LSH Academy Index</a>`);
@@ -774,11 +775,13 @@ function topbar(){
   }
   const who = state.isAdmin ? "Trainer" : (state.trainee && state.trainee.name) || "";
   return `<header class="topbar"><div class="topbar-inner">
-    <button class="brand" onclick="goto('dashboard')" aria-label="Dashboard"><img class="brand-mark" src="/js/lsh-logo-dark.png" alt="Legal Support Help"><span class="brand-text"><b>Closing Specialist Track</b></span></button>
+    <button class="brand" onclick="goto('dashboard')" aria-label="Dashboard"><img class="brand-mark" src="/js/lsh-logo-dark.png" alt="Legal Support Help"><span class="brand-text"><b>${esc(COURSE.track || "Closing Specialist Track")}</b></span></button>
     <div class="topbar-right">${who ? `<span class="who">${esc(who)}</span>` : ""}${nav.length ? `<nav class="nav">${nav.join("")}</nav>` : ""}</div>
   </div></header>`;
 }
-function footer(){ return `<footer class="footer-note lsh-foot"><b>© ${new Date().getFullYear()} Legal Support Help. All Rights Reserved.</b> · LSH Closing Specialist Track · Internal Training Portal · Progress saves to your account once you sign in · <span class="mono">build ${APP_BUILD}</span></footer>`; }
+// The Lien Desk (case work) shows only in a course that has case-work modules.
+function HAS_DESK(){ return COURSE.days.some((d) => d.modules.some((m) => m.kind === "lab" || m.kind === "netsheet")); }
+function footer(){ return `<footer class="footer-note lsh-foot"><b>© ${new Date().getFullYear()} Legal Support Help. All Rights Reserved.</b> · LSH ${esc(COURSE.track || "Closing Specialist Track")} · Internal Training Portal · Progress saves to your account once you sign in · <span class="mono">build ${APP_BUILD}</span></footer>`; }
 
 // The dashboard banner, as the CM course draws it: the completion ribbon (its completionRibbonSvg), the eyebrow and the
 // title between two sparks, then ▶ Continue where you left off (once a day has been started).
@@ -823,8 +826,8 @@ function dashBanner(){
     <div class="dash-hero">
       <div class="dash-hero-ribbon">${completionRibbonSvg(pct)}</div>
       <div class="dash-hero-text">
-        <p class="eyebrow">CLOSING SPECIALIST TRACK</p>
-        <h1>${SPARK(true)}Closing Specialist Professional Development Workshop${SPARK(false)}</h1>
+        <p class="eyebrow">${esc((COURSE.track || "Closing Specialist Track").toUpperCase())}</p>
+        <h1>${SPARK(true)}${esc(COURSE.headline || "Closing Specialist Professional Development Workshop")}${SPARK(false)}</h1>
       </div>
     </div>
     ${r ? `<div class="dash-hero-row"><button type="button" class="dash-resume-btn" onclick="resumeDay()" title="Back to ${esc(r.label)}">▶ Continue where you left off<span>${esc(r.label)}</span></button></div>` : ""}
@@ -962,7 +965,7 @@ function viewPlayer(){
   const i = Math.max(0, Math.min(steps.length - 1, state.step || 0)), s = steps[i];
   let head = "", banner = "", chip = "", chipExtra = "", body = "";
   if(s.type === "agenda"){
-    head = "Closing Specialist Track"; banner = `Day ${d.day} · Training Agenda`; chip = "📅 Training Agenda";
+    head = COURSE.track || "Closing Specialist Track"; banner = `Day ${d.day} · Training Agenda`; chip = "📅 Training Agenda";
     body = `<div class="agenda-theme"><span class="theme-tag">${esc(d.theme)}</span><p>${esc(d.objectives.join("; "))}.</p></div>
       <div class="agenda-grid" style="--cols:${Math.min(5, Math.ceil(d.topics.length / Math.ceil(d.topics.length / 5)))}">${d.topics.map((t, k) => `<div class="agenda-item"><span class="agenda-n">${String(k + 1).padStart(2, "0")}</span><div><b>${esc(t.h)}</b>${t.slides ? `<small>📚 slides ${esc(t.slides)}</small>` : ""}</div></div>`).join("")}</div>
 `;
@@ -1305,7 +1308,7 @@ function openTrainee(id, tab){
       ${r.archived || r.rejected ? `<button class="btn btn-ghost" onclick="setTraineeFlag('${esc(id)}','restore')">Restore access</button>` : `<button class="btn btn-ghost" onclick="setTraineeFlag('${esc(id)}','archive')">Remove access</button>`}`;
   const bodyOf = { score: `<div class="sc-card">${CSScore.cardHtml(r, P)}</div>`, desk, answers: answersHtml(id), access };
   overlay(`<div class="mh-day">${esc(r.batch || "")}${r.lastActive ? ` · last active ${esc(new Date(r.lastActive).toLocaleString())}` : ""}</div><div class="mh-title">${esc(r.name || id)}</div>
-    <div class="ad-tabs">${tb("score", "🏅 Scorecard")}${tb("desk", "🗂 Lien Desk")}${tb("answers", "✍️ Answers")}${tb("access", "🔑 Access")}</div>`, bodyOf[t]);
+    <div class="ad-tabs">${tb("score", "🏅 Scorecard")}${HAS_DESK() ? tb("desk", "🗂 Lien Desk") : ""}${tb("answers", "✍️ Answers")}${tb("access", "🔑 Access")}</div>`, bodyOf[t]);
   const o = document.querySelector("#overlay .overlay-card"); if(o) o.classList.add("ad-panel");
 }
 function viewPending(){
