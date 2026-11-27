@@ -61,7 +61,7 @@ Every graded piece of the course in one place, against a pass mark of **80** (`j
 
 ## 🎯 Practice sessions and simulations
 
-Every day has a scored practice session, played on the stage as one of the day's steps, placed after the lesson it practises and before the graded work (`js/cs-practice.js`, module kind `"practice"`):
+Every day has a scored practice session, played on the stage as one of the day's steps, placed after the lesson it practices and before the graded work (`js/cs-practice.js`, module kind `"practice"`):
 
 | Day | Session | What the trainee does |
 |---|---|---|
