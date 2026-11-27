@@ -232,7 +232,7 @@ def build(path):
         if s.get("type") == "section" or (k and k.split(" ·")[0] != last):
             sec += 1
             last = k.split(" ·")[0]
-        t = topic_of(s.get("kicker"), s["title"], deck["title"])
+        t = topic_of(s["title"]) or topic_of(s.get("kicker")) or topic_of(s.get("lead"), " ".join(s.get("bullets") or [])) or topic_of(deck["title"])
         pic = f"topic-{t}.jpg" if t and (SRC / "brand" / f"topic-{t}.jpg").exists() else PANELS[sec % len(PANELS)]
         pages.append(page(s, deck, logo, pic))
     pages = "\n".join(pages)
