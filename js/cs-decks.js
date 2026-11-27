@@ -1343,13 +1343,13 @@ window.CS_DECKS = {
     "text": [
      "To Medical Provider,",
      "We sincerely appreciate the quality care and support you have provided to our client throughout their recovery. As we approach the conclusion of their personal injury claim, we are reaching out to discuss resolution of your outstanding balance.",
-     "The case has settled for $10,000, and in the interest of ensuring fair and proportional distribution of the limited settlement proceeds, we respectfully request your consideration in reducing the outstanding bill from $7,000 to $300.",
+     "The case has settled for $10,000, and in the interest of ensuring fair and proportional distribution of the limited settlement proceeds, we respectfully request your consideration in reducing the outstanding bill from $7,000 to $3,000.",
      "We hope to reach a mutually agreeable resolution that acknowledges your contribution while also ensuring that all liens and obligations can be reasonably satisfied.",
      "Thank you for your time and understanding. We look forward to your response."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 32",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Finally, a sample reduction request letter. Walk through its structure. It opens by thanking the provider for the care given to our client. It states that the case is approaching conclusion and asks to resolve the outstanding balance. It gives the settlement amount, here ten thousand dollars, appeals to fair and proportional distribution of limited proceeds, and makes a specific ask, here reducing a seven thousand dollar bill to three hundred. It closes by seeking a mutually agreeable resolution. Treat those numbers as an example only; your actual ask comes from the attorney. A common mistake is a vague letter with no specific figure. Activity: in pairs, adapt this letter for a made-up bill and settlement, then we will move on to building the initial net sheet."
+    "notes": "Finally, a sample reduction request letter. Walk through its structure. It opens by thanking the provider for the care given to our client. It states that the case is approaching conclusion and asks to resolve the outstanding balance. It gives the settlement amount, here ten thousand dollars, appeals to fair and proportional distribution of limited proceeds, and makes a specific ask, here reducing a seven thousand dollar bill to three thousand. It closes by seeking a mutually agreeable resolution. Treat those numbers as an example only; your actual ask comes from the attorney. A common mistake is a vague letter with no specific figure. Activity: in pairs, adapt this letter for a made-up bill and settlement, then we will move on to building the initial net sheet."
    }
   ]
  },
@@ -1503,7 +1503,7 @@ window.CS_DECKS = {
    {
     "n": 13,
     "img": "/decks/lv-essentials/13.webp",
-    "title": "Step 3",
+    "title": "Step 2",
     "section": "Process Flow",
     "text": [
      "Navigate to the Medical LOR & Lien Balance Verification section within the Meds Tab.",
@@ -1517,7 +1517,7 @@ window.CS_DECKS = {
     "n": 14,
     "img": "/decks/lv-essentials/14.webp",
     "title": "Process Flow",
-    "section": "Step 6",
+    "section": "Step 5",
     "text": [],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 28",
     "handout": "/handouts/std-lv2.pdf",
@@ -2082,13 +2082,13 @@ window.CS_DECKS = {
     "text": [
      "To Medical Provider,",
      "We sincerely appreciate the quality care and support you have provided to our client throughout their recovery. As we approach the conclusion of their personal injury claim, we are reaching out to discuss resolution of your outstanding balance.",
-     "The case has settled for $10,000, and in the interest of ensuring fair and proportional distribution of the limited settlement proceeds, we respectfully request your consideration in reducing the outstanding bill from $7,000 to $300.",
+     "The case has settled for $10,000, and in the interest of ensuring fair and proportional distribution of the limited settlement proceeds, we respectfully request your consideration in reducing the outstanding bill from $7,000 to $3,000.",
      "We hope to reach a mutually agreeable resolution that acknowledges your contribution while also ensuring that all liens and obligations can be reasonably satisfied.",
      "Thank you for your time and understanding. We look forward to your response."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 32",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Finally, a sample reduction request letter. Walk through its structure. It opens by thanking the provider for the care given to our client. It states that the case is approaching conclusion and asks to resolve the outstanding balance. It gives the settlement amount, here ten thousand dollars, appeals to fair and proportional distribution of limited proceeds, and makes a specific ask, here reducing a seven thousand dollar bill to three hundred. It closes by seeking a mutually agreeable resolution. Treat those numbers as an example only; your actual ask comes from the attorney. A common mistake is a vague letter with no specific figure. Activity: in pairs, adapt this letter for a made-up bill and settlement, then we will move on to building the initial net sheet."
+    "notes": "Finally, a sample reduction request letter. Walk through its structure. It opens by thanking the provider for the care given to our client. It states that the case is approaching conclusion and asks to resolve the outstanding balance. It gives the settlement amount, here ten thousand dollars, appeals to fair and proportional distribution of limited proceeds, and makes a specific ask, here reducing a seven thousand dollar bill to three thousand. It closes by seeking a mutually agreeable resolution. Treat those numbers as an example only; your actual ask comes from the attorney. A common mistake is a vague letter with no specific figure. Activity: in pairs, adapt this letter for a made-up bill and settlement, then we will move on to building the initial net sheet."
    }
   ]
  }

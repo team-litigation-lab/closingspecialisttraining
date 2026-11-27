@@ -543,7 +543,7 @@
   {
    "type": "content",
    "kicker": "The Process",
-   "title": "Step 1 : Collecting Coverage Data",
+   "title": "Step 1: Collecting Coverage Data",
    "lead": "Ensure you receive all relevant medical records, including treatment details, procedures, and related bills for the injury. The documentation should be comprehensive.",
    "big": "1",
    "src": [
@@ -555,7 +555,7 @@
   {
    "type": "content",
    "kicker": "The Process",
-   "title": "Step 1 : Collecting Coverage Data (continued)",
+   "title": "Step 1: Collecting Coverage Data (continued)",
    "lead": "Collect information regarding the client's health insurance plan, paying particular attention to the coverage type, deductibles, and copayments.",
    "bullets": [
     "If this information is not easily accessible, you may need to reach out to the insurance provider or to the client directly."
@@ -669,7 +669,7 @@
   {
    "type": "content",
    "kicker": "The Process",
-   "title": "Step 3 : Follow UP",
+   "title": "Step 3: Follow Up",
    "lead": "Keeping track of your request's progress is a recommended practice to ensure you stay informed about your case.",
    "big": "3",
    "src": [

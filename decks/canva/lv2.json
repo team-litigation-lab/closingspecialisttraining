@@ -233,7 +233,7 @@
   },
   {
    "kicker": "Process Flow",
-   "title": "Step 3",
+   "title": "Step 2",
    "lead": "Navigate to the Medical LOR & Lien Balance Verification section within the Meds Tab.",
    "bullets": [
     "Then, proceed to the Lien BV for Provider and Lien Holder, and select the “Lien BV v2 – Provider and Lien Holder (date)” template."
@@ -246,7 +246,7 @@
    "notes": "Step three is selecting the template. Within the Meds Tab, go to the Medical LOR and Lien Balance Verification section. Then open Lien BV for Provider and Lien Holder and select the template called Lien BV v2, Provider and Lien Holder, with the date. Using the current template keeps every letter consistent and makes sure it asks for all the right fields."
   },
   {
-   "kicker": "Step 3",
+   "kicker": "Step 2",
    "title": "Process Flow",
    "lead": "***Illustrated using Filevine, May vary depending on the firm’s CMS",
    "image": "/decks/canva/img/lv2/p21.png",
@@ -259,7 +259,7 @@
   },
   {
    "kicker": "Process Flow",
-   "title": "Step 4",
+   "title": "Step 3",
    "lead": "To download the file, use the dropdown arrow to the right or open the file and click the download button in the upper right corner of the pop-up page.",
    "type": "content",
    "src": [
@@ -269,7 +269,7 @@
    "notes": "Step four is downloading the file. Use the dropdown arrow to the right of the document, or open the file and click the download button in the upper right corner of the pop-up page. Either way works. The point is to get the generated letter onto your computer so you can complete it."
   },
   {
-   "kicker": "Step 4",
+   "kicker": "Step 3",
    "title": "Process Flow",
    "lead": "Hit the download key to start the DL process",
    "bullets": [
@@ -285,7 +285,7 @@
   },
   {
    "kicker": "Process Flow",
-   "title": "Step 5",
+   "title": "Step 4",
    "lead": "Launch the file in MS Word and update the highlighted fields with the accurate information.",
    "type": "content",
    "src": [
@@ -295,7 +295,7 @@
    "notes": "Step five is completing the letter. Launch the downloaded file in Microsoft Word and update the highlighted fields with accurate information for this client and this provider. Do not leave any template placeholders behind. A leftover fax number or name from the template is one of the most common mistakes on these letters."
   },
   {
-   "kicker": "Step 5",
+   "kicker": "Step 4",
    "title": "Process Flow",
    "lead": "Ensure that your request is clear, professional, and contains all necessary information for the lienholder to process your verification request efficiently.",
    "type": "content",
@@ -306,7 +306,7 @@
    "notes": "Before it goes out, read the letter one more time. Make sure the request is clear, professional, and contains everything the lienholder needs to process it efficiently. If the billing office has to call us back to ask whose account this is, we have lost time on the case."
   },
   {
-   "kicker": "Step 5",
+   "kicker": "Step 4",
    "title": "Process Flow",
    "image": "/decks/canva/img/lv2/p26.png",
    "type": "content",
@@ -318,7 +318,7 @@
   },
   {
    "kicker": "Process Flow",
-   "title": "Step 6",
+   "title": "Step 5",
    "lead": "Send the letter to the appropriate entity.",
    "type": "content",
    "src": [
@@ -328,7 +328,7 @@
    "notes": "Step six is sending the letter to the appropriate entity. That means the right provider, the right billing office, or the collections agency if the account has been sent there. Use the method the entity prefers and keep your proof of sending in the file."
   },
   {
-   "kicker": "Step 6",
+   "kicker": "Step 5",
    "title": "Process Flow",
    "image": "/decks/canva/img/lv2/p28.png",
    "type": "content",
