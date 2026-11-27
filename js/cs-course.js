@@ -269,11 +269,10 @@ window.LN_COURSE = {
       ],
       topics: [
         { h: "Digital Handouts: Required Documents, Settlement Resistance, Settlement Release, Net Sheet, Closing Statement" },
-        { h: "Answering Process Questions (individual activity)" },
-        { h: "Exercise" }
+        { h: "Answering Process Questions (individual activity)" }
       ],
       trainerNotes: {
-        "agenda": ["AM: the Digital Handouts, then Answering Process Questions. PM: the discussion, then the Exercise."],
+        "agenda": ["AM: the Digital Handouts, then Answering Process Questions. PM: the discussion."],
         "d4-questions": [
           "If time is limited, use only the five ★ Core questions.",
           "After the discussion, send these materials in the training GC: https://drive.google.com/drive/folders/16YmI2zIJYxqbAeyYIaTxzYSapTv7ukz-",
@@ -309,9 +308,7 @@ window.LN_COURSE = {
             { q: "Analyze the net sheet's function in summarizing what the client will receive after deductions. Why must it match the closing statement exactly?", core: true, keys: [["net sheet"], ["deduct", "fee", "cost", "lien"], ["receive", "net", "take home", "take-home"], ["match", "same", "consisten", "exact"], ["closing statement"]] },
             { q: "Judge whether the net sheet should be presented before or after lien negotiations are finalized and why.", keys: [["before", "after"], ["final", "finaliz", "agreed", "approved"], ["reduc", "negotiat"], ["accurate", "exact", "change", "estimate"], ["client"]] },
             { q: "Assess whether it's appropriate for the legal team to pressure clients to accept settlements. Where is the ethical boundary?", keys: [["pressure", "coerc", "force"], ["ethic", "professional", "rule"], ["client"], ["decision", "decide", "choice", "informed", "right"], ["attorney", "advice", "advise", "recommend"]] }
-          ] },
-        { id: "d4-exercise", kind: "deck", title: "Exercise", label: "Exercise", group: "PM · Exercise",
-          link: "https://www.canva.com/design/DAGva6b4Q_Q/sJk9AIQaiwaxO__NlgPplA/view" }
+          ] }
       ]
     },
     {

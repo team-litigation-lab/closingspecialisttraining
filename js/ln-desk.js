@@ -365,19 +365,19 @@ function tasks(stage){
   const c = CASE(), w = W(), sent = (w.mail || []).filter((m) => m.dir === "out"), inbox = (w.mail || []).filter((m) => m.dir === "in");
   const red = c.payees.filter(reducible);
   if(stage === "day2") return [
-    { t: "Open the Settlement Release Form(s) in the Case File", ok: c.settlements.every((s) => w.viewed["release-" + s.type]) },
-    { t: "Email the Settlement Release(s) to your trainer", ok: !!w.got.releaseSent },
-    { t: "Receive the fully executed release", ok: !!w.got.exec },
-    { t: "Draft the initial Net Sheet (each balance squared with the PIP log)", ok: !!(w.checks.initial && w.checks.initial.ok) },
-    { t: `Draft the Reduction Request${red.length > 1 ? "s" : ""} (${red.length}), ready to send`, ok: red.every((p) => w.drafts.rr[p.id] && w.drafts.rr[p.id].file && hasAsk(w.drafts.rr[p.id])) }
+    { go: "file", t: "Open the Settlement Release Form(s) in the Case File", ok: c.settlements.every((s) => w.viewed["release-" + s.type]) },
+    { go: "mail", t: "Email the Settlement Release(s) to your trainer", ok: !!w.got.releaseSent },
+    { go: "mail", t: "Receive the fully executed release", ok: !!w.got.exec },
+    { go: "sheet", t: "Draft the initial Net Sheet (each balance squared with the PIP log)", ok: !!(w.checks.initial && w.checks.initial.ok) },
+    { go: "drafts", t: `Draft the Reduction Request${red.length > 1 ? "s" : ""} (${red.length}), ready to send`, ok: red.every((p) => w.drafts.rr[p.id] && w.drafts.rr[p.id].file && hasAsk(w.drafts.rr[p.id])) }
   ];
   return [
-    { t: "Request updated bills and payoffs where the file is out of date", ok: outdated(c).every((p) => w.got.corrected[p.id]) },
-    { t: `Send the Reduction Request${red.length > 1 ? "s" : ""} and get each answer`, ok: red.every((p) => w.got.approved[p.id] != null) },
-    { t: "Finalize the Net Sheet", ok: !!(w.checks.final && w.checks.final.ok) },
-    { t: "Draft the Closing Statement (it matches the Net Sheet)", ok: !!(w.drafts.cs && w.drafts.cs.file) && csIssues(c, w).length === 0 },
-    { t: "Send the Closing Statement and Settlement Release Form(s) to the client", ok: !!w.got.clientSent },
-    { t: "Receive the client's signed Closing Statement", ok: !!w.got.signed }
+    { go: "mail", t: "Request updated bills and payoffs where the file is out of date", ok: outdated(c).every((p) => w.got.corrected[p.id]) },
+    { go: "mail", t: `Send the Reduction Request${red.length > 1 ? "s" : ""} and get each answer`, ok: red.every((p) => w.got.approved[p.id] != null) },
+    { go: "sheet", t: "Finalize the Net Sheet", ok: !!(w.checks.final && w.checks.final.ok) },
+    { go: "drafts", t: "Draft the Closing Statement (it matches the Net Sheet)", ok: !!(w.drafts.cs && w.drafts.cs.file) && csIssues(c, w).length === 0 },
+    { go: "mail", t: "Send the Closing Statement and Settlement Release Form(s) to the client", ok: !!w.got.clientSent },
+    { go: "mail", t: "Receive the client's signed Closing Statement", ok: !!w.got.signed }
   ];
 }
 
@@ -503,10 +503,22 @@ function head(c, w){
     <div class="ld-tabs">${tab("tasks", "📋 Tasks")}${tab("file", "📁 Case File")}${tab("mail", `✉️ Email${unread ? ` <b class="ld-badge">${unread}</b>` : ""}`)}${tab("sheet", "🧮 Net Sheet")}${tab("drafts", "✍️ Drafts")}</div>
   </div>`;
 }
+// 📋 Tasks: one round of case work at a time (Day 3, then Day 5), picked with the two pills at the top. Its steps in
+// order, each with where it is done and the next one to do marked, and that round's score beside them.
+const GO = { file: "📁 Case File", mail: "✉️ Email", sheet: "🧮 Net Sheet", drafts: "✍️ Drafts" };
 function vTasks(c, w){
-  const sec = (h, list) => `<div class="ld-card"><h2>${h}</h2><ol class="ld-tasks">${list.map((t) => `<li class="${t.ok ? "ok" : ""}">${t.ok ? "✅" : "⬜"} ${E(t.t)}</li>`).join("")}</ol></div>`;
-  return `<div class="ld-grid2">${sec(`Day ${deskDay("day2")} · The release, the initial Net Sheet, the Reduction Requests`, tasks("day2"))}${sec(`Day ${deskDay("day3")} · Updated bills, reductions, the Closing Statement`, tasks("day3"))}</div>
-    <div class="ld-grid2">${gradeCard(grade("day2"), `Day ${deskDay("day2")} score`)}${gradeCard(grade("day3"), `Day ${deskDay("day3")} score`)}</div>
+  const rounds = [["day2", "The release, the initial Net Sheet, the Reduction Requests"], ["day3", "Updated bills, reductions, the Closing Statement"]];
+  const stage = UI.stage || (tasks("day2").every((t) => t.ok) ? "day3" : "day2");
+  const list = tasks(stage), next = list.findIndex((t) => !t.ok), g = grade(stage);
+  const pill = ([k, h]) => { const l = tasks(k), d = l.filter((t) => t.ok).length;
+    return `<button class="ld-round${k === stage ? " on" : ""}" onclick="LNDesk.round('${k}')"><b>Day ${deskDay(k)}</b> ${E(h)}<span>${d}/${l.length} steps · score ${grade(k).score}</span></button>`; };
+  const step = (t, i) => `<li class="${t.ok ? "ok" : i === next ? "next" : ""}"><span class="ld-st">${t.ok ? "✅" : i === next ? "👉" : "⬜"}</span><span class="ld-tt">${E(t.t)}</span>
+      ${t.ok ? `<span class="ld-done">Done</span>` : `<button class="btn btn-sm ${i === next ? "btn-primary" : "btn-ghost"}" onclick="LNDesk.tab('${t.go}')">${GO[t.go]} →</button>`}</li>`;
+  return `<div class="ld-rounds">${rounds.map(pill).join("")}</div>
+    <div class="ld-grid2"><div class="ld-card"><h2>Day ${deskDay(stage)} · Your steps</h2>
+      <p class="ld-next">${next < 0 ? "✅ Every step of this round is done." : `Next: <b>${E(list[next].t)}</b>, in ${GO[list[next].go]}.`}</p>
+      <ol class="ld-tasks ld-steps">${list.map(step).join("")}</ol></div>
+      <div>${gradeCard(g, `Day ${deskDay(stage)} score`)}</div></div>
     <div class="ld-card"><div class="ld-row"><h2 style="flex:1;margin:0">How the demo does it</h2><button class="btn btn-sm btn-primary" onclick="LNDesk.demo()">▶ Watch the demo recording</button></div><ol class="ld-how">
       <li><b>Case File:</b> open the Settlement Release Form(s), the bills, the PIP log, the lien notices and payoff letters, and the cost ledger. Note the dates: a statement or payoff can be out of date.</li>
       <li><b>Email:</b> send the release(s) to your trainer; the fully executed release comes back.</li>
@@ -626,6 +638,7 @@ window.LNDesk = {
   sheetOk: (stage) => !!(W().checks[stage] && W().checks[stage].ok),
   grade: (stage) => grade(stage), gradeCard: (stage, title) => gradeCard(grade(stage), title),
   tab(k){ UI.tab = k; UI.compose = null; window.render(); },
+  round(k){ UI.stage = k; window.render(); },
   doc(id){ UI.doc = id; window.render(); },
   print(){ const f = document.querySelector(".ld-doc"); try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){ window.toast("Open the document in a new tab to print it."); } },
   open(id){ UI.mail = id; UI.compose = null; window.render(); },
@@ -713,6 +726,13 @@ css.textContent = `.ld{display:flex;flex-direction:column;gap:12px}
 .ld-score{font:800 30px/1 var(--font-ui);color:var(--danger)}.ld-score.pass{color:var(--success)}.ld-score small{font-size:15px;color:var(--ink-soft)}
 .ld-case p{font-size:15px !important}.ld-case h1{font-size:26px !important}.ld-tabs button{font-size:15.5px !important}
 .ld-list button{font-size:14.5px !important;font-weight:700 !important}.ld-list button span,.ld-list button small{font-size:13px !important}.ld-list h3{font-size:12.5px !important;color:var(--ink) !important}
+.ld-rounds{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ld-round{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 16px;font:inherit;font-size:15px;font-weight:700;color:#1E2340;cursor:pointer}
+.ld-round b{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#8A4A12}.ld-round span{font-size:13px;font-weight:600;color:#4A5160}
+.ld-round.on{border-color:#DB8437;box-shadow:0 0 0 3px rgba(219,132,55,.22);background:#FFFBF5}
+.ld-next{margin:0 0 8px;font-size:15px;color:#2A3048}
+.ld-steps li{display:flex;align-items:center;gap:10px;padding:8px 0}.ld-steps .ld-tt{flex:1}.ld-steps li.next{background:#FFF7EE;border-radius:8px;padding:8px}
+.ld-done{font-size:13px;font-weight:700;color:#2E6343}
 .ld-card h2{font-size:19px !important}.ld-tasks{font-size:16px !important}.ld-tasks li.ok{color:#2E6343 !important}.ld-how{font-size:15px !important}
 .ld-body{font-size:15.5px !important}.ld-from{font-size:14px !important;color:var(--ink) !important}.ld-muted{font-size:14px !important;color:var(--ink) !important}
 .ld-t{font-size:14.5px !important}.ld-t th{font-size:12.5px !important;color:var(--ink) !important}.ld-in{font-size:14.5px !important}.ld-t output{font-size:14px !important;font-weight:700}

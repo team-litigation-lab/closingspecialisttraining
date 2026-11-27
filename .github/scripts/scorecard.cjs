@@ -53,7 +53,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await p.waitForTimeout(900);   // the trainee's save is debounced
   await p.close();
 
-  // Admin → 🏅 Scorecards lists the trainee, with View opening their card.
+  // Admin → 🏅 Scorecards lists the trainee once, with ▸ Open showing their card.
   const a = await browser.newPage({ viewport: { width: 1366, height: 768 } }); a.on('pageerror', (e) => errors.push(e.message));
   await a.goto(BASE); await a.waitForSelector('#gate-apass'); await a.fill('#gate-apass', 'ci-admin'); await a.click('#gate-box .go');
   await a.waitForSelector('.day-card'); await a.click('.nav button:has-text("Admin")');
@@ -61,7 +61,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   const row = a.locator('section:has(h2:has-text("Scorecards")) tr', { hasText: 'Score Card' });
   await row.waitFor();
   assert.match(await row.textContent(), /92/); assert.match(await row.textContent(), /Needs work/);
-  await row.locator('button:has-text("View")').click();
+  await row.locator('button:has-text("Open")').click();
   await a.waitForSelector('#overlay .sc-st-t');
   assert.equal(await a.locator('#overlay .sc-st-t tr.sc-day').count(), 5);
   assert.match(await a.locator('#overlay .sc-st-t tr.sc-act').first().textContent(), /Best of 2 runs/, 'the trainer sees the same explanation');

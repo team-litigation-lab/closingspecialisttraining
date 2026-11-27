@@ -575,6 +575,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/cs-decks.js?v=2026.11.27j"></script>
 <script src="/js/cs-practice.js?v=2026.11.27a"></script>
 <script src="/js/cs-presenter.js?v=2026.11.27h-gold"></script>
+<script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.11.27i"></script>
 <script src="/js/cs-course.js?v=2026.11.27i"></script>
 <script src="/js/ln-desk-cases.js?v=2026.11.12"></script>
@@ -591,7 +592,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
    repo) expects of an engine: state, render(), goto(), authStatus(), logout(), setAdminToken(),
    setTraineeToken(), submitLogin() and resumeWhereLeftOff().
    ============================================================ */
-const APP_BUILD = "2026.11.27-12";
+const APP_BUILD = "2026.11.27-13";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/js/lsh-logo-dark.png";
 const COURSE = window.LN_COURSE;
@@ -894,7 +895,7 @@ function viewDashboard(){
         <button class="module-topics-btn" onclick="showTopics(${d.day})">☰ Topics <span>· ${d.topics.length}</span></button>
         <button class="dc-sc-btn" onclick="${state.isAdmin ? "CSScore.openAdmin()" : "goto('scorecard')"}">🏅 Scorecard</button>
       </div>
-      ${f ? `<button class="dc-foot" onclick="openModule(${d.day},'${f.id}')">${f.kind === "video" ? "▶ Video" : "🧪 Practice"}</button>` : ""}
+      ${f ? (f.kind === "video" && !CSVideos.unlocked(f) ? `<button class="dc-foot dc-locked" onclick="CSVideos.why()" title="Opens after the discussion, when your trainer unlocks it">🔒 Video</button>` : `<button class="dc-foot" onclick="openModule(${d.day},'${f.id}')">${f.kind === "video" ? "▶ Video" : "🧪 Practice"}</button>`) : ""}
     </article>`;
   }).join("")}</div>` + statsBand(sc);
 }
@@ -1018,6 +1019,7 @@ function moduleBody(m){
       <div class="lab-foot"><span class="mono">${done}/${list.length} done</span><button class="btn btn-primary" onclick="goto('desk')">🗂 Open the Lien Desk →</button></div></div>
       ${state.isAdmin ? "" : LNDesk.gradeCard(m.stage, `Day ${deskDay(m.stage)} score (automated grader)`)}`;
   }
+  if((m.kind === "video" || m.kind === "videos") && !CSVideos.unlocked(m)) return CSVideos.lockedHtml(m);   // 🔒 until the trainer opens it
   if(m.kind === "practice") return CSPractice.html(m);
   if(m.kind === "slides"){
     const deck = deckOf(m);
@@ -1051,10 +1053,18 @@ function moduleBody(m){
         <b>${esc(it.title)}</b><small>${esc(it.label || "Video")} · click to play</small></a>`).join("")}</div>`;
   }
   if(m.kind === "files"){
-    const k = Math.max(0, Math.min(m.items.length - 1, (state.sub[m.id] || 0))), it = m.items[k];
-    return `<div class="doc-tabs" role="tablist">${m.items.map((x, j) => `<button role="tab" aria-selected="${j === k}" class="${j === k ? "on" : ""}" onclick="state.sub['${m.id}']=${j};render()">📄 ${esc(x.title)}</button>`).join("")}</div>
-      <div class="doc-frame"><iframe src="${esc(fileSrc(it.link))}" title="${esc(it.title)}" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div>`
-      + frameNote(`${m.note ? m.note + " " : ""}${it.title}: ${k + 1} of ${m.items.length}.`, fileSrc(it.link, true));
+    // the handouts as the Foundational Training presents them: what to do beside numbered cards, each opening in the
+    // pop-out viewer (Ctrl/Cmd-click opens it in a new tab)
+    const solo = !/group/i.test(m.note || "");
+    const cards = m.items.map((x, j) => `<a class="ho-card viewer-link" data-kind="doc" data-title="${esc(x.title)}" href="${esc(/^\/[a-z0-9/_.-]+\.pdf$/i.test(x.link) ? x.link : fileSrc(x.link, true))}"><span>${j + 1}</span><b>${esc(x.title)}</b><i>Open</i></a>`).join("");
+    return `<div class="ho-wrap">
+      <div class="ho-head"><p class="ho-sub">${esc((solo ? "Individual Activity" : "Group Activity") + " · the digital handouts")}</p>${m.note ? `<p class="ho-note">${esc(m.note)}</p>` : ""}</div>
+      <div class="ho-body">
+        <div class="ho-howto"><p class="ho-howto-h">What to do</p><ol class="ho-steps">${solo
+          ? "<li>Open each handout.</li><li>Read it on your own and note its key points.</li><li>Keep it: each one stays here to read after the session.</li>"
+          : "<li>Join your breakout group.</li><li>Open your group's handout.</li><li>Read it and discuss it together.</li><li>Present your group's key points to the class.</li>"}</ol></div>
+        <div class="ho-list" style="--n:${Math.min(m.items.length, 6)}">${cards}</div>
+      </div></div>`;
   }
   if(m.kind === "questions"){
     const a = answersOf(m.id);
@@ -1186,12 +1196,12 @@ const QUESTION_MODULES = ALL_MODULES.filter((m) => m.kind === "questions");
 // 🎯 A trainee's practice sessions (progress:<id> practice), best score per day: "🎯 D1 90 · D3 100".
 const PRACTICE_MODULES = ALL_MODULES.filter((m) => m.kind === "practice");
 function practiceLine(p){ const px = (p || {}).practice || {}; const got = PRACTICE_MODULES.filter((m) => px[m.id]); return got.length ? "🎯 " + got.map((m) => `D${m.day} ${px[m.id].best}`).join(" · ") : ""; }
-function showAnswers(id){
+function answersHtml(id){
   const r = (state.admin.rows || []).find((x) => x.id === id), p = (state.admin.progress || {})[id], px = (p || {}).practice || {};
   const prac = PRACTICE_MODULES.filter((m) => px[m.id]).map((m) => `<li><b>Day ${m.day} · ${esc(m.title)}</b>: best ${px[m.id].best}/100, last ${px[m.id].last}/100 · ${px[m.id].runs} run${px[m.id].runs === 1 ? "" : "s"}</li>`).join("");
-  overlay(`<div class="mh-day">${esc(r ? r.batch || "" : "")}</div><div class="mh-title">${esc(r ? r.name || id : id)}: answers</div>`,
-    (prac ? `<h3 style="margin:4px 0 8px;color:var(--navy)">🎯 Practice sessions & simulations</h3><ul class="topic-list">${prac}</ul>` : "") + QUESTION_MODULES.map((m) => `<h3 style="margin:4px 0 8px;color:var(--navy)">Day ${m.day} · ${esc(m.title)}${p && p.answerGrades && p.answerGrades[m.id] ? ` · 🏅 ${p.answerGrades[m.id].score}/100` : ""}</h3><ol class="topic-list">${m.questions.map((q, j) => `<li><b>${q.core ? "★ " : ""}${esc(q.q)}</b><div class="ans">${esc((answersOf(m.id, p)[j] || "").trim() || "(no answer)")}</div></li>`).join("")}</ol>`).join(""));
+  return (prac ? `<h3 style="margin:4px 0 8px;color:var(--navy)">🎯 Practice sessions & simulations</h3><ul class="topic-list">${prac}</ul>` : "") + QUESTION_MODULES.map((m) => `<h3 style="margin:4px 0 8px;color:var(--navy)">Day ${m.day} · ${esc(m.title)}${p && p.answerGrades && p.answerGrades[m.id] ? ` · 🏅 ${p.answerGrades[m.id].score}/100` : ""}</h3><ol class="topic-list">${m.questions.map((q, j) => `<li><b>${q.core ? "★ " : ""}${esc(q.q)}</b><div class="ans">${esc((answersOf(m.id, p)[j] || "").trim() || "(no answer)")}</div></li>`).join("")}</ol>`).join("");
 }
+function showAnswers(id){ openTrainee(id, "answers"); }
 async function assignCase(id, caseId){
   const a = Object.assign({}, (state.admin.assign || {})[id] || {}, { caseId });
   try{ await kvSet("assign:" + id, a); state.admin.assign[id] = a; toast(caseId ? "Case assigned." : "Assignment cleared: the trainee gets their own case."); }catch(e){ toast(e.message); }
@@ -1231,43 +1241,72 @@ async function saveCourseLinks(){
   }
   try{ await kvSet("settings:course", out); state.courseLinks = out; toast("Course links saved."); }catch(e){ toast(e.message); }
 }
+// Admin: the batch on one page, every trainee once. Tiles (how many are ready, need work, in progress, not started:
+// each filters the table), a search and batch filter, then one table: each day's score or status, the average, the
+// result and what to check next. ▸ Open shows everything about one trainee in one panel (Scorecard, Lien Desk case,
+// answers, access). Course links sit folded at the bottom.
 function viewAdmin(){
   if(state.admin.rows == null && !state.admin.loading) setTimeout(loadAdmin, 0);
-  const rows = state.admin.rows || [], cols = 5 + COURSE.days.length;
-  const body = state.admin.loading && !rows.length ? `<tr><td colspan="${cols}">Loading…</td></tr>`
-    : !rows.length ? `<tr><td colspan="${cols}">No trainees have opened this course yet. They appear here the first time they open it from the LSH Training Portal.</td></tr>`
-    : rows.map((r) => `<tr>
-        <td>${esc(r.name || r.id)}</td><td class="mono">${esc(r.batch || "")}</td>
-        ${COURSE.days.map((d) => `<td>${pillFor(dayStatus(d, r))} <span class="mono" style="font-size:11.5px">${dayCount(d, r)}/${d.modules.length}</span></td>`).join("")}
-        <td style="font-weight:500">${r.lastActive ? esc(new Date(r.lastActive).toLocaleString()) : "—"}</td>
-        <td>${QUESTION_MODULES.some((m) => answersOf(m.id, state.admin.progress && state.admin.progress[r.id]).some((x) => (x || "").trim())) || practiceLine(state.admin.progress && state.admin.progress[r.id]) ? `<button class="btn btn-ghost btn-sm" onclick="showAnswers('${esc(r.id)}')">✍️ Answers</button>` : "—"}${practiceLine(state.admin.progress && state.admin.progress[r.id]) ? `<div style="font-size:12px;margin-top:4px">${practiceLine(state.admin.progress[r.id])}</div>` : ""}</td>
-        <td>${r.archived || r.rejected ? `<button class="btn btn-ghost btn-sm" onclick="setTraineeFlag('${esc(r.id)}','restore')">Restore access</button>` : `<button class="btn btn-ghost btn-sm" onclick="setTraineeFlag('${esc(r.id)}','archive')">Remove access</button>`}</td>
-      </tr>`).join("");
-  const links = COURSE.days.map((d) => `<h3 style="margin:14px 0 8px;font-size:16px;color:var(--navy)">Day ${d.day}: ${esc(d.title)}</h3>`
-    + d.modules.map((m, j) => !LINKED(m) ? "" : `<label class="field"><span>Module ${j + 1} · ${esc(modLabel(m))}: ${esc(m.title)} (blank = ${esc(m.link)})</span><input id="cl-${m.id}" value="${esc(((state.courseLinks || {})[m.id] || {}).link || "")}" placeholder="${m.kind === "video" ? "https://drive.google.com/file/d/…/view" : "https://www.canva.com/design/…/view"}"></label>`).join("")).join("");
-  return `<section class="page-hero"><p class="eyebrow">Admin</p><h1>Trainees & course links</h1><p class="lead">Who has opened the course, how far each trainee is, and where each module's deck or video comes from.</p></section>
-    <section class="card sec">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Trainees</h2><button class="btn btn-ghost btn-sm" onclick="loadAdmin()">↻ Refresh</button></div>
-      <p>Trainees are approved on the LSH Training Portal; removing access here stops them opening this course only.</p>
-      <div class="table-wrap"><table class="admin-table"><thead><tr><th>Name</th><th>Batch</th>${COURSE.days.map((d) => `<th>Day ${d.day}</th>`).join("")}<th>Last active</th><th>Answers</th><th></th></tr></thead><tbody>${body}</tbody></table></div>
+  const all = state.admin.rows || [], P = state.admin.progress || {};
+  const rows = all.map((r) => ({ r, s: CSScore.compute(r, P[r.id]) }));
+  const f = state.admin.filter || "", q = (state.admin.q || "").toLowerCase(), bt = state.admin.batch || "";
+  const batches = [...new Set(all.map((r) => r.batch).filter(Boolean))].sort();
+  const count = (res) => rows.filter((x) => x.s.result === res).length;
+  const shown = rows.filter((x) => (!f || x.s.result === f) && (!bt || x.r.batch === bt) && (!q || (x.r.name || x.r.id).toLowerCase().includes(q)));
+  const tile = (res, label) => `<button type="button" class="ad-tile${f === res ? " on" : ""}" onclick="adminFilter('${res}')"><b>${res ? count(res) : rows.length}</b><span>${label}</span></button>`;
+  const cell = (r, x) => { const d = COURSE.days.find((y) => y.day === x.day), st = dayStatus(d, r);
+    return `<td class="ad-day">${typeof x.score === "number" ? `<b class="sc-num ${x.score >= CSScore.PASS ? "sc-ok-t" : "sc-bad-t"}">${x.score}</b>` : `<span class="sc-dash">—</span>`}
+      <small>${st === "done" ? "✓ done" : st === "open" ? `${dayCount(d, r)}/${d.modules.length} steps` : "not started"}</small></td>`; };
+  const next = (s) => { const bad = s.days.find((x) => x.result === "Needs work"); if(bad) return `Day ${bad.day}: ${bad.remark}`;
+    const prog = s.days.find((x) => x.result === "In progress"); if(prog) return `Day ${prog.day}: ${prog.remark}`;
+    const ns = s.days.find((x) => x.result === "Not started"); return s.result === "Ready for certification" ? "Nothing: every day passed." : ns ? `Day ${ns.day}: not started yet.` : "—"; };
+  const body = state.admin.loading && !all.length ? `<tr><td colspan="${COURSE.days.length + 5}">Loading…</td></tr>`
+    : !all.length ? `<tr><td colspan="${COURSE.days.length + 5}">No trainees have opened this course yet. They appear here the first time they open it from the LSH Training Portal.</td></tr>`
+    : !shown.length ? `<tr><td colspan="${COURSE.days.length + 5}">No trainee matches this filter.</td></tr>`
+    : shown.map(({ r, s }) => `<tr class="${r.archived || r.rejected ? "ad-off" : ""}">
+        <td class="ad-name"><b>${esc(r.name || r.id)}</b><small>${esc(r.batch || "")}${r.lastActive ? ` · active ${esc(new Date(r.lastActive).toLocaleDateString())}` : ""}${r.archived || r.rejected ? " · access removed" : ""}</small></td>
+        ${s.days.map((x) => cell(r, x)).join("")}
+        <td>${typeof s.average === "number" ? `<b class="sc-num ${s.average >= CSScore.PASS ? "sc-ok-t" : "sc-bad-t"}">${s.average}</b>` : `<span class="sc-dash">—</span>`}</td>
+        <td><span class="sc-pill ${{ "Ready for certification": "sc-ok", "Needs work": "sc-bad", "In progress": "sc-mid" }[s.result] || "sc-none"}">${esc(s.result)}</span></td>
+        <td class="ad-next">${esc(next(s))}</td>
+        <td><button class="btn btn-primary btn-sm" onclick="openTrainee('${esc(r.id)}')">▸ Open</button></td></tr>`).join("");
+  const links = COURSE.days.map((d) => { const ms = d.modules.map((m, j) => !LINKED(m) ? "" : `<label class="field"><span>Module ${j + 1} · ${esc(modLabel(m))}: ${esc(m.title)} (blank = ${esc(m.link)})</span><input id="cl-${m.id}" value="${esc(((state.courseLinks || {})[m.id] || {}).link || "")}" placeholder="${m.kind === "video" ? "https://drive.google.com/file/d/…/view" : "https://www.canva.com/design/…/view"}"></label>`).join("");
+    return ms ? `<h3 style="margin:14px 0 8px;font-size:16px;color:var(--navy)">Day ${d.day}: ${esc(d.title)}</h3>${ms}` : ""; }).join("");
+  return `<section class="page-hero"><p class="eyebrow">Admin</p><h1>🏅 Batch scorecard</h1><p class="lead">Every trainee once: each day's score, the result and what to check next. ▸ Open shows one trainee's Scorecard, Lien Desk case, answers and access in one place.</p></section>
+    <section class="card sec" id="sc-admin">
+      <div class="ad-tiles">${tile("", "Trainees")}${tile("Ready for certification", "Ready for certification")}${tile("Needs work", "Needs work")}${tile("In progress", "In progress")}${tile("Not started", "Not started")}</div>
+      <div class="ad-bar"><h2>🏅 Scorecards</h2>
+        <input class="ad-q" type="search" placeholder="Search a name…" value="${esc(state.admin.q || "")}" oninput="adminSearch(this.value)">
+        <select onchange="adminBatch(this.value)"><option value="">All batches</option>${batches.map((b) => `<option ${b === bt ? "selected" : ""}>${esc(b)}</option>`).join("")}</select>
+        <button class="btn btn-ghost btn-sm" onclick="loadAdmin()">↻ Refresh</button></div>
+      <p class="sc-note">A day's score is the average of its graded pieces (practice, Lien Desk case work, process questions); pass mark ${CSScore.PASS}. Green is at or above it, red below.</p>
+      <div class="table-wrap"><table class="admin-table ad-table"><thead><tr><th>Trainee</th>${COURSE.days.map((d) => `<th>Day ${d.day}</th>`).join("")}<th>Average</th><th>Result</th><th>Check next</th><th></th></tr></thead><tbody>${body}</tbody></table></div>
     </section>
-    ${CSScore.adminSection()}
-    <section class="card sec">
-      <h2>🗂 Lien Desk</h2>
-      <p>Each trainee works one case on Days 2 and 3. Assign one, or leave it on "Their own case" (each trainee gets one of the ${LNDesk.cases.length}, the same every time). Upload a fully executed release to send it to the trainee's inbox (the simulator sends one too).</p>
-      <div class="table-wrap"><table class="admin-table"><thead><tr><th>Name</th><th>Case</th><th>Progress</th><th>Executed release</th></tr></thead><tbody>${rows.map((r) => {
-        const a = (state.admin.assign || {})[r.id] || {}, sm = LNDesk.summary(r, (state.admin.progress || {})[r.id]);
-        return `<tr><td>${esc(r.name || r.id)}</td>
-          <td><select onchange="assignCase('${esc(r.id)}', this.value)"><option value="">Their own case</option>${LNDesk.cases.map((c) => `<option value="${c.id}" ${a.caseId === c.id ? "selected" : ""}>${esc(c.client.first)} ${esc(c.client.last)}</option>`).join("")}</select></td>
-          <td style="font-weight:500;font-size:12.5px">${sm ? `${sm.grade ? `<b>🏅 Day ${deskDay("day2")}: ${sm.grade.day2.score} · Day ${deskDay("day3")}: ${sm.grade.day3.score}</b><br>` : ""}${esc(sm.caseId)} · ${sm.emails} emails · release ${sm.exec ? "✓" : "—"} · initial sheet ${sm.initial ? sm.initial.passed + "/" + sm.initial.total : "—"} · final ${sm.final ? sm.final.passed + "/" + sm.final.total : "—"} · signed ${sm.signed ? "✓" : "—"}` : "Not started"}</td>
-          <td><label class="btn btn-ghost btn-sm" style="cursor:pointer">⬆ Upload<input type="file" accept="application/pdf,image/*" style="display:none" onchange="uploadRelease('${esc(r.id)}', this)"></label>${a.releaseName ? ` <small>${esc(a.releaseName)}</small>` : ""}</td></tr>`; }).join("") || `<tr><td colspan="4">No trainees yet.</td></tr>`}</tbody></table></div>
-    </section>
-    <section class="card sec">
-      <h2>Course links</h2>
-      <p>Replace a module's deck or video without a deploy. Paste the Canva <b>view</b> link or the Drive file link. Leave a box blank to use the address in <span class="mono">js/cs-course.js</span>.</p>
+    ${CSVideos.adminSection()}
+    <details class="card sec ad-links"><summary><b>⚙ Course links</b> · replace a module's deck or video without a deploy</summary>
+      <p>Paste the Canva <b>view</b> link or the Drive file link. Leave a box blank to use the address in <span class="mono">js/cs-course.js</span>.</p>
       ${links}
       <button class="btn btn-primary" onclick="saveCourseLinks()">Save course links</button>
-    </section>`;
+    </details>`;
+}
+function adminFilter(v){ state.admin.filter = state.admin.filter === v ? "" : v; render(); }
+function adminBatch(v){ state.admin.batch = v; render(); }
+function adminSearch(v){ state.admin.q = v; clearTimeout(adminSearch.t); adminSearch.t = setTimeout(() => { render(); const i = document.querySelector(".ad-q"); if(i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250); }
+// One trainee, in one panel: 🏅 Scorecard · 🗂 Lien Desk · ✍️ Answers · 🔑 Access (tabs, one shown at a time).
+function openTrainee(id, tab){
+  const r = (state.admin.rows || []).find((x) => x.id === id); if(!r) return;
+  const P = (state.admin.progress || {})[id], a = (state.admin.assign || {})[id] || {}, sm = LNDesk.summary(r, P);
+  const t = tab || "score", tb = (k, l) => `<button type="button" class="${t === k ? "on" : ""}" onclick="openTrainee('${esc(id)}','${k}')">${l}</button>`;
+  const desk = `<div class="ad-desk"><label class="field"><span>Case</span><select onchange="assignCase('${esc(id)}', this.value)"><option value="">Their own case</option>${LNDesk.cases.map((c) => `<option value="${c.id}" ${a.caseId === c.id ? "selected" : ""}>${esc(c.client.first)} ${esc(c.client.last)}</option>`).join("")}</select></label>
+      <p>${sm ? `${sm.grade ? `<b>🏅 Day ${deskDay("day2")}: ${sm.grade.day2.score} · Day ${deskDay("day3")}: ${sm.grade.day3.score}</b><br>` : ""}${esc(sm.caseId)} · ${sm.emails} emails · release ${sm.exec ? "✓" : "—"}` : "The trainee hasn't opened the Lien Desk yet."}</p>
+      <label class="btn btn-ghost btn-sm" style="cursor:pointer">⬆ Upload the fully executed release<input type="file" accept="application/pdf,image/*" style="display:none" onchange="uploadRelease('${esc(id)}', this)"></label>${a.releaseName ? ` <small>${esc(a.releaseName)}</small>` : ""}
+      <p class="sc-note">Upload a fully executed release to send it to the trainee's Lien Desk inbox (the simulator sends one too).</p></div>`;
+  const access = `<p>Trainees are approved on the LSH Training Portal; removing access here stops them opening this course only.</p>
+      ${r.archived || r.rejected ? `<button class="btn btn-ghost" onclick="setTraineeFlag('${esc(id)}','restore')">Restore access</button>` : `<button class="btn btn-ghost" onclick="setTraineeFlag('${esc(id)}','archive')">Remove access</button>`}`;
+  const bodyOf = { score: `<div class="sc-card">${CSScore.cardHtml(r, P)}</div>`, desk, answers: answersHtml(id), access };
+  overlay(`<div class="mh-day">${esc(r.batch || "")}${r.lastActive ? ` · last active ${esc(new Date(r.lastActive).toLocaleString())}` : ""}</div><div class="mh-title">${esc(r.name || id)}</div>
+    <div class="ad-tabs">${tb("score", "🏅 Scorecard")}${tb("desk", "🗂 Lien Desk")}${tb("answers", "✍️ Answers")}${tb("access", "🔑 Access")}</div>`, bodyOf[t]);
+  const o = document.querySelector("#overlay .overlay-card"); if(o) o.classList.add("ad-panel");
 }
 function viewPending(){
   return `<div class="login-shell"><div class="login-card"><img src="${LOGO_FULL_SRC}" alt="Legal Support Help" style="width:150px;height:auto;margin-bottom:18px">

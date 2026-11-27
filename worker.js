@@ -185,7 +185,8 @@ function candidateIds(name, batch) {
 
 /* ---------- what a trainee may touch ---------- */
 // settings:course holds the admin's overrides of a module's deck or video address (Admin → Course links).
-const PUBLIC_READ = [/^settings:course$/];
+// settings:openvideos holds which recorded videos a trainer has unlocked (Admin → 🎬 Unlock videos), for all batches or one.
+const PUBLIC_READ = [/^settings:course$/, /^settings:openvideos$/];
 const OWN = (id) => [`trainee:${id}`, `progress:${id}`];
 const PROTECTED_TRAINEE_FIELDS = ["approved", "rejected", "archived", "registeredAt"];
 function canRead(tok, key) {

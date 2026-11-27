@@ -41,6 +41,7 @@ function embedUrl(url){
   const u = String(url || "").trim();
   let m = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i); if(m) return `https://drive.google.com/file/d/${m[1]}/preview`;
   m = u.match(/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([a-zA-Z0-9_-]+)/i); if(m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+  if(/^\/[a-z0-9/_.-]+\.pdf$/i.test(u)) return u;   // a handout PDF kept on this site
   m = u.match(/canva\.com\/design\/([a-zA-Z0-9_-]+)\/([a-zA-Z0-9_-]+)/i); if(m) return `https://www.canva.com/design/${m[1]}/${m[2]}/view?embed`;
   return null;
 }

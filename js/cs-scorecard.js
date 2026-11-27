@@ -212,5 +212,5 @@ function show(id){
 // Trainers open the batch's Scorecards from 🏅 Scorecards in the top bar.
 function openAdmin(){ window.goto("admin"); setTimeout(() => { const el = document.getElementById("sc-admin"); if(el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 350); }
 
-window.CSScore = { PASS, compute, rowsOf, view, adminSection, show, openAdmin };
+window.CSScore = { PASS, compute, rowsOf, view, cardHtml, adminSection, show, openAdmin };
 })();

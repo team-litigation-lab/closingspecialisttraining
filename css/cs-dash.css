@@ -191,3 +191,32 @@ main.main-player ~ .footer-note.lsh-foot{margin-top:0;padding:5px 24px 7px;font-
 /* the top bar's buttons always sit at the right, whatever the window's width */
 .topbar-right{flex:1 1 auto;justify-content:flex-end !important;margin-left:auto;}
 .topbar .nav{justify-content:flex-end;}
+
+/* Admin: the batch scorecard (one row per trainee) and the trainee panel */
+.ad-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px;}
+.ad-tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1.5px solid #D6DAE5;border-radius:14px;background:#fff;padding:12px 16px;font:inherit;cursor:pointer;text-align:left;}
+.ad-tile b{font:800 28px 'Poppins','Inter',sans-serif;color:#1E2340;} .ad-tile span{font-size:13px;font-weight:700;color:#4A5160;}
+.ad-tile.on{border-color:#DB8437;box-shadow:0 0 0 3px rgba(219,132,55,.2);background:#FFFBF5;}
+.ad-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;} .ad-bar h2{margin:0;flex:1;}
+.ad-bar .ad-q,.ad-bar select{font:inherit;font-size:14px;padding:8px 12px;border:1.5px solid #D6DAE5;border-radius:10px;background:#fff;}
+.ad-bar .ad-q{min-width:220px;}
+.ad-table td{vertical-align:middle;}
+.ad-name b{display:block;color:#1E2340;} .ad-name small,.ad-day small{display:block;font-size:12px;font-weight:600;color:#5A6078;margin-top:2px;}
+.ad-day{text-align:center;} .ad-table th{text-align:center;} .ad-table th:first-child,.ad-table th:nth-last-child(2){text-align:left;}
+.ad-next{font-size:13px;font-weight:600;color:#2A3048;max-width:300px;}
+.ad-off td{opacity:.55;}
+.ad-links summary{cursor:pointer;font-size:16px;color:#1E2340;padding:4px 0;} .ad-links[open] summary{margin-bottom:10px;}
+.ad-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.ad-tabs button{font:inherit;font-size:14px;font-weight:700;border-radius:999px;padding:7px 14px;border:1.5px solid #D6DAE5;background:#fff;color:#1E2340;cursor:pointer;}
+.ad-tabs button.on{background:#1E2340;border-color:#1E2340;color:#fff;}
+.overlay-card.ad-panel{width:min(1240px,96vw);max-width:none;}
+.ad-desk select{font:inherit;padding:8px 12px;border-radius:10px;border:1.5px solid #D6DAE5;}
+@media (max-width:900px){ .ad-tiles{grid-template-columns:repeat(2,minmax(0,1fr));} }
+.dc-cm .dc-foot.dc-locked{background:#F1F2F7;color:#5A6078;cursor:help;}
+/* Admin → 🎬 Unlock videos */
+.vl-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;}
+.vl-day h4{margin:0 0 8px;font-size:15px;color:#1E2340;}
+.vl-item{display:flex;gap:10px;align-items:flex-start;border:2px solid #D6DAE5;border-radius:12px;padding:12px;margin-bottom:8px;background:#fff;cursor:pointer;font-size:14px;color:#262B45;}
+.vl-item input{width:18px;height:18px;margin-top:2px;accent-color:#DB8437;flex:none;}
+.vl-item.on{border-color:#DB8437;background:#FFF6EC;}
+.vl-item b{display:block;color:#1E2340;font-size:15px;} .vl-item small{display:block;margin-top:3px;font-weight:700;color:#A4470F;}

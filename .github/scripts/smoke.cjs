@@ -81,18 +81,17 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
             await p.click('.slide-nav.prev');
           }
         }
-        if (await p.locator('.doc-frame').count()) {
-          // a Drive file, or a handout PDF kept on this site (which must load)
-          const src = await p.getAttribute('.doc-frame iframe', 'src');
-          if (/^\/handouts\/|^\/decks\/docs\//.test(src)) {
-            const r = await p.request.get(new URL(src, BASE).href);
-            assert.equal(r.status(), 200, what + ': the handout loads'); assert.match(r.headers()['content-type'] || '', /pdf/, what + ': the handout is a PDF');
-          } else assert.match(src, VIDEO, what);
-          if (await p.locator('.doc-tabs button').count() > 1) {
-            await p.click('.doc-tabs button:nth-child(2)');
-            assert.match(await p.getAttribute('.doc-tabs button.on', 'aria-selected'), /true/);
+        if (await p.locator('.ho-card').count()) {
+          // the handouts, as the Foundational Training has them: numbered cards; a PDF kept on this site must load
+          for (const href of await p.$$eval('.ho-card', (as) => as.map((a) => a.getAttribute('href')))) {
+            if (/^\/handouts\/|^\/decks\/docs\//.test(href)) {
+              const r = await p.request.get(new URL(href, BASE).href);
+              assert.equal(r.status(), 200, what + ': the handout loads'); assert.match(r.headers()['content-type'] || '', /pdf/, what + ': the handout is a PDF');
+            } else assert.match(href, /^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/(view|preview)$/, what);
           }
+          await p.click('.ho-card >> nth=0'); await p.waitForSelector('#lecture-viewer-pane.open'); await p.click('#lecture-viewer-close');
         }
+        if (await p.locator('.vl-lock').count()) assert.equal(await p.locator('.frame iframe').count(), 0, what + ': a recorded video stays locked until the trainer opens it');
         if (await p.locator('.tool-card').count()) assert.ok((await p.locator('.tool-card').count()) >= 6, what + ': Know Your Tools');
         if (await p.locator('.ns-embed').count()) assert.equal(await p.locator('.ns-embed .ld-sheet').count(), 1, what + ': the embedded Net Sheet');
         if (await p.locator('.vcard').count()) {
@@ -152,17 +151,22 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
   await a.click('#gate-box .go');
   await a.waitForSelector('.day-card');
   await a.click('.nav button:has-text("Admin")');
-  await a.waitForSelector('.admin-table td:has-text("Ada Lovelace1366")');
-  assert.equal(await a.locator('.admin-table').first().locator('tbody tr').count(), 2);
-  // 🗂 Lien Desk: a trainer assigns a case
-  const desk = a.locator('section:has(h2:has-text("Lien Desk")) .admin-table');
-  assert.equal(await desk.locator('tbody tr').count(), 2);
-  await desk.locator('tbody tr').first().locator('select').selectOption('miller');
-  await a.waitForSelector('#toast.show:has-text("Case assigned")');
+  // 🏅 the batch scorecard: every trainee once, and one panel per trainee
+  await a.waitForSelector('.ad-table td:has-text("Ada Lovelace1366")');
+  assert.equal(await a.locator('.ad-table tbody tr').count(), 2);
   await noSideScroll(a, 'admin');
-  await a.click('.admin-table button:has-text("Answers")');
+  await a.locator('.ad-table tbody tr', { hasText: 'Ada Lovelace1366' }).locator('button:has-text("Open")').click();
+  await a.waitForSelector('#overlay .sc-card');
+  await a.click('#overlay .ad-tabs button:has-text("Lien Desk")');
+  await a.locator('#overlay select').selectOption('miller');
+  await a.waitForSelector('#toast.show:has-text("Case assigned")');
+  await a.click('#overlay .ad-tabs button:has-text("Answers")');
   assert.match(await a.textContent('#overlay'), /Answer from 1366px/, 'a trainer reads the trainee\'s answers');
-  await a.click('#overlay .btn');
+  await a.click('#overlay .overlay-foot .btn');
+  // 🎬 a recorded video opens for every batch once the trainer ticks it
+  await a.locator('#vl-admin label', { hasText: 'Liens, Lien Holders & Reductions' }).locator('input').check();
+  await a.waitForSelector('#toast.show:has-text("opened for all batches")');
+  await a.click('summary:has-text("Course links")');
   await a.fill('#cl-d1-video', 'https://example.com/not-drive');
   await a.click('text=Save course links');
   await a.waitForSelector('#toast.show:has-text("drive.google.com")');
