@@ -14,8 +14,12 @@ Each slide in decks/canva/<deck>.json is one of:
        "example"  an orange-edged example box (a list)
        "table"    {"head": [...], "rows": [[...], ...]}
        "letter"   a letter, one paragraph per item
+       "image"    a picture from the original deck (a sample letter, form, screenshot or chart), kept as it was:
+                  a path on this site, e.g. "/decks/canva/img/lv1/p12.png" (shown framed under the title, fitted to
+                  the space left; with "lead" or "bullets" it sits to their right)
        "big"      a large faint number beside the text (a step's number)}
-  and "notes": the speaker's notes (data-speaker-notes, which Canva keeps as presenter notes).
+  and "notes": the speaker's notes (data-speaker-notes, which Canva keeps as presenter notes),
+  and "src": [source deck key, page] (where the slide's content comes from in the original Canva deck).
 
 Run:  python3 decks/canva/build_canva.py            (every deck)
       python3 decks/canva/build_canva.py reductions (one)
@@ -29,6 +33,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "decks" / "canva"
 OUT = ROOT / "canva"
 E = lambda s: html.escape(str(s), quote=True)
+SITE = "https://closingspecialisttraining.legalsupporthelp.workers.dev"
 
 CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@500;600;700;800&display=swap');
@@ -71,6 +76,11 @@ td{padding:11px 16px;color:#fff;font-weight:600;border-bottom:1px solid #3A4170;
 tr:nth-child(even) td{background:#262C50;}
 td:first-child{font-weight:800;}
 .letter{background:#fff;color:#1F2440;border-radius:16px;padding:40px 56px;max-width:1500px;border-top:6px solid #DB8437;}
+.imgbox{background:#fff;border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:center;}
+.imgbox img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
+.img-only .imgbox{position:absolute;left:0;right:0;top:230px;bottom:0;}
+.img-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start;}
+.img-side .imgbox{height:640px;}
 .letter p{font-size:29px;line-height:1.55;font-weight:500;margin-bottom:16px;}
 .letter p:first-child{font-weight:800;}
 """
@@ -95,6 +105,9 @@ def body(s):
                    + "".join("<tr>" + "".join(f"<td>{E(c)}</td>" for c in r) + "</tr>" for r in t["rows"]) + "</tbody></table>")
     if s.get("letter"):
         out.append('<div class="letter">' + "".join(f"<p>{E(p)}</p>" for p in s["letter"]) + "</div>")
+    if s.get("image"):
+        img = f'<div class="imgbox"><img src="{E(SITE + s["image"])}" alt="{E(s["title"])}"></div>'
+        return f'<div class="img-side"><div>{"".join(out)}</div>{img}</div>' if out else img
     return "".join(out)
 
 
@@ -111,6 +124,8 @@ def page(s, deck, logo):
                 f'{logo_html}</section>')
     big = f'<div class="big">{E(s["big"])}</div>' if s.get("big") else ""
     cls = "content has-big" if s.get("big") else "content"
+    if s.get("image") and not (s.get("lead") or s.get("bullets") or s.get("example") or s.get("table") or s.get("letter")):
+        cls += " img-only"
     return (f'<section class="{cls}" {attrs}><div class="topbar"></div>{LINES}{big}'
             f'<div class="wrap"><p class="kicker">{E(s["kicker"])}</p><h2 class="title">{E(s["title"])}</h2><div class="rule"></div>{body(s)}</div>'
             f'<p class="foot">Legal Support Help · {E(deck["footer"])}</p>{logo_html}</section>')
