@@ -48,42 +48,42 @@
   ],
   [
    17,
-   19,
+   21,
    "Final Lien Ledger"
   ],
   [
-   20,
-   20,
+   22,
+   22,
    "Process Flow"
-  ],
-  [
-   21,
-   21,
-   "Tracking"
-  ],
-  [
-   22,
-   22,
-   "Entities Involved"
   ],
   [
    23,
+   23,
+   "Tracking"
+  ],
+  [
+   24,
+   24,
+   "Entities Involved"
+  ],
+  [
    25,
+   27,
    "Participating Entities"
   ],
   [
-   26,
-   29,
+   28,
+   31,
    "Process Flow"
   ],
   [
-   30,
-   31,
+   32,
+   33,
    "Chartswap"
   ],
   [
-   32,
    34,
+   36,
    "Summary"
   ]
  ],
@@ -155,6 +155,14 @@
   {
    "src": "lv2",
    "n": 39
+  },
+  {
+   "src": "lv2",
+   "n": 39
+  },
+  {
+   "src": "lv2",
+   "n": 40
   },
   {
    "src": "lv2",
@@ -231,22 +239,24 @@
   "Impact on Settlements",
   "Step 1: Gather Relevant Information",
   "Step 2: Draft the Lien Balance Verification Request",
-  "Process Flow",
+  "Process Flow (2 of 2)",
   "Request Letter for Lien Verification",
   "Step 3: Send the Lien Balance Verification Request",
   "Step 4: Review the Lienholder’s Response",
-  "Process Flow",
+  "Process Flow (1 of 2)",
   "Step 5: Negotiate if Necessary",
   "Step 1",
   "Step 2",
   "Process Flow",
   "Step 6",
   "Final Lien Ledger",
-  "Process Flow",
-  "Key Points",
+  "Process Flow (1 of 2)",
+  "Process Flow (2 of 2)",
+  "Key Points (1 of 2)",
+  "Key Points (2 of 2)",
   "Process Flow",
   "Tracking",
-  "Process Flow",
+  "Process Flow (5 of 8)",
   "Participating Entities",
   "Medical Providers",
   "Hospitals",

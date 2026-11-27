@@ -3,81 +3,85 @@
  "sections": [
   [
    1,
-   1,
+   2,
    "ERISA Liens"
   ],
   [
-   2,
-   2,
+   3,
+   3,
    "State Law Doctrines vs. ERISA"
   ],
   [
-   3,
-   3,
+   4,
+   4,
    "ERISA Liens"
   ],
   [
-   4,
-   4,
+   5,
+   6,
    "Identifying and Confirming ERISA Liens"
   ],
   [
-   5,
-   5,
+   7,
+   8,
    "ERISA Verification Flowchart (Step-by-Step)"
   ],
   [
-   6,
-   7,
+   9,
+   11,
    "ERISA Verification"
   ],
   [
-   8,
-   8,
+   12,
+   13,
    "Quick Reference"
   ],
   [
-   9,
-   9,
+   14,
+   15,
    "ERISA Negotiation Strategy (High-Level)"
   ],
   [
-   10,
-   12,
+   16,
+   18,
    "ERISA Workflow"
   ],
   [
-   13,
-   13,
+   19,
+   20,
    "Wrap-Up"
   ],
   [
-   14,
-   14,
+   21,
+   21,
    "ERISA vs Government Health Plans – Key Differences"
   ],
   [
-   15,
-   15,
+   22,
+   22,
    "How Medicare, Medicaid, VA, and ERISA Plans are Processed in PI Cases"
   ],
   [
-   16,
-   16,
+   23,
+   24,
    "Government Health Plans & Lien Management"
   ],
   [
-   17,
-   22,
+   25,
+   34,
    "Medicaid Lien Workflow – Step by Step"
   ],
   [
-   23,
-   27,
+   35,
+   44,
    "VA Health Care Lien Workflow – Step By Step"
   ]
  ],
  "sources": [
+  {
+   "src": "ln2",
+   "n": 4
+  },
   {
    "src": "ln2",
    "n": 4
@@ -96,7 +100,19 @@
   },
   {
    "src": "ln2",
+   "n": 8
+  },
+  {
+   "src": "ln2",
    "n": 12
+  },
+  {
+   "src": "ln2",
+   "n": 12
+  },
+  {
+   "src": "ln2",
+   "n": 20
   },
   {
    "src": "ln2",
@@ -109,6 +125,14 @@
   {
    "src": "ln2",
    "n": 30
+  },
+  {
+   "src": "ln2",
+   "n": 30
+  },
+  {
+   "src": "ln2",
+   "n": 32
   },
   {
    "src": "ln2",
@@ -132,11 +156,19 @@
   },
   {
    "src": "ln2",
+   "n": 53
+  },
+  {
+   "src": "ln2",
    "n": 51
   },
   {
    "src": "ln2",
    "n": 58
+  },
+  {
+   "src": "ln2",
+   "n": 61
   },
   {
    "src": "ln2",
@@ -168,6 +200,42 @@
   },
   {
    "src": "ln2",
+   "n": 63
+  },
+  {
+   "src": "ln2",
+   "n": 63
+  },
+  {
+   "src": "ln2",
+   "n": 63
+  },
+  {
+   "src": "ln2",
+   "n": 63
+  },
+  {
+   "src": "ln2",
+   "n": 64
+  },
+  {
+   "src": "ln2",
+   "n": 64
+  },
+  {
+   "src": "ln2",
+   "n": 64
+  },
+  {
+   "src": "ln2",
+   "n": 64
+  },
+  {
+   "src": "ln2",
+   "n": 64
+  },
+  {
+   "src": "ln2",
    "n": 64
   },
   {
@@ -188,33 +256,50 @@
   }
  ],
  "titles": [
-  "Why ERISA Liens Are Different",
+  "Why ERISA Liens Are Different (1 of 2)",
+  "Why ERISA Liens Are Different (2 of 2)",
   "Made Whole Doctrine",
   "Self-Funded vs. Fully Insured Plans",
-  "Simple ERISA Spotting Checklist (1 of 3)",
-  "Step 1: Identify the Source Document",
-  "Quick Decision Rules",
+  "Simple ERISA Spotting Checklist (1 of 4)",
+  "Simple ERISA Spotting Checklist (2 of 4)",
+  "Step 1: Identify the Source Document (1 of 2)",
+  "Step 1: Identify the Source Document (2 of 2)",
+  "Quick Decision Rules (1 of 2)",
+  "Quick Decision Rules (2 of 2)",
   "Common Pitfalls",
-  "Quick Reference - ERISA Administrator Guide",
-  "1. Reviewing plan language for ambiguity",
+  "Quick Reference - ERISA Administrator Guide (1 of 2)",
+  "Quick Reference - ERISA Administrator Guide (2 of 2)",
+  "1. Reviewing plan language for ambiguity (1 of 2)",
+  "1. Reviewing plan language for ambiguity (2 of 2)",
   "ERISA Lien Processing Workflow (Step by Step)",
   "ERISA Do’s and Don’ts",
   "Real-World Negotiation Tips",
-  "Key Takeaways",
+  "Key Takeaways (1 of 2)",
+  "Key Takeaways (2 of 2)",
   "Section 3 – Quick Comparison Table",
   "Government Health Plans & Lien Management",
-  "Medicare Lien Workflow – Step by Step",
+  "Medicare Lien Workflow – Step by Step (1 of 2)",
+  "Medicare Lien Workflow – Step by Step (2 of 2)",
   "Identify Medicaid Coverage",
-  "Notify the State Medicaid Agency",
+  "Notify the State Medicaid Agency (1 of 2)",
+  "Notify the State Medicaid Agency (2 of 2)",
   "Request Medicaid Lien Amount",
-  "Apply State-Specific Rules",
-  "Negotiate (If Allowed)",
-  "Payment & Case Closure",
-  "Identify Medicaid Coverage",
-  "VA Assertion of Claim",
-  "Request Itemized Charges",
-  "Limited Negotiation",
-  "Payment & Case Closure"
+  "Apply State-Specific Rules (1 of 2)",
+  "Apply State-Specific Rules (2 of 2)",
+  "Negotiate (If Allowed) (1 of 2)",
+  "Negotiate (If Allowed) (2 of 2)",
+  "Payment & Case Closure (1 of 2)",
+  "Payment & Case Closure (2 of 2)",
+  "Identify Medicaid Coverage (1 of 2)",
+  "Identify Medicaid Coverage (2 of 2)",
+  "VA Assertion of Claim (1 of 2)",
+  "VA Assertion of Claim (2 of 2)",
+  "Request Itemized Charges (1 of 2)",
+  "Request Itemized Charges (2 of 2)",
+  "Limited Negotiation (1 of 2)",
+  "Limited Negotiation (2 of 2)",
+  "Payment & Case Closure (1 of 2)",
+  "Payment & Case Closure (2 of 2)"
  ],
  "handouts": {
   "ln2": "/handouts/std-ln2.pdf"

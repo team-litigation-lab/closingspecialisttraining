@@ -13,62 +13,62 @@
   ],
   [
    5,
-   11,
+   15,
    "How to Identify Liens"
   ],
   [
-   12,
-   12,
+   16,
+   16,
    "Introduction"
   ],
   [
-   13,
-   13,
+   17,
+   17,
    "Part Two"
   ],
   [
-   14,
-   15,
+   18,
+   21,
    "Subrogation and Reduction"
   ],
   [
-   16,
-   16,
+   22,
+   22,
    "Subrogation and Reduction · Step 1 of 8"
   ],
   [
-   17,
-   17,
+   23,
+   23,
    "Subrogation and Reduction · Step 2 of 8"
   ],
   [
-   18,
-   18,
+   24,
+   24,
    "Subrogation and Reduction · Step 3 of 8"
   ],
   [
-   19,
-   19,
+   25,
+   25,
    "Subrogation and Reduction · Step 5 of 8"
   ],
   [
-   20,
-   20,
+   26,
+   26,
    "Subrogation and Reduction · Step 6 of 8"
   ],
   [
-   21,
-   21,
+   27,
+   27,
    "Subrogation and Reduction · Step 7 of 8"
   ],
   [
-   22,
-   22,
+   28,
+   28,
    "Part Three"
   ],
   [
-   23,
-   24,
+   29,
+   32,
    "Medical Bill Reductions"
   ]
  ],
@@ -99,6 +99,18 @@
   },
   {
    "src": "ln1",
+   "n": 5
+  },
+  {
+   "src": "ln1",
+   "n": 5
+  },
+  {
+   "src": "ln1",
+   "n": 6
+  },
+  {
+   "src": "ln1",
    "n": 6
   },
   {
@@ -119,6 +131,10 @@
   },
   {
    "src": "ln1",
+   "n": 10
+  },
+  {
+   "src": "ln1",
    "n": 13
   },
   {
@@ -128,6 +144,14 @@
   {
    "src": "ln1",
    "n": 18
+  },
+  {
+   "src": "ln1",
+   "n": 18
+  },
+  {
+   "src": "ln1",
+   "n": 19
   },
   {
    "src": "ln1",
@@ -167,6 +191,14 @@
   },
   {
    "src": "ln1",
+   "n": 28
+  },
+  {
+   "src": "ln1",
+   "n": 28
+  },
+  {
+   "src": "ln1",
    "n": 32
   }
  ],
@@ -175,17 +207,23 @@
   "Possible Lien Holders (1 of 2)",
   "Possible Lien Holders (2 of 2)",
   "How to Identify Liens",
-  "Case Audit (1 of 2)",
-  "Case Audit (2 of 2)",
-  "Health Insurance Providers",
+  "Case Audit (1 of 4)",
+  "Case Audit (2 of 4)",
+  "Case Audit (3 of 4)",
+  "Case Audit (4 of 4)",
+  "Health Insurance Providers (1 of 2)",
+  "Health Insurance Providers (2 of 2)",
   "Medicare",
   "Veterans Affairs",
-  "Pre- Settlement Funding Companies",
+  "Pre- Settlement Funding Companies (1 of 2)",
+  "Pre- Settlement Funding Companies (2 of 2)",
   "Pre- Settlement Funding Companies: How to Identify",
-  "Lien Negotiation",
+  "Lien Negotiation (1 of 3)",
   "Subrogation and Reduction",
-  "What Is Subrogation?",
-  "What Is a Reduction?",
+  "What Is Subrogation? (1 of 2)",
+  "What Is Subrogation? (2 of 2)",
+  "What Is a Reduction? (1 of 2)",
+  "What Is a Reduction? (2 of 2)",
   "Identify Third-Party Payors",
   "Confirm Subrogation Rights or Liens",
   "Track Payments and Build a Subrogation Log",
@@ -193,7 +231,9 @@
   "Obtain Written Confirmation of the Reduction",
   "Reflect Reductions in the Net Sheet and Disburse Funds",
   "Medical Bill Reductions",
-  "Medical Bill Reductions",
+  "Medical Bill Reductions (1 of 3)",
+  "Medical Bill Reductions (2 of 3)",
+  "Medical Bill Reductions (3 of 3)",
   "Sample Request"
  ],
  "handouts": {

@@ -80,11 +80,11 @@ window.LN_COURSE = {
         ]
       },
       modules: [
-        { id: "d1-deck", kind: "slides", deck: "liens-key", title: "Liens, Lien Holders & Reductions", slides: 24,
+        { id: "d1-deck", kind: "slides", deck: "liens-key", title: "Liens, Lien Holders & Reductions", slides: 32,
           note: "The key slides. The full deck is in this day's handouts." },
         { id: "d1-video", kind: "video", title: "Liens, Lien Holders & Reductions",
           link: "https://drive.google.com/file/d/1rmdqifC5m_3c9FYDZkrzsUampVKmUMaY/view" },
-        { id: "d1-lv-deck", kind: "slides", deck: "lv-essentials", title: "Lien Balance Verification Essentials", slides: 34,
+        { id: "d1-lv-deck", kind: "slides", deck: "lv-essentials", title: "Lien Balance Verification Essentials", slides: 36,
           note: "The key slides of the Medical Lien Balance Verification Training (Days 2 and 3). Both full decks are in this day's handouts." },
         { id: "d1-lv-tutorial", kind: "video", title: "Tutorial Video: Lien Balance Verification Request", label: "LV Tutorial",
           note: "Take notes as you watch: they become your process guide for the demo.",
@@ -152,7 +152,7 @@ window.LN_COURSE = {
         { h: "Health Plan Guide: Whose Law Governs the Reduction" }
       ],
       modules: [
-        { id: "d2-hs-deck", kind: "slides", deck: "hs-essentials", title: "Health Subrogation Essentials", slides: 45,
+        { id: "d2-hs-deck", kind: "slides", deck: "hs-essentials", title: "Health Subrogation Essentials", slides: 53,
           note: "The key slides of the five-day Health Insurance Subrogation Training. Each full deck is in this day's handouts." },
         { id: "d2-hi-guide", kind: "guide", title: "HI Subro Guide", label: "HI Subro Guide",
           sections: [
@@ -176,7 +176,7 @@ window.LN_COURSE = {
               ["Before disbursing", "Never issue settlement proceeds without the final payoff letter"]
             ] }
           ] },
-        { id: "d2-deck", kind: "slides", deck: "erisa-key", title: "ERISA & Government Plan Liens", slides: 27,
+        { id: "d2-deck", kind: "slides", deck: "erisa-key", title: "ERISA & Government Plan Liens", slides: 44,
           note: "The key slides. The full deck is in this day's handouts." },
         { id: "d2-video", kind: "video", title: "Health Subrogation: ERISA & Government Plan Liens",
           link: "https://drive.google.com/file/d/1sUjQCpEqkrvf802Ck23aajx4Z2ox8zgE/view" },
@@ -228,7 +228,7 @@ window.LN_COURSE = {
         { h: "Reduction & Disbursement Training" }
       ],
       modules: [
-        { id: "d3-deck", kind: "slides", deck: "reductions-key", title: "Reductions", slides: 23,
+        { id: "d3-deck", kind: "slides", deck: "reductions-key", title: "Reductions", slides: 33,
           note: "The reduction lessons from the Lien Negotiator deck: when lien negotiation starts, subrogation vs. reduction, the eight steps from the third-party payors to close-out, and medical bill reductions." },
         { id: "d3-tools", kind: "tools", title: "Know Your Tools", label: "Know Your Tools",
           note: "Everything you use to work a settled case, before you start yours.",

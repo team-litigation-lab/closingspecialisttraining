@@ -18,102 +18,102 @@
   ],
   [
    7,
-   8,
+   9,
    "Types of Health Insurance"
   ],
   [
-   9,
    10,
+   11,
    "Health Insurances"
   ],
   [
-   11,
-   14,
+   12,
+   16,
    "Fundamentals"
   ],
   [
-   15,
    17,
+   19,
    "Case Work Flow"
   ],
   [
-   18,
-   18,
+   20,
+   20,
    "HIPAA and LORs"
   ],
   [
-   19,
    21,
+   25,
    "HI Subro Work Flow"
   ],
   [
-   22,
-   22,
+   26,
+   26,
    "Fundamentals"
   ],
   [
-   23,
-   23,
+   27,
+   27,
    "HI Subro Work Flow"
   ],
   [
-   24,
-   24,
+   28,
+   28,
    "HI Subro Work Flow · Lien Protection Letter"
   ],
   [
-   25,
-   25,
+   29,
+   29,
    "HI Subro Work Flow · Abundance Letter with Medical Bill"
   ],
   [
-   26,
-   26,
+   30,
+   30,
    "HI Subro Work Flow · Subrogation Removal Request"
   ],
   [
-   27,
-   29,
+   31,
+   33,
    "HI Subro Work Flow"
   ],
   [
-   30,
-   35,
+   34,
+   39,
    "Medicare"
   ],
   [
-   36,
-   36,
+   40,
+   42,
    "Medicaid"
   ],
   [
-   37,
-   37,
+   43,
+   43,
    "Part 4"
   ],
   [
-   38,
-   38,
+   44,
+   45,
    "Medicaid vs Medicare"
   ],
   [
-   39,
-   41,
+   46,
+   49,
    "Reduction"
   ],
   [
-   42,
-   42,
+   50,
+   50,
    "UM / UIM"
   ],
   [
-   43,
-   44,
+   51,
+   52,
    "PIP and HI"
   ],
   [
-   45,
-   45,
+   53,
+   53,
    "Summary"
   ]
  ],
@@ -151,12 +151,20 @@
    "n": 17
   },
   {
+   "src": "hs2",
+   "n": 17
+  },
+  {
    "src": "hs5",
    "n": 9
   },
   {
    "src": "hs5",
    "n": 16
+  },
+  {
+   "src": "hs1",
+   "n": 10
   },
   {
    "src": "hs1",
@@ -189,6 +197,14 @@
   {
    "src": "hs1",
    "n": 32
+  },
+  {
+   "src": "hs3",
+   "n": 4
+  },
+  {
+   "src": "hs3",
+   "n": 4
   },
   {
    "src": "hs3",
@@ -264,6 +280,18 @@
   },
   {
    "src": "hs4",
+   "n": 50
+  },
+  {
+   "src": "hs4",
+   "n": 50
+  },
+  {
+   "src": "hs4",
+   "n": 54
+  },
+  {
+   "src": "hs4",
    "n": 54
   },
   {
@@ -273,6 +301,10 @@
   {
    "src": "hs5",
    "n": 29
+  },
+  {
+   "src": "hs5",
+   "n": 31
   },
   {
    "src": "hs5",
@@ -300,26 +332,30 @@
   }
  ],
  "titles": [
-  "Health Insurance Subrogation",
-  "Health Insurance Subrogation",
-  "Health Insurance Subrogation",
+  "Health Insurance Subrogation (1 of 3)",
+  "Health Insurance Subrogation (2 of 3)",
+  "Health Insurance Subrogation (3 of 3)",
   "The Workflow",
   "Who Handles the Recovery",
   "Finding the Subrogation Company",
   "Employer-Sponsored Insurance",
-  "Government Programs",
-  "Erisa",
+  "Government Programs (1 of 2)",
+  "Government Programs (2 of 2)",
+  "Erisa (1 of 7)",
   "Personal Insurance",
-  "Identification of Subrogation Opportunity",
-  "Initiating Subrogation",
-  "Initiating Subrogation",
+  "Identification of Subrogation Opportunity (1 of 2)",
+  "Identification of Subrogation Opportunity (2 of 2)",
+  "Initiating Subrogation (4 of 7)",
+  "Initiating Subrogation (7 of 7)",
   "Exemption",
-  "Critical Details to Consider",
-  "Critical Details to Consider",
-  "Critical Details to Consider",
-  "Letter of Representation",
-  "HI Subro Work Flow (1 of 2)",
-  "HI Subro Work Flow (2 of 2)",
+  "Critical Details to Consider (1 of 5)",
+  "Critical Details to Consider (2 of 5)",
+  "Critical Details to Consider (5 of 5)",
+  "Letter of Representation (2 of 2)",
+  "HI Subro Work Flow (1 of 4)",
+  "HI Subro Work Flow (2 of 4)",
+  "HI Subro Work Flow (3 of 4)",
+  "HI Subro Work Flow (4 of 4)",
   "Subro Checklist (1 of 2)",
   "Notice of Lien (1 of 3)",
   "Step 7: Confirm Receipt of the Letter (1 of 3)",
@@ -327,24 +363,28 @@
   "Step 8: Review the Subro Lien (2 of 6)",
   "Step 8: Review the Subro Lien (4 of 6)",
   "Step 9: Request Final Lien (2 of 2)",
-  "After Bills Have Been Submitted (3 of 3)",
+  "After Bills Have Been Submitted (2 of 2)",
   "Subrogation Lien Ledger (2 of 3)",
   "Opening Medicare Subrogation",
-  "Medicare and Conditional Payment Letter",
-  "Medicare and Conditional Payment Letter",
-  "Why Medicaire Lien Letters are Crucial",
+  "Medicare and Conditional Payment Letter (2 of 5)",
+  "Medicare and Conditional Payment Letter (4 of 5)",
+  "Why Medicaire Lien Letters are Crucial (2 of 3)",
   "Demand Amount",
   "Fixed % Option for Medicare Members",
-  "Example Process in Some States",
+  "Example Process in Some States (1 of 3)",
+  "Example Process in Some States (2 of 3)",
+  "Example Process in Some States (3 of 3)",
   "Medicaid vs Medicare",
-  "Medicaid vs Medicare",
-  "Steps to Request a Reduction (1 of 5)",
-  "Steps to Request a Reduction (3 of 5)",
+  "Medicaid vs Medicare (1 of 5)",
+  "Medicaid vs Medicare (2 of 5)",
+  "Steps to Request a Reduction (1 of 6)",
+  "Steps to Request a Reduction (3 of 6)",
+  "Steps to Request a Reduction (4 of 6)",
   "Requesting for Reduction",
-  "UM / UIM",
+  "UM / UIM (1 of 5)",
   "Coordination of Benefits",
   "Subrogation Involving PIP",
-  "Summary"
+  "Summary (1 of 10)"
  ],
  "handouts": {
   "hs1": "/handouts/std-hs1.pdf",
