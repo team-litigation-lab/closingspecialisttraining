@@ -87,9 +87,9 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
 .head{display:flex;align-items:center;gap:26px;}
 .badge{flex:none;width:104px;height:104px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(210,118,43,.22);}
 .head .htext{min-width:0;flex:1;}
-.cards{display:flex;flex-direction:column;gap:16px;list-style:none;padding:0;}
-.cards li{display:flex;align-items:center;gap:24px;background:#2E3549;border-left:8px solid #D2762B;border-radius:0 18px 18px 0;padding:16px 24px;margin:0;font-size:35px;}
-.cards li::marker{content:"";}
+.cards{display:flex;flex-direction:column;gap:16px;}
+.card{display:flex;align-items:center;gap:24px;background:#2E3549;border-left:8px solid #D2762B;border-radius:0 18px 18px 0;padding:16px 24px;}
+.card .txt{font-size:35px;line-height:1.3;font-weight:600;color:#fff;}
 .chip{flex:none;width:76px;height:76px;border-radius:16px;background:#D2762B;display:flex;align-items:center;justify-content:center;
   font-family:'League Spartan',Arial,sans-serif;font-weight:800;font-size:40px;color:#fff;}
 .cards .txt{flex:1;min-width:0;}
@@ -122,8 +122,8 @@ def items_html(items, numbered=False, start=1):
                 name = "circle-check"
             used.add(name)
             chip = f'<span class="chip">{svg(name, 44)}</span>'
-        out.append(f'<li>{chip}<span class="txt">{E(b)}</span></li>')
-    return '<ul class="cards">' + "".join(out) + "</ul>"
+        out.append(f'<div class="card">{chip}<p class="txt">{E(b)}</p></div>')
+    return '<div class="cards">' + "".join(out) + "</div>"
 
 
 def body(s):
