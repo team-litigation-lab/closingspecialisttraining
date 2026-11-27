@@ -15,7 +15,8 @@ const ROOT = path.resolve(__dirname, '..', '..');
   await p.goto('file://' + path.join(ROOT, 'canva', id + '.html')); await p.waitForTimeout(2500);
   const bad = await p.$$eval('section', (ss) => ss.map((s, i) => {
     const w = s.querySelector('.wrap'); if (!w || s.classList.contains('cover') || s.classList.contains('section')) return null;
-    const over = w.scrollHeight > w.clientHeight + 2 || [...w.querySelectorAll('*')].some((e) => e.getBoundingClientRect().right > s.getBoundingClientRect().right - 40);
+    const sb = s.getBoundingClientRect(), wb = w.getBoundingClientRect();
+    const over = w.scrollHeight > w.clientHeight + 2 || [...w.querySelectorAll('*')].some((e) => { const r = e.getBoundingClientRect(); return r.height && (r.right > wb.right + 2 || r.bottom > sb.bottom - 24); });
     const img = s.querySelector('.imgbox img'), broken = img && !(img.complete && img.naturalWidth > 0);
     return over || broken ? `${i + 1}${broken ? ' (image missing)' : ' (overflows)'}` : null;
   }).filter(Boolean));

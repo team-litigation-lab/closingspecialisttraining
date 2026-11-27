@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Build the standard-template Canva source pages: decks/canva/<deck>.json -> canva/<deck>.html.
 
-Every training deck is rebuilt in one LSH template (navy, orange diagonal stripes, bold caps titles, the LSH logo),
+Every training deck is rebuilt in the design of the Lien Negotiator decks (the photo panel with the LSH logo, the
+navy panel, bold white caps titles over an orange bar, the orange diagonal stripe and white wedge on the right),
 with its content word for word, split over more slides where a slide was crowded. The page is imported into Canva
 (Import design from URL), where it becomes an ordinary editable deck; its slides are then exported and embedded here.
 
@@ -36,57 +37,54 @@ E = lambda s: html.escape(str(s), quote=True)
 SITE = "https://closingspecialisttraining.legalsupporthelp.workers.dev"
 
 CSS = """
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&display=swap');
 *{box-sizing:border-box;margin:0;padding:0;}
-body{background:#0E1124;font-family:'Montserrat',Arial,sans-serif;}
-section{position:relative;width:1920px;height:1080px;overflow:hidden;background:#1F2440;color:#fff;margin:0 auto 40px;}
-.lines{position:absolute;right:60px;top:40px;width:280px;height:200px;}
-.band{position:absolute;left:-200px;right:-200px;height:18px;background:#DB8437;transform:rotate(-8deg);}
-.band2{position:absolute;left:-200px;right:-200px;height:8px;background:#3A4170;transform:rotate(-8deg);}
-.logo{position:absolute;right:56px;bottom:40px;width:150px;height:92px;background:#fff;border-radius:12px;padding:8px 12px;}
-.logo img{width:100%;height:100%;object-fit:contain;display:block;}
-.foot{position:absolute;left:96px;bottom:56px;font-size:20px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#8E93B2;}
-.topbar{display:none;}
-.kicker{font-size:24px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#AEB3CF;}
-.title{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1;color:#fff;}
-.rule{width:100px;height:7px;background:#DB8437;margin:26px 0 36px;}
+body{background:#0E1124;font-family:'League Spartan',Arial,sans-serif;}
+section{position:relative;width:1920px;height:1080px;overflow:hidden;background:#2A2E40;color:#fff;margin:0 auto 40px;}
+/* the Lien Negotiator design: the photo panel with the LSH logo on the left, the navy panel, the orange diagonal
+   stripe and the white wedge beside it on the right; covers and section slides: navy with the photo past the stripe */
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block;}
+.panel{position:absolute;left:0;top:0;width:546px;height:1080px;display:block;}
+.deco{position:absolute;left:0;top:0;width:1920px;height:1080px;}
+.kicker{font-size:24px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#C9CCD8;}
+.title{font-weight:800;text-transform:uppercase;line-height:1.05;color:#fff;letter-spacing:.005em;}
+.bar{height:26px;background:#BA5E12;margin:18px 0 30px;flex:none;}
 /* cover and section */
-.cover .wrap{position:absolute;left:110px;top:200px;right:300px;}
-.cover .title{font-size:220px;margin-top:18px;}
-.cover .lead{font-size:40px;font-weight:600;margin-top:30px;color:#E6E8F2;}
-.section .wrap{position:absolute;left:110px;top:300px;right:300px;}
-.section .title{font-size:170px;margin-top:18px;}
+.cover .wrap,.section .wrap{position:absolute;left:56px;top:250px;width:900px;}
+.cover .title{font-size:112px;margin-top:14px;}
+.section .title{font-size:96px;margin-top:14px;}
+.cover .lead,.section .lead{font-size:38px;font-weight:600;margin-top:28px;color:#E6E8F2;}
 /* content */
-.content .wrap{position:absolute;left:96px;top:84px;right:96px;bottom:150px;}
-.content .title{font-size:84px;max-width:1500px;}
-.lead{font-size:40px;line-height:1.5;font-weight:600;color:#fff;max-width:1600px;}
-.lead + ul,.lead + ol,.lead + .ex{margin-top:34px;}
-ul{list-style:square outside;padding-left:46px;} ol{list-style:decimal-leading-zero outside;padding-left:78px;}
-li{font-size:37px;line-height:1.45;font-weight:600;color:#fff;margin-bottom:22px;max-width:1600px;padding-left:8px;}
-li::marker{color:#DB8437;} ol li::marker{color:#F0C08A;font-weight:800;}
-ul.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:80px;}
-.ex{border-left:6px solid #DB8437;background:#2A3058;border-radius:0 16px 16px 0;padding:28px 36px;max-width:1500px;}
-.ex b{display:block;font-size:24px;letter-spacing:.18em;text-transform:uppercase;color:#AEB3CF;margin-bottom:14px;}
-.ex li{font-size:34px;margin-bottom:12px;}
-.big{position:absolute;right:120px;top:300px;font-family:'Bebas Neue',Impact,sans-serif;font-size:420px;line-height:1;color:#FFFFFF;opacity:.07;}
-.has-big .lead{max-width:1240px;}
-table{border-collapse:collapse;width:100%;font-size:25px;}
-th{background:#2E3560;color:#fff;text-align:left;padding:12px 16px;font-weight:800;border-bottom:4px solid #DB8437;}
-td{padding:11px 16px;color:#fff;font-weight:600;border-bottom:1px solid #3A4170;}
-tr:nth-child(even) td{background:#262C50;}
+.content .wrap{position:absolute;left:600px;top:44px;width:1040px;bottom:48px;display:flex;flex-direction:column;}
+.content .title{font-size:62px;margin-top:6px;}
+.bodyc{flex:1;min-height:0;display:flex;flex-direction:column;}
+.lead{font-size:40px;line-height:1.3;font-weight:600;color:#fff;}
+.lead + ul,.lead + ol,.lead + .ex{margin-top:22px;padding-top:22px;border-top:4px solid #4A5070;}
+ul{list-style:square outside;padding-left:40px;} ol{list-style:decimal outside;padding-left:56px;}
+li{font-size:37px;line-height:1.28;font-weight:600;color:#fff;margin-bottom:14px;padding-left:6px;}
+li::marker{color:#E07A2B;} ol li::marker{color:#F0B27A;font-weight:800;}
+ul.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:50px;}
+.ex{border-left:8px solid #BA5E12;background:#353A52;padding:20px 28px;}
+.ex b{display:block;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:#C9CCD8;margin-bottom:10px;}
+.ex li{font-size:34px;margin-bottom:8px;}
+.big{position:absolute;right:250px;top:330px;font-weight:800;font-size:360px;line-height:1;color:#FFFFFF;opacity:.06;}
+table{border-collapse:collapse;width:100%;font-size:25px;background:#fff;}
+th{background:#fff;color:#1F2440;text-align:center;padding:10px 12px;font-weight:800;border:2px solid #BA5E12;}
+td{padding:9px 12px;color:#1F2440;font-weight:600;border:2px solid #BA5E12;text-align:center;}
 td:first-child{font-weight:800;}
-.letter{background:#fff;color:#1F2440;border-radius:16px;padding:40px 56px;max-width:1500px;border-top:6px solid #DB8437;}
-.imgbox{background:#fff;border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:center;}
-.imgbox img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
-.img-only .imgbox{position:absolute;left:0;right:0;top:230px;bottom:0;}
-.img-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:start;}
-.img-side .imgbox{height:640px;}
-.letter p{font-size:29px;line-height:1.55;font-weight:500;margin-bottom:16px;}
+.letter{background:#fff;color:#1F2440;padding:28px 40px;border-top:8px solid #BA5E12;}
+.letter p{font-size:25px;line-height:1.45;font-weight:500;margin-bottom:12px;}
 .letter p:first-child{font-weight:800;}
+.imgbox{background:#fff;padding:10px;display:flex;align-items:center;justify-content:center;flex:1;min-height:340px;}
+.imgbox img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
+.img-side{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px;}
+.img-side .lead{font-size:32px;} .img-side li{font-size:30px;}
 """
 
-LINES = ('<svg class="lines" viewBox="0 0 280 200"><line x1="20" y1="190" x2="270" y2="20" stroke="#DB8437" stroke-width="7"/>'
-         '<line x1="60" y1="200" x2="280" y2="52" stroke="#3A4170" stroke-width="5"/></svg>')
+# the stripe and the wedge beside it, as on the Lien Negotiator slides (navy right of the stripe)
+DECO = ('<svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/>'
+        '<polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#BA5E12"/></svg>')
+BRAND = SITE + "/decks/canva/brand/"
 
 
 def body(s):
@@ -107,28 +105,24 @@ def body(s):
         out.append('<div class="letter">' + "".join(f"<p>{E(p)}</p>" for p in s["letter"]) + "</div>")
     if s.get("image"):
         img = f'<div class="imgbox"><img src="{E(SITE + s["image"])}" alt="{E(s["title"])}"></div>'
-        return f'<div class="img-side"><div>{"".join(out)}</div>{img}</div>' if out else img
+        return f'<div class="img-side">{"".join(out)}{img}</div>' if out else img
     return "".join(out)
 
 
 def page(s, deck, logo):
     kind = s.get("type", "content")
     attrs = f'data-document-role="page" data-label="{E(s["title"])}" data-speaker-notes="{E(s.get("notes", ""))}"'
-    logo_html = f'<div class="logo"><img src="{E(logo)}" alt="Legal Support Help"></div>'
     if kind in ("cover", "section"):
-        size = "cover" if kind == "cover" else "section"
         lead = f'<p class="lead">{E(s["lead"])}</p>' if s.get("lead") else ""
-        return (f'<section class="{size}" {attrs}>{LINES}'
-                f'<div class="band" style="bottom:230px"></div><div class="band2" style="bottom:200px"></div>'
-                f'<div class="wrap"><p class="kicker">{E(s["kicker"])}</p><h1 class="title">{E(s["title"])}</h1>{lead}</div>'
-                f'{logo_html}</section>')
+        return (f'<section class="{kind}" {attrs}><img class="bg" src="{BRAND}cover.jpg" alt="">'
+                f'<div class="wrap"><p class="kicker">{E(s.get("kicker", ""))}</p><h1 class="title">{E(s["title"])}</h1>{lead}</div></section>')
     big = f'<div class="big">{E(s["big"])}</div>' if s.get("big") else ""
     cls = "content has-big" if s.get("big") else "content"
     if s.get("image") and not (s.get("lead") or s.get("bullets") or s.get("example") or s.get("table") or s.get("letter")):
         cls += " img-only"
-    return (f'<section class="{cls}" {attrs}><div class="topbar"></div>{LINES}{big}'
-            f'<div class="wrap"><p class="kicker">{E(s["kicker"])}</p><h2 class="title">{E(s["title"])}</h2><div class="rule"></div>{body(s)}</div>'
-            f'<p class="foot">Legal Support Help · {E(deck["footer"])}</p>{logo_html}</section>')
+    return (f'<section class="{cls}" {attrs}><img class="panel" src="{BRAND}panel.jpg" alt="Legal Support Help">{DECO}{big}'
+            f'<div class="wrap"><p class="kicker">{E(s.get("kicker", ""))}</p><h2 class="title">{E(s["title"])}</h2><div class="bar"></div>'
+            f'<div class="bodyc">{body(s)}</div></div></section>')
 
 
 def build(path):
@@ -145,5 +139,7 @@ def build(path):
 if __name__ == "__main__":
     names = sys.argv[1:]
     for p in sorted(SRC.glob("*.json")):
+        if p.stem in ("canva_ids", "lessons"):
+            continue
         if not names or p.stem in names:
             build(p)
