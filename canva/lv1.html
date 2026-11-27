@@ -57,6 +57,17 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
 .callout .lead{flex:1;}
 .ex b{display:flex;align-items:center;gap:12px;}
 .sec-ic{margin-top:46px;width:180px;height:180px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(210,118,43,.22);}
+/* the rationale diagram: nodes joined by arrows */
+.why{display:flex;align-items:stretch;gap:12px;margin-top:30px;}
+.why .node{flex:1;min-width:0;background:#F4F6F8;border-radius:16px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}
+.why .nic{width:72px;height:72px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;}
+.why .node p{font-size:23px;line-height:1.25;font-weight:700;color:#23293A;}
+.why .join{flex:none;align-self:center;font-family:'League Spartan',Arial,sans-serif;font-weight:800;font-size:54px;color:#D2762B;}
+.why-k{margin-top:26px;font-size:20px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#E8955A;}
+/* steps as a flow: the numbered cards joined by a line */
+.cards.flow{position:relative;}
+.cards.flow .card{position:relative;}
+.cards.flow .card + .card::before{content:"";position:absolute;left:60px;top:-17px;width:6px;height:18px;background:#D2762B;}
 </style></head><body>
 <section class="cover" data-document-role="page" data-label="Day 1" data-speaker-notes="Welcome to Day 1 of Medical Lien Balance Verification training. Over this course you will learn how to confirm exactly what our clients owe to the providers, insurers and other third parties who treated or covered them. This work sits right at the end of a personal injury case, just before the money goes out, so accuracy here protects the client, the firm and you. Let&#x27;s begin with the outline for today."><img class="bg" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/cover.jpg" alt=""><div class="wrap"><p class="kicker">Medical Lien Balance Verification Training</p><h1 class="title">Day 1</h1><div class="sec-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
@@ -68,12 +79,12 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   
   <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
   <path d="M9 12l2 2l4 -4" />
-</svg></span><div class="htext"><p class="kicker">Course Outline</p><h2 class="title">Course Outline: (1 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">1</span><p class="txt">Introduction and Overview</p></div><div class="card"><span class="chip">2</span><p class="txt">Types of Liens</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Course Outline</p><h2 class="title">Course Outline: (1 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">1</span><p class="txt">Introduction and Overview</p></div><div class="card"><span class="chip">2</span><p class="txt">Types of Liens</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Course Outline: (2 of 2)" data-speaker-notes="Here is our path for today. We start with an introduction and overview, so everyone shares the same definitions. Then we look at the types of liens a specialist may run into. Next comes the framework we follow, and finally we cover how to identify potential medical liens in a file. Each part builds on the one before, so hold your questions on later topics until we get there."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-office.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
   <path d="M9 12l2 2l4 -4" />
-</svg></span><div class="htext"><p class="kicker">Course Outline</p><h2 class="title">Course Outline: (2 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">3</span><p class="txt">Framework</p></div><div class="card"><span class="chip">4</span><p class="txt">Identifying Potential Medical Liens</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Course Outline</p><h2 class="title">Course Outline: (2 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">3</span><p class="txt">Framework</p></div><div class="card"><span class="chip">4</span><p class="txt">Identifying Potential Medical Liens</p></div></div></div></div></section>
 <section class="section" data-document-role="page" data-label="Overview" data-speaker-notes="Let&#x27;s start with the overview. Before we touch any process or software, we need a clear picture of what lien balance verification is, who the lienholders are, and why getting the balance right matters so much to the client and to the firm. Everything later in the training rests on these basics."><img class="bg" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/cover.jpg" alt=""><div class="wrap"><p class="kicker">Part One</p><h1 class="title">Overview</h1><div class="sec-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12z" />
@@ -86,28 +97,48 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
   <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
   <path d="M12 17v1m0 -8v1" />
-</svg></span><div class="htext"><p class="kicker">Definition</p><h2 class="title">Lien Balance Verification</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></span><div class="htext"><p class="kicker">Definition</p><h2 class="title">Lien Balance Verification</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">The process of confirming the accurate amount of money owed to healthcare providers, insurers, or other third parties for services provided to an individual involved in a personal injury case.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
-  <path d="M6 4h-1a2 2 0 0 0 -2 2v3.5h0a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1" />
-  <path d="M8 15a6 6 0 1 0 12 0v-3" />
-  <path d="M11 3v2" />
-  <path d="M6 3v2" />
-  <path d="M20 10m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-</svg></span><p class="lead">The process of confirming the accurate amount of money owed to healthcare providers, insurers, or other third parties for services provided to an individual involved in a personal injury case.</p></div></div></div></section>
+  <path d="M12 18h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v7.5" />
+  <path d="M3 6l9 6l9 -6" />
+  <path d="M15 18h6" />
+  <path d="M18 15l3 3l-3 3" />
+</svg></span><p>Request the balance in writing</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+  <path d="M21 21l-6 -6" />
+  <path d="M7 10l2 2l4 -4" />
+</svg></span><p>The lienholder confirms it</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" />
+  <path d="M4 6v6a8 3 0 0 0 16 0v-6" />
+  <path d="M4 12v6a8 3 0 0 0 16 0v-6" />
+</svg></span><p>Record it in the CMS and tracker</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="What Is a Lien? (1 of 2)" data-speaker-notes="So what is a lien in our world? It is a claim by a healthcare provider, insurer or other third party that provided services or coverage to the injured client. Lienholders include hospitals, doctors and insurance companies, and that includes government programs like Medicare and Medicaid. They have a right to be reimbursed for what they spent treating or covering our client. As a Closing Specialist, you will deal with every one of these."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-office.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M14 3v4a1 1 0 0 0 1 1h4" />
   <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
   <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
   <path d="M12 17v1m0 -8v1" />
-</svg></span><div class="htext"><p class="kicker">Overview</p><h2 class="title">What Is a Lien? (1 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></span><div class="htext"><p class="kicker">Overview</p><h2 class="title">What Is a Lien? (1 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">A lien in the context of a Personal Injury case represents a claim by healthcare providers, insurers, or other third parties who have provided services or coverage to the injured party.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
-  <path d="M6 4h-1a2 2 0 0 0 -2 2v3.5h0a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1" />
-  <path d="M8 15a6 6 0 1 0 12 0v-3" />
-  <path d="M11 3v2" />
-  <path d="M6 3v2" />
-  <path d="M20 10m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-</svg></span><p class="lead">A lien in the context of a Personal Injury case represents a claim by healthcare providers, insurers, or other third parties who have provided services or coverage to the injured party.</p></div></div></div></section>
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p>A third party is owed for the injury</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p>Its lien attaches to the settlement</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><p>It is paid before the client receives the rest</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="What Is a Lien? (2 of 2)" data-speaker-notes="So what is a lien in our world? It is a claim by a healthcare provider, insurer or other third party that provided services or coverage to the injured client. Lienholders include hospitals, doctors and insurance companies, and that includes government programs like Medicare and Medicaid. They have a right to be reimbursed for what they spent treating or covering our client. As a Closing Specialist, you will deal with every one of these."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-office.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M14 3v4a1 1 0 0 0 1 1h4" />
@@ -218,7 +249,25 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   
   <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
   <path d="M9 12l2 2l4 -4" />
-</svg></span><p class="txt">Miscellaneous Liens</p></div></div></div></div></section>
+</svg></span><p class="txt">Miscellaneous Liens</p></div></div><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p>A third party is owed for the injury</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p>Its lien attaches to the settlement</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><p>It is paid before the client receives the rest</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Medical Liens" data-speaker-notes="Medical liens are the ones you will see most. They are claims placed by healthcare providers so they are compensated for the medical services they gave the client after the accident. These liens are typically attached to whatever settlement the client receives. In practice, that means every treating provider in the file is a possible lienholder, and each one needs its balance confirmed before we can close the case."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-scales.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M14 3v4a1 1 0 0 0 1 1h4" />
@@ -253,14 +302,29 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
   <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
   <path d="M12 17v1m0 -8v1" />
-</svg></span><div class="htext"><p class="kicker">Types of Liens</p><h2 class="title">Pre-Settlement Liens</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></span><div class="htext"><p class="kicker">Types of Liens</p><h2 class="title">Pre-Settlement Liens</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Pre-settlement liens are claims made by funding companies that provide financial assistance to clients while their personal injury case is pending. These companies offer loans or advances based on the expectation that they will be repaid once the settlement is reached.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
-  <path d="M9 14c0 1.657 2.686 3 6 3s6 -1.343 6 -3s-2.686 -3 -6 -3s-6 1.343 -6 3z" />
-  <path d="M9 14v4c0 1.656 2.686 3 6 3s6 -1.344 6 -3v-4" />
-  <path d="M3 6c0 1.072 1.144 2.062 3 2.598s4.144 .536 6 0c1.856 -.536 3 -1.526 3 -2.598c0 -1.072 -1.144 -2.062 -3 -2.598s-4.144 -.536 -6 0c-1.856 .536 -3 1.526 -3 2.598z" />
-  <path d="M3 6v10c0 .888 .772 1.45 2 2" />
-  <path d="M3 11c0 .888 .772 1.45 2 2" />
-</svg></span><p class="lead">Pre-settlement liens are claims made by funding companies that provide financial assistance to clients while their personal injury case is pending. These companies offer loans or advances based on the expectation that they will be repaid once the settlement is reached.</p></div></div></div></section>
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><p>Gross settlement</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p>Attorney fees and costs</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p>Liens and medical bills</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg></span><p>= The client&#x27;s net</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Worker&#x27;s Compensation Liens" data-speaker-notes="A worker&#x27;s compensation lien is a claim by an insurance provider to recover the cost of benefits it paid to an injured employee, things like medical expenses and lost wages. If that worker then receives compensation from a third-party lawsuit, the insurer may place a lien for reimbursement. So whenever the injury happened on the job, flag the file for a possible workers&#x27; comp lien."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-scales.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M14 3v4a1 1 0 0 0 1 1h4" />
@@ -340,25 +404,53 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
   <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
   <path d="M12 17v1m0 -8v1" />
-</svg></span><div class="htext"><p class="kicker">Purpose</p><h2 class="title">Maximizes Client Recovery</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></span><div class="htext"><p class="kicker">Purpose</p><h2 class="title">Maximizes Client Recovery</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">By verifying lien balances, personal injury attorneys can negotiate lien reductions, if applicable, ensuring that the client receives the maximum amount possible from the settlement after all obligations are settled.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M14 3v4a1 1 0 0 0 1 1h4" />
   <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
   <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
   <path d="M12 17v1m0 -8v1" />
-</svg></span><p class="lead">By verifying lien balances, personal injury attorneys can negotiate lien reductions, if applicable, ensuring that the client receives the maximum amount possible from the settlement after all obligations are settled.</p></div></div></div></section>
+</svg></span><p>A third party is owed for the injury</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p>Its lien attaches to the settlement</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><p>It is paid before the client receives the rest</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Prevents Settlement Delays" data-speaker-notes="The last purpose is preventing settlement delays. Finalizing a settlement often depends on every lien being resolved. If a balance is wrong or unconfirmed, the funds sit in trust while we sort it out, and the client waits. Accurate verification up front means everyone receives the correct amount and the money moves on time. Delays are one of the most common client complaints, and this is how we avoid them."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
   <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
   <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
-</svg></span><div class="htext"><p class="kicker">Purpose</p><h2 class="title">Prevents Settlement Delays</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></span><div class="htext"><p class="kicker">Purpose</p><h2 class="title">Prevents Settlement Delays</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Finalizing a settlement in a personal injury case often depends on resolving all liens. Accurate lien balance verification helps avoid delays in distributing settlement funds, as it ensures all parties receive the correct amount.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><p>Gross settlement</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p>Attorney fees and costs</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M14 3v4a1 1 0 0 0 1 1h4" />
   <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
   <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
   <path d="M12 17v1m0 -8v1" />
-</svg></span><p class="lead">Finalizing a settlement in a personal injury case often depends on resolving all liens. Accurate lien balance verification helps avoid delays in distributing settlement funds, as it ensures all parties receive the correct amount.</p></div></div></div></section>
+</svg></span><p>Liens and medical bills</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg></span><p>= The client&#x27;s net</p></div></div></div></div></section>
 <section class="section" data-document-role="page" data-label="Workflow" data-speaker-notes="Now let&#x27;s look at the workflow. We will see where lien work sits in the life of a case, from the date of loss through disbursement, and then the specific steps a specialist follows when verifying liens. Keep the five stages of a case in mind as we go."><img class="bg" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/cover.jpg" alt=""><div class="wrap"><p class="kicker">Part Four</p><h1 class="title">Workflow</h1><div class="sec-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
@@ -370,13 +462,13 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
   <path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4z" />
   <path d="M14 5a2 2 0 0 0 -2 2v10a2 2 0 0 1 -2 2" />
-</svg></span><div class="htext"><p class="kicker">Workflow</p><h2 class="title">The Process (1 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Date of Loss</p><div class="cards"><div class="card"><span class="chip">1</span><p class="txt">Case Set UP</p></div><div class="card"><span class="chip">2</span><p class="txt">Treatment</p></div><div class="card"><span class="chip">3</span><p class="txt">Settlement</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Workflow</p><h2 class="title">The Process (1 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Date of Loss</p><div class="cards flow"><div class="card"><span class="chip">1</span><p class="txt">Case Set UP</p></div><div class="card"><span class="chip">2</span><p class="txt">Treatment</p></div><div class="card"><span class="chip">3</span><p class="txt">Settlement</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="The Process (2 of 2)" data-speaker-notes="Here is the life of a case, starting from the date of loss, the day of the accident. From there the case is set up, the client goes through treatment, the case settles, liens are negotiated, and finally funds are disbursed. Our work in lien verification sits between settlement and disbursement, but it depends on everything recorded earlier, especially the treatment history and the date of loss itself."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-office.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
   <path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4z" />
   <path d="M14 5a2 2 0 0 0 -2 2v10a2 2 0 0 1 -2 2" />
-</svg></span><div class="htext"><p class="kicker">Workflow</p><h2 class="title">The Process (2 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">4</span><p class="txt">Lien Negotiation</p></div><div class="card"><span class="chip">5</span><p class="txt">Disbursement</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Workflow</p><h2 class="title">The Process (2 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">4</span><p class="txt">Lien Negotiation</p></div><div class="card"><span class="chip">5</span><p class="txt">Disbursement</p></div></div></div></div></section>
 <section class="content img-only" data-document-role="page" data-label="The Process: Lien Verification Steps" data-speaker-notes="This diagram shows the steps inside lien work. They include collecting coverage information, confirming treatments, verifying the last day of treatment, verifying lien balances, requesting final lien balances, and lien negotiation. Each step feeds the next. For example, you cannot request a final balance until you know treatment has ended. We will go through these steps in detail as the training continues, so use this as your map."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-office.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M14 3v4a1 1 0 0 0 1 1h4" />
@@ -389,13 +481,13 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
   <path d="M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
   <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-</svg></span><div class="htext"><p class="kicker">Purpose</p><h2 class="title">Non - Negotiables (1 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">1</span><p class="txt">Accurately identify and compile liens.</p></div><div class="card"><span class="chip">2</span><p class="txt">Verify the liens.</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Purpose</p><h2 class="title">Non - Negotiables (1 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">1</span><p class="txt">Accurately identify and compile liens.</p></div><div class="card"><span class="chip">2</span><p class="txt">Verify the liens.</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Non - Negotiables (2 of 2)" data-speaker-notes="These are the non-negotiables, the four things that must happen on every file without exception. First, accurately identify and compile the liens. Second, verify them. Third, resolve any discrepancies you find. Fourth, conduct an accurate final review before anything is paid. Skipping any one of these is how overpayments, missed liens and delays happen. If you are short on time, these four still get done."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
   <path d="M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
   <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-</svg></span><div class="htext"><p class="kicker">Purpose</p><h2 class="title">Non - Negotiables (2 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">3</span><p class="txt">Resolve any discrepancies.</p></div><div class="card"><span class="chip">4</span><p class="txt">Conduct an accurate final review.</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Purpose</p><h2 class="title">Non - Negotiables (2 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">3</span><p class="txt">Resolve any discrepancies.</p></div><div class="card"><span class="chip">4</span><p class="txt">Conduct an accurate final review.</p></div></div></div></div></section>
 <section class="section" data-document-role="page" data-label="Medical Liens" data-speaker-notes="Let&#x27;s turn to the framework for medical liens. This is the simple four-stage life cycle of a medical lien, from treatment to payment. Once you see the cycle, you will know where any lien in a file currently stands. Each stage gets its own slide."><img class="bg" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/cover.jpg" alt=""><div class="wrap"><p class="kicker">Framework</p><h1 class="title">Medical Liens</h1><div class="sec-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M14 3v4a1 1 0 0 0 1 1h4" />
@@ -424,25 +516,53 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
   <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
   <path d="M12 17v1m0 -8v1" />
-</svg></span><div class="htext"><p class="kicker">Framework</p><h2 class="title">Lien Established</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></span><div class="htext"><p class="kicker">Framework</p><h2 class="title">Lien Established</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">The healthcare providers or insurers file a lien against the future settlement to ensure they are repaid once the client receives compensation for the injury.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
-  <path d="M6 4h-1a2 2 0 0 0 -2 2v3.5h0a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1" />
-  <path d="M8 15a6 6 0 1 0 12 0v-3" />
-  <path d="M11 3v2" />
-  <path d="M6 3v2" />
-  <path d="M20 10m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-</svg></span><p class="lead">The healthcare providers or insurers file a lien against the future settlement to ensure they are repaid once the client receives compensation for the injury.</p></div></div></div></section>
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p>A third party is owed for the injury</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p>Its lien attaches to the settlement</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><p>It is paid before the client receives the rest</p></div></div></div></div></section>
 <section class="content has-big" data-document-role="page" data-label="Case Settlement" data-speaker-notes="Stage three is case settlement. Once the personal injury case reaches a resolution, the settlement or court award is granted. Now there is a real sum of money that the liens attach to. This is the moment when verified balances become urgent, because the client is waiting for their share and lienholders are waiting for theirs."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-scales.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="big">3</div><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
   <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
   <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
-</svg></span><div class="htext"><p class="kicker">Framework</p><h2 class="title">Case Settlement</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></span><div class="htext"><p class="kicker">Framework</p><h2 class="title">Case Settlement</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Once the personal injury case reaches a resolution, the settlement or court award is granted.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
   <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
   <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
-</svg></span><p class="lead">Once the personal injury case reaches a resolution, the settlement or court award is granted.</p></div></div></div></section>
+</svg></span><p>Gross settlement</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p>Attorney fees and costs</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p>Liens and medical bills</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg></span><p>= The client&#x27;s net</p></div></div></div></div></section>
 <section class="content has-big" data-document-role="page" data-label="Lien Payment" data-speaker-notes="Stage four is lien payment. Before the client receives their portion of the settlement, the lienholders must be reimbursed for the medical expenses or services they covered. That order is fixed. The client is paid last, which is exactly why accurate, verified balances matter: every dollar we get right on the liens is a dollar the client can count on."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-scales.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="big">4</div><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M14 3v4a1 1 0 0 0 1 1h4" />
@@ -473,12 +593,12 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   
   <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
   <path d="M9 12l2 2l4 -4" />
-</svg></span><div class="htext"><p class="kicker">Framework</p><h2 class="title">Framework (1 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">1</span><p class="txt">Medical Treatment and Services Provided</p></div><div class="card"><span class="chip">2</span><p class="txt">Lien Established</p></div><div class="card"><span class="chip">3</span><p class="txt">Case Settlement</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Framework</p><h2 class="title">Framework (1 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">1</span><p class="txt">Medical Treatment and Services Provided</p></div><div class="card"><span class="chip">2</span><p class="txt">Lien Established</p></div><div class="card"><span class="chip">3</span><p class="txt">Case Settlement</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Framework (2 of 2)" data-speaker-notes="Here is the whole framework in one view. Medical treatment and services are provided, the lien is established, the case settles, the liens are paid, and then the client&#x27;s share is disbursed. Five stages, always in this order. When you open any file, ask yourself which stage it is in. That tells you what has already happened and what needs to happen next."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-scales.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
   <path d="M9 12l2 2l4 -4" />
-</svg></span><div class="htext"><p class="kicker">Framework</p><h2 class="title">Framework (2 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">4</span><p class="txt">Lien Payment</p></div><div class="card"><span class="chip">5</span><p class="txt">Disbursement</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Framework</p><h2 class="title">Framework (2 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">4</span><p class="txt">Lien Payment</p></div><div class="card"><span class="chip">5</span><p class="txt">Disbursement</p></div></div></div></div></section>
 <section class="section" data-document-role="page" data-label="How it Works" data-speaker-notes="Let&#x27;s see how it works with real numbers. We will walk through a sample scenario and the settlement calculation, so you can see exactly how liens and fees come out of a settlement before the client&#x27;s net is reached. Have a pen ready and follow along."><img class="bg" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/cover.jpg" alt=""><div class="wrap"><p class="kicker">Part Five</p><h1 class="title">How it Works</h1><div class="sec-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12z" />
@@ -522,25 +642,47 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
   <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
   <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
-</svg></span><div class="htext"><p class="kicker">Do the Math</p><h2 class="title">Settlement Calculation (1 of 4)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">1</span><p class="txt">Total Settlement Amount -This is the total amount awarded to the client after the settlement of their claim.</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Do the Math</p><h2 class="title">Settlement Calculation (1 of 4)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">1</span><p class="txt">Total Settlement Amount -This is the total amount awarded to the client after the settlement of their claim.</p></div></div><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><p>Gross settlement</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p>Attorney fees and costs</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p>Liens and medical bills</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg></span><p>= The client&#x27;s net</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Settlement Calculation (2 of 4)" data-speaker-notes="Here is the settlement calculation step by step. Start with the total settlement amount. Subtract medical bills and expenses, the costs not covered under liens, such as out-of-pocket costs the client pays directly. Subtract liens, the amounts owed to lienholders like medical providers or financing companies. Then subtract attorney&#x27;s fees, typically a percentage of the total settlement. What remains is the client&#x27;s net, and every figure in it should be verified, not estimated."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
   <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
   <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
-</svg></span><div class="htext"><p class="kicker">Do the Math</p><h2 class="title">Settlement Calculation (2 of 4)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">2</span><p class="txt">(-) Medical Bills and Expenses -The costs incurred for medical treatments that may not be covered under liens, such as out-of-pocket expenses or costs that must be paid directly by the client.</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Do the Math</p><h2 class="title">Settlement Calculation (2 of 4)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">2</span><p class="txt">(-) Medical Bills and Expenses -The costs incurred for medical treatments that may not be covered under liens, such as out-of-pocket expenses or costs that must be paid directly by the client.</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Settlement Calculation (3 of 4)" data-speaker-notes="Here is the settlement calculation step by step. Start with the total settlement amount. Subtract medical bills and expenses, the costs not covered under liens, such as out-of-pocket costs the client pays directly. Subtract liens, the amounts owed to lienholders like medical providers or financing companies. Then subtract attorney&#x27;s fees, typically a percentage of the total settlement. What remains is the client&#x27;s net, and every figure in it should be verified, not estimated."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
   <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
   <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
-</svg></span><div class="htext"><p class="kicker">Do the Math</p><h2 class="title">Settlement Calculation (3 of 4)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">3</span><p class="txt">(-) Liens - The amounts owed to lienholders, such as medical providers or financing companies, which are deducted from the settlement before the client receives their portion.</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Do the Math</p><h2 class="title">Settlement Calculation (3 of 4)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">3</span><p class="txt">(-) Liens - The amounts owed to lienholders, such as medical providers or financing companies, which are deducted from the settlement before the client receives their portion.</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Settlement Calculation (4 of 4)" data-speaker-notes="Here is the settlement calculation step by step. Start with the total settlement amount. Subtract medical bills and expenses, the costs not covered under liens, such as out-of-pocket costs the client pays directly. Subtract liens, the amounts owed to lienholders like medical providers or financing companies. Then subtract attorney&#x27;s fees, typically a percentage of the total settlement. What remains is the client&#x27;s net, and every figure in it should be verified, not estimated."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
   <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
   <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
-</svg></span><div class="htext"><p class="kicker">Do the Math</p><h2 class="title">Settlement Calculation (4 of 4)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">4</span><p class="txt">(-) Attorney&#x27;s Fees - The legal fees agreed upon, typically calculated as a percentage of the total settlement.</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Do the Math</p><h2 class="title">Settlement Calculation (4 of 4)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">4</span><p class="txt">(-) Attorney&#x27;s Fees - The legal fees agreed upon, typically calculated as a percentage of the total settlement.</p></div></div></div></div></section>
 <section class="content img-only" data-document-role="page" data-label="Settlement to Total Net Disbursement" data-speaker-notes="This picture pulls the calculation together. Start with the settlement. Subtract medical bills and expenses, subtract liens, and subtract attorney&#x27;s fees. What is left is the total net disbursement to the client. Keep this picture in your head whenever you prepare a net sheet. If any one of those three boxes is wrong, the client&#x27;s number at the bottom is wrong too."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
@@ -622,7 +764,7 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
   <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
   <path d="M12 17v1m0 -8v1" />
-</svg></span><div class="htext"><p class="kicker">The Process</p><h2 class="title">Settlement, Lien Verification, Lien Negotiation</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">1</span><p class="txt">Settlement</p></div><div class="card"><span class="chip">2</span><p class="txt">Lien Verification</p></div><div class="card"><span class="chip">3</span><p class="txt">Lien Negotiation</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">The Process</p><h2 class="title">Settlement, Lien Verification, Lien Negotiation</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">1</span><p class="txt">Settlement</p></div><div class="card"><span class="chip">2</span><p class="txt">Lien Verification</p></div><div class="card"><span class="chip">3</span><p class="txt">Lien Negotiation</p></div></div></div></div></section>
 <section class="content has-big" data-document-role="page" data-label="Step 1: Collecting Coverage Data" data-speaker-notes="Step one is collecting coverage data. Start by making sure you have all the relevant medical records, including treatment details, procedures and related bills for the injury. The documentation should be comprehensive. A missing record often means a missing provider, and a missing provider means a lien that could surface after the client has been paid. Check the file against the treatment history."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-scales.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="big">1</div><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" />
@@ -653,14 +795,25 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
   <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
   <path d="M12 17v1m0 -8v1" />
-</svg></span><div class="htext"><p class="kicker">The Process</p><h2 class="title">Identifying Potential Liens</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></span><div class="htext"><p class="kicker">The Process</p><h2 class="title">Identifying Potential Liens</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">This would kick off the process of identifying any potential liens related to the medical treatment the client has received.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
-  <path d="M6 4h-1a2 2 0 0 0 -2 2v3.5h0a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1" />
-  <path d="M8 15a6 6 0 1 0 12 0v-3" />
-  <path d="M11 3v2" />
-  <path d="M6 3v2" />
-  <path d="M20 10m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-</svg></span><p class="lead">This would kick off the process of identifying any potential liens related to the medical treatment the client has received.</p></div></div></div></section>
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p>A third party is owed for the injury</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p>Its lien attaches to the settlement</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><p>It is paid before the client receives the rest</p></div></div></div></div></section>
 <section class="content has-big" data-document-role="page" data-label="Step 2: Obtain Lien Details" data-speaker-notes="Step two is obtaining lien details. Reach out to the healthcare providers and insurers and request lien information. You need accurate and up-to-date balances, not old figures from the intake file. That is why every facility&#x27;s and insurer&#x27;s contact details should always be verified and kept updated in your CMS. A wrong fax number or address can cost days on a closing."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-scales.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="big">2</div><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M14 3v4a1 1 0 0 0 1 1h4" />
@@ -743,14 +896,23 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
   <path d="M21 21l-6 -6" />
   <path d="M7 10l2 2l4 -4" />
-</svg></span><div class="htext"><p class="kicker">The Process</p><h2 class="title">Submitting the Balance Verification Request</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></span><div class="htext"><p class="kicker">The Process</p><h2 class="title">Submitting the Balance Verification Request</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Following your conversation with the representative, you can now submit the balance verification request via email or fax to the providers in order to confirm the clients&#x27; balances.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
-  <path d="M6 4h-1a2 2 0 0 0 -2 2v3.5h0a5.5 5.5 0 0 0 11 0v-3.5a2 2 0 0 0 -2 -2h-1" />
-  <path d="M8 15a6 6 0 1 0 12 0v-3" />
-  <path d="M11 3v2" />
-  <path d="M6 3v2" />
-  <path d="M20 10m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-</svg></span><p class="lead">Following your conversation with the representative, you can now submit the balance verification request via email or fax to the providers in order to confirm the clients&#x27; balances.</p></div></div></div></section>
+  <path d="M12 18h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v7.5" />
+  <path d="M3 6l9 6l9 -6" />
+  <path d="M15 18h6" />
+  <path d="M18 15l3 3l-3 3" />
+</svg></span><p>Request the balance in writing</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+  <path d="M21 21l-6 -6" />
+  <path d="M7 10l2 2l4 -4" />
+</svg></span><p>The lienholder confirms it</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" />
+  <path d="M4 6v6a8 3 0 0 0 16 0v-6" />
+  <path d="M4 12v6a8 3 0 0 0 16 0v-6" />
+</svg></span><p>Record it in the CMS and tracker</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Creating the Balance Verification Form" data-speaker-notes="Create the balance verification form using the firm&#x27;s CRM or CMS. If that option is not available, you may need to draft the form from scratch. It also helps to ask for copies of previously sent forms to use as references. Using the system whenever you can keeps the format consistent and makes sure the request is saved with the case."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-scales.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />

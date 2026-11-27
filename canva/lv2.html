@@ -57,6 +57,17 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
 .callout .lead{flex:1;}
 .ex b{display:flex;align-items:center;gap:12px;}
 .sec-ic{margin-top:46px;width:180px;height:180px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(210,118,43,.22);}
+/* the rationale diagram: nodes joined by arrows */
+.why{display:flex;align-items:stretch;gap:12px;margin-top:30px;}
+.why .node{flex:1;min-width:0;background:#F4F6F8;border-radius:16px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}
+.why .nic{width:72px;height:72px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;}
+.why .node p{font-size:23px;line-height:1.25;font-weight:700;color:#23293A;}
+.why .join{flex:none;align-self:center;font-family:'League Spartan',Arial,sans-serif;font-weight:800;font-size:54px;color:#D2762B;}
+.why-k{margin-top:26px;font-size:20px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#E8955A;}
+/* steps as a flow: the numbered cards joined by a line */
+.cards.flow{position:relative;}
+.cards.flow .card{position:relative;}
+.cards.flow .card + .card::before{content:"";position:absolute;left:60px;top:-17px;width:6px;height:18px;background:#D2762B;}
 </style></head><body>
 <section class="cover" data-document-role="page" data-label="Day 2" data-speaker-notes="Welcome to day two of Medical Lien Balance Verification training. Yesterday set the foundation, and today we get practical. We will walk through how a lien balance verification request is built and sent, how to create and save it in the case management system, the best practices that go with it, the Final Lien Ledger, and how we track every balance so nothing is missed before the case closes."><img class="bg" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/cover.jpg" alt=""><div class="wrap"><p class="kicker">Medical Lien Balance Verification Training</p><h1 class="title">Day 2</h1><div class="sec-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
@@ -108,13 +119,23 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
   <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
   <path d="M12 17v1m0 -8v1" />
-</svg></span><div class="htext"><p class="kicker">Lien Balance Verification Request</p><h2 class="title">Process Flow</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></span><div class="htext"><p class="kicker">Lien Balance Verification Request</p><h2 class="title">Process Flow</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">This essential step guarantees protection for both the firm and the client from medical expenses that surpass the established limits, which could result in increased losses or liability during the claim’s settlement process.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
-  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
-  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
-  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
-  <path d="M12 17v1m0 -8v1" />
-</svg></span><p class="lead">This essential step guarantees protection for both the firm and the client from medical expenses that surpass the established limits, which could result in increased losses or liability during the claim’s settlement process.</p></div></div></div></section>
+  <path d="M12 18h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v7.5" />
+  <path d="M3 6l9 6l9 -6" />
+  <path d="M15 18h6" />
+  <path d="M18 15l3 3l-3 3" />
+</svg></span><p>Request the balance in writing</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+  <path d="M21 21l-6 -6" />
+  <path d="M7 10l2 2l4 -4" />
+</svg></span><p>The lienholder confirms it</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" />
+  <path d="M4 6v6a8 3 0 0 0 16 0v-6" />
+  <path d="M4 12v6a8 3 0 0 0 16 0v-6" />
+</svg></span><p>Record it in the CMS and tracker</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Step 1: Gather Relevant Information" data-speaker-notes="Step one is gathering the relevant information. You need the client details: full name, claim number, date of birth and case number. You need the lienholder information, meaning who is holding the lien, whether that is an attorney, a health insurer, a medical provider or a hospital. And you need the service details: the dates of service or treatment and the total amount claimed. Missing details slow everything down, so check this list before you draft."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-office.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
@@ -217,26 +238,46 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
   <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
   <path d="M12 17v1m0 -8v1" />
-</svg></span><div class="htext"><p class="kicker">Process Flow</p><h2 class="title">Step 4: Review the Lienholder’s Response</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></span><div class="htext"><p class="kicker">Process Flow</p><h2 class="title">Step 4: Review the Lienholder’s Response</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Once you receive the response, review the balance details and ensure all charges are accurate and consistent with what has been documented in your records.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
-  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
-  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
-  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
-  <path d="M12 17v1m0 -8v1" />
-</svg></span><p class="lead">Once you receive the response, review the balance details and ensure all charges are accurate and consistent with what has been documented in your records.</p></div></div></div></section>
+  <path d="M12 18h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v7.5" />
+  <path d="M3 6l9 6l9 -6" />
+  <path d="M15 18h6" />
+  <path d="M18 15l3 3l-3 3" />
+</svg></span><p>Request the balance in writing</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+  <path d="M21 21l-6 -6" />
+  <path d="M7 10l2 2l4 -4" />
+</svg></span><p>The lienholder confirms it</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" />
+  <path d="M4 6v6a8 3 0 0 0 16 0v-6" />
+  <path d="M4 12v6a8 3 0 0 0 16 0v-6" />
+</svg></span><p>Record it in the CMS and tracker</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Process Flow (1 of 2)" data-speaker-notes="Sometimes a billing representative will verify the balance over the phone. That is helpful, but a phone call is not documentation. Follow up by sending a confirmation letter or email that puts what you were told in writing. That way the file has a record if the number is ever questioned later. Let&#x27;s look at an example of that confirmation email next."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M14 3v4a1 1 0 0 0 1 1h4" />
   <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
   <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
   <path d="M12 17v1m0 -8v1" />
-</svg></span><div class="htext"><p class="kicker">Step 4: Review the Lienholder’s Response</p><h2 class="title">Process Flow (1 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></span><div class="htext"><p class="kicker">Step 4: Review the Lienholder’s Response</p><h2 class="title">Process Flow (1 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">If you received a verified information via phone, proceed to sending a confirmation letter or email for documentation purposes.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
-  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
-  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
-  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
-  <path d="M12 17v1m0 -8v1" />
-</svg></span><p class="lead">If you received a verified information via phone, proceed to sending a confirmation letter or email for documentation purposes.</p></div></div></div></section>
+  <path d="M12 18h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v7.5" />
+  <path d="M3 6l9 6l9 -6" />
+  <path d="M15 18h6" />
+  <path d="M18 15l3 3l-3 3" />
+</svg></span><p>Request the balance in writing</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+  <path d="M21 21l-6 -6" />
+  <path d="M7 10l2 2l4 -4" />
+</svg></span><p>The lienholder confirms it</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" />
+  <path d="M4 6v6a8 3 0 0 0 16 0v-6" />
+  <path d="M4 12v6a8 3 0 0 0 16 0v-6" />
+</svg></span><p>Record it in the CMS and tracker</p></div></div></div></div></section>
 <section class="content img-only" data-document-role="page" data-label="Process Flow (2 of 2)" data-speaker-notes="This is an example of a confirmation email after a phone call. It names the provider, confirms the conversation, states the accident date, the client&#x27;s name and the balance given, here zero dollars, along with the date of birth. Notice the closing line: if we do not hear otherwise within ten business days, we treat this as the correct and final balance. The boxed fields are what you change each time."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M14 3v4a1 1 0 0 0 1 1h4" />
@@ -250,13 +291,21 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" />
   <path d="M12.5 15.5l2 2" />
   <path d="M15 13l2 2" />
-</svg></span><div class="htext"><p class="kicker">Process Flow</p><h2 class="title">Step 5: Negotiate if Necessary</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></span><div class="htext"><p class="kicker">Process Flow</p><h2 class="title">Step 5: Negotiate if Necessary</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">If discrepancies are found or if the lien amount is higher than expected, engage in negotiations with the lienholder to resolve any issues or disputes.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
-  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
-  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
-  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
-  <path d="M12 17v1m0 -8v1" />
-</svg></span><p class="lead">If discrepancies are found or if the lien amount is higher than expected, engage in negotiations with the lienholder to resolve any issues or disputes.</p></div></div></div></section>
+  <path d="M15 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2z" />
+  <path d="M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2" />
+</svg></span><p>Gather the bills, records and hardship</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
+  <path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" />
+  <path d="M12.5 15.5l2 2" />
+  <path d="M15 13l2 2" />
+</svg></span><p>Ask, with a reason and the math</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 17c3.333 -3.333 5 -6 5 -8c0 -3 -1 -3 -2 -3s-2.032 1.085 -2 3c.034 2.048 1.658 4.877 2.5 6c1.5 2 2.5 2.5 3.5 1l2 -3c.333 2.667 1.333 4 3 4c.53 0 2.639 -2 3 -2c.517 0 1.517 .667 3 2" />
+</svg></span><p>Get the agreed amount in writing</p></div></div></div></div></section>
 <section class="section" data-document-role="page" data-label="CMS Navigation and Best Practices" data-speaker-notes="Now we move into the case management system, or CMS. This section shows where the request is actually built and saved, using screenshots from Litify and Filevine. Your firm&#x27;s system may look different, but the steps are the same idea: find the provider, pull the template, fill it in, send it, save it and document what you did."><img class="bg" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/cover.jpg" alt=""><div class="wrap"><p class="kicker">Part Two</p><h1 class="title">CMS Navigation and Best Practices</h1><div class="sec-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
@@ -344,13 +393,23 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
   <path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4z" />
   <path d="M14 5a2 2 0 0 0 -2 2v10a2 2 0 0 1 -2 2" />
-</svg></span><div class="htext"><p class="kicker">Step 4</p><h2 class="title">Process Flow (1 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></span><div class="htext"><p class="kicker">Step 4</p><h2 class="title">Process Flow (1 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Ensure that your request is clear, professional, and contains all necessary information for the lienholder to process your verification request efficiently.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
-  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
-  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
-  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
-  <path d="M12 17v1m0 -8v1" />
-</svg></span><p class="lead">Ensure that your request is clear, professional, and contains all necessary information for the lienholder to process your verification request efficiently.</p></div></div></div></section>
+  <path d="M12 18h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v7.5" />
+  <path d="M3 6l9 6l9 -6" />
+  <path d="M15 18h6" />
+  <path d="M18 15l3 3l-3 3" />
+</svg></span><p>Request the balance in writing</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+  <path d="M21 21l-6 -6" />
+  <path d="M7 10l2 2l4 -4" />
+</svg></span><p>The lienholder confirms it</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" />
+  <path d="M4 6v6a8 3 0 0 0 16 0v-6" />
+  <path d="M4 12v6a8 3 0 0 0 16 0v-6" />
+</svg></span><p>Record it in the CMS and tracker</p></div></div></div></div></section>
 <section class="content img-only" data-document-role="page" data-label="Process Flow (2 of 2)" data-speaker-notes="This annotated example shows the key fields on a returned verification letter: the name of the medical provider, the name of the client, the last date of treatment, the final lien balance amount, and the date the document was signed. These are exactly the details you will check when a response comes back, so learn where they sit on the page."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-scales.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
@@ -493,7 +552,23 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
 </svg></span><p class="txt">Final Lien Balance Amount</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M3 17c3.333 -3.333 5 -6 5 -8c0 -3 -1 -3 -2 -3s-2.032 1.085 -2 3c.034 2.048 1.658 4.877 2.5 6c1.5 2 2.5 2.5 3.5 1l2 -3c.333 2.667 1.333 4 3 4c.53 0 2.639 -2 3 -2c.517 0 1.517 .667 3 2" />
-</svg></span><p class="txt">Date Signed</p></div></div></div></div></section>
+</svg></span><p class="txt">Date Signed</p></div></div><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 18h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v7.5" />
+  <path d="M3 6l9 6l9 -6" />
+  <path d="M15 18h6" />
+  <path d="M18 15l3 3l-3 3" />
+</svg></span><p>Request the balance in writing</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+  <path d="M21 21l-6 -6" />
+  <path d="M7 10l2 2l4 -4" />
+</svg></span><p>The lienholder confirms it</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" />
+  <path d="M4 6v6a8 3 0 0 0 16 0v-6" />
+  <path d="M4 12v6a8 3 0 0 0 16 0v-6" />
+</svg></span><p>Record it in the CMS and tracker</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Key Points (1 of 2)" data-speaker-notes="Here are the key points a Final Lien Ledger should show. Outstanding charges, meaning the original charges that built the balance. Payments made to the lienholder, with dates and amounts. Adjustments, such as negotiated discounts, documented clearly. And once the lien is fully paid, the balance should show zero dollars, meaning the lien has been satisfied."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M14 3v4a1 1 0 0 0 1 1h4" />
@@ -599,12 +674,23 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" />
   <path d="M4 6v6a8 3 0 0 0 16 0v-6" />
   <path d="M4 12v6a8 3 0 0 0 16 0v-6" />
-</svg></span><div class="htext"><p class="kicker">Tracking</p><h2 class="title">Process Flow (6 of 8)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></span><div class="htext"><p class="kicker">Tracking</p><h2 class="title">Process Flow (6 of 8)</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">It is strongly advised to maintain your own separate tracker as a backup, just in case.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 18h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v7.5" />
+  <path d="M3 6l9 6l9 -6" />
+  <path d="M15 18h6" />
+  <path d="M18 15l3 3l-3 3" />
+</svg></span><p>Request the balance in writing</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+  <path d="M21 21l-6 -6" />
+  <path d="M7 10l2 2l4 -4" />
+</svg></span><p>The lienholder confirms it</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" />
   <path d="M4 6v6a8 3 0 0 0 16 0v-6" />
   <path d="M4 12v6a8 3 0 0 0 16 0v-6" />
-</svg></span><p class="lead">It is strongly advised to maintain your own separate tracker as a backup, just in case.</p></div></div></div></section>
+</svg></span><p>Record it in the CMS and tracker</p></div></div></div></div></section>
 <section class="content img-only" data-document-role="page" data-label="Process Flow (7 of 8)" data-speaker-notes="Here is an example of a Balance Verification Tracker in Excel. Each row is a provider for a client, with contact details, request dates and status columns, and highlighting to show what has been sent or verified. Your tracker may be laid out differently, but it should let you see every request at a glance."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M12 6m-8 0a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" />

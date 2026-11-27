@@ -32,6 +32,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from icons import icon_for, svg  # noqa: E402
+from concepts import DIAGRAMS, topic_of  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "decks" / "canva"
@@ -98,6 +99,17 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
 .callout .lead{flex:1;}
 .ex b{display:flex;align-items:center;gap:12px;}
 .sec-ic{margin-top:46px;width:180px;height:180px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(210,118,43,.22);}
+/* the rationale diagram: nodes joined by arrows */
+.why{display:flex;align-items:stretch;gap:12px;margin-top:30px;}
+.why .node{flex:1;min-width:0;background:#F4F6F8;border-radius:16px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}
+.why .nic{width:72px;height:72px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;}
+.why .node p{font-size:23px;line-height:1.25;font-weight:700;color:#23293A;}
+.why .join{flex:none;align-self:center;font-family:'League Spartan',Arial,sans-serif;font-weight:800;font-size:54px;color:#D2762B;}
+.why-k{margin-top:26px;font-size:20px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#E8955A;}
+/* steps as a flow: the numbered cards joined by a line */
+.cards.flow{position:relative;}
+.cards.flow .card{position:relative;}
+.cards.flow .card + .card::before{content:"";position:absolute;left:60px;top:-17px;width:6px;height:18px;background:#D2762B;}
 """
 
 # the stripe and the wedge beside it, as on the Lien Negotiator slides (navy right of the stripe)
@@ -123,10 +135,42 @@ def items_html(items, numbered=False, start=1):
             used.add(name)
             chip = f'<span class="chip">{svg(name, 44)}</span>'
         out.append(f'<div class="card">{chip}<p class="txt">{E(b)}</p></div>')
-    return '<div class="cards">' + "".join(out) + "</div>"
+    return f'<div class="cards{" flow" if numbered else ""}">' + "".join(out) + "</div>"
+
+
+def why_html(topic):
+    joiner, nodes = DIAGRAMS[topic]
+    parts = []
+    for i, (ic, label) in enumerate(nodes):
+        if i:
+            parts.append(f'<span class="join">{E(joiner)}</span>')
+        parts.append(f'<div class="node"><span class="nic">{svg(ic, 40)}</span><p>{E(label)}</p></div>')
+    return '<p class="why-k">How it works</p><div class="why">' + "".join(parts) + "</div>"
+
+
+def has_room(s):
+    """A diagram fits under short content: a paragraph of up to ~45 words, or up to two short points."""
+    if any(s.get(k) for k in ("table", "letter", "image", "example")) or s.get("cols") == 2:
+        return False
+    w = len(str(s.get("lead", "")).split()) + sum(len(b.split()) for b in s.get("bullets") or [])
+    n = len(s.get("bullets") or [])
+    return w <= 45 and n <= 2 and len(s["title"].split()) <= 7
+
+
+SHOWN = set()
 
 
 def body(s):
+    topic = topic_of(s.get("kicker"), s["title"])
+    key = (topic, (s.get("kicker") or "").split(" ·")[0])
+    if topic in DIAGRAMS and has_room(s) and key not in SHOWN:
+        SHOWN.add(key)
+        inner = ""
+        if s.get("lead"):
+            inner += f'<p class="lead">{E(s["lead"])}</p>'
+        if s.get("bullets"):
+            inner += items_html(s["bullets"], s.get("numbered"), int(s.get("start") or 1))
+        return inner + why_html(topic)
     out = []
     only_lead = s.get("lead") and len(s["lead"].split()) <= 50 and not any(s.get(k) for k in ("bullets", "example", "table", "letter", "image"))
     if only_lead:
@@ -181,13 +225,16 @@ def page(s, deck, logo, panel="panel.jpg"):
 def build(path):
     deck = json.loads(path.read_text(encoding="utf-8"))
     logo = deck.get("logo", "https://closingspecialisttraining.legalsupporthelp.workers.dev/js/lsh-logo-dark.png")
+    SHOWN.clear()
     pages, sec, last = [], 0, None
     for s in deck["slides"]:
         k = s.get("kicker") or ""
         if s.get("type") == "section" or (k and k.split(" ·")[0] != last):
             sec += 1
             last = k.split(" ·")[0]
-        pages.append(page(s, deck, logo, PANELS[sec % len(PANELS)]))
+        t = topic_of(s.get("kicker"), s["title"], deck["title"])
+        pic = f"topic-{t}.jpg" if t and (SRC / "brand" / f"topic-{t}.jpg").exists() else PANELS[sec % len(PANELS)]
+        pages.append(page(s, deck, logo, pic))
     pages = "\n".join(pages)
     doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{E(deck["title"])}</title>'
            f"<style>{CSS}</style></head><body>\n{pages}\n</body></html>\n")

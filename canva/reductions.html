@@ -57,6 +57,17 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
 .callout .lead{flex:1;}
 .ex b{display:flex;align-items:center;gap:12px;}
 .sec-ic{margin-top:46px;width:180px;height:180px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(210,118,43,.22);}
+/* the rationale diagram: nodes joined by arrows */
+.why{display:flex;align-items:stretch;gap:12px;margin-top:30px;}
+.why .node{flex:1;min-width:0;background:#F4F6F8;border-radius:16px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}
+.why .nic{width:72px;height:72px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;}
+.why .node p{font-size:23px;line-height:1.25;font-weight:700;color:#23293A;}
+.why .join{flex:none;align-self:center;font-family:'League Spartan',Arial,sans-serif;font-weight:800;font-size:54px;color:#D2762B;}
+.why-k{margin-top:26px;font-size:20px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#E8955A;}
+/* steps as a flow: the numbered cards joined by a line */
+.cards.flow{position:relative;}
+.cards.flow .card{position:relative;}
+.cards.flow .card + .card::before{content:"";position:absolute;left:60px;top:-17px;width:6px;height:18px;background:#D2762B;}
 </style></head><body>
 <section class="cover" data-document-role="page" data-label="Reductions" data-speaker-notes="Today is about reductions: how lien negotiation fits after settlement, what subrogation and reductions are, the eight steps from identifying third-party payors to close-out, and how to request medical bill reductions."><img class="bg" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/cover.jpg" alt=""><div class="wrap"><p class="kicker">Closing Specialist Training · Day 3</p><h1 class="title">Reductions</h1><p class="lead">Lien Negotiation, Settlement &amp; Medical Bill Reductions</p><div class="sec-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
@@ -77,7 +88,21 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
   <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
   <path d="M12 17v1m0 -8v1" />
-</svg></span><p class="txt">The goal is to reduce lien amounts legally and ethically, maximizing the client&#x27;s Net Recovery.</p></div></div></div></div></section>
+</svg></span><p class="txt">The goal is to reduce lien amounts legally and ethically, maximizing the client&#x27;s Net Recovery.</p></div></div><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M15 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2z" />
+  <path d="M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2" />
+</svg></span><p>Gather the bills, records and hardship</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
+  <path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" />
+  <path d="M12.5 15.5l2 2" />
+  <path d="M15 13l2 2" />
+</svg></span><p>Ask, with a reason and the math</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 17c3.333 -3.333 5 -6 5 -8c0 -3 -1 -3 -2 -3s-2.032 1.085 -2 3c.034 2.048 1.658 4.877 2.5 6c1.5 2 2.5 2.5 3.5 1l2 -3c.333 2.667 1.333 4 3 4c.53 0 2.639 -2 3 -2c.517 0 1.517 .667 3 2" />
+</svg></span><p>Get the agreed amount in writing</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Settlement" data-speaker-notes="Let&#x27;s make sure we all mean the same thing by settlement. A settlement is a voluntary agreement between two parties that ends a dispute and results in the dismissal of any litigation. It is beneficial because it speeds up the process and avoids ongoing legal fees. Parties tend to settle before trial because a favorable jury outcome is never guaranteed. For you, the practical point is that a settlement fixes the gross amount. From that moment, every lien and bill is paid out of a known, limited number. A common mistake is talking about reductions before the settlement figure is final. Ask the group: why does a fixed settlement amount give us leverage in a reduction request?"><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
@@ -112,11 +137,20 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M21 7h-8l-3.495 5" />
   <path d="M18 10l3 -3l-3 -3" />
   <path d="M18 20l3 -3l-3 -3" />
-</svg></span><div class="htext"><p class="kicker">Subrogation and Reduction</p><h2 class="title">What Is Subrogation? (1 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></span><div class="htext"><p class="kicker">Subrogation and Reduction</p><h2 class="title">What Is Subrogation? (1 of 2)</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Subrogation is the legal right of an insurance company (or other third-party payer) to seek reimbursement from the settlement or award you receive, for benefits they already paid on your behalf.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
-  <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" />
-  <path d="M15 19l2 2l4 -4" />
-</svg></span><p class="lead">Subrogation is the legal right of an insurance company (or other third-party payer) to seek reimbursement from the settlement or award you receive, for benefits they already paid on your behalf.</p></div></div></div></section>
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2" />
+</svg></span><p>The bill or lien as asserted</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
+  <path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" />
+  <path d="M12.5 15.5l2 2" />
+  <path d="M15 13l2 2" />
+</svg></span><p>A reduction is negotiated, with reasons and the math</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg></span><p>The client keeps more of the settlement</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="What Is Subrogation? (2 of 2)" data-speaker-notes="Subrogation is the legal right of an insurance company or other third-party payer to seek reimbursement from the settlement for benefits it already paid on the client&#x27;s behalf. The slide&#x27;s example is simple. A PIP insurer pays six thousand dollars in medical bills, and the client later settles for thirty thousand. The PIP insurer may demand repayment of that six thousand, in full or in part, depending on state law and the policy terms. Notice that phrase. Whether and how much they can recover is not automatic, and it is the attorney&#x27;s call, not ours. A common mistake is assuming that because insurance paid the bill, the bill is gone. Check question: who in our example has the subrogation right?"><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M21 17h-8l-3.5 -5h-6.5" />
@@ -242,7 +276,20 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M9 21v-4a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v4" />
   <path d="M10 9l4 0" />
   <path d="M12 7l0 4" />
-</svg></span><p class="txt">If a Client is under a Letter of Protection and has Hospital Liens, Health Insurance Liens, or Medical Payment Liens, the Law Firm will resolve these debts using the client&#x27;s Settlement Amount.</p></div></div></div></div></section>
+</svg></span><p class="txt">If a Client is under a Letter of Protection and has Hospital Liens, Health Insurance Liens, or Medical Payment Liens, the Law Firm will resolve these debts using the client&#x27;s Settlement Amount.</p></div></div><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2" />
+</svg></span><p>The bill or lien as asserted</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
+  <path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" />
+  <path d="M12.5 15.5l2 2" />
+  <path d="M15 13l2 2" />
+</svg></span><p>A reduction is negotiated, with reasons and the math</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg></span><p>The client keeps more of the settlement</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Medical Bill Reductions (2 of 3)" data-speaker-notes="Now we move to medical bill reductions. If a client is under a letter of protection and has hospital liens, health insurance liens, or medical payment liens, the firm resolves those debts using the client&#x27;s settlement amount. The goal is to negotiate lower bills and increase the client&#x27;s net settlement. The slide also makes an important point. Even if the client&#x27;s medical bills are lien-free, it is still wise for the attorney to negotiate them lower and pay them from the settlement. A common mistake is skipping the reduction request on an unsecured bill because there is no formal lien. The client still owes it, so lowering it still helps them. Ask the group: why help with a bill that has no lien attached?"><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-office.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M9 15l6 -6" />
@@ -308,21 +355,21 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <circle cx="9.5" cy="9.5" r=".5" fill="currentColor" />
   <circle cx="14.5" cy="14.5" r=".5" fill="currentColor" />
   <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-</svg></span><div class="htext"><p class="kicker">Medical Bill Reductions</p><h2 class="title">How to Request for a Reduction (1 of 3)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">1</span><p class="txt">Identify the Final Bill / Lien. When dealing with Medical Bills, compare the final amount to the standard pricing for that specific treatment (May vary by State). This will help us determine your maximum offer for reduction.</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Medical Bill Reductions</p><h2 class="title">How to Request for a Reduction (1 of 3)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">1</span><p class="txt">Identify the Final Bill / Lien. When dealing with Medical Bills, compare the final amount to the standard pricing for that specific treatment (May vary by State). This will help us determine your maximum offer for reduction.</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="How to Request for a Reduction (2 of 3)" data-speaker-notes="Here is the process for requesting a reduction. Identify the final bill or lien. Compare the final amount to standard pricing for that specific treatment, which may vary by state, to decide your maximum offer. Send the request, preferably by email or mail, and negotiate until the goal is met. The boxes explain why LOP prices run higher: delayed payment risk, higher default rates, expected attorney negotiation, and a built-in margin for reductions. LOP prices are not regulated and vary by provider and region, and insurers often challenge LOP bills as inflated. A common mistake is negotiating from a bill that is not final, then getting a new balance after you agreed. Ask the group: how do you confirm a bill is final?"><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-office.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M9 15l6 -6" />
   <circle cx="9.5" cy="9.5" r=".5" fill="currentColor" />
   <circle cx="14.5" cy="14.5" r=".5" fill="currentColor" />
   <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-</svg></span><div class="htext"><p class="kicker">Medical Bill Reductions</p><h2 class="title">How to Request for a Reduction (2 of 3)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">2</span><p class="txt">Send a request for Reduction preferably via Email or Snail Mail.</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Medical Bill Reductions</p><h2 class="title">How to Request for a Reduction (2 of 3)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">2</span><p class="txt">Send a request for Reduction preferably via Email or Snail Mail.</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="How to Request for a Reduction (3 of 3)" data-speaker-notes="Here is the process for requesting a reduction. Identify the final bill or lien. Compare the final amount to standard pricing for that specific treatment, which may vary by state, to decide your maximum offer. Send the request, preferably by email or mail, and negotiate until the goal is met. The boxes explain why LOP prices run higher: delayed payment risk, higher default rates, expected attorney negotiation, and a built-in margin for reductions. LOP prices are not regulated and vary by provider and region, and insurers often challenge LOP bills as inflated. A common mistake is negotiating from a bill that is not final, then getting a new balance after you agreed. Ask the group: how do you confirm a bill is final?"><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-office.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M9 15l6 -6" />
   <circle cx="9.5" cy="9.5" r=".5" fill="currentColor" />
   <circle cx="14.5" cy="14.5" r=".5" fill="currentColor" />
   <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-</svg></span><div class="htext"><p class="kicker">Medical Bill Reductions</p><h2 class="title">How to Request for a Reduction (3 of 3)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">3</span><p class="txt">Negotiate accordingly until goal is met.</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Medical Bill Reductions</p><h2 class="title">How to Request for a Reduction (3 of 3)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">3</span><p class="txt">Negotiate accordingly until goal is met.</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Why LOP Prices Are Higher (1 of 2)" data-speaker-notes="Before you negotiate an LOP bill, know why it&#x27;s higher than cash pricing: the provider waits to be paid, takes on default risk, expects attorney negotiation, and often builds in a margin for the reduction it expects to give."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-office.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M9 15l6 -6" />

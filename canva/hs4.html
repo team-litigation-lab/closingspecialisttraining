@@ -57,6 +57,17 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
 .callout .lead{flex:1;}
 .ex b{display:flex;align-items:center;gap:12px;}
 .sec-ic{margin-top:46px;width:180px;height:180px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(210,118,43,.22);}
+/* the rationale diagram: nodes joined by arrows */
+.why{display:flex;align-items:stretch;gap:12px;margin-top:30px;}
+.why .node{flex:1;min-width:0;background:#F4F6F8;border-radius:16px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}
+.why .nic{width:72px;height:72px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;}
+.why .node p{font-size:23px;line-height:1.25;font-weight:700;color:#23293A;}
+.why .join{flex:none;align-self:center;font-family:'League Spartan',Arial,sans-serif;font-weight:800;font-size:54px;color:#D2762B;}
+.why-k{margin-top:26px;font-size:20px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#E8955A;}
+/* steps as a flow: the numbered cards joined by a line */
+.cards.flow{position:relative;}
+.cards.flow .card{position:relative;}
+.cards.flow .card + .card::before{content:"";position:absolute;left:60px;top:-17px;width:6px;height:18px;background:#D2762B;}
 </style></head><body>
 <section class="cover" data-document-role="page" data-label="Health Insurance Subrogation Training" data-speaker-notes="Welcome to Day 4 of health insurance subrogation training. Today we cover three topics that come up on almost every injury file: the collateral source rule, Medicare, and Medicaid. As a Closing Specialist you will not argue these rules in court, but you will live with their consequences when you request liens, read conditional payment letters and get a case ready to disburse. Keep your questions coming as we go."><img class="bg" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/cover.jpg" alt=""><div class="wrap"><p class="kicker">Day 4</p><h1 class="title">Health Insurance Subrogation Training</h1><p class="lead">Day 4</p><div class="sec-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
@@ -182,12 +193,22 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
   <path d="M16 19h6" />
   <path d="M19 16v6" />
-</svg></span><div class="htext"><p class="kicker">Medicare</p><h2 class="title">Exemption</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+</svg></span><div class="htext"><p class="kicker">Medicare</p><h2 class="title">Exemption</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Medicare clients are exempted as Subrogation should be initiated whether or not they received treatment under Medicare.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
-  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
-  <path d="M16 19h6" />
-  <path d="M19 16v6" />
-</svg></span><p class="lead">Medicare clients are exempted as Subrogation should be initiated whether or not they received treatment under Medicare.</p></div></div></div></section>
+  <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" />
+  <path d="M15 7a2 2 0 0 1 2 2" />
+  <path d="M15 3a6 6 0 0 1 6 6" />
+</svg></span><p>Report the claim to the BCRC</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M9 9l1 0" />
+  <path d="M9 13l6 0" />
+  <path d="M9 17l6 0" />
+</svg></span><p>Review the Conditional Payment Letter</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2" />
+</svg></span><p>Pay the final demand; get it closed</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Medicare and Conditional Payment Letter (1 of 5)" data-speaker-notes="Start the Medicare process early in every case with a Medicare client, even if Medicare was not used for treatment. The reason is the conditional payment letter. You will need it for the settlement release, and if you only ask for it at the end, the file sits waiting on Medicare. Early requests prevent delays for the client. Ask the group: when in the life of a file should the Medicare request go out?"><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-office.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
@@ -626,7 +647,22 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   
   <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
   <path d="M3 13h2l2 3l2 -6l1 3h3" />
-</svg></span><p class="txt">Patients without health insurance can apply for Medicaid at the hospital, provided they meet the income criteria.</p></div></div></div></div></section>
+</svg></span><p class="txt">Patients without health insurance can apply for Medicaid at the hospital, provided they meet the income criteria.</p></div></div><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" />
+  <path d="M15 7a2 2 0 0 1 2 2" />
+  <path d="M15 3a6 6 0 0 1 6 6" />
+</svg></span><p>Report the claim to the BCRC</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M9 9l1 0" />
+  <path d="M9 13l6 0" />
+  <path d="M9 17l6 0" />
+</svg></span><p>Review the Conditional Payment Letter</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2" />
+</svg></span><p>Pay the final demand; get it closed</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Medicaid (3 of 4)" data-speaker-notes="Medicaid is a safety net. It provides healthcare to millions of low-income individuals, children, pregnant women, the elderly and people with disabilities, with comprehensive coverage and minimal out-of-pocket costs. But availability and benefits vary a lot from state to state, especially in states that have not expanded Medicaid under the Affordable Care Act. Always confirm which state&#x27;s program the client is in."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-office.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
@@ -685,17 +721,17 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   
   <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
   <path d="M3 13h2l2 3l2 -6l1 3h3" />
-</svg></span><div class="htext"><p class="kicker">Medicaid</p><h2 class="title">Example Process in Some States (1 of 3)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">1</span><p class="txt">Report the Third-Party Liability Claim to the state Medicaid Recovery Unit.</p></div><div class="card"><span class="chip">2</span><p class="txt">Receive Notice of Medicaid Lien: The Medicaid office will place a lien on the case.</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Medicaid</p><h2 class="title">Example Process in Some States (1 of 3)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">1</span><p class="txt">Report the Third-Party Liability Claim to the state Medicaid Recovery Unit.</p></div><div class="card"><span class="chip">2</span><p class="txt">Receive Notice of Medicaid Lien: The Medicaid office will place a lien on the case.</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Example Process in Some States (2 of 3)" data-speaker-notes="Here is an example process from some states. Report the claim to the state Medicaid recovery unit. Receive the notice of lien. Once the case settles, get the final lien amount to negotiate or pay. Submit settlement details, including attorney fees, case expenses and the total recovery. After paying, obtain a lien release. Ask the group: which step do people most often skip at the very end?"><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-office.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
   <path d="M3 13h2l2 3l2 -6l1 3h3" />
-</svg></span><div class="htext"><p class="kicker">Medicaid</p><h2 class="title">Example Process in Some States (2 of 3)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">3</span><p class="txt">Negotiate or Pay the Lien: Once the case is settled, Medicaid will provide a final lien amount that needs to be paid.</p></div><div class="card"><span class="chip">4</span><p class="txt">Submit Settlement Details: Provide Medicaid with the final settlement details, including a breakdown of attorney fees, case expenses, and the total recovery amount.</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Medicaid</p><h2 class="title">Example Process in Some States (2 of 3)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">3</span><p class="txt">Negotiate or Pay the Lien: Once the case is settled, Medicaid will provide a final lien amount that needs to be paid.</p></div><div class="card"><span class="chip">4</span><p class="txt">Submit Settlement Details: Provide Medicaid with the final settlement details, including a breakdown of attorney fees, case expenses, and the total recovery amount.</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Example Process in Some States (3 of 3)" data-speaker-notes="Here is an example process from some states. Report the claim to the state Medicaid recovery unit. Receive the notice of lien. Once the case settles, get the final lien amount to negotiate or pay. Submit settlement details, including attorney fees, case expenses and the total recovery. After paying, obtain a lien release. Ask the group: which step do people most often skip at the very end?"><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-office.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
   <path d="M3 13h2l2 3l2 -6l1 3h3" />
-</svg></span><div class="htext"><p class="kicker">Medicaid</p><h2 class="title">Example Process in Some States (3 of 3)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip">5</span><p class="txt">Lien Satisfaction: After paying Medicaid’s lien, obtain a lien release to finalize the process.</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Medicaid</p><h2 class="title">Example Process in Some States (3 of 3)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">5</span><p class="txt">Lien Satisfaction: After paying Medicaid’s lien, obtain a lien release to finalize the process.</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="TIPS on settling a Medicaid Lien (1 of 5)" data-speaker-notes="Some practical tips. Who you contact depends on whether the plan is direct Medicaid or managed through an MCO, a managed care organization, like Anthem or Silver Summit. To find the right number, search online for Nevada Medicaid contacts. And unlike some states with a statutory reduction formula, Nevada has no such provision for Medicaid lien reductions, so reductions are negotiated."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-office.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
@@ -780,7 +816,22 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
   <path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" />
   <path d="M12 12l0 .01" />
   <path d="M3 13a20 20 0 0 0 18 0" />
-</svg></span><p class="txt">Medicaid often recovers payments if there is a personal injury settlement, workers&#x27; compensation, or other third-party liability.</p></div></div></div></div></section>
+</svg></span><p class="txt">Medicaid often recovers payments if there is a personal injury settlement, workers&#x27; compensation, or other third-party liability.</p></div></div><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" />
+  <path d="M15 7a2 2 0 0 1 2 2" />
+  <path d="M15 3a6 6 0 0 1 6 6" />
+</svg></span><p>Report the claim to the BCRC</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M9 9l1 0" />
+  <path d="M9 13l6 0" />
+  <path d="M9 17l6 0" />
+</svg></span><p>Review the Conditional Payment Letter</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2" />
+</svg></span><p>Pay the final demand; get it closed</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Medicaid vs Medicare (4 of 5)" data-speaker-notes="Medicare&#x27;s subrogation rights come through the Medicare Secondary Payer program. It can recover from third-party insurers when it paid for treatment that another party should cover. Medicare liens must be settled when beneficiaries receive settlements for injuries where Medicare covered treatment. Remember the treble damages risk from earlier: this lien must be resolved before disbursement."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/panel-scales.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
