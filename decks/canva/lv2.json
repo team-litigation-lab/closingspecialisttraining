@@ -54,7 +54,7 @@
   {
    "kicker": "Lien Balance Verification Request",
    "title": "Process Flow",
-   "lead": "This essential step guarantees protection for both the firm and the client from medical expenses that surpass the established limits, which could result in increased losses or liability during the claim’s settlement process.",
+   "lead": "This Essential Step guarantees Protection for both the Firm and the Client from Medical Expenses that surpass the Established Limits, which could result in Increased Losses or Liability during the Claim’s Settlement Process.",
    "type": "content",
    "src": [
     "lv2",
@@ -66,9 +66,9 @@
    "kicker": "Process Flow",
    "title": "Step 1: Gather Relevant Information",
    "bullets": [
-    "Client Details: Full name, claim number, date of birth, and case number.",
-    "Lienholder Information: Name of the lienholder (e.g., attorney, health insurance provider, medical provider, or hospital).",
-    "Service Details: The dates of service or treatment, and the total amount claimed to be owed."
+    "Client Details: Full Name, Claim Number, Date of Birth, and Case Number.",
+    "Lienholder Information: Name of the Lienholder (e.g., Attorney, Health Insurance Provider, Medical Provider, or Hospital).",
+    "Service Details: The Dates of Service or Treatment, and the Total Amount claimed to be owed."
    ],
    "type": "content",
    "src": [
@@ -80,7 +80,7 @@
   {
    "kicker": "Process Flow",
    "title": "Step 2: Draft the Lien Balance Verification Request",
-   "lead": "The request should be formal, concise, and provide the essential information needed by the lienholder to process the verification.",
+   "lead": "The Request should be formal, Concise, and provide the Essential Information needed by the Lienholder to process the Verification.",
    "type": "content",
    "src": [
     "lv2",
@@ -92,9 +92,9 @@
    "kicker": "Step 2: Draft the Lien Balance Verification Request",
    "title": "Process Flow (1 of 2)",
    "bullets": [
-    "Prepare the request form for clients’ balances.",
-    "Fill out necessary fields (e.g., DOS, Account No., Fax No., Email, Phone) before sending.",
-    "Send a confirmation email based on prior correspondence with providers."
+    "Prepare the Request Form for Clients’ Balances.",
+    "Fill out Necessary Fields (e.g., DOS, Account No., Fax No., Email, Phone) before sending.",
+    "Send a Confirmation Email based on Prior Correspondence with Providers."
    ],
    "type": "content",
    "src": [
@@ -106,7 +106,7 @@
   {
    "kicker": "Lien Balance Verification Request",
    "title": "Process Flow (2 of 2)",
-   "lead": "When contacting collections agencies regarding liens that have been sent to them, be sure to inquire about the clients' balances. Additionally, request an email or fax confirmation that clearly displays the clients' balances.",
+   "lead": "When contacting Collections Agencies regarding Liens that have been sent to them, be sure to inquire about the Clients' Balances. Additionally, request an Email or Fax Confirmation that clearly displays the Clients' Balances.",
    "type": "content",
    "src": [
     "lv2",
@@ -128,7 +128,7 @@
   {
    "kicker": "Process Flow",
    "title": "Step 3: Send the Lien Balance Verification Request",
-   "lead": "Send the request via certified mail, email, or fax (depending on the entity’s preference ) ensuring you have a record of the request for tracking and follow-up.",
+   "lead": "Send the Request via Certified Mail, Email, or Fax (depending on the Entity’s Preference ) ensuring you have a Record of the Request for tracking and Follow-up.",
    "type": "content",
    "src": [
     "lv2",
@@ -139,7 +139,7 @@
   {
    "kicker": "Process Flow",
    "title": "Step 4: Review the Lienholder’s Response",
-   "lead": "Once you receive the response, review the balance details and ensure all charges are accurate and consistent with what has been documented in your records.",
+   "lead": "Once you receive the Response, review the Balance Details and ensure all Charges are accurate and consistent with what has been documented in your Records.",
    "type": "content",
    "src": [
     "lv2",
@@ -150,7 +150,7 @@
   {
    "kicker": "Step 4: Review the Lienholder’s Response",
    "title": "Process Flow (1 of 2)",
-   "lead": "If you received a verified information via phone, proceed to sending a confirmation letter or email for documentation purposes.",
+   "lead": "If you received a Verified Information via Phone, proceed to sending a Confirmation Letter or Email for Documentation Purposes.",
    "type": "content",
    "src": [
     "lv2",
@@ -172,7 +172,7 @@
   {
    "kicker": "Process Flow",
    "title": "Step 5: Negotiate if Necessary",
-   "lead": "If discrepancies are found or if the lien amount is higher than expected, engage in negotiations with the lienholder to resolve any issues or disputes.",
+   "lead": "If Discrepancies are found or if the Lien Amount is higher than expected, engage in Negotiations with the Lienholder to resolve any Issues or Disputes.",
    "type": "content",
    "src": [
     "lv2",
@@ -193,7 +193,7 @@
   {
    "kicker": "Process Flow",
    "title": "Step 1",
-   "lead": "Access your CMS and navigate to the Meds Tab to locate the provider to whom you will be sending the request to.",
+   "lead": "Access your CMS and navigate to the Meds Tab to locate the Provider to whom you will be sending the Request to.",
    "type": "content",
    "src": [
     "lv2",
@@ -216,7 +216,7 @@
   {
    "kicker": "CMS Navigation and Best Practices",
    "title": "The Process (1 of 2)",
-   "lead": "Extract the contact information of the facility we are verifying with.",
+   "lead": "Extract the Contact Information of the Facility we are verifying with.",
    "bullets": [
     "Reference: LITIFY"
    ],
@@ -231,7 +231,7 @@
   {
    "kicker": "CMS Navigation and Best Practices",
    "title": "The Process (2 of 2)",
-   "lead": "After each call, summarize the conversation and outcomes in the case notes within your CMS.",
+   "lead": "After each Call, summarize the Conversation and Outcomes in the Case notes within your CMS.",
    "bullets": [
     "Reference: LITIFY"
    ],
@@ -246,9 +246,9 @@
   {
    "kicker": "Process Flow",
    "title": "Step 2",
-   "lead": "Navigate to the Medical LOR & Lien Balance Verification section within the Meds Tab.",
+   "lead": "Navigate to the Medical LOR & Lien Balance Verification Section within the Meds Tab.",
    "bullets": [
-    "Then, proceed to the Lien BV for Provider and Lien Holder, and select the “Lien BV v2 – Provider and Lien Holder (date)” template."
+    "Then, proceed to the Lien BV for Provider and Lien Holder, and select the “Lien BV v2 – Provider and Lien Holder (Date)” Template."
    ],
    "type": "content",
    "src": [
@@ -260,7 +260,7 @@
   {
    "kicker": "Step 2",
    "title": "Process Flow",
-   "lead": "***Illustrated using Filevine, May vary depending on the firm’s CMS",
+   "lead": "***Illustrated using Filevine, May vary depending on the Firm’s CMS",
    "image": "/decks/canva/img/lv2/p21.png",
    "type": "content",
    "src": [
@@ -272,7 +272,7 @@
   {
    "kicker": "Process Flow",
    "title": "Step 3",
-   "lead": "To download the file, use the dropdown arrow to the right or open the file and click the download button in the upper right corner of the pop-up page.",
+   "lead": "To download the File, use the Dropdown Arrow to the Right or open the File and click the Download Button in the Upper Right Corner of the Pop-up Page.",
    "type": "content",
    "src": [
     "lv2",
@@ -283,9 +283,9 @@
   {
    "kicker": "Step 3",
    "title": "Process Flow",
-   "lead": "Hit the download key to start the DL process",
+   "lead": "Hit the Download Key to start the DL Process",
    "bullets": [
-    "***Illustrated using Filevine, May vary depending on the firm’s CMS"
+    "***Illustrated using Filevine, May vary depending on the Firm’s CMS"
    ],
    "image": "/decks/canva/img/lv2/p23.png",
    "type": "content",
@@ -298,7 +298,7 @@
   {
    "kicker": "Process Flow",
    "title": "Step 4",
-   "lead": "Launch the file in MS Word and update the highlighted fields with the accurate information.",
+   "lead": "Launch the File in MS Word and update the Highlighted Fields with the Accurate Information.",
    "type": "content",
    "src": [
     "lv2",
@@ -309,7 +309,7 @@
   {
    "kicker": "Step 4",
    "title": "Process Flow (1 of 2)",
-   "lead": "Ensure that your request is clear, professional, and contains all necessary information for the lienholder to process your verification request efficiently.",
+   "lead": "Ensure that your Request is clear, professional, and contains all Necessary Information for the Lienholder to process your Verification Request efficiently.",
    "type": "content",
    "src": [
     "lv2",
@@ -331,7 +331,7 @@
   {
    "kicker": "Process Flow",
    "title": "Step 5",
-   "lead": "Send the letter to the appropriate entity.",
+   "lead": "Send the Letter to the Appropriate Entity.",
    "type": "content",
    "src": [
     "lv2",
@@ -364,7 +364,7 @@
   {
    "kicker": "Sample ROI Form",
    "title": "Process Flow",
-   "lead": "Ensure that the request is duly signed in compliance with the HIPAA.",
+   "lead": "Ensure that the Request is duly signed in Compliance with the HIPAA.",
    "image": "/decks/canva/img/lv2/p30.png",
    "type": "content",
    "src": [
@@ -376,7 +376,7 @@
   {
    "kicker": "Process Flow",
    "title": "Step 6",
-   "lead": "Save the letter in your CMS or Drive, adhering to your firm's established protocols.",
+   "lead": "Save the Letter in your CMS or Drive, adhering to your Firm's Established Protocols.",
    "type": "content",
    "src": [
     "lv2",
@@ -387,7 +387,7 @@
   {
    "kicker": "Step 6",
    "title": "Process Flow (1 of 2)",
-   "lead": "Click the Processing Documents Tab and Upload the document.",
+   "lead": "Click the Processing Documents Tab and Upload the Document.",
    "image": "/decks/canva/img/lv2/p32.png",
    "type": "content",
    "src": [
@@ -399,7 +399,7 @@
   {
    "kicker": "Step 6",
    "title": "Process Flow (2 of 2)",
-   "lead": "Take a look at all the highlighted parts. This will allow you to update your data accordingly.",
+   "lead": "Take a Look at all the Highlighted Parts. This will allow you to update your Data accordingly.",
    "image": "/decks/canva/img/lv2/p33.png",
    "type": "content",
    "src": [
@@ -411,7 +411,7 @@
   {
    "kicker": "Process Flow",
    "title": "Step 7",
-   "lead": "Document all actions taken as well as the pertinent information acquired.",
+   "lead": "Document all Actions taken as well as the Pertinent Information acquired.",
    "type": "content",
    "src": [
     "lv2",
@@ -422,9 +422,9 @@
   {
    "kicker": "Step 7",
    "title": "Process Flow (1 of 2)",
-   "lead": "Record all relevant details about the lien, including the amount, lienholder, and any associated documentation and requests made for the client.",
+   "lead": "Record all Relevant Details about the Lien, including the Amount, Lienholder, and any Associated Documentation and Requests made for the Client.",
    "bullets": [
-    "***Illustrated using Filevine, May vary depending on the firm’s CMS"
+    "***Illustrated using Filevine, May vary depending on the Firm’s CMS"
    ],
    "image": "/decks/canva/img/lv2/p35.png",
    "type": "content",
@@ -437,9 +437,9 @@
   {
    "kicker": "Step 7",
    "title": "Process Flow (2 of 2)",
-   "lead": "Ensure all case documents, including lien verifications and payments, are complete and accurate.",
+   "lead": "Ensure all Case Documents, including Lien Verifications and Payments, are complete and accurate.",
    "bullets": [
-    "***Illustrated using Filevine, May vary depending on the firm’s CMS"
+    "***Illustrated using Filevine, May vary depending on the Firm’s CMS"
    ],
    "image": "/decks/canva/img/lv2/p36.png",
    "type": "content",
@@ -462,7 +462,7 @@
   {
    "kicker": "Process Flow",
    "title": "Final Lien Ledger",
-   "lead": "A Final Lien Ledger is a detailed document that summarizes all transactions related to the lien, including charges, credits, payments, and adjustments. This ledger is typically used to ensure that all financial aspects of the lien have been accounted for accurately before closing out the lien with a final payment.",
+   "lead": "A Final Lien Ledger is a Detailed Document that summarizes all Transactions related to the Lien, including Charges, Credits, Payments, and Adjustments. This Ledger is typically used to ensure that all Financial Aspects of the Lien have been accounted for accurately before closing out the Lien with a Final Payment.",
    "type": "content",
    "src": [
     "lv2",
@@ -479,7 +479,7 @@
     39
    ],
    "notes": "When the ledger arrives, verify it before you save it. Check the name of the client, the name of the medical provider, the last day of treatment, the final lien balance amount, and the date it was signed. A ledger with the wrong client name or the wrong provider should never be filed as final.",
-   "lead": "Once received, Verify the accuracy of the document and save accordingly:",
+   "lead": "Once received, Verify the Accuracy of the Document and save accordingly:",
    "bullets": [
     "Name of the Client",
     "Name of the Medical Provider",
@@ -510,8 +510,8 @@
    ],
    "notes": "Here are the key points a Final Lien Ledger should show. Outstanding charges, meaning the original charges that built the balance. Payments made to the lienholder, with dates and amounts. Adjustments, such as negotiated discounts, documented clearly. And once the lien is fully paid, the balance should show zero dollars, meaning the lien has been satisfied.",
    "bullets": [
-    "Outstanding Charges: Detail any original charges that contributed to the lien balance.",
-    "Payments: Include all payments made to the lienholder, specifying dates and amounts."
+    "Outstanding Charges: Detail any Original Charges that contributed to the Lien Balance.",
+    "Payments: Include all Payments made to the Lienholder, Specifying Dates and Amounts."
    ]
   },
   {
@@ -524,14 +524,14 @@
    ],
    "notes": "Here are the key points a Final Lien Ledger should show. Outstanding charges, meaning the original charges that built the balance. Payments made to the lienholder, with dates and amounts. Adjustments, such as negotiated discounts, documented clearly. And once the lien is fully paid, the balance should show zero dollars, meaning the lien has been satisfied.",
    "bullets": [
-    "Adjustments: If any reductions or adjustments were applied to the lien (e.g., negotiated discounts), those should be documented.",
-    "Final Payment: Once the lien has been fully paid, the balance should reflect $0, signifying that the lien has been satisfied."
+    "Adjustments: If any Reductions or Adjustments were applied to the Lien (e.g., Negotiated Discounts), those should be documented.",
+    "Final Payment: Once the Lien has been fully paid, the Balance should reflect $0, signifying that the Lien has been satisfied."
    ]
   },
   {
    "kicker": "Final Lien Ledger",
    "title": "Process Flow",
-   "lead": "Ensure that the Final Lien Ledger is free of discrepancies, as it will serve as the partial reference for fully resolving the case. It is essential that all parties involved are fully informed of the final balance to maintain transparency.",
+   "lead": "Ensure that the Final Lien Ledger is free of Discrepancies, as it will serve as the Partial Reference for fully resolving the Case. It is essential that all Parties involved are fully informed of the Final Balance to maintain Transparency.",
    "type": "content",
    "src": [
     "lv2",
@@ -553,8 +553,8 @@
    "kicker": "Process Flow",
    "title": "Tracking",
    "bullets": [
-    "Ensure your CRM or tracking system is updated with each client's balance as per their respective provider.",
-    "Store all confirmation documents and files from providers—whether received via email, fax, or portal—within your CRM."
+    "Ensure your CRM or Tracking System is updated with each Client's Balance as per their Respective Provider.",
+    "Store all Confirmation Documents and Files from Providers—whether received via Email, Fax, or Portal—within your CRM."
    ],
    "type": "content",
    "src": [
@@ -610,7 +610,7 @@
   {
    "kicker": "Tracking",
    "title": "Process Flow (5 of 8)",
-   "lead": "Update the Balance Verification Tracker to ensure that requests were sent for balance verification for all the clients. Make certain that the notes on the trackers are precise and accurate for more straightforward tracking in the future, especially if there are changes to the balances for each provider in relation to the client's case.",
+   "lead": "Update the Balance Verification Tracker to ensure that Requests were sent for Balance Verification for all the Clients. Make certain that the Notes on the Trackers are precise and accurate for more Straightforward Tracking in the Future, especially if there are Changes to the Balances for each Provider in Relation to the Client's Case.",
    "type": "content",
    "src": [
     "lv2",
@@ -621,7 +621,7 @@
   {
    "kicker": "Tracking",
    "title": "Process Flow (6 of 8)",
-   "lead": "It is strongly advised to maintain your own separate tracker as a backup, just in case.",
+   "lead": "It is strongly advised to maintain your Own Separate Tracker as a Backup, just in Case.",
    "type": "content",
    "src": [
     "lv2",

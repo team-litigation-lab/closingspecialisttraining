@@ -11,9 +11,9 @@ window.CS_DECKS = {
     "title": "Why ERISA Liens Are Different (1 of 2)",
     "section": "ERISA Liens",
     "text": [
-     "ERISA plans often have an absolute right to reimbursement",
-     "Federal law can override state lien reduction rules",
-     "Common state defenses may NOT apply: ❌ Made Whole Doctrine ❌ Common Fund Doctrine"
+     "ERISA Plans often have an Absolute Right to reimbursement",
+     "Federal Law can override State Lien Reduction Rules",
+     "Common State Defenses may NOT apply: ❌ Made Whole Doctrine ❌ Common Fund Doctrine"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 4",
     "handout": "/handouts/std-ln2.pdf",
@@ -25,8 +25,8 @@ window.CS_DECKS = {
     "title": "Why ERISA Liens Are Different (2 of 2)",
     "section": "ERISA Liens",
     "text": [
-     "Negotiation depends entirely on plan documents",
-     "Bottom Line: ERISA = Harder to reduce, higher risk if mishandled"
+     "Negotiation depends entirely on Plan Documents",
+     "Bottom Line: ERISA = Harder to reduce, Higher Risk if mishandled"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 4",
     "handout": "/handouts/std-ln2.pdf",
@@ -38,11 +38,11 @@ window.CS_DECKS = {
     "title": "Made Whole Doctrine",
     "section": "State Law Doctrines vs. ERISA",
     "text": [
-     "Rule: Health plan gets reimbursed only after client is made whole (all losses covered)",
-     "Note: Protects client first, but does not apply to ERISA liens",
-     "Medical bills = $6,000",
-     "Total losses = $10,000",
-     "Settlement = $8,000 → Plan may get reduced repayment"
+     "Rule: Health Plan gets reimbursed only after Client is made whole (all Losses covered)",
+     "Note: Protects Client first, but does not apply to ERISA Liens",
+     "Medical Bills = $6,000",
+     "Total Losses = $10,000",
+     "Settlement = $8,000 → Plan may get reduced Repayment"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 5",
     "handout": "/handouts/std-ln2.pdf",
@@ -57,7 +57,7 @@ window.CS_DECKS = {
      "Note: Logos like BCBS or UHC do not automatically mean non-ERISA.",
      "Plan Type | Who Pays | Governing Law | Lien Difficulty",
      "Self-Funded (ERISA) | Employer directly | Federal ERISA | Hardest",
-     "Fully Insured (Non-ERISA) | Insurance company | State law | Easier"
+     "Fully Insured (Non-ERISA) | Insurance Company | State Law | Easier"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 7",
     "handout": "/handouts/std-ln2.pdf",
@@ -69,10 +69,10 @@ window.CS_DECKS = {
     "title": "Simple ERISA Spotting Checklist (1 of 4)",
     "section": "Identifying and Confirming ERISA Liens",
     "text": [
-     "A health plan is most likely ERISA (self-funded) if you see any of the following:",
-     "✔ Employer’s name or logo on plan documents",
+     "A Health Plan is most likely ERISA (Self-funded) if you see any of the Following:",
+     "✔ Employer’s Name or Logo on Plan Documents",
      "✔ Employer listed as the Plan Sponsor",
-     "✔ Summary Plan Description (SPD) says “self-funded” or “ERISA plan”"
+     "✔ Summary Plan Description (SPD) says “Self-funded” or “ERISA Plan”"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 8",
     "handout": "/handouts/std-ln2.pdf",
@@ -84,8 +84,8 @@ window.CS_DECKS = {
     "title": "Simple ERISA Spotting Checklist (2 of 4)",
     "section": "Identifying and Confirming ERISA Liens",
     "text": [
-     "✔ Plan states it is NOT subject to state insurance laws",
-     "✔ Payments come from an employer benefit fund"
+     "✔ Plan States it is NOT subject to State Insurance Laws",
+     "✔ Payments come from an Employer Benefit Fund"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 8",
     "handout": "/handouts/std-ln2.pdf",
@@ -97,7 +97,7 @@ window.CS_DECKS = {
     "title": "Step 1: Identify the Source Document (1 of 2)",
     "section": "ERISA Verification Flowchart (Step-by-Step)",
     "text": [
-     "What document do you have?",
+     "What Document do you have?",
      "☐ EOB",
      "☐ Lien / Reimbursement Letter",
      "☐ Subrogation Notice"
@@ -126,8 +126,8 @@ window.CS_DECKS = {
     "section": "ERISA Verification",
     "text": [
      "TPA or ASO = usually ERISA",
-     "ASO ≠ non‑ERISA",
-     "Rawlings/Equian ≠ administrator"
+     "ASO ≠ Non‑ERISA",
+     "Rawlings/Equian ≠ Administrator"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 20",
     "handout": "/handouts/std-ln2.pdf",
@@ -152,11 +152,11 @@ window.CS_DECKS = {
     "title": "Common Pitfalls",
     "section": "ERISA Verification",
     "text": [
-     "❌ “Aetna means it’s insurance”",
+     "❌ “Aetna means it’s Insurance”",
      "✅ Aetna ASO = ERISA",
      "❌ “No ERISA mentioned, so not ERISA”",
-     "✅ ERISA can still apply — request documents",
-     "❌ “Recovery vendor controls the lien”",
+     "✅ ERISA can still apply — Request Documents",
+     "❌ “Recovery Vendor controls the Lien”",
      "✅ Rights come from the Plan Document"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 21",
@@ -187,9 +187,9 @@ window.CS_DECKS = {
     "text": [
      "Entity | ERISA TPA? | Typical Role",
      "BCBS (ASO) | ✅ Yes | ERISA Administrator",
-     "Optum | ❌ Usually No | PBM or Pharmacy Benefit Manager/services",
-     "Rawlings | ❌ No | Subrogation vendor",
-     "Equian | ❌ No | Recovery vendor"
+     "Optum | ❌ Usually No | PBM or Pharmacy Benefit Manager/Services",
+     "Rawlings | ❌ No | Subrogation Vendor",
+     "Equian | ❌ No | Recovery Vendor"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 30",
     "handout": "/handouts/std-ln2.pdf",
@@ -198,10 +198,10 @@ window.CS_DECKS = {
    {
     "n": 14,
     "img": "/decks/erisa-key/14.webp",
-    "title": "1. Reviewing plan language for ambiguity (1 of 2)",
+    "title": "1. Reviewing Plan Language for Ambiguity (1 of 2)",
     "section": "ERISA Negotiation Strategy (High-Level)",
     "text": [
-     "Even though ERISA liens are strong, reductions may be possible by:"
+     "Even though ERISA Liens are strong, Reductions may be possible by:"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 32",
     "handout": "/handouts/std-ln2.pdf",
@@ -210,10 +210,10 @@ window.CS_DECKS = {
    {
     "n": 15,
     "img": "/decks/erisa-key/15.webp",
-    "title": "1. Reviewing plan language for ambiguity (2 of 2)",
+    "title": "1. Reviewing Plan Language for Ambiguity (2 of 2)",
     "section": "ERISA Negotiation Strategy (High-Level)",
     "text": [
-     "The Summary Plan Description (SPD) references a reimbursement right, but the full plan document is missing or does not match the SPD language. You point out that under ERISA, enforcement requires clear and consistent plan terms, and the administrator agrees to reduce the lien due to the lack of definitive language."
+     "The Summary Plan Description (SPD) references a Reimbursement Right, but the Full Plan Document is missing or does not match the SPD Language. You point out that under ERISA, Enforcement requires Clear and Consistent Plan Terms, and the Administrator agrees to reduce the Lien due to the Lack of Definitive Language."
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 32",
     "handout": "/handouts/std-ln2.pdf",
@@ -235,12 +235,12 @@ window.CS_DECKS = {
     "title": "ERISA Do’s and Don’ts",
     "section": "ERISA Workflow",
     "text": [
-     "➡️ Prevents mistakes in real-world lien negotiation",
+     "➡️ Prevents Mistakes in Real-world Lien Negotiation",
      "DO: | DO NOT:",
-     "Identify ERISA early | Promise reductions",
-     "Gather plan documents | Apply state law arguments",
-     "Escalate to attorney | Negotiate without approval",
-     "Narrow unrelated charges | Communicate ERISA opinions to clients"
+     "Identify ERISA early | Promise Reductions",
+     "Gather Plan Documents | Apply State Law Arguments",
+     "Escalate to Attorney | Negotiate without Approval",
+     "Narrow Unrelated Charges | Communicate ERISA Opinions to Clients"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 42",
     "handout": "/handouts/std-ln2.pdf",
@@ -253,11 +253,11 @@ window.CS_DECKS = {
     "section": "ERISA Workflow",
     "text": [
      "Reductions are limited but possible",
-     "Strategies: | Escalation flow if denied:",
-     "Challenge unrelated charges | 1. Phone call to adjuster",
-     "Use proportional allocation | 2. Supervisor review",
-     "Present settlement hardship | 3. Written justification",
-     "| 4. Attorney escalation"
+     "Strategies: | Escalation Flow if denied:",
+     "Challenge Unrelated Charges | 1. Phone Call to adjuster",
+     "Use Proportional Allocation | 2. Supervisor Review",
+     "Present Settlement Hardship | 3. Written Justification",
+     "| 4. Attorney Escalation"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 44",
     "handout": "/handouts/std-ln2.pdf",
@@ -269,9 +269,9 @@ window.CS_DECKS = {
     "title": "Key Takeaways (1 of 2)",
     "section": "Wrap-Up",
     "text": [
-     "Early identification prevents settlement delays",
-     "ERISA liens override state law",
-     "Documentation & authorization are essential"
+     "Early Identification prevents Settlement Delays",
+     "ERISA Liens Override State Law",
+     "Documentation & Authorization are essential"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 53",
     "handout": "/handouts/std-ln2.pdf",
@@ -283,8 +283,8 @@ window.CS_DECKS = {
     "title": "Key Takeaways (2 of 2)",
     "section": "Wrap-Up",
     "text": [
-     "Negotiation is possible but limited → always escalate to attorney",
-     "Compliance ensures smooth disbursement"
+     "Negotiation is possible but limited → always escalate to Attorney",
+     "Compliance ensures Smooth Disbursement"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 53",
     "handout": "/handouts/std-ln2.pdf",
@@ -297,11 +297,11 @@ window.CS_DECKS = {
     "section": "ERISA vs Government Health Plans – Key Differences",
     "text": [
      "Feature | Private ERISA Plan | Government Plan (e.g., Medicare/Medicaid)",
-     "Governing Law | Federal ERISA rules | Federal statutes + state regulations",
-     "Subrogation | Enforceable via plan terms | Statutory recovery rules; often mandatory",
-     "Flexibility in Negotiation | Moderate; lien reductions possible | Limited; strict recovery formulas",
-     "Coverage Scope | Based on plan documents | Broad statutory coverage; uniform rules",
-     "Coordination with Other Insurance | Allowed, but plan rules apply | Often preempts other insurance (Medicare secondary payer rules)"
+     "Governing Law | Federal ERISA Rules | Federal Statutes + State Regulations",
+     "Subrogation | Enforceable via Plan Terms | Statutory Recovery Rules; often mandatory",
+     "Flexibility in Negotiation | Moderate; Lien Reductions possible | Limited; Strict Recovery Formulas",
+     "Coverage Scope | Based on Plan Documents | Broad Statutory Coverage; Uniform Rules",
+     "Coordination with Other Insurance | Allowed, but Plan Rules apply | Often preempts Other Insurance (Medicare Secondary Payer Rules)"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 51",
     "handout": "/handouts/std-ln2.pdf",
@@ -323,9 +323,9 @@ window.CS_DECKS = {
     "title": "Medicare Lien Workflow – Step by Step (1 of 2)",
     "section": "Government Health Plans & Lien Management",
     "text": [
-     "Identify Medicare involvement – age 65+, SSDI, ESRD, ALS",
-     "Report PI claim to BCRC (Beneficiary Contact Recovery Center) – provide accident and client info",
-     "Conditional Payment Letter (CPL) – review for unrelated services"
+     "Identify Medicare Involvement – Age 65+, SSDI, ESRD, ALS",
+     "Report PI Claim to BCRC (Beneficiary Contact Recovery Center) – provide Accident and Client Info",
+     "Conditional Payment Letter (CPL) – Review for Unrelated Services"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 61",
     "handout": "/handouts/std-ln2.pdf",
@@ -337,9 +337,9 @@ window.CS_DECKS = {
     "title": "Medicare Lien Workflow – Step by Step (2 of 2)",
     "section": "Government Health Plans & Lien Management",
     "text": [
-     "Review & Dispute unrelated charges – submit records or physician letters",
-     "Final Demand Letter – receive final amount owed",
-     "Payment & Case Closure – payment, proof of satisfaction, upload to case file"
+     "Review & Dispute Unrelated Charges – submit Records or Physician Letters",
+     "Final Demand Letter – receive Final Amount owed",
+     "Payment & Case Closure – Payment, Proof of Satisfaction, upload to Case File"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 61",
     "handout": "/handouts/std-ln2.pdf",
@@ -351,10 +351,10 @@ window.CS_DECKS = {
     "title": "Identify Medicaid Coverage",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
-     "📌 Medicaid is the payer of last resort",
+     "📌 Medicaid is the Payer of Last Resort",
      "Client qualifies as: | Look for:",
-     "Low-income | State Medicaid cards",
-     "Child (EPSDT coverage) | Medicaid EOBs",
+     "Low-income | State Medicaid Cards",
+     "Child (EPSDT Coverage) | Medicaid EOBs",
      "Disabled |",
      "Pregnant |"
     ],
@@ -368,9 +368,9 @@ window.CS_DECKS = {
     "title": "Notify the State Medicaid Agency (1 of 2)",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
-     "Notify the state Medicaid recovery unit. Provide:",
-     "Accident details",
-     "Attorney information"
+     "Notify the State Medicaid Recovery Unit. Provide:",
+     "Accident Details",
+     "Attorney Information"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
@@ -382,8 +382,8 @@ window.CS_DECKS = {
     "title": "Notify the State Medicaid Agency (2 of 2)",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
-     "Claim status",
-     "📌 Each state has its own Medicaid recovery process"
+     "Claim Status",
+     "📌 Each State has its Own Medicaid Recovery Process"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
@@ -395,10 +395,10 @@ window.CS_DECKS = {
     "title": "Request Medicaid Lien Amount",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
-     "Request statutory lien calculation. Medicaid provides:",
-     "Accident-related medical payments",
-     "Total lien amount claimed",
-     "📌 Medicaid liens are limited to medical expenses only"
+     "Request Statutory Lien Calculation. Medicaid provides:",
+     "Accident-related Medical Payments",
+     "Total Lien Amount claimed",
+     "📌 Medicaid Liens are limited to Medical Expenses only"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
@@ -410,9 +410,9 @@ window.CS_DECKS = {
     "title": "Apply State-Specific Rules (1 of 2)",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
-     "Medicaid lien rules vary by state. Some states allow:",
-     "Proportional reductions",
-     "Attorney fee offsets"
+     "Medicaid Lien Rules vary by State. Some States allow:",
+     "Proportional Reductions",
+     "Attorney Fee Offsets"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
@@ -424,8 +424,8 @@ window.CS_DECKS = {
     "title": "Apply State-Specific Rules (2 of 2)",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
-     "Client hardship considerations",
-     "📌 State law controls how reductions are calculated"
+     "Client Hardship Considerations",
+     "📌 State Law controls how Reductions are calculated"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
@@ -437,9 +437,9 @@ window.CS_DECKS = {
     "title": "Negotiate (If Allowed) (1 of 2)",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
-     "Negotiation depends on state statute. Consider:",
-     "Settlement amount",
-     "Attorney fees and costs"
+     "Negotiation depends on State Statute. Consider:",
+     "Settlement Amount",
+     "Attorney Fees and Costs"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
@@ -451,8 +451,8 @@ window.CS_DECKS = {
     "title": "Negotiate (If Allowed) (2 of 2)",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
-     "Client’s net recovery",
-     "⚠️ Not all states allow negotiation"
+     "Client’s Net Recovery",
+     "⚠️ Not all States allow Negotiation"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
@@ -464,9 +464,9 @@ window.CS_DECKS = {
     "title": "Payment & Case Closure (1 of 2)",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
-     "Submit payment to state Medicaid agency. Obtain:",
-     "Lien release",
-     "Satisfaction confirmation"
+     "Submit Payment to State Medicaid Agency. Obtain:",
+     "Lien Release",
+     "Satisfaction Confirmation"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
@@ -478,8 +478,8 @@ window.CS_DECKS = {
     "title": "Payment & Case Closure (2 of 2)",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
-     "Upload documents to: Case file · Lien tracking system",
-     "📌 Case is not closed until lien release is confirmed"
+     "Upload Documents to: Case File · Lien Tracking System",
+     "📌 Case is not closed until Lien Release is confirmed"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
@@ -491,7 +491,7 @@ window.CS_DECKS = {
     "title": "Identify Medicaid Coverage (1 of 2)",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
-     "Determine if the client received care at:",
+     "Determine if the Client received Care at:",
      "VA Hospital",
      "VA Clinic"
     ],
@@ -505,8 +505,8 @@ window.CS_DECKS = {
     "title": "Identify Medicaid Coverage (2 of 2)",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
-     "📌 Only accident-related care is subject to lien",
-     "📌 Check EOBs, VA medical records, or provider letters"
+     "📌 Only Accident-related Care is subject to Lien",
+     "📌 Check EOBs, VA Medical Records, or Provider Letters"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
@@ -518,9 +518,9 @@ window.CS_DECKS = {
     "title": "VA Assertion of Claim (1 of 2)",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
-     "VA asserts lien under 38 U.S.C. §1729",
-     "Claims reimbursement from client settlement",
-     "Provide to VA: Accident details · Attorney information · Insurance details"
+     "VA asserts Lien under 38 U.S.C. §1729",
+     "Claims Reimbursement from Client Settlement",
+     "Provide to VA: Accident Details · Attorney Information · Insurance Details"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
@@ -532,8 +532,8 @@ window.CS_DECKS = {
     "title": "VA Assertion of Claim (2 of 2)",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
-     "📌 VA must be notified of the PI claim",
-     "📌 Timely reporting prevents disputes or delays"
+     "📌 VA must be notified of the PI Claim",
+     "📌 Timely Reporting prevents Disputes or Delays"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
@@ -545,9 +545,9 @@ window.CS_DECKS = {
     "title": "Request Itemized Charges (1 of 2)",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
-     "Request detailed breakdown of charges from VA. Review carefully for:",
-     "Accident relation",
-     "Dates of service",
+     "Request Detailed Breakdown of Charges from VA. Review carefully for:",
+     "Accident Relation",
+     "Dates of Service",
      "Services not covered or unrelated"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
@@ -560,8 +560,8 @@ window.CS_DECKS = {
     "title": "Request Itemized Charges (2 of 2)",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
-     "📌 Only accident-related treatment can be reimbursed",
-     "📌 Documentation is key for review and negotiation"
+     "📌 Only Accident-related Treatment can be reimbursed",
+     "📌 Documentation is key for Review and Negotiation"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
@@ -574,8 +574,8 @@ window.CS_DECKS = {
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
      "VA may allow:",
-     "Reductions based on hardship",
-     "Adjustments according to statutory formulas"
+     "Reductions based on Hardship",
+     "Adjustments according to Statutory Formulas"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
@@ -588,7 +588,7 @@ window.CS_DECKS = {
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
      "⚠️ Negotiation is very limited compared to ERISA",
-     "📌 Most reductions require attorney review"
+     "📌 Most Reductions require Attorney Review"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
@@ -600,9 +600,9 @@ window.CS_DECKS = {
     "title": "Payment & Case Closure (1 of 2)",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
-     "Submit payment to VA for final lien amount",
+     "Submit Payment to VA for Final Lien Amount",
      "Obtain Proof of Satisfaction / Release",
-     "Upload to case file and lien tracking system"
+     "Upload to case File and Lien Tracking System"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
@@ -614,8 +614,8 @@ window.CS_DECKS = {
     "title": "Payment & Case Closure (2 of 2)",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
-     "📌 Lien is not considered closed until release is confirmed",
-     "📌 Documentation ensures compliance and avoids liability"
+     "📌 Lien is not considered closed until Release is confirmed",
+     "📌 Documentation ensures Compliance and avoids Liability"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
@@ -632,7 +632,7 @@ window.CS_DECKS = {
     "title": "Health Insurance Subrogation (1 of 3)",
     "section": "Introduction",
     "text": [
-     "The procedure by which a health insurance company requests reimbursement from a third party (or their insurance) for medical expenses incurred on behalf of their insured, when another party is legally accountable for the injury or illness."
+     "The Procedure by which a Health Insurance Company requests Reimbursement from a Third Party (or their Insurance) for Medical Expenses incurred on Behalf of their insured, when another Party is legally accountable for the Injury or Illness."
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 6",
     "handout": "/handouts/std-hs1.pdf",
@@ -644,7 +644,7 @@ window.CS_DECKS = {
     "title": "Health Insurance Subrogation (2 of 3)",
     "section": "Introduction",
     "text": [
-     "If the health insurer covers medical costs resulting from an accident or incident caused by someone else, they have the right to recover those costs from the at-fault party."
+     "If the Health Insurer covers Medical Costs resulting from an Accident or Incident caused by someone else, they have the Right to recover those Costs from the at-fault Party."
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 7",
     "handout": "/handouts/std-hs1.pdf",
@@ -656,7 +656,7 @@ window.CS_DECKS = {
     "title": "Health Insurance Subrogation (3 of 3)",
     "section": "Introduction",
     "text": [
-     "Remember: What health insurance pays is usually a discounted amount compared to what your client would have had to pay for the hospital and medical bills had the client not had health insurance."
+     "Remember: What Health Insurance pays is usually a Discounted Amount compared to what your Client would have had to pay for the Hospital and Medical Bills had the Client not had Health Insurance."
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 8",
     "handout": "/handouts/std-hs1.pdf",
@@ -682,10 +682,10 @@ window.CS_DECKS = {
     "title": "Who Handles the Recovery",
     "section": "Subrogation Companies",
     "text": [
-     "Subrogation companies act as intermediaries to recover bodily injury costs, either directly from the at-fault party's insurance or by collaborating with law firms when the client is represented.",
+     "Subrogation Companies act as Intermediaries to recover Bodily Injury Costs, either directly from the at-fault Party's Insurance or by collaborating with Law Firms when the Client is represented.",
      "Health Insurance Pays for the Hospital Expenses",
-     "HI engages a Subrogation Company to reclaim expenses.",
-     "Subrogate against the at-fault insurance or the law firm that resolved the case."
+     "HI engages a Subrogation Company to reclaim Expenses.",
+     "Subrogate against the at-fault Insurance or the Law Firm that resolved the Case."
     ],
     "from": "Health Insurance Subrogation Training · Day 2, slide 45",
     "handout": "/handouts/std-hs2.pdf",
@@ -697,7 +697,7 @@ window.CS_DECKS = {
     "title": "Finding the Subrogation Company",
     "section": "Subrogation Companies",
     "text": [
-     "To find out which Subrogation company manages the lien for a particular Health Insurance, contact the provider for the necessary information."
+     "To find out which Subrogation Company manages the Lien for a Particular Health Insurance, contact the Provider for the Necessary Information."
     ],
     "from": "Health Insurance Subrogation Training · Day 2, slide 53",
     "handout": "/handouts/std-hs2.pdf",
@@ -709,7 +709,7 @@ window.CS_DECKS = {
     "title": "Employer-Sponsored Insurance",
     "section": "Types of Health Insurance",
     "text": [
-     "Provided by employers as a benefit to employees. Often includes coverage for the employee and their family, with the employer covering a portion of the premium."
+     "Provided by Employers as a Benefit to Employees. Often includes Coverage for the Employee and their Family, with the Employer covering a Portion of the Premium."
     ],
     "from": "Health Insurance Subrogation Training · Day 2, slide 15",
     "handout": "/handouts/std-hs2.pdf",
@@ -721,8 +721,8 @@ window.CS_DECKS = {
     "title": "Government Programs (1 of 2)",
     "section": "Types of Health Insurance",
     "text": [
-     "Medicare: Federal program for people aged 65 and older, and some younger individuals with disabilities.",
-     "Medicaid: Joint federal and state program providing health coverage to low-income individuals and families."
+     "Medicare: Federal Program for People aged 65 and older, and some Younger Individuals with Disabilities.",
+     "Medicaid: Joint Federal and State Program providing Health Coverage to Low-income Individuals and Families."
     ],
     "from": "Health Insurance Subrogation Training · Day 2, slide 17",
     "handout": "/handouts/std-hs2.pdf",
@@ -734,7 +734,7 @@ window.CS_DECKS = {
     "title": "Government Programs (2 of 2)",
     "section": "Types of Health Insurance",
     "text": [
-     "CHIP (Children's Health Insurance Program): Covers children in low-income families who do not qualify for Medicaid but need affordable coverage."
+     "CHIP (Children's Health Insurance Program): Covers Children in Low-income Families who do not qualify for Medicaid but need Affordable Coverage."
     ],
     "from": "Health Insurance Subrogation Training · Day 2, slide 17",
     "handout": "/handouts/std-hs2.pdf",
@@ -746,7 +746,7 @@ window.CS_DECKS = {
     "title": "Erisa (1 of 7)",
     "section": "Health Insurances",
     "text": [
-     "ERISA Plans - Commonly referred to as Employee Retirement and Income Security Act plans, these are “employer-sponsored health plans.” It can be challenging to determine whether your client is an ERISA member, as their health insurance card resembles standard HMO health insurance cards. As highlighted in the case of US Airways v. McCutchen, it is essential to request the plan documents for clarification."
+     "ERISA Plans - Commonly referred to as Employee Retirement and Income Security Act Plans, these are “Employer-sponsored Health Plans.” It can be challenging to determine whether your Client is an ERISA Member, as their Health Insurance Card resembles Standard HMO Health Insurance Cards. As highlighted in the Case of US Airways v. McCutchen, it is essential to request the Plan Documents for Clarification."
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 9",
     "handout": "/handouts/std-hs5.pdf",
@@ -758,7 +758,7 @@ window.CS_DECKS = {
     "title": "Personal Insurance",
     "section": "Health Insurances",
     "text": [
-     "If your client is responsible for paying for their own health insurance (not through an employer), the insurance company may not have a subrogation claim. This indicates that your client will not owe anything to their health insurance provider. You will be informed of this when you initiate the health insurance claim, so don't be surprised if there is no subrogation lien present."
+     "If your Client is responsible for paying for their Own Health Insurance (not through an Employer), the Insurance Company may not have a Subrogation Claim. This indicates that your Client will not owe anything to their Health Insurance Provider. You will be informed of this when you initiate the Health Insurance Claim, so don't be surprised if there is no Subrogation Lien present."
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 16",
     "handout": "/handouts/std-hs5.pdf",
@@ -796,8 +796,8 @@ window.CS_DECKS = {
     "title": "Initiating Subrogation (4 of 7)",
     "section": "Fundamentals",
     "text": [
-     "From DOL, medical providers often give a limited time (typically 30-90 days) to submit a claim to the health insurance.",
-     "Some providers allow more than 90 days to submit a claim depending on the type of health plan the client has."
+     "From DOL, Medical Providers often give a Limited Time (typically 30-90 Days) to submit a Claim to the Health Insurance.",
+     "Some Providers allow more than 90 Days to submit a Claim depending on the Type of Health Plan the Client has."
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 14",
     "handout": "/handouts/std-hs1.pdf",
@@ -809,7 +809,7 @@ window.CS_DECKS = {
     "title": "Initiating Subrogation (7 of 7)",
     "section": "Fundamentals",
     "text": [
-     "The key objective is to ensure that all hospital bills are submitted to the health insurance as opposed to having the client bear the entire medical expenses."
+     "The Key Objective is to ensure that all Hospital Bills are submitted to the Health Insurance as opposed to having the Client bear the Entire Medical Expenses."
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 17",
     "handout": "/handouts/std-hs1.pdf",
@@ -821,7 +821,7 @@ window.CS_DECKS = {
     "title": "Exemption",
     "section": "Fundamentals",
     "text": [
-     "Medicare clients are exempted as Subrogation should be initiated as soon as the case is set up whether or not they received treatment under Medicare."
+     "Medicare Clients are exempted as Subrogation should be initiated as soon as the Case is set up whether or not they received Treatment under Medicare."
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 25",
     "handout": "/handouts/std-hs1.pdf",
@@ -833,7 +833,7 @@ window.CS_DECKS = {
     "title": "Critical Details to Consider (1 of 5)",
     "section": "Case Work Flow",
     "text": [
-     "LOR should be sent along with a signed HIPAA form to the Subrogation Department."
+     "LOR should be sent along with a Signed HIPAA Form to the Subrogation Department."
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 26",
     "handout": "/handouts/std-hs1.pdf",
@@ -857,7 +857,7 @@ window.CS_DECKS = {
     "title": "Critical Details to Consider (5 of 5)",
     "section": "Case Work Flow",
     "text": [
-     "Refrain from sharing the Defendant's auto insurance details to prevent the insurance company from notifying the Defendant about health insurance, potentially leading to a lien on the file. Decide whether to release the information if health insurance subrogation requires the auto insurance details."
+     "Refrain from sharing the Defendant's Auto Insurance Details to prevent the Insurance Company from notifying the Defendant about Health Insurance, potentially leading to a Lien on the File. Decide whether to release the Information if Health Insurance Subrogation requires the Auto Insurance Details."
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 30",
     "handout": "/handouts/std-hs1.pdf",
@@ -869,7 +869,7 @@ window.CS_DECKS = {
     "title": "Letter of Representation (2 of 2)",
     "section": "HIPAA and LORs",
     "text": [
-     "A Letter of Representation (LOR) is a formal document from a lawyer or law firm indicating their representation of a client in legal matters. It is essential in health insurance subrogation as it establishes the attorney-client relationship and directs all communications to the attorney."
+     "A Letter of Representation (LOR) is a Formal Document from a Lawyer or Law Firm indicating their Representation of a Client in Legal Matters. It is essential in Health Insurance Subrogation as it establishes the Attorney-client Relationship and directs all Communications to the Attorney."
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 32",
     "handout": "/handouts/std-hs1.pdf",
@@ -944,7 +944,7 @@ window.CS_DECKS = {
     "title": "Notice of Lien (1 of 3)",
     "section": "Fundamentals",
     "text": [
-     "A Notice of Lien is a correspondence from the health insurance provider to the law firm, indicating that they may have settled claims associated with the accident and are expecting reimbursement at the conclusion of the case."
+     "A Notice of Lien is a Correspondence from the Health Insurance Provider to the Law Firm, indicating that they may have settled Claims associated with the Accident and are expecting Reimbursement at the Conclusion of the Case."
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 7",
     "handout": "/handouts/std-hs3.pdf",
@@ -956,7 +956,7 @@ window.CS_DECKS = {
     "title": "Step 7: Confirm Receipt of the Letter (1 of 3)",
     "section": "HI Subro Work Flow",
     "text": [
-     "Verify with the subrogation company within 15 to 30 days to ensure that the Letter of Request (LOR) was received and that a case has been established. The typical turnaround time for the initial lien is 30 days."
+     "Verify with the Subrogation Company within 15 to 30 Days to ensure that the Letter of Request (LOR) was received and that a Case has been established. The Typical Turnaround Time for the Initial Lien is 30 Days."
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 25",
     "handout": "/handouts/std-hs3.pdf",
@@ -968,7 +968,7 @@ window.CS_DECKS = {
     "title": "Step 7: Confirm Receipt of the Letter (2 of 3)",
     "section": "HI Subro Work Flow · Lien Protection Letter",
     "text": [
-     "Due to certain companies requiring 1P/3P insurance information, we can provide a lien protection letter to guarantee that the lien will be settled upon resolution."
+     "Due to Certain Companies requiring 1P/3P Insurance Information, we can provide a Lien Protection Letter to guarantee that the Lien will be settled upon Resolution."
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 26",
     "handout": "/handouts/std-hs3.pdf",
@@ -980,8 +980,8 @@ window.CS_DECKS = {
     "title": "Step 8: Review the Subro Lien (2 of 6)",
     "section": "HI Subro Work Flow · Abundance Letter with Medical Bill",
     "text": [
-     "If providers have the health insurance information and billed it correctly, allow more time for claims processing. Request again after 1 month.",
-     "If the bill shows HI payment but claim is not on the lien, send an abundance letter."
+     "If Providers have the Health Insurance Information and billed it correctly, allow More Time for Claims Processing. Request again after 1 Month.",
+     "If the Bill shows HI Payment but Claim is not on the Lien, send an Abundance Letter."
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 29",
     "handout": "/handouts/std-hs3.pdf",
@@ -993,7 +993,7 @@ window.CS_DECKS = {
     "title": "Step 8: Review the Subro Lien (4 of 6)",
     "section": "HI Subro Work Flow · Subrogation Removal Request",
     "text": [
-     "If unrelated claims are on the lien, send a request for removal."
+     "If Unrelated Claims are on the Lien, send a Request for Removal."
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 31",
     "handout": "/handouts/std-hs3.pdf",
@@ -1005,8 +1005,8 @@ window.CS_DECKS = {
     "title": "Step 9: Request Final Lien (2 of 2)",
     "section": "HI Subro Work Flow",
     "text": [
-     "When case moves to settlement, request for the final lien. Some companies will require settlement information before sending the final lien.",
-     "Make sure to update the disbursment sheet."
+     "When Case moves to Settlement, Request for the Final Lien. Some Companies will require Settlement Information before sending the Final Lien.",
+     "Make sure to update the Disbursment Sheet."
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 35",
     "handout": "/handouts/std-hs3.pdf",
@@ -1018,7 +1018,7 @@ window.CS_DECKS = {
     "title": "After Bills Have Been Submitted (2 of 2)",
     "section": "HI Subro Work Flow",
     "text": [
-     "REVIEW the lien again to ensure all RELEVANT bills are on the lien. Request to remove irrelevant bills. REMEMBER to weigh the cost-benefit analysis of the amount of the bill and the work that you would need to put in to remove the bill. Pick your battles, some bills are not worth fighting as they would cost you more in time to remove."
+     "REVIEW the Lien again to ensure all RELEVANT Bills are on the Lien. Request to remove Irrelevant Bills. REMEMBER to weigh the Cost-benefit Analysis of the Amount of the Bill and the Work that you would need to put in to remove the Bill. Pick your Battles, some Bills are not worth fighting as they would cost you more in Time to remove."
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 42",
     "handout": "/handouts/std-hs3.pdf",
@@ -1030,7 +1030,7 @@ window.CS_DECKS = {
     "title": "Subrogation Lien Ledger (2 of 3)",
     "section": "HI Subro Work Flow",
     "text": [
-     "Ensure that the DATES and SERVICES are linked to the incident. Review your records to confirm whether all bills are accounted for or if any are missing. Depending on the situation, you may choose to request the bills and records or not. This typically depends on whether you require them for the demand. Research the providers online to ascertain their affiliations and see if they are connected to the collision."
+     "Ensure that the DATES and SERVICES are linked to the Incident. Review your Records to confirm whether all Bills are accounted for or if any are missing. Depending on the Situation, you may choose to request the Bills and Records or not. This typically depends on whether you require them for the Demand. Research the Providers online to ascertain their Affiliations and see if they are connected to the Collision."
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 48",
     "handout": "/handouts/std-hs3.pdf",
@@ -1042,7 +1042,7 @@ window.CS_DECKS = {
     "title": "Opening Medicare Subrogation",
     "section": "Medicare",
     "text": [
-     "To open subrogation, you will need to send a letter of representation and HIPAA to the Coordination of benefits and recovery center of Medicare or open a claim in the Medicare Portal."
+     "To open Subrogation, you will need to send a Letter of Representation and HIPAA to the Coordination of Benefits and Recovery Center of Medicare or open a Claim in the Medicare Portal."
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 12",
     "handout": "/handouts/std-hs4.pdf",
@@ -1054,7 +1054,7 @@ window.CS_DECKS = {
     "title": "Medicare and Conditional Payment Letter (2 of 5)",
     "section": "Medicare",
     "text": [
-     "A Conditional Payment Letter from Medicare is a crucial document in cases where Medicare has made payments related to an injury or illness that is also subject to another party's liability."
+     "A Conditional Payment Letter from Medicare is a Crucial Document in Cases where Medicare has made Payments related to an Injury or Illness that is also subject to another Party's Liability."
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 15",
     "handout": "/handouts/std-hs4.pdf",
@@ -1068,7 +1068,7 @@ window.CS_DECKS = {
     "text": [
      "MEDICARE SECONDARY PAYER (MSP) STATUTE",
      "42 U.S.C. 1395y(b)(2)",
-     "Medicare “may not” pay if medical expenses can be reasonably expected to be paid under WC, Auto, Liability or No Fault Insurance (including selfinsurance)."
+     "Medicare “may not” pay if Medical Expenses can be reasonably expected to be paid under WC, Auto, Liability or No Fault Insurance (including Selfinsurance)."
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 17",
     "handout": "/handouts/std-hs4.pdf",
@@ -1081,7 +1081,7 @@ window.CS_DECKS = {
     "section": "Medicare",
     "text": [
      "Treble Damages",
-     "If Medicare’s lien is not paid, they can claim up to three (3) times the lien amount from any responsible party, which includes the defendant’s insurer, the client’s insurer, or the law firm."
+     "If Medicare’s Lien is not paid, they can claim up to three (3) times the Lien Amount from any Responsible Party, which includes the Defendant’s Insurer, the Client’s Insurer, or the Law Firm."
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 20",
     "handout": "/handouts/std-hs4.pdf",
@@ -1093,7 +1093,7 @@ window.CS_DECKS = {
     "title": "Demand Amount",
     "section": "Medicare",
     "text": [
-     "When a case is settled and you've requested a final subrogation lien, Medicare will require you to complete the settlement detail document. This allows Medicare to accurately evaluate the amount owed to them and to assess whether the case qualifies for a reduction."
+     "When a Case is settled and you've requested a Final Subrogation Lien, Medicare will require you to complete the Settlement Detail Document. This allows Medicare to accurately evaluate the Amount owed to them and to assess whether the Case qualifies for a Reduction."
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 31",
     "handout": "/handouts/std-hs4.pdf",
@@ -1105,8 +1105,8 @@ window.CS_DECKS = {
     "title": "Fixed % Option for Medicare Members",
     "section": "Medicare",
     "text": [
-     "If the case results in a settlement of $5,000 or less, Medicare will agree to accept 25% of the settlement amount, regardless of the size of any lien they may have.",
-     "* This situation is quite uncommon."
+     "If the Case results in a Settlement of $5,000 or less, Medicare will agree to accept 25% of the Settlement Amount, regardless of the Size of any Lien they may have.",
+     "* This Situation is quite uncommon."
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 32",
     "handout": "/handouts/std-hs4.pdf",
@@ -1118,8 +1118,8 @@ window.CS_DECKS = {
     "title": "Example Process in Some States (1 of 3)",
     "section": "Medicaid",
     "text": [
-     "Report the Third-Party Liability Claim to the state Medicaid Recovery Unit.",
-     "Receive Notice of Medicaid Lien: The Medicaid office will place a lien on the case."
+     "Report the Third-Party Liability Claim to the State Medicaid Recovery Unit.",
+     "Receive Notice of Medicaid Lien: The Medicaid Office will place a Lien on the Case."
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 50",
     "handout": "/handouts/std-hs4.pdf",
@@ -1131,8 +1131,8 @@ window.CS_DECKS = {
     "title": "Example Process in Some States (2 of 3)",
     "section": "Medicaid",
     "text": [
-     "Negotiate or Pay the Lien: Once the case is settled, Medicaid will provide a final lien amount that needs to be paid.",
-     "Submit Settlement Details: Provide Medicaid with the final settlement details, including a breakdown of attorney fees, case expenses, and the total recovery amount."
+     "Negotiate or Pay the Lien: Once the Case is settled, Medicaid will provide a Final Lien Amount that needs to be paid.",
+     "Submit Settlement Details: Provide Medicaid with the Final Settlement Details, including a Breakdown of Attorney Fees, Case Expenses, and the Total Recovery Amount."
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 50",
     "handout": "/handouts/std-hs4.pdf",
@@ -1144,7 +1144,7 @@ window.CS_DECKS = {
     "title": "Example Process in Some States (3 of 3)",
     "section": "Medicaid",
     "text": [
-     "Lien Satisfaction: After paying Medicaid’s lien, obtain a lien release to finalize the process."
+     "Lien Satisfaction: After paying Medicaid’s Lien, obtain a Lien Release to finalize the Process."
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 50",
     "handout": "/handouts/std-hs4.pdf",
@@ -1167,9 +1167,9 @@ window.CS_DECKS = {
     "section": "Medicaid vs Medicare",
     "text": [
      "Feature | Medicaid | Medicare",
-     "Eligibility | Income-based; low-income families, elderly, disabled | Age 65+, or younger with certain disabilities",
-     "Funding | Joint federal-state funding | Funded by federal government through taxes",
-     "Administration | State-administered (with federal guidelines) | Federally-administered"
+     "Eligibility | Income-based; Low-income Families, elderly, disabled | Age 65+, or Younger with Certain Disabilities",
+     "Funding | Joint Federal-state Funding | Funded by Federal Government through Taxes",
+     "Administration | State-administered (with Federal Guidelines) | Federally-administered"
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 54",
     "handout": "/handouts/std-hs4.pdf",
@@ -1182,9 +1182,9 @@ window.CS_DECKS = {
     "section": "Medicaid vs Medicare",
     "text": [
      "Feature | Medicaid | Medicare",
-     "Costs | Low or no cost | Premiums, deductibles, and copayments apply",
-     "Coverage | Comprehensive, varies by state | Divided into Parts A, B, C, and D",
-     "Subrogation | Medicaid can recover from third-party payers | Medicare can recover under the MSP Act"
+     "Costs | Low or no Cost | Premiums, Deductibles, and Copayments apply",
+     "Coverage | Comprehensive, varies by State | Divided into Parts A, B, C, and D",
+     "Subrogation | Medicaid can recover from Third-party Payers | Medicare can recover under the MSP Act"
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 54",
     "handout": "/handouts/std-hs4.pdf",
@@ -1196,8 +1196,8 @@ window.CS_DECKS = {
     "title": "Steps to Request a Reduction (1 of 6)",
     "section": "Reduction",
     "text": [
-     "To request a reduction on subrogation liens, you generally need to follow these steps:",
-     "Identify the Subrogation Lien Holder: Determine which insurance company or entity holds the lien. This could be the client's health insurance company, auto insurer, or another party involved."
+     "To request a Reduction on Subrogation Liens, you generally need to follow these Steps:",
+     "Identify the Subrogation Lien Holder: Determine which Insurance Company or Entity holds the Lien. This could be the Client's Health Insurance Company, Auto Insurer, or another Party involved."
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 29",
     "handout": "/handouts/std-hs5.pdf",
@@ -1209,9 +1209,9 @@ window.CS_DECKS = {
     "title": "Steps to Request a Reduction (3 of 6)",
     "section": "Reduction",
     "text": [
-     "To request a reduction on subrogation liens, you generally need to follow these steps:",
-     "Prepare a Reduction Request: Draft a formal request for a reduction in the lien amount. This request should include:",
-     "The reason for the reduction (e.g., financial hardship, portion of the settlement used for medical expenses)."
+     "To request a Reduction on Subrogation Liens, you generally need to follow these Steps:",
+     "Prepare a Reduction Request: Draft a Formal Request for a Reduction in the Lien Amount. This Request should include:",
+     "The Reason for the Reduction (e.g., Financial Hardship, Portion of the Settlement used for Medical Expenses)."
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 31",
     "handout": "/handouts/std-hs5.pdf",
@@ -1223,7 +1223,7 @@ window.CS_DECKS = {
     "title": "Steps to Request a Reduction (4 of 6)",
     "section": "Reduction",
     "text": [
-     "Supporting documentation to justify the request (e.g., financial statements, medical bills, settlement details)."
+     "Supporting Documentation to justify the Request (e.g., Financial Statements, Medical Bills, Settlement Details)."
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 31",
     "handout": "/handouts/std-hs5.pdf",
@@ -1235,10 +1235,10 @@ window.CS_DECKS = {
     "title": "Requesting for Reduction",
     "section": "Reduction",
     "text": [
-     "You can request a reduction of the subrogation lien amount, leading to three possible outcomes:",
-     "Approved Reduction: Your request is approved, and you can pay the lower amount.",
-     "Rejected Request: Your request for lien reduction is denied.",
-     "Counter Offer: Insurance companies may counter with a different amount, asking for settlement information before you decide whether to accept their offer."
+     "You can request a Reduction of the Subrogation Lien Amount, leading to three Possible Outcomes:",
+     "Approved Reduction: Your Request is approved, and you can pay the Lower Amount.",
+     "Rejected Request: Your Request for Lien Reduction is denied.",
+     "Counter Offer: Insurance Companies may counter with a Different Amount, asking for Settlement Information before you decide whether to accept their Offer."
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 34",
     "handout": "/handouts/std-hs5.pdf",
@@ -1251,7 +1251,7 @@ window.CS_DECKS = {
     "section": "UM / UIM",
     "text": [
      "Subrogation Process:",
-     "After paying the medical expenses, the health insurer will assert a subrogation claim to recover the amounts paid from any UM/UIM coverage that might be available."
+     "After paying the Medical Expenses, the Health Insurer will assert a Subrogation Claim to recover the Amounts paid from any UM/UIM Coverage that might be available."
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 37",
     "handout": "/handouts/std-hs5.pdf",
@@ -1263,7 +1263,7 @@ window.CS_DECKS = {
     "title": "Coordination of Benefits",
     "section": "PIP and HI",
     "text": [
-     "Coordination of Benefits: If both PIP and health insurance are available, PIP usually pays first. After PIP benefits are exhausted, health insurance may cover the remaining costs. Coordination of benefits ensures that neither policy pays more than the total medical expenses incurred."
+     "Coordination of Benefits: If both PIP and Health Insurance are available, PIP usually pays first. After PIP Benefits are exhausted, Health Insurance may cover the Remaining Costs. Coordination of Benefits ensures that neither Policy pays more than the Total Medical Expenses incurred."
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 42",
     "handout": "/handouts/std-hs5.pdf",
@@ -1289,7 +1289,7 @@ window.CS_DECKS = {
     "title": "Summary (1 of 10)",
     "section": "Summary",
     "text": [
-     "Handling the payoff of subrogation liens involves identifying and calculating all liens, negotiating reductions if needed, preparing and issuing payments, and ensuring proper documentation and client communication. By carefully managing these steps, a law firm ensures that all liens are resolved correctly, allowing the client to receive their settlement efficiently and without complications."
+     "Handling the Payoff of Subrogation Liens involves identifying and calculating all Liens, Negotiating Reductions if needed, preparing and issuing Payments, and ensuring Proper Documentation and Client Communication. By carefully managing these Steps, a Law Firm ensures that all Liens are resolved correctly, allowing the Client to receive their Settlement efficiently and without Complications."
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 50",
     "handout": "/handouts/std-hs5.pdf",
@@ -1306,8 +1306,8 @@ window.CS_DECKS = {
     "title": "What Are Liens?",
     "section": "Liens",
     "text": [
-     "In Personal Injury cases, a Lien is a legal claim placed on a portion of the injured person's settlement or court award by a third party who is owed money.",
-     "These Liens ensure that certain parties are repaid from the settlement funds before the injured person receives the rest."
+     "In Personal Injury Cases, a Lien is a Legal Claim placed on a Portion of the Injured Person's Settlement or Court Award by a Third Party who is owed Money.",
+     "These Liens ensure that Certain Parties are repaid from the Settlement Funds before the Injured Person receives the Rest."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 3",
     "handout": "/handouts/std-ln1.pdf",
@@ -1320,11 +1320,11 @@ window.CS_DECKS = {
     "section": "Liens",
     "text": [
      "Lienholder | What They Want Reimbursed",
-     "Health Insurance Provider | Medical bills they covered related to the injury",
-     "Medical Providers | Treatment provided on a lien basis (no upfront payment)",
-     "Medicare/Medicaid | Government-paid medical expenses",
-     "Workers’ Compensation | Benefits paid to the injured worker",
-     "Veterans Affairs (VA) | Medical care provided by the VA for accident-related injuries"
+     "Health Insurance Provider | Medical Bills they covered related to the Injury",
+     "Medical Providers | Treatment provided on a Lien Basis (no Upfront Payment)",
+     "Medicare/Medicaid | Government-paid Medical Expenses",
+     "Workers’ Compensation | Benefits paid to the Injured Worker",
+     "Veterans Affairs (VA) | Medical Care provided by the VA for Accident-related Injuries"
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 4",
     "handout": "/handouts/std-ln1.pdf",
@@ -1337,10 +1337,10 @@ window.CS_DECKS = {
     "section": "Liens",
     "text": [
      "Lienholder | What They Want Reimbursed",
-     "Child Support Agency | Past-due child support (can attach to any legal settlement)",
-     "Pre- Settlement Funding Companies | Advances to personal injury plaintiffs while their case is pending.",
-     "Third Party Funding Companies | What they paid a certain provider upfront (will then hold the lien instead of the medical provider)",
-     "Prior Attorneys | Costs for legal work performed before withdrawal or substitution."
+     "Child Support Agency | Past-due Child Support (can attach to any Legal Settlement)",
+     "Pre- Settlement Funding Companies | Advances to Personal Injury Plaintiffs while their Case is pending.",
+     "Third Party Funding Companies | What they paid a Certain Provider Upfront (will then hold the Lien instead of the Medical Provider)",
+     "Prior Attorneys | Costs for Legal Work performed before Withdrawal or Substitution."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 4",
     "handout": "/handouts/std-ln1.pdf",
@@ -1362,9 +1362,9 @@ window.CS_DECKS = {
     "title": "Case Audit (1 of 4)",
     "section": "How to Identify Liens",
     "text": [
-     "Does the client have private health insurance?",
-     "Has the client received Medicare benefits?",
-     "Has the client received Medicaid benefits?"
+     "Does the Client have Private Health Insurance?",
+     "Has the Client received Medicare Benefits?",
+     "Has the Client received Medicaid Benefits?"
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 5",
     "handout": "/handouts/std-ln1.pdf",
@@ -1376,8 +1376,8 @@ window.CS_DECKS = {
     "title": "Case Audit (2 of 4)",
     "section": "How to Identify Liens",
     "text": [
-     "Has the client received treatment from a Veterans Affairs facility?",
-     "Did any medical provider treat on a lien basis?"
+     "Has the Client received Treatment from a Veterans Affairs Facility?",
+     "Did any Medical Provider Treat on a Lien Basis?"
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 5",
     "handout": "/handouts/std-ln1.pdf",
@@ -1389,8 +1389,8 @@ window.CS_DECKS = {
     "title": "Case Audit (3 of 4)",
     "section": "How to Identify Liens",
     "text": [
-     "Is there any pre-settlement funding or lawsuit loan?",
-     "Is the client receiving workers' compensation benefits?"
+     "Is there any Pre-settlement Funding or Lawsuit Loan?",
+     "Is the Client receiving Workers' Compensation Benefits?"
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 5",
     "handout": "/handouts/std-ln1.pdf",
@@ -1402,8 +1402,8 @@ window.CS_DECKS = {
     "title": "Case Audit (4 of 4)",
     "section": "How to Identify Liens",
     "text": [
-     "Does the client owe child support?",
-     "Was there a Prior Attorney on the case?"
+     "Does the Client owe Child Support?",
+     "Was there a Prior Attorney on the Case?"
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 5",
     "handout": "/handouts/std-ln1.pdf",
@@ -1415,9 +1415,9 @@ window.CS_DECKS = {
     "title": "Health Insurance Providers (1 of 2)",
     "section": "How to Identify Liens",
     "text": [
-     "Verify whether the client has Health Insurance and obtain their HI ID.",
-     "Verify whether the client has been taken to the emergency room.",
-     "Review the Hospital Bill to see if HI covered any expenses."
+     "Verify whether the Client has Health Insurance and obtain their HI ID.",
+     "Verify whether the Client has been taken to the Emergency Room.",
+     "Review the Hospital Bill to see if HI covered any Expenses."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 6",
     "handout": "/handouts/std-ln1.pdf",
@@ -1429,7 +1429,7 @@ window.CS_DECKS = {
     "title": "Health Insurance Providers (2 of 2)",
     "section": "How to Identify Liens",
     "text": [
-     "If there are paid hospital bills, call HI Insurance and check if they are handling the subrogation or not.",
+     "If there are paid Hospital Bills, call HI Insurance and check if they are handling the Subrogation or not.",
      "File the Subrogation Claim.",
      "Get Final Subrogation Lien Letter."
     ],
@@ -1443,7 +1443,7 @@ window.CS_DECKS = {
     "title": "Medicare",
     "section": "How to Identify Liens",
     "text": [
-     "If the client qualifies for Medicare, contact the Medicare hotline to submit the Subrogation Claim, regardless of whether they were transported to the emergency room or not."
+     "If the Client qualifies for Medicare, contact the Medicare Hotline to submit the Subrogation Claim, regardless of whether they were transported to the Emergency Room or not."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 7",
     "handout": "/handouts/std-ln1.pdf",
@@ -1455,10 +1455,10 @@ window.CS_DECKS = {
     "title": "Veterans Affairs",
     "section": "How to Identify Liens",
     "text": [
-     "Each VA facility has a Revenue Office responsible for third-party recoveries. Call and ask for:",
+     "Each VA Facility has a Revenue Office responsible for Third-party Recoveries. Call and ask for:",
      "The Third-Party Liability Unit",
-     "Confirmation of any active lien or subrogation claim",
-     "A copy of the lien or billing statement"
+     "Confirmation of any Active Lien or Subrogation Claim",
+     "A Copy of the Lien or Billing Statement"
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 7",
     "handout": "/handouts/std-ln1.pdf",
@@ -1470,10 +1470,10 @@ window.CS_DECKS = {
     "title": "Pre- Settlement Funding Companies (1 of 2)",
     "section": "How to Identify Liens",
     "text": [
-     "Pre - Settlement Funding is a non-recourse cash advance based on the expected value of a pending claim.",
-     "The company is repaid only if the plaintiff wins or settles",
+     "Pre - Settlement Funding is a Non-recourse Cash Advance based on the Expected Value of a Pending Claim.",
+     "The Company is repaid only if the Plaintiff wins or Settles",
      "Funds are usually used for:",
-     "Medical expenses"
+     "Medical Expenses"
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 10",
     "handout": "/handouts/std-ln1.pdf",
@@ -1485,8 +1485,8 @@ window.CS_DECKS = {
     "title": "Pre- Settlement Funding Companies (2 of 2)",
     "section": "How to Identify Liens",
     "text": [
-     "Rent, utilities, or living costs",
-     "Legal expenses (in some cases)"
+     "Rent, Utilities, or Living Costs",
+     "Legal Expenses (in some Cases)"
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 10",
     "handout": "/handouts/std-ln1.pdf",
@@ -1498,7 +1498,7 @@ window.CS_DECKS = {
     "title": "Pre- Settlement Funding Companies: How to Identify",
     "section": "How to Identify Liens",
     "text": [
-     "🔒 Because it's non-recourse, the client owes nothing if they lose the case — but repayment is required if funds are recovered.",
+     "🔒 Because it's non-recourse, the Client owes nothing if they lose the Case — but Repayment is required if Funds are recovered.",
      "Ask the Client",
      "Check for Funding Agreements or Notices",
      "Contact the Funding Company"
@@ -1513,7 +1513,7 @@ window.CS_DECKS = {
     "title": "Lien Negotiation (1 of 3)",
     "section": "Introduction",
     "text": [
-     "Lien Negotiation is the process of communicating with Medical Providers, Insurance Companies, or Government Agencies to reduce or resolve claims for Repayment (Liens) on a Personal Injury Settlement. The goal is to lower the amount owed, ensuring the client receives the highest possible share of their settlement while satisfying all legal and contractual obligations."
+     "Lien Negotiation is the Process of communicating with Medical Providers, Insurance Companies, or Government Agencies to reduce or resolve Claims for Repayment (Liens) on a Personal Injury Settlement. The Goal is to lower the Amount owed, ensuring the Client receives the Highest Possible Share of their Settlement while satisfying all Legal and Contractual Obligations."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 13",
     "handout": "/handouts/std-ln1.pdf",
@@ -1535,7 +1535,7 @@ window.CS_DECKS = {
     "title": "What Is Subrogation? (1 of 2)",
     "section": "Subrogation and Reduction",
     "text": [
-     "Subrogation is the legal right of an insurance company (or other third-party payer) to seek reimbursement from the settlement or award you receive, for benefits they already paid on your behalf."
+     "Subrogation is the Legal Right of an Insurance Company (or Other Third-party Payer) to seek Reimbursement from the Settlement or Award you receive, for Benefits they already paid on your Behalf."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 18",
     "handout": "/handouts/std-ln1.pdf",
@@ -1547,9 +1547,9 @@ window.CS_DECKS = {
     "title": "What Is Subrogation? (2 of 2)",
     "section": "Subrogation and Reduction",
     "text": [
-     "PIP insurer pays $6,000 in medical bills.",
-     "You later settle your personal injury case for $30,000.",
-     "The PIP insurer may demand repayment of the $6,000 they paid (full or partial), depending on state law and policy terms."
+     "PIP Insurer pays $6,000 in Medical Bills.",
+     "You later settle your Personal Injury Case for $30,000.",
+     "The PIP Insurer may demand Repayment of the $6,000 they paid (full or partial), depending on State Law and Policy Terms."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 18",
     "handout": "/handouts/std-ln1.pdf",
@@ -1561,9 +1561,9 @@ window.CS_DECKS = {
     "title": "What Is a Reduction? (1 of 2)",
     "section": "Subrogation and Reduction",
     "text": [
-     "A reduction is a negotiated decrease in the amount the insurer or lienholder will accept as repayment—often to ensure the client receives a fair share of the settlement.",
+     "A Reduction is a Negotiated Decrease in the Amount the Insurer or Lienholder will accept as Repayment—often to ensure the Client receives a Fair Share of the Settlement.",
      "Lien: $6,000",
-     "Attorney negotiates a 50% reduction"
+     "Attorney negotiates a 50% Reduction"
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 19",
     "handout": "/handouts/std-ln1.pdf",
@@ -1575,8 +1575,8 @@ window.CS_DECKS = {
     "title": "What Is a Reduction? (2 of 2)",
     "section": "Subrogation and Reduction",
     "text": [
-     "Final amount paid to lienholder: $3,000",
-     "Client keeps more of their net recovery."
+     "Final Amount paid to Lienholder: $3,000",
+     "Client keeps more of their Net Recovery."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 19",
     "handout": "/handouts/std-ln1.pdf",
@@ -1588,7 +1588,7 @@ window.CS_DECKS = {
     "title": "Identify Third-Party Payors",
     "section": "Subrogation and Reduction · Step 1 of 8",
     "text": [
-     "As soon as a personal injury file is opened, the legal assistant should determine who has paid the client's medical expenses. This includes checking for Personal Injury Protection (PIP) coverage, health insurance, Medicaid, Medicare, and any providers treating on a lien. A thorough intake and a review of medical bills and insurance information will help reveal all payors involved in the case."
+     "As soon as a Personal Injury File is opened, the Legal Assistant should determine who has paid the Client's Medical Expenses. This includes checking for Personal Injury Protection (PIP) Coverage, Health Insurance, Medicaid, Medicare, and any Providers treating on a Lien. A Thorough Intake and a Review of Medical Bills and Insurance Information will help reveal all Payors involved in the Case."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 20",
     "handout": "/handouts/std-ln1.pdf",
@@ -1600,7 +1600,7 @@ window.CS_DECKS = {
     "title": "Confirm Subrogation Rights or Liens",
     "section": "Subrogation and Reduction · Step 2 of 8",
     "text": [
-     "Once payors are identified, the next step is to contact them directly to ask whether they are asserting a right of subrogation or have filed a lien. Request confirmation in writing, along with an itemized ledger or a payment summary showing the exact amounts paid on behalf of the client. This documentation should be saved in the case file and updated regularly."
+     "Once Payors are identified, the Next Step is to contact them directly to ask whether they are asserting a Right of Subrogation or have filed a Lien. Request Confirmation in Writing, along with an Itemized Ledger or a Payment Summary showing the Exact Amounts paid on Behalf of the Client. This Documentation should be saved in the Case File and updated regularly."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 21",
     "handout": "/handouts/std-ln1.pdf",
@@ -1612,7 +1612,7 @@ window.CS_DECKS = {
     "title": "Track Payments and Build a Subrogation Log",
     "section": "Subrogation and Reduction · Step 3 of 8",
     "text": [
-     "The assistant should then maintain a detailed subrogation and lien log. This log tracks how much each third party has paid, what payments are still pending, and whether any portion is disputed. This step is essential for keeping the case organized and ensuring that the settlement breakdown later reflects all required repayments."
+     "The Assistant should then maintain a Detailed Subrogation and Lien Log. This Log tracks how much each Third Party has paid, what Payments are still pending, and whether any Portion is disputed. This Step is essential for keeping the Case organized and ensuring that the Settlement Breakdown later reflects all Required Repayments."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 22",
     "handout": "/handouts/std-ln1.pdf",
@@ -1624,7 +1624,7 @@ window.CS_DECKS = {
     "title": "Assist with Requesting Reductions",
     "section": "Subrogation and Reduction · Step 5 of 8",
     "text": [
-     "If the attorney decides to request a reduction of a lien or subrogation claim, the legal assistant may draft the request letter and compile any supporting documentation. These requests often argue for fairness, proportionality to the settlement amount, or the client's financial need. Once sent, the assistant should follow up and document all correspondence until a response is received."
+     "If the Attorney decides to request a Reduction of a Lien or Subrogation Claim, the Legal Assistant may draft the Request Letter and compile any Supporting Documentation. These Requests often argue for Fairness, Proportionality to the Settlement Amount, or the Client's Financial Need. Once sent, the Assistant should follow up and document all Correspondence until a Response is received."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 24",
     "handout": "/handouts/std-ln1.pdf",
@@ -1636,7 +1636,7 @@ window.CS_DECKS = {
     "title": "Obtain Written Confirmation of the Reduction",
     "section": "Subrogation and Reduction · Step 6 of 8",
     "text": [
-     "After a reduction is successfully negotiated, the insurer or provider must issue written confirmation of the new, reduced amount. The legal assistant should carefully review this document for accuracy and save it to the case file. No payment should be made until written confirmation is received."
+     "After a Reduction is successfully negotiated, the Insurer or Provider must issue Written Confirmation of the New, Reduced Amount. The Legal Assistant should carefully review this Document for Accuracy and save it to the Case File. No Payment should be made until Written Confirmation is received."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 25",
     "handout": "/handouts/std-ln1.pdf",
@@ -1648,7 +1648,7 @@ window.CS_DECKS = {
     "title": "Reflect Reductions in the Net Sheet and Disburse Funds",
     "section": "Subrogation and Reduction · Step 7 of 8",
     "text": [
-     "With the reduced figures in hand, the assistant can update the final net sheet or disbursement statement to reflect the correct lien or subrogation payoff. After attorney review, payments can be processed. The assistant should ensure each third party is paid the correct amount and obtain receipts or acknowledgments of satisfaction."
+     "With the Reduced Figures in Hand, the Assistant can update the Final Net Sheet or Disbursement Statement to reflect the Correct Lien or Subrogation Payoff. After Attorney Review, Payments can be processed. The Assistant should ensure each Third Party is paid the Correct Amount and obtain Receipts or Acknowledgments of Satisfaction."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 26",
     "handout": "/handouts/std-ln1.pdf",
@@ -1670,7 +1670,7 @@ window.CS_DECKS = {
     "title": "Medical Bill Reductions (1 of 3)",
     "section": "Medical Bill Reductions",
     "text": [
-     "If a Client is under a Letter of Protection and has Hospital Liens, Health Insurance Liens, or Medical Payment Liens, the Law Firm will resolve these debts using the client's Settlement Amount."
+     "If a Client is under a Letter of Protection and has Hospital Liens, Health Insurance Liens, or Medical Payment Liens, the Law Firm will resolve these Debts using the Client's Settlement Amount."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 28",
     "handout": "/handouts/std-ln1.pdf",
@@ -1682,7 +1682,7 @@ window.CS_DECKS = {
     "title": "Medical Bill Reductions (2 of 3)",
     "section": "Medical Bill Reductions",
     "text": [
-     "The goal is to negotiate lower bills, aiming to increase the Client's Net Settlement."
+     "The Goal is to negotiate Lower Bills, aiming to increase the Client's Net Settlement."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 28",
     "handout": "/handouts/std-ln1.pdf",
@@ -1694,7 +1694,7 @@ window.CS_DECKS = {
     "title": "Medical Bill Reductions (3 of 3)",
     "section": "Medical Bill Reductions",
     "text": [
-     "If the client's medical bills are lien-free, it remains wise for their attorney to negotiate these expenses to secure a lower amount and settle them from the total settlement."
+     "If the Client's Medical Bills are Lien-free, it remains wise for their Attorney to negotiate these Expenses to secure a Lower Amount and settle them from the Total Settlement."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 28",
     "handout": "/handouts/std-ln1.pdf",
@@ -1727,7 +1727,7 @@ window.CS_DECKS = {
     "title": "Process Flow",
     "section": "Lien Balance Verification Request",
     "text": [
-     "This essential step guarantees protection for both the firm and the client from medical expenses that surpass the established limits, which could result in increased losses or liability during the claim’s settlement process."
+     "This Essential Step guarantees Protection for both the Firm and the Client from Medical Expenses that surpass the Established Limits, which could result in Increased Losses or Liability during the Claim’s Settlement Process."
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 4",
     "handout": "/handouts/std-lv2.pdf",
@@ -1739,7 +1739,7 @@ window.CS_DECKS = {
     "title": "Purpose and Relevance",
     "section": "Summary",
     "text": [
-     "Verifying lien balances is essential in legal and financial cases involving medical treatments. A lien is a legal claim on part of the settlement owed to healthcare providers before the client receives their net amount. This verification ensures accurate allocation of funds, safeguarding both the client and the company from discrepancies."
+     "Verifying Lien Balances is essential in Legal and Financial Cases involving Medical Treatments. A Lien is a Legal Claim on Part of the Settlement owed to Healthcare Providers before the Client receives their Net Amount. This Verification ensures Accurate Allocation of Funds, safeguarding both the Client and the Company from Discrepancies."
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 39",
     "handout": "/handouts/std-lv3.pdf",
@@ -1751,7 +1751,7 @@ window.CS_DECKS = {
     "title": "Impact on Settlements",
     "section": "Summary",
     "text": [
-     "Unverified liens can significantly reduce the final amount the client takes home. Therefore, the verification process ensures all bills and liens are legitimate and accounted for, preventing overpayment or double payment."
+     "Unverified Liens can significantly reduce the Final Amount the Client takes Home. Therefore, the Verification Process ensures all Bills and Liens are legitimate and accounted for, preventing overpayment or double Payment."
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 40",
     "handout": "/handouts/std-lv3.pdf",
@@ -1763,9 +1763,9 @@ window.CS_DECKS = {
     "title": "Step 1: Gather Relevant Information",
     "section": "Process Flow",
     "text": [
-     "Client Details: Full name, claim number, date of birth, and case number.",
-     "Lienholder Information: Name of the lienholder (e.g., attorney, health insurance provider, medical provider, or hospital).",
-     "Service Details: The dates of service or treatment, and the total amount claimed to be owed."
+     "Client Details: Full Name, Claim Number, Date of Birth, and Case Number.",
+     "Lienholder Information: Name of the Lienholder (e.g., Attorney, Health Insurance Provider, Medical Provider, or Hospital).",
+     "Service Details: The Dates of Service or Treatment, and the Total Amount claimed to be owed."
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 5",
     "handout": "/handouts/std-lv2.pdf",
@@ -1777,7 +1777,7 @@ window.CS_DECKS = {
     "title": "Step 2: Draft the Lien Balance Verification Request",
     "section": "Process Flow",
     "text": [
-     "The request should be formal, concise, and provide the essential information needed by the lienholder to process the verification."
+     "The Request should be formal, Concise, and provide the Essential Information needed by the Lienholder to process the Verification."
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 6",
     "handout": "/handouts/std-lv2.pdf",
@@ -1789,7 +1789,7 @@ window.CS_DECKS = {
     "title": "Process Flow (2 of 2)",
     "section": "Lien Balance Verification Request",
     "text": [
-     "When contacting collections agencies regarding liens that have been sent to them, be sure to inquire about the clients' balances. Additionally, request an email or fax confirmation that clearly displays the clients' balances."
+     "When contacting Collections Agencies regarding Liens that have been sent to them, be sure to inquire about the Clients' Balances. Additionally, request an Email or Fax Confirmation that clearly displays the Clients' Balances."
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 8",
     "handout": "/handouts/std-lv2.pdf",
@@ -1811,7 +1811,7 @@ window.CS_DECKS = {
     "title": "Step 3: Send the Lien Balance Verification Request",
     "section": "Process Flow",
     "text": [
-     "Send the request via certified mail, email, or fax (depending on the entity’s preference ) ensuring you have a record of the request for tracking and follow-up."
+     "Send the Request via Certified Mail, Email, or Fax (depending on the Entity’s Preference ) ensuring you have a Record of the Request for tracking and Follow-up."
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 10",
     "handout": "/handouts/std-lv2.pdf",
@@ -1823,7 +1823,7 @@ window.CS_DECKS = {
     "title": "Step 4: Review the Lienholder’s Response",
     "section": "Process Flow",
     "text": [
-     "Once you receive the response, review the balance details and ensure all charges are accurate and consistent with what has been documented in your records."
+     "Once you receive the Response, review the Balance Details and ensure all Charges are accurate and consistent with what has been documented in your Records."
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 11",
     "handout": "/handouts/std-lv2.pdf",
@@ -1835,7 +1835,7 @@ window.CS_DECKS = {
     "title": "Process Flow (1 of 2)",
     "section": "Step 4: Review the Lienholder’s Response",
     "text": [
-     "If you received a verified information via phone, proceed to sending a confirmation letter or email for documentation purposes."
+     "If you received a Verified Information via Phone, proceed to sending a Confirmation Letter or Email for Documentation Purposes."
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 12",
     "handout": "/handouts/std-lv2.pdf",
@@ -1847,7 +1847,7 @@ window.CS_DECKS = {
     "title": "Step 5: Negotiate if Necessary",
     "section": "Process Flow",
     "text": [
-     "If discrepancies are found or if the lien amount is higher than expected, engage in negotiations with the lienholder to resolve any issues or disputes."
+     "If Discrepancies are found or if the Lien Amount is higher than expected, engage in Negotiations with the Lienholder to resolve any Issues or Disputes."
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 14",
     "handout": "/handouts/std-lv2.pdf",
@@ -1859,7 +1859,7 @@ window.CS_DECKS = {
     "title": "Step 1",
     "section": "Process Flow",
     "text": [
-     "Access your CMS and navigate to the Meds Tab to locate the provider to whom you will be sending the request to."
+     "Access your CMS and navigate to the Meds Tab to locate the Provider to whom you will be sending the Request to."
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 16",
     "handout": "/handouts/std-lv2.pdf",
@@ -1871,8 +1871,8 @@ window.CS_DECKS = {
     "title": "Step 2",
     "section": "Process Flow",
     "text": [
-     "Navigate to the Medical LOR & Lien Balance Verification section within the Meds Tab.",
-     "Then, proceed to the Lien BV for Provider and Lien Holder, and select the “Lien BV v2 – Provider and Lien Holder (date)” template."
+     "Navigate to the Medical LOR & Lien Balance Verification Section within the Meds Tab.",
+     "Then, proceed to the Lien BV for Provider and Lien Holder, and select the “Lien BV v2 – Provider and Lien Holder (Date)” Template."
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 20",
     "handout": "/handouts/std-lv2.pdf",
@@ -1894,7 +1894,7 @@ window.CS_DECKS = {
     "title": "Step 6",
     "section": "Process Flow",
     "text": [
-     "Save the letter in your CMS or Drive, adhering to your firm's established protocols."
+     "Save the Letter in your CMS or Drive, adhering to your Firm's Established Protocols."
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 31",
     "handout": "/handouts/std-lv2.pdf",
@@ -1906,7 +1906,7 @@ window.CS_DECKS = {
     "title": "Final Lien Ledger",
     "section": "Process Flow",
     "text": [
-     "A Final Lien Ledger is a detailed document that summarizes all transactions related to the lien, including charges, credits, payments, and adjustments. This ledger is typically used to ensure that all financial aspects of the lien have been accounted for accurately before closing out the lien with a final payment."
+     "A Final Lien Ledger is a Detailed Document that summarizes all Transactions related to the Lien, including Charges, Credits, Payments, and Adjustments. This Ledger is typically used to ensure that all Financial Aspects of the Lien have been accounted for accurately before closing out the Lien with a Final Payment."
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 38",
     "handout": "/handouts/std-lv2.pdf",
@@ -1918,7 +1918,7 @@ window.CS_DECKS = {
     "title": "Process Flow (1 of 2)",
     "section": "Final Lien Ledger",
     "text": [
-     "Once received, Verify the accuracy of the document and save accordingly:",
+     "Once received, Verify the Accuracy of the Document and save accordingly:",
      "Name of the Client",
      "Name of the Medical Provider",
      "LDT (Last Day of Treatment)"
@@ -1946,8 +1946,8 @@ window.CS_DECKS = {
     "title": "Key Points (1 of 2)",
     "section": "Final Lien Ledger",
     "text": [
-     "Outstanding Charges: Detail any original charges that contributed to the lien balance.",
-     "Payments: Include all payments made to the lienholder, specifying dates and amounts."
+     "Outstanding Charges: Detail any Original Charges that contributed to the Lien Balance.",
+     "Payments: Include all Payments made to the Lienholder, Specifying Dates and Amounts."
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 40",
     "handout": "/handouts/std-lv2.pdf",
@@ -1959,8 +1959,8 @@ window.CS_DECKS = {
     "title": "Key Points (2 of 2)",
     "section": "Final Lien Ledger",
     "text": [
-     "Adjustments: If any reductions or adjustments were applied to the lien (e.g., negotiated discounts), those should be documented.",
-     "Final Payment: Once the lien has been fully paid, the balance should reflect $0, signifying that the lien has been satisfied."
+     "Adjustments: If any Reductions or Adjustments were applied to the Lien (e.g., Negotiated Discounts), those should be documented.",
+     "Final Payment: Once the Lien has been fully paid, the Balance should reflect $0, signifying that the Lien has been satisfied."
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 40",
     "handout": "/handouts/std-lv2.pdf",
@@ -1972,7 +1972,7 @@ window.CS_DECKS = {
     "title": "Process Flow",
     "section": "Final Lien Ledger",
     "text": [
-     "Ensure that the Final Lien Ledger is free of discrepancies, as it will serve as the partial reference for fully resolving the case. It is essential that all parties involved are fully informed of the final balance to maintain transparency."
+     "Ensure that the Final Lien Ledger is free of Discrepancies, as it will serve as the Partial Reference for fully resolving the Case. It is essential that all Parties involved are fully informed of the Final Balance to maintain Transparency."
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 41",
     "handout": "/handouts/std-lv2.pdf",
@@ -1984,8 +1984,8 @@ window.CS_DECKS = {
     "title": "Tracking",
     "section": "Process Flow",
     "text": [
-     "Ensure your CRM or tracking system is updated with each client's balance as per their respective provider.",
-     "Store all confirmation documents and files from providers—whether received via email, fax, or portal—within your CRM."
+     "Ensure your CRM or Tracking System is updated with each Client's Balance as per their Respective Provider.",
+     "Store all Confirmation Documents and Files from Providers—whether received via Email, Fax, or Portal—within your CRM."
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 43",
     "handout": "/handouts/std-lv2.pdf",
@@ -1997,7 +1997,7 @@ window.CS_DECKS = {
     "title": "Process Flow (5 of 8)",
     "section": "Tracking",
     "text": [
-     "Update the Balance Verification Tracker to ensure that requests were sent for balance verification for all the clients. Make certain that the notes on the trackers are precise and accurate for more straightforward tracking in the future, especially if there are changes to the balances for each provider in relation to the client's case."
+     "Update the Balance Verification Tracker to ensure that Requests were sent for Balance Verification for all the Clients. Make certain that the Notes on the Trackers are precise and accurate for more Straightforward Tracking in the Future, especially if there are Changes to the Balances for each Provider in Relation to the Client's Case."
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 49",
     "handout": "/handouts/std-lv2.pdf",
@@ -2009,7 +2009,7 @@ window.CS_DECKS = {
     "title": "Participating Entities",
     "section": "Entities Involved",
     "text": [
-     "Several entities can place a lien on a client's injury claim to ensure they are reimbursed once a settlement is reached. These liens represent a legal right to a portion of the settlement funds for the payment of services rendered or costs incurred."
+     "Several Entities can place a Lien on a Client's Injury Claim to ensure they are reimbursed once a Settlement is reached. These Liens represent a Legal Right to a Portion of the Settlement Funds for the Payment of Services rendered or Costs incurred."
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 4",
     "handout": "/handouts/std-lv3.pdf",
@@ -2021,7 +2021,7 @@ window.CS_DECKS = {
     "title": "Medical Providers",
     "section": "Participating Entities",
     "text": [
-     "Doctors, chiropractors, and other medical professionals who provided care on a lien basis can claim reimbursement for their services from the settlement. These liens ensure that the medical professionals are compensated for the treatments provided to the client without upfront payment."
+     "Doctors, Chiropractors, and Other Medical Professionals who provided Care on a Lien Basis can claim Reimbursement for their Services from the Settlement. These Liens ensure that the Medical Professionals are compensated for the Treatments provided to the Client without Upfront Payment."
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 5",
     "handout": "/handouts/std-lv3.pdf",
@@ -2033,7 +2033,7 @@ window.CS_DECKS = {
     "title": "Hospitals",
     "section": "Participating Entities",
     "text": [
-     "Hospitals can place liens for the services they rendered, including emergency care, surgeries, and any other medical treatments. In some cases, the hospital may place a lien even if health insurance covered some costs, depending on state laws and specific agreements."
+     "Hospitals can place Liens for the Services they rendered, including Emergency Care, Surgeries, and any Other Medical Treatments. In some Cases, the Hospital may place a Lien even if Health Insurance covered some Costs, depending on State Laws and Specific Agreements."
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 6",
     "handout": "/handouts/std-lv3.pdf",
@@ -2045,7 +2045,7 @@ window.CS_DECKS = {
     "title": "Third Party Lien Funders",
     "section": "Participating Entities",
     "text": [
-     "Private companies that provide loans or cash advances for medical bills or legal fees in exchange for a claim against the settlement."
+     "Private Companies that provide Loans or Cash Advances for Medical Bills or Legal Fees in Exchange for a Claim against the Settlement."
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 11",
     "handout": "/handouts/std-lv3.pdf",
@@ -2057,8 +2057,8 @@ window.CS_DECKS = {
     "title": "When a Lien Is Held by a Funder",
     "section": "Process Flow",
     "text": [
-     "Observe that in this instance, the liens are handled by RDG Holdings, LLC instead of the facility itself.",
-     "This scenario occurs when medical providers sell their invoices, transferring their rights to reimbursement to a third-party entity, typically a lienholder or a medical finance company."
+     "Observe that in this Instance, the Liens are handled by RDG Holdings, LLC instead of the Facility itself.",
+     "This Scenario occurs when Medical Providers sell their Invoices, transferring their Rights to reimbursement to a Third-party Entity, typically a Lienholder or a Medical Finance Company."
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 15",
     "handout": "/handouts/std-lv3.pdf",
@@ -2070,7 +2070,7 @@ window.CS_DECKS = {
     "title": "Check for Duplicate Liens",
     "section": "Process Flow",
     "text": [
-     "In some cases, the same medical bill may be sold to multiple parties, resulting in duplicate liens. Ensure that there is only one valid lienholder for the same set of services."
+     "In some Cases, the Same Medical Bill may be sold to Multiple Parties, resulting in Duplicate Liens. Ensure that there is only one Valid Lienholder for the Same Set of Services."
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 18",
     "handout": "/handouts/std-lv3.pdf",
@@ -2082,7 +2082,7 @@ window.CS_DECKS = {
     "title": "Request Lien Documentation",
     "section": "Process Flow",
     "text": [
-     "Request lien documentation from all lien claimants, including the lien agreement, proof of assignment from the medical provider, and supporting filings or notices. Compare dates and details to find inconsistencies or duplications."
+     "Request Lien Documentation from all Lien Claimants, including the Lien Agreement, Proof of Assignment from the Medical Provider, and supporting Filings or Notices. Compare Dates and Details to find Inconsistencies or Duplications."
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 19",
     "handout": "/handouts/std-lv3.pdf",
@@ -2094,7 +2094,7 @@ window.CS_DECKS = {
     "title": "Verify with the Original Provider",
     "section": "Process Flow",
     "text": [
-     "Contact the original medical provider to verify the assigned debt party. Clarify if multiple lienholders were assigned or if an administrative error occurred, ensuring only legitimate lienholders claim the payment."
+     "Contact the Original Medical Provider to verify the Assigned Debt Party. Clarify if Multiple Lienholders were assigned or if an Administrative Error occurred, ensuring only Legitimate Lienholders claim the Payment."
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 20",
     "handout": "/handouts/std-lv3.pdf",
@@ -2106,7 +2106,7 @@ window.CS_DECKS = {
     "title": "What Is ChartSwap?",
     "section": "Chartswap",
     "text": [
-     "ChartSwap is a secure, HIPAA-compliant platform designed to facilitate the exchange of medical records, bills, and other related documents between requesting parties and healthcare providers. It streamlines the process of fulfilling medical records requests, especially in the context of insurance claims, personal injury cases, and legal proceedings."
+     "ChartSwap is a Secure, HIPAA-compliant Platform designed to facilitate the Exchange of Medical Records, Bills, and Other Related Documents between requesting Parties and Healthcare Providers. It streamlines the Process of Fulfilling Medical Records Requests, especially in the Context of Insurance Claims, Personal Injury Cases, and Legal Proceedings."
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 26",
     "handout": "/handouts/std-lv3.pdf",
@@ -2118,7 +2118,7 @@ window.CS_DECKS = {
     "title": "ChartSwap for Lien Documents",
     "section": "Chartswap",
     "text": [
-     "In cases where medical providers have placed liens on settlements or judgments (common in personal injury claims), ChartSwap facilitates the exchange of lien-related documents. Providers can upload bills or lien information, and lienholders or law firms can access and download them for verification."
+     "In Cases where Medical Providers have placed Liens on Settlements or Judgments (common in Personal Injury Claims), ChartSwap facilitates the Exchange of Lien-related Documents. Providers can upload Bills or Lien Information, and Lienholders or Law Firms can access and download them for Verification."
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 27",
     "handout": "/handouts/std-lv3.pdf",
@@ -2130,7 +2130,7 @@ window.CS_DECKS = {
     "title": "Key Take Aways (1 of 3)",
     "section": "Summary",
     "text": [
-     "Accuracy is Key: Keeping accurate records and verifying liens ensures that settlements are processed smoothly, reducing the risk of disputes or overpayments."
+     "Accuracy is Key: Keeping Accurate Records and verifying Liens ensures that Settlements are processed smoothly, reducing the Risk of Disputes or Overpayments."
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 45",
     "handout": "/handouts/std-lv3.pdf",
@@ -2142,7 +2142,7 @@ window.CS_DECKS = {
     "title": "Key Take Aways (2 of 3)",
     "section": "Summary",
     "text": [
-     "Communication Matters: Regular and clear communication with lienholders, healthcare providers, and third-party handlers is essential to the lien verification process."
+     "Communication Matters: Regular and Clear Communication with Lienholders, Healthcare Providers, and Third-party Handlers is essential to the Lien Verification Process."
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 46",
     "handout": "/handouts/std-lv3.pdf",
@@ -2154,7 +2154,7 @@ window.CS_DECKS = {
     "title": "Key Take Aways (3 of 3)",
     "section": "Summary",
     "text": [
-     "Preparedness: Having a separate tracker and documentation for each case ensures that you are always ready to resolve discrepancies if something goes wrong during the process."
+     "Preparedness: Having a Separate Tracker and Documentation for each Case ensures that you are always ready to resolve Discrepancies if something goes wrong during the Process."
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 47",
     "handout": "/handouts/std-lv3.pdf",
@@ -2171,8 +2171,8 @@ window.CS_DECKS = {
     "title": "Lien Negotiation (3 of 3)",
     "section": "Introduction",
     "text": [
-     "This process begins immediately after the Settlement Negotiations are finalized and must be completed before the client's funds are disbursed.",
-     "The goal is to reduce lien amounts legally and ethically, maximizing the client's Net Recovery."
+     "This Process begins immediately after the Settlement Negotiations are finalized and must be completed before the Client's Funds are disbursed.",
+     "The Goal is to reduce Lien Amounts legally and ethically, maximizing the Client's Net Recovery."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 15",
     "handout": "/handouts/std-ln1.pdf",
@@ -2184,9 +2184,9 @@ window.CS_DECKS = {
     "title": "Settlement",
     "section": "Settlement",
     "text": [
-     "A Settlement is a voluntary agreement between two parties that ends a dispute and results in the dismissal of any litigation.",
-     "A Settlement can be beneficial because it speeds up the process of litigation and thereby avoids ongoing legal fees.",
-     "Parties tend to settle before going to court because a favorable outcome isn't guaranteed in a jury trial."
+     "A Settlement is a Voluntary Agreement between two Parties that ends a Dispute and Results in the Dismissal of any Litigation.",
+     "A Settlement can be beneficial because it speeds up the Process of Litigation and thereby avoids Ongoing Legal Fees.",
+     "Parties tend to settle before going to Court because a Favorable Outcome isn't guaranteed in a Jury Trial."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 16",
     "handout": "/handouts/std-ln1.pdf",
@@ -2225,7 +2225,7 @@ window.CS_DECKS = {
     "title": "What Is Subrogation? (1 of 2)",
     "section": "Subrogation and Reduction",
     "text": [
-     "Subrogation is the legal right of an insurance company (or other third-party payer) to seek reimbursement from the settlement or award you receive, for benefits they already paid on your behalf."
+     "Subrogation is the Legal Right of an Insurance Company (or Other Third-party Payer) to seek Reimbursement from the Settlement or Award you receive, for Benefits they already paid on your Behalf."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 18",
     "handout": "/handouts/std-ln1.pdf",
@@ -2237,9 +2237,9 @@ window.CS_DECKS = {
     "title": "What Is Subrogation? (2 of 2)",
     "section": "Subrogation and Reduction",
     "text": [
-     "PIP insurer pays $6,000 in medical bills.",
-     "You later settle your personal injury case for $30,000.",
-     "The PIP insurer may demand repayment of the $6,000 they paid (full or partial), depending on state law and policy terms."
+     "PIP Insurer pays $6,000 in Medical Bills.",
+     "You later settle your Personal Injury Case for $30,000.",
+     "The PIP Insurer may demand Repayment of the $6,000 they paid (full or partial), depending on State Law and Policy Terms."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 18",
     "handout": "/handouts/std-ln1.pdf",
@@ -2251,9 +2251,9 @@ window.CS_DECKS = {
     "title": "What Is a Reduction? (1 of 2)",
     "section": "Subrogation and Reduction",
     "text": [
-     "A reduction is a negotiated decrease in the amount the insurer or lienholder will accept as repayment—often to ensure the client receives a fair share of the settlement.",
+     "A Reduction is a Negotiated Decrease in the Amount the Insurer or Lienholder will accept as Repayment—often to ensure the Client receives a Fair Share of the Settlement.",
      "Lien: $6,000",
-     "Attorney negotiates a 50% reduction"
+     "Attorney negotiates a 50% Reduction"
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 19",
     "handout": "/handouts/std-ln1.pdf",
@@ -2265,8 +2265,8 @@ window.CS_DECKS = {
     "title": "What Is a Reduction? (2 of 2)",
     "section": "Subrogation and Reduction",
     "text": [
-     "Final amount paid to lienholder: $3,000",
-     "Client keeps more of their net recovery."
+     "Final Amount paid to Lienholder: $3,000",
+     "Client keeps more of their Net Recovery."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 19",
     "handout": "/handouts/std-ln1.pdf",
@@ -2278,7 +2278,7 @@ window.CS_DECKS = {
     "title": "Identify Third-Party Payors",
     "section": "Subrogation and Reduction · Step 1 of 8",
     "text": [
-     "As soon as a personal injury file is opened, the legal assistant should determine who has paid the client's medical expenses. This includes checking for Personal Injury Protection (PIP) coverage, health insurance, Medicaid, Medicare, and any providers treating on a lien. A thorough intake and a review of medical bills and insurance information will help reveal all payors involved in the case."
+     "As soon as a Personal Injury File is opened, the Legal Assistant should determine who has paid the Client's Medical Expenses. This includes checking for Personal Injury Protection (PIP) Coverage, Health Insurance, Medicaid, Medicare, and any Providers treating on a Lien. A Thorough Intake and a Review of Medical Bills and Insurance Information will help reveal all Payors involved in the Case."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 20",
     "handout": "/handouts/std-ln1.pdf",
@@ -2290,7 +2290,7 @@ window.CS_DECKS = {
     "title": "Confirm Subrogation Rights or Liens",
     "section": "Subrogation and Reduction · Step 2 of 8",
     "text": [
-     "Once payors are identified, the next step is to contact them directly to ask whether they are asserting a right of subrogation or have filed a lien. Request confirmation in writing, along with an itemized ledger or a payment summary showing the exact amounts paid on behalf of the client. This documentation should be saved in the case file and updated regularly."
+     "Once Payors are identified, the Next Step is to contact them directly to ask whether they are asserting a Right of Subrogation or have filed a Lien. Request Confirmation in Writing, along with an Itemized Ledger or a Payment Summary showing the Exact Amounts paid on Behalf of the Client. This Documentation should be saved in the Case File and updated regularly."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 21",
     "handout": "/handouts/std-ln1.pdf",
@@ -2302,7 +2302,7 @@ window.CS_DECKS = {
     "title": "Track Payments and Build a Subrogation Log",
     "section": "Subrogation and Reduction · Step 3 of 8",
     "text": [
-     "The assistant should then maintain a detailed subrogation and lien log. This log tracks how much each third party has paid, what payments are still pending, and whether any portion is disputed. This step is essential for keeping the case organized and ensuring that the settlement breakdown later reflects all required repayments."
+     "The Assistant should then maintain a Detailed Subrogation and Lien Log. This Log tracks how much each Third Party has paid, what Payments are still pending, and whether any Portion is disputed. This Step is essential for keeping the Case organized and ensuring that the Settlement Breakdown later reflects all Required Repayments."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 22",
     "handout": "/handouts/std-ln1.pdf",
@@ -2314,7 +2314,7 @@ window.CS_DECKS = {
     "title": "Prepare for Negotiation",
     "section": "Subrogation and Reduction · Step 4 of 8",
     "text": [
-     "As the case nears settlement, the legal assistant may be asked to assist the attorney in preparing for lien or subrogation negotiations. This includes pulling together key documents such as medical records, billing summaries, hardship letters from the client (if applicable), and a preliminary disbursement sheet showing how much money will remain for the client after deductions."
+     "As the Case nears Settlement, the Legal Assistant may be asked to assist the Attorney in preparing for Lien or Subrogation Negotiations. This includes pulling together Key Documents such as Medical Records, Billing Summaries, Hardship Letters from the Client (if applicable), and a Preliminary Disbursement Sheet showing how Much Money will remain for the Client after Deductions."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 23",
     "handout": "/handouts/std-ln1.pdf",
@@ -2326,7 +2326,7 @@ window.CS_DECKS = {
     "title": "Assist with Requesting Reductions",
     "section": "Subrogation and Reduction · Step 5 of 8",
     "text": [
-     "If the attorney decides to request a reduction of a lien or subrogation claim, the legal assistant may draft the request letter and compile any supporting documentation. These requests often argue for fairness, proportionality to the settlement amount, or the client's financial need. Once sent, the assistant should follow up and document all correspondence until a response is received."
+     "If the Attorney decides to request a Reduction of a Lien or Subrogation Claim, the Legal Assistant may draft the Request Letter and compile any Supporting Documentation. These Requests often argue for Fairness, Proportionality to the Settlement Amount, or the Client's Financial Need. Once sent, the Assistant should follow up and document all Correspondence until a Response is received."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 24",
     "handout": "/handouts/std-ln1.pdf",
@@ -2338,7 +2338,7 @@ window.CS_DECKS = {
     "title": "Obtain Written Confirmation of the Reduction",
     "section": "Subrogation and Reduction · Step 6 of 8",
     "text": [
-     "After a reduction is successfully negotiated, the insurer or provider must issue written confirmation of the new, reduced amount. The legal assistant should carefully review this document for accuracy and save it to the case file. No payment should be made until written confirmation is received."
+     "After a Reduction is successfully negotiated, the Insurer or Provider must issue Written Confirmation of the New, Reduced Amount. The Legal Assistant should carefully review this Document for Accuracy and save it to the Case File. No Payment should be made until Written Confirmation is received."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 25",
     "handout": "/handouts/std-ln1.pdf",
@@ -2350,7 +2350,7 @@ window.CS_DECKS = {
     "title": "Reflect Reductions in the Net Sheet and Disburse Funds",
     "section": "Subrogation and Reduction · Step 7 of 8",
     "text": [
-     "With the reduced figures in hand, the assistant can update the final net sheet or disbursement statement to reflect the correct lien or subrogation payoff. After attorney review, payments can be processed. The assistant should ensure each third party is paid the correct amount and obtain receipts or acknowledgments of satisfaction."
+     "With the Reduced Figures in Hand, the Assistant can update the Final Net Sheet or Disbursement Statement to reflect the Correct Lien or Subrogation Payoff. After Attorney Review, Payments can be processed. The Assistant should ensure each Third Party is paid the Correct Amount and obtain Receipts or Acknowledgments of Satisfaction."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 26",
     "handout": "/handouts/std-ln1.pdf",
@@ -2362,7 +2362,7 @@ window.CS_DECKS = {
     "title": "Close Out and Document Everything",
     "section": "Subrogation and Reduction · Step 8 of 8",
     "text": [
-     "Finally, once all payments have been made, the legal assistant should confirm that all subrogation claims or liens have been resolved and that all documentation is complete. A final copy of the disbursement sheet, payoff letters, and receipts should be saved in the case file for audit or future reference."
+     "Finally, once all Payments have been made, the Legal Assistant should confirm that all Subrogation Claims or Liens have been resolved and that all Documentation is complete. A Final Copy of the Disbursement Sheet, Payoff Letters, and Receipts should be saved in the Case File for Audit or Future Reference."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 27",
     "handout": "/handouts/std-ln1.pdf",
@@ -2384,7 +2384,7 @@ window.CS_DECKS = {
     "title": "Medical Bill Reductions (1 of 3)",
     "section": "Medical Bill Reductions",
     "text": [
-     "If a Client is under a Letter of Protection and has Hospital Liens, Health Insurance Liens, or Medical Payment Liens, the Law Firm will resolve these debts using the client's Settlement Amount."
+     "If a Client is under a Letter of Protection and has Hospital Liens, Health Insurance Liens, or Medical Payment Liens, the Law Firm will resolve these Debts using the Client's Settlement Amount."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 28",
     "handout": "/handouts/std-ln1.pdf",
@@ -2396,7 +2396,7 @@ window.CS_DECKS = {
     "title": "Medical Bill Reductions (2 of 3)",
     "section": "Medical Bill Reductions",
     "text": [
-     "The goal is to negotiate lower bills, aiming to increase the Client's Net Settlement."
+     "The Goal is to negotiate Lower Bills, aiming to increase the Client's Net Settlement."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 28",
     "handout": "/handouts/std-ln1.pdf",
@@ -2408,7 +2408,7 @@ window.CS_DECKS = {
     "title": "Medical Bill Reductions (3 of 3)",
     "section": "Medical Bill Reductions",
     "text": [
-     "If the client's medical bills are lien-free, it remains wise for their attorney to negotiate these expenses to secure a lower amount and settle them from the total settlement."
+     "If the Client's Medical Bills are Lien-free, it remains wise for their Attorney to negotiate these Expenses to secure a Lower Amount and settle them from the Total Settlement."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 28",
     "handout": "/handouts/std-ln1.pdf",
@@ -2420,8 +2420,8 @@ window.CS_DECKS = {
     "title": "Why Reductions Matter (1 of 2)",
     "section": "Medical Bill Reductions",
     "text": [
-     "The last thing he/she and his/her Attorney want is to still be getting phone calls from debt collectors for these bills after the case has been closed.",
-     "It is the VA's job to communicate with the client's different medical providers and ask for these reductions."
+     "The Last Thing he/she and his/her Attorney want is to still be getting Phone Calls from Debt Collectors for these Bills after the Case has been closed.",
+     "It is the VA's Job to communicate with the Client's Different Medical Providers and ask for these Reductions."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 29",
     "handout": "/handouts/std-ln1.pdf",
@@ -2433,7 +2433,7 @@ window.CS_DECKS = {
     "title": "Why Reductions Matter (2 of 2)",
     "section": "Medical Bill Reductions",
     "text": [
-     "It is up to you to negotiate with them in order for your client to maximize his settlement. Sometimes their bills would exceed the settlement amount, hence you would need to find a way for the client to receive something."
+     "It is up to you to negotiate with them in Order for your Client to maximize his Settlement. Sometimes their Bills would exceed the Settlement Amount, hence you would need to find a Way for the Client to receive something."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 29",
     "handout": "/handouts/std-ln1.pdf",
@@ -2445,7 +2445,7 @@ window.CS_DECKS = {
     "title": "How to Request for a Reduction (1 of 3)",
     "section": "Medical Bill Reductions",
     "text": [
-     "Identify the Final Bill / Lien. When dealing with Medical Bills, compare the final amount to the standard pricing for that specific treatment (May vary by State). This will help us determine your maximum offer for reduction."
+     "Identify the Final Bill / Lien. When dealing with Medical Bills, compare the Final Amount to the Standard Pricing for that Specific Treatment (May vary by State). This will help us determine your Maximum Offer for Reduction."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 30",
     "handout": "/handouts/std-ln1.pdf",
@@ -2457,7 +2457,7 @@ window.CS_DECKS = {
     "title": "How to Request for a Reduction (2 of 3)",
     "section": "Medical Bill Reductions",
     "text": [
-     "Send a request for Reduction preferably via Email or Snail Mail."
+     "Send a Request for Reduction preferably via Email or Snail Mail."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 30",
     "handout": "/handouts/std-ln1.pdf",
@@ -2469,7 +2469,7 @@ window.CS_DECKS = {
     "title": "How to Request for a Reduction (3 of 3)",
     "section": "Medical Bill Reductions",
     "text": [
-     "Negotiate accordingly until goal is met."
+     "Negotiate accordingly until Goal is met."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 30",
     "handout": "/handouts/std-ln1.pdf",
@@ -2481,7 +2481,7 @@ window.CS_DECKS = {
     "title": "Why LOP Prices Are Higher (1 of 2)",
     "section": "Medical Bill Reductions",
     "text": [
-     "Delayed payment risk",
+     "Delayed Payment Risk",
      "Higher Default Rate"
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 30",
@@ -2494,8 +2494,8 @@ window.CS_DECKS = {
     "title": "Why LOP Prices Are Higher (2 of 2)",
     "section": "Medical Bill Reductions",
     "text": [
-     "Attorney negotiations expected",
-     "Medical providers often include a margin for potential lien reductions."
+     "Attorney Negotiations expected",
+     "Medical Providers often include a Margin for Potential Lien Reductions."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 30",
     "handout": "/handouts/std-ln1.pdf",
@@ -2507,9 +2507,9 @@ window.CS_DECKS = {
     "title": "Important Notes",
     "section": "Medical Bill Reductions",
     "text": [
-     "LOP prices are not regulated and vary widely by provider and region.",
-     "Some states (like Texas and Florida) have seen litigation over excessive LOP charges.",
-     "Insurance companies often challenge LOP bills in court as inflated."
+     "LOP Prices are not regulated and vary widely by Provider and Region.",
+     "Some States (like Texas and Florida) have seen Litigation over Excessive LOP Charges.",
+     "Insurance Companies often challenge LOP Bills in Court as inflated."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 30",
     "handout": "/handouts/std-ln1.pdf",
@@ -2538,7 +2538,7 @@ window.CS_DECKS = {
     "text": [
      "Treatment | California (LA) | Florida (Miami) | Texas (Dallas) | New York (NYC) | Illinois (Chicago)",
      "MRI – Lumbar Spine | $700 / $2,300 (LOP) | $600 / $2,500 (LOP) | $600 / $2,400 (LOP) | $800 / $2,800 (LOP) | $650 / $2,400 (LOP)",
-     "Chiropractic (per visit) | $65 / $200 (LOP) | $60 / $180 (LOP) | $55 / $175 (LOP) | $70 / $220 (LOP) | $60 / $190 (LOP)"
+     "Chiropractic (per Visit) | $65 / $200 (LOP) | $60 / $180 (LOP) | $55 / $175 (LOP) | $70 / $220 (LOP) | $60 / $190 (LOP)"
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 31",
     "handout": "/handouts/std-ln1.pdf",
@@ -2551,7 +2551,7 @@ window.CS_DECKS = {
     "section": "Medical Bill Reductions",
     "text": [
      "Treatment | California (LA) | Florida (Miami) | Texas (Dallas) | New York (NYC) | Illinois (Chicago)",
-     "Physical Therapy (per session) | $125 / $350 (LOP) | $100 / $300 (LOP) | $110 / $325 (LOP) | $130 / $375 (LOP) | $120 / $340 (LOP)",
+     "Physical Therapy (per Session) | $125 / $350 (LOP) | $100 / $300 (LOP) | $110 / $325 (LOP) | $130 / $375 (LOP) | $120 / $340 (LOP)",
      "Epidural Steroid Injection | $1,800 / $4,500 (LOP) | $1,500 / $4,800 (LOP) | $1,600 / $4,600 (LOP) | $2,000 / $5,500 (LOP) | $1,900 / $5,000 (LOP)",
      "Orthopedic Consultation | $275 / $600 (LOP) | $250 / $550 (LOP) | $260 / $575 (LOP) | $300 / $650 (LOP) | $270 / $600 (LOP)"
     ],

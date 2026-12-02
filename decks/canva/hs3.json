@@ -111,7 +111,7 @@
   {
    "kicker": "Fundamentals",
    "title": "Notice of Lien (1 of 3)",
-   "lead": "A Notice of Lien is a correspondence from the health insurance provider to the law firm, indicating that they may have settled claims associated with the accident and are expecting reimbursement at the conclusion of the case.",
+   "lead": "A Notice of Lien is a Correspondence from the Health Insurance Provider to the Law Firm, indicating that they may have settled Claims associated with the Accident and are expecting Reimbursement at the Conclusion of the Case.",
    "notes": "Here we cover the notice of lien. It is correspondence from the health insurance provider to the law firm saying it may have paid claims tied to the accident and expects reimbursement when the case concludes. Treat it as an official claim against the recovery. Log it, save it to the file, and update your lien tracking. A notice is not yet the final amount; it tells us the plan has an interest.",
    "type": "content",
    "src": [
@@ -122,7 +122,7 @@
   {
    "kicker": "Fundamentals",
    "title": "Notice of Lien (2 of 3)",
-   "lead": "This represents a lien on the settlement. The health insurance subrogation company waits for the law firm to reimburse the health insurance provider once the case is resolved.",
+   "lead": "This represents a Lien on the Settlement. The Health Insurance Subrogation Company waits for the Law Firm to reimburse the Health Insurance Provider once the Case is resolved.",
    "notes": "This slide explains what the notice means for us. It represents a lien on the settlement. The health insurance subrogation company is waiting for the law firm to reimburse the health insurance provider once the case is resolved. In other words, the money comes out of the settlement through our office, so we are responsible for making sure that lien is handled before the client is paid.",
    "type": "content",
    "src": [
@@ -165,10 +165,10 @@
   },
   {
    "kicker": "HI Subro Work Flow",
-   "title": "Step 2: Confirm whether the client was transported to the hospital.",
+   "title": "Step 2: Confirm whether the Client was transported to the Hospital.",
    "bullets": [
-    "Was the client transported to a Hospital? Which Hospital?",
-    "Was the client transported by an EMS? Which Company?",
+    "Was the Client transported to a Hospital? Which Hospital?",
+    "Was the Client transported by an EMS? Which Company?",
     "Was there Xrays / CT Scans taken?"
    ],
    "notes": "Step two is confirming whether the client was transported to the hospital. Ask three questions. Was the client taken to a hospital, and which one? Was the client transported by EMS, and which company? Were x-rays or CT scans taken? Each answer points to a provider whose bills may have gone to health insurance, so each one may end up on the lien.",
@@ -181,9 +181,9 @@
   {
    "kicker": "HI Subro Work Flow",
    "title": "Step 3 (1 of 2)",
-   "lead": "Obtain Health Insurance information and ID",
+   "lead": "Obtain Health Insurance Information and ID",
    "bullets": [
-    "Call the member services’ phone number written on the back of the client’s health insurance card to obtain information on how you can send LORs and HIPAA and to confirm if they handle subrogation and obtain particulars accordingly."
+    "Call the Member Services’ Phone Number written on the Back of the Client’s Health Insurance Card to obtain Information on how you can send LORs and HIPAA and to confirm if they handle Subrogation and obtain Particulars accordingly."
    ],
    "image": "/decks/canva/img/hs3/p13.png",
    "notes": "Step three is obtaining the health insurance information and ID. Call the member services number on the back of the client's card. Ask how to send letters of representation and the HIPAA authorization, and confirm whether they handle subrogation themselves. Then write down the particulars they give you. Having a copy of the card on file makes this call much quicker.",
@@ -196,9 +196,9 @@
   {
    "kicker": "HI Subro Work Flow",
    "title": "Step 3 (2 of 2)",
-   "lead": "Obtain Health Insurance information and ID",
+   "lead": "Obtain Health Insurance Information and ID",
    "bullets": [
-    "Remember: DO NOT Provide any information of the defendant’s Insurance, claim number and other pertinent information."
+    "Remember: DO NOT Provide any Information of the Defendant’s Insurance, Claim Number and Other Pertinent Information."
    ],
    "notes": "One important caution on that call. Do not provide any information about the defendant's insurance, the claim number or other pertinent details. Member services only needs what it takes to identify our client and set up the subrogation file. Share only what is needed, and let the attorney decide what else, if anything, goes to the plan.",
    "type": "content",
@@ -212,7 +212,7 @@
    "title": "Step 4 (1 of 3)",
    "lead": "Set Up the Health Subro Information in your CMS",
    "bullets": [
-    "***Presented in accordance to FileVine – may differ based on the firm."
+    "***Presented in Accordance to FileVine – may differ based on the Firm."
    ],
    "image": "/decks/canva/img/hs3/p14.png",
    "notes": "Step four is setting up the health subrogation information in your case management system. In FileVine, open the Insurance-Health section shown here. This is where the insured party, the claims adjuster and the insurance company are recorded. Getting this right now saves everyone time later, because every letter we generate pulls from these fields.",
@@ -257,7 +257,7 @@
    "title": "Step 5 (1 of 7)",
    "lead": "Generating Letter of Subrogation",
    "bullets": [
-    "***Presented in accordance to FileVine – may differ based on the firm."
+    "***Presented in Accordance to FileVine – may differ based on the Firm."
    ],
    "image": "/decks/canva/img/hs3/p17.png",
    "notes": "Step five is generating the letter of subrogation. In FileVine, go to Insurance-Health, and under Health Insurance Subrogation you will see the Regenerate button, highlighted here. Below it is the abundance of caution letter, which we will meet again later. Generating from the system keeps the client and insurance details consistent with what you entered in step four.",
@@ -272,7 +272,7 @@
    "title": "Step 5 (2 of 7)",
    "lead": "Generating Letter of Subrogation",
    "bullets": [
-    "***Presented in accordance to FileVine – may differ based on the firm."
+    "***Presented in Accordance to FileVine – may differ based on the Firm."
    ],
    "image": "/decks/canva/img/hs3/p18.png",
    "notes": "This screenshot shows the two clicks. Click Generate or Regenerate to create the letter, then use the arrow beside the file name to download it, or preview it first. Always open the downloaded letter and read it before sending. A generated letter is only as accurate as the fields behind it.",
@@ -287,7 +287,7 @@
    "title": "Step 5 (3 of 7)",
    "lead": "Editing Subrogation LOR with a Signed HIPAA Form",
    "bullets": [
-    "***Presented in accordance to FileVine – may differ based on the firm."
+    "***Presented in Accordance to FileVine – may differ based on the Firm."
    ],
    "image": "/decks/canva/img/hs3/p19.png",
    "notes": "Next we edit the subrogation letter of representation before it goes out with a signed HIPAA form. Here is a sample. The highlights show what to check: the sending method at the top, the greeting, and the enclosure line listing the HIPAA. Read the body too, so the client details and dates match the file.",
@@ -302,8 +302,8 @@
    "title": "Step 5 (4 of 7)",
    "lead": "Editing Subrogation LOR with a Signed HIPAA Form",
    "bullets": [
-    "Pay attention to whether the letter request will be sent via facsimile, first-class mail, and/or email, and make sure to specify the method you are using to send the request.",
-    "***Presented in accordance to FileVine – may differ based on the firm."
+    "Pay Attention to whether the Letter Request will be sent via Facsimile, First-class Mail, and/or Email, and make sure to specify the Method you are using to send the Request.",
+    "***Presented in Accordance to FileVine – may differ based on the Firm."
    ],
    "image": "/decks/canva/img/hs3/p20.png",
    "notes": "Pay attention to how the letter will be sent: by fax, first-class mail, email, or a mix. Then state that method at the top of the letter, as the sample does. That line becomes our record of how and where we sent the request, which matters if the company later says it never received it.",
@@ -319,7 +319,7 @@
    "lead": "Editing Subrogation LOR with a Signed HIPAA Form",
    "bullets": [
     "Download the HIPAA Form and edit accordingly",
-    "***Presented in accordance to FileVine – may differ based on the firm."
+    "***Presented in Accordance to FileVine – may differ based on the Firm."
    ],
    "image": "/decks/canva/img/hs3/p21.png",
    "notes": "Now the HIPAA form. In FileVine it is saved in the Intake section, as shown. Download the HIPAA form and edit it for this request. The signed authorization is what allows the health insurer to share the client's information with us, so it has to go out with the letter.",
@@ -350,8 +350,8 @@
    "title": "Step 5 (7 of 7)",
    "lead": "Editing Subrogation LOR with a Signed HIPAA Form",
    "bullets": [
-    "Once downloaded, attach your HIPAA, either by using the insert or combine function in your Nitro.",
-    "***Presented in accordance to FileVine – may differ based on the firm."
+    "Once downloaded, attach your HIPAA, either by using the Insert or combine Function in your Nitro.",
+    "***Presented in Accordance to FileVine – may differ based on the Firm."
    ],
    "image": "/decks/canva/img/hs3/p23.png",
    "notes": "Once the HIPAA is downloaded, attach it to the letter. In Nitro, use the insert or combine function; the screenshot shows Edit, then Insert, then Insert from file. The result is one document: the letter followed by the signed HIPAA. Sending them together means the company has everything it needs in a single request.",
@@ -366,7 +366,7 @@
    "title": "Step 6: Sending the Letter with HI Card",
    "lead": "Sending the Letter may either be via FAX, Email, or Regular Mail.",
    "bullets": [
-    "***Presented in accordance to FileVine – may differ based on the firm."
+    "***Presented in Accordance to FileVine – may differ based on the Firm."
    ],
    "image": "/decks/canva/img/hs3/p24.png",
    "notes": "Step six is sending the letter with the health insurance card. It may go by fax, email or regular mail. This screenshot shows a fax sent through email: add 1 at the beginning of the fax number and the fax service address, and use the subject line format client's name, insurance provider, type of letter. A clear subject line makes the request easy to find later.",
@@ -379,7 +379,7 @@
   {
    "kicker": "HI Subro Work Flow",
    "title": "Step 7: Confirm Receipt of the Letter (1 of 3)",
-   "lead": "Verify with the subrogation company within 15 to 30 days to ensure that the Letter of Request (LOR) was received and that a case has been established. The typical turnaround time for the initial lien is 30 days.",
+   "lead": "Verify with the Subrogation Company within 15 to 30 Days to ensure that the Letter of Request (LOR) was received and that a Case has been established. The Typical Turnaround Time for the Initial Lien is 30 Days.",
    "notes": "Step seven is confirming receipt. Verify with the subrogation company within fifteen to thirty days that our letter was received and that a case has been set up on their side. The typical turnaround for the initial lien is thirty days. So if you call at day twenty and they have no record, you have time to resend before the delay builds.",
    "type": "content",
    "src": [
@@ -390,7 +390,7 @@
   {
    "kicker": "HI Subro Work Flow · Lien Protection Letter",
    "title": "Step 7: Confirm Receipt of the Letter (2 of 3)",
-   "lead": "Due to certain companies requiring 1P/3P insurance information, we can provide a lien protection letter to guarantee that the lien will be settled upon resolution.",
+   "lead": "Due to Certain Companies requiring 1P/3P Insurance Information, we can provide a Lien Protection Letter to guarantee that the Lien will be settled upon Resolution.",
    "notes": "Some companies ask for first-party or third-party insurance information. Instead, we can provide a lien protection letter, which guarantees that the lien will be settled when the case resolves. It is a commitment that we will protect the lien out of the settlement, so only send it when it is appropriate and approved on the file.",
    "type": "content",
    "src": [
@@ -412,7 +412,7 @@
   {
    "kicker": "HI Subro Work Flow",
    "title": "Step 8: Review the Subro Lien (1 of 6)",
-   "lead": "Save the subrogation lien in the health insurance tab of your CMS and update the lien amount. Confirm claims include expenses from the hospital, ER physician, radiology, ambulance, and other providers using health insurance. Ensure the amount matches the bills under the medications tab.",
+   "lead": "Save the Subrogation Lien in the Health Insurance Tab of your CMS and update the Lien Amount. Confirm Claims include Expenses from the Hospital, ER Physician, Radiology, Ambulance, and Other Providers using Health Insurance. Ensure the Amount matches the Bills under the Medications Tab.",
    "notes": "Step eight is reviewing the subrogation lien. Save it in the health insurance tab of your case management system and update the lien amount. Then check that the claims include the hospital, ER physician, radiology, ambulance and any other providers who billed health insurance. Make sure the amount matches the bills recorded under the medications tab. Gaps here usually mean a bill is missing somewhere.",
    "type": "content",
    "src": [
@@ -423,9 +423,9 @@
   {
    "kicker": "HI Subro Work Flow · Abundance Letter with Medical Bill",
    "title": "Step 8: Review the Subro Lien (2 of 6)",
-   "lead": "If providers have the health insurance information and billed it correctly, allow more time for claims processing. Request again after 1 month.",
+   "lead": "If Providers have the Health Insurance Information and billed it correctly, allow More Time for Claims Processing. Request again after 1 Month.",
    "bullets": [
-    "If the bill shows HI payment but claim is not on the lien, send an abundance letter."
+    "If the Bill shows HI Payment but Claim is not on the Lien, send an Abundance Letter."
    ],
    "notes": "If providers have the health insurance information and billed it correctly, give the claims time to process and request the lien again after a month. If a bill shows a health insurance payment but that claim is not on the lien, send an abundance letter. An incomplete lien now can turn into a surprise later, after funds have gone out.",
    "type": "content",
@@ -448,7 +448,7 @@
   {
    "kicker": "HI Subro Work Flow · Subrogation Removal Request",
    "title": "Step 8: Review the Subro Lien (4 of 6)",
-   "lead": "If unrelated claims are on the lien, send a request for removal.",
+   "lead": "If Unrelated Claims are on the Lien, send a Request for Removal.",
    "notes": "The other side of step eight is removing claims that do not belong. If unrelated claims are on the lien, send a request for removal. For example, a routine visit for an ongoing condition that has nothing to do with the accident should not be repaid out of the injury settlement. Be specific, so the request is easy to act on.",
    "type": "content",
    "src": [
@@ -470,7 +470,7 @@
   {
    "kicker": "HI Subro Work Flow",
    "title": "Step 8: Review the Subro Lien (6 of 6)",
-   "lead": "If providers do not have the health insurance information, claims will not be processed. Ideally, the patient should provide this information to them at the time of service. However, if the patient fails to do so, we can send the HI info to the provider",
+   "lead": "If Providers do not have the Health Insurance Information, Claims will not be processed. Ideally, the Patient should provide this Information to them at the Time of Service. However, if the Patient fails to do so, we can send the HI Info to the Provider",
    "notes": "If providers do not have the health insurance information, their claims will not be processed, so they will not appear on the lien. Ideally the patient gives that information at the time of service. If the patient did not, we can send the health insurance information to the provider ourselves. That gets the bill processed through insurance instead of sitting unpaid.",
    "type": "content",
    "src": [
@@ -492,9 +492,9 @@
   {
    "kicker": "HI Subro Work Flow",
    "title": "Step 9: Request Final Lien (2 of 2)",
-   "lead": "When case moves to settlement, request for the final lien. Some companies will require settlement information before sending the final lien.",
+   "lead": "When Case moves to Settlement, Request for the Final Lien. Some Companies will require Settlement Information before sending the Final Lien.",
    "bullets": [
-    "Make sure to update the disbursment sheet."
+    "Make sure to update the Disbursment Sheet."
    ],
    "notes": "When the case moves to settlement, request the final lien. Some companies require settlement information before they send it, so have those details ready. Then update the disbursement sheet with the final number so the closing statement is accurate. A common mistake is disbursing using an old interim figure instead of the final lien.",
    "type": "content",
@@ -523,7 +523,7 @@
     "hs3",
     37
    ],
-   "lead": "Occasionally, ER physicians may prefer to receive payment through the settlement rather than through insurance. If this happens, after you have sent the billing letter to the health insurance company along with a HIPAA release and insurance card, reach out to the ER physician. Instruct them to return the bills to the hospital so that the hospital can proceed with billing the insurance."
+   "lead": "Occasionally, ER Physicians may prefer to receive Payment through the Settlement rather than through Insurance. If this happens, after you have sent the Billing Letter to the Health Insurance Company along with a HIPAA Release and Insurance Card, reach out to the ER Physician. Instruct them to return the Bills to the Hospital so that the Hospital can proceed with billing the Insurance."
   },
   {
    "kicker": "HI Subro Work Flow",
@@ -543,7 +543,7 @@
    "title": "After Bills Have Been Submitted (1 of 3)",
    "lead": "Call the Subrogation Department and request the UPDATED SUBROGATION LIEN LEDGER.",
    "bullets": [
-    "Updated liens take anywhere from 2 weeks to 30 -60 days to obtain."
+    "Updated Liens take anywhere from 2 Weeks to 30 -60 Days to obtain."
    ],
    "notes": "After the bills have been submitted, call the subrogation department and request the updated subrogation lien ledger. Plan for the wait: updated liens take anywhere from two weeks to thirty to sixty days. Put a follow-up date on the file so the request does not get lost while the case moves toward settlement.",
    "type": "content",
@@ -555,7 +555,7 @@
   {
    "kicker": "HI Subro Work Flow",
    "title": "Final Subrogation Lien Letter (1 of 2)",
-   "lead": "A Final Subrogation Lien Letter is a formal communication sent by an insurance company or healthcare provider to a third party (often another insurance company, attorney, or liable party) requesting reimbursement for expenses that have been paid on behalf of the insured or injured party. The letter confirms the final amount of the lien and outlines the subrogation claim, which is the process by which the insurer seeks to recover the costs they have already covered.",
+   "lead": "A Final Subrogation Lien Letter is a Formal Communication sent by an Insurance Company or Healthcare Provider to a Third Party (often another Insurance Company, Attorney, or Liable Party) requesting Reimbursement for Expenses that have been paid on Behalf of the Insured or injured Party. The Letter confirms the Final Amount of the Lien and outlines the Subrogation Claim, which is the Process by which the Insurer seeks to recover the Costs they have already covered.",
    "notes": "A final subrogation lien letter is the formal communication from the insurer or provider asking for reimbursement of what it paid on behalf of the insured or injured party. Two things make it important: it confirms the final amount of the lien, and it outlines the subrogation claim. This is the document the disbursement is built on.",
    "type": "content",
    "src": [
@@ -577,7 +577,7 @@
   {
    "kicker": "HI Subro Work Flow",
    "title": "After Bills Have Been Submitted (1 of 2)",
-   "lead": "A Cost-Benefit Analysis (CBA) is a systematic approach used to evaluate the financial and non-financial advantages (benefits) and disadvantages (costs) of a decision, project, or policy. It helps decision-makers assess whether the benefits of a certain action outweigh the costs and determine the most financially sound option.",
+   "lead": "A Cost-Benefit Analysis (CBA) is a Systematic Approach used to evaluate the Financial and Non-financial Advantages (Benefits) and Disadvantages (Costs) of a Decision, Project, or Policy. It helps Decision-makers assess whether the Benefits of a Certain Action outweigh the Costs and determine the most financially Sound Option.",
    "notes": "Before the next slide, a definition. A cost-benefit analysis is a systematic way to weigh the benefits of a decision against its costs, financial and non-financial. It helps decide whether an action is worth taking. We use this thinking when deciding whether a disputed bill on a lien is worth the time it takes to remove.",
    "type": "content",
    "src": [
@@ -588,7 +588,7 @@
   {
    "kicker": "HI Subro Work Flow",
    "title": "After Bills Have Been Submitted (2 of 2)",
-   "lead": "REVIEW the lien again to ensure all RELEVANT bills are on the lien. Request to remove irrelevant bills. REMEMBER to weigh the cost-benefit analysis of the amount of the bill and the work that you would need to put in to remove the bill. Pick your battles, some bills are not worth fighting as they would cost you more in time to remove.",
+   "lead": "REVIEW the Lien again to ensure all RELEVANT Bills are on the Lien. Request to remove Irrelevant Bills. REMEMBER to weigh the Cost-benefit Analysis of the Amount of the Bill and the Work that you would need to put in to remove the Bill. Pick your Battles, some Bills are not worth fighting as they would cost you more in Time to remove.",
    "notes": "This slide is about judgment. Review the lien again to make sure all relevant bills are on it, and request removal of irrelevant ones. But weigh the cost-benefit. If a disputed charge is small and removing it would take hours of calls and letters, it may not be worth the fight. Pick your battles.",
    "type": "content",
    "src": [
@@ -627,10 +627,10 @@
     "hs3",
     45
    ],
-   "lead": "You can request a reduction of the subrogation lien amount, with potential outcomes being:",
+   "lead": "You can request a Reduction of the Subrogation Lien Amount, with Potential Outcomes being:",
    "bullets": [
-    "Approved Reduction: The lien reduction request is approved and you can pay the reduced amount.",
-    "Rejected Request for Lien Reduction: The request was denied."
+    "Approved Reduction: The Lien Reduction Request is approved and you can pay the Reduced Amount.",
+    "Rejected Request for Lien Reduction: The Request was denied."
    ]
   },
   {
@@ -643,7 +643,7 @@
     45
    ],
    "bullets": [
-    "Counter Offer of Lien Reduction: Health insurance companies may propose a different amount or request settlement information, which you can choose to provide or accept."
+    "Counter Offer of Lien Reduction: Health Insurance Companies may propose a Different Amount or request Settlement Information, which you can choose to provide or accept."
    ]
   },
   {
@@ -671,7 +671,7 @@
   {
    "kicker": "HI Subro Work Flow",
    "title": "Subrogation Lien Ledger (2 of 3)",
-   "lead": "Ensure that the DATES and SERVICES are linked to the incident. Review your records to confirm whether all bills are accounted for or if any are missing. Depending on the situation, you may choose to request the bills and records or not. This typically depends on whether you require them for the demand. Research the providers online to ascertain their affiliations and see if they are connected to the collision.",
+   "lead": "Ensure that the DATES and SERVICES are linked to the Incident. Review your Records to confirm whether all Bills are accounted for or if any are missing. Depending on the Situation, you may choose to request the Bills and Records or not. This typically depends on whether you require them for the Demand. Research the Providers online to ascertain their Affiliations and see if they are connected to the Collision.",
    "notes": "When reading the ledger, check that the dates and services are linked to the incident. Compare against your records to see whether all bills are accounted for. Decide whether to request bills and records, which usually depends on whether you need them for the demand. If you do not recognize a provider, research it online to see whether it connects to the collision.",
    "type": "content",
    "src": [
@@ -682,7 +682,7 @@
   {
    "kicker": "HI Subro Work Flow",
    "title": "Subrogation Lien Ledger (3 of 3)",
-   "lead": "Check the lien to determine if any bills are absent. Additionally, ask for any bills you need to examine to ensure that all figures are accurate. In certain situations, it may be best not to request the bills and records, especially if the policy limits have been exceeded and you need to interplead the funds.",
+   "lead": "Check the Lien to determine if any Bills are absent. Additionally, ask for any Bills you need to examine to ensure that all Figures are accurate. In Certain Situations, it may be best not to request the Bills and Records, especially if the Policy Limits have been exceeded and you need to interplead the Funds.",
    "notes": "Check the lien for any bills that are absent, and ask for any bills you need to confirm the figures are accurate. But there are situations where it is best not to request the bills and records, especially when the policy limits have been exceeded and the funds need to be interpleaded. Check with the attorney before deciding.",
    "type": "content",
    "src": [

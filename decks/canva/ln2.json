@@ -35,8 +35,8 @@
    ],
    "bullets": [
     "ERISA = Employee Retirement Income Security Act of 1974",
-    "Governs most private, employer-sponsored health plans",
-    "ERISA liens arise when a plan pays accident-related medical bills"
+    "Governs most Private, Employer-sponsored Health Plans",
+    "ERISA Liens arise when a Plan pays Accident-related Medical Bills"
    ]
   },
   {
@@ -49,8 +49,8 @@
     3
    ],
    "bullets": [
-    "Plan demands reimbursement from settlement (subrogation)",
-    "⚠️ ERISA liens are governed by federal law, not state law"
+    "Plan demands Reimbursement from Settlement (Subrogation)",
+    "⚠️ ERISA Liens are governed by Federal Law, not State Law"
    ]
   },
   {
@@ -63,9 +63,9 @@
     4
    ],
    "bullets": [
-    "ERISA plans often have an absolute right to reimbursement",
-    "Federal law can override state lien reduction rules",
-    "Common state defenses may NOT apply: ❌ Made Whole Doctrine ❌ Common Fund Doctrine"
+    "ERISA Plans often have an Absolute Right to reimbursement",
+    "Federal Law can override State Lien Reduction Rules",
+    "Common State Defenses may NOT apply: ❌ Made Whole Doctrine ❌ Common Fund Doctrine"
    ]
   },
   {
@@ -78,22 +78,22 @@
     4
    ],
    "bullets": [
-    "Negotiation depends entirely on plan documents",
-    "Bottom Line: ERISA = Harder to reduce, higher risk if mishandled"
+    "Negotiation depends entirely on Plan Documents",
+    "Bottom Line: ERISA = Harder to reduce, Higher Risk if mishandled"
    ]
   },
   {
    "type": "content",
    "kicker": "State Law Doctrines vs. ERISA",
    "title": "Made Whole Doctrine",
-   "lead": "Rule: Health plan gets reimbursed only after client is made whole (all losses covered)",
+   "lead": "Rule: Health Plan gets reimbursed only after Client is made whole (all Losses covered)",
    "bullets": [
-    "Note: Protects client first, but does not apply to ERISA liens"
+    "Note: Protects Client first, but does not apply to ERISA Liens"
    ],
    "example": [
-    "Medical bills = $6,000",
-    "Total losses = $10,000",
-    "Settlement = $8,000 → Plan may get reduced repayment"
+    "Medical Bills = $6,000",
+    "Total Losses = $10,000",
+    "Settlement = $8,000 → Plan may get reduced Repayment"
    ],
    "notes": "The made whole doctrine says a health plan gets reimbursed only after the client is made whole, meaning all of their losses are covered. In the example, medical bills are six thousand, total losses are ten thousand, and the case settles for eight thousand. The client has not been made whole, so the plan may get a reduced repayment. It protects the client first, but notice the note: it does not apply to ERISA liens.",
    "src": [
@@ -105,14 +105,14 @@
    "type": "content",
    "kicker": "State Law Doctrines vs. ERISA",
    "title": "Common Fund Doctrine",
-   "lead": "Rule: If attorney creates a settlement, plan may have to pay a share of legal fees",
+   "lead": "Rule: If Attorney creates a Settlement, Plan may have to pay a Share of Legal Fees",
    "bullets": [
-    "Note: ERISA plans usually ignore this doctrine"
+    "Note: ERISA Plans usually ignore this Doctrine"
    ],
    "example": [
     "Settlement = $50,000",
-    "Attorney fees = $10,000",
-    "Plan owed = $20,000 → May reduce repayment for attorney fees"
+    "Attorney Fees = $10,000",
+    "Plan owed = $20,000 → May reduce Repayment for Attorney Fees"
    ],
    "notes": "The common fund doctrine says that if the attorney's work creates the settlement, the plan may have to pay a share of the legal fees, because it benefits from that work. In the example, the settlement is fifty thousand, attorney fees are ten thousand, and the plan is owed twenty thousand, so the repayment may be reduced for attorney fees. But the note matters most: ERISA plans usually ignore this doctrine, so do not count on it.",
    "src": [
@@ -143,8 +143,8 @@
      ],
      [
       "Fully Insured (Non-ERISA)",
-      "Insurance company",
-      "State law",
+      "Insurance Company",
+      "State Law",
       "Easier"
      ]
     ]
@@ -164,11 +164,11 @@
     "ln2",
     8
    ],
-   "lead": "A health plan is most likely ERISA (self-funded) if you see any of the following:",
+   "lead": "A Health Plan is most likely ERISA (Self-funded) if you see any of the Following:",
    "bullets": [
-    "✔ Employer’s name or logo on plan documents",
+    "✔ Employer’s Name or Logo on Plan Documents",
     "✔ Employer listed as the Plan Sponsor",
-    "✔ Summary Plan Description (SPD) says “self-funded” or “ERISA plan”"
+    "✔ Summary Plan Description (SPD) says “Self-funded” or “ERISA Plan”"
    ]
   },
   {
@@ -181,15 +181,15 @@
     8
    ],
    "bullets": [
-    "✔ Plan states it is NOT subject to state insurance laws",
-    "✔ Payments come from an employer benefit fund"
+    "✔ Plan States it is NOT subject to State Insurance Laws",
+    "✔ Payments come from an Employer Benefit Fund"
    ]
   },
   {
    "type": "content",
    "kicker": "Identifying and Confirming ERISA Liens",
    "title": "Simple ERISA Spotting Checklist (3 of 4)",
-   "lead": "✔ The plan is administered by a Third-Party Administrator (TPA) or Administrative Services Only ASO, such as:",
+   "lead": "✔ The Plan is administered by a Third-Party Administrator (TPA) or Administrative Services Only ASO, such as:",
    "bullets": [
     "UMR",
     "Meritain Health",
@@ -210,8 +210,8 @@
    "kicker": "Identifying and Confirming ERISA Liens",
    "title": "Simple ERISA Spotting Checklist (4 of 4)",
    "bullets": [
-    "📌 Critical Rule: TPA or ASO = employer pays the claims → ERISA applies",
-    "📌 Important Reminder: A claim handled by Aetna, Cigna, or BCBS does NOT mean they paid the claim. Many ERISA plans only act as administrators."
+    "📌 Critical Rule: TPA or ASO = Employer pays the Claims → ERISA applies",
+    "📌 Important Reminder: A Claim handled by Aetna, Cigna, or BCBS does NOT mean they paid the Claim. Many ERISA plans only act as Administrators."
    ],
    "notes": "Two points to pin to your desk. The critical rule: if there is a TPA or an ASO arrangement, the employer pays the claims, and ERISA applies. The important reminder: a claim handled by Aetna, Cigna or BCBS does not mean that company paid the claim. Many of these carriers only act as administrators for an employer's plan. The name on the paperwork tells you who processed the claim, not who paid it.",
    "src": [
@@ -231,7 +231,7 @@
    "bullets": [
     "✅ Request the Summary Plan Description (SPD)",
     "✅ Request the Master Plan Document",
-    "✅ Confirm employer sponsorship"
+    "✅ Confirm Employer Sponsorship"
    ]
   },
   {
@@ -244,8 +244,8 @@
     11
    ],
    "bullets": [
-    "✅ Escalate to attorney before negotiation",
-    "✅ Flag as ERISA lien in Smart Advocate immediately to prevent settlement delays. Treat it as ERISA until confirmed."
+    "✅ Escalate to Attorney before Negotiation",
+    "✅ Flag as ERISA Lien in Smart Advocate immediately to prevent Settlement Delays. Treat it as ERISA until confirmed."
    ]
   },
   {
@@ -257,7 +257,7 @@
     "ln2",
     12
    ],
-   "lead": "What document do you have?",
+   "lead": "What Document do you have?",
    "bullets": [
     "☐ EOB",
     "☐ Lien / Reimbursement Letter",
@@ -302,8 +302,8 @@
    "title": "Step 3A: Independent Administrator Listed",
    "big": "3A",
    "bullets": [
-    "Indicators: “Administered by UMR” · “Self‑Funded Plan” · Employer name listed",
-    "✅ Conclusion: This is a TPA‑administered, self‑funded plan · ERISA applies",
+    "Indicators: “Administered by UMR” · “Self‑Funded Plan” · Employer Name listed",
+    "✅ Conclusion: This is a TPA‑administered, Self‑funded Plan · ERISA applies",
     "➡️ Action Items: Request SPD & Plan Document from the TPA · Confirm Plan Sponsor (Employer)"
    ],
    "notes": "Step 3A covers an independent administrator. Indicators include wording like administered by UMR, self-funded plan, and an employer name listed. The conclusion is that this is a TPA-administered, self-funded plan, so ERISA applies. Your action items are to request the Summary Plan Description and the plan document from the TPA, and to confirm the plan sponsor, which is the employer.",
@@ -321,9 +321,9 @@
     "ln2",
     15
    ],
-   "lead": "Ask the critical question: ❓ Is the plan Fully Insured or ASO/Self‑Funded?",
+   "lead": "Ask the Critical Question: ❓ Is the Plan Fully Insured or ASO/Self‑Funded?",
    "bullets": [
-    "Look for these words:",
+    "Look for these Words:",
     "“ASO”"
    ],
    "big": "3B"
@@ -348,9 +348,9 @@
    "title": "Step 3B: Major Carrier Listed (Aetna/Cigna/BCBS/UHC) (3 of 3)",
    "big": "3B",
    "bullets": [
-    "If YES → ASO/Self‑Funded: ✅ ERISA applies ➡️ Treat carrier as TPA‑equivalent",
-    "If NO → Fully Insured: ❌ Not ERISA (state‑regulated) ➡️ Handle as traditional insurance lien",
-    "⚠️ If unclear: ➡️ Call carrier and ask: “Is this an ASO/ self‑funded employer plan?”"
+    "If YES → ASO/Self‑Funded: ✅ ERISA applies ➡️ Treat Carrier as TPA‑equivalent",
+    "If NO → Fully Insured: ❌ Not ERISA (state‑regulated) ➡️ Handle as Traditional Insurance Lien",
+    "⚠️ If unclear: ➡️ Call Carrier and ask: “Is this an ASO/ Self‑funded Employer Plan?”"
    ],
    "notes": "If the answer is yes, it is ASO or self-funded, so ERISA applies and you treat the carrier like a TPA. If the answer is no, it is fully insured, not ERISA, and state-regulated, so you handle it as a traditional insurance lien. If it is unclear, do not guess. Call the carrier and ask the exact question on the slide: is this an ASO or self-funded employer plan?",
    "src": [
@@ -369,7 +369,7 @@
    ],
    "bullets": [
     "Examples: Rawlings · Equian · Optum Recovery",
-    "❌ They are NOT the plan administrator"
+    "❌ They are NOT the Plan Administrator"
    ],
    "big": "3C"
   },
@@ -383,7 +383,7 @@
     16
    ],
    "bullets": [
-    "➡️ Ask the vendor: Who is the Plan Sponsor (Employer)? · Who is the TPA / ASO Administrator? · Is the plan self‑funded under ERISA?",
+    "➡️ Ask the Vendor: Who is the Plan Sponsor (Employer)? · Who is the TPA / ASO Administrator? · Is the Plan self‑funded under ERISA?",
     "➡️ Proceed to Step 4"
    ]
   },
@@ -391,7 +391,7 @@
    "type": "content",
    "kicker": "ERISA Verification Flowchart (Step-by-Step)",
    "title": "Step 4: Identify the Plan Sponsor",
-   "lead": "Who pays the claims?",
+   "lead": "Who pays the Claims?",
    "bullets": [
     "Employer → Self‑Funded",
     "Insurance Company → Fully Insured"
@@ -420,7 +420,7 @@
    "title": "Step 5: Confirm ERISA Language",
    "lead": "Look for:",
    "bullets": [
-    "“This plan is governed by ERISA”",
+    "“This Plan is governed by ERISA”",
     "“Employer‑Sponsored Health Plan”",
     "“Summary Plan Description (SPD)”"
    ],
@@ -432,7 +432,7 @@
     "rows": [
      [
       "✅ ERISA Confirmed",
-      "⚠️ Request plan documents for confirmation"
+      "⚠️ Request Plan Documents for Confirmation"
      ]
     ]
    },
@@ -463,10 +463,10 @@
      ],
      [
       "Employer is Plan Sponsor",
-      "Insurance company bears risk"
+      "Insurance Company bears Risk"
      ],
      [
-      "Administered by TPA or ASO carrier",
+      "Administered by TPA or ASO Carrier",
       ""
      ],
      [
@@ -493,14 +493,14 @@
     "rows": [
      [
       "Request SPD & Plan Document",
-      "Apply state law"
+      "Apply State Law"
      ],
      [
-      "Analyze reimbursement & subrogation rights",
-      "Standard lien negotiation"
+      "Analyze Reimbursement & Subrogation Rights",
+      "Standard Lien Negotiation"
      ],
      [
-      "Apply ERISA preemption rules",
+      "Apply ERISA Preemption Rules",
       ""
      ]
     ]
@@ -517,8 +517,8 @@
    ],
    "bullets": [
     "TPA or ASO = usually ERISA",
-    "ASO ≠ non‑ERISA",
-    "Rawlings/Equian ≠ administrator"
+    "ASO ≠ Non‑ERISA",
+    "Rawlings/Equian ≠ Administrator"
    ]
   },
   {
@@ -540,11 +540,11 @@
    "kicker": "ERISA Verification",
    "title": "Common Pitfalls",
    "bullets": [
-    "❌ “Aetna means it’s insurance”",
+    "❌ “Aetna means it’s Insurance”",
     "✅ Aetna ASO = ERISA",
     "❌ “No ERISA mentioned, so not ERISA”",
-    "✅ ERISA can still apply — request documents",
-    "❌ “Recovery vendor controls the lien”",
+    "✅ ERISA can still apply — Request Documents",
+    "❌ “Recovery Vendor controls the Lien”",
     "✅ Rights come from the Plan Document"
    ],
    "cols": 2,
@@ -560,8 +560,8 @@
    "title": "Primary ERISA TPAs / ASO Administrators: UMR",
    "bullets": [
     "EOB may show: “UMR” · “Administered by UMR” · “Self-Funded Plan”",
-    "Key indicators: Employer listed as Plan Sponsor · ERISA language present",
-    "How to treat: ✅ ERISA TPA · Request ERISA plan documents from UMR or employer"
+    "Key Indicators: Employer listed as Plan Sponsor · ERISA Language present",
+    "How to treat: ✅ ERISA TPA · Request ERISA Plan Documents from UMR or Employer"
    ],
    "notes": "Now let's see how these names actually appear on paperwork. UMR is a primary ERISA TPA. The EOB may show UMR, administered by UMR, or self-funded plan. Key indicators are the employer listed as plan sponsor and ERISA language. Treat UMR as an ERISA TPA and request the ERISA plan documents from UMR or from the employer.",
    "src": [
@@ -575,8 +575,8 @@
    "title": "Primary ERISA TPAs / ASO Administrators: Meritain Health",
    "bullets": [
     "EOB may show: “Meritain Health” · “Meritain Health – Aetna Network”",
-    "Key indicators: Self-funded employer plan · ASO language",
-    "How to treat: ✅ ERISA TPA · Uses Aetna network, but Meritain is the administrator"
+    "Key Indicators: Self-funded Employer Plan · ASO Language",
+    "How to treat: ✅ ERISA TPA · Uses Aetna Network, but Meritain is the Administrator"
    ],
    "notes": "Meritain Health is another primary ERISA TPA. The EOB may say Meritain Health, or Meritain Health, Aetna Network. Key indicators are a self-funded employer plan and ASO language. Treat it as an ERISA TPA. Do not be thrown by the Aetna network wording. Meritain uses the Aetna network of providers, but Meritain is the administrator.",
    "src": [
@@ -595,7 +595,7 @@
    ],
    "bullets": [
     "EOB may show: “Aetna” · “Administrative Services Only (ASO)”",
-    "Key indicators: Employer listed as Plan Sponsor · “Self-Funded” wording"
+    "Key Indicators: Employer listed as Plan Sponsor · “Self-Funded” Wording"
    ]
   },
   {
@@ -608,8 +608,8 @@
     24
    ],
    "bullets": [
-    "How to treat: ✅ ERISA only if ASO · ❌ NOT ERISA if fully insured Aetna policy",
-    "⚠️ Always confirm: “Is this an ASO/self-funded ERISA plan?”"
+    "How to treat: ✅ ERISA only if ASO · ❌ NOT ERISA if fully Insured Aetna Policy",
+    "⚠️ Always confirm: “Is this an ASO/Self-funded ERISA Plan?”"
    ]
   },
   {
@@ -618,7 +618,7 @@
    "title": "Insurance Carriers Acting as ASO: Cigna / Cigna Healthcare",
    "bullets": [
     "EOB may show: “Cigna” · “Cigna ASO” · “Self-Insured Employer Plan”",
-    "How to treat: ✅ ERISA when ASO · ❌ Fully insured plans are not ERISA"
+    "How to treat: ✅ ERISA when ASO · ❌ Fully Insured Plans are not ERISA"
    ],
    "notes": "Cigna works the same way. The EOB may show Cigna, Cigna ASO, or self-insured employer plan. When it is an ASO arrangement, it is ERISA. When it is a fully insured Cigna plan, it is not ERISA. As with Aetna, the carrier's name only tells you who processed the claim, so look for the ASO or self-insured wording before you classify the lien.",
    "src": [
@@ -632,8 +632,8 @@
    "title": "Insurance Carriers Acting as ASO: Blue Cross Blue Shield (BCBS)",
    "bullets": [
     "EOB may show: “BCBS of [State]” · “Administered by BCBS”",
-    "Key indicators: Employer is Plan Sponsor · ASO / self-funded language",
-    "How to treat: ✅ ERISA only if ASO/self-funded · ❌ Fully insured BCBS = state-regulated"
+    "Key Indicators: Employer is Plan Sponsor · ASO / Self-funded Language",
+    "How to treat: ✅ ERISA only if ASO/Self-funded · ❌ Fully Insured BCBS = State-regulated"
    ],
    "notes": "Blue Cross Blue Shield is the third carrier. The EOB may say BCBS of a particular state, or administered by BCBS. Key indicators are the employer as plan sponsor and ASO or self-funded language. It is ERISA only if it is ASO or self-funded. A fully insured BCBS plan is state-regulated, so state lien rules apply instead.",
    "src": [
@@ -651,9 +651,9 @@
     27
    ],
    "bullets": [
-    "Letters may say: “On behalf of the health plan” · “Subrogation / reimbursement”",
-    "Role: Recovery & subrogation vendor",
-    "How to treat: ❌ Not the ERISA plan administrator · ✅ Request plan documents from actual TPA or employer"
+    "Letters may say: “On Behalf of the Health Plan” · “Subrogation / Reimbursement”",
+    "Role: Recovery & Subrogation Vendor",
+    "How to treat: ❌ Not the ERISA Plan Administrator · ✅ Request Plan Documents from Actual TPA or Employer"
    ]
   },
   {
@@ -666,7 +666,7 @@
     27
    ],
    "bullets": [
-    "Negotiation tip: They enforce liens, but do not control ERISA rules",
+    "Negotiation Tip: They enforce Liens, but do not control ERISA Rules",
     "⚠️ NOT the ERISA Plan Administrator"
    ]
   },
@@ -680,9 +680,9 @@
     28
    ],
    "bullets": [
-    "Letters may say: “Equian, LLC” · “Recovery services”",
-    "Role: Claims recovery / overpayment vendor",
-    "How to treat: ❌ Not ERISA TPA · ❌ Not plan administrator"
+    "Letters may say: “Equian, LLC” · “Recovery Services”",
+    "Role: Claims Recovery / Overpayment Vendor",
+    "How to treat: ❌ Not ERISA TPA · ❌ Not plan Administrator"
    ]
   },
   {
@@ -695,7 +695,7 @@
     28
    ],
    "bullets": [
-    "Best practice question: “Who is the ERISA plan administrator and plan sponsor?”",
+    "Best Practice Question: “Who is the ERISA Plan Administrator and Plan Sponsor?”",
     "⚠️ NOT the ERISA Plan Administrator"
    ]
   },
@@ -710,8 +710,8 @@
    ],
    "bullets": [
     "May appear as: OptumRx · Optum Health · Optum Recovery",
-    "Role: Pharmacy benefits/ analytics/recovery services",
-    "How to treat: ❌ Usually NOT ERISA TPA · Often supports employer or UHC plan"
+    "Role: Pharmacy benefits/ Analytics/Recovery Services",
+    "How to treat: ❌ Usually NOT ERISA TPA · Often supports Employer or UHC Plan"
    ]
   },
   {
@@ -724,7 +724,7 @@
     29
    ],
    "bullets": [
-    "Next step: Identify if UnitedHealthcare or employer is the administrator",
+    "Next Step: Identify if UnitedHealthcare or Employer is the Administrator",
     "⚠️ NOT the ERISA Plan Administrator"
    ]
   },
@@ -791,17 +791,17 @@
      [
       "Optum",
       "❌ Usually No",
-      "PBM or Pharmacy Benefit Manager/services"
+      "PBM or Pharmacy Benefit Manager/Services"
      ],
      [
       "Rawlings",
       "❌ No",
-      "Subrogation vendor"
+      "Subrogation Vendor"
      ],
      [
       "Equian",
       "❌ No",
-      "Recovery vendor"
+      "Recovery Vendor"
      ]
     ]
    }
@@ -816,9 +816,9 @@
     31
    ],
    "bullets": [
-    "What it is: A company hired to administer a self-funded employer health plan.",
-    "Key point: 👉 TPA is the administrator.",
-    "Who pays the claims? Employer"
+    "What it is: A Company hired to administer a Self-funded Employer Health Plan.",
+    "Key Point: 👉 TPA is the Administrator.",
+    "Who pays the Claims? Employer"
    ]
   },
   {
@@ -831,9 +831,9 @@
     31
    ],
    "bullets": [
-    "What TPAs do: Process claims · Issue EOBs · Apply plan rules · Provide plan documents",
+    "What TPAs do: Process claims · Issue EOBs · Apply Plan Rules · Provide Plan Documents",
     "Common TPAs: UMR · Meritain · Allegiance · HealthComp",
-    "ERISA relevance: ✅ Almost always ERISA"
+    "ERISA Relevance: ✅ Almost always ERISA"
    ]
   },
   {
@@ -846,9 +846,9 @@
     31
    ],
    "bullets": [
-    "What it is: A service arrangement, not a company.",
-    "Key point: 👉 ASO describes how an insurer is being used.",
-    "Who pays the claims? Employer"
+    "What it is: A Service Arrangement, not a Company.",
+    "Key Point: 👉 ASO describes how an Insurer is being used.",
+    "Who pays the Claims? Employer"
    ]
   },
   {
@@ -861,42 +861,42 @@
     31
    ],
    "bullets": [
-    "ASO administrators: Aetna (ASO) · Cigna (ASO) · BCBS (ASO) · UnitedHealthcare (ASO)",
-    "ERISA relevance: ✅ Still ERISA",
-    "📌 Rule to remember: If the employer pays the claims → ERISA applies"
+    "ASO Administrators: Aetna (ASO) · Cigna (ASO) · BCBS (ASO) · UnitedHealthcare (ASO)",
+    "ERISA Relevance: ✅ Still ERISA",
+    "📌 Rule to remember: If the Employer pays the Claims → ERISA applies"
    ]
   },
   {
    "type": "content",
    "kicker": "ERISA Negotiation Strategy (High-Level)",
-   "title": "1. Reviewing plan language for ambiguity (1 of 2)",
+   "title": "1. Reviewing Plan Language for Ambiguity (1 of 2)",
    "notes": "Even though ERISA liens are strong, reductions may be possible. The first strategy is reviewing plan language for ambiguity. In the example, the SPD mentions a reimbursement right, but the full plan document is missing or does not match. Pointing out that ERISA enforcement requires clear and consistent plan terms led to a reduction. Your job is to gather both documents and flag differences for the attorney.",
    "src": [
     "ln2",
     32
    ],
-   "lead": "Even though ERISA liens are strong, reductions may be possible by:"
+   "lead": "Even though ERISA Liens are strong, Reductions may be possible by:"
   },
   {
    "type": "content",
    "kicker": "ERISA Negotiation Strategy (High-Level)",
-   "title": "1. Reviewing plan language for ambiguity (2 of 2)",
+   "title": "1. Reviewing Plan Language for Ambiguity (2 of 2)",
    "notes": "Even though ERISA liens are strong, reductions may be possible. The first strategy is reviewing plan language for ambiguity. In the example, the SPD mentions a reimbursement right, but the full plan document is missing or does not match. Pointing out that ERISA enforcement requires clear and consistent plan terms led to a reduction. Your job is to gather both documents and flag differences for the attorney.",
    "src": [
     "ln2",
     32
    ],
    "example": [
-    "The Summary Plan Description (SPD) references a reimbursement right, but the full plan document is missing or does not match the SPD language. You point out that under ERISA, enforcement requires clear and consistent plan terms, and the administrator agrees to reduce the lien due to the lack of definitive language."
+    "The Summary Plan Description (SPD) references a Reimbursement Right, but the Full Plan Document is missing or does not match the SPD Language. You point out that under ERISA, Enforcement requires Clear and Consistent Plan Terms, and the Administrator agrees to reduce the Lien due to the Lack of Definitive Language."
    ]
   },
   {
    "type": "content",
    "kicker": "ERISA Negotiation Strategy (High-Level)",
-   "title": "2. Challenging unrelated or non-accident treatment",
-   "lead": "Even though ERISA liens are strong, reductions may be possible by:",
+   "title": "2. Challenging Unrelated or Non-accident Treatment",
+   "lead": "Even though ERISA Liens are strong, Reductions may be possible by:",
    "example": [
-    "The lien includes charges for ongoing chiropractic treatment months after the accident, but the medical records show the visits were for chronic back pain the client had before the incident. You submit records showing the treatment was not accident-related, and the plan removes those charges from the lien total."
+    "The Lien includes Charges for Ongoing Chiropractic Treatment Months after the Accident, but the Medical Records show the Visits were for Chronic Back Pain the Client had before the Incident. You submit Records showing the Treatment was not Accident-related, and the Plan removes those Charges from the Lien Total."
    ],
    "notes": "The second strategy is challenging unrelated or non-accident treatment. In the example, the lien includes chiropractic visits months after the accident, but the records show they were for chronic back pain the client had before the incident. Submitting those records got the charges removed. So always compare the itemized lien against the medical records, line by line, before you accept the total.",
    "src": [
@@ -907,49 +907,49 @@
   {
    "type": "content",
    "kicker": "ERISA Negotiation Strategy (High-Level)",
-   "title": "3. Presenting settlement hardship arguments (1 of 2)",
+   "title": "3. Presenting Settlement Hardship Arguments (1 of 2)",
    "notes": "The third strategy is presenting a settlement hardship argument. In the example, after fees, costs and provider liens, the ERISA lien would leave the client with zero. A clear financial breakdown showed that enforcing the full lien defeats the purpose of the settlement, and the plan agreed to a modest reduction. The breakdown is what persuades, so build it carefully from the actual numbers.",
    "src": [
     "ln2",
     34
    ],
-   "lead": "Even though ERISA liens are strong, reductions may be possible by:"
+   "lead": "Even though ERISA Liens are strong, Reductions may be possible by:"
   },
   {
    "type": "content",
    "kicker": "ERISA Negotiation Strategy (High-Level)",
-   "title": "3. Presenting settlement hardship arguments (2 of 2)",
+   "title": "3. Presenting Settlement Hardship Arguments (2 of 2)",
    "notes": "The third strategy is presenting a settlement hardship argument. In the example, after fees, costs and provider liens, the ERISA lien would leave the client with zero. A clear financial breakdown showed that enforcing the full lien defeats the purpose of the settlement, and the plan agreed to a modest reduction. The breakdown is what persuades, so build it carefully from the actual numbers.",
    "src": [
     "ln2",
     34
    ],
    "example": [
-    "After attorney’s fees, costs, and medical provider liens, the ERISA lien would consume the entire settlement, leaving the client with $0. You present a financial breakdown and argue that enforcing the full lien defeats the purpose of the settlement. The plan agrees to a modest reduction to allow the client to receive a small net recovery."
+    "After Attorney’s Fees, Costs, and Medical Provider Liens, the ERISA Lien would consume the Entire Settlement, leaving the Client with $0. You present a Financial Breakdown and argue that enforcing the Full Lien defeats the Purpose of the Settlement. The Plan agrees to a Modest Reduction to allow the Client to receive a Small Net Recovery."
    ]
   },
   {
    "type": "content",
    "kicker": "ERISA Negotiation Strategy (High-Level)",
-   "title": "4. Escalating when the lien threatens case viability (1 of 2)",
+   "title": "4. Escalating when the Lien threatens Case Viability (1 of 2)",
    "notes": "The fourth strategy is escalating when the lien threatens the case itself. In the example, the lien is more than the client's net settlement, and the client might reject the settlement entirely. You notify the attorney with supporting documents, and the attorney decides the next move, here delaying settlement and filing formal written objections. Your part is to spot the problem early and document it.",
    "src": [
     "ln2",
     35
    ],
-   "lead": "Even though ERISA liens are strong, reductions may be possible by:"
+   "lead": "Even though ERISA Liens are strong, Reductions may be possible by:"
   },
   {
    "type": "content",
    "kicker": "ERISA Negotiation Strategy (High-Level)",
-   "title": "4. Escalating when the lien threatens case viability (2 of 2)",
+   "title": "4. Escalating when the Lien threatens Case Viability (2 of 2)",
    "notes": "The fourth strategy is escalating when the lien threatens the case itself. In the example, the lien is more than the client's net settlement, and the client might reject the settlement entirely. You notify the attorney with supporting documents, and the attorney decides the next move, here delaying settlement and filing formal written objections. Your part is to spot the problem early and document it.",
    "src": [
     "ln2",
     35
    ],
    "example": [
-    "The lien amount exceeds the client’s net settlement and could cause the client to reject settlement entirely. You notify the attorney with supporting documentation, and the attorney decides to delay settlement and apply additional legal pressure, including formal written objections to the lien enforcement."
+    "The Lien Amount exceeds the Client’s Net Settlement and could cause the Client to reject Settlement entirely. You notify the Attorney with supporting Documentation, and the Attorney decides to delay Settlement and apply Additional Legal Pressure, including Formal Written Objections to the Lien Enforcement."
    ]
   },
   {
@@ -963,16 +963,16 @@
     ],
     "rows": [
      [
-      "ERISA rules are the same in all states/ nationwide",
-      "Each state has its own rules"
+      "ERISA Rules are the same in all states/ nationwide",
+      "Each State has its Own Rules"
      ],
      [
-      "Same rights to reimbursement",
-      "Lien reduction depends on state laws"
+      "Same Rights to reimbursement",
+      "Lien Reduction depends on State Laws"
      ],
      [
-      "Same legal basis for negotiation",
-      "Examples: SC, FL, GA, TX with unique lien rules"
+      "Same Legal Basis for Negotiation",
+      "Examples: SC, FL, GA, TX with Unique Lien Rules"
      ]
     ]
    },
@@ -993,20 +993,20 @@
     ],
     "rows": [
      [
-      "LOPs common → easier reductions",
-      "Strong PIP system affects medical billing"
+      "LOPs Common → Easier Reductions",
+      "Strong PIP System affects Medical Billing"
      ],
      [
-      "State doctrine favors “made whole” doctrine interpretation",
-      "LOP providers may overcharge significantly → high potential reductions"
+      "State Doctrine favors “made Whole” Doctrine Interpretation",
+      "LOP Providers may overcharge significantly → High Potential Reductions"
      ],
      [
-      "Subrogation rights depend on strict plan wording",
-      "State Medicaid lien rules are strict"
+      "Subrogation Rights depend on Strict Plan Wording",
+      "State Medicaid Lien Rules are strict"
      ],
      [
-      "Many hospitals willing to negotiate",
-      "Fully insured plans follow Florida’s subrogation laws, NOT ERISA federal rules"
+      "Many Hospitals willing to negotiate",
+      "Fully Insured Plans follow Florida’s Subrogation Laws, NOT ERISA Federal Rules"
      ]
     ]
    },
@@ -1027,22 +1027,22 @@
     ],
     "rows": [
      [
-      "Very hospital-friendly lien statute",
+      "Very Hospital-friendly Lien Statute",
       "Hospital liens extremely powerful"
      ],
      [
-      "Hospital liens must be satisfied before client money",
-      "LOP providers often refuse reductions unless settlement is very low"
+      "Hospital Liens must be satisfied before Client Money",
+      "LOP Providers often refuse Reductions unless Settlement is very low"
      ],
      [
-      "Medicaid liens negotiable but paperwork-heavy",
-      "Medicaid reimbursements set by state schedule"
+      "Medicaid liens negotiable but Paperwork-heavy",
+      "Medicaid Reimbursements set by State Schedule"
      ]
     ]
    },
    "bullets": [
-    "ERISA = same rules across all states (federal)",
-    "Non-ERISA = state rules vary; you must know each state’s lien and subrogation laws"
+    "ERISA = Same Rules across all States (federal)",
+    "Non-ERISA = State Rules vary; you must know each State’s Lien and Subrogation Laws"
    ],
    "notes": "Georgia has a very hospital-friendly lien statute; hospital liens must be paid before the client, and Medicaid liens are negotiable but paperwork-heavy. In Texas, hospital liens are extremely powerful, LOP providers often refuse reductions unless the settlement is very low, and Medicaid uses a state schedule. The summary: ERISA rules are the same everywhere, but for non-ERISA plans you must know each state's laws.",
    "src": [
@@ -1055,11 +1055,11 @@
    "kicker": "Handling a Denial from an ERISA Plan: Step-by-Step Escalation",
    "title": "Step 1: Review Why They Denied",
    "big": "1",
-   "lead": "Most common reasons:",
+   "lead": "Most Common Reasons:",
    "bullets": [
-    "“Plan requires 100% reimbursement.”",
-    "“Not enough hardship demonstrated.”",
-    "“Settlement amount does not justify a reduction.”"
+    "“Plan requires 100% Reimbursement.”",
+    "“Not Enough Hardship demonstrated.”",
+    "“Settlement Amount does not justify a Reduction.”"
    ],
    "notes": "Now, what to do when an ERISA plan denies a reduction. Step one is reviewing why they denied it. The most common reasons are that the plan requires one hundred percent reimbursement, that not enough hardship was shown, or that the settlement amount does not justify a reduction. Knowing the reason tells you what your next call and your written response need to address.",
    "src": [
@@ -1072,10 +1072,10 @@
    "kicker": "Handling a Denial from an ERISA Plan: Step-by-Step Escalation",
    "title": "Step 2: Immediate Phone Call (Same Day as Denial)",
    "big": "2",
-   "lead": "Your purpose: remind them of economic reality.",
+   "lead": "Your Purpose: remind them of Economic Reality.",
    "bullets": [
-    "Script: “We cannot give the client zero recovery. If we cannot offer the client meaningful compensation, the attorney will withdraw the case. If that happens, you will receive nothing.”",
-    "Why this works: ERISA plans prefer something over nothing."
+    "Script: “We cannot give the Client zero Recovery. If we cannot offer the Client Meaningful Compensation, the Attorney will withdraw the Case. If that happens, you will receive nothing.”",
+    "Why this works: ERISA Plans prefer something over nothing."
    ],
    "notes": "Step two is an immediate phone call, the same day as the denial. Your purpose is to remind them of economic reality. Use the script on the slide: we cannot give the client zero recovery, and if we cannot offer meaningful compensation, the attorney will withdraw and the plan receives nothing. It works because ERISA plans prefer something over nothing. Make sure the attorney has approved this position before you use it.",
    "src": [
@@ -1088,10 +1088,10 @@
    "kicker": "Handling a Denial from an ERISA Plan: Step-by-Step Escalation",
    "title": "Step 3: Request Supervisor Review",
    "big": "3",
-   "lead": "If adjuster refuses:",
+   "lead": "If Adjuster refuses:",
    "bullets": [
-    "“I need this reviewed by your supervisor. This is a final attempt before the attorney withdraws the case.”",
-    "Supervisors have more flexibility."
+    "“I need this reviewed by your Supervisor. This is a Final Attempt before the Attorney withdraws the Case.”",
+    "Supervisors have More Flexibility."
    ],
    "notes": "Step three: if the adjuster still refuses, ask for a supervisor review. The wording on the slide is polite but firm: I need this reviewed by your supervisor; this is a final attempt before the attorney withdraws the case. Supervisors have more flexibility than front-line adjusters, so this step often moves a file that seemed stuck. Note the name and date of every call.",
    "src": [
@@ -1110,9 +1110,9 @@
    ],
    "lead": "Include:",
    "bullets": [
-    "Settlement amount",
-    "Medical bills",
-    "Firm fees"
+    "Settlement Amount",
+    "Medical Bills",
+    "Firm Fees"
    ],
    "big": "4"
   },
@@ -1126,9 +1126,9 @@
     39
    ],
    "bullets": [
-    "Client net (showing client gets $0 without reduction)",
-    "Hardship details",
-    "Powerful argument: “As written, your policy will cause the client to walk away with nothing. That is not a fair and equitable allocation under federal common law.”"
+    "Client Net (Showing Client gets $0 without Reduction)",
+    "Hardship Details",
+    "Powerful Argument: “As written, your Policy will cause the Client to walk away with nothing. That is not a Fair and Equitable Allocation under Federal Common Law.”"
    ]
   },
   {
@@ -1137,8 +1137,8 @@
    "title": "Step 5: Attorney Escalation",
    "big": "5",
    "bullets": [
-    "If still denied, attorney sends a direct email or call.",
-    "Attorneys often get reductions that VAs cannot."
+    "If still denied, Attorney sends a Direct Email or call.",
+    "Attorneys often get Reductions that VAs cannot."
    ],
    "notes": "Step five is attorney escalation. If the plan still denies the request, the attorney sends a direct email or makes a call. Attorneys often get reductions that VAs cannot, because they speak with legal authority on the case. Your job is to hand the attorney a clean file: the denial, your call notes, and the written justification, so they can act quickly.",
    "src": [
@@ -1153,7 +1153,7 @@
    "big": "6",
    "bullets": [
     "Record all attempts",
-    "Mark “Lien Final/Revised” amount",
+    "Mark “Lien Final/Revised” Amount",
     "Update Lien Tracking Module"
    ],
    "notes": "Step six is filing the final documentation in the case management system. Record every attempt you made, mark the lien final or revised amount, and update the lien tracking module. Whether or not you got a reduction, the file must show exactly what was tried and what was agreed, so the closing statement and disbursement use the right number.",
@@ -1185,24 +1185,24 @@
     "rows": [
      [
       "Identify ERISA early",
-      "Promise reductions"
+      "Promise Reductions"
      ],
      [
-      "Gather plan documents",
-      "Apply state law arguments"
+      "Gather Plan Documents",
+      "Apply State Law Arguments"
      ],
      [
-      "Escalate to attorney",
-      "Negotiate without approval"
+      "Escalate to Attorney",
+      "Negotiate without Approval"
      ],
      [
-      "Narrow unrelated charges",
-      "Communicate ERISA opinions to clients"
+      "Narrow Unrelated Charges",
+      "Communicate ERISA Opinions to Clients"
      ]
     ]
    },
    "bullets": [
-    "➡️ Prevents mistakes in real-world lien negotiation"
+    "➡️ Prevents Mistakes in Real-world Lien Negotiation"
    ],
    "notes": "Here are the do's and don'ts. Do identify ERISA early, gather the plan documents, escalate to the attorney, and narrow unrelated charges. Do not promise reductions, apply state law arguments, negotiate without approval, or share ERISA opinions with clients. If a client asks whether their lien will be reduced, the answer is that the attorney is reviewing it. Following these rules prevents real-world negotiation mistakes.",
    "src": [
@@ -1222,23 +1222,23 @@
     "rows": [
      [
       "Intake Specialist",
-      "Flags possible employer-sponsored insurance; collects plan info"
+      "Flags Possible Employer-sponsored Insurance; collects Plan Info"
      ],
      [
       "Paralegal / P-Lit",
-      "Captures insurance details; uploads lien letters"
+      "Captures Insurance Details; uploads Lien Letters"
      ],
      [
       "Lien Negotiator",
-      "Confirms ERISA status; requests SPD/Master Plan Documents; prepares for negotiation"
+      "Confirms ERISA Status; requests SPD/Master Plan Documents; prepares for Negotiation"
      ],
      [
       "Attorney",
-      "Reviews lien; sets negotiation limits and legal strategy; escalates as needed"
+      "Reviews Lien; sets Negotiation Limits and Legal Strategy; Escalates as needed"
      ],
      [
       "System (e.g. SA)",
-      "Tracks lien type, amount paid, reductions, and settlement status"
+      "Tracks Lien Type, Amount paid, Reductions, and Settlement Status"
      ]
     ]
    },
@@ -1256,24 +1256,24 @@
    "table": {
     "head": [
      "Strategies:",
-     "Escalation flow if denied:"
+     "Escalation Flow if denied:"
     ],
     "rows": [
      [
-      "Challenge unrelated charges",
-      "1. Phone call to adjuster"
+      "Challenge Unrelated Charges",
+      "1. Phone Call to adjuster"
      ],
      [
-      "Use proportional allocation",
-      "2. Supervisor review"
+      "Use Proportional Allocation",
+      "2. Supervisor Review"
      ],
      [
-      "Present settlement hardship",
-      "3. Written justification"
+      "Present Settlement Hardship",
+      "3. Written Justification"
      ],
      [
       "",
-      "4. Attorney escalation"
+      "4. Attorney Escalation"
      ]
     ]
    },
@@ -1290,7 +1290,7 @@
    "bullets": [
     "UMR, Meritain Health, Optum, Rawlings, Equian, UnitedHealthcare",
     "Aetna TPA, Cigna TPA, BCBS ASO (Blue Cross Blue Shield)",
-    "Note: You can flag red flags quickly by recognizing these names."
+    "Note: You can flag Red Flags quickly by recognizing these Names."
    ],
    "notes": "These are the names to recognize. UMR, Meritain Health, Optum, Rawlings, Equian and UnitedHealthcare, plus Aetna, Cigna and BCBS when they act as a TPA or ASO. When one of these names appears on an EOB or a lien letter, it is a red flag to check for ERISA. Recognizing them quickly means the lien gets flagged early, before it can delay the settlement.",
    "src": [
@@ -1319,11 +1319,11 @@
      ],
      [
       "Who It Covers / Qualifiers",
-      "• Age 65+ • Disabled individuals (under 65, must receive SSDI for ≥24 months) • ESRD (End-Stage Renal Disease, requires dialysis or transplant) • ALS (Amyotrophic Lateral Sclerosis, coverage begins immediately)"
+      "• Age 65+ • Disabled Individuals (under 65, must receive SSDI for ≥24 Months) • ESRD (End-Stage Renal Disease, requires Dialysis or Transplant) • ALS (Amyotrophic Lateral Sclerosis, Coverage begins immediately)"
      ],
      [
       "Type of Program",
-      "Federal health insurance program"
+      "Federal Health Insurance Program"
      ]
     ]
    }
@@ -1353,7 +1353,7 @@
      ],
      [
       "Notes",
-      "Must be reimbursed under the Medicare Secondary Payer (MSP) Act; strongest lien, non-negotiable"
+      "Must be reimbursed under the Medicare Secondary Payer (MSP) Act; Strongest Lien, Non-negotiable"
      ]
     ]
    }
@@ -1379,11 +1379,11 @@
      ],
      [
       "Who It Covers / Qualifiers",
-      "• Low-income individuals/families (income/assets below state-specific thresholds) • Children: age-based, low-income household, EPSDT provides preventive, diagnostic, and treatment services • Pregnant women: must be pregnant, household income below state-specific limit; includes prenatal, delivery, postpartum care • Disabled individuals: must meet SSA or state disability criteria + low-income"
+      "• Low-income Individuals/Families (Income/Assets below State-specific Thresholds) • Children: Age-based, Low-income Household, EPSDT provides Preventive, Diagnostic, and Treatment Services • Pregnant Women: must be pregnant, Household Income below State-specific Limit; includes prenatal, Delivery, Postpartum Care • Disabled Individuals: must meet SSA or State Disability Criteria + Low-income"
      ],
      [
       "Type of Program",
-      "Federal + State joint assistance program"
+      "Federal + State Joint Assistance Program"
      ]
     ]
    }
@@ -1413,7 +1413,7 @@
      ],
      [
       "Notes",
-      "Medicaid is payer of last resort; states enforce statutory liens; EPSDT ensures children receive comprehensive care even without existing diagnosis"
+      "Medicaid is Payer of Last Resort; States enforce Statutory Liens; EPSDT ensures Children receive Comprehensive Care even without Existing Diagnosis"
      ]
     ]
    }
@@ -1439,11 +1439,11 @@
      ],
      [
       "Who It Covers / Qualifiers",
-      "• Active duty military • Retired military personnel and their Families • National Guard / Reserves"
+      "• Active Duty Military • Retired Military Personnel and their Families • National Guard / Reserves"
      ],
      [
       "Type of Program",
-      "Federal military health program"
+      "Federal Military Health Program"
      ]
     ]
    }
@@ -1473,7 +1473,7 @@
      ],
      [
       "Notes",
-      "Managed by Defense Health Agency (DHA); statutory lien applies for accident-related care"
+      "Managed by Defense Health Agency (DHA); Statutory Lien applies for Accident-related Care"
      ]
     ]
    }
@@ -1499,11 +1499,11 @@
      ],
      [
       "Who It Covers / Qualifiers",
-      "• Enrolled U.S. veterans • Some dependent programs"
+      "• Enrolled U.S. Veterans • Some Dependent Programs"
      ],
      [
       "Type of Program",
-      "Federal veterans health program"
+      "Federal Veterans Health Program"
      ]
     ]
    }
@@ -1533,7 +1533,7 @@
      ],
      [
       "Notes",
-      "Under 38 U.S.C. §1729; must reimburse for PI-related care"
+      "Under 38 U.S.C. §1729; must reimburse for PI-related Care"
      ]
     ]
    }
@@ -1559,11 +1559,11 @@
      ],
      [
       "Who It Covers / Qualifiers",
-      "• Spouses, children, survivors of qualifying veterans not eligible for TRICARE"
+      "• Spouses, Children, Survivors of Qualifying Veterans not eligible for TRICARE"
      ],
      [
       "Type of Program",
-      "Federal dependent health program"
+      "Federal Dependent Health Program"
      ]
     ]
    }
@@ -1593,7 +1593,7 @@
      ],
      [
       "Notes",
-      "Operates like subrogation; occasionally negotiable"
+      "Operates like Subrogation; occasionally negotiable"
      ]
     ]
    }
@@ -1623,7 +1623,7 @@
      ],
      [
       "Type of Program",
-      "Federal/Tribal health program"
+      "Federal/Tribal Health Program"
      ]
     ]
    }
@@ -1653,7 +1653,7 @@
      ],
      [
       "Notes",
-      "Authorized under 25 U.S.C. §1621e; recovery goes to tribe or IHS"
+      "Authorized under 25 U.S.C. §1621e; Recovery goes to tribe or IHS"
      ]
     ]
    }
@@ -1679,11 +1679,11 @@
      ],
      [
       "Who It Covers / Qualifiers",
-      "• Federal civilian employees • Retirees • Eligible dependents"
+      "• Federal Civilian Employees • Retirees • Eligible Dependents"
      ],
      [
       "Type of Program",
-      "Federal dependent health program"
+      "Federal Dependent Health Program"
      ]
     ]
    }
@@ -1713,7 +1713,7 @@
      ],
      [
       "Notes",
-      "Subrogation provisions in plan contracts; ERISA governed"
+      "Subrogation Provisions in Plan Contracts; ERISA governed"
      ]
     ]
    }
@@ -1739,11 +1739,11 @@
      ],
      [
       "Who It Covers / Qualifiers",
-      "• Railroad employees & retirees • Dependents • Medicare portion: follows MSP rules • Private RRB portion: may fall under ERISA"
+      "• Railroad Employees & Retirees • Dependents • Medicare Portion: follows MSP Rules • Private RRB Portion: may fall under ERISA"
      ],
      [
       "Type of Program",
-      "Federal health program for railroad workers"
+      "Federal Health Program for Railroad Workers"
      ]
     ]
    }
@@ -1765,15 +1765,15 @@
     "rows": [
      [
       "Lien Type",
-      "Statutory Lien (Medicare portion) / Mandatory Reimbursement (private portion)"
+      "Statutory Lien (Medicare Portion) / Mandatory Reimbursement (Private Portion)"
      ],
      [
       "ERISA Relevant?",
-      "Yes (if private plan)"
+      "Yes (if Private Plan)"
      ],
      [
       "Notes",
-      "Dual system: Medicare follows statutory rules, private RRB plans are ERISA governed"
+      "Dual System: Medicare follows Statutory Rules, Private RRB Plans are ERISA governed"
      ]
     ]
    }
@@ -1799,11 +1799,11 @@
      ],
      [
       "Who It Covers / Qualifiers",
-      "• Children not eligible for Medicaid • Families with income slightly above Medicaid threshold"
+      "• Children not eligible for Medicaid • Families with Income slightly above Medicaid Threshold"
      ],
      [
       "Type of Program",
-      "State + Federal health assistance program"
+      "State + Federal Health Assistance Program"
      ]
     ]
    }
@@ -1825,7 +1825,7 @@
     "rows": [
      [
       "Lien Type",
-      "Mandatory Reimbursement (varies)"
+      "Mandatory Reimbursement (Varies)"
      ],
      [
       "ERISA Relevant?",
@@ -1833,7 +1833,7 @@
      ],
      [
       "Notes",
-      "Some states enforce statutory lien similar to Medicaid; covers preventive and medically necessary care"
+      "Some States enforce Statutory Lien similar to Medicaid; covers Preventive and medically Necessary Care"
      ]
     ]
    }
@@ -1849,8 +1849,8 @@
     49
    ],
    "bullets": [
-    "Medicare: Federal, non-negotiable statutory lien; covers elderly, disabled, ESRD, ALS.",
-    "Medicaid: Income-based; EPSDT ensures comprehensive care for children; prenatal/postpartum coverage for pregnant women; statutory lien applies."
+    "Medicare: Federal, Non-negotiable Statutory Lien; covers Elderly, Disabled, ESRD, ALS.",
+    "Medicaid: Income-based; EPSDT ensures Comprehensive Care for Children; Prenatal/Postpartum Coverage for Pregnant Women; Statutory Lien applies."
    ]
   },
   {
@@ -1864,8 +1864,8 @@
     49
    ],
    "bullets": [
-    "ERISA Relevance: Only applies to FEHBP and private RRB health benefits.",
-    "Lien Strength: Statutory Lien = mandatory, very difficult to reduce · Mandatory Reimbursement / Subrogation = potentially negotiable, especially ERISA plans"
+    "ERISA Relevance: Only applies to FEHBP and Private RRB Health Benefits.",
+    "Lien Strength: Statutory Lien = mandatory, very difficult to reduce · Mandatory Reimbursement / Subrogation = potentially Negotiable, especially ERISA Plans"
    ],
    "start": 3
   },
@@ -1886,11 +1886,11 @@
     "rows": [
      [
       "Who It Covers / Qualifiers",
-      "• Employees of the sponsoring company, retirees, and dependents as defined by the plan. • Eligibility and coverage are defined by the plan contract, not by age or disability statutes."
+      "• Employees of the Sponsoring Company, Retirees, and Dependents as defined by the Plan. • Eligibility and Coverage are defined by the Plan Contract, not by Age or Disability Statutes."
      ],
      [
       "Type of Program",
-      "• Employer-sponsored health plans for private companies (could include large corporations, small businesses, or union plans). • Governed under ERISA (Employee Retirement Income Security Act of 1974)."
+      "• Employer-sponsored Health Plans for Private Companies (could include Large Corporations, Small Businesses, or Union Plans). • Governed under ERISA (Employee Retirement Income Security Act of 1974)."
      ]
     ]
    }
@@ -1912,11 +1912,11 @@
     "rows": [
      [
       "Lien / Subrogation Rules",
-      "• No statutory lien like Medicare or Medicaid. • The plan’s plan documents and subrogation clauses define the right to reimbursement. • Lien recovery depends on: - Whether the treatment was related to the accident. - Whether the plan’s subrogation/reimbursement clauses are enforceable. - Negotiation is possible and often necessary."
+      "• No Statutory Lien like Medicare or Medicaid. • The Plan’s Plan Documents and Subrogation Clauses define the Right to reimbursement. • Lien Recovery depends on: - Whether the Treatment was related to the Accident. - Whether the Plan’s Subrogation/Reimbursement Clauses are enforceable. - Negotiation is possible and often necessary."
      ],
      [
       "Negotiation Potential",
-      "• Unlike Medicare/Medicaid, ERISA plans can sometimes reduce liens IF: - Charges are unrelated to the accident. - There is a hardship situation (client would receive nothing otherwise). - The plan language is ambiguous or restrictive."
+      "• Unlike Medicare/Medicaid, ERISA Plans can sometimes reduce Liens IF: - Charges are unrelated to the Accident. - There is a Hardship Situation (Client would receive nothing otherwise). - The Plan Language is ambiguous or restrictive."
      ]
     ]
    }
@@ -1934,28 +1934,28 @@
     "rows": [
      [
       "Governing Law",
-      "Federal ERISA rules",
-      "Federal statutes + state regulations"
+      "Federal ERISA Rules",
+      "Federal Statutes + State Regulations"
      ],
      [
       "Subrogation",
-      "Enforceable via plan terms",
-      "Statutory recovery rules; often mandatory"
+      "Enforceable via Plan Terms",
+      "Statutory Recovery Rules; often mandatory"
      ],
      [
       "Flexibility in Negotiation",
-      "Moderate; lien reductions possible",
-      "Limited; strict recovery formulas"
+      "Moderate; Lien Reductions possible",
+      "Limited; Strict Recovery Formulas"
      ],
      [
       "Coverage Scope",
-      "Based on plan documents",
-      "Broad statutory coverage; uniform rules"
+      "Based on Plan Documents",
+      "Broad Statutory Coverage; Uniform Rules"
      ],
      [
       "Coordination with Other Insurance",
-      "Allowed, but plan rules apply",
-      "Often preempts other insurance (Medicare secondary payer rules)"
+      "Allowed, but Plan Rules apply",
+      "Often preempts Other Insurance (Medicare Secondary Payer Rules)"
      ]
     ]
    },
@@ -1986,9 +1986,9 @@
     53
    ],
    "bullets": [
-    "Early identification prevents settlement delays",
-    "ERISA liens override state law",
-    "Documentation & authorization are essential"
+    "Early Identification prevents Settlement Delays",
+    "ERISA Liens Override State Law",
+    "Documentation & Authorization are essential"
    ]
   },
   {
@@ -2001,8 +2001,8 @@
     53
    ],
    "bullets": [
-    "Negotiation is possible but limited → always escalate to attorney",
-    "Compliance ensures smooth disbursement"
+    "Negotiation is possible but limited → always escalate to Attorney",
+    "Compliance ensures Smooth Disbursement"
    ]
   },
   {
@@ -2073,7 +2073,7 @@
      [
       "Governing Law",
       "Federal ERISA + Plan Contract",
-      "Federal statutes"
+      "Federal Statutes"
      ],
      [
       "Who Controls Rights",
@@ -2082,8 +2082,8 @@
      ],
      [
       "Negotiation Flexibility",
-      "Moderate – case law, equity",
-      "Limited – formula-based or statutory"
+      "Moderate – Case Law, Equity",
+      "Limited – Formula-based or statutory"
      ],
      [
       "Reduction Authority",
@@ -2093,7 +2093,7 @@
      [
       "Documentation Driven",
       "Yes",
-      "Yes – strict deadlines"
+      "Yes – Strict Deadlines"
      ]
     ]
    },
@@ -2118,14 +2118,14 @@
      [
       "Priority (Chase Immediately)",
       "ERISA (Private), Medicare, VA, Tricare",
-      "Send Letter of Representation automatically, regardless of whether a lien notice is received",
-      "These plans have absolute rights to recover. Early action prevents settlement delays."
+      "Send Letter of Representation automatically, regardless of whether a Lien Notice is received",
+      "These Plans have Absolute Rights to recover. Early Action prevents Settlement Delays."
      ],
      [
       "Non-Priority (Wait & Review)",
       "Medicaid, PEBA (SC), Marketplace (Ambetter)",
-      "Do not proactively chase. Wait for a lien notice from the plan",
-      "These plans may send notices late. If no notice is received, generally not liable to pay. PEBA is SC-specific. Minor settlements may require early attention"
+      "Do not proactively Chase. Wait for a Lien Notice from the Plan",
+      "These Plans may send Notices late. If no Notice is received, generally not liable to pay. PEBA is SC-specific. Minor Settlements may require Early Attention"
      ]
     ]
    },
@@ -2146,9 +2146,9 @@
     61
    ],
    "bullets": [
-    "Identify Medicare involvement – age 65+, SSDI, ESRD, ALS",
-    "Report PI claim to BCRC (Beneficiary Contact Recovery Center) – provide accident and client info",
-    "Conditional Payment Letter (CPL) – review for unrelated services"
+    "Identify Medicare Involvement – Age 65+, SSDI, ESRD, ALS",
+    "Report PI Claim to BCRC (Beneficiary Contact Recovery Center) – provide Accident and Client Info",
+    "Conditional Payment Letter (CPL) – Review for Unrelated Services"
    ]
   },
   {
@@ -2162,9 +2162,9 @@
     61
    ],
    "bullets": [
-    "Review & Dispute unrelated charges – submit records or physician letters",
-    "Final Demand Letter – receive final amount owed",
-    "Payment & Case Closure – payment, proof of satisfaction, upload to case file"
+    "Review & Dispute Unrelated Charges – submit Records or Physician Letters",
+    "Final Demand Letter – receive Final Amount owed",
+    "Payment & Case Closure – Payment, Proof of Satisfaction, upload to Case File"
    ],
    "start": 4
   },
@@ -2207,10 +2207,10 @@
     "ln2",
     62
    ],
-   "lead": "Report PI claim to Benefits Coordination & Recovery Center (BCRC). Provide:",
+   "lead": "Report PI Claim to Benefits Coordination & Recovery Center (BCRC). Provide:",
    "bullets": [
-    "Accident details",
-    "Attorney information"
+    "Accident Details",
+    "Attorney Information"
    ],
    "big": "2"
   },
@@ -2224,8 +2224,8 @@
     62
    ],
    "bullets": [
-    "Insurance information",
-    "📌 Medicare is a Secondary Payer by law"
+    "Insurance Information",
+    "📌 Medicare is a Secondary Payer by Law"
    ]
   },
   {
@@ -2239,8 +2239,8 @@
    ],
    "lead": "Medicare issues a Conditional Payment Letter. Includes:",
    "bullets": [
-    "List of accident-related medical payments",
-    "Dates of service"
+    "List of Accident-related Medical Payments",
+    "Dates of Service"
    ],
    "big": "3"
   },
@@ -2254,8 +2254,8 @@
     62
    ],
    "bullets": [
-    "Provider names",
-    "📌 This is a preliminary lien, not the final amount"
+    "Provider Names",
+    "📌 This is a Preliminary Lien, not the Final Amount"
    ]
   },
   {
@@ -2263,25 +2263,25 @@
    "kicker": "Medicare Lien Workflow – Step by Step",
    "title": "Review & Dispute Unrelated Charges",
    "bullets": [
-    "📌 This is the ONLY stage where reductions are possible"
+    "📌 This is the ONLY Stage where Reductions are possible"
    ],
    "table": {
     "head": [
      "Carefully review CPL for:",
-     "If needed, submit disputes with:"
+     "If needed, submit Disputes with:"
     ],
     "rows": [
      [
-      "Unrelated medical treatment",
-      "Medical records"
+      "Unrelated Medical Treatment",
+      "Medical Records"
      ],
      [
-      "Pre-existing conditions",
-      "Physician statements"
+      "Pre-existing Conditions",
+      "Physician Statements"
      ],
      [
-      "Incorrect dates of service",
-      "Timeline clarification"
+      "Incorrect Dates of Service",
+      "Timeline Clarification"
      ]
     ]
    },
@@ -2296,11 +2296,11 @@
    "kicker": "Medicare Lien Workflow – Step by Step",
    "title": "Final Demand Letter",
    "big": "5",
-   "lead": "Issued after settlement is finalized. States:",
+   "lead": "Issued after Settlement is finalized. States:",
    "bullets": [
-    "Final lien amount owed",
-    "Payment deadline (usually 60 days)",
-    "📌 Failure to pay on time may result in penalties and interest"
+    "Final Lien Amount owed",
+    "Payment Deadline (usually 60 Days)",
+    "📌 Failure to pay on Time may result in Penalties and Interest"
    ],
    "notes": "Step five is the Final Demand Letter. It is issued after the settlement is finalized, and it states the final lien amount owed and the payment deadline, usually sixty days. Put that deadline on the calendar the day the letter arrives, because failure to pay on time may result in penalties and interest, which come out of the client's money.",
    "src": [
@@ -2312,23 +2312,23 @@
    "type": "content",
    "kicker": "Medicare Lien Workflow – Step by Step",
    "title": "Payment & Case Closure",
-   "lead": "Submit payment to Medicare",
+   "lead": "Submit Payment to Medicare",
    "bullets": [
-    "📌 Case is not closed until Medicare confirms satisfaction"
+    "📌 Case is not closed until Medicare confirms Satisfaction"
    ],
    "table": {
     "head": [
      "Obtain:",
-     "Upload documentation to:"
+     "Upload Documentation to:"
     ],
     "rows": [
      [
-      "Proof of payment",
-      "Case management system"
+      "Proof of Payment",
+      "Case Management System"
      ],
      [
-      "Case closure confirmation",
-      "Lien tracking module"
+      "Case Closure Confirmation",
+      "Lien Tracking Module"
      ]
     ]
    },
@@ -2343,7 +2343,7 @@
    "kicker": "Medicaid Lien Workflow – Step by Step",
    "title": "Identify Medicaid Coverage",
    "bullets": [
-    "📌 Medicaid is the payer of last resort"
+    "📌 Medicaid is the Payer of Last Resort"
    ],
    "table": {
     "head": [
@@ -2353,10 +2353,10 @@
     "rows": [
      [
       "Low-income",
-      "State Medicaid cards"
+      "State Medicaid Cards"
      ],
      [
-      "Child (EPSDT coverage)",
+      "Child (EPSDT Coverage)",
       "Medicaid EOBs"
      ],
      [
@@ -2384,10 +2384,10 @@
     "ln2",
     63
    ],
-   "lead": "Notify the state Medicaid recovery unit. Provide:",
+   "lead": "Notify the State Medicaid Recovery Unit. Provide:",
    "bullets": [
-    "Accident details",
-    "Attorney information"
+    "Accident Details",
+    "Attorney Information"
    ],
    "big": "2"
   },
@@ -2401,8 +2401,8 @@
     63
    ],
    "bullets": [
-    "Claim status",
-    "📌 Each state has its own Medicaid recovery process"
+    "Claim Status",
+    "📌 Each State has its Own Medicaid Recovery Process"
    ]
   },
   {
@@ -2410,11 +2410,11 @@
    "kicker": "Medicaid Lien Workflow – Step by Step",
    "title": "Request Medicaid Lien Amount",
    "big": "3",
-   "lead": "Request statutory lien calculation. Medicaid provides:",
+   "lead": "Request Statutory Lien Calculation. Medicaid provides:",
    "bullets": [
-    "Accident-related medical payments",
-    "Total lien amount claimed",
-    "📌 Medicaid liens are limited to medical expenses only"
+    "Accident-related Medical Payments",
+    "Total Lien Amount claimed",
+    "📌 Medicaid Liens are limited to Medical Expenses only"
    ],
    "notes": "Step three is requesting the Medicaid lien amount. Ask for the statutory lien calculation. Medicaid provides the accident-related medical payments and the total lien amount it claims. Medicaid liens are limited to medical expenses only, so review the list and make sure nothing else has been included in the amount claimed.",
    "src": [
@@ -2431,10 +2431,10 @@
     "ln2",
     63
    ],
-   "lead": "Medicaid lien rules vary by state. Some states allow:",
+   "lead": "Medicaid Lien Rules vary by State. Some States allow:",
    "bullets": [
-    "Proportional reductions",
-    "Attorney fee offsets"
+    "Proportional Reductions",
+    "Attorney Fee Offsets"
    ],
    "big": "4"
   },
@@ -2448,8 +2448,8 @@
     63
    ],
    "bullets": [
-    "Client hardship considerations",
-    "📌 State law controls how reductions are calculated"
+    "Client Hardship Considerations",
+    "📌 State Law controls how Reductions are calculated"
    ]
   },
   {
@@ -2461,10 +2461,10 @@
     "ln2",
     63
    ],
-   "lead": "Negotiation depends on state statute. Consider:",
+   "lead": "Negotiation depends on State Statute. Consider:",
    "bullets": [
-    "Settlement amount",
-    "Attorney fees and costs"
+    "Settlement Amount",
+    "Attorney Fees and Costs"
    ],
    "big": "5"
   },
@@ -2478,8 +2478,8 @@
     63
    ],
    "bullets": [
-    "Client’s net recovery",
-    "⚠️ Not all states allow negotiation"
+    "Client’s Net Recovery",
+    "⚠️ Not all States allow Negotiation"
    ]
   },
   {
@@ -2491,10 +2491,10 @@
     "ln2",
     63
    ],
-   "lead": "Submit payment to state Medicaid agency. Obtain:",
+   "lead": "Submit Payment to State Medicaid Agency. Obtain:",
    "bullets": [
-    "Lien release",
-    "Satisfaction confirmation"
+    "Lien Release",
+    "Satisfaction Confirmation"
    ],
    "big": "6"
   },
@@ -2508,8 +2508,8 @@
     63
    ],
    "bullets": [
-    "Upload documents to: Case file · Lien tracking system",
-    "📌 Case is not closed until lien release is confirmed"
+    "Upload Documents to: Case File · Lien Tracking System",
+    "📌 Case is not closed until Lien Release is confirmed"
    ]
   },
   {
@@ -2521,7 +2521,7 @@
     "ln2",
     64
    ],
-   "lead": "Determine if the client received care at:",
+   "lead": "Determine if the Client received Care at:",
    "bullets": [
     "VA Hospital",
     "VA Clinic"
@@ -2538,8 +2538,8 @@
     64
    ],
    "bullets": [
-    "📌 Only accident-related care is subject to lien",
-    "📌 Check EOBs, VA medical records, or provider letters"
+    "📌 Only Accident-related Care is subject to Lien",
+    "📌 Check EOBs, VA Medical Records, or Provider Letters"
    ]
   },
   {
@@ -2552,9 +2552,9 @@
     64
    ],
    "bullets": [
-    "VA asserts lien under 38 U.S.C. §1729",
-    "Claims reimbursement from client settlement",
-    "Provide to VA: Accident details · Attorney information · Insurance details"
+    "VA asserts Lien under 38 U.S.C. §1729",
+    "Claims Reimbursement from Client Settlement",
+    "Provide to VA: Accident Details · Attorney Information · Insurance Details"
    ],
    "big": "2"
   },
@@ -2568,8 +2568,8 @@
     64
    ],
    "bullets": [
-    "📌 VA must be notified of the PI claim",
-    "📌 Timely reporting prevents disputes or delays"
+    "📌 VA must be notified of the PI Claim",
+    "📌 Timely Reporting prevents Disputes or Delays"
    ]
   },
   {
@@ -2581,10 +2581,10 @@
     "ln2",
     64
    ],
-   "lead": "Request detailed breakdown of charges from VA. Review carefully for:",
+   "lead": "Request Detailed Breakdown of Charges from VA. Review carefully for:",
    "bullets": [
-    "Accident relation",
-    "Dates of service",
+    "Accident Relation",
+    "Dates of Service",
     "Services not covered or unrelated"
    ],
    "big": "3"
@@ -2599,8 +2599,8 @@
     64
    ],
    "bullets": [
-    "📌 Only accident-related treatment can be reimbursed",
-    "📌 Documentation is key for review and negotiation"
+    "📌 Only Accident-related Treatment can be reimbursed",
+    "📌 Documentation is key for Review and Negotiation"
    ]
   },
   {
@@ -2614,8 +2614,8 @@
    ],
    "lead": "VA may allow:",
    "bullets": [
-    "Reductions based on hardship",
-    "Adjustments according to statutory formulas"
+    "Reductions based on Hardship",
+    "Adjustments according to Statutory Formulas"
    ],
    "big": "4"
   },
@@ -2630,7 +2630,7 @@
    ],
    "bullets": [
     "⚠️ Negotiation is very limited compared to ERISA",
-    "📌 Most reductions require attorney review"
+    "📌 Most Reductions require Attorney Review"
    ]
   },
   {
@@ -2643,9 +2643,9 @@
     64
    ],
    "bullets": [
-    "Submit payment to VA for final lien amount",
+    "Submit Payment to VA for Final Lien Amount",
     "Obtain Proof of Satisfaction / Release",
-    "Upload to case file and lien tracking system"
+    "Upload to case File and Lien Tracking System"
    ],
    "big": "5"
   },
@@ -2659,8 +2659,8 @@
     64
    ],
    "bullets": [
-    "📌 Lien is not considered closed until release is confirmed",
-    "📌 Documentation ensures compliance and avoids liability"
+    "📌 Lien is not considered closed until Release is confirmed",
+    "📌 Documentation ensures Compliance and avoids Liability"
    ]
   },
   {
@@ -2679,11 +2679,11 @@
      ],
      [
       "Who It Covers / Qualifiers",
-      "• Active duty service members • Retired military personnel • National Guard and Reserve members • Eligible family members of active/retired military • Survivors of deceased service members"
+      "• Active Duty Service Members • Retired Military Personnel • National Guard and Reserve Members • Eligible Family Members of active/retired military • Survivors of Deceased Service Members"
      ],
      [
       "Notes",
-      "Subrogation via Humana Military; process similar to ERISA in documentation but federal statutory rules apply"
+      "Subrogation via Humana Military; Process similar to ERISA in Documentation but Federal Statutory Rules apply"
      ]
     ]
    },
@@ -2709,11 +2709,11 @@
      ],
      [
       "Who It Covers / Qualifiers",
-      "Spouses, children, and survivors of veterans who: • Are not eligible for TRICARE • Had a service-connected disability or died from a service-connected condition"
+      "Spouses, Children, and Survivors of Veterans who: • Are not eligible for TRICARE • Had a Service-connected Disability or died from a Service-connected Condition"
      ],
      [
       "Notes",
-      "Operates like a dependent VA plan; statutory reimbursement; rarely negotiable, typically handled via claim submission and itemized review"
+      "Operates like a Dependent VA Plan; Statutory Reimbursement; rarely negotiable, typically handled via claim Submission and Itemized Review"
      ]
     ]
    },
@@ -2739,11 +2739,11 @@
      ],
      [
       "Who It Covers / Qualifiers",
-      "• Native Americans • Alaska Natives • Must meet tribal enrollment or eligibility criteria • Provides care at IHS facilities, tribal health programs, and urban Indian health programs"
+      "• Native Americans • Alaska Natives • Must meet Tribal Enrollment or Eligibility Criteria • Provides Care at IHS Facilities, Tribal Health Programs, and Urban Indian Health Programs"
      ],
      [
       "Notes",
-      "Recovery rights go to the tribe or IHS; often statutory and non-negotiable; may require tribal-specific forms"
+      "Recovery Rights go to the Tribe or IHS; often statutory and non-negotiable; may require tribal-specific Forms"
      ]
     ]
    },
@@ -2769,11 +2769,11 @@
      ],
      [
       "Who It Covers / Qualifiers",
-      "• Federal civilian employees • Retired federal employees • Eligible dependents of federal employees or retirees"
+      "• Federal Civilian Employees • Retired Federal Employees • Eligible Dependents of Federal Employees or Retirees"
      ],
      [
       "Notes",
-      "ERISA-governed for private plans; subrogation rules in plan contracts; some plans allow negotiation; treat like ERISA if self-funded"
+      "ERISA-governed for Private Plans; Subrogation Rules in Plan Contracts; some Plans allow Negotiation; treat like ERISA if Self-funded"
      ]
     ]
    },
@@ -2799,11 +2799,11 @@
      ],
      [
       "Who It Covers / Qualifiers",
-      "• South Carolina state employees • Public school employees • Retirees of state and public agencies • Eligible dependents"
+      "• South Carolina State Employees • Public School Employees • Retirees of State and Public Agencies • Eligible Dependents"
      ],
      [
       "Notes",
-      "Treated like Medicaid in practice; do not proactively chase unless lien notice received; state-specific procedures"
+      "Treated like Medicaid in Practice; do not proactively chase unless Lien Notice received; State-specific Procedures"
      ]
     ]
    },
