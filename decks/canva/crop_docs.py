@@ -20,6 +20,7 @@ CLEAN = {("lv2", 9): ("lv2p09-letter-fixed.png", (674.757, 66.365, 794.01, 955.4
          ("hs3", 32): ("hs3p32-fixed.png", (716.83, 351.618, 678.761, 703.212)),
          ("hs3", 36): ("hs3p36-fixed.png", (752.411, 226.766, 826.18, 713.878)),
          ("hs3", 40): ("hs3p40-fixed.png", (737.004, 316.312, 818.64, 630.353))}
+MASK = {("ln2", 67): (930, 40, 1895, 452), ("ln2", 68): (930, 40, 1895, 452)}  # the slide title, painted out
 S = 2  # work at 3200x1800 so the pasted clean copies keep their detail
 for key, pages in boxes.items():
     for p, (l, t, r, b) in pages.items():
@@ -31,7 +32,11 @@ for key, pages in boxes.items():
             c = Image.open(clean / f).convert("RGB").resize((round(ew * S), round(eh * S)), Image.LANCZOS)
             im.paste(c, (round(el * S), round(et * S)))
             l, t, r, b = min(l, el), min(t, et), max(r, el + ew), max(b, et + eh)
-        pad = 6
+        if (key, p) in MASK:
+            from PIL import ImageDraw
+            ml, mt, mr, mb = MASK[(key, p)]; col = im.getpixel((round((ml - 12) * S), round((mt + 20) * S)))
+            ImageDraw.Draw(im).rectangle((ml * S, mt * S, mr * S, mb * S), fill=col)
+        pad = 18
         box = (max(0, round((l - pad) * S)), max(0, round((t - pad) * S)), min(1920 * S, round((r + pad) * S)), min(1080 * S, round((b + pad) * S)))
         out = im.crop(box)
         if out.width > 2000: out = out.resize((2000, round(out.height * 2000 / out.width)), Image.LANCZOS)
