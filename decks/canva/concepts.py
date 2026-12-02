@@ -4,7 +4,7 @@ import re
 
 # (pattern on the slide's kicker + title, topic) - the first match wins
 TOPICS = [
-    (r"medicare|cms|bcrc|conditional payment|medicaid|chip\b", "medicare"),
+    (r"medicare|bcrc|conditional payment|medicaid|chip\b", "medicare"),
     (r"tricare|veteran|\bva\b|champva|military|indian health|ihs\b", "military"),
     (r"erisa|tpa|aso\b|self-funded|employer|plan sponsor|fehbp", "erisa"),
     (r"hipaa|letter of representation|\blor\b|authoriz", "hipaa"),
