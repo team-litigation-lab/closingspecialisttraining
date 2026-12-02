@@ -133,6 +133,6 @@ def normalize(key):
 
 
 if __name__ == "__main__":
-    keys = sys.argv[1:] or ["ln1", "ln2", "lv1", "lv2", "lv3", "hs1", "hs2", "hs3", "hs4", "hs5", "reductions"]
+    keys = sys.argv[1:] or ["ln1", "ln2", "lv1", "lv2", "lv3", "hs1", "hs2", "hs3", "hs4", "hs5", "reductions", "settlement"]
     for k in keys:
         normalize(k)
