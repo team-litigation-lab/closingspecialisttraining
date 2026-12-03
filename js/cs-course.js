@@ -118,14 +118,6 @@ window.LN_COURSE = {
           note: "Watch this while you wait for your turn to perform your own LV demo.",
           link: "https://drive.google.com/file/d/1Q55zhsC-Oi2A1kQSo-CoBr3C7DsFmFmv/view" },
         { id: "d1-check", kind: "practice", sim: "cs1-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." },
-        { id: "d1-handouts", kind: "files", title: "Handouts", label: "Handouts",
-          note: "The full deck, to keep and read after the session.",
-          items: [
-            { title: "The Lien Negotiator Role · Part 1 (full deck)", link: "/handouts/std-ln1.pdf" },
-            { title: "Medical Lien Balance Verification Training · Day 1", link: "/handouts/std-lv1.pdf" },
-            { title: "Medical Lien Balance Verification Training · Day 2", link: "/handouts/std-lv2.pdf" },
-            { title: "Medical Lien Balance Verification Training · Day 3", link: "/handouts/std-lv3.pdf" }
-          ] }
       ]
     },
     {
@@ -201,17 +193,6 @@ window.LN_COURSE = {
           ] },
         { id: "d2-plans-lab", kind: "practice", sim: "hs5-sim", title: "Simulation: TRICARE, ERISA, Reductions and PIP", label: "Simulation", note: "Work TRICARE, ERISA and personal plans, a reduction request and counter offer, UM/UIM and PIP against health insurance." },
         { id: "d2-check", kind: "practice", sim: "cs2-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." },
-        { id: "d2-handouts", kind: "files", title: "Handouts", label: "Handouts",
-          note: "The full decks, to keep and read after the session.",
-          items: [
-            { title: "Health Insurance Subrogation Training · Day 1", link: "/handouts/std-hs1.pdf" },
-            { title: "Health Insurance Subrogation Training · Day 2", link: "/handouts/std-hs2.pdf" },
-            { title: "Health Insurance Subrogation Training · Day 3", link: "/handouts/std-hs3.pdf" },
-            { title: "Health Insurance Subrogation Training · Day 4", link: "/handouts/std-hs4.pdf" },
-            { title: "Health Insurance Subrogation Training · Day 5", link: "/handouts/std-hs5.pdf" },
-            { title: "The Lien Negotiator Role · Part 2: ERISA & Government Plans (full deck)", link: "/handouts/std-ln2.pdf" },
-            { title: "Sample: Notice of Statutory Subrogation Lien", link: "/decks/docs/notice-of-statutory-subrogation-lien.pdf" }
-          ] }
       ]
     },
     {
@@ -291,16 +272,6 @@ window.LN_COURSE = {
       modules: [
         { id: "d4-deck", kind: "slides", deck: "settlement-key", title: "Settlement Negotiation", group: "AM · Answering Process Questions",
           note: "Releases, settlement resistance, the net sheet and the closing statement. The full deck is in this day's handouts." },
-        { id: "d4-handouts", kind: "files", title: "Digital Handouts", label: "Digital Handouts", group: "AM · Answering Process Questions",
-          note: "Individual activity: read these before you answer the process questions.",
-          items: [
-            { title: "Required Documents", link: "https://drive.google.com/file/d/1StatfcTr35aMbYdM6_rSTLlSa-spKuz5/view" },
-            { title: "Settlement Resistance", link: "https://drive.google.com/file/d/1jBDzp-duJfdKEaCwN8FLQbXGI63cHpk5/view" },
-            { title: "Settlement Release", link: "https://drive.google.com/file/d/1jGDi755qwt8voha7AQbcPHjDFiuAC8Du/view" },
-            { title: "Net Sheet", link: "https://drive.google.com/file/d/1DoNix0hVil6jPpcPQoiuOd8D4ZhGZ4fC/view" },
-            { title: "Closing Statement", link: "https://drive.google.com/file/d/1Mj926nXo1mZoRFFuhfeGdD8xROHX0j4H/view" },
-            { title: "Settlement Negotiation (full deck)", link: "/handouts/std-settlement.pdf" }
-          ] },
         { id: "d4-practice", kind: "practice", sim: "settlement", title: "Simulation: Settlement Negotiation", label: "Simulation", group: "AM · Answering Process Questions",
           note: "An offer comes in: prepare what the attorney needs, handle a resistant client and review the release, within your role." },
         { id: "d4-check", kind: "practice", sim: "cs4-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lesson, scored out of 100, with feedback on every answer." },
