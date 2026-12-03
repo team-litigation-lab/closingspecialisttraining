@@ -18,9 +18,15 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   assert.ok(new Set(mods.map((m) => m.day)).size === 5 && mods.length >= 10, 'a practice lab and a Knowledge Check on every day');
   for (const d of [1, 2, 3, 4, 5]) assert.ok(mods.some((m) => m.day === d && /check/.test(m.id)), `Day ${d} ends with a Knowledge Check`);
   for (const [n, m] of mods.entries()) {
-    await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card'); await p.click(`#day-${m.day} .module-start-btn`); await p.waitForSelector('.obj-list');
-    await p.click('.stage-bar .btn-primary'); await p.click('text=Slide Map');
-    await p.evaluate((id) => { const d = dayByNum(state.dayNum); stepTo(stepsOf(d).findIndex((s) => s.type === 'module' && s.module.id === id)); }, m.id);   // straight to the module (several share a label)
+    if (/check/.test(m.id)) {   // ✍️ the Knowledge Check: the day's last step
+      await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card'); await p.click(`#day-${m.day} .module-start-btn`); await p.waitForSelector('.obj-list');
+      await p.click('.stage-bar .btn-primary'); await p.click('text=Slide Map');
+      await p.evaluate((id) => { const d = dayByNum(state.dayNum); stepTo(stepsOf(d).findIndex((s) => s.type === 'module' && s.module.id === id)); }, m.id);   // straight to the module
+    } else {   // 🧪 a simulation: on the Practice Lab page, not in the day's steps
+      assert.equal(await p.evaluate((id) => stepsOf(dayByNum(COURSE.days.find((d) => d.modules.some((x) => x.id === id)).day)).some((s) => s.module && s.module.id === id), m.id), false, `${m.id} is not a day step`);
+      await p.click('.nav button:has-text("Practice Lab")'); await p.waitForSelector('.lab-card');
+      await p.click(`.lab-card[onclick*="'${m.id}'"] .lab-open`);
+    }
     await p.waitForSelector(`#px-${m.id}`);
     await p.click(`#px-${m.id} .px-intro button.btn-primary`);
     let wrongShown = false;
