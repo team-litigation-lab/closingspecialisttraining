@@ -58,11 +58,11 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   const a = await browser.newPage({ viewport: { width: 1366, height: 768 } }); a.on('pageerror', (e) => errors.push(e.message));
   await a.goto(BASE); await a.waitForSelector('#gate-apass'); await a.fill('#gate-apass', 'ci-admin'); await a.click('#gate-box .go');
   await a.waitForSelector('.day-card'); await a.click('.nav button:has-text("Admin")');
-  await a.waitForSelector('h2:has-text("Trainees")');
-  const row = a.locator('section:has(h2:has-text("Trainees")) tr', { hasText: 'Score Card' });
+  await a.waitForSelector('.adm-sc .lsc-t');
+  const row = a.locator('.adm-sc .lsc-t tbody tr', { hasText: 'Score Card' });
   await row.waitFor();
   assert.match(await row.textContent(), /92/); assert.match(await row.textContent(), /Needs work/);
-  await row.locator('button:has-text("Open")').click();
+  await a.waitForFunction((n) => [...document.querySelectorAll('#ad-file-pick option')].some((o) => o.textContent.includes(n)), 'Score Card'); await a.selectOption('#ad-file-pick', { label: (await a.$$eval('#ad-file-pick option', (os, n) => os.map((o) => o.textContent).find((t) => t.includes(n)), 'Score Card')) }); await a.click('.ad-files button:has-text("Open")');
   await a.waitForSelector('#overlay .lsc-card');
   assert.equal(await a.locator('#overlay .lsc-card .lsc-day').count(), 5);
   assert.match(await a.locator('#overlay .lsc-pieces tbody tr').first().textContent(), /Best of 2 runs/, 'the trainer sees the same explanation');
