@@ -43,8 +43,8 @@ window.LN_COURSE = {
   // The trainee's role, as it signs the Lien Desk's letters.
   role: "Closing Specialist",
   // The Lien Desk's two rounds of case work count on these days: the release, initial Net Sheet and Reduction Requests
-  // on Day 3 (Lien Negotiation), the updated bills, final Net Sheet and Closing Statement on Day 5 (Closing).
-  deskDays: { day2: 3, day3: 5 },
+  // on Day 4 (Lien Negotiation), the updated bills, final Net Sheet and Closing Statement on Day 5 (Closing).
+  deskDays: { day2: 4, day3: 5 },
   days: [
     {
       day: 1,
@@ -88,7 +88,7 @@ window.LN_COURSE = {
           link: "https://drive.google.com/file/d/1rmdqifC5m_3c9FYDZkrzsUampVKmUMaY/view" },
         { id: "d1-liens-lab", kind: "practice", sim: "lv1-sim", title: "Simulation: Liens and the Settlement Math", label: "Simulation", note: "Work John Doe's settled file: read the incoming documents, send and log the LV requests, then check the balances that come back and work out John's net." },
         { id: "d1-lv-deck", kind: "slides", deck: "lv-essentials", title: "Lien Balance Verification Essentials", slides: 36,
-          note: "The key slides of the Medical Lien Balance Verification Training (Days 2 and 3). Both full decks are in this day's handouts." },
+          note: "The key slides of the Medical Lien Balance Verification Training (Days 2 and 3)." },
         { id: "d1-lv-tutorial", kind: "video", title: "Tutorial Video: Lien Balance Verification Request", label: "LV Tutorial",
           note: "Take notes as you watch: they become your process guide for the demo.",
           link: "https://drive.google.com/file/d/1wRXRh8TySsosyxurXzhtCYwbXDJyN9A9/view" },
@@ -197,54 +197,6 @@ window.LN_COURSE = {
     },
     {
       day: 3,
-      title: "Lien Negotiation & Reductions",
-      theme: "Reduction Requests & the Initial Net Sheet",
-      icon: "🤝",
-      objectives: [
-        "Work a settled case from the executed release to the Reduction Requests",
-        "Square every bill with the PIP log: charges – PIP – other payments – adjustments = balance owed",
-        "Draft the initial Net Sheet: settlement, fees, expenses, medical bills and liens",
-        "Draft a Bill Reduction Request under the firm's naming convention and subject line",
-        "Give every reduction a reason and the math, in writing, and get a written payoff"
-      ],
-      topics: [
-        { h: "Reductions: Subrogation vs. Reduction, the Eight Steps and Medical Bill Reductions", slides: "1–18" },
-        { h: "Know Your Tools: the Lien Desk, Case File, PIP Log, Net Sheet, Email and Drafts" },
-        { h: "Your Case: the Release, the Initial Net Sheet and the Reduction Request" },
-        { h: "The Initial Net Sheet" },
-        { h: "Reduction & Disbursement Training" }
-      ],
-      modules: [
-        { id: "d3-deck", kind: "slides", deck: "reductions-key", title: "Reductions", slides: 33,
-          note: "The reduction lessons from the Lien Negotiator deck: when lien negotiation starts, subrogation vs. reduction, the eight steps from the third-party payors to close-out, and medical bill reductions." },
-        { id: "d3-tools", kind: "tools", title: "Know Your Tools", label: "Know Your Tools",
-          note: "Everything you use to work a settled case, before you start yours.",
-          items: [
-            { icon: "🗂", name: "Lien Desk", what: "Your assigned case, start to finish: Tasks, Case File, Email, Net Sheet and Drafts in one place.", how: "Top bar → 🗂 Lien Desk, or the Case Activity step.", go: "desk" },
-            { icon: "📁", name: "Case File", what: "The release(s), the settlement letter, itemized bills and ledgers, the PIP log, lien notices and payoff letters, the cost ledger and the retainer.", how: "Check every date: a bill or payoff can be out of date." },
-            { icon: "📊", name: "PIP Log", what: "What the PIP carrier paid each provider, and when. The provider's own ledger can lag behind it.", how: "Square every bill with it: charges – PIP – other payments – adjustments = balance owed." },
-            { icon: "🧮", name: "Net Sheet", what: "NET SETTLEMENT CALCULATIONS: settlement, fees, expenses, medical bills, non-medical liens, total net settlement.", how: "✓ Check initial sheet (Day 3) and ✓ Check final sheet (Day 5) tell you what ties out." },
-            { icon: "✉️", name: "Email", what: "Your inbox for the case: the trainer, each provider's billing office, the lienholders and the client.", how: "Subject: Type of Request | LAST NAME, FIRST NAME. Include the client's full name and DOL." },
-            { icon: "✍️", name: "Drafts", what: "The BILL REDUCTION REQUEST letter and the SETTLEMENT CLOSING STATEMENT, with a live preview.", how: "MED - Provider's name - Reduction Request (your first name) · Client's Name – Closing Statement (your name)." },
-            { icon: "🔎", name: "NPI Lookup", what: "Find a provider that isn't easily identifiable.", how: "npino.com, or npidb.org.", link: "https://npino.com/" },
-            { icon: "🏅", name: "Automated Grader", what: "Scores each round of case work out of 100, with what earned and missed points.", how: "Lien Desk → 📋 Tasks shows your score; it updates as you work." }
-          ] },
-        { id: "d3-practice", kind: "practice", sim: "negotiation", title: "Simulation: Reduction Call with a Provider", label: "Simulation",
-          note: "Work out the pro-rata figures, then take the call with Riverton Spine & Rehab's billing office: every reduction needs a reason and the math, in writing." },
-        { id: "d3-lab", kind: "lab", stage: "day2", title: "Your Case: the Release, the Initial Net Sheet and the Reduction Request", label: "Case Activity",
-          note: "You're assigned a settled case. Download the Settlement Release(s) and handle the process from there: email the release(s) to your trainer, who sends back the fully executed release. Once it's in, draft the initial Net Sheet, up to the point where you'll send the Reduction Request." },
-        { id: "d3-netsheet", kind: "netsheet", stage: "initial", title: "The Initial Net Sheet", label: "Initial Net Sheet",
-          note: "Work your case's Net Sheet right here: the settlement, the fee, the expenses, and each provider's balance squared with the PIP log. Then ✓ Check initial sheet." },
-        { id: "d3-training", kind: "videos", title: "Reduction & Disbursement Training", label: "Training Video",
-          note: "How reductions are asked for, agreed and paid out of the settlement.",
-          items: [
-            { title: "Reduction & Disbursement Training", label: "Training Video", link: "https://drive.google.com/file/d/1rv1Vwatczu3JVegzpEA_pAMxwXsO0EIl/view" }
-          ] },
-        { id: "d3-check", kind: "practice", sim: "cs3-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." }
-      ]
-    },
-    {
-      day: 4,
       title: "Settlement Negotiation",
       theme: "Releases, Settlement Resistance & Process Questions",
       icon: "⚖️",
@@ -293,6 +245,54 @@ window.LN_COURSE = {
             { q: "Judge whether the net sheet should be presented before or after lien negotiations are finalized and why.", keys: [["before", "after"], ["final", "finaliz", "agreed", "approved"], ["reduc", "negotiat"], ["accurate", "exact", "change", "estimate"], ["client"]] },
             { q: "Assess whether it's appropriate for the legal team to pressure clients to accept settlements. Where is the ethical boundary?", keys: [["pressure", "coerc", "force"], ["ethic", "professional", "rule"], ["client"], ["decision", "decide", "choice", "informed", "right"], ["attorney", "advice", "advise", "recommend"]] }
           ] }
+      ]
+    },
+    {
+      day: 4,
+      title: "Lien Negotiation & Reductions",
+      theme: "Reduction Requests & the Initial Net Sheet",
+      icon: "🤝",
+      objectives: [
+        "Work a settled case from the executed release to the Reduction Requests",
+        "Square every bill with the PIP log: charges – PIP – other payments – adjustments = balance owed",
+        "Draft the initial Net Sheet: settlement, fees, expenses, medical bills and liens",
+        "Draft a Bill Reduction Request under the firm's naming convention and subject line",
+        "Give every reduction a reason and the math, in writing, and get a written payoff"
+      ],
+      topics: [
+        { h: "Reductions: Subrogation vs. Reduction, the Eight Steps and Medical Bill Reductions", slides: "1–18" },
+        { h: "Know Your Tools: the Lien Desk, Case File, PIP Log, Net Sheet, Email and Drafts" },
+        { h: "Your Case: the Release, the Initial Net Sheet and the Reduction Request" },
+        { h: "The Initial Net Sheet" },
+        { h: "Reduction & Disbursement Training" }
+      ],
+      modules: [
+        { id: "d3-deck", kind: "slides", deck: "reductions-key", title: "Reductions", slides: 33,
+          note: "The reduction lessons from the Lien Negotiator deck: when lien negotiation starts, subrogation vs. reduction, the eight steps from the third-party payors to close-out, and medical bill reductions." },
+        { id: "d3-tools", kind: "tools", title: "Know Your Tools", label: "Know Your Tools",
+          note: "Everything you use to work a settled case, before you start yours.",
+          items: [
+            { icon: "🗂", name: "Lien Desk", what: "Your assigned case, start to finish: Tasks, Case File, Email, Net Sheet and Drafts in one place.", how: "Top bar → 🗂 Lien Desk, or the Case Activity step.", go: "desk" },
+            { icon: "📁", name: "Case File", what: "The release(s), the settlement letter, itemized bills and ledgers, the PIP log, lien notices and payoff letters, the cost ledger and the retainer.", how: "Check every date: a bill or payoff can be out of date." },
+            { icon: "📊", name: "PIP Log", what: "What the PIP carrier paid each provider, and when. The provider's own ledger can lag behind it.", how: "Square every bill with it: charges – PIP – other payments – adjustments = balance owed." },
+            { icon: "🧮", name: "Net Sheet", what: "NET SETTLEMENT CALCULATIONS: settlement, fees, expenses, medical bills, non-medical liens, total net settlement.", how: "✓ Check initial sheet (Day 4) and ✓ Check final sheet (Day 5) tell you what ties out." },
+            { icon: "✉️", name: "Email", what: "Your inbox for the case: the trainer, each provider's billing office, the lienholders and the client.", how: "Subject: Type of Request | LAST NAME, FIRST NAME. Include the client's full name and DOL." },
+            { icon: "✍️", name: "Drafts", what: "The BILL REDUCTION REQUEST letter and the SETTLEMENT CLOSING STATEMENT, with a live preview.", how: "MED - Provider's name - Reduction Request (your first name) · Client's Name – Closing Statement (your name)." },
+            { icon: "🔎", name: "NPI Lookup", what: "Find a provider that isn't easily identifiable.", how: "npino.com, or npidb.org.", link: "https://npino.com/" },
+            { icon: "🏅", name: "Automated Grader", what: "Scores each round of case work out of 100, with what earned and missed points.", how: "Lien Desk → 📋 Tasks shows your score; it updates as you work." }
+          ] },
+        { id: "d3-practice", kind: "practice", sim: "negotiation", title: "Simulation: Reduction Call with a Provider", label: "Simulation",
+          note: "Work out the pro-rata figures, then take the call with Riverton Spine & Rehab's billing office: every reduction needs a reason and the math, in writing." },
+        { id: "d3-lab", kind: "lab", stage: "day2", title: "Your Case: the Release, the Initial Net Sheet and the Reduction Request", label: "Case Activity",
+          note: "You're assigned a settled case. Download the Settlement Release(s) and handle the process from there: email the release(s) to your trainer, who sends back the fully executed release. Once it's in, draft the initial Net Sheet, up to the point where you'll send the Reduction Request." },
+        { id: "d3-netsheet", kind: "netsheet", stage: "initial", title: "The Initial Net Sheet", label: "Initial Net Sheet",
+          note: "Work your case's Net Sheet right here: the settlement, the fee, the expenses, and each provider's balance squared with the PIP log. Then ✓ Check initial sheet." },
+        { id: "d3-training", kind: "videos", title: "Reduction & Disbursement Training", label: "Training Video",
+          note: "How reductions are asked for, agreed and paid out of the settlement.",
+          items: [
+            { title: "Reduction & Disbursement Training", label: "Training Video", link: "https://drive.google.com/file/d/1rv1Vwatczu3JVegzpEA_pAMxwXsO0EIl/view" }
+          ] },
+        { id: "d3-check", kind: "practice", sim: "cs3-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." }
       ]
     },
     {

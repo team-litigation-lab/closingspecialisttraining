@@ -297,7 +297,7 @@ Object.assign(window.CS_PRACTICE, {
   },
 
   "cs3-check": {
-    title: "Day 3 Knowledge Check",
+    title: "Day 4 Knowledge Check",
     intro: "Check what you learned today about lien negotiation, squaring bills and requesting reductions.",
     scenarios: [
       {
@@ -418,7 +418,7 @@ Object.assign(window.CS_PRACTICE, {
             "Update the Final Net Sheet and pay after attorney review",
             "Close out: save the final disbursement sheet, payoff letters and receipts"
           ] },
-          { t: "order", proc: true, q: "Put your Day 3 case activity in order.", items: [
+          { t: "order", proc: true, q: "Put your Day 4 case activity in order.", items: [
             "Download the Settlement Release(s)",
             "Email the release(s) to your trainer",
             "Receive the fully executed release back",
@@ -447,7 +447,7 @@ Object.assign(window.CS_PRACTICE, {
   },
 
   "cs4-check": {
-    title: "Day 4 Knowledge Check",
+    title: "Day 3 Knowledge Check",
     intro: "Check what you learned today about the post-settlement process, the kinds of liens, the settlement release, the Net Sheet and the closing statement.",
     scenarios: [
       {

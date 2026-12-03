@@ -117,8 +117,8 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
       await p.waitForSelector('.stage-done');
       assert.doesNotMatch(await p.textContent('.stage-banner'), /&amp;|&lt;|&gt;|&#39;|&quot;/, `day ${day}: the wrap-up banner shows its title once escaped`);
       // Days 3 and 5 have a Case Activity: clicking past it doesn't finish the case, so the day isn't complete yet
-      // (.github/scripts/desk.cjs plays the case itself). Days 1, 2 and 4 complete on their steps alone.
-      const hasLab = day === 3 || day === 5;
+      // (.github/scripts/desk.cjs plays the case itself). Days 1, 2 and 3 complete on their steps alone.
+      const hasLab = day === 4 || day === 5;
       assert.match(await p.textContent('.done-box h2'), hasLab ? /Almost there/ : new RegExp(`Day ${day} is complete`));
       assert.equal(await p.locator('.wrap-box').count(), 0, 'no role-request instructions');
       assert.equal(await p.locator('.trainer-notes').count(), 0, 'a trainee never sees trainer notes');
@@ -127,7 +127,7 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
       assert.equal(await p.locator(`#day-${day}.mc-done`).count(), hasLab ? 0 : 1, `day ${day} ${hasLab ? 'waits for its case activity' : 'shows as completed'}`);
     }
     // The Slide Map jumps to a step.
-    await p.click('#day-3 .module-start-btn'); await p.waitForSelector('.obj-list li');
+    await p.click('#day-4 .module-start-btn'); await p.waitForSelector('.obj-list li');
     await p.click('.stage-bar .btn-primary'); await p.waitForSelector('.stage');
     await p.click('text=Slide Map'); await p.click('#overlay .map-list li:nth-child(3) button');
     await p.waitForSelector('.stage-module'); assert.match(await p.textContent('.stage-title'), /Know Your Tools/, 'the Slide Map jumps to a module');
@@ -135,7 +135,7 @@ const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/,
     await p.waitForTimeout(600);   // the save is debounced
     await p.reload();
     await p.waitForSelector('.day-card');
-    assert.equal(await p.locator('.day-card.mc-done').count(), 3, `${tag}: Days 1, 2 and 4 saved as complete (Days 3 and 5 wait for the case)`);
+    assert.equal(await p.locator('.day-card.mc-done').count(), 3, `${tag}: Days 1, 2 and 3 saved as complete (Days 4 and 5 wait for the case)`);
     assert.match(await p.getAttribute('.completion-ribbon', 'aria-label'), /^60% /, 'the ribbon shows three days of five');
     await p.context().close();
   }
