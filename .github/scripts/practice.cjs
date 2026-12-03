@@ -22,7 +22,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     await p.click('.stage-bar .btn-primary'); await p.click('text=Slide Map');
     await p.evaluate((id) => { const d = dayByNum(state.dayNum); stepTo(stepsOf(d).findIndex((s) => s.type === 'module' && s.module.id === id)); }, m.id);   // straight to the module (several share a label)
     await p.waitForSelector(`#px-${m.id}`);
-    await p.click(`#px-${m.id} button:has-text("Start the practice")`);
+    await p.click(`#px-${m.id} .px-intro button.btn-primary`);
     let wrongShown = false;
     for (;;) {
       const w = await p.evaluate((id) => CSPractice.where(id), m.id);
@@ -47,8 +47,8 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     const score = await p.evaluate((id) => CSPractice.score(id), m.id);
     assert.equal(score, n === 0 ? Math.round(100 * (await p.evaluate((id) => { const sim = CS_PRACTICE[COURSE.days.flatMap((d) => d.modules).find((x) => x.id === id).sim]; const w = CSPractice.steps(sim).reduce((a, s) => a + (s.st.t === 'fields' ? s.st.fields.length : s.st.t === 'order' ? s.st.items.length : 1), 0); return (w - 1) / w; }, m.id))) : 100, `${m.id}: scored`);
     assert.match(await p.textContent(`#px-${m.id} .px-done h3`), /\/100/);
-    await p.click(`#px-${m.id} button:has-text("Practice again")`);
-    assert.equal(await p.locator(`#px-${m.id} .px-step`).count(), 1, 'Practice again starts over');
+    await p.click(`#px-${m.id} button:has-text("Try again")`);
+    assert.equal(await p.locator(`#px-${m.id} .px-step`).count(), 1, 'Try again starts over');
   }
   await p.waitForTimeout(900);   // the save is debounced
   await p.reload(); await p.waitForFunction(() => window.state && state.progress && state.progress.practice);   // (it resumes on the last step)
