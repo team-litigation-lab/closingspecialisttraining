@@ -63,10 +63,7 @@ window.LN_COURSE = {
         "Complete the recorded LV demo in 45 minutes or less"
       ],
       topics: [
-        { h: "What Liens Are and Who Holds Them", slides: "1–6" },
-        { h: "Lien Negotiation, Subrogation and Reduction", slides: "7–9" },
-        { h: "The Eight Steps: Third-Party Payors to Close-Out", slides: "10–15" },
-        { h: "Medical Bill Reductions", slides: "16–17" },
+        { h: "What Liens Are, Who Holds Them and How to Identify Them", slides: "1–16" },
         { h: "Lien Balance Verification Essentials: Why Verify, the Request Step by Step, the CMS, the Final Lien Ledger and Tracking", slides: "LV 1–21" },
         { h: "Who Can Place a Lien, Duplicate Liens, ChartSwap and Key Takeaways", slides: "LV 22–34" },
         { h: "Tutorial Video: Lien Balance Verification Request" },
@@ -82,8 +79,8 @@ window.LN_COURSE = {
         ]
       },
       modules: [
-        { id: "d1-deck", kind: "slides", deck: "liens-key", title: "Liens, Lien Holders & Reductions", slides: 32,
-          note: "The key slides. The full deck is in this day's handouts." },
+        { id: "d1-deck", kind: "slides", deck: "liens-key", title: "Liens & Lien Holders", slides: 16,
+          note: "What a lien is, who holds one and how to identify them. Subrogation and reductions are taught on Day 2 and Day 4." },
         { id: "d1-video", kind: "video", title: "Liens, Lien Holders & Reductions",
           link: "https://drive.google.com/file/d/1rmdqifC5m_3c9FYDZkrzsUampVKmUMaY/view" },
         { id: "d1-liens-lab", kind: "practice", sim: "lv1-sim", title: "Simulation: Liens and the Settlement Math", label: "Simulation", note: "Work John Doe's settled file: read the incoming documents, send and log the LV requests, then check the balances that come back and work out John's net." },
@@ -149,7 +146,7 @@ window.LN_COURSE = {
       ],
       modules: [
         { id: "d2-hs-deck", kind: "slides", deck: "hs-essentials", title: "Health Subrogation Essentials", slides: 53,
-          note: "The key slides of the five-day Health Insurance Subrogation Training. Each full deck is in this day's handouts." },
+          note: "The key slides of the five-day Health Insurance Subrogation Training." },
         { id: "d2-hi-guide", kind: "guide", title: "HI Subro Guide", label: "HI Subro Guide",
           sections: [
             { h: "The Notice of Lien", p: "A health plan's notice that it paid accident-related claims and expects to be repaid from the settlement. It is a lien on the settlement: the plan waits for the firm to reimburse it when the case resolves.",
@@ -175,7 +172,7 @@ window.LN_COURSE = {
         { id: "d2-practice", kind: "practice", sim: "plans", title: "Simulation: Health Subrogation", label: "Simulation",
           note: "Work Global Health Blue-Shield's Notice of Lien to the final payoff, set up and audit Peach State's lien, then act on the ERISA and government plan letters on three files." },
         { id: "d2-deck", kind: "slides", deck: "erisa-key", title: "ERISA & Government Plan Liens", slides: 44,
-          note: "The key slides. The full deck is in this day's handouts." },
+          note: "The key slides." },
         { id: "d2-video", kind: "video", title: "Health Subrogation: ERISA & Government Plan Liens",
           link: "https://drive.google.com/file/d/1sUjQCpEqkrvf802Ck23aajx4Z2ox8zgE/view" },
         { id: "d2-plan-guide", kind: "guide", title: "Health Plan Guide", label: "Health Plan Guide",
@@ -223,7 +220,7 @@ window.LN_COURSE = {
       },
       modules: [
         { id: "d4-deck", kind: "slides", deck: "settlement-key", title: "Settlement Negotiation", group: "AM · Answering Process Questions",
-          note: "Releases, settlement resistance, the net sheet and the closing statement. The full deck is in this day's handouts." },
+          note: "Releases, settlement resistance, the net sheet and the closing statement." },
         { id: "d4-practice", kind: "practice", sim: "settlement", title: "Simulation: Settlement Negotiation", label: "Simulation", group: "AM · Answering Process Questions",
           note: "An offer comes in: prepare what the attorney needs, handle a resistant client and review the release, within your role." },
         { id: "d4-check", kind: "practice", sim: "cs4-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lesson, scored out of 100, with feedback on every answer." },

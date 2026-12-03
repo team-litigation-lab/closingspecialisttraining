@@ -1,5 +1,5 @@
 {
- "title": "Liens, Lien Holders & Reductions: Key Slides",
+ "title": "Liens & Lien Holders: Key Slides",
  "sections": [
   [
    1,
@@ -20,56 +20,6 @@
    16,
    16,
    "Introduction"
-  ],
-  [
-   17,
-   17,
-   "Part Two"
-  ],
-  [
-   18,
-   21,
-   "Subrogation and Reduction"
-  ],
-  [
-   22,
-   22,
-   "Subrogation and Reduction · Step 1 of 8"
-  ],
-  [
-   23,
-   23,
-   "Subrogation and Reduction · Step 2 of 8"
-  ],
-  [
-   24,
-   24,
-   "Subrogation and Reduction · Step 3 of 8"
-  ],
-  [
-   25,
-   25,
-   "Subrogation and Reduction · Step 5 of 8"
-  ],
-  [
-   26,
-   26,
-   "Subrogation and Reduction · Step 6 of 8"
-  ],
-  [
-   27,
-   27,
-   "Subrogation and Reduction · Step 7 of 8"
-  ],
-  [
-   28,
-   28,
-   "Part Three"
-  ],
-  [
-   29,
-   32,
-   "Medical Bill Reductions"
   ]
  ],
  "sources": [
@@ -136,70 +86,6 @@
   {
    "src": "ln1",
    "n": 13
-  },
-  {
-   "src": "ln1",
-   "n": 18
-  },
-  {
-   "src": "ln1",
-   "n": 18
-  },
-  {
-   "src": "ln1",
-   "n": 18
-  },
-  {
-   "src": "ln1",
-   "n": 19
-  },
-  {
-   "src": "ln1",
-   "n": 19
-  },
-  {
-   "src": "ln1",
-   "n": 20
-  },
-  {
-   "src": "ln1",
-   "n": 21
-  },
-  {
-   "src": "ln1",
-   "n": 22
-  },
-  {
-   "src": "ln1",
-   "n": 24
-  },
-  {
-   "src": "ln1",
-   "n": 25
-  },
-  {
-   "src": "ln1",
-   "n": 26
-  },
-  {
-   "src": "ln1",
-   "n": 28
-  },
-  {
-   "src": "ln1",
-   "n": 28
-  },
-  {
-   "src": "ln1",
-   "n": 28
-  },
-  {
-   "src": "ln1",
-   "n": 28
-  },
-  {
-   "src": "ln1",
-   "n": 32
   }
  ],
  "titles": [
@@ -218,23 +104,7 @@
   "Pre- Settlement Funding Companies",
   "Pre- Settlement Funding Companies",
   "Pre- Settlement Funding Companies: How to Identify",
-  "Lien Negotiation",
-  "Subrogation and Reduction",
-  "What Is Subrogation?",
-  "What Is Subrogation?",
-  "What Is a Reduction?",
-  "What Is a Reduction?",
-  "Identify Third-Party Payors",
-  "Confirm Subrogation Rights or Liens",
-  "Track Payments and Build a Subrogation Log",
-  "Assist with Requesting Reductions",
-  "Obtain Written Confirmation of the Reduction",
-  "Reflect Reductions in the Net Sheet and Disburse Funds",
-  "Medical Bill Reductions",
-  "Medical Bill Reductions",
-  "Medical Bill Reductions",
-  "Medical Bill Reductions",
-  "Sample Request"
+  "Lien Negotiation"
  ],
  "handouts": {
   "ln1": "/handouts/std-ln1.pdf"
