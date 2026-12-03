@@ -271,6 +271,7 @@ window.LN_COURSE = {
         "Hold the ethical line: the decision to settle is the client's, and offers and counteroffers belong to the attorney"
       ],
       topics: [
+        { h: "Settlement Negotiation: the Post-Settlement Process, Liens, Resistance, the Release, the Net Sheet and the Closing Statement" },
         { h: "Digital Handouts: Required Documents, Settlement Resistance, Settlement Release, Net Sheet, Closing Statement" },
         { h: "Answering Process Questions (individual activity)" }
       ],
@@ -283,6 +284,8 @@ window.LN_COURSE = {
         ]
       },
       modules: [
+        { id: "d4-deck", kind: "slides", deck: "settlement-key", title: "Settlement Negotiation", group: "AM · Answering Process Questions",
+          note: "Releases, settlement resistance, the net sheet and the closing statement. The full deck is in this day's handouts." },
         { id: "d4-handouts", kind: "files", title: "Digital Handouts", label: "Digital Handouts", group: "AM · Answering Process Questions",
           note: "Individual activity: read these before you answer the process questions.",
           items: [
@@ -290,7 +293,8 @@ window.LN_COURSE = {
             { title: "Settlement Resistance", link: "https://drive.google.com/file/d/1jBDzp-duJfdKEaCwN8FLQbXGI63cHpk5/view" },
             { title: "Settlement Release", link: "https://drive.google.com/file/d/1jGDi755qwt8voha7AQbcPHjDFiuAC8Du/view" },
             { title: "Net Sheet", link: "https://drive.google.com/file/d/1DoNix0hVil6jPpcPQoiuOd8D4ZhGZ4fC/view" },
-            { title: "Closing Statement", link: "https://drive.google.com/file/d/1Mj926nXo1mZoRFFuhfeGdD8xROHX0j4H/view" }
+            { title: "Closing Statement", link: "https://drive.google.com/file/d/1Mj926nXo1mZoRFFuhfeGdD8xROHX0j4H/view" },
+            { title: "Settlement Negotiation (full deck)", link: "/handouts/std-settlement.pdf" }
           ] },
         { id: "d4-practice", kind: "practice", sim: "settlement", title: "Simulation: Settlement Negotiation", label: "Simulation", group: "AM · Answering Process Questions",
           note: "An offer comes in: prepare what the attorney needs, handle a resistant client and review the release, within your role." },

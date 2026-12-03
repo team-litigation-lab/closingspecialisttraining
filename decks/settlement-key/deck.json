@@ -1,0 +1,292 @@
+{
+ "title": "Settlement Negotiation",
+ "sections": [
+  [
+   1,
+   10,
+   "The Post-Settlement Process"
+  ],
+  [
+   11,
+   19,
+   "Liens and Required Documents"
+  ],
+  [
+   20,
+   27,
+   "Settlement Resistance & Reductions"
+  ],
+  [
+   28,
+   34,
+   "The Settlement Release"
+  ],
+  [
+   35,
+   44,
+   "The Net Sheet & the Closing Statement"
+  ],
+  [
+   45,
+   48,
+   "Ethics & Recap"
+  ],
+  [
+   49,
+   49,
+   "Legal Support Help"
+  ]
+ ],
+ "sources": [
+  {
+   "src": "settlement",
+   "n": 2
+  },
+  {
+   "src": "settlement",
+   "n": 3
+  },
+  {
+   "src": "settlement",
+   "n": 3
+  },
+  {
+   "src": "settlement",
+   "n": 4
+  },
+  {
+   "src": "settlement",
+   "n": 4
+  },
+  {
+   "src": "settlement",
+   "n": 5
+  },
+  {
+   "src": "settlement",
+   "n": 6
+  },
+  {
+   "src": "settlement",
+   "n": 6
+  },
+  {
+   "src": "settlement",
+   "n": 7
+  },
+  {
+   "src": "settlement",
+   "n": 7
+  },
+  {
+   "src": "settlement",
+   "n": 8
+  },
+  {
+   "src": "settlement",
+   "n": 9
+  },
+  {
+   "src": "settlement",
+   "n": 10
+  },
+  {
+   "src": "settlement",
+   "n": 10
+  },
+  {
+   "src": "settlement",
+   "n": 11
+  },
+  {
+   "src": "settlement",
+   "n": 11
+  },
+  {
+   "src": "settlement",
+   "n": 12
+  },
+  {
+   "src": "settlement",
+   "n": 12
+  },
+  {
+   "src": "settlement",
+   "n": 13
+  },
+  {
+   "src": "settlement",
+   "n": 14
+  },
+  {
+   "src": "settlement",
+   "n": 15
+  },
+  {
+   "src": "settlement",
+   "n": 16
+  },
+  {
+   "src": "settlement",
+   "n": 16
+  },
+  {
+   "src": "settlement",
+   "n": 17
+  },
+  {
+   "src": "settlement",
+   "n": 17
+  },
+  {
+   "src": "settlement",
+   "n": 18
+  },
+  {
+   "src": "settlement",
+   "n": 19
+  },
+  {
+   "src": "settlement",
+   "n": 20
+  },
+  {
+   "src": "settlement",
+   "n": 21
+  },
+  {
+   "src": "settlement",
+   "n": 21
+  },
+  {
+   "src": "settlement",
+   "n": 22
+  },
+  {
+   "src": "settlement",
+   "n": 23
+  },
+  {
+   "src": "settlement",
+   "n": 23
+  },
+  {
+   "src": "settlement",
+   "n": 24
+  },
+  {
+   "src": "settlement",
+   "n": 25
+  },
+  {
+   "src": "settlement",
+   "n": 25
+  },
+  {
+   "src": "settlement",
+   "n": 26
+  },
+  {
+   "src": "settlement",
+   "n": 27
+  },
+  {
+   "src": "settlement",
+   "n": 28
+  },
+  {
+   "src": "settlement",
+   "n": 29
+  },
+  {
+   "src": "settlement",
+   "n": 29
+  },
+  {
+   "src": "settlement",
+   "n": 30
+  },
+  {
+   "src": "settlement",
+   "n": 31
+  },
+  {
+   "src": "settlement",
+   "n": 32
+  },
+  {
+   "src": "settlement",
+   "n": 33
+  },
+  {
+   "src": "settlement",
+   "n": 34
+  },
+  {
+   "src": "settlement",
+   "n": 35
+  },
+  {
+   "src": "settlement",
+   "n": 35
+  },
+  {
+   "src": "settlement",
+   "n": 36
+  }
+ ],
+ "titles": [
+  "Where the Post-Settlement Process Begins",
+  "The Closing Specialist's Role",
+  "The Closing Specialist's Role",
+  "Working with the Attorney",
+  "Working with the Attorney",
+  "Working with Clients and Providers",
+  "From Offer to Settled",
+  "From Offer to Settled",
+  "From Settled to Disbursed",
+  "From Settled to Disbursed",
+  "What Is a Lien?",
+  "Statutory, Contractual and Medical Provider Liens",
+  "What Each Lien Means Legally",
+  "What Each Lien Means Legally",
+  "Required Documents: Simple Case",
+  "Required Documents: Simple Case",
+  "Required Documents: Complex Case",
+  "Required Documents: Complex Case",
+  "Child Support Liens",
+  "Settlement Resistance",
+  "\"Can You Make the Lien Go Away?\"",
+  "What Providers Weigh in a Reduction",
+  "What Providers Weigh in a Reduction",
+  "Persuasive Documentation",
+  "Persuasive Documentation",
+  "Show the Math: A Pro-Rata Reduction",
+  "Get Every Reduction in Writing",
+  "What a Settlement Release Is",
+  "What the Client Waives",
+  "What the Client Waives",
+  "Indemnity Clauses",
+  "Release Review Points",
+  "Release Review Points",
+  "Why Review the Release with the Client",
+  "The Net Sheet",
+  "The Net Sheet",
+  "John Doe's Net Sheet",
+  "Before or After Lien Negotiations?",
+  "Why the Net Sheet Must Match the Closing Statement",
+  "The Closing Statement",
+  "The Closing Statement",
+  "Closing Statement Rules",
+  "Transparency Builds Trust",
+  "Holding Funds in Trust",
+  "The Decision to Settle Is the Client's",
+  "Where Is the Ethical Line?",
+  "Key Takeaways",
+  "Key Takeaways",
+  "Thank You!"
+ ],
+ "handouts": {
+  "settlement": "/handouts/std-settlement.pdf"
+ }
+}

@@ -2590,5 +2590,673 @@ window.CS_DECKS = {
     "notes": "Finally, a sample reduction request letter. Walk through its structure. It opens by thanking the provider for the care given to our client. It states that the case is approaching conclusion and asks to resolve the outstanding balance. It gives the settlement amount, here ten thousand dollars, appeals to fair and proportional distribution of limited proceeds, and makes a specific ask, here reducing a seven thousand dollar bill to three thousand. It closes by seeking a mutually agreeable resolution. Treat those numbers as an example only; your actual ask comes from the attorney. A common mistake is a vague letter with no specific figure. Activity: in pairs, adapt this letter for a made-up bill and settlement, then we will move on to building the initial net sheet."
    }
   ]
+ },
+ "settlement-key": {
+  "title": "Settlement Negotiation",
+  "slides": [
+   {
+    "n": 1,
+    "img": "/decks/settlement-key/01.webp",
+    "title": "Where the Post-Settlement Process Begins",
+    "section": "The Post-Settlement Process",
+    "text": [
+     "A Settlement is a Voluntary Agreement between two Parties that ends a Dispute. It fixes the Gross Amount.",
+     "Every Fee, Cost, Bill and Lien is then paid out of that Known, Limited Number.",
+     "Lien Negotiation starts right after the Settlement is finalized and must be completed before the Client's Funds are disbursed."
+    ],
+    "from": "settlement, slide 2",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "This is the wording you saw in the Reductions deck. A settlement is a voluntary agreement between two parties that ends a dispute and results in the dismissal of any litigation. For us, the key point is that it fixes the gross amount. From that moment, every fee, cost, medical bill and lien is paid out of a known, limited number. The post-settlement process runs from that point until the trust ledger for the case is back to zero. A common mistake is letting the file sit once the case settles. For the client, the clock on their money starts now."
+   },
+   {
+    "n": 2,
+    "img": "/decks/settlement-key/02.webp",
+    "title": "The Closing Specialist's Role",
+    "section": "The Post-Settlement Process",
+    "text": [
+     "You work under Attorney Supervision. Your Job after Settlement:",
+     "Gather the Documents and audit every Bill and Ledger",
+     "Run the Math: the Net Sheet, Reduction Requests and the Closing Statement"
+    ],
+    "from": "settlement, slide 3",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Here is the job in four lines, taken from the lien law guide. You gather documents, audit the ledgers, run the math, draft the correspondence, track deadlines and prepare closing statements for attorney review. Notice the last line. Every lien position, reduction request, release term and disbursement in a real file is the responsible attorney's decision. Unauthorized-practice rules make that boundary real: a Texas ethics opinion summary says paralegals appear to be barred from negotiating settlement agreements, and a Florida Bar opinion says lawyers may not delegate negotiations to lay persons. Rules vary by state, so your firm's attorney sets your limits."
+   },
+   {
+    "n": 3,
+    "img": "/decks/settlement-key/03.webp",
+    "title": "The Closing Specialist's Role",
+    "section": "The Post-Settlement Process",
+    "text": [
+     "Track Payoffs, Deadlines and Follow-ups in writing",
+     "Prepare everything for Attorney Review"
+    ],
+    "from": "settlement, slide 3",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Here is the job in four lines, taken from the lien law guide. You gather documents, audit the ledgers, run the math, draft the correspondence, track deadlines and prepare closing statements for attorney review. Notice the last line. Every lien position, reduction request, release term and disbursement in a real file is the responsible attorney's decision. Unauthorized-practice rules make that boundary real: a Texas ethics opinion summary says paralegals appear to be barred from negotiating settlement agreements, and a Florida Bar opinion says lawyers may not delegate negotiations to lay persons. Rules vary by state, so your firm's attorney sets your limits."
+   },
+   {
+    "n": 4,
+    "img": "/decks/settlement-key/04.webp",
+    "title": "Working with the Attorney",
+    "section": "The Post-Settlement Process",
+    "text": [
+     "Offers, Counteroffers and the Settlement Amount are the Attorney's Decisions, made with the Client",
+     "You log each Offer and prepare the Net Sheet at that Figure"
+    ],
+    "from": "settlement, slide 4",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "When an adjuster emails an offer, you never accept, reject or counter it. You log the offer, prepare the net sheet at that figure, and send both to the attorney, who decides with the client. That is exactly the first step of today's simulation. With providers, you have authority to negotiate reductions, but only up to the max offer on your net sheet. If a provider's best figure is above it, you counter and escalate rather than accept. Ask the group: an adjuster calls you directly with a new number. What are your next two actions?"
+   },
+   {
+    "n": 5,
+    "img": "/decks/settlement-key/05.webp",
+    "title": "Working with the Attorney",
+    "section": "The Post-Settlement Process",
+    "text": [
+     "You negotiate Reductions only within the Max Offer the Attorney approves",
+     "You flag Release Terms and anything unusual for Review"
+    ],
+    "from": "settlement, slide 4",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "When an adjuster emails an offer, you never accept, reject or counter it. You log the offer, prepare the net sheet at that figure, and send both to the attorney, who decides with the client. That is exactly the first step of today's simulation. With providers, you have authority to negotiate reductions, but only up to the max offer on your net sheet. If a provider's best figure is above it, you counter and escalate rather than accept. Ask the group: an adjuster calls you directly with a new number. What are your next two actions?"
+   },
+   {
+    "n": 6,
+    "img": "/decks/settlement-key/06.webp",
+    "title": "Working with Clients and Providers",
+    "section": "The Post-Settlement Process",
+    "text": [
+     "Client: explain every Figure, keep them updated, and leave Advice and Decisions to the Attorney",
+     "Providers and Lienholders: get Itemized Bills, request Reductions and get every Payoff in writing",
+     "Carrier: send the Signed Release and W-9 so the Check can issue"
+    ],
+    "from": "settlement, slide 5",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "With the client, you are the person who explains the numbers. Walk them through the net sheet and closing statement, keep them updated, and refer any question about whether to settle, or what the case is worth, to the attorney. With providers and lienholders, you request itemized bills, square them with the PIP log, ask for reductions with a reason and the math, and get every agreed figure in a written payoff. The carrier needs the signed release and the firm's W-9 before it issues the check, because insurers report payments to attorneys on Form 1099. Clients with tax questions go to a tax adviser, never to you."
+   },
+   {
+    "n": 7,
+    "img": "/decks/settlement-key/07.webp",
+    "title": "From Offer to Settled",
+    "section": "The Post-Settlement Process",
+    "text": [
+     "The Offer is logged and the Net Sheet prepared at the Offer",
+     "The Attorney decides with the Client"
+    ],
+    "from": "settlement, slide 6",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "These are the first four steps of the settlement order from the simulation. The offer is logged and the net sheet prepared at that figure. The attorney decides with the client. Acceptance is confirmed in writing, never just on a call. Then the release is reviewed with the client and signed. Notice that the client sees a net figure before deciding. That matters later when we discuss when to present the net sheet. A common mistake is sending the release out for signature before the attorney has reviewed its terms. Quick check: who confirms acceptance, and how?"
+   },
+   {
+    "n": 8,
+    "img": "/decks/settlement-key/08.webp",
+    "title": "From Offer to Settled",
+    "section": "The Post-Settlement Process",
+    "text": [
+     "Acceptance is confirmed in writing",
+     "The Release is reviewed with the Client and signed"
+    ],
+    "from": "settlement, slide 6",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "These are the first four steps of the settlement order from the simulation. The offer is logged and the net sheet prepared at that figure. The attorney decides with the client. Acceptance is confirmed in writing, never just on a call. Then the release is reviewed with the client and signed. Notice that the client sees a net figure before deciding. That matters later when we discuss when to present the net sheet. A common mistake is sending the release out for signature before the attorney has reviewed its terms. Quick check: who confirms acceptance, and how?"
+   },
+   {
+    "n": 9,
+    "img": "/decks/settlement-key/09.webp",
+    "title": "From Settled to Disbursed",
+    "section": "The Post-Settlement Process",
+    "text": [
+     "The Check is deposited and the Funds clear in Trust",
+     "Every Final Payoff is in Writing and the Closing Statement matches the Net Sheet"
+    ],
+    "from": "settlement, slide 7",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Steps five to eight finish the file. The settlement check is deposited the same day and must clear in the trust account before anything goes out. You pull a fresh, written final balance for every lien, finalize the net sheet, and draft a closing statement that matches it exactly. The attorney reviews it, then the client reviews it line by line and signs. Only then are liens and providers paid from their payoff letters, the client's net disbursed, and the trust ledger reconciled to zero dollars. Then the closing letter goes out. Ask: what happens if one payoff letter is still missing at step eight?"
+   },
+   {
+    "n": 10,
+    "img": "/decks/settlement-key/10.webp",
+    "title": "From Settled to Disbursed",
+    "section": "The Post-Settlement Process",
+    "text": [
+     "The Client reviews and signs the Closing Statement",
+     "Liens and Providers are paid, the Client's Net is disbursed and the Ledger reconciles to $0.00"
+    ],
+    "from": "settlement, slide 7",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Steps five to eight finish the file. The settlement check is deposited the same day and must clear in the trust account before anything goes out. You pull a fresh, written final balance for every lien, finalize the net sheet, and draft a closing statement that matches it exactly. The attorney reviews it, then the client reviews it line by line and signs. Only then are liens and providers paid from their payoff letters, the client's net disbursed, and the trust ledger reconciled to zero dollars. Then the closing letter goes out. Ask: what happens if one payoff letter is still missing at step eight?"
+   },
+   {
+    "n": 11,
+    "img": "/decks/settlement-key/11.webp",
+    "title": "What Is a Lien?",
+    "section": "Liens and Required Documents",
+    "text": [
+     "A Lien is a Legal Claim placed on a Portion of the Injured Person's Settlement by a Third Party who is owed Money.",
+     "Liens are repaid from the Settlement Funds before the Client receives the Rest."
+    ],
+    "from": "settlement, slide 8",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "This definition comes from the Lien Negotiator deck. A lien is a legal claim placed on a portion of the injured person's settlement or court award by a third party who is owed money. These liens ensure that certain parties are repaid from the settlement funds before the injured person receives the rest. That is why a lien never simply disappears because the client would like more money. It is paid, reduced by agreement, or held in trust while it is disputed. Next, we sort liens into three kinds, because the kind decides which rules apply."
+   },
+   {
+    "n": 12,
+    "img": "/decks/settlement-key/12.webp",
+    "title": "Statutory, Contractual and Medical Provider Liens",
+    "section": "Liens and Required Documents",
+    "text": [
+     "Lien | Created by | Examples",
+     "Statutory | A Law or Statute | Medicare, Medicaid, Child Support, Workers' Comp, State Hospital Liens",
+     "Contractual | A Policy, Plan or Agreement | Health Plan Reimbursement Clauses, ERISA Plans, Funding Agreements",
+     "Medical Provider | A Letter of Protection (LOP) or a State Provider-lien Statute | Doctors, Chiropractors and Hospitals treating on a Lien"
+    ],
+    "from": "settlement, slide 9",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Here are the three kinds side by side. A statutory lien exists because a law creates it: Medicare under the Medicare Secondary Payer Act, Medicaid, child support under federal and state law, workers' comp, and hospital lien statutes in many states. A contractual lien comes from an agreement, such as the reimbursement clause in a health plan or an ERISA plan document. A medical provider lien comes from a letter of protection, a promise to pay the provider from the settlement, or in some states from a provider-lien statute. Which states have provider-lien statutes, and on what terms, varies widely, so always check."
+   },
+   {
+    "n": 13,
+    "img": "/decks/settlement-key/13.webp",
+    "title": "What Each Lien Means Legally",
+    "section": "Liens and Required Documents",
+    "text": [
+     "Statutory: the Law sets the Amount, Caps, Notice and Priority; some Payors can hold the Firm liable if it disburses too early",
+     "Contractual: the Plan or Agreement's Terms decide, so get the Plan Document"
+    ],
+    "from": "settlement, slide 10",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Legally, the kind of lien decides who can make you pay and how much. Statutory liens follow the statute: caps, perfection rules and priority. In Texas, a release is not valid unless a perfected hospital lien is paid. Medicare and Medicare Advantage can hold a firm liable for disbursing too early. Contractual liens depend on the plan's terms, and whether a plan is insured or self-funded under ERISA changes which state protections apply. Provider liens under an LOP are usually a contract, and the firm has a duty under ABA Model Rule 1.15 to protect funds that a known third party claims. All of this varies by state, so the attorney classifies each payor."
+   },
+   {
+    "n": 14,
+    "img": "/decks/settlement-key/14.webp",
+    "title": "What Each Lien Means Legally",
+    "section": "Liens and Required Documents",
+    "text": [
+     "Medical Provider: an LOP is a Promise to pay from the Settlement; the Firm must protect Known Third-party Claims"
+    ],
+    "from": "settlement, slide 10",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Legally, the kind of lien decides who can make you pay and how much. Statutory liens follow the statute: caps, perfection rules and priority. In Texas, a release is not valid unless a perfected hospital lien is paid. Medicare and Medicare Advantage can hold a firm liable for disbursing too early. Contractual liens depend on the plan's terms, and whether a plan is insured or self-funded under ERISA changes which state protections apply. Provider liens under an LOP are usually a contract, and the firm has a duty under ABA Model Rule 1.15 to protect funds that a known third party claims. All of this varies by state, so the attorney classifies each payor."
+   },
+   {
+    "n": 15,
+    "img": "/decks/settlement-key/15.webp",
+    "title": "Required Documents: Simple Case",
+    "section": "Liens and Required Documents",
+    "text": [
+     "The Signed Settlement Release",
+     "Itemized Bills and Ledgers, squared with the PIP Log and EOBs"
+    ],
+    "from": "settlement, slide 11",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "A simple case has one settlement, a few providers and no outside liens. Even so, the file needs four things. The signed settlement release. Itemized bills and ledgers for every provider, squared with the PIP log using the formula from Day 3: charges minus PIP, minus other payments, minus adjustments equals the balance owed. A written payoff or reduction agreement for every provider. And the net sheet, plus the closing statement signed by the client. A common mistake is trusting a provider's ledger without checking the date, because it can lag behind the PIP log."
+   },
+   {
+    "n": 16,
+    "img": "/decks/settlement-key/16.webp",
+    "title": "Required Documents: Simple Case",
+    "section": "Liens and Required Documents",
+    "text": [
+     "Written Payoffs and Reduction Agreements for every Provider",
+     "The Net Sheet and the Signed Closing Statement"
+    ],
+    "from": "settlement, slide 11",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "A simple case has one settlement, a few providers and no outside liens. Even so, the file needs four things. The signed settlement release. Itemized bills and ledgers for every provider, squared with the PIP log using the formula from Day 3: charges minus PIP, minus other payments, minus adjustments equals the balance owed. A written payoff or reduction agreement for every provider. And the net sheet, plus the closing statement signed by the client. A common mistake is trusting a provider's ledger without checking the date, because it can lag behind the PIP log."
+   },
+   {
+    "n": 17,
+    "img": "/decks/settlement-key/17.webp",
+    "title": "Required Documents: Complex Case",
+    "section": "Liens and Required Documents",
+    "text": [
+     "A Case with Third-party Liens, Child Support or Extensive Treatment adds:",
+     "Lien Notices, Itemizations and Final Demands from each Lienholder",
+     "The Child Support Agency's Written Payoff"
+    ],
+    "from": "settlement, slide 12",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "A complex case needs everything on the simple list, plus more. Each third-party lienholder, such as a health plan, Medicare or Medicaid, needs its own notice, itemization and written final demand. A child support lien needs the agency's payoff in writing. Extensive treatment means many providers, many ledgers, and a careful review for unrelated, duplicate or already-paid charges. Keep a lien log for every claim: lienholder and type, amount claimed, reduction requested, follow-up dates, agreed amount, and payment. Ask the group: which of these documents would you chase first, and why?"
+   },
+   {
+    "n": 18,
+    "img": "/decks/settlement-key/18.webp",
+    "title": "Required Documents: Complex Case",
+    "section": "Liens and Required Documents",
+    "text": [
+     "Complete Bills and Records for every Provider, with Unrelated Charges flagged",
+     "A Lien Log tracking each Claim to its Written Final"
+    ],
+    "from": "settlement, slide 12",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "A complex case needs everything on the simple list, plus more. Each third-party lienholder, such as a health plan, Medicare or Medicaid, needs its own notice, itemization and written final demand. A child support lien needs the agency's payoff in writing. Extensive treatment means many providers, many ledgers, and a careful review for unrelated, duplicate or already-paid charges. Keep a lien log for every claim: lienholder and type, amount claimed, reduction requested, follow-up dates, agreed amount, and payment. Ask the group: which of these documents would you chase first, and why?"
+   },
+   {
+    "n": 19,
+    "img": "/decks/settlement-key/19.webp",
+    "title": "Child Support Liens",
+    "section": "Liens and Required Documents",
+    "text": [
+     "Past-due Child Support is a Statutory Lien that can attach to a Personal Injury Settlement.",
+     "It can be served on the Insurer through Automated Claim Matching, sometimes just before Disbursement",
+     "Hold the Amount in Trust and get the Agency's Written Payoff"
+    ],
+    "from": "settlement, slide 13",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Child support is a statutory lien. Federal law requires every state to make overdue support a lien by operation of law, and it lets agencies match parents who owe support against insurers' claim data. The Child Support Lien Network, for example, matches against claims daily and serves liens on the insurer before settlement. So a child support lien can surface late, even two days before disbursement. When it does, you hold that amount in trust, get the agency's written payoff, and let the attorney decide how it is paid. Rules on arrears and intercepts vary by state."
+   },
+   {
+    "n": 20,
+    "img": "/decks/settlement-key/20.webp",
+    "title": "Settlement Resistance",
+    "section": "Settlement Resistance & Reductions",
+    "text": [
+     "A Client may push back on the Offer or on their Net. Respond with Transparency, not Pressure.",
+     "Client: \"My cousin got $100,000 for his accident. Why am I only getting $20,000?\"",
+     "You: walk John Doe through the Net Sheet Line by Line, and tell him the Attorney will discuss the Offer with him."
+    ],
+    "from": "settlement, slide 14",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Settlement resistance is common. Clients compare their case with a friend's or a cousin's, or they are shocked by how much goes to fees, costs and liens. Your answer is transparency. Walk the client through the net sheet line by line so every deduction makes sense. What you do not do is tell them it is a good offer, or that they should take it. Advice on value and the decision belong to the attorney and the client. Dismissing the comparison is also a mistake. Acknowledge the concern, explain the figures, and route the decision to the attorney."
+   },
+   {
+    "n": 21,
+    "img": "/decks/settlement-key/21.webp",
+    "title": "\"Can You Make the Lien Go Away?\"",
+    "section": "Settlement Resistance & Reductions",
+    "text": [
+     "Explain that Liens are repaid from the Settlement before the Client is paid",
+     "Show the Reductions already agreed in writing",
+     "Never promise a Waiver, and never leave a Lien off the Statement"
+    ],
+    "from": "settlement, slide 15",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Another common form of resistance: can you just make the lien go away so I get more? The honest answer is that the lien has to be repaid from the settlement. What you can say is that you have already worked to reduce it and here is the agreed figure in writing. Never promise a waiver you cannot guarantee. And never leave a lien off the closing statement to make the net look better. An unpaid lien exposes both the client and the firm, and some lienholders can come back after the money is gone."
+   },
+   {
+    "n": 22,
+    "img": "/decks/settlement-key/22.webp",
+    "title": "What Providers Weigh in a Reduction",
+    "section": "Settlement Resistance & Reductions",
+    "text": [
+     "The Settlement Amount and any Policy Limit",
+     "The Total of all Liens and Bills against that Settlement"
+    ],
+    "from": "settlement, slide 16",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "When a provider decides whether to reduce, these are the factors they weigh. First, how big the settlement is, and whether a policy limit capped it. Second, how much is owed to everyone else, because a limited settlement shared among many liens means each must give a little. Third, what has already been paid by PIP or insurance on the account. Fourth, the client's hardship, and the offer of prompt payment in one lump sum, which saves the provider collection time. Comparative fault and litigation risk can also matter. There is no reliable published average reduction, so never quote a percentage as a rule."
+   },
+   {
+    "n": 23,
+    "img": "/decks/settlement-key/23.webp",
+    "title": "What Providers Weigh in a Reduction",
+    "section": "Settlement Resistance & Reductions",
+    "text": [
+     "What has already been paid by PIP or Insurance",
+     "Client Hardship and a Prompt, Lump-sum Payment"
+    ],
+    "from": "settlement, slide 16",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "When a provider decides whether to reduce, these are the factors they weigh. First, how big the settlement is, and whether a policy limit capped it. Second, how much is owed to everyone else, because a limited settlement shared among many liens means each must give a little. Third, what has already been paid by PIP or insurance on the account. Fourth, the client's hardship, and the offer of prompt payment in one lump sum, which saves the provider collection time. Comparative fault and litigation risk can also matter. There is no reliable published average reduction, so never quote a percentage as a rule."
+   },
+   {
+    "n": 24,
+    "img": "/decks/settlement-key/24.webp",
+    "title": "Persuasive Documentation",
+    "section": "Settlement Resistance & Reductions",
+    "text": [
+     "Proof of the Settlement Amount and any Policy Limit",
+     "A Lien Summary with the Pro-rata Math"
+    ],
+    "from": "settlement, slide 17",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Documentation is what turns a request into a yes. A provider who sees the settlement amount and the policy limit knows the money is truly limited. A lien summary shows every claim and the provider's fair share. A flagged ledger removes charges that should never have been there. A hardship letter shows why the client needs the reduction, but it is sent only with the client's consent and uses the minimum necessary health information. Requests that show the reason and the math are far more likely to be approved than a vague request to lower the bill."
+   },
+   {
+    "n": 25,
+    "img": "/decks/settlement-key/25.webp",
+    "title": "Persuasive Documentation",
+    "section": "Settlement Resistance & Reductions",
+    "text": [
+     "A Ledger flagged for Unrelated, Duplicate or already-paid Charges",
+     "A Hardship Letter, sent with the Client's Consent"
+    ],
+    "from": "settlement, slide 17",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Documentation is what turns a request into a yes. A provider who sees the settlement amount and the policy limit knows the money is truly limited. A lien summary shows every claim and the provider's fair share. A flagged ledger removes charges that should never have been there. A hardship letter shows why the client needs the reduction, but it is sent only with the client's consent and uses the minimum necessary health information. Requests that show the reason and the math are far more likely to be approved than a vague request to lower the bill."
+   },
+   {
+    "n": 26,
+    "img": "/decks/settlement-key/26.webp",
+    "title": "Show the Math: A Pro-Rata Reduction",
+    "section": "Settlement Resistance & Reductions",
+    "text": [
+     "Gross Settlement $25,000.00; Fee $8,333.33 + Costs $650.00 = 35.93%",
+     "Provider Balance $6,400.00 × $16,016.67 ÷ $25,000.00",
+     "The Ask: $4,100.27, with the Math in writing"
+    ],
+    "from": "settlement, slide 18",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Here is the pro-rata math from the Day 3 reduction call simulation. The fee and costs together are eight thousand nine hundred eighty-three dollars and thirty-three cents, or thirty-five point nine three percent of the twenty-five thousand dollar gross. A pro-rata reduction asks the provider to share those procurement costs, so the provider receives the same share the client keeps: sixteen thousand sixteen dollars and sixty-seven cents out of twenty-five thousand. Applied to a six thousand four hundred dollar balance, the ask is four thousand one hundred dollars and twenty-seven cents. Show this math in the written request every time."
+   },
+   {
+    "n": 27,
+    "img": "/decks/settlement-key/27.webp",
+    "title": "Get Every Reduction in Writing",
+    "section": "Settlement Resistance & Reductions",
+    "text": [
+     "Counter within your Max Offer, restating the Reason and the Math",
+     "Escalate to the Attorney if the Provider won't move",
+     "No Written Payoff, no Reduction: the Statement uses the Figure in the Letter"
+    ],
+    "from": "settlement, slide 19",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "When a provider counters above your max offer, you do not accept. You counter within your authority, restate the reason and the math, and escalate if they will not move. When you agree, ask for a written payoff letter that names the account, states the agreed amount as payment in full with no balance billing, and gives remittance details. A verbal figure is not a payoff, and a client's promise to pay later is never a substitute. Your net sheet and closing statement use the figure in the letter, nothing else."
+   },
+   {
+    "n": 28,
+    "img": "/decks/settlement-key/28.webp",
+    "title": "What a Settlement Release Is",
+    "section": "The Settlement Release",
+    "text": [
+     "The Release is the Document in which the Client gives up their Claims in Exchange for the Settlement Payment.",
+     "Once signed, it is final and binding.",
+     "The Carrier usually needs it, with the Firm's W-9, before it issues the Check."
+    ],
+    "from": "settlement, slide 20",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "The settlement release is the client's side of the bargain. The defendant's insurer pays the settlement, and in exchange the client signs a release giving up the claims arising from the accident. Once signed, it is final and binding. The client cannot later bring another claim for the same accident, even if they change their mind. That is why the release is reviewed by the attorney and explained to the client before signature, never after. Check question: after the client signs, can they bring another claim within thirty days?"
+   },
+   {
+    "n": 29,
+    "img": "/decks/settlement-key/29.webp",
+    "title": "What the Client Waives",
+    "section": "The Settlement Release",
+    "text": [
+     "The Right to sue the Released Parties for this Accident",
+     "Future Claims, even if the Injuries get worse"
+    ],
+    "from": "settlement, slide 21",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Here is what the client gives up and promises. They waive the right to sue the released parties for this accident, and that includes future claims, even if the injuries get worse later. Most releases also make the client responsible for paying the liens from the settlement, and many include an indemnity, a promise to hold the released parties harmless if a lien goes unpaid. Releases often include Medicare language, where the client states whether they are a Medicare beneficiary and that Medicare's interests are protected. Those statements have real consequences, so the attorney reviews them."
+   },
+   {
+    "n": 30,
+    "img": "/decks/settlement-key/30.webp",
+    "title": "What the Client Waives",
+    "section": "The Settlement Release",
+    "text": [
+     "Usually: a Promise to pay the Liens and hold the Released Parties harmless",
+     "Often: Statements about Medicare Status and Payments"
+    ],
+    "from": "settlement, slide 21",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Here is what the client gives up and promises. They waive the right to sue the released parties for this accident, and that includes future claims, even if the injuries get worse later. Most releases also make the client responsible for paying the liens from the settlement, and many include an indemnity, a promise to hold the released parties harmless if a lien goes unpaid. Releases often include Medicare language, where the client states whether they are a Medicare beneficiary and that Medicare's interests are protected. Those statements have real consequences, so the attorney reviews them."
+   },
+   {
+    "n": 31,
+    "img": "/decks/settlement-key/31.webp",
+    "title": "Indemnity Clauses",
+    "section": "The Settlement Release",
+    "text": [
+     "Flag it for the Attorney, and make sure it is explained before the Client signs",
+     "Never edit the Release yourself",
+     "Red Flag: a Clause making the Lawyer or Firm indemnify",
+     "\"Releasor shall indemnify and hold Releasee harmless from all liens and claims for medical expenses arising from the accident.\""
+    ],
+    "from": "settlement, slide 22",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "This clause is from the simulation. It makes the client responsible for any lien left unpaid, which is why liens must be resolved before disbursement. Your job is to flag it for attorney review and make sure it is explained to the client before they sign. You never delete or rewrite a clause yourself. One clause is a true red flag: a term making the lawyer or firm personally indemnify the defendant for the client's liens. Ethics opinions in several states treat that as prohibited financial assistance under ABA Model Rule 1.8(e). Opinions differ by state, so always escalate it."
+   },
+   {
+    "n": 32,
+    "img": "/decks/settlement-key/32.webp",
+    "title": "Release Review Points",
+    "section": "The Settlement Release",
+    "text": [
+     "General or Limited? Does it release UM/UIM or Other Parties?",
+     "Who indemnifies, and for \"all liens known and unknown\"?"
+    ],
+    "from": "settlement, slide 23",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "These are the review points the lien law guide lists for escalation to the attorney. Is the release general or limited, and does it accidentally release an uninsured or underinsured motorist claim or another defendant? Who indemnifies, and does the indemnity cover all liens known and unknown? What Medicare representations is the client making? And check confidentiality and liquidated-damages terms, whether dismissal is tied to receipt of funds, and whether the carrier will issue separate checks to lienholders. You spot and flag. The attorney decides. No single model release exists, so read every one."
+   },
+   {
+    "n": 33,
+    "img": "/decks/settlement-key/33.webp",
+    "title": "Release Review Points",
+    "section": "The Settlement Release",
+    "text": [
+     "The Medicare Representations",
+     "Confidentiality, Dismissal Timing and Separate Checks to Lienholders"
+    ],
+    "from": "settlement, slide 23",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "These are the review points the lien law guide lists for escalation to the attorney. Is the release general or limited, and does it accidentally release an uninsured or underinsured motorist claim or another defendant? Who indemnifies, and does the indemnity cover all liens known and unknown? What Medicare representations is the client making? And check confidentiality and liquidated-damages terms, whether dismissal is tied to receipt of funds, and whether the carrier will issue separate checks to lienholders. You spot and flag. The attorney decides. No single model release exists, so read every one."
+   },
+   {
+    "n": 34,
+    "img": "/decks/settlement-key/34.webp",
+    "title": "Why Review the Release with the Client",
+    "section": "The Settlement Release",
+    "text": [
+     "A Client who signs without Understanding can be surprised later.",
+     "They learn they can't bring another Claim, even if their Injuries worsen",
+     "They didn't know they were responsible for the Liens",
+     "Confusion turns into Complaints, Disputes and Lost Trust"
+    ],
+    "from": "settlement, slide 24",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Why take the time to review the release with the client? Because the client is waiving rights, and once signed the release cannot be undone. If they sign without understanding, problems follow. They may later learn they cannot bring another claim, even if their injuries worsen. They may not have realized they are responsible for the liens, and feel misled when liens are paid from their money. That confusion turns into complaints, disputes and lost trust in the firm. The attorney explains the legal effect. You make sure the client has the documents, the time and the chance to ask questions."
+   },
+   {
+    "n": 35,
+    "img": "/decks/settlement-key/35.webp",
+    "title": "The Net Sheet",
+    "section": "The Net Sheet & the Closing Statement",
+    "text": [
+     "The Net Sheet summarizes what the Client will receive after every Deduction.",
+     "Gross Settlement",
+     "Minus the Attorney Fee and Case Costs"
+    ],
+    "from": "settlement, slide 25",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "The net sheet is your working calculation, the NET SETTLEMENT CALCULATIONS sheet you used on Day 3. It starts from the gross settlement, subtracts the attorney's fee and the case expenses, then the medical bills and non-medical liens, and arrives at the total net to the client. Its function is to show, before any money moves, exactly what the client will receive after deductions. It supports the attorney's settlement discussion, it sets your max offers in reductions, and its final version becomes the closing statement. Next slide: a worked example."
+   },
+   {
+    "n": 36,
+    "img": "/decks/settlement-key/36.webp",
+    "title": "The Net Sheet",
+    "section": "The Net Sheet & the Closing Statement",
+    "text": [
+     "Minus Medical Bills and Liens, after Reductions",
+     "Equals the Client's Net"
+    ],
+    "from": "settlement, slide 25",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "The net sheet is your working calculation, the NET SETTLEMENT CALCULATIONS sheet you used on Day 3. It starts from the gross settlement, subtracts the attorney's fee and the case expenses, then the medical bills and non-medical liens, and arrives at the total net to the client. Its function is to show, before any money moves, exactly what the client will receive after deductions. It supports the attorney's settlement discussion, it sets your max offers in reductions, and its final version becomes the closing statement. Next slide: a worked example."
+   },
+   {
+    "n": 37,
+    "img": "/decks/settlement-key/37.webp",
+    "title": "John Doe's Net Sheet",
+    "section": "The Net Sheet & the Closing Statement",
+    "text": [
+     "Line | Amount",
+     "Gross Settlement | $40,000.00",
+     "Attorney Fee (33⅓%, per the Fee Agreement) | −$13,333.33",
+     "Case Costs | −$486.75",
+     "Medical Bills and Liens (agreed, after Reductions) | −$5,820.00",
+     "John Doe's Net | $20,359.92"
+    ],
+    "from": "settlement, slide 26",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Here is John Doe's net sheet, using the figures from today's simulation. The gross settlement is forty thousand dollars. The attorney fee is thirty-three and a third percent, per John's fee agreement, which is thirteen thousand three hundred thirty-three dollars and thirty-three cents. Case costs are four hundred eighty-six dollars and seventy-five cents. Medical bills and liens total five thousand eight hundred twenty dollars after reductions: a health lien agreed at one thousand two hundred forty dollars and provider payoffs agreed at four thousand five hundred eighty. John's net is twenty thousand three hundred fifty-nine dollars and ninety-two cents. Have trainees check the subtraction."
+   },
+   {
+    "n": 38,
+    "img": "/decks/settlement-key/38.webp",
+    "title": "Before or After Lien Negotiations?",
+    "section": "The Net Sheet & the Closing Statement",
+    "text": [
+     "Before: share an Estimate, clearly labeled, so the Client and Attorney can weigh the Offer",
+     "After: present the Final Net Sheet only once every Reduction is agreed in writing",
+     "The Final Figures are the Ones on the Closing Statement"
+    ],
+    "from": "settlement, slide 27",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Should the net sheet be presented before or after lien negotiations are final? The best answer is both, with care. Before, the client needs a realistic net to decide on an offer, so the attorney may share an estimate, clearly labeled as an estimate that can change. Practitioners also stress that reduction leverage is strongest before the settlement is final. But the final net sheet is presented only after every reduction is agreed in writing, because a figure that changes after the client has relied on it causes confusion and disputes. Never present an estimate as final."
+   },
+   {
+    "n": 39,
+    "img": "/decks/settlement-key/39.webp",
+    "title": "Why the Net Sheet Must Match the Closing Statement",
+    "section": "The Net Sheet & the Closing Statement",
+    "text": [
+     "The Closing Statement is what the Client signs and what the Money follows",
+     "Any Difference means a Wrong Disbursement and a Confused Client",
+     "Fix any Mismatch before the Client signs, from the Written Payoffs"
+    ],
+    "from": "settlement, slide 28",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "The final net sheet and the closing statement must match exactly, to the cent. The closing statement is what the client signs and what the disbursement follows. If the statement shows a provider at four thousand eight hundred dollars, but the payoff letter agreed four thousand five hundred, then the client is shortchanged by three hundred dollars or the provider is overpaid. Either way, the trust ledger will not reconcile and the client will rightly ask questions. When you find a mismatch, correct it from the written payoff letters before the client signs, not afterward."
+   },
+   {
+    "n": 40,
+    "img": "/decks/settlement-key/40.webp",
+    "title": "The Closing Statement",
+    "section": "The Net Sheet & the Closing Statement",
+    "text": [
+     "The Closing Statement is the Full Financial Breakdown of the Case:",
+     "The Gross Settlement and how the Fee was computed",
+     "Each Case Cost, itemized"
+    ],
+    "from": "settlement, slide 29",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "The closing statement reflects the full financial breakdown of a personal injury case. It shows the gross settlement amount, the attorney fee and how it was computed under the fee agreement, every case cost itemized line by line, every medical bill and lien paid with its agreed amount, and the client's net. The client reviews and signs it before any disbursement. On Day 5 you will draft one with the firm's naming convention: client's name, closing statement, then your name. It goes to the client with the settlement release forms."
+   },
+   {
+    "n": 41,
+    "img": "/decks/settlement-key/41.webp",
+    "title": "The Closing Statement",
+    "section": "The Net Sheet & the Closing Statement",
+    "text": [
+     "Each Medical Bill and Lien paid, at its Agreed Amount",
+     "The Client's Net, signed and acknowledged by the Client"
+    ],
+    "from": "settlement, slide 29",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "The closing statement reflects the full financial breakdown of a personal injury case. It shows the gross settlement amount, the attorney fee and how it was computed under the fee agreement, every case cost itemized line by line, every medical bill and lien paid with its agreed amount, and the client's net. The client reviews and signs it before any disbursement. On Day 5 you will draft one with the firm's naming convention: client's name, closing statement, then your name. It goes to the client with the settlement release forms."
+   },
+   {
+    "n": 42,
+    "img": "/decks/settlement-key/42.webp",
+    "title": "Closing Statement Rules",
+    "section": "The Net Sheet & the Closing Statement",
+    "text": [
+     "ABA Model Rule 1.5(c): a Written Statement at the End of a Contingent Fee Matter",
+     "Florida Rule 4-1.5(f)(5): itemize all Costs and Fees, signed by the Client and each Lawyer, kept six Years",
+     "Requirements vary by State"
+    ],
+    "from": "settlement, slide 30",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "The rules behind the closing statement come from the attorney's ethics rules. ABA Model Rule 1.5(c) requires a written statement at the end of a contingent fee matter showing the outcome, the remittance to the client and the method of computing it. Florida's Rule 4-1.5(f)(5) is the strictest verified standard: it requires a closing statement that itemizes all costs and each participating lawyer's fee, signed by the client and every participating lawyer, and kept for six years. In New York, some courts require closing statements to be filed. Other states differ, so follow your firm's template."
+   },
+   {
+    "n": 43,
+    "img": "/decks/settlement-key/43.webp",
+    "title": "Transparency Builds Trust",
+    "section": "The Net Sheet & the Closing Statement",
+    "text": [
+     "Itemize every Deduction, with no Lump Sums",
+     "Explain it Line by Line, and answer every Question",
+     "The Client's Signature shows they reviewed and agreed"
+    ],
+    "from": "settlement, slide 31",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Transparency is what makes the closing statement work. When every deduction is itemized, the client can see exactly where each dollar went, and there is nothing hidden to argue about later. Explaining it line by line gives the client the chance to ask questions before signing, not after the money is gone. The signature records that they reviewed and agreed to the figures. In one Florida discipline case, an unsigned closing statement with costs that were not itemized contributed to the lawyer's discipline. Transparency protects the client, the firm and you."
+   },
+   {
+    "n": 44,
+    "img": "/decks/settlement-key/44.webp",
+    "title": "Holding Funds in Trust",
+    "section": "The Net Sheet & the Closing Statement",
+    "text": [
+     "Nothing is disbursed until the Funds clear in the Trust Account",
+     "An Unconfirmed or disputed Amount stays in Trust until it is resolved",
+     "The Case's Trust Ledger ends at $0.00"
+    ],
+    "from": "settlement, slide 32",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Settlement funds go into the firm's trust account, often an IOLTA account, and stay there until they are properly paid out. ABA Model Rule 1.15 requires lawyers to keep client and third-party funds safe and separate, to give prompt notice and delivery of undisputed funds, and to hold a disputed portion until the dispute is resolved. If one provider has not sent its final payoff, its amount stays in trust while everything else goes out. Good-funds rules differ by state: some allow disbursing against an insurer's check before it clears, others do not. Follow your firm's rule."
+   },
+   {
+    "n": 45,
+    "img": "/decks/settlement-key/45.webp",
+    "title": "The Decision to Settle Is the Client's",
+    "section": "Ethics & Recap",
+    "text": [
+     "Under ABA Model Rule 1.2(a), whether to accept a Settlement is the Client's Decision.",
+     "The Attorney advises and recommends",
+     "You prepare the Figures and explain them",
+     "No one on the Team decides for the Client"
+    ],
+    "from": "settlement, slide 33",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "ABA Model Rule 1.2(a) says a lawyer shall abide by a client's decision whether to settle a matter. That is the foundation for everything we covered about roles. The attorney advises the client, may recommend accepting or rejecting an offer, and handles the offers and counteroffers. You prepare the net sheet and explain the figures clearly. But the final yes or no belongs to the client. States adopt their own version of the rule, so the wording may differ, but the principle is the same everywhere."
+   },
+   {
+    "n": 46,
+    "img": "/decks/settlement-key/46.webp",
+    "title": "Where Is the Ethical Line?",
+    "section": "Ethics & Recap",
+    "text": [
+     "Fine: explaining the Numbers, the Risks and the Attorney's Recommendation",
+     "Over the Line: Pressure, Threats or rushing the Client to sign",
+     "Never hold Funds to force a Decision"
+    ],
+    "from": "settlement, slide 34",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Is it ever appropriate to pressure a client to accept a settlement? No. The team may explain the figures, the risks of trial, and the attorney's honest recommendation. That is informed advice. Pressure is different: repeated pushing, threats, rushing a signature, or telling the client it is a good offer and they should take it. The Florida Bar's trust rule comment says a lawyer may not hold funds to coerce a client. If a client feels pushed, escalate to the attorney. Ask the group: where does a strong recommendation end and pressure begin?"
+   },
+   {
+    "n": 47,
+    "img": "/decks/settlement-key/47.webp",
+    "title": "Key Takeaways",
+    "section": "Ethics & Recap",
+    "text": [
+     "The Client decides; the Attorney advises; you prepare and explain",
+     "Classify each Lien, and get every Final in writing"
+    ],
+    "from": "settlement, slide 35",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Let's recap. The client decides whether to settle, the attorney advises and handles offers, and you prepare the figures and explain them. Classify each lien as statutory, contractual or provider, because the kind decides the rules, and get every final payoff in writing. Persuasive documentation, with the reason and the math, moves providers. The release is final and binding, so it is reviewed with the client before signing. And the final net sheet and closing statement match exactly, with funds held in trust until everything is resolved. Now, on to the process questions."
+   },
+   {
+    "n": 48,
+    "img": "/decks/settlement-key/48.webp",
+    "title": "Key Takeaways",
+    "section": "Ethics & Recap",
+    "text": [
+     "Review the Release with the Client before signing",
+     "The Net Sheet and Closing Statement match exactly"
+    ],
+    "from": "settlement, slide 35",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Let's recap. The client decides whether to settle, the attorney advises and handles offers, and you prepare the figures and explain them. Classify each lien as statutory, contractual or provider, because the kind decides the rules, and get every final payoff in writing. Persuasive documentation, with the reason and the math, moves providers. The release is final and binding, so it is reviewed with the client before signing. And the final net sheet and closing statement match exactly, with funds held in trust until everything is resolved. Now, on to the process questions."
+   },
+   {
+    "n": 49,
+    "img": "/decks/settlement-key/49.webp",
+    "title": "Thank You!",
+    "section": "Legal Support Help",
+    "text": [],
+    "from": "settlement, slide 36",
+    "handout": "/handouts/std-settlement.pdf",
+    "notes": "Thank you. This afternoon is the individual activity: answer the twelve process questions in your own words, using today's slides, the digital handouts and the simulation. Save your answers under the naming convention on the Process Questions page. If time is short, the facilitator will use the five core questions. Bring your hardest question to the afternoon discussion."
+   }
+  ]
  }
 };
