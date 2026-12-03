@@ -15,11 +15,12 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await p.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Pat', last: 'Practice', b: 'B100926', exp: Date.now() + 300000 })));
   await p.waitForSelector('.day-card');
   const mods = await p.evaluate(() => COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === 'practice').map((m) => ({ day: d.day, id: m.id, label: m.label }))));
-  assert.equal(mods.length, 5, 'a practice session on every day');
+  assert.ok(new Set(mods.map((m) => m.day)).size === 5 && mods.length >= 10, 'a practice lab and a Knowledge Check on every day');
+  for (const d of [1, 2, 3, 4, 5]) assert.ok(mods.some((m) => m.day === d && /check/.test(m.id)), `Day ${d} ends with a Knowledge Check`);
   for (const [n, m] of mods.entries()) {
     await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card'); await p.click(`#day-${m.day} .module-start-btn`); await p.waitForSelector('.obj-list');
     await p.click('.stage-bar .btn-primary'); await p.click('text=Slide Map');
-    await p.locator('#overlay .map-list button', { hasText: m.label }).first().click();
+    await p.evaluate((id) => { const d = dayByNum(state.dayNum); stepTo(stepsOf(d).findIndex((s) => s.type === 'module' && s.module.id === id)); }, m.id);   // straight to the module (several share a label)
     await p.waitForSelector(`#px-${m.id}`);
     await p.click(`#px-${m.id} button:has-text("Start the practice")`);
     let wrongShown = false;
@@ -52,7 +53,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await p.waitForTimeout(900);   // the save is debounced
   await p.reload(); await p.waitForFunction(() => window.state && state.progress && state.progress.practice);   // (it resumes on the last step)
   const saved = await p.evaluate(() => state.progress.practice);
-  assert.equal(Object.keys(saved).length, 5, 'every run is saved to the account');
+  assert.equal(Object.keys(saved).length, mods.length, 'every run is saved to the account');
   assert.equal(saved['d2-practice'].best, 100);
   assert.deepEqual(errors, [], 'no page errors');
   await browser.close();

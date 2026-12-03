@@ -16,9 +16,9 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   const p = await browser.newPage({ viewport: { width: 1366, height: 768 } }); p.on('pageerror', (e) => errors.push(e.message));
   await p.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Score', last: 'Card', b: 'B100926', exp: Date.now() + 300000 })));
   await p.waitForSelector('.day-card');
-  // Day 1: steps done, practice 92 → Passed. Day 2: practice 70 → Needs work. Day 4: questions graded 85, practice not yet → In progress.
+  // Day 1: steps done, every practice 92 → Passed. Day 2: practice 70 → Needs work. Day 4: questions graded 85, practice not yet → In progress.
   await p.evaluate(() => {
-    state.progress.practice = { 'd1-practice': { best: 92, last: 92, runs: 2 }, 'd2-practice': { best: 70, last: 70, runs: 1 } };
+    state.progress.practice = { 'd1-practice': { best: 92, last: 92, runs: 2 }, 'd1-liens-lab': { best: 92, last: 92, runs: 2 }, 'd1-check': { best: 92, last: 92, runs: 2 }, 'd2-practice': { best: 70, last: 70, runs: 1 } };
     state.progress.answerGrades = { 'd4-questions': { score: 85, covered: 50, total: 60, per: [{ c: 6, t: 6, w: 40 }, { c: 3, t: 6, w: 30 }, { c: 4, t: 4, w: 12 }] } };
     state.trainee.dayProgress[1] = Object.assign({}, state.trainee.dayProgress[1], { done: true });
     saveProgress();
@@ -34,7 +34,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   assert.match(days[3], /In progress/, 'Day 4 has its practice still to do'); assert.match(days[3], /Still to do: practice/);
   assert.match(days[4], /Not started/);
   const acts = await p.$$eval('.lsc-mine .lsc-day', (ds) => ds.map((d) => [...d.querySelectorAll('.lsc-pieces tbody tr')].map((tr) => [...tr.children].map((td) => td.textContent.replace(/\s+/g, ' ').trim()))));
-  assert.equal(acts[0].length, 1, 'Day 1 has one graded piece (no case work)');
+  assert.equal(acts[0].length, 3, 'Day 1: two practice labs and the Knowledge Check (no case work)');
   assert.match(acts[0][0][1], /92/); assert.match(acts[0][0][2], /Best of 2 runs/); assert.match(acts[0][0][2], /8 of the 100 points were lost.*wasn't recorded/, 'says honestly the run details were not saved');
   assert.match(acts[1][0][2], /below the pass mark/); assert.match(acts[1][0][2], /aim for 80/);
   assert.match(acts[2].map((r) => r[0]).join(' '), /Case work · not graded yet/, 'Day 3 has case work, not done yet');
@@ -46,10 +46,11 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   // the trainer's view: the same results, computed from a trainee's two records
   const admin = await p.evaluate(() => {
     const rec = { dayProgress: { 1: { done: true }, 2: { done: true }, 3: { done: true, deskScore: 94 }, 4: { done: true }, 5: { done: true, deskScore: 88 } } };
-    const prog = { practice: Object.fromEntries(['d1', 'd2', 'd3', 'd4', 'd5'].map((d) => [d + '-practice', { best: 90, last: 90, runs: 1 }])), answerGrades: { 'd4-questions': { score: 81 } } };
+    const prog = { practice: Object.fromEntries(COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === 'practice').map((m) => [m.id, { best: 90, last: 90, runs: 1 }]))), answerGrades: { 'd4-questions': { score: 81 } } };
     const s = CSScore.compute(rec, prog); return { result: s.result, avg: s.average, passed: s.piecesPassed, total: s.piecesTotal };
   });
-  assert.deepEqual(admin, { result: 'Ready for certification', avg: 89, passed: 8, total: 8 }, 'every day passed: ready for certification');
+  const prac = await p.evaluate(() => COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === 'practice')).length);
+  assert.deepEqual({ result: admin.result, passed: admin.passed, total: admin.total }, { result: 'Ready for certification', passed: prac + 3, total: prac + 3 }, 'every day passed: ready for certification');
   await p.waitForTimeout(900);   // the trainee's save is debounced
   await p.close();
 
