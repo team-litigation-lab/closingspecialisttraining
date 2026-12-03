@@ -1,5 +1,5 @@
 /* ============================================================
-   🏅 The Scorecard: every graded piece of the Closing Specialist Track in one place, against one pass mark.
+   🏅 The Scorecard: every graded piece of the Settlement and Liens Specialist Track in one place, against one pass mark.
 
    For each day: the practice session or simulation (its best score), the case work (the Lien Desk's automated
    grader, Days 4 and 5) and the process questions (the answer grader, Day 3), the day's score (the average of its

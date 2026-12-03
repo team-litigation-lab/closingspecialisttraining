@@ -636,7 +636,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 6",
     "handout": "/handouts/std-hs1.pdf",
-    "notes": "We start with the definition, because everything else builds on it. Subrogation is the health insurer asking to be paid back by the responsible party, or that party's insurance, for medical bills it paid for our client. The key words are legally accountable: someone else caused the injury, so the plan wants its money back out of the recovery. For a Closing Specialist, every health insurance payment on an injury case is a potential lien to resolve before the client is paid."
+    "notes": "We start with the definition, because everything else builds on it. Subrogation is the health insurer asking to be paid back by the responsible party, or that party's insurance, for medical bills it paid for our client. The key words are legally accountable: someone else caused the injury, so the plan wants its money back out of the recovery. For a Settlement and Liens Specialist, every health insurance payment on an injury case is a potential lien to resolve before the client is paid."
    },
    {
     "n": 2,
@@ -674,7 +674,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 2, slide 13",
     "handout": "/handouts/std-hs2.pdf",
-    "notes": "This is the workflow in three steps. There is a car accident. Health insurance pays, which the slide calls health insurance compensation. Then subrogation follows, where the plan seeks to be reimbursed. Notice the order: the lien is resolved after the case pays out, but our work on it should start long before. If we only discover the health plan at settlement, we lose time. Ask yourself: at which step should a Closing Specialist first think about the health insurance lien?"
+    "notes": "This is the workflow in three steps. There is a car accident. Health insurance pays, which the slide calls health insurance compensation. Then subrogation follows, where the plan seeks to be reimbursed. Notice the order: the lien is resolved after the case pays out, but our work on it should start long before. If we only discover the health plan at settlement, we lose time. Ask yourself: at which step should a Settlement and Liens Specialist first think about the health insurance lien?"
    },
    {
     "n": 5,
@@ -1311,7 +1311,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 3",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Let's start with the basic definition. In a personal injury case, a lien is a legal claim placed on a portion of the injured person's settlement or court award by a third party who is owed money. The key point for you as a Closing Specialist is the order of payment. Lienholders are repaid from the settlement funds before the injured person receives the rest. So every lien we miss or mishandle directly affects what the client takes home."
+    "notes": "Let's start with the basic definition. In a personal injury case, a lien is a legal claim placed on a portion of the injured person's settlement or court award by a third party who is owed money. The key point for you as a Settlement and Liens Specialist is the order of payment. Lienholders are repaid from the settlement funds before the injured person receives the rest. So every lien we miss or mishandle directly affects what the client takes home."
    },
    {
     "n": 2,
@@ -1828,7 +1828,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 5",
     "handout": "/handouts/std-lv3.pdf",
-    "notes": "First, medical providers. Doctors, chiropractors and other professionals who treated the client on a lien basis can claim reimbursement from the settlement. Treating on lien means the client did not pay upfront, and the provider waits for the case to resolve. These are among the most common liens a Closing Specialist sees. For example, a chiropractor who treated the client for months after the accident will expect payment from the settlement. Ask trainees: why would a provider agree to wait for payment?"
+    "notes": "First, medical providers. Doctors, chiropractors and other professionals who treated the client on a lien basis can claim reimbursement from the settlement. Treating on lien means the client did not pay upfront, and the provider waits for the case to resolve. These are among the most common liens a Settlement and Liens Specialist sees. For example, a chiropractor who treated the client for months after the accident will expect payment from the settlement. Ask trainees: why would a provider agree to wait for payment?"
    },
    {
     "n": 26,
@@ -2414,7 +2414,7 @@ window.CS_DECKS = {
    {
     "n": 2,
     "img": "/decks/settlement-key/02.webp",
-    "title": "The Closing Specialist's Role",
+    "title": "The Settlement and Liens Specialist's Role",
     "section": "The Post-Settlement Process",
     "text": [
      "You work under Attorney Supervision. Your Job after Settlement:",
@@ -2428,7 +2428,7 @@ window.CS_DECKS = {
    {
     "n": 3,
     "img": "/decks/settlement-key/03.webp",
-    "title": "The Closing Specialist's Role",
+    "title": "The Settlement and Liens Specialist's Role",
     "section": "The Post-Settlement Process",
     "text": [
      "Track Payoffs, Deadlines and Follow-ups in writing",
@@ -2594,7 +2594,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 11",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "A simple case has one settlement, a few providers and no outside liens. Even so, the file needs four things. The signed settlement release. Itemized bills and ledgers for every provider, squared with the PIP log using the formula from Day 3: charges minus PIP, minus other payments, minus adjustments equals the balance owed. A written payoff or reduction agreement for every provider. And the net sheet, plus the closing statement signed by the client. A common mistake is trusting a provider's ledger without checking the date, because it can lag behind the PIP log."
+    "notes": "A simple case has one settlement, a few providers and no outside liens. Even so, the file needs four things. The signed settlement release. Itemized bills and ledgers for every provider, squared with the PIP log using the formula you will use on Day 4: charges minus PIP, minus other payments, minus adjustments equals the balance owed. A written payoff or reduction agreement for every provider. And the net sheet, plus the closing statement signed by the client. A common mistake is trusting a provider's ledger without checking the date, because it can lag behind the PIP log."
    },
    {
     "n": 16,
@@ -2607,7 +2607,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 11",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "A simple case has one settlement, a few providers and no outside liens. Even so, the file needs four things. The signed settlement release. Itemized bills and ledgers for every provider, squared with the PIP log using the formula from Day 3: charges minus PIP, minus other payments, minus adjustments equals the balance owed. A written payoff or reduction agreement for every provider. And the net sheet, plus the closing statement signed by the client. A common mistake is trusting a provider's ledger without checking the date, because it can lag behind the PIP log."
+    "notes": "A simple case has one settlement, a few providers and no outside liens. Even so, the file needs four things. The signed settlement release. Itemized bills and ledgers for every provider, squared with the PIP log using the formula you will use on Day 4: charges minus PIP, minus other payments, minus adjustments equals the balance owed. A written payoff or reduction agreement for every provider. And the net sheet, plus the closing statement signed by the client. A common mistake is trusting a provider's ledger without checking the date, because it can lag behind the PIP log."
    },
    {
     "n": 17,
@@ -2742,7 +2742,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 18",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Here is the pro-rata math from the Day 3 reduction call simulation. The fee and costs together are eight thousand nine hundred eighty-three dollars and thirty-three cents, or thirty-five point nine three percent of the twenty-five thousand dollar gross. A pro-rata reduction asks the provider to share those procurement costs, so the provider receives the same share the client keeps: sixteen thousand sixteen dollars and sixty-seven cents out of twenty-five thousand. Applied to a six thousand four hundred dollar balance, the ask is four thousand one hundred dollars and twenty-seven cents. Show this math in the written request every time."
+    "notes": "Here is the pro-rata math you will practice in tomorrow's reduction call simulation. The fee and costs together are eight thousand nine hundred eighty-three dollars and thirty-three cents, or thirty-five point nine three percent of the twenty-five thousand dollar gross. A pro-rata reduction asks the provider to share those procurement costs, so the provider receives the same share the client keeps: sixteen thousand sixteen dollars and sixty-seven cents out of twenty-five thousand. Applied to a six thousand four hundred dollar balance, the ask is four thousand one hundred dollars and twenty-seven cents. Show this math in the written request every time."
    },
    {
     "n": 27,
@@ -2866,7 +2866,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 25",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "The net sheet is your working calculation, the NET SETTLEMENT CALCULATIONS sheet you used on Day 3. It starts from the gross settlement, subtracts the attorney's fee and the case expenses, then the medical bills and non-medical liens, and arrives at the total net to the client. Its function is to show, before any money moves, exactly what the client will receive after deductions. It supports the attorney's settlement discussion, it sets your max offers in reductions, and its final version becomes the closing statement. Next slide: a worked example."
+    "notes": "The net sheet is your working calculation, the NET SETTLEMENT CALCULATIONS sheet you will work on Day 4. It starts from the gross settlement, subtracts the attorney's fee and the case expenses, then the medical bills and non-medical liens, and arrives at the total net to the client. Its function is to show, before any money moves, exactly what the client will receive after deductions. It supports the attorney's settlement discussion, it sets your max offers in reductions, and its final version becomes the closing statement. Next slide: a worked example."
    },
    {
     "n": 36,
@@ -2879,7 +2879,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 25",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "The net sheet is your working calculation, the NET SETTLEMENT CALCULATIONS sheet you used on Day 3. It starts from the gross settlement, subtracts the attorney's fee and the case expenses, then the medical bills and non-medical liens, and arrives at the total net to the client. Its function is to show, before any money moves, exactly what the client will receive after deductions. It supports the attorney's settlement discussion, it sets your max offers in reductions, and its final version becomes the closing statement. Next slide: a worked example."
+    "notes": "The net sheet is your working calculation, the NET SETTLEMENT CALCULATIONS sheet you will work on Day 4. It starts from the gross settlement, subtracts the attorney's fee and the case expenses, then the medical bills and non-medical liens, and arrives at the total net to the client. Its function is to show, before any money moves, exactly what the client will receive after deductions. It supports the attorney's settlement discussion, it sets your max offers in reductions, and its final version becomes the closing statement. Next slide: a worked example."
    },
    {
     "n": 37,

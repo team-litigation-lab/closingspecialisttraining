@@ -92,7 +92,7 @@ function refresh(){
   if(!bound || !doc.getElementById("pv-main")){
     bound = true;
     doc.open();
-    doc.write(`<!doctype html><html><head><meta charset="utf-8"><title>🖥 Presenter view · ${E(window.LN_COURSE.track || "Closing Specialist Track")}</title><style>${CSS}</style></head><body>
+    doc.write(`<!doctype html><html><head><meta charset="utf-8"><title>🖥 Presenter view · ${E(window.LN_COURSE.track || "Settlement and Liens Specialist Track")}</title><style>${CSS}</style></head><body>
       <header><b>🖥 Presenter view</b><span class="where" id="pv-where"></span><span class="pill clock" id="pv-clock">⏱ 00:00:00</span><button class="pill" id="pv-reset" style="cursor:pointer">Reset timer</button></header>
       <main><section class="now" id="pv-main"></section><section class="side" id="pv-side"></section></main>
       <footer><button id="pv-prev">‹ Previous</button><span class="count" id="pv-count"></span><button class="go" id="pv-next">Next ›</button></footer></body></html>`);

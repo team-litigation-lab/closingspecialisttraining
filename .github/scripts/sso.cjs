@@ -75,7 +75,7 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
   r = await call(base, '/api/storage/set', { key: 'assign:jane-doe--b100926', value: '{"caseId":"other"}' }, tTok); assert.equal(r.status, 403, 'a trainee cannot pick their own case');
   r = await call(base, '/api/storage/set', { key: 'release:jane-doe--b100926', value: '{}' }, tTok); assert.equal(r.status, 403, 'a trainee cannot upload an executed release');
   r = await call(base, '/api/storage/get', { key: 'release:jane-doe--b100926' }, tTok); assert.equal(r.status, 200);
-  r = await call(base, '/api/checkin', { training: 'Closing Specialist Training' }, tTok);
+  r = await call(base, '/api/checkin', { training: 'Settlement and Liens Specialist Training' }, tTok);
   assert.equal(r.j.ok, true);
   // 🔓 signed in until 8 hours with no activity (worker.js SESSION_IDLE_HOURS, js/lsh-session.js): a trainee's and a
   // trainer's sign-in lasts 8 hours and a page in use renews it, so 7 hours away is still signed in and 9 hours away isn't

@@ -1,6 +1,6 @@
-# LSH Closing Specialist Track
+# LSH Settlement and Liens Specialist Track
 
-The Closing Specialist program, built the same way as the Lien Negotiator program (`LienNegotiatorTraining`, itself in the Case Management course's format): its own Cloudflare Worker, opened from the LSH Training Portal's **💰 SETTLEMENTS CLOSING** tile with single sign-on, trainee records in the shared `LSH_KV` namespace under its own **`cs:`** prefix, and the LSH standard page style.
+The Settlement and Liens Specialist program, built the same way as the Lien Negotiator program (`LienNegotiatorTraining`, itself in the Case Management course's format): its own Cloudflare Worker, opened from the LSH Training Portal's **💰 SETTLEMENTS CLOSING** tile with single sign-on, trainee records in the shared `LSH_KV` namespace under its own **`cs:`** prefix, and the LSH standard page style.
 
 Five days, from lien verification to a closed file: Lien Verification, Health Subrogation, Lien Negotiation, Settlement Negotiation, then Closing and Disbursement. The material is reused from the programs we already run.
 
@@ -16,7 +16,7 @@ The same screens as Lien Negotiator: **Day cards** on the dashboard → the day'
 | **4 · Settlement Negotiation** | Releases, Settlement Resistance & Process Questions | **Digital Handouts** (Required Documents, Settlement Resistance, Settlement Release, Net Sheet, Closing Statement) · the 12 **Process Questions** with the automated grader · Exercise | Lien Negotiator Day 3 (AM) |
 | **5 · Closing & Settlement Demo** | Final Net Sheet, Closing Statement & Disbursement | Tutorial Demo Recording · **Demo Guide** · **Case Activity** (Lien Desk, second round) · **Final Net Sheet** · shadowing and reference videos | Lien Negotiator Day 3 (Live Demo, PM) |
 
-- **The Lien Desk** is Lien Negotiator's case activity, unchanged: 12 settled cases, each with a health subrogation lien and a pre-settlement funding lien. Its two rounds of work count on **Day 3** and **Day 5** here (`deskDays` in `js/cs-course.js`; Lien Negotiator keeps its Days 2 and 3). The letters it drafts are signed *Closing Specialist* (`role`).
+- **The Lien Desk** is Lien Negotiator's case activity, unchanged: 12 settled cases, each with a health subrogation lien and a pre-settlement funding lien. Its two rounds of work count on **Day 3** and **Day 5** here (`deskDays` in `js/cs-course.js`; Lien Negotiator keeps its Days 2 and 3). The letters it drafts are signed *Settlement and Liens Specialist* (`role`).
 - **Trainer notes** show in the side panel to a trainer only: the LV demo rules (Day 1), which five questions to use when time is short (Day 4), and the demo materials (Day 5). The demo answer keys are not in this repository.
 - **Process questions** are saved as `Closing_Specialist_Process_Questions_Answers (your name)`; Admin → Trainees → **✍️ Answers** shows them.
 
@@ -29,7 +29,7 @@ The same screens as Lien Negotiator: **Day cards** on the dashboard → the day'
 | `js/lsh-session.js` | 🔓 Signed in until 8 hours with no activity: renews the session while a page is open and in view, and drops a stored sign-in that has run out. **The same file in every LSH course repo**; change it in all of them. |
 | `worker.js` | The Worker: sign-in (tokens, admin password, Portal tickets, Batch IDs), progress storage and the automatic Time In, under `cs:`. |
 | `wrangler.json` | The Worker's name (`closingspecialisttraining`) and its `LSH_KV` binding. |
-| `cards/` | The **Closing Specialist Lesson Cards** in the Foundational Training Card format, and `cards/index.html`, which shows them all (served at `/cards/`). |
+| `cards/` | The **Settlement and Liens Specialist Lesson Cards** in the Foundational Training Card format, and `cards/index.html`, which shows them all (served at `/cards/`). |
 | `plan/closing-specialist-training-plan.md` | The 5-day plan: schedule, sources, graded items and sign-off. |
 
 ## 📚 The lesson decks and the handouts

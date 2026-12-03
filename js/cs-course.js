@@ -1,5 +1,5 @@
 /* ============================================================
-   📚 The Closing Specialist course, in the CM course's format:
+   📚 The Settlement and Liens Specialist course, in the CM course's format:
    the dashboard's Day cards → a day's Objectives page (what the trainee
    will be able to do, and the day's outline) → the day's steps, one at a
    time: the Training Agenda, then each module, then Day complete.
@@ -37,11 +37,11 @@
    this file).
    ============================================================ */
 window.LN_COURSE = {
-  title: "Closing Specialist Training",
-  track: "Closing Specialist Track",
-  headline: "Closing Specialist Professional Development Workshop",
+  title: "Settlement and Liens Specialist Training",
+  track: "Settlement and Liens Specialist Track",
+  headline: "Settlement and Liens Specialist Professional Development Workshop",
   // The trainee's role, as it signs the Lien Desk's letters.
-  role: "Closing Specialist",
+  role: "Settlement and Liens Specialist",
   // The Lien Desk's two rounds of case work count on these days: the release, initial Net Sheet and Reduction Requests
   // on Day 4 (Lien Negotiation), the updated bills, final Net Sheet and Closing Statement on Day 5 (Closing).
   deskDays: { day2: 4, day3: 5 },
@@ -229,7 +229,7 @@ window.LN_COURSE = {
           // core: the five the facilitator uses when time is limited. keys: the automated grader's key concepts, each
           // a group of words of which any one counts (a stem like "negotiat" matches negotiate / negotiation).
           questions: [
-            { q: "Analyze the specific responsibilities of a closing specialist in relation to the post-settlement process. How do they interact with attorneys, clients, and providers?", core: true, keys: [["post-settlement", "after settlement", "after the settlement", "settlement funds", "disburse"], ["attorney"], ["client"], ["provider", "lienholder", "lien holder"], ["negotiat", "reduc"]] },
+            { q: "Analyze the specific responsibilities of a settlement and liens specialist in relation to the post-settlement process. How do they interact with attorneys, clients, and providers?", core: true, keys: [["post-settlement", "after settlement", "after the settlement", "settlement funds", "disburse"], ["attorney"], ["client"], ["provider", "lienholder", "lien holder"], ["negotiat", "reduc"]] },
             { q: "Analyze the difference between statutory, contractual, and medical provider liens. What are the legal implications of each?", keys: [["statut"], ["contract"], ["medical provider", "provider lien", "letter of protection", "lop"], ["law", "legal", "enforce"], ["priority", "must be paid", "repay", "reimburs"]] },
             { q: "Compare the documentation required for a simple case with one that includes third-party liens, child support obligations, and extensive treatment.", keys: [["release"], ["net sheet", "closing statement"], ["bill", "ledger", "itemiz"], ["pip", "eob", "payment log"], ["child support", "third-party", "third party", "lien letter", "lien notice"]] },
             { q: "Analyze the typical factors providers consider when agreeing to a medical bill reduction (e.g., settlement amount, client hardship).", core: true, keys: [["settlement amount", "limited settlement", "policy limit"], ["hardship"], ["total", "other liens", "all liens", "lien"], ["paid", "pip", "insurance"], ["prompt", "quick", "fast", "lump"]] },
@@ -315,7 +315,7 @@ window.LN_COURSE = {
       trainerNotes: {
         "agenda": ["AM: the Tutorial Demo Recording and the Demo Guide, then the case activity. PM: the live demo, then Shadowing and Training Video Viewing."],
         "d3-demo": ["Send the Demo Guide's reminders and instructions in the training GC, with the two folders (reference materials, and the completed sample outputs)."],
-        "d5-shadowing": ["Communicate with the shadow buddy and give them the list of attendees. Remind trainees in the training GC of their shadowing time and to set the To-Do: Shadowing Closing Specialist Role. If no shadowing buddy is available, these recorded shadowing videos stand in for it."],
+        "d5-shadowing": ["Communicate with the shadow buddy and give them the list of attendees. Remind trainees in the training GC of their shadowing time and to set the To-Do: Shadowing Settlement and Liens Specialist Role. If no shadowing buddy is available, these recorded shadowing videos stand in for it."],
         "done": [
           "Facilitator's Reference for the Demo (Reduction Request, Settlement Release Forms and Closing Statement). Activity 1.1, Francesse: https://drive.google.com/file/d/1Mtwe--GLG9DbvXzVCMFICvC5mzEVmm6d/view · Activity 1.2, La'norris: https://drive.google.com/file/d/1Vnlead_ANzvmm2XjF0H-cIR6-oBqsBv7/view",
           "Materials for the demo: https://drive.google.com/drive/folders/1sljuF-iV-HRf_i7hLcck8iNBq6TnfHES",
@@ -339,8 +339,8 @@ window.LN_COURSE = {
               ["Example", "MED - Medview Inc. - Reduction Request (Michelle)"],
               ["Subject line", "Type of Request | LAST NAME, FIRST NAME of the client"],
               ["Example", "Billing Reduction Request | DOE, JOHN TEST"]
-            ], pre: "Good day!\n\nWe would like to take this opportunity to thank you for the excellent medical care and treatment provided to our client- LAST NAME, FIRST NAME of the client - DOL mm/dd/yyyy. At this time, we are asking for your assistance in helping us reduce their bill. Kindly see the attached bill reduction request for our client.\n\nIf you have any questions, please do not hesitate to contact us.\n\nHoping for your kind consideration. Thank you.\n\nBest regards,\n[complete name of the VA]\nClosing Specialist\n[work email add]\n[office phone #]",
-              example: "Good day!\n\nWe would like to take this opportunity to thank you for the excellent medical care and treatment provided to our client, PETIT PAPA, FRANCESSE - DOL 01/23/2023.\n\nAt this time, we are requesting your assistance in reducing their bill. Please see the attached bill reduction request for our client.\n\nIf you have any questions, please do not hesitate to contact us.\n\nWe appreciate your kind consideration and thank you in advance.\n\nBest Regards,\n[Your complete name]\nClosing Specialist\n[your work email]\nPhone Number: [office phone #]" },
+            ], pre: "Good day!\n\nWe would like to take this opportunity to thank you for the excellent medical care and treatment provided to our client- LAST NAME, FIRST NAME of the client - DOL mm/dd/yyyy. At this time, we are asking for your assistance in helping us reduce their bill. Kindly see the attached bill reduction request for our client.\n\nIf you have any questions, please do not hesitate to contact us.\n\nHoping for your kind consideration. Thank you.\n\nBest regards,\n[complete name of the VA]\nSettlement and Liens Specialist\n[work email add]\n[office phone #]",
+              example: "Good day!\n\nWe would like to take this opportunity to thank you for the excellent medical care and treatment provided to our client, PETIT PAPA, FRANCESSE - DOL 01/23/2023.\n\nAt this time, we are requesting your assistance in reducing their bill. Please see the attached bill reduction request for our client.\n\nIf you have any questions, please do not hesitate to contact us.\n\nWe appreciate your kind consideration and thank you in advance.\n\nBest Regards,\n[Your complete name]\nSettlement and Liens Specialist\n[your work email]\nPhone Number: [office phone #]" },
             { h: "Second half: Final Net Sheet Drafting and Closing Statement Drafting", rows: [
               ["Naming convention", "Client's Name – Closing Statement (your name)"],
               ["Two types of settlement", "Name each Settlement Release Form by its type: Client's Name – Settlement Release Form BI · Client's Name – Settlement Release Form UM"],

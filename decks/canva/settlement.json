@@ -1,14 +1,14 @@
 {
  "id": "settlement",
  "title": "Settlement Negotiation",
- "footer": "Closing Specialist Training · Day 4",
+ "footer": "Settlement and Liens Specialist Training · Day 3",
  "slides": [
   {
    "type": "cover",
-   "kicker": "Closing Specialist Training · Day 4",
+   "kicker": "Settlement and Liens Specialist Training · Day 3",
    "title": "Settlement Negotiation",
    "lead": "Releases, Settlement Resistance, the Net Sheet & the Closing Statement",
-   "notes": "Welcome to Day 4. Yesterday you requested reductions and drafted the initial net sheet. Today we step back and look at the whole settlement stage: what you do after a case settles, the kinds of liens you will meet, the documents a file needs, how to handle a resistant client or provider, what the release does, and how the net sheet and closing statement fit together. This afternoon you will answer twelve process questions, so listen for the answers as we go. Everything here is training material, not legal advice, and every decision in a real file belongs to the supervising attorney.",
+   "notes": "Welcome to Day 3. Yesterday you worked health subrogation; tomorrow you request reductions and draft the initial net sheet. Today we step back and look at the whole settlement stage: what you do after a case settles, the kinds of liens you will meet, the documents a file needs, how to handle a resistant client or provider, what the release does, and how the net sheet and closing statement fit together. This afternoon you will answer twelve process questions, so listen for the answers as we go. Everything here is training material, not legal advice, and every decision in a real file belongs to the supervising attorney.",
    "src": [
     "settlement",
     1
@@ -32,7 +32,7 @@
   {
    "type": "content",
    "kicker": "The Post-Settlement Process",
-   "title": "The Closing Specialist's Role",
+   "title": "The Settlement and Liens Specialist's Role",
    "notes": "Here is the job in four lines, taken from the lien law guide. You gather documents, audit the ledgers, run the math, draft the correspondence, track deadlines and prepare closing statements for attorney review. Notice the last line. Every lien position, reduction request, release term and disbursement in a real file is the responsible attorney's decision. Unauthorized-practice rules make that boundary real: a Texas ethics opinion summary says paralegals appear to be barred from negotiating settlement agreements, and a Florida Bar opinion says lawyers may not delegate negotiations to lay persons. Rules vary by state, so your firm's attorney sets your limits.",
    "src": [
     "settlement",
@@ -47,7 +47,7 @@
   {
    "type": "content",
    "kicker": "The Post-Settlement Process",
-   "title": "The Closing Specialist's Role",
+   "title": "The Settlement and Liens Specialist's Role",
    "notes": "Here is the job in four lines, taken from the lien law guide. You gather documents, audit the ledgers, run the math, draft the correspondence, track deadlines and prepare closing statements for attorney review. Notice the last line. Every lien position, reduction request, release term and disbursement in a real file is the responsible attorney's decision. Unauthorized-practice rules make that boundary real: a Texas ethics opinion summary says paralegals appear to be barred from negotiating settlement agreements, and a Florida Bar opinion says lawyers may not delegate negotiations to lay persons. Rules vary by state, so your firm's attorney sets your limits.",
    "src": [
     "settlement",
@@ -243,7 +243,7 @@
    "kicker": "Liens and Required Documents",
    "title": "Required Documents: Simple Case",
    "numbered": true,
-   "notes": "A simple case has one settlement, a few providers and no outside liens. Even so, the file needs four things. The signed settlement release. Itemized bills and ledgers for every provider, squared with the PIP log using the formula from Day 3: charges minus PIP, minus other payments, minus adjustments equals the balance owed. A written payoff or reduction agreement for every provider. And the net sheet, plus the closing statement signed by the client. A common mistake is trusting a provider's ledger without checking the date, because it can lag behind the PIP log.",
+   "notes": "A simple case has one settlement, a few providers and no outside liens. Even so, the file needs four things. The signed settlement release. Itemized bills and ledgers for every provider, squared with the PIP log using the formula you will use on Day 4: charges minus PIP, minus other payments, minus adjustments equals the balance owed. A written payoff or reduction agreement for every provider. And the net sheet, plus the closing statement signed by the client. A common mistake is trusting a provider's ledger without checking the date, because it can lag behind the PIP log.",
    "src": [
     "settlement",
     11
@@ -258,7 +258,7 @@
    "kicker": "Liens and Required Documents",
    "title": "Required Documents: Simple Case",
    "numbered": true,
-   "notes": "A simple case has one settlement, a few providers and no outside liens. Even so, the file needs four things. The signed settlement release. Itemized bills and ledgers for every provider, squared with the PIP log using the formula from Day 3: charges minus PIP, minus other payments, minus adjustments equals the balance owed. A written payoff or reduction agreement for every provider. And the net sheet, plus the closing statement signed by the client. A common mistake is trusting a provider's ledger without checking the date, because it can lag behind the PIP log.",
+   "notes": "A simple case has one settlement, a few providers and no outside liens. Even so, the file needs four things. The signed settlement release. Itemized bills and ledgers for every provider, squared with the PIP log using the formula you will use on Day 4: charges minus PIP, minus other payments, minus adjustments equals the balance owed. A written payoff or reduction agreement for every provider. And the net sheet, plus the closing statement signed by the client. A common mistake is trusting a provider's ledger without checking the date, because it can lag behind the PIP log.",
    "src": [
     "settlement",
     11
@@ -411,7 +411,7 @@
     "Provider Balance $6,400.00 × $16,016.67 ÷ $25,000.00",
     "The Ask: $4,100.27, with the Math in writing"
    ],
-   "notes": "Here is the pro-rata math from the Day 3 reduction call simulation. The fee and costs together are eight thousand nine hundred eighty-three dollars and thirty-three cents, or thirty-five point nine three percent of the twenty-five thousand dollar gross. A pro-rata reduction asks the provider to share those procurement costs, so the provider receives the same share the client keeps: sixteen thousand sixteen dollars and sixty-seven cents out of twenty-five thousand. Applied to a six thousand four hundred dollar balance, the ask is four thousand one hundred dollars and twenty-seven cents. Show this math in the written request every time.",
+   "notes": "Here is the pro-rata math you will practice in tomorrow's reduction call simulation. The fee and costs together are eight thousand nine hundred eighty-three dollars and thirty-three cents, or thirty-five point nine three percent of the twenty-five thousand dollar gross. A pro-rata reduction asks the provider to share those procurement costs, so the provider receives the same share the client keeps: sixteen thousand sixteen dollars and sixty-seven cents out of twenty-five thousand. Applied to a six thousand four hundred dollar balance, the ask is four thousand one hundred dollars and twenty-seven cents. Show this math in the written request every time.",
    "src": [
     "settlement",
     18
@@ -541,7 +541,7 @@
    "type": "content",
    "kicker": "The Net Sheet & the Closing Statement",
    "title": "The Net Sheet",
-   "notes": "The net sheet is your working calculation, the NET SETTLEMENT CALCULATIONS sheet you used on Day 3. It starts from the gross settlement, subtracts the attorney's fee and the case expenses, then the medical bills and non-medical liens, and arrives at the total net to the client. Its function is to show, before any money moves, exactly what the client will receive after deductions. It supports the attorney's settlement discussion, it sets your max offers in reductions, and its final version becomes the closing statement. Next slide: a worked example.",
+   "notes": "The net sheet is your working calculation, the NET SETTLEMENT CALCULATIONS sheet you will work on Day 4. It starts from the gross settlement, subtracts the attorney's fee and the case expenses, then the medical bills and non-medical liens, and arrives at the total net to the client. Its function is to show, before any money moves, exactly what the client will receive after deductions. It supports the attorney's settlement discussion, it sets your max offers in reductions, and its final version becomes the closing statement. Next slide: a worked example.",
    "src": [
     "settlement",
     25
@@ -556,7 +556,7 @@
    "type": "content",
    "kicker": "The Net Sheet & the Closing Statement",
    "title": "The Net Sheet",
-   "notes": "The net sheet is your working calculation, the NET SETTLEMENT CALCULATIONS sheet you used on Day 3. It starts from the gross settlement, subtracts the attorney's fee and the case expenses, then the medical bills and non-medical liens, and arrives at the total net to the client. Its function is to show, before any money moves, exactly what the client will receive after deductions. It supports the attorney's settlement discussion, it sets your max offers in reductions, and its final version becomes the closing statement. Next slide: a worked example.",
+   "notes": "The net sheet is your working calculation, the NET SETTLEMENT CALCULATIONS sheet you will work on Day 4. It starts from the gross settlement, subtracts the attorney's fee and the case expenses, then the medical bills and non-medical liens, and arrives at the total net to the client. Its function is to show, before any money moves, exactly what the client will receive after deductions. It supports the attorney's settlement discussion, it sets your max offers in reductions, and its final version becomes the closing statement. Next slide: a worked example.",
    "src": [
     "settlement",
     25
