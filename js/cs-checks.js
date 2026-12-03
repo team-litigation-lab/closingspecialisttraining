@@ -622,9 +622,9 @@ Object.assign(window.CS_PRACTICE, {
             { a: "You don't: the attachment has the details", fb: "The email itself names the client and the DOL, so the provider can find the account." }
           ] },
           { t: "choice", q: "How do you sign the Reduction Request email?", options: [
-            { a: "With your first name only", fb: "Use the full signature: your complete name, Closing Specialist, your work email and the office phone number." },
-            { a: "With your complete name, Closing Specialist, your work email and the office phone number", ok: true, fb: "Right. That's the Demo Guide's signature block." },
-            { a: "With the attorney's name", fb: "You sign as yourself, the Closing Specialist, with your work email and the office phone number." }
+            { a: "With your first name only", fb: "Use the full signature: your complete name, Settlement and Liens Specialist, your work email and the office phone number." },
+            { a: "With your complete name, Settlement and Liens Specialist, your work email and the office phone number", ok: true, fb: "Right. That's the Demo Guide's signature block." },
+            { a: "With the attorney's name", fb: "You sign as yourself, the Settlement and Liens Specialist, with your work email and the office phone number." }
           ] },
           { t: "choice", q: "A provider can't be easily identified from the file. Where do you look?", options: [
             { a: "Ask the client to find out", fb: "Look it up yourself: Google search, or the NPI lookup sites (npino.com or npidb.org)." },
@@ -689,7 +689,7 @@ Object.assign(window.CS_PRACTICE, {
           { t: "choice", who: "John Doe", line: "Do I have to pay taxes on my settlement?", q: "How do you answer?", options: [
             { a: "No, injury settlements are never taxed", fb: "Don't give tax advice. Clients go to a tax adviser." },
             { a: "Yes, on the whole amount", fb: "That's tax advice, which isn't your role. Refer him to a tax adviser." },
-            { a: "Explain that you can't advise on taxes, and that he should ask a tax adviser", ok: true, fb: "Right. Clients go to tax advisers, never to the Closing Specialist." }
+            { a: "Explain that you can't advise on taxes, and that he should ask a tax adviser", ok: true, fb: "Right. Clients go to tax advisers, never to the Settlement and Liens Specialist." }
           ] },
           { t: "choice", q: "Why does the carrier ask for the firm's W-9 before it issues the settlement check?", options: [
             { a: "To check the firm's bar license", fb: "The W-9 is a tax form: the carrier reports the gross proceeds it pays the attorney to the IRS." },

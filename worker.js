@@ -1,5 +1,5 @@
 /**
- * LSH Closing Specialist Track — Cloudflare Worker (secured)
+ * LSH Settlement and Liens Specialist Track — Cloudflare Worker (secured)
  *
  * The same sign-in and storage rules as the Case Management course's Worker
  * (Case-Management-Training/worker.js), cut down to what this course uses:
@@ -7,7 +7,7 @@
  * the automatic Time In, and admin-only lists.
  *
  * All storage lives in the shared LSH_KV namespace under an "cs:" key prefix,
- * so Closing Specialist trainees, progress and settings never mix with the CM or
+ * so Settlement and Liens Specialist trainees, progress and settings never mix with the CM or
  * EA/PA records in the same namespace.
  *
  * Secrets (Cloudflare → this Worker → Settings → Variables and Secrets):
