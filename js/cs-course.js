@@ -86,6 +86,7 @@ window.LN_COURSE = {
           note: "The key slides. The full deck is in this day's handouts." },
         { id: "d1-video", kind: "video", title: "Liens, Lien Holders & Reductions",
           link: "https://drive.google.com/file/d/1rmdqifC5m_3c9FYDZkrzsUampVKmUMaY/view" },
+        { id: "d1-liens-lab", kind: "practice", sim: "lv1-sim", title: "Practice Lab: Liens and the Settlement Math", label: "Practice Lab", note: "Sort a file's liens by type, work a settlement down to the client's net, and put the first verification calls in order." },
         { id: "d1-lv-deck", kind: "slides", deck: "lv-essentials", title: "Lien Balance Verification Essentials", slides: 36,
           note: "The key slides of the Medical Lien Balance Verification Training (Days 2 and 3). Both full decks are in this day's handouts." },
         { id: "d1-lv-tutorial", kind: "video", title: "Tutorial Video: Lien Balance Verification Request", label: "LV Tutorial",
@@ -116,6 +117,7 @@ window.LN_COURSE = {
         { id: "d1-lv-demo", kind: "video", title: "Recorded Demo: Sending a Lien Balance Verification Request", label: "LV Recorded Demo",
           note: "Watch this while you wait for your turn to perform your own LV demo.",
           link: "https://drive.google.com/file/d/1Q55zhsC-Oi2A1kQSo-CoBr3C7DsFmFmv/view" },
+        { id: "d1-check", kind: "practice", sim: "cs1-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." },
         { id: "d1-handouts", kind: "files", title: "Handouts", label: "Handouts",
           note: "The full deck, to keep and read after the session.",
           items: [
@@ -178,6 +180,8 @@ window.LN_COURSE = {
               ["Before disbursing", "Never issue settlement proceeds without the final payoff letter"]
             ] }
           ] },
+        { id: "d2-practice", kind: "practice", sim: "plans", title: "Simulation: Health Subrogation", label: "Simulation",
+          note: "Work Global Health Blue-Shield's Notice of Lien to the final payoff, put the HI Subro workflow in order, then sort six plans' documents by the rules that govern them." },
         { id: "d2-deck", kind: "slides", deck: "erisa-key", title: "ERISA & Government Plan Liens", slides: 44,
           note: "The key slides. The full deck is in this day's handouts." },
         { id: "d2-video", kind: "video", title: "Health Subrogation: ERISA & Government Plan Liens",
@@ -195,8 +199,8 @@ window.LN_COURSE = {
               ["Request it in writing", "Request the corrected or final lien in writing, and keep it with the file"]
             ] }
           ] },
-        { id: "d2-practice", kind: "practice", sim: "plans", title: "Simulation: Health Subrogation", label: "Simulation",
-          note: "Work Global Health Blue-Shield's Notice of Lien to the final payoff, put the HI Subro workflow in order, then sort six plans' documents by the rules that govern them." },
+        { id: "d2-plans-lab", kind: "practice", sim: "hs5-sim", title: "Practice Lab: TRICARE, ERISA, Reductions and PIP", label: "Practice Lab", note: "Work TRICARE, ERISA and personal plans, a reduction request and counter offer, UM/UIM and PIP against health insurance." },
+        { id: "d2-check", kind: "practice", sim: "cs2-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." },
         { id: "d2-handouts", kind: "files", title: "Handouts", label: "Handouts",
           note: "The full decks, to keep and read after the session.",
           items: [
@@ -254,7 +258,8 @@ window.LN_COURSE = {
           note: "How reductions are asked for, agreed and paid out of the settlement.",
           items: [
             { title: "Reduction & Disbursement Training", label: "Training Video", link: "https://drive.google.com/file/d/1rv1Vwatczu3JVegzpEA_pAMxwXsO0EIl/view" }
-          ] }
+          ] },
+        { id: "d3-check", kind: "practice", sim: "cs3-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." }
       ]
     },
     {
@@ -298,6 +303,7 @@ window.LN_COURSE = {
           ] },
         { id: "d4-practice", kind: "practice", sim: "settlement", title: "Simulation: Settlement Negotiation", label: "Simulation", group: "AM · Answering Process Questions",
           note: "An offer comes in: prepare what the attorney needs, handle a resistant client and review the release, within your role." },
+        { id: "d4-check", kind: "practice", sim: "cs4-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lesson, scored out of 100, with feedback on every answer." },
         { id: "d4-questions", kind: "questions", title: "Process Questions", label: "Process Questions", group: "AM · Answering Process Questions",
           naming: "Closing_Specialist_Process_Questions_Answers (your name)",
           // core: the five the facilitator uses when time is limited. keys: the automated grader's key concepts, each
@@ -386,6 +392,7 @@ window.LN_COURSE = {
             { title: "Lien Negotiator Recording", label: "Training Video", link: "https://drive.google.com/file/d/1stDohvUe3okRlq7HB8qU5uTfgD6e3I6h/view" },
             { title: "Kenneth, September 27", label: "Shadowing Video", link: "https://drive.google.com/file/d/1q0J7C0Fz1G7OsPooJLK_1bRg8VaHl-6p/view" }
           ] },
+        { id: "d5-check", kind: "practice", sim: "cs5-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's demo and the closing work, scored out of 100, with feedback on every answer." },
         { id: "d5-reference", kind: "videos", title: "Materials for Additional Reference", label: "Reference Videos", group: "Materials for Additional Reference",
           note: "Shadowing videos for additional reference.",
           items: [
