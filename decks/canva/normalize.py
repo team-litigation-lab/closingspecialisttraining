@@ -113,7 +113,7 @@ def renumber(slides):
             j += 1
         if j > i:
             for k in range(i, j + 1):
-                slides[k]["title"] = f"{base} ({k - i + 1} of {j - i + 1})"
+                slides[k]["title"] = base   # no "(n of m)": the parts of one page share its title (the user's pattern)
         else:
             slides[i]["title"] = base if SUFFIX.search(slides[i]["title"]) and not slides[i]["title"].startswith(base + " (") else slides[i]["title"]
         i = j + 1

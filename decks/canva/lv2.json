@@ -15,7 +15,7 @@
   },
   {
    "kicker": "Day 2",
-   "title": "Course Outline: (1 of 2)",
+   "title": "Course Outline:",
    "type": "content",
    "src": [
     "lv2",
@@ -29,7 +29,7 @@
   },
   {
    "kicker": "Day 2",
-   "title": "Course Outline: (2 of 2)",
+   "title": "Course Outline:",
    "type": "content",
    "src": [
     "lv2",
@@ -90,7 +90,7 @@
   },
   {
    "kicker": "Step 2: Draft the Lien Balance Verification Request",
-   "title": "Process Flow (1 of 2)",
+   "title": "Process Flow",
    "bullets": [
     "Prepare the Request Form for Clients’ Balances.",
     "Fill out Necessary Fields (e.g., DOS, Account No., Fax No., Email, Phone) before sending.",
@@ -105,7 +105,7 @@
   },
   {
    "kicker": "Lien Balance Verification Request",
-   "title": "Process Flow (2 of 2)",
+   "title": "Process Flow",
    "lead": "When contacting Collections Agencies regarding Liens that have been sent to them, be sure to inquire about the Clients' Balances. Additionally, request an Email or Fax Confirmation that clearly displays the Clients' Balances.",
    "type": "content",
    "src": [
@@ -149,7 +149,7 @@
   },
   {
    "kicker": "Step 4: Review the Lienholder’s Response",
-   "title": "Process Flow (1 of 2)",
+   "title": "Process Flow",
    "lead": "If you received a Verified Information via Phone, proceed to sending a Confirmation Letter or Email for Documentation Purposes.",
    "type": "content",
    "src": [
@@ -160,7 +160,7 @@
   },
   {
    "kicker": "Step 4: Review the Lienholder’s Response",
-   "title": "Process Flow (2 of 2)",
+   "title": "Process Flow",
    "image": "/decks/canva/img/lv2/p13.png",
    "type": "content",
    "src": [
@@ -215,7 +215,7 @@
   },
   {
    "kicker": "CMS Navigation and Best Practices",
-   "title": "The Process (1 of 2)",
+   "title": "The Process",
    "lead": "Extract the Contact Information of the Facility we are verifying with.",
    "bullets": [
     "Reference: LITIFY"
@@ -230,7 +230,7 @@
   },
   {
    "kicker": "CMS Navigation and Best Practices",
-   "title": "The Process (2 of 2)",
+   "title": "The Process",
    "lead": "After each Call, summarize the Conversation and Outcomes in the Case notes within your CMS.",
    "bullets": [
     "Reference: LITIFY"
@@ -308,7 +308,7 @@
   },
   {
    "kicker": "Step 4",
-   "title": "Process Flow (1 of 2)",
+   "title": "Process Flow",
    "lead": "Ensure that your Request is clear, professional, and contains all Necessary Information for the Lienholder to process your Verification Request efficiently.",
    "type": "content",
    "src": [
@@ -319,7 +319,7 @@
   },
   {
    "kicker": "Step 4",
-   "title": "Process Flow (2 of 2)",
+   "title": "Process Flow",
    "image": "/decks/canva/img/lv2/p26.png",
    "type": "content",
    "src": [
@@ -386,7 +386,7 @@
   },
   {
    "kicker": "Step 6",
-   "title": "Process Flow (1 of 2)",
+   "title": "Process Flow",
    "lead": "Click the Processing Documents Tab and Upload the Document.",
    "image": "/decks/canva/img/lv2/p32.png",
    "type": "content",
@@ -398,7 +398,7 @@
   },
   {
    "kicker": "Step 6",
-   "title": "Process Flow (2 of 2)",
+   "title": "Process Flow",
    "lead": "Take a Look at all the Highlighted Parts. This will allow you to update your Data accordingly.",
    "image": "/decks/canva/img/lv2/p33.png",
    "type": "content",
@@ -421,7 +421,7 @@
   },
   {
    "kicker": "Step 7",
-   "title": "Process Flow (1 of 2)",
+   "title": "Process Flow",
    "lead": "Record all Relevant Details about the Lien, including the Amount, Lienholder, and any Associated Documentation and Requests made for the Client.",
    "bullets": [
     "***Illustrated using Filevine, May vary depending on the Firm’s CMS"
@@ -436,7 +436,7 @@
   },
   {
    "kicker": "Step 7",
-   "title": "Process Flow (2 of 2)",
+   "title": "Process Flow",
    "lead": "Ensure all Case Documents, including Lien Verifications and Payments, are complete and accurate.",
    "bullets": [
     "***Illustrated using Filevine, May vary depending on the Firm’s CMS"
@@ -472,7 +472,7 @@
   },
   {
    "kicker": "Final Lien Ledger",
-   "title": "Process Flow (1 of 2)",
+   "title": "Process Flow",
    "type": "content",
    "src": [
     "lv2",
@@ -488,7 +488,7 @@
   },
   {
    "kicker": "Final Lien Ledger",
-   "title": "Process Flow (2 of 2)",
+   "title": "Process Flow",
    "type": "content",
    "src": [
     "lv2",
@@ -502,7 +502,7 @@
   },
   {
    "kicker": "Final Lien Ledger",
-   "title": "Key Points (1 of 2)",
+   "title": "Key Points",
    "type": "content",
    "src": [
     "lv2",
@@ -516,7 +516,7 @@
   },
   {
    "kicker": "Final Lien Ledger",
-   "title": "Key Points (2 of 2)",
+   "title": "Key Points",
    "type": "content",
    "src": [
     "lv2",
@@ -565,7 +565,7 @@
   },
   {
    "kicker": "Tracking",
-   "title": "Process Flow (1 of 8)",
+   "title": "Process Flow",
    "image": "/decks/canva/img/lv2/p44.png",
    "type": "content",
    "src": [
@@ -576,7 +576,7 @@
   },
   {
    "kicker": "Tracking",
-   "title": "Process Flow (2 of 8)",
+   "title": "Process Flow",
    "image": "/decks/canva/img/lv2/p45.png",
    "type": "content",
    "src": [
@@ -587,7 +587,7 @@
   },
   {
    "kicker": "Tracking",
-   "title": "Process Flow (3 of 8)",
+   "title": "Process Flow",
    "image": "/decks/canva/img/lv2/p46.png",
    "type": "content",
    "src": [
@@ -598,7 +598,7 @@
   },
   {
    "kicker": "Tracking",
-   "title": "Process Flow (4 of 8)",
+   "title": "Process Flow",
    "image": "/decks/canva/img/lv2/p47.png",
    "type": "content",
    "src": [
@@ -609,7 +609,7 @@
   },
   {
    "kicker": "Tracking",
-   "title": "Process Flow (5 of 8)",
+   "title": "Process Flow",
    "lead": "Update the Balance Verification Tracker to ensure that Requests were sent for Balance Verification for all the Clients. Make certain that the Notes on the Trackers are precise and accurate for more Straightforward Tracking in the Future, especially if there are Changes to the Balances for each Provider in Relation to the Client's Case.",
    "type": "content",
    "src": [
@@ -620,7 +620,7 @@
   },
   {
    "kicker": "Tracking",
-   "title": "Process Flow (6 of 8)",
+   "title": "Process Flow",
    "lead": "It is strongly advised to maintain your Own Separate Tracker as a Backup, just in Case.",
    "type": "content",
    "src": [
@@ -631,7 +631,7 @@
   },
   {
    "kicker": "Tracking",
-   "title": "Process Flow (7 of 8)",
+   "title": "Process Flow",
    "image": "/decks/canva/img/lv2/p51.png",
    "type": "content",
    "src": [
@@ -642,7 +642,7 @@
   },
   {
    "kicker": "Tracking",
-   "title": "Process Flow (8 of 8)",
+   "title": "Process Flow",
    "image": "/decks/canva/img/lv2/p52.png",
    "type": "content",
    "src": [

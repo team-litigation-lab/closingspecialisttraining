@@ -16,7 +16,7 @@
   {
    "type": "content",
    "kicker": "Course Outline",
-   "title": "Course Outline: (1 of 2)",
+   "title": "Course Outline:",
    "numbered": true,
    "src": [
     "lv1",
@@ -31,7 +31,7 @@
   {
    "type": "content",
    "kicker": "Course Outline",
-   "title": "Course Outline: (2 of 2)",
+   "title": "Course Outline:",
    "numbered": true,
    "src": [
     "lv1",
@@ -68,7 +68,7 @@
   {
    "type": "content",
    "kicker": "Overview",
-   "title": "What Is a Lien? (1 of 2)",
+   "title": "What Is a Lien?",
    "src": [
     "lv1",
     5
@@ -79,7 +79,7 @@
   {
    "type": "content",
    "kicker": "Overview",
-   "title": "What Is a Lien? (2 of 2)",
+   "title": "What Is a Lien?",
    "src": [
     "lv1",
     5
@@ -92,7 +92,7 @@
   {
    "type": "content",
    "kicker": "Overview",
-   "title": "How the Lien Works (1 of 2)",
+   "title": "How the Lien Works",
    "src": [
     "lv1",
     6
@@ -103,7 +103,7 @@
   {
    "type": "content",
    "kicker": "Overview",
-   "title": "How the Lien Works (2 of 2)",
+   "title": "How the Lien Works",
    "src": [
     "lv1",
     6
@@ -148,7 +148,7 @@
   {
    "type": "content",
    "kicker": "Types of Liens",
-   "title": "Types of Liens (1 of 2)",
+   "title": "Types of Liens",
    "src": [
     "lv1",
     10
@@ -164,7 +164,7 @@
   {
    "type": "content",
    "kicker": "Types of Liens",
-   "title": "Types of Liens (2 of 2)",
+   "title": "Types of Liens",
    "src": [
     "lv1",
     10
@@ -308,7 +308,7 @@
   {
    "type": "content",
    "kicker": "Workflow",
-   "title": "The Process (1 of 2)",
+   "title": "The Process",
    "numbered": true,
    "src": [
     "lv1",
@@ -325,7 +325,7 @@
   {
    "type": "content",
    "kicker": "Workflow",
-   "title": "The Process (2 of 2)",
+   "title": "The Process",
    "numbered": true,
    "src": [
     "lv1",
@@ -352,7 +352,7 @@
   {
    "type": "content",
    "kicker": "Purpose",
-   "title": "Non - Negotiables (1 of 2)",
+   "title": "Non - Negotiables",
    "numbered": true,
    "src": [
     "lv1",
@@ -367,7 +367,7 @@
   {
    "type": "content",
    "kicker": "Purpose",
-   "title": "Non - Negotiables (2 of 2)",
+   "title": "Non - Negotiables",
    "numbered": true,
    "src": [
     "lv1",
@@ -453,7 +453,7 @@
   {
    "type": "content",
    "kicker": "Framework",
-   "title": "Framework (1 of 2)",
+   "title": "Framework",
    "numbered": true,
    "src": [
     "lv1",
@@ -469,7 +469,7 @@
   {
    "type": "content",
    "kicker": "Framework",
-   "title": "Framework (2 of 2)",
+   "title": "Framework",
    "numbered": true,
    "src": [
     "lv1",
@@ -495,7 +495,7 @@
   {
    "type": "content",
    "kicker": "Do the Math",
-   "title": "Sample Scenario (1 of 2)",
+   "title": "Sample Scenario",
    "src": [
     "lv1",
     34
@@ -510,7 +510,7 @@
   {
    "type": "content",
    "kicker": "Do the Math",
-   "title": "Sample Scenario (2 of 2)",
+   "title": "Sample Scenario",
    "src": [
     "lv1",
     34
@@ -524,7 +524,7 @@
   {
    "type": "content",
    "kicker": "Do the Math",
-   "title": "Settlement Calculation (1 of 4)",
+   "title": "Settlement Calculation",
    "numbered": true,
    "src": [
     "lv1",
@@ -538,7 +538,7 @@
   {
    "type": "content",
    "kicker": "Do the Math",
-   "title": "Settlement Calculation (2 of 4)",
+   "title": "Settlement Calculation",
    "numbered": true,
    "src": [
     "lv1",
@@ -553,7 +553,7 @@
   {
    "type": "content",
    "kicker": "Do the Math",
-   "title": "Settlement Calculation (3 of 4)",
+   "title": "Settlement Calculation",
    "numbered": true,
    "src": [
     "lv1",
@@ -568,7 +568,7 @@
   {
    "type": "content",
    "kicker": "Do the Math",
-   "title": "Settlement Calculation (4 of 4)",
+   "title": "Settlement Calculation",
    "numbered": true,
    "src": [
     "lv1",

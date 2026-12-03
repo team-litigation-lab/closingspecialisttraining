@@ -8,7 +8,7 @@ window.CS_DECKS = {
    {
     "n": 1,
     "img": "/decks/erisa-key/01.webp",
-    "title": "Why ERISA Liens Are Different (1 of 2)",
+    "title": "Why ERISA Liens Are Different",
     "section": "ERISA Liens",
     "text": [
      "ERISA Plans often have an Absolute Right to reimbursement",
@@ -22,7 +22,7 @@ window.CS_DECKS = {
    {
     "n": 2,
     "img": "/decks/erisa-key/02.webp",
-    "title": "Why ERISA Liens Are Different (2 of 2)",
+    "title": "Why ERISA Liens Are Different",
     "section": "ERISA Liens",
     "text": [
      "Negotiation depends entirely on Plan Documents",
@@ -66,7 +66,7 @@ window.CS_DECKS = {
    {
     "n": 5,
     "img": "/decks/erisa-key/05.webp",
-    "title": "Simple ERISA Spotting Checklist (1 of 4)",
+    "title": "Simple ERISA Spotting Checklist",
     "section": "Identifying and Confirming ERISA Liens",
     "text": [
      "A Health Plan is most likely ERISA (Self-funded) if you see any of the Following:",
@@ -81,7 +81,7 @@ window.CS_DECKS = {
    {
     "n": 6,
     "img": "/decks/erisa-key/06.webp",
-    "title": "Simple ERISA Spotting Checklist (2 of 4)",
+    "title": "Simple ERISA Spotting Checklist",
     "section": "Identifying and Confirming ERISA Liens",
     "text": [
      "✔ Plan States it is NOT subject to State Insurance Laws",
@@ -94,7 +94,7 @@ window.CS_DECKS = {
    {
     "n": 7,
     "img": "/decks/erisa-key/07.webp",
-    "title": "Step 1: Identify the Source Document (1 of 2)",
+    "title": "Step 1: Identify the Source Document",
     "section": "ERISA Verification Flowchart (Step-by-Step)",
     "text": [
      "What Document do you have?",
@@ -109,7 +109,7 @@ window.CS_DECKS = {
    {
     "n": 8,
     "img": "/decks/erisa-key/08.webp",
-    "title": "Step 1: Identify the Source Document (2 of 2)",
+    "title": "Step 1: Identify the Source Document",
     "section": "ERISA Verification Flowchart (Step-by-Step)",
     "text": [
      "☐ Demand from Rawlings / Equian / Optum",
@@ -122,7 +122,7 @@ window.CS_DECKS = {
    {
     "n": 9,
     "img": "/decks/erisa-key/09.webp",
-    "title": "Quick Decision Rules (1 of 2)",
+    "title": "Quick Decision Rules",
     "section": "ERISA Verification",
     "text": [
      "TPA or ASO = usually ERISA",
@@ -136,7 +136,7 @@ window.CS_DECKS = {
    {
     "n": 10,
     "img": "/decks/erisa-key/10.webp",
-    "title": "Quick Decision Rules (2 of 2)",
+    "title": "Quick Decision Rules",
     "section": "ERISA Verification",
     "text": [
      "Employer pays = ERISA",
@@ -166,7 +166,7 @@ window.CS_DECKS = {
    {
     "n": 12,
     "img": "/decks/erisa-key/12.webp",
-    "title": "Quick Reference - ERISA Administrator Guide (1 of 2)",
+    "title": "Quick Reference - ERISA Administrator Guide",
     "section": "Quick Reference",
     "text": [
      "Entity | ERISA TPA? | Typical Role",
@@ -182,7 +182,7 @@ window.CS_DECKS = {
    {
     "n": 13,
     "img": "/decks/erisa-key/13.webp",
-    "title": "Quick Reference - ERISA Administrator Guide (2 of 2)",
+    "title": "Quick Reference - ERISA Administrator Guide",
     "section": "Quick Reference",
     "text": [
      "Entity | ERISA TPA? | Typical Role",
@@ -198,7 +198,7 @@ window.CS_DECKS = {
    {
     "n": 14,
     "img": "/decks/erisa-key/14.webp",
-    "title": "1. Reviewing Plan Language for Ambiguity (1 of 2)",
+    "title": "1. Reviewing Plan Language for Ambiguity",
     "section": "ERISA Negotiation Strategy (High-Level)",
     "text": [
      "Even though ERISA Liens are strong, Reductions may be possible by:"
@@ -210,7 +210,7 @@ window.CS_DECKS = {
    {
     "n": 15,
     "img": "/decks/erisa-key/15.webp",
-    "title": "1. Reviewing Plan Language for Ambiguity (2 of 2)",
+    "title": "1. Reviewing Plan Language for Ambiguity",
     "section": "ERISA Negotiation Strategy (High-Level)",
     "text": [
      "The Summary Plan Description (SPD) references a Reimbursement Right, but the Full Plan Document is missing or does not match the SPD Language. You point out that under ERISA, Enforcement requires Clear and Consistent Plan Terms, and the Administrator agrees to reduce the Lien due to the Lack of Definitive Language."
@@ -266,7 +266,7 @@ window.CS_DECKS = {
    {
     "n": 19,
     "img": "/decks/erisa-key/19.webp",
-    "title": "Key Takeaways (1 of 2)",
+    "title": "Key Takeaways",
     "section": "Wrap-Up",
     "text": [
      "Early Identification prevents Settlement Delays",
@@ -280,7 +280,7 @@ window.CS_DECKS = {
    {
     "n": 20,
     "img": "/decks/erisa-key/20.webp",
-    "title": "Key Takeaways (2 of 2)",
+    "title": "Key Takeaways",
     "section": "Wrap-Up",
     "text": [
      "Negotiation is possible but limited → always escalate to Attorney",
@@ -320,7 +320,7 @@ window.CS_DECKS = {
    {
     "n": 23,
     "img": "/decks/erisa-key/23.webp",
-    "title": "Medicare Lien Workflow – Step by Step (1 of 2)",
+    "title": "Medicare Lien Workflow – Step by Step",
     "section": "Government Health Plans & Lien Management",
     "text": [
      "Identify Medicare Involvement – Age 65+, SSDI, ESRD, ALS",
@@ -334,7 +334,7 @@ window.CS_DECKS = {
    {
     "n": 24,
     "img": "/decks/erisa-key/24.webp",
-    "title": "Medicare Lien Workflow – Step by Step (2 of 2)",
+    "title": "Medicare Lien Workflow – Step by Step",
     "section": "Government Health Plans & Lien Management",
     "text": [
      "Review & Dispute Unrelated Charges – submit Records or Physician Letters",
@@ -365,7 +365,7 @@ window.CS_DECKS = {
    {
     "n": 26,
     "img": "/decks/erisa-key/26.webp",
-    "title": "Notify the State Medicaid Agency (1 of 2)",
+    "title": "Notify the State Medicaid Agency",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
      "Notify the State Medicaid Recovery Unit. Provide:",
@@ -379,7 +379,7 @@ window.CS_DECKS = {
    {
     "n": 27,
     "img": "/decks/erisa-key/27.webp",
-    "title": "Notify the State Medicaid Agency (2 of 2)",
+    "title": "Notify the State Medicaid Agency",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
      "Claim Status",
@@ -407,7 +407,7 @@ window.CS_DECKS = {
    {
     "n": 29,
     "img": "/decks/erisa-key/29.webp",
-    "title": "Apply State-Specific Rules (1 of 2)",
+    "title": "Apply State-Specific Rules",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
      "Medicaid Lien Rules vary by State. Some States allow:",
@@ -421,7 +421,7 @@ window.CS_DECKS = {
    {
     "n": 30,
     "img": "/decks/erisa-key/30.webp",
-    "title": "Apply State-Specific Rules (2 of 2)",
+    "title": "Apply State-Specific Rules",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
      "Client Hardship Considerations",
@@ -434,7 +434,7 @@ window.CS_DECKS = {
    {
     "n": 31,
     "img": "/decks/erisa-key/31.webp",
-    "title": "Negotiate (If Allowed) (1 of 2)",
+    "title": "Negotiate (If Allowed)",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
      "Negotiation depends on State Statute. Consider:",
@@ -448,7 +448,7 @@ window.CS_DECKS = {
    {
     "n": 32,
     "img": "/decks/erisa-key/32.webp",
-    "title": "Negotiate (If Allowed) (2 of 2)",
+    "title": "Negotiate (If Allowed)",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
      "Client’s Net Recovery",
@@ -461,7 +461,7 @@ window.CS_DECKS = {
    {
     "n": 33,
     "img": "/decks/erisa-key/33.webp",
-    "title": "Payment & Case Closure (1 of 2)",
+    "title": "Payment & Case Closure",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
      "Submit Payment to State Medicaid Agency. Obtain:",
@@ -475,7 +475,7 @@ window.CS_DECKS = {
    {
     "n": 34,
     "img": "/decks/erisa-key/34.webp",
-    "title": "Payment & Case Closure (2 of 2)",
+    "title": "Payment & Case Closure",
     "section": "Medicaid Lien Workflow – Step by Step",
     "text": [
      "Upload Documents to: Case File · Lien Tracking System",
@@ -488,7 +488,7 @@ window.CS_DECKS = {
    {
     "n": 35,
     "img": "/decks/erisa-key/35.webp",
-    "title": "Identify Medicaid Coverage (1 of 2)",
+    "title": "Identify Medicaid Coverage",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
      "Determine if the Client received Care at:",
@@ -502,7 +502,7 @@ window.CS_DECKS = {
    {
     "n": 36,
     "img": "/decks/erisa-key/36.webp",
-    "title": "Identify Medicaid Coverage (2 of 2)",
+    "title": "Identify Medicaid Coverage",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
      "📌 Only Accident-related Care is subject to Lien",
@@ -515,7 +515,7 @@ window.CS_DECKS = {
    {
     "n": 37,
     "img": "/decks/erisa-key/37.webp",
-    "title": "VA Assertion of Claim (1 of 2)",
+    "title": "VA Assertion of Claim",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
      "VA asserts Lien under 38 U.S.C. §1729",
@@ -529,7 +529,7 @@ window.CS_DECKS = {
    {
     "n": 38,
     "img": "/decks/erisa-key/38.webp",
-    "title": "VA Assertion of Claim (2 of 2)",
+    "title": "VA Assertion of Claim",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
      "📌 VA must be notified of the PI Claim",
@@ -542,7 +542,7 @@ window.CS_DECKS = {
    {
     "n": 39,
     "img": "/decks/erisa-key/39.webp",
-    "title": "Request Itemized Charges (1 of 2)",
+    "title": "Request Itemized Charges",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
      "Request Detailed Breakdown of Charges from VA. Review carefully for:",
@@ -557,7 +557,7 @@ window.CS_DECKS = {
    {
     "n": 40,
     "img": "/decks/erisa-key/40.webp",
-    "title": "Request Itemized Charges (2 of 2)",
+    "title": "Request Itemized Charges",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
      "📌 Only Accident-related Treatment can be reimbursed",
@@ -570,7 +570,7 @@ window.CS_DECKS = {
    {
     "n": 41,
     "img": "/decks/erisa-key/41.webp",
-    "title": "Limited Negotiation (1 of 2)",
+    "title": "Limited Negotiation",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
      "VA may allow:",
@@ -584,7 +584,7 @@ window.CS_DECKS = {
    {
     "n": 42,
     "img": "/decks/erisa-key/42.webp",
-    "title": "Limited Negotiation (2 of 2)",
+    "title": "Limited Negotiation",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
      "⚠️ Negotiation is very limited compared to ERISA",
@@ -597,7 +597,7 @@ window.CS_DECKS = {
    {
     "n": 43,
     "img": "/decks/erisa-key/43.webp",
-    "title": "Payment & Case Closure (1 of 2)",
+    "title": "Payment & Case Closure",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
      "Submit Payment to VA for Final Lien Amount",
@@ -611,7 +611,7 @@ window.CS_DECKS = {
    {
     "n": 44,
     "img": "/decks/erisa-key/44.webp",
-    "title": "Payment & Case Closure (2 of 2)",
+    "title": "Payment & Case Closure",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
      "📌 Lien is not considered closed until Release is confirmed",
@@ -629,7 +629,7 @@ window.CS_DECKS = {
    {
     "n": 1,
     "img": "/decks/hs-essentials/01.webp",
-    "title": "Health Insurance Subrogation (1 of 3)",
+    "title": "Health Insurance Subrogation",
     "section": "Introduction",
     "text": [
      "The Procedure by which a Health Insurance Company requests Reimbursement from a Third Party (or their Insurance) for Medical Expenses incurred on Behalf of their insured, when another Party is legally accountable for the Injury or Illness."
@@ -641,7 +641,7 @@ window.CS_DECKS = {
    {
     "n": 2,
     "img": "/decks/hs-essentials/02.webp",
-    "title": "Health Insurance Subrogation (2 of 3)",
+    "title": "Health Insurance Subrogation",
     "section": "Introduction",
     "text": [
      "If the Health Insurer covers Medical Costs resulting from an Accident or Incident caused by someone else, they have the Right to recover those Costs from the at-fault Party."
@@ -653,7 +653,7 @@ window.CS_DECKS = {
    {
     "n": 3,
     "img": "/decks/hs-essentials/03.webp",
-    "title": "Health Insurance Subrogation (3 of 3)",
+    "title": "Health Insurance Subrogation",
     "section": "Introduction",
     "text": [
      "Remember: What Health Insurance pays is usually a Discounted Amount compared to what your Client would have had to pay for the Hospital and Medical Bills had the Client not had Health Insurance."
@@ -718,7 +718,7 @@ window.CS_DECKS = {
    {
     "n": 8,
     "img": "/decks/hs-essentials/08.webp",
-    "title": "Government Programs (1 of 2)",
+    "title": "Government Programs",
     "section": "Types of Health Insurance",
     "text": [
      "Medicare: Federal Program for People aged 65 and older, and some Younger Individuals with Disabilities.",
@@ -731,7 +731,7 @@ window.CS_DECKS = {
    {
     "n": 9,
     "img": "/decks/hs-essentials/09.webp",
-    "title": "Government Programs (2 of 2)",
+    "title": "Government Programs",
     "section": "Types of Health Insurance",
     "text": [
      "CHIP (Children's Health Insurance Program): Covers Children in Low-income Families who do not qualify for Medicaid but need Affordable Coverage."
@@ -743,7 +743,7 @@ window.CS_DECKS = {
    {
     "n": 10,
     "img": "/decks/hs-essentials/10.webp",
-    "title": "Erisa (1 of 7)",
+    "title": "Erisa",
     "section": "Health Insurances",
     "text": [
      "ERISA Plans - Commonly referred to as Employee Retirement and Income Security Act Plans, these are “Employer-sponsored Health Plans.” It can be challenging to determine whether your Client is an ERISA Member, as their Health Insurance Card resembles Standard HMO Health Insurance Cards. As highlighted in the Case of US Airways v. McCutchen, it is essential to request the Plan Documents for Clarification."
@@ -767,7 +767,7 @@ window.CS_DECKS = {
    {
     "n": 12,
     "img": "/decks/hs-essentials/12.webp",
-    "title": "Identification of Subrogation Opportunity (1 of 2)",
+    "title": "Identification of Subrogation Opportunity",
     "section": "Fundamentals",
     "text": [
      "Involvement of EMS / Ambulance",
@@ -780,7 +780,7 @@ window.CS_DECKS = {
    {
     "n": 13,
     "img": "/decks/hs-essentials/13.webp",
-    "title": "Identification of Subrogation Opportunity (2 of 2)",
+    "title": "Identification of Subrogation Opportunity",
     "section": "Fundamentals",
     "text": [
      "The Treatments and Procedures",
@@ -793,7 +793,7 @@ window.CS_DECKS = {
    {
     "n": 14,
     "img": "/decks/hs-essentials/14.webp",
-    "title": "Initiating Subrogation (4 of 7)",
+    "title": "Initiating Subrogation",
     "section": "Fundamentals",
     "text": [
      "From DOL, Medical Providers often give a Limited Time (typically 30-90 Days) to submit a Claim to the Health Insurance.",
@@ -806,7 +806,7 @@ window.CS_DECKS = {
    {
     "n": 15,
     "img": "/decks/hs-essentials/15.webp",
-    "title": "Initiating Subrogation (7 of 7)",
+    "title": "Initiating Subrogation",
     "section": "Fundamentals",
     "text": [
      "The Key Objective is to ensure that all Hospital Bills are submitted to the Health Insurance as opposed to having the Client bear the Entire Medical Expenses."
@@ -830,7 +830,7 @@ window.CS_DECKS = {
    {
     "n": 17,
     "img": "/decks/hs-essentials/17.webp",
-    "title": "Critical Details to Consider (1 of 5)",
+    "title": "Critical Details to Consider",
     "section": "Case Work Flow",
     "text": [
      "LOR should be sent along with a Signed HIPAA Form to the Subrogation Department."
@@ -842,7 +842,7 @@ window.CS_DECKS = {
    {
     "n": 18,
     "img": "/decks/hs-essentials/18.webp",
-    "title": "Critical Details to Consider (2 of 5)",
+    "title": "Critical Details to Consider",
     "section": "Case Work Flow",
     "text": [
      "Ensure that the Subrogation Department has received your Letter of Representation."
@@ -854,7 +854,7 @@ window.CS_DECKS = {
    {
     "n": 19,
     "img": "/decks/hs-essentials/19.webp",
-    "title": "Critical Details to Consider (5 of 5)",
+    "title": "Critical Details to Consider",
     "section": "Case Work Flow",
     "text": [
      "Refrain from sharing the Defendant's Auto Insurance Details to prevent the Insurance Company from notifying the Defendant about Health Insurance, potentially leading to a Lien on the File. Decide whether to release the Information if Health Insurance Subrogation requires the Auto Insurance Details."
@@ -866,7 +866,7 @@ window.CS_DECKS = {
    {
     "n": 20,
     "img": "/decks/hs-essentials/20.webp",
-    "title": "Letter of Representation (2 of 2)",
+    "title": "Letter of Representation",
     "section": "HIPAA and LORs",
     "text": [
      "A Letter of Representation (LOR) is a Formal Document from a Lawyer or Law Firm indicating their Representation of a Client in Legal Matters. It is essential in Health Insurance Subrogation as it establishes the Attorney-client Relationship and directs all Communications to the Attorney."
@@ -878,7 +878,7 @@ window.CS_DECKS = {
    {
     "n": 21,
     "img": "/decks/hs-essentials/21.webp",
-    "title": "HI Subro Work Flow (1 of 4)",
+    "title": "HI Subro Work Flow",
     "section": "HI Subro Work Flow",
     "text": [
      "INTAKE",
@@ -892,7 +892,7 @@ window.CS_DECKS = {
    {
     "n": 22,
     "img": "/decks/hs-essentials/22.webp",
-    "title": "HI Subro Work Flow (2 of 4)",
+    "title": "HI Subro Work Flow",
     "section": "HI Subro Work Flow",
     "text": [
      "Send LOR and HIPAA",
@@ -905,7 +905,7 @@ window.CS_DECKS = {
    {
     "n": 23,
     "img": "/decks/hs-essentials/23.webp",
-    "title": "HI Subro Work Flow (3 of 4)",
+    "title": "HI Subro Work Flow",
     "section": "HI Subro Work Flow",
     "text": [
      "Set UP HI Subro Claim",
@@ -918,7 +918,7 @@ window.CS_DECKS = {
    {
     "n": 24,
     "img": "/decks/hs-essentials/24.webp",
-    "title": "HI Subro Work Flow (4 of 4)",
+    "title": "HI Subro Work Flow",
     "section": "HI Subro Work Flow",
     "text": [
      "Send Subro Letter to Subrogation Company",
@@ -931,7 +931,7 @@ window.CS_DECKS = {
    {
     "n": 25,
     "img": "/decks/hs-essentials/25.webp",
-    "title": "Subro Checklist (1 of 2)",
+    "title": "Subro Checklist",
     "section": "HI Subro Work Flow",
     "text": [],
     "from": "Health Insurance Subrogation Training · Day 3, slide 5",
@@ -941,7 +941,7 @@ window.CS_DECKS = {
    {
     "n": 26,
     "img": "/decks/hs-essentials/26.webp",
-    "title": "Notice of Lien (1 of 3)",
+    "title": "Notice of Lien",
     "section": "Fundamentals",
     "text": [
      "A Notice of Lien is a Correspondence from the Health Insurance Provider to the Law Firm, indicating that they may have settled Claims associated with the Accident and are expecting Reimbursement at the Conclusion of the Case."
@@ -953,7 +953,7 @@ window.CS_DECKS = {
    {
     "n": 27,
     "img": "/decks/hs-essentials/27.webp",
-    "title": "Step 7: Confirm Receipt of the Letter (1 of 3)",
+    "title": "Step 7: Confirm Receipt of the Letter",
     "section": "HI Subro Work Flow",
     "text": [
      "Verify with the Subrogation Company within 15 to 30 Days to ensure that the Letter of Request (LOR) was received and that a Case has been established. The Typical Turnaround Time for the Initial Lien is 30 Days."
@@ -965,7 +965,7 @@ window.CS_DECKS = {
    {
     "n": 28,
     "img": "/decks/hs-essentials/28.webp",
-    "title": "Step 7: Confirm Receipt of the Letter (2 of 3)",
+    "title": "Step 7: Confirm Receipt of the Letter",
     "section": "HI Subro Work Flow · Lien Protection Letter",
     "text": [
      "Due to Certain Companies requiring 1P/3P Insurance Information, we can provide a Lien Protection Letter to guarantee that the Lien will be settled upon Resolution."
@@ -977,7 +977,7 @@ window.CS_DECKS = {
    {
     "n": 29,
     "img": "/decks/hs-essentials/29.webp",
-    "title": "Step 8: Review the Subro Lien (2 of 6)",
+    "title": "Step 8: Review the Subro Lien",
     "section": "HI Subro Work Flow · Abundance Letter with Medical Bill",
     "text": [
      "If Providers have the Health Insurance Information and billed it correctly, allow More Time for Claims Processing. Request again after 1 Month.",
@@ -990,7 +990,7 @@ window.CS_DECKS = {
    {
     "n": 30,
     "img": "/decks/hs-essentials/30.webp",
-    "title": "Step 8: Review the Subro Lien (4 of 6)",
+    "title": "Step 8: Review the Subro Lien",
     "section": "HI Subro Work Flow · Subrogation Removal Request",
     "text": [
      "If Unrelated Claims are on the Lien, send a Request for Removal."
@@ -1002,7 +1002,7 @@ window.CS_DECKS = {
    {
     "n": 31,
     "img": "/decks/hs-essentials/31.webp",
-    "title": "Step 9: Request Final Lien (2 of 2)",
+    "title": "Step 9: Request Final Lien",
     "section": "HI Subro Work Flow",
     "text": [
      "When Case moves to Settlement, Request for the Final Lien. Some Companies will require Settlement Information before sending the Final Lien.",
@@ -1015,7 +1015,7 @@ window.CS_DECKS = {
    {
     "n": 32,
     "img": "/decks/hs-essentials/32.webp",
-    "title": "After Bills Have Been Submitted (2 of 2)",
+    "title": "After Bills Have Been Submitted",
     "section": "HI Subro Work Flow",
     "text": [
      "REVIEW the Lien again to ensure all RELEVANT Bills are on the Lien. Request to remove Irrelevant Bills. REMEMBER to weigh the Cost-benefit Analysis of the Amount of the Bill and the Work that you would need to put in to remove the Bill. Pick your Battles, some Bills are not worth fighting as they would cost you more in Time to remove."
@@ -1027,7 +1027,7 @@ window.CS_DECKS = {
    {
     "n": 33,
     "img": "/decks/hs-essentials/33.webp",
-    "title": "Subrogation Lien Ledger (2 of 3)",
+    "title": "Subrogation Lien Ledger",
     "section": "HI Subro Work Flow",
     "text": [
      "Ensure that the DATES and SERVICES are linked to the Incident. Review your Records to confirm whether all Bills are accounted for or if any are missing. Depending on the Situation, you may choose to request the Bills and Records or not. This typically depends on whether you require them for the Demand. Research the Providers online to ascertain their Affiliations and see if they are connected to the Collision."
@@ -1051,7 +1051,7 @@ window.CS_DECKS = {
    {
     "n": 35,
     "img": "/decks/hs-essentials/35.webp",
-    "title": "Medicare and Conditional Payment Letter (2 of 5)",
+    "title": "Medicare and Conditional Payment Letter",
     "section": "Medicare",
     "text": [
      "A Conditional Payment Letter from Medicare is a Crucial Document in Cases where Medicare has made Payments related to an Injury or Illness that is also subject to another Party's Liability."
@@ -1063,7 +1063,7 @@ window.CS_DECKS = {
    {
     "n": 36,
     "img": "/decks/hs-essentials/36.webp",
-    "title": "Medicare and Conditional Payment Letter (4 of 5)",
+    "title": "Medicare and Conditional Payment Letter",
     "section": "Medicare",
     "text": [
      "MEDICARE SECONDARY PAYER (MSP) STATUTE",
@@ -1077,7 +1077,7 @@ window.CS_DECKS = {
    {
     "n": 37,
     "img": "/decks/hs-essentials/37.webp",
-    "title": "Why Medicaire Lien Letters are Crucial (2 of 3)",
+    "title": "Why Medicaire Lien Letters are Crucial",
     "section": "Medicare",
     "text": [
      "Treble Damages",
@@ -1115,7 +1115,7 @@ window.CS_DECKS = {
    {
     "n": 40,
     "img": "/decks/hs-essentials/40.webp",
-    "title": "Example Process in Some States (1 of 3)",
+    "title": "Example Process in Some States",
     "section": "Medicaid",
     "text": [
      "Report the Third-Party Liability Claim to the State Medicaid Recovery Unit.",
@@ -1128,7 +1128,7 @@ window.CS_DECKS = {
    {
     "n": 41,
     "img": "/decks/hs-essentials/41.webp",
-    "title": "Example Process in Some States (2 of 3)",
+    "title": "Example Process in Some States",
     "section": "Medicaid",
     "text": [
      "Negotiate or Pay the Lien: Once the Case is settled, Medicaid will provide a Final Lien Amount that needs to be paid.",
@@ -1141,7 +1141,7 @@ window.CS_DECKS = {
    {
     "n": 42,
     "img": "/decks/hs-essentials/42.webp",
-    "title": "Example Process in Some States (3 of 3)",
+    "title": "Example Process in Some States",
     "section": "Medicaid",
     "text": [
      "Lien Satisfaction: After paying Medicaid’s Lien, obtain a Lien Release to finalize the Process."
@@ -1163,7 +1163,7 @@ window.CS_DECKS = {
    {
     "n": 44,
     "img": "/decks/hs-essentials/44.webp",
-    "title": "Medicaid vs Medicare (1 of 5)",
+    "title": "Medicaid vs Medicare",
     "section": "Medicaid vs Medicare",
     "text": [
      "Feature | Medicaid | Medicare",
@@ -1178,7 +1178,7 @@ window.CS_DECKS = {
    {
     "n": 45,
     "img": "/decks/hs-essentials/45.webp",
-    "title": "Medicaid vs Medicare (2 of 5)",
+    "title": "Medicaid vs Medicare",
     "section": "Medicaid vs Medicare",
     "text": [
      "Feature | Medicaid | Medicare",
@@ -1193,7 +1193,7 @@ window.CS_DECKS = {
    {
     "n": 46,
     "img": "/decks/hs-essentials/46.webp",
-    "title": "Steps to Request a Reduction (1 of 6)",
+    "title": "Steps to Request a Reduction",
     "section": "Reduction",
     "text": [
      "To request a Reduction on Subrogation Liens, you generally need to follow these Steps:",
@@ -1206,7 +1206,7 @@ window.CS_DECKS = {
    {
     "n": 47,
     "img": "/decks/hs-essentials/47.webp",
-    "title": "Steps to Request a Reduction (3 of 6)",
+    "title": "Steps to Request a Reduction",
     "section": "Reduction",
     "text": [
      "To request a Reduction on Subrogation Liens, you generally need to follow these Steps:",
@@ -1220,7 +1220,7 @@ window.CS_DECKS = {
    {
     "n": 48,
     "img": "/decks/hs-essentials/48.webp",
-    "title": "Steps to Request a Reduction (4 of 6)",
+    "title": "Steps to Request a Reduction",
     "section": "Reduction",
     "text": [
      "Supporting Documentation to justify the Request (e.g., Financial Statements, Medical Bills, Settlement Details)."
@@ -1247,7 +1247,7 @@ window.CS_DECKS = {
    {
     "n": 50,
     "img": "/decks/hs-essentials/50.webp",
-    "title": "UM / UIM (1 of 5)",
+    "title": "UM / UIM",
     "section": "UM / UIM",
     "text": [
      "Subrogation Process:",
@@ -1286,7 +1286,7 @@ window.CS_DECKS = {
    {
     "n": 53,
     "img": "/decks/hs-essentials/53.webp",
-    "title": "Summary (1 of 10)",
+    "title": "Summary",
     "section": "Summary",
     "text": [
      "Handling the Payoff of Subrogation Liens involves identifying and calculating all Liens, Negotiating Reductions if needed, preparing and issuing Payments, and ensuring Proper Documentation and Client Communication. By carefully managing these Steps, a Law Firm ensures that all Liens are resolved correctly, allowing the Client to receive their Settlement efficiently and without Complications."
@@ -1316,7 +1316,7 @@ window.CS_DECKS = {
    {
     "n": 2,
     "img": "/decks/liens-key/02.webp",
-    "title": "Possible Lien Holders (1 of 2)",
+    "title": "Possible Lien Holders",
     "section": "Liens",
     "text": [
      "Lienholder | What They Want Reimbursed",
@@ -1333,7 +1333,7 @@ window.CS_DECKS = {
    {
     "n": 3,
     "img": "/decks/liens-key/03.webp",
-    "title": "Possible Lien Holders (2 of 2)",
+    "title": "Possible Lien Holders",
     "section": "Liens",
     "text": [
      "Lienholder | What They Want Reimbursed",
@@ -1359,7 +1359,7 @@ window.CS_DECKS = {
    {
     "n": 5,
     "img": "/decks/liens-key/05.webp",
-    "title": "Case Audit (1 of 4)",
+    "title": "Case Audit",
     "section": "How to Identify Liens",
     "text": [
      "Does the Client have Private Health Insurance?",
@@ -1373,7 +1373,7 @@ window.CS_DECKS = {
    {
     "n": 6,
     "img": "/decks/liens-key/06.webp",
-    "title": "Case Audit (2 of 4)",
+    "title": "Case Audit",
     "section": "How to Identify Liens",
     "text": [
      "Has the Client received Treatment from a Veterans Affairs Facility?",
@@ -1386,7 +1386,7 @@ window.CS_DECKS = {
    {
     "n": 7,
     "img": "/decks/liens-key/07.webp",
-    "title": "Case Audit (3 of 4)",
+    "title": "Case Audit",
     "section": "How to Identify Liens",
     "text": [
      "Is there any Pre-settlement Funding or Lawsuit Loan?",
@@ -1399,7 +1399,7 @@ window.CS_DECKS = {
    {
     "n": 8,
     "img": "/decks/liens-key/08.webp",
-    "title": "Case Audit (4 of 4)",
+    "title": "Case Audit",
     "section": "How to Identify Liens",
     "text": [
      "Does the Client owe Child Support?",
@@ -1412,7 +1412,7 @@ window.CS_DECKS = {
    {
     "n": 9,
     "img": "/decks/liens-key/09.webp",
-    "title": "Health Insurance Providers (1 of 2)",
+    "title": "Health Insurance Providers",
     "section": "How to Identify Liens",
     "text": [
      "Verify whether the Client has Health Insurance and obtain their HI ID.",
@@ -1426,7 +1426,7 @@ window.CS_DECKS = {
    {
     "n": 10,
     "img": "/decks/liens-key/10.webp",
-    "title": "Health Insurance Providers (2 of 2)",
+    "title": "Health Insurance Providers",
     "section": "How to Identify Liens",
     "text": [
      "If there are paid Hospital Bills, call HI Insurance and check if they are handling the Subrogation or not.",
@@ -1467,7 +1467,7 @@ window.CS_DECKS = {
    {
     "n": 13,
     "img": "/decks/liens-key/13.webp",
-    "title": "Pre- Settlement Funding Companies (1 of 2)",
+    "title": "Pre- Settlement Funding Companies",
     "section": "How to Identify Liens",
     "text": [
      "Pre - Settlement Funding is a Non-recourse Cash Advance based on the Expected Value of a Pending Claim.",
@@ -1482,7 +1482,7 @@ window.CS_DECKS = {
    {
     "n": 14,
     "img": "/decks/liens-key/14.webp",
-    "title": "Pre- Settlement Funding Companies (2 of 2)",
+    "title": "Pre- Settlement Funding Companies",
     "section": "How to Identify Liens",
     "text": [
      "Rent, Utilities, or Living Costs",
@@ -1510,7 +1510,7 @@ window.CS_DECKS = {
    {
     "n": 16,
     "img": "/decks/liens-key/16.webp",
-    "title": "Lien Negotiation (1 of 3)",
+    "title": "Lien Negotiation",
     "section": "Introduction",
     "text": [
      "Lien Negotiation is the Process of communicating with Medical Providers, Insurance Companies, or Government Agencies to reduce or resolve Claims for Repayment (Liens) on a Personal Injury Settlement. The Goal is to lower the Amount owed, ensuring the Client receives the Highest Possible Share of their Settlement while satisfying all Legal and Contractual Obligations."
@@ -1532,7 +1532,7 @@ window.CS_DECKS = {
    {
     "n": 18,
     "img": "/decks/liens-key/18.webp",
-    "title": "What Is Subrogation? (1 of 2)",
+    "title": "What Is Subrogation?",
     "section": "Subrogation and Reduction",
     "text": [
      "Subrogation is the Legal Right of an Insurance Company (or Other Third-party Payer) to seek Reimbursement from the Settlement or Award you receive, for Benefits they already paid on your Behalf."
@@ -1544,7 +1544,7 @@ window.CS_DECKS = {
    {
     "n": 19,
     "img": "/decks/liens-key/19.webp",
-    "title": "What Is Subrogation? (2 of 2)",
+    "title": "What Is Subrogation?",
     "section": "Subrogation and Reduction",
     "text": [
      "PIP Insurer pays $6,000 in Medical Bills.",
@@ -1558,7 +1558,7 @@ window.CS_DECKS = {
    {
     "n": 20,
     "img": "/decks/liens-key/20.webp",
-    "title": "What Is a Reduction? (1 of 2)",
+    "title": "What Is a Reduction?",
     "section": "Subrogation and Reduction",
     "text": [
      "A Reduction is a Negotiated Decrease in the Amount the Insurer or Lienholder will accept as Repayment—often to ensure the Client receives a Fair Share of the Settlement.",
@@ -1572,7 +1572,7 @@ window.CS_DECKS = {
    {
     "n": 21,
     "img": "/decks/liens-key/21.webp",
-    "title": "What Is a Reduction? (2 of 2)",
+    "title": "What Is a Reduction?",
     "section": "Subrogation and Reduction",
     "text": [
      "Final Amount paid to Lienholder: $3,000",
@@ -1667,7 +1667,7 @@ window.CS_DECKS = {
    {
     "n": 29,
     "img": "/decks/liens-key/29.webp",
-    "title": "Medical Bill Reductions (1 of 3)",
+    "title": "Medical Bill Reductions",
     "section": "Medical Bill Reductions",
     "text": [
      "If a Client is under a Letter of Protection and has Hospital Liens, Health Insurance Liens, or Medical Payment Liens, the Law Firm will resolve these Debts using the Client's Settlement Amount."
@@ -1679,7 +1679,7 @@ window.CS_DECKS = {
    {
     "n": 30,
     "img": "/decks/liens-key/30.webp",
-    "title": "Medical Bill Reductions (2 of 3)",
+    "title": "Medical Bill Reductions",
     "section": "Medical Bill Reductions",
     "text": [
      "The Goal is to negotiate Lower Bills, aiming to increase the Client's Net Settlement."
@@ -1691,7 +1691,7 @@ window.CS_DECKS = {
    {
     "n": 31,
     "img": "/decks/liens-key/31.webp",
-    "title": "Medical Bill Reductions (3 of 3)",
+    "title": "Medical Bill Reductions",
     "section": "Medical Bill Reductions",
     "text": [
      "If the Client's Medical Bills are Lien-free, it remains wise for their Attorney to negotiate these Expenses to secure a Lower Amount and settle them from the Total Settlement."
@@ -1786,7 +1786,7 @@ window.CS_DECKS = {
    {
     "n": 6,
     "img": "/decks/lv-essentials/06.webp",
-    "title": "Process Flow (2 of 2)",
+    "title": "Process Flow",
     "section": "Lien Balance Verification Request",
     "text": [
      "When contacting Collections Agencies regarding Liens that have been sent to them, be sure to inquire about the Clients' Balances. Additionally, request an Email or Fax Confirmation that clearly displays the Clients' Balances."
@@ -1832,7 +1832,7 @@ window.CS_DECKS = {
    {
     "n": 10,
     "img": "/decks/lv-essentials/10.webp",
-    "title": "Process Flow (1 of 2)",
+    "title": "Process Flow",
     "section": "Step 4: Review the Lienholder’s Response",
     "text": [
      "If you received a Verified Information via Phone, proceed to sending a Confirmation Letter or Email for Documentation Purposes."
@@ -1915,7 +1915,7 @@ window.CS_DECKS = {
    {
     "n": 17,
     "img": "/decks/lv-essentials/17.webp",
-    "title": "Process Flow (1 of 2)",
+    "title": "Process Flow",
     "section": "Final Lien Ledger",
     "text": [
      "Once received, Verify the Accuracy of the Document and save accordingly:",
@@ -1930,7 +1930,7 @@ window.CS_DECKS = {
    {
     "n": 18,
     "img": "/decks/lv-essentials/18.webp",
-    "title": "Process Flow (2 of 2)",
+    "title": "Process Flow",
     "section": "Final Lien Ledger",
     "text": [
      "Final Lien Balance Amount",
@@ -1943,7 +1943,7 @@ window.CS_DECKS = {
    {
     "n": 19,
     "img": "/decks/lv-essentials/19.webp",
-    "title": "Key Points (1 of 2)",
+    "title": "Key Points",
     "section": "Final Lien Ledger",
     "text": [
      "Outstanding Charges: Detail any Original Charges that contributed to the Lien Balance.",
@@ -1956,7 +1956,7 @@ window.CS_DECKS = {
    {
     "n": 20,
     "img": "/decks/lv-essentials/20.webp",
-    "title": "Key Points (2 of 2)",
+    "title": "Key Points",
     "section": "Final Lien Ledger",
     "text": [
      "Adjustments: If any Reductions or Adjustments were applied to the Lien (e.g., Negotiated Discounts), those should be documented.",
@@ -1994,7 +1994,7 @@ window.CS_DECKS = {
    {
     "n": 23,
     "img": "/decks/lv-essentials/23.webp",
-    "title": "Process Flow (5 of 8)",
+    "title": "Process Flow",
     "section": "Tracking",
     "text": [
      "Update the Balance Verification Tracker to ensure that Requests were sent for Balance Verification for all the Clients. Make certain that the Notes on the Trackers are precise and accurate for more Straightforward Tracking in the Future, especially if there are Changes to the Balances for each Provider in Relation to the Client's Case."
@@ -2127,7 +2127,7 @@ window.CS_DECKS = {
    {
     "n": 34,
     "img": "/decks/lv-essentials/34.webp",
-    "title": "Key Take Aways (1 of 3)",
+    "title": "Key Take Aways",
     "section": "Summary",
     "text": [
      "Accuracy is Key: Keeping Accurate Records and verifying Liens ensures that Settlements are processed smoothly, reducing the Risk of Disputes or Overpayments."
@@ -2139,7 +2139,7 @@ window.CS_DECKS = {
    {
     "n": 35,
     "img": "/decks/lv-essentials/35.webp",
-    "title": "Key Take Aways (2 of 3)",
+    "title": "Key Take Aways",
     "section": "Summary",
     "text": [
      "Communication Matters: Regular and Clear Communication with Lienholders, Healthcare Providers, and Third-party Handlers is essential to the Lien Verification Process."
@@ -2151,7 +2151,7 @@ window.CS_DECKS = {
    {
     "n": 36,
     "img": "/decks/lv-essentials/36.webp",
-    "title": "Key Take Aways (3 of 3)",
+    "title": "Key Take Aways",
     "section": "Summary",
     "text": [
      "Preparedness: Having a Separate Tracker and Documentation for each Case ensures that you are always ready to resolve Discrepancies if something goes wrong during the Process."
@@ -2168,7 +2168,7 @@ window.CS_DECKS = {
    {
     "n": 1,
     "img": "/decks/reductions-key/01.webp",
-    "title": "Lien Negotiation (3 of 3)",
+    "title": "Lien Negotiation",
     "section": "Introduction",
     "text": [
      "This Process begins immediately after the Settlement Negotiations are finalized and must be completed before the Client's Funds are disbursed.",
@@ -2222,7 +2222,7 @@ window.CS_DECKS = {
    {
     "n": 5,
     "img": "/decks/reductions-key/05.webp",
-    "title": "What Is Subrogation? (1 of 2)",
+    "title": "What Is Subrogation?",
     "section": "Subrogation and Reduction",
     "text": [
      "Subrogation is the Legal Right of an Insurance Company (or Other Third-party Payer) to seek Reimbursement from the Settlement or Award you receive, for Benefits they already paid on your Behalf."
@@ -2234,7 +2234,7 @@ window.CS_DECKS = {
    {
     "n": 6,
     "img": "/decks/reductions-key/06.webp",
-    "title": "What Is Subrogation? (2 of 2)",
+    "title": "What Is Subrogation?",
     "section": "Subrogation and Reduction",
     "text": [
      "PIP Insurer pays $6,000 in Medical Bills.",
@@ -2248,7 +2248,7 @@ window.CS_DECKS = {
    {
     "n": 7,
     "img": "/decks/reductions-key/07.webp",
-    "title": "What Is a Reduction? (1 of 2)",
+    "title": "What Is a Reduction?",
     "section": "Subrogation and Reduction",
     "text": [
      "A Reduction is a Negotiated Decrease in the Amount the Insurer or Lienholder will accept as Repayment—often to ensure the Client receives a Fair Share of the Settlement.",
@@ -2262,7 +2262,7 @@ window.CS_DECKS = {
    {
     "n": 8,
     "img": "/decks/reductions-key/08.webp",
-    "title": "What Is a Reduction? (2 of 2)",
+    "title": "What Is a Reduction?",
     "section": "Subrogation and Reduction",
     "text": [
      "Final Amount paid to Lienholder: $3,000",
@@ -2381,7 +2381,7 @@ window.CS_DECKS = {
    {
     "n": 18,
     "img": "/decks/reductions-key/18.webp",
-    "title": "Medical Bill Reductions (1 of 3)",
+    "title": "Medical Bill Reductions",
     "section": "Medical Bill Reductions",
     "text": [
      "If a Client is under a Letter of Protection and has Hospital Liens, Health Insurance Liens, or Medical Payment Liens, the Law Firm will resolve these Debts using the Client's Settlement Amount."
@@ -2393,7 +2393,7 @@ window.CS_DECKS = {
    {
     "n": 19,
     "img": "/decks/reductions-key/19.webp",
-    "title": "Medical Bill Reductions (2 of 3)",
+    "title": "Medical Bill Reductions",
     "section": "Medical Bill Reductions",
     "text": [
      "The Goal is to negotiate Lower Bills, aiming to increase the Client's Net Settlement."
@@ -2405,7 +2405,7 @@ window.CS_DECKS = {
    {
     "n": 20,
     "img": "/decks/reductions-key/20.webp",
-    "title": "Medical Bill Reductions (3 of 3)",
+    "title": "Medical Bill Reductions",
     "section": "Medical Bill Reductions",
     "text": [
      "If the Client's Medical Bills are Lien-free, it remains wise for their Attorney to negotiate these Expenses to secure a Lower Amount and settle them from the Total Settlement."
@@ -2417,7 +2417,7 @@ window.CS_DECKS = {
    {
     "n": 21,
     "img": "/decks/reductions-key/21.webp",
-    "title": "Why Reductions Matter (1 of 2)",
+    "title": "Why Reductions Matter",
     "section": "Medical Bill Reductions",
     "text": [
      "The Last Thing he/she and his/her Attorney want is to still be getting Phone Calls from Debt Collectors for these Bills after the Case has been closed.",
@@ -2430,7 +2430,7 @@ window.CS_DECKS = {
    {
     "n": 22,
     "img": "/decks/reductions-key/22.webp",
-    "title": "Why Reductions Matter (2 of 2)",
+    "title": "Why Reductions Matter",
     "section": "Medical Bill Reductions",
     "text": [
      "It is up to you to negotiate with them in Order for your Client to maximize his Settlement. Sometimes their Bills would exceed the Settlement Amount, hence you would need to find a Way for the Client to receive something."
@@ -2442,7 +2442,7 @@ window.CS_DECKS = {
    {
     "n": 23,
     "img": "/decks/reductions-key/23.webp",
-    "title": "How to Request for a Reduction (1 of 3)",
+    "title": "How to Request for a Reduction",
     "section": "Medical Bill Reductions",
     "text": [
      "Identify the Final Bill / Lien. When dealing with Medical Bills, compare the Final Amount to the Standard Pricing for that Specific Treatment (May vary by State). This will help us determine your Maximum Offer for Reduction."
@@ -2454,7 +2454,7 @@ window.CS_DECKS = {
    {
     "n": 24,
     "img": "/decks/reductions-key/24.webp",
-    "title": "How to Request for a Reduction (2 of 3)",
+    "title": "How to Request for a Reduction",
     "section": "Medical Bill Reductions",
     "text": [
      "Send a Request for Reduction preferably via Email or Snail Mail."
@@ -2466,7 +2466,7 @@ window.CS_DECKS = {
    {
     "n": 25,
     "img": "/decks/reductions-key/25.webp",
-    "title": "How to Request for a Reduction (3 of 3)",
+    "title": "How to Request for a Reduction",
     "section": "Medical Bill Reductions",
     "text": [
      "Negotiate accordingly until Goal is met."
@@ -2478,7 +2478,7 @@ window.CS_DECKS = {
    {
     "n": 26,
     "img": "/decks/reductions-key/26.webp",
-    "title": "Why LOP Prices Are Higher (1 of 2)",
+    "title": "Why LOP Prices Are Higher",
     "section": "Medical Bill Reductions",
     "text": [
      "Delayed Payment Risk",
@@ -2491,7 +2491,7 @@ window.CS_DECKS = {
    {
     "n": 27,
     "img": "/decks/reductions-key/27.webp",
-    "title": "Why LOP Prices Are Higher (2 of 2)",
+    "title": "Why LOP Prices Are Higher",
     "section": "Medical Bill Reductions",
     "text": [
      "Attorney Negotiations expected",
@@ -2518,7 +2518,7 @@ window.CS_DECKS = {
    {
     "n": 29,
     "img": "/decks/reductions-key/29.webp",
-    "title": "Multi-State Treatment Price Comparison: Cash vs. LOP (1 of 4)",
+    "title": "Multi-State Treatment Price Comparison: Cash vs. LOP",
     "section": "Medical Bill Reductions",
     "text": [
      "Treatment | California (LA) | Florida (Miami) | Texas (Dallas) | New York (NYC) | Illinois (Chicago)",
@@ -2533,7 +2533,7 @@ window.CS_DECKS = {
    {
     "n": 30,
     "img": "/decks/reductions-key/30.webp",
-    "title": "Multi-State Treatment Price Comparison: Cash vs. LOP (2 of 4)",
+    "title": "Multi-State Treatment Price Comparison: Cash vs. LOP",
     "section": "Medical Bill Reductions",
     "text": [
      "Treatment | California (LA) | Florida (Miami) | Texas (Dallas) | New York (NYC) | Illinois (Chicago)",
@@ -2547,7 +2547,7 @@ window.CS_DECKS = {
    {
     "n": 31,
     "img": "/decks/reductions-key/31.webp",
-    "title": "Multi-State Treatment Price Comparison: Cash vs. LOP (3 of 4)",
+    "title": "Multi-State Treatment Price Comparison: Cash vs. LOP",
     "section": "Medical Bill Reductions",
     "text": [
      "Treatment | California (LA) | Florida (Miami) | Texas (Dallas) | New York (NYC) | Illinois (Chicago)",
@@ -2562,7 +2562,7 @@ window.CS_DECKS = {
    {
     "n": 32,
     "img": "/decks/reductions-key/32.webp",
-    "title": "Multi-State Treatment Price Comparison: Cash vs. LOP (4 of 4)",
+    "title": "Multi-State Treatment Price Comparison: Cash vs. LOP",
     "section": "Medical Bill Reductions",
     "text": [
      "Treatment | California (LA) | Florida (Miami) | Texas (Dallas) | New York (NYC) | Illinois (Chicago)",
