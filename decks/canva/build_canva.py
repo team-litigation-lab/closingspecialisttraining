@@ -26,6 +26,7 @@ Run:  python3 decks/canva/build_canva.py            (every deck)
       python3 decks/canva/build_canva.py reductions (one)
 """
 import html
+import re
 import json
 import sys
 from pathlib import Path
@@ -106,6 +107,16 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
 .why .node p{font-size:23px;line-height:1.25;font-weight:700;color:#23293A;}
 .why .join{flex:none;align-self:center;font-family:'League Spartan',Arial,sans-serif;font-weight:800;font-size:54px;color:#D2762B;}
 .why-k{margin-top:26px;font-size:20px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#E8955A;}
+/* the topic divider (the user's pattern): the panel, a bar across the top, the section name small over the topic big,
+   an orange bar beside them, and the topic's picture on the right when there is one */
+.topic .tbar{position:absolute;left:600px;top:150px;width:1000px;height:22px;background:#D2762B;}
+.topic .twrap{position:absolute;left:600px;top:290px;width:1060px;height:520px;display:flex;align-items:center;gap:60px;}
+.topic .tvbar{flex:none;width:12px;align-self:stretch;background:#D2762B;}
+.topic .ttext{flex:1;min-width:0;}
+.topic .kicker{font-size:28px;letter-spacing:.2em;}
+.topic .ttitle{font-family:'Montserrat',Arial,sans-serif;font-weight:600;font-size:104px;line-height:1.05;text-transform:uppercase;color:#fff;margin-top:14px;}
+.topic .timg{flex:none;max-width:420px;max-height:460px;background:#fff;padding:16px;}
+.topic .timg img{max-width:388px;max-height:428px;display:block;}
 /* steps as a flow: the numbered cards joined by a line */
 .cards.flow{position:relative;}
 .cards.flow .card{position:relative;}
@@ -207,6 +218,15 @@ PANELS = ["panel.jpg", "panel-scales.jpg", "panel-office.jpg"]
 def page(s, deck, logo, panel="panel.jpg"):
     kind = s.get("type", "content")
     attrs = f'data-document-role="page" data-label="{E(s["title"])}" data-speaker-notes="{E(s.get("notes", ""))}"'
+    if kind == "topic" or (kind == "section" and not re.search(r"thank you", s["title"], re.I)):
+        kick = s.get("kicker", "")
+        if re.match(r"(part|section|module|chapter|lesson|step)\s*(\d+|one|two|three|four|five|six|seven|eight|nine|ten)$", kick.strip(), re.I) or not kick.strip():   # no numbering on a divider
+            kick = deck.get("topic_kicker", re.sub(r"\s*(Training|Day\s*\d+)\b", "", deck["title"]).split(" ·")[0].strip())
+        s = dict(s, kicker=kick)
+        img = f'<div class="timg"><img src="{E(SITE + s["image"])}" alt="{E(s["title"])}"></div>' if s.get("image") else ""
+        return (f'<section class="topic" {attrs}><img class="panel" src="{BRAND}{panel}" alt="Legal Support Help">{DECO}<div class="tbar"></div>'
+                f'<div class="twrap"><div class="tvbar"></div><div class="ttext"><p class="kicker">{E(s.get("kicker", ""))}</p>'
+                f'<h2 class="ttitle">{E(s["title"])}</h2></div>{img}</div></section>')
     if kind in ("cover", "section"):
         lead = f'<p class="lead">{E(s["lead"])}</p>' if s.get("lead") else ""
         return (f'<section class="{kind}" {attrs}><img class="bg" src="{BRAND}cover.jpg" alt="">'
@@ -227,7 +247,23 @@ def build(path):
     logo = deck.get("logo", "https://closingspecialisttraining.legalsupporthelp.workers.dev/js/lsh-logo-dark.png")
     SHOWN.clear()
     pages, sec, last = [], 0, None
+    slides, last_k, prev, seen = [], None, None, set()
+    # a deck that has its own section pages keeps them as its dividers; one without gets a divider per new topic
+    own = any(x.get("type") == "section" and not re.search(r"thank you", x["title"], re.I) for x in deck["slides"])
     for s in deck["slides"]:
+        k = (s.get("kicker") or "").split(" ·")[0]
+        if not own and s.get("type", "content") == "content" and k and k != last_k and k not in seen and (prev or {}).get("type", "content") == "content" \
+                and not re.search(r"^day \d|table of contents|course outline", k + " " + s["title"], re.I):
+            # a divider for each new topic (the user's pattern), unless one is already there
+            slides.append({"type": "topic", "kicker": deck.get("topic_kicker", re.sub(r"\s*(Training|Day\s*\d+)\b", "", deck["title"]).split(" ·")[0].strip()),
+                           "title": k, "notes": f"Next topic: {k}.", "src": s.get("src")})
+        seen.add(k)
+        if s.get("type") in ("section", "topic"):
+            last_k = (s.get("title") or "").split(" ·")[0]
+        else:
+            last_k = k or last_k
+        slides.append(s); prev = s
+    for s in slides:
         k = s.get("kicker") or ""
         if s.get("type") == "section" or (k and k.split(" ·")[0] != last):
             sec += 1
@@ -235,12 +271,13 @@ def build(path):
         t = topic_of(s["title"]) or topic_of(s.get("kicker")) or topic_of(s.get("lead"), " ".join(s.get("bullets") or [])) or topic_of(deck["title"])
         pic = f"topic-{t}.jpg" if t and (SRC / "brand" / f"topic-{t}.jpg").exists() else PANELS[sec % len(PANELS)]
         pages.append(page(s, deck, logo, pic))
+    count = len(pages)
     pages = "\n".join(pages)
     doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{E(deck["title"])}</title>'
            f"<style>{CSS}</style></head><body>\n{pages}\n</body></html>\n")
     OUT.mkdir(exist_ok=True)
     (OUT / f'{deck["id"]}.html').write_text(doc, encoding="utf-8")
-    print(f'built canva/{deck["id"]}.html: {len(deck["slides"])} slides')
+    print(f'built canva/{deck["id"]}.html: {count} slides')
 
 
 if __name__ == "__main__":

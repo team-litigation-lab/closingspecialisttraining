@@ -15,7 +15,7 @@
   },
   {
    "kicker": "Overview",
-   "title": "Table of Contents (1 of 2)",
+   "title": "Table of Contents",
    "notes": "Here is our roadmap for today. We start with an overview of the case workflow, then the fundamentals of subrogation, then HIPAA and the letter of representation, and finally how we initiate subrogation on a file. Each part builds on the one before it. By the end you should be able to explain to a colleague why health insurance payments become a lien that must be resolved before a client is paid.",
    "type": "content",
    "src": [
@@ -29,7 +29,7 @@
   },
   {
    "kicker": "Overview",
-   "title": "Table of Contents (2 of 2)",
+   "title": "Table of Contents",
    "notes": "Here is our roadmap for today. We start with an overview of the case workflow, then the fundamentals of subrogation, then HIPAA and the letter of representation, and finally how we initiate subrogation on a file. Each part builds on the one before it. By the end you should be able to explain to a colleague why health insurance payments become a lien that must be resolved before a client is paid.",
    "type": "content",
    "src": [
@@ -43,7 +43,7 @@
   },
   {
    "kicker": "Overview",
-   "title": "Jargons (1 of 2)",
+   "title": "Jargons",
    "cols": 2,
    "notes": "Before we go further, let's agree on the shorthand you will see in case notes and emails. HI is health insurance, subro is subrogation, LOR is the letter of representation, and HIPAA is the federal privacy law. PHI is protected health information, PIP is personal injury protection, and CMS runs Medicare and Medicaid. Keep this list handy during your first weeks. If you see an abbreviation you don't recognize on a file, ask rather than guess.",
    "type": "content",
@@ -62,7 +62,7 @@
   },
   {
    "kicker": "Overview",
-   "title": "Jargons (2 of 2)",
+   "title": "Jargons",
    "cols": 2,
    "notes": "Before we go further, let's agree on the shorthand you will see in case notes and emails. HI is health insurance, subro is subrogation, LOR is the letter of representation, and HIPAA is the federal privacy law. PHI is protected health information, PIP is personal injury protection, and CMS runs Medicare and Medicaid. Keep this list handy during your first weeks. If you see an abbreviation you don't recognize on a file, ask rather than guess.",
    "type": "content",
@@ -93,7 +93,7 @@
   },
   {
    "kicker": "Introduction",
-   "title": "Health Insurance Subrogation (1 of 3)",
+   "title": "Health Insurance Subrogation",
    "lead": "The Procedure by which a Health Insurance Company requests Reimbursement from a Third Party (or their Insurance) for Medical Expenses incurred on Behalf of their insured, when another Party is legally accountable for the Injury or Illness.",
    "notes": "We start with the definition, because everything else builds on it. Subrogation is the health insurer asking to be paid back by the responsible party, or that party's insurance, for medical bills it paid for our client. The key words are legally accountable: someone else caused the injury, so the plan wants its money back out of the recovery. For a Closing Specialist, every health insurance payment on an injury case is a potential lien to resolve before the client is paid.",
    "type": "content",
@@ -104,7 +104,7 @@
   },
   {
    "kicker": "Introduction",
-   "title": "Health Insurance Subrogation (2 of 3)",
+   "title": "Health Insurance Subrogation",
    "lead": "If the Health Insurer covers Medical Costs resulting from an Accident or Incident caused by someone else, they have the Right to recover those Costs from the at-fault Party.",
    "notes": "This slide states the basis of the right. When a health insurer pays for treatment caused by someone else, it has a right to recover those costs from the at-fault party. In practice, that right usually reaches us as a claim against the settlement. A common mistake is assuming that because the client paid premiums, the plan has no claim. The premiums bought coverage, not a free pass on reimbursement. So where does the plan expect to be repaid from? The injury recovery.",
    "type": "content",
@@ -115,7 +115,7 @@
   },
   {
    "kicker": "Introduction",
-   "title": "Health Insurance Subrogation (3 of 3)",
+   "title": "Health Insurance Subrogation",
    "lead": "Remember: What Health Insurance pays is usually a Discounted Amount compared to what your Client would have had to pay for the Hospital and Medical Bills had the Client not had Health Insurance.",
    "notes": "Keep this in perspective. What the health plan pays is usually a discounted, contracted amount, not the full amount the hospital billed. So the amount the plan asks back is often much smaller than the gross bills on the file. That is good news for the client, and it is why we want bills run through health insurance. When you explain this to a client, frame it as a benefit: having coverage usually shrinks what has to be paid back.",
    "type": "content",
@@ -126,7 +126,7 @@
   },
   {
    "kicker": "Overview / Workflows",
-   "title": "Case Work Flow (1 of 2)",
+   "title": "Case Work Flow",
    "numbered": true,
    "cols": 2,
    "notes": "This is the life of a case at a glance. It starts at intake, then the letter of representation goes out and the third-party or first-party claim is opened. The client treats, and the health insurance subrogation claim is set up. Property damage is handled, liability is finalized, records and bills are gathered, and finally any lien is addressed. Notice that setting up the health insurance subrogation claim happens early, not at the end of the case.",
@@ -145,7 +145,7 @@
   },
   {
    "kicker": "Overview / Workflows",
-   "title": "Case Work Flow (2 of 2)",
+   "title": "Case Work Flow",
    "numbered": true,
    "cols": 2,
    "notes": "This is the life of a case at a glance. It starts at intake, then the letter of representation goes out and the third-party or first-party claim is opened. The client treats, and the health insurance subrogation claim is set up. Property damage is handled, liability is finalized, records and bills are gathered, and finally any lien is addressed. Notice that setting up the health insurance subrogation claim happens early, not at the end of the case.",
@@ -164,7 +164,7 @@
   },
   {
    "kicker": "Fundamentals",
-   "title": "Identification of Subrogation Opportunity (1 of 2)",
+   "title": "Identification of Subrogation Opportunity",
    "notes": "How do we spot a subrogation opportunity? Look at four things on every file: whether EMS or an ambulance was involved, which hospital the client went to, what treatments and procedures were done, and what health insurance the client has. Each one tells you where bills were generated and who may have paid them. An ambulance ride and an emergency room visit almost always produce bills that a health plan may pay and later claim back.",
    "type": "content",
    "src": [
@@ -178,7 +178,7 @@
   },
   {
    "kicker": "Fundamentals",
-   "title": "Identification of Subrogation Opportunity (2 of 2)",
+   "title": "Identification of Subrogation Opportunity",
    "notes": "How do we spot a subrogation opportunity? Look at four things on every file: whether EMS or an ambulance was involved, which hospital the client went to, what treatments and procedures were done, and what health insurance the client has. Each one tells you where bills were generated and who may have paid them. An ambulance ride and an emergency room visit almost always produce bills that a health plan may pay and later claim back.",
    "type": "content",
    "src": [
@@ -203,7 +203,7 @@
   },
   {
    "kicker": "Fundamentals",
-   "title": "Initiating Subrogation (1 of 7)",
+   "title": "Initiating Subrogation",
    "notes": "This example shows why one visit can mean several bills. A client who took an ambulance and saw an emergency room physician who ordered X-rays would typically get four separate bills: ambulance, hospital, emergency room physician, and radiology. Each comes from a different provider, and each may be billed to health insurance separately. When you track bills on a file, don't stop at the hospital. Ask who else was involved in that visit.",
    "type": "content",
    "src": [
@@ -218,7 +218,7 @@
   },
   {
    "kicker": "Fundamentals",
-   "title": "Initiating Subrogation (2 of 7)",
+   "title": "Initiating Subrogation",
    "notes": "This example shows why one visit can mean several bills. A client who took an ambulance and saw an emergency room physician who ordered X-rays would typically get four separate bills: ambulance, hospital, emergency room physician, and radiology. Each comes from a different provider, and each may be billed to health insurance separately. When you track bills on a file, don't stop at the hospital. Ask who else was involved in that visit.",
    "type": "content",
    "src": [
@@ -232,7 +232,7 @@
   },
   {
    "kicker": "Fundamentals",
-   "title": "Initiating Subrogation (3 of 7)",
+   "title": "Initiating Subrogation",
    "lead": "Initiate Subrogation only when the Client was seen at a Hospital / Related Facilities and has utilized Health Insurance.",
    "notes": "This is the trigger for opening subrogation. We initiate it only when two things are true: the client was seen at a hospital or related facility, and the client has used their health insurance. If there was no hospital visit, or health insurance was not used, there is generally nothing for the plan to claim back. Before you open a claim, check both conditions on the file and note what you found.",
    "type": "content",
@@ -243,7 +243,7 @@
   },
   {
    "kicker": "Fundamentals",
-   "title": "Initiating Subrogation (4 of 7)",
+   "title": "Initiating Subrogation",
    "bullets": [
     "From DOL, Medical Providers often give a Limited Time (typically 30-90 Days) to submit a Claim to the Health Insurance.",
     "Some Providers allow more than 90 Days to submit a Claim depending on the Type of Health Plan the Client has."
@@ -257,7 +257,7 @@
   },
   {
    "kicker": "Fundamentals",
-   "title": "Initiating Subrogation (5 of 7)",
+   "title": "Initiating Subrogation",
    "lead": "If your Client doesn't have Health Insurance, check with them if he/she can apply for Emergency Medicaid otherwise check with the CM if Bill can be placed under Attorney Liens where Reduction can be possibly requested at the Time of Settlement.",
    "notes": "What if the client has no health insurance? First, check with the client whether they can apply for emergency Medicaid. If that is not possible, check with the case manager whether the bill can be placed under attorney liens. In that case, a reduction may be requested at the time of settlement. Either way, don't leave an uninsured hospital bill unaddressed on the file; decide on a path early and document it.",
    "type": "content",
@@ -268,7 +268,7 @@
   },
   {
    "kicker": "Fundamentals",
-   "title": "Initiating Subrogation (6 of 7)",
+   "title": "Initiating Subrogation",
    "lead": "Reminder : It’s important to submit Medical Bills as soon as possible to the Health Insurance to prevent Timely Filing Denial.",
    "notes": "A short reminder that ties back to the filing window. Medical bills should go to the health insurance as soon as possible. If they are submitted late, the plan can deny them for timely filing, and the client may be left with the full balance. So when you learn about a new provider or a new bill, make sure the provider has the health insurance details right away rather than waiting.",
    "type": "content",
@@ -279,7 +279,7 @@
   },
   {
    "kicker": "Fundamentals",
-   "title": "Initiating Subrogation (7 of 7)",
+   "title": "Initiating Subrogation",
    "lead": "The Key Objective is to ensure that all Hospital Bills are submitted to the Health Insurance as opposed to having the Client bear the Entire Medical Expenses.",
    "notes": "Here is the key objective of this phase. We want every hospital bill submitted to health insurance, rather than leaving the client to carry the full medical expense. That ties back to the discounted rate we discussed. If a hospital sends the client a full balance statement, that may be a sign the bill never went to insurance. Follow up, give the provider the insurance details, and confirm it was submitted.",
    "type": "content",
@@ -290,7 +290,7 @@
   },
   {
    "kicker": "Fundamentals",
-   "title": "Minimizing Risks (1 of 4)",
+   "title": "Minimizing Risks",
    "lead": "Clients may receive Medical Bills directly if the Hospital or related Medical Providers are unaware of which Health Insurance to Bill.",
    "notes": "Now we turn to minimizing risks for the client. One common risk is clients receiving medical bills directly. This usually happens because the hospital or a related provider doesn't know which health insurance to bill. When a client calls worried about a bill in the mail, this is one of the first things to check: does the provider actually have the client's health insurance information on file?",
    "type": "content",
@@ -301,7 +301,7 @@
   },
   {
    "kicker": "Fundamentals",
-   "title": "Minimizing Risks (2 of 4)",
+   "title": "Minimizing Risks",
    "lead": "It’s important to inform your Clients that:",
    "bullets": [
     "You do not have Relationships with all Medical Providers.",
@@ -316,7 +316,7 @@
   },
   {
    "kicker": "Fundamentals",
-   "title": "Minimizing Risks (3 of 4)",
+   "title": "Minimizing Risks",
    "lead": "Prompt Clients to share their Health Insurance Information with Medical Providers without Delay to prevent Complications and ensure Timely Processing of their Bills.",
    "notes": "This is the practical step that prevents many problems. Prompt clients to share their health insurance information with their medical providers without delay. When providers have the insurance details, bills get processed on time and complications are avoided. A simple reminder during your early calls with the client can save weeks of follow-up later. Note in the file that you gave the reminder.",
    "type": "content",
@@ -327,7 +327,7 @@
   },
   {
    "kicker": "Fundamentals",
-   "title": "Minimizing Risks (4 of 4)",
+   "title": "Minimizing Risks",
    "lead": "There are Instances in which our Clients may not need to pay anything to the Hospital because their Medical Payments Coverage or Personal Injury Protection from their Auto Insurance Provider covered the Expenses.",
    "notes": "Health insurance is not the only source of payment. In some cases the client may not need to pay anything to the hospital, because their Medical Payments coverage or Personal Injury Protection from their own auto insurance covered the expenses. So when you review a hospital balance, check whether MedPay or PIP already paid it before assuming the client owes money or that health insurance was billed.",
    "type": "content",
@@ -338,7 +338,7 @@
   },
   {
    "kicker": "Fundamentals",
-   "title": "Tips We can provide the Clients to prevent Bad Credit from Medical Bills (1 of 4)",
+   "title": "Tips We can provide the Clients to prevent Bad Credit from Medical Bills",
    "bullets": [
     "Pay the Bill: Paying the Bill promptly helps prevent it from going to Collections.",
     "Enter into a Payment Plan: This prevents the Bill from being sent to Collections, and they may be able to negotiate a Lower Settlement later."
@@ -352,7 +352,7 @@
   },
   {
    "kicker": "Fundamentals",
-   "title": "Tips We can provide the Clients to prevent Bad Credit from Medical Bills (2 of 4)",
+   "title": "Tips We can provide the Clients to prevent Bad Credit from Medical Bills",
    "notes": "Another tip is checking Medicaid eligibility. If the client has no health insurance, they can apply for Medicaid. For Nevada clients, that is through Access Nevada; for Washington clients, through the WA Health Plan Finder. Other locations may have their own resources. If the client turns out to be eligible for Medicaid or Medicare, they can have the provider submit the bill to that program instead of paying it themselves.",
    "type": "content",
    "src": [
@@ -367,7 +367,7 @@
   },
   {
    "kicker": "Fundamentals",
-   "title": "Tips We can provide the Clients to prevent Bad Credit from Medical Bills (3 of 4)",
+   "title": "Tips We can provide the Clients to prevent Bad Credit from Medical Bills",
    "notes": "Another tip is checking Medicaid eligibility. If the client has no health insurance, they can apply for Medicaid. For Nevada clients, that is through Access Nevada; for Washington clients, through the WA Health Plan Finder. Other locations may have their own resources. If the client turns out to be eligible for Medicaid or Medicare, they can have the provider submit the bill to that program instead of paying it themselves.",
    "type": "content",
    "src": [
@@ -381,7 +381,7 @@
   },
   {
    "kicker": "Fundamentals",
-   "title": "Tips We can provide the Clients to prevent Bad Credit from Medical Bills (4 of 4)",
+   "title": "Tips We can provide the Clients to prevent Bad Credit from Medical Bills",
    "bullets": [
     "Negotiate Settlement: They can try to reduce the Bill by negotiating directly with the Medical Provider.",
     "Settlement Proceeds: Wait until the Case concludes to pay the Bill using the Settlement Proceeds to improve their Credit."
@@ -406,7 +406,7 @@
   },
   {
    "kicker": "Case Work Flow",
-   "title": "Critical Details to Consider (1 of 5)",
+   "title": "Critical Details to Consider",
    "lead": "LOR should be sent along with a Signed HIPAA Form to the Subrogation Department.",
    "notes": "Now some critical details in the workflow. When you notify the plan, the LOR should go to the subrogation department together with a signed HIPAA form. The LOR tells them we represent the client, and the HIPAA form allows them to share the client's health information with us. A common mistake is sending the LOR alone and then waiting weeks, only to find the request was not processed.",
    "type": "content",
@@ -417,7 +417,7 @@
   },
   {
    "kicker": "Case Work Flow",
-   "title": "Critical Details to Consider (2 of 5)",
+   "title": "Critical Details to Consider",
    "lead": "Ensure that the Subrogation Department has received your Letter of Representation.",
    "notes": "Sending is not the same as receiving. Make sure the subrogation department actually received your letter of representation. Call or check, confirm they have it, and note who confirmed and when. Letters get misrouted and faxes fail. If you don't confirm, you may find out months later that no file was opened, and then you are scrambling at settlement. Make confirmation a routine step.",
    "type": "content",
@@ -428,7 +428,7 @@
   },
   {
    "kicker": "Case Work Flow",
-   "title": "Critical Details to Consider (3 of 5)",
+   "title": "Critical Details to Consider",
    "lead": "Medical Provider Bills may take up to 30 Days to be paid by Health Insurance and reflect on the Subrogation Lien.",
    "notes": "Be patient with the timing. Medical provider bills may take up to thirty days to be paid by the health insurance and then show up on the subrogation lien. So if you request a lien shortly after treatment and a bill is missing, it may simply not have been processed yet. Plan your follow-ups with this delay in mind, especially before you treat any lien amount as final.",
    "type": "content",
@@ -439,7 +439,7 @@
   },
   {
    "kicker": "Case Work Flow",
-   "title": "Critical Details to Consider (4 of 5)",
+   "title": "Critical Details to Consider",
    "lead": "Provide the Subrogation Analyst with Information regarding your Client's Injuries, Treatment, and Facilities to assist in identifying Relevant Medical Care for Health Insurance and Subrogation Lien Processing.",
    "notes": "Help the subrogation analyst help you. Give them information about the client's injuries, treatment, and the facilities involved. That lets them identify which medical care relates to the accident when they process the subrogation lien. The better the information you give, the more accurate the lien is likely to be, and the less time you will spend later disputing charges that are not accident-related.",
    "type": "content",
@@ -450,7 +450,7 @@
   },
   {
    "kicker": "Case Work Flow",
-   "title": "Critical Details to Consider (5 of 5)",
+   "title": "Critical Details to Consider",
    "lead": "Refrain from sharing the Defendant's Auto Insurance Details to prevent the Insurance Company from notifying the Defendant about Health Insurance, potentially leading to a Lien on the File. Decide whether to release the Information if Health Insurance Subrogation requires the Auto Insurance Details.",
    "notes": "This is a critical detail. Refrain from sharing the defendant's auto insurance details with the health insurer. If you do, the plan may notify the defendant's carrier about the health insurance, which can lead to a lien on the file. If the subrogation department says it needs the auto insurance details, that becomes a decision to make deliberately, not something you volunteer. When unsure, escalate to your supervisor or attorney.",
    "type": "content",
@@ -461,7 +461,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "Letter of Representation (1 of 2)",
+   "title": "Letter of Representation",
    "image": "/decks/canva/img/hs1/p31.png",
    "notes": "This is a sample letter of representation sent to a provider. Look at the parts: the date and how it was sent, the provider's billing and records department, the RE block with the client's details and date of loss, and the body stating that the office represents the patient. It then lists what is requested, such as medical records and an itemized statement, and closes with the attorney's signature.",
    "type": "content",
@@ -472,7 +472,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "Letter of Representation (2 of 2)",
+   "title": "Letter of Representation",
    "lead": "A Letter of Representation (LOR) is a Formal Document from a Lawyer or Law Firm indicating their Representation of a Client in Legal Matters. It is essential in Health Insurance Subrogation as it establishes the Attorney-client Relationship and directs all Communications to the Attorney.",
    "notes": "Let's define the letter of representation. An LOR is a formal document from the lawyer or law firm stating that we represent the client. In health subrogation it does two jobs: it establishes the attorney-client relationship, and it directs all communications to the attorney. That matters because we want lien notices, ledgers and final amounts coming to us, so nothing is missed. Who should the plan contact once our LOR is on file? Us.",
    "type": "content",
@@ -483,7 +483,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "Medical Representation Letter (1 of 2)",
+   "title": "Medical Representation Letter",
    "image": "/decks/canva/img/hs1/p33.png",
    "notes": "Here is a sample medical representation letter sent to a provider by fax. It advises that the firm represents the client, asks the provider to place the firm's name on the chart, and asks for the exact amount of medical bills and any balance owing. It also requests a copy of the records, notes that a HIPAA authorization is enclosed, and asks to be told if copying costs exceed a set amount.",
    "type": "content",
@@ -494,7 +494,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "Medical Representation Letter (2 of 2)",
+   "title": "Medical Representation Letter",
    "lead": "A Medical Representation Letter is typically used to authorize an Individual or Entity (like a Law Firm) to represent a Client in Matters concerning their Medical Treatment, Billing, or Claims. Here’s a Template that could be adapted for such a Purpose.",
    "notes": "So what is a medical representation letter for? It authorizes an individual or entity, like our law firm, to represent a client in matters about their medical treatment, billing, or claims. The sample we just saw is a template that can be adapted for that purpose. When you use a template, always check that the client's name, dates and provider details are correct for your file before it goes out.",
    "type": "content",
@@ -505,7 +505,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "HIPAA (1 of 2)",
+   "title": "HIPAA",
    "image": "/decks/canva/img/hs1/p35.png",
    "notes": "This is a sample HIPAA authorization form. Notice the sections: who is authorized to disclose and to whom, what information will be disclosed, what will not be disclosed, the purpose, how long the authorization is valid, and the patient's acknowledgement and signature. This signed form is what goes with the LOR to the subrogation department, so check that it is signed and dated before you send it.",
    "type": "content",
@@ -516,7 +516,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "HIPAA (2 of 2)",
+   "title": "HIPAA",
    "lead": "It is critical that everyone is equipped with Knowledge of HIPAA Regulations as they relate to Health Insurance Subrogation, ensuring the Secure Handling of Protected Health Information (PHI) while complying with Privacy Rules throughout the Subrogation Process.",
    "notes": "Now to HIPAA itself. Everyone on the team needs to understand HIPAA as it relates to health insurance subrogation. We handle protected health information every day: records, bills, lien ledgers. We must handle it securely and follow the privacy rules throughout the subrogation process. Think about where PHI sits in your daily work, in emails, attachments and printouts, and how you keep it secure.",
    "type": "content",
@@ -527,7 +527,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "HIPAA Compliance and Accountability (1 of 12)",
+   "title": "HIPAA Compliance and Accountability",
    "lead": "HIPAA Accountability involves the Responsibility to comply with the Health Insurance Portability and Accountability Act (HIPAA) to safeguard Patients' Protected Health Information (PHI). It requires handling Health Information lawfully and securely. Violations can lead to Significant Legal Penalties and Fines.",
    "notes": "HIPAA accountability means taking responsibility for complying with the law to safeguard patients' protected health information. In practice, that means handling health information lawfully and securely every time. This is not just a policy point: violations can lead to significant legal penalties and fines. Treat every record and ledger on a file as something that must be protected.",
    "type": "content",
@@ -538,7 +538,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "HIPAA Compliance and Accountability (2 of 12)",
+   "title": "HIPAA Compliance and Accountability",
    "lead": "Covered Entities and Business Associates must ensure that PHI is only used or disclosed for Permissible Purposes, such as for Treatment, Payment, Healthcare Operations, or when the Individual authorizes it.",
    "notes": "Covered entities and business associates may only use or disclose PHI for permissible purposes. Those include treatment, payment, healthcare operations, or when the individual authorizes it. That last one is why the signed HIPAA form matters so much to us: it is the client's authorization that lets the plan and providers share information with the firm.",
    "type": "content",
@@ -549,7 +549,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "HIPAA Compliance and Accountability (3 of 12)",
+   "title": "HIPAA Compliance and Accountability",
    "lead": "Patients have the Right to access their Health Information, request Corrections, and obtain Disclosures of how their PHI has been used. Covered Entities must establish Procedures to ensure these Rights are respected.",
    "notes": "Patients have rights under HIPAA. They can access their health information, request corrections, and find out how their PHI has been used. Covered entities must have procedures to make sure those rights are respected. This is useful to remember when a client asks why they can request their own records, or when a record looks wrong and needs correcting.",
    "type": "content",
@@ -560,7 +560,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "HIPAA Compliance and Accountability (4 of 12)",
+   "title": "HIPAA Compliance and Accountability",
    "lead": "In the Event of a Breach involving Unsecured PHI, Covered Entities and Business Associates must notify Affected Individuals, the Department of Health and Human Services (HHS), and sometimes the Media, depending on the Breach's Size.",
    "notes": "What happens if PHI is exposed? In a breach involving unsecured PHI, covered entities and business associates must notify the affected individuals, the Department of Health and Human Services, and sometimes the media, depending on how large the breach is. A misdirected email with records attached is the kind of thing that can start this process, so double-check recipients before sending.",
    "type": "content",
@@ -571,7 +571,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "HIPAA Compliance and Accountability (5 of 12)",
+   "title": "HIPAA Compliance and Accountability",
    "notes": "Here are the stakes. HIPAA penalties come in two kinds. Civil penalties run from one hundred to fifty thousand dollars per violation, up to one point five million dollars a year for identical violations. Criminal penalties apply to severe violations, ranging from fifty thousand dollars and one year in prison up to two hundred fifty thousand dollars and ten years where there is personal gain or malicious intent.",
    "type": "content",
    "src": [
@@ -585,7 +585,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "HIPAA Compliance and Accountability (6 of 12)",
+   "title": "HIPAA Compliance and Accountability",
    "notes": "Here are the stakes. HIPAA penalties come in two kinds. Civil penalties run from one hundred to fifty thousand dollars per violation, up to one point five million dollars a year for identical violations. Criminal penalties apply to severe violations, ranging from fifty thousand dollars and one year in prison up to two hundred fifty thousand dollars and ten years where there is personal gain or malicious intent.",
    "type": "content",
    "src": [
@@ -598,7 +598,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "HIPAA Compliance and Accountability (7 of 12)",
+   "title": "HIPAA Compliance and Accountability",
    "lead": "Compliance ensures the Protection of Individuals' Medical Records and Other Personal Health Information (PHI). Failure to comply with HIPAA Regulations can result in Significant Fines and Penalties.",
    "notes": "Compliance is about protecting people's medical records and other health information. When we comply, the client's information stays protected. When we don't, the result can be significant fines and penalties. Keep this in mind as we go through the specific HIPAA rules on the next few slides: privacy, security, breach notification and enforcement.",
    "type": "content",
@@ -609,7 +609,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "HIPAA Compliance and Accountability (8 of 12)",
+   "title": "HIPAA Compliance and Accountability",
    "lead": "The Privacy Rule sets Standards for the Protection of Individuals' Medical Records and Other PHI. It applies to Healthcare Providers, Health Plans, and Clearinghouses (Covered Entities), as well as their Business Associates who handle PHI.",
    "notes": "The first rule is the Privacy Rule. It sets the standards for protecting medical records and other PHI. It applies to healthcare providers, health plans and clearinghouses, which are called covered entities, and also to their business associates who handle PHI. The health plans and providers we deal with on every file are covered entities under this rule.",
    "type": "content",
@@ -620,7 +620,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "HIPAA Compliance and Accountability (9 of 12)",
+   "title": "HIPAA Compliance and Accountability",
    "lead": "The Security Rule outlines Standards for safeguarding Electronic PHI (EPHI) to ensure its Confidentiality, Integrity, and Availability.",
    "notes": "The Security Rule covers electronic PHI, called ePHI. It sets standards for safeguarding it so it stays confidential, accurate, and available when needed. Most of what we handle is electronic: portal downloads, emailed ledgers, scanned records. So this rule touches our daily work, from how we store files to how we send them.",
    "type": "content",
@@ -631,7 +631,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "HIPAA Compliance and Accountability (10 of 12)",
+   "title": "HIPAA Compliance and Accountability",
    "lead": "The Breach Notification Rule requires Covered Entities and Business Associates to notify Individuals, the U.S. Department of Health and Human Services (HHS), and sometimes the Media in the Event of a Breach of Unsecured PHI.",
    "notes": "The Breach Notification Rule is the one we touched on earlier. If unsecured PHI is breached, covered entities and business associates must notify the individuals affected, the U.S. Department of Health and Human Services, and sometimes the media. If you ever think PHI was sent to the wrong place, raise it with your supervisor straight away rather than waiting.",
    "type": "content",
@@ -642,7 +642,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "HIPAA Compliance and Accountability (11 of 12)",
+   "title": "HIPAA Compliance and Accountability",
    "lead": "The Enforcement Rule governs how HIPAA Violations are investigated and penalized by the HHS Office for Civil Rights (OCR).",
    "notes": "The Enforcement Rule covers what happens after a violation. It governs how HIPAA violations are investigated and penalized by the HHS Office for Civil Rights, known as OCR. This is the rule behind the civil and criminal penalties we saw a few slides ago. Put simply, HIPAA has an enforcer, and violations are investigated.",
    "type": "content",
@@ -653,7 +653,7 @@
   },
   {
    "kicker": "HIPAA and LORs",
-   "title": "HIPAA Compliance and Accountability (12 of 12)",
+   "title": "HIPAA Compliance and Accountability",
    "lead": "HIPAA Compliance ensures that Patients' Protected Health Information (PHI), including Medical Records, Billing Details, and Other Identifiable Information, is kept confidential. Without these Safeguards, Patients’ Sensitive Data could be exposed to Unauthorized Individuals, leading to Violations of Privacy Rights.",
    "notes": "To wrap up HIPAA: compliance keeps patients' protected health information confidential. That includes medical records, billing details, and other identifying information, exactly the documents we handle on every settled case. Without these safeguards, sensitive data could reach unauthorized people and violate the client's privacy rights. Treat every file as if the client were watching how you handle it.",
    "type": "content",

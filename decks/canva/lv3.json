@@ -16,7 +16,7 @@
   },
   {
    "kicker": "Day 3",
-   "title": "Course Outline (1 of 2)",
+   "title": "Course Outline",
    "numbered": true,
    "notes": "Here is our roadmap for today. First, the entities involved, meaning everyone who can place a lien on a client's claim. Second, duplicate liens, where more than one party claims the same bill. Third, ChartSwap, the platform we use to request and download records, bills and lien documents. Finally, a summary and key takeaways that pull the whole lien balance verification training together. As we go, think about which of these you have already seen on a file.",
    "type": "content",
@@ -31,7 +31,7 @@
   },
   {
    "kicker": "Day 3",
-   "title": "Course Outline (2 of 2)",
+   "title": "Course Outline",
    "numbered": true,
    "notes": "Here is our roadmap for today. First, the entities involved, meaning everyone who can place a lien on a client's claim. Second, duplicate liens, where more than one party claims the same bill. Third, ChartSwap, the platform we use to request and download records, bills and lien documents. Finally, a summary and key takeaways that pull the whole lien balance verification training together. As we go, think about which of these you have already seen on a file.",
    "type": "content",
@@ -381,7 +381,7 @@
   },
   {
    "kicker": "Chartswap · Process Flow",
-   "title": "Start a New Request (Steps) (1 of 2)",
+   "title": "Start a New Request (Steps)",
    "numbered": true,
    "notes": "Here are the steps from that screen. Start a new request by selecting the option to create a request for medical records or bills. Enter the patient information, including full name, date of birth and any other identifying details. Then specify the records needed, meaning the types of records or bills and the date range if it applies. Accurate patient details keep the provider from returning the wrong records.",
    "type": "content",
@@ -396,7 +396,7 @@
   },
   {
    "kicker": "Chartswap · Process Flow",
-   "title": "Start a New Request (Steps) (2 of 2)",
+   "title": "Start a New Request (Steps)",
    "numbered": true,
    "notes": "Here are the steps from that screen. Start a new request by selecting the option to create a request for medical records or bills. Enter the patient information, including full name, date of birth and any other identifying details. Then specify the records needed, meaning the types of records or bills and the date range if it applies. Accurate patient details keep the provider from returning the wrong records.",
    "type": "content",
@@ -572,7 +572,7 @@
   },
   {
    "kicker": "Summary",
-   "title": "Key Take Aways (1 of 3)",
+   "title": "Key Take Aways",
    "lead": "Accuracy is Key: Keeping Accurate Records and verifying Liens ensures that Settlements are processed smoothly, reducing the Risk of Disputes or Overpayments.",
    "notes": "First takeaway: accuracy is key. Accurate records and verified liens let settlements be processed smoothly and reduce the risk of disputes or overpayment. Every step we covered serves that goal. If you are ever unsure whether a number is current and confirmed in writing, treat it as unverified. Ask the group: what is one accuracy check you will add to your own routine this week?",
    "type": "content",
@@ -583,7 +583,7 @@
   },
   {
    "kicker": "Summary",
-   "title": "Key Take Aways (2 of 3)",
+   "title": "Key Take Aways",
    "lead": "Communication Matters: Regular and Clear Communication with Lienholders, Healthcare Providers, and Third-party Handlers is essential to the Lien Verification Process.",
    "notes": "Second takeaway: communication matters. Regular and clear communication with lienholders, healthcare providers and third-party handlers keeps the verification process moving. That means clear requests, timely follow-ups and written confirmation of phone calls. A polite follow-up with the exact account details often gets a faster response than a vague second request. Ask trainees: which of these three groups do you contact most often?",
    "type": "content",
@@ -594,7 +594,7 @@
   },
   {
    "kicker": "Summary",
-   "title": "Key Take Aways (3 of 3)",
+   "title": "Key Take Aways",
    "lead": "Preparedness: Having a Separate Tracker and Documentation for each Case ensures that you are always ready to resolve Discrepancies if something goes wrong during the Process.",
    "notes": "Final takeaway: preparedness. Keep a separate tracker and documentation for each case so you are always ready to resolve a discrepancy if something goes wrong. When a lienholder disputes a balance at closing, the person with the saved documents, the written confirmation and the tracker resolves it quickly. To wrap up, take questions before we move on.",
    "type": "content",

@@ -16,7 +16,7 @@
   },
   {
    "kicker": "Day 2",
-   "title": "Table of Contents (1 of 2)",
+   "title": "Table of Contents",
    "notes": "Here is our road map for today. We start with health plan providers, meaning the doctors and hospitals who treat our clients. Then we cover health insurances and the different types of coverage. Next we look at in-network and out-of-network providers, because that affects what gets billed and paid. Finally we spend real time on subrogation companies, the outside vendors who usually send us the lien letters. Keep these four groups in mind as we go.",
    "type": "content",
    "src": [
@@ -30,7 +30,7 @@
   },
   {
    "kicker": "Day 2",
-   "title": "Table of Contents (2 of 2)",
+   "title": "Table of Contents",
    "notes": "Here is our road map for today. We start with health plan providers, meaning the doctors and hospitals who treat our clients. Then we cover health insurances and the different types of coverage. Next we look at in-network and out-of-network providers, because that affects what gets billed and paid. Finally we spend real time on subrogation companies, the outside vendors who usually send us the lien letters. Keep these four groups in mind as we go.",
    "type": "content",
    "src": [
@@ -77,7 +77,7 @@
   },
   {
    "kicker": "How It Works",
-   "title": "Out of Network Providers (1 of 2)",
+   "title": "Out of Network Providers",
    "lead": "These are Healthcare Providers not contracted with a Particular Insurance Plan. Insurance Coverage for Services from out-of-network Providers is generally less favorable, leading to Higher out-of-pocket Costs for Patients.",
    "notes": "Out-of-network providers are the opposite. They have no contract with the client's particular insurance plan. Coverage for their services is generally less favorable, which means higher out-of-pocket costs for the patient. On an injury file, that often means a larger unpaid balance sitting with the provider, even when insurance paid part of the bill. Keep that in mind when you are gathering balances before settlement, because the client may owe more here than they realize.",
    "type": "content",
@@ -88,7 +88,7 @@
   },
   {
    "kicker": "How It Works",
-   "title": "Out of Network Providers (2 of 2)",
+   "title": "Out of Network Providers",
    "lead": "Out-of-network Providers submit Bills to the Patient's Health Insurance Company for Reimbursement. The Health Insurance Company processes the Claim, typically reimbursing the out-of-network Provider at a Lower Rate compared to in-network Providers. The Patient may receive a Balance Bill from the Provider for the Difference between what the Insurance paid and the Provider's Charge.",
    "notes": "Here is how an out-of-network bill moves. The provider submits the bill to the patient's health insurance. The insurer processes it and typically reimburses at a lower rate than it would pay an in-network provider. The patient may then receive a balance bill for the difference between what insurance paid and what the provider charged. So on one treatment you can have two claims against the settlement: the insurer's lien for what it paid, and the provider's balance.",
    "type": "content",
@@ -110,7 +110,7 @@
   },
   {
    "kicker": "How It Works",
-   "title": "Health Providers, Health Insurances and Subrogation Companies (1 of 3)",
+   "title": "Health Providers, Health Insurances and Subrogation Companies",
    "numbered": true,
    "notes": "Now let's connect the three players. First, the healthcare provider bills the health insurance company for treatment after the accident. Second, the health insurance company covers those expenses and may work with a subrogation company to recover the costs from a liable third party. Third, the subrogation company places a lien on any settlement so the insurer is reimbursed. When you open a file, try to name all three: who treated, who paid, and who is collecting.",
    "type": "content",
@@ -126,7 +126,7 @@
   },
   {
    "kicker": "How It Works",
-   "title": "Health Providers, Health Insurances and Subrogation Companies (2 of 3)",
+   "title": "Health Providers, Health Insurances and Subrogation Companies",
    "numbered": true,
    "notes": "Now let's connect the three players. First, the healthcare provider bills the health insurance company for treatment after the accident. Second, the health insurance company covers those expenses and may work with a subrogation company to recover the costs from a liable third party. Third, the subrogation company places a lien on any settlement so the insurer is reimbursed. When you open a file, try to name all three: who treated, who paid, and who is collecting.",
    "type": "content",
@@ -141,7 +141,7 @@
   },
   {
    "kicker": "How It Works",
-   "title": "Health Providers, Health Insurances and Subrogation Companies (3 of 3)",
+   "title": "Health Providers, Health Insurances and Subrogation Companies",
    "lead": "Understanding this Dynamic is critical in managing Personal Injury Claims, where Subrogation often comes into Play as Health Insurers seek Reimbursement from Settlements or Judgments while ensuring the Injured Party isn't overburdened with Unpaid Medical Bills.",
    "notes": "This is why the relationship matters to us. In personal injury claims, subrogation often comes into play because health insurers seek reimbursement from settlements or judgments. At the same time, the goal is that the injured party is not left overburdened with unpaid medical bills. As Closing Specialists we sit right in the middle of that balance. We make sure valid claims are handled, and we work to protect the client's recovery.",
    "type": "content",
@@ -222,7 +222,7 @@
   },
   {
    "kicker": "Types of Health Insurance",
-   "title": "Government Programs (1 of 2)",
+   "title": "Government Programs",
    "notes": "Here are the government programs. Medicare is the federal program for people sixty-five and older and some younger people with disabilities. Medicaid is a joint federal and state program for low-income individuals and families. CHIP, the Children's Health Insurance Program, covers children in low-income families who do not qualify for Medicaid but still need affordable coverage. A common mistake is mixing up Medicare and Medicaid when talking to clients, so be careful with those two names.",
    "type": "content",
    "src": [
@@ -236,7 +236,7 @@
   },
   {
    "kicker": "Types of Health Insurance",
-   "title": "Government Programs (2 of 2)",
+   "title": "Government Programs",
    "notes": "Here are the government programs. Medicare is the federal program for people sixty-five and older and some younger people with disabilities. Medicaid is a joint federal and state program for low-income individuals and families. CHIP, the Children's Health Insurance Program, covers children in low-income families who do not qualify for Medicaid but still need affordable coverage. A common mistake is mixing up Medicare and Medicaid when talking to clients, so be careful with those two names.",
    "type": "content",
    "src": [
