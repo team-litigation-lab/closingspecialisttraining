@@ -24,16 +24,16 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     saveProgress();
   });
   await p.click('.nav button:has-text("Scorecard")');
-  await p.waitForSelector('.lsc-mine .lsc-day');   // the standard LSH Scorecard (js/lsh-scorecard.js, set up by js/cs-scorecard-setup.js)
-  const heads = await p.$$eval('.lsc-mine .lsc-pieces >> nth=0', (t) => [...t[0].querySelectorAll('thead th')].map((th) => th.textContent.trim()));
+  await p.waitForSelector('.lsc-mine tr.lsc-day');   // the standard LSH Scorecard (js/lsh-scorecard.js, set up by js/cs-scorecard-setup.js)
+  const heads = await p.$$eval('.lsc-mine .lsc-parts >> nth=0', (t) => [...t[0].querySelectorAll('thead th')].map((th) => th.textContent.trim()));
   assert.deepEqual(heads, ['Graded piece', 'Score', "Why, and what's next"], 'the standard column headings');
-  const days = await p.$$eval('.lsc-mine .lsc-day > summary', (ss) => ss.map((x) => (x.textContent + ' ' + ((x.parentElement.querySelector('.lsc-remark') || {}).textContent || '')).replace(/\s+/g, ' ').trim()));
+  const days = await p.$$eval('.lsc-mine tr.lsc-day', (ss) => ss.map((x) => (x.cells[0].textContent + ' ' + x.cells[1].textContent + ' ' + ((x.querySelector('.lsc-remark') || {}).textContent || '')).replace(/\s+/g, ' ').trim()));
   assert.equal(days.length, 5, 'a group per day');
   assert.match(days[0], /92%/); assert.match(days[0], /Passed/, 'Day 1 passed');
   assert.match(days[1], /Needs work/, 'Day 2 below the pass mark'); assert.match(days[1], /practice \(70\)/, 'the remark names what to redo');
   assert.match(days[3], /In progress/, 'Day 4 has its practice still to do'); assert.match(days[3], /Still to do: practice/);
   assert.match(days[4], /Not started/);
-  const acts = await p.$$eval('.lsc-mine .lsc-day', (ds) => ds.map((d) => [...d.querySelectorAll('.lsc-pieces tbody tr')].map((tr) => [...tr.children].map((td) => td.textContent.replace(/\s+/g, ' ').trim()))));
+  const acts = await p.$$eval('.lsc-mine tr.lsc-day', (ds) => ds.map((d) => [...d.querySelectorAll('.lsc-parts tbody tr')].map((tr) => [...tr.children].map((td) => td.textContent.replace(/\s+/g, ' ').trim()))));
   assert.equal(acts[0].length, 3, 'Day 1: two practice labs and the Knowledge Check (no case work)');
   assert.match(acts[0][0][1], /92/); assert.match(acts[0][0][2], /Best of 2 runs/); assert.match(acts[0][0][2], /8 of the 100 points were lost.*wasn't recorded/, 'says honestly the run details were not saved');
   assert.match(acts[1][0][2], /below the pass mark/); assert.match(acts[1][0][2], /aim for 80/);
@@ -41,8 +41,8 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   const q = acts[3].find((r) => /Process questions/.test(r[0]));
   assert.match(q[1], /85/); assert.match(q[2], /50 of 60 key concepts/); assert.match(q[2], /Q2: 3 of 6 key concepts/); assert.match(q[2], /Q3: under 25 words/); assert.match(q[2], /Q1: every key concept covered/);
   for(const r of acts.flat()) assert.ok(r[2].length, 'no blank cell');
-  const sum = await p.$$eval('.lsc-mine .lsc-sum > div', (ts) => ts.map((t) => t.textContent.replace(/\s+/g, ' ').trim()));
-  assert.match(sum[1], /Needs work/); assert.match(sum[2], /1 \/ 5/);
+  const sum = (await p.textContent('.lsc-mine .lsc-pt-h')).replace(/\s+/g, ' ');
+  assert.match(sum, /Needs work/); assert.match(sum, /Days passed 1 \/ 5/);
   // the trainer's view: the same results, computed from a trainee's two records
   const admin = await p.evaluate(() => {
     const rec = { dayProgress: { 1: { done: true }, 2: { done: true }, 3: { done: true, deskScore: 94 }, 4: { done: true }, 5: { done: true, deskScore: 88 } } };
@@ -62,10 +62,16 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   const row = a.locator('.adm-sc .lsc-t tbody tr', { hasText: 'Score Card' });
   await row.waitFor();
   assert.match(await row.textContent(), /92/); assert.match(await row.textContent(), /Needs work/);
+  // 👥 Trainees & Actions (the EA / PA layout): the trainee's row, its View Detail
+  await a.click('.eash-sub-b:has-text("Trainees & Actions")'); const prow = a.locator('.eash-people tbody tr', { hasText: 'Score Card' }); await prow.waitFor();
+  assert.match(await prow.textContent(), /Needs work/); assert.match(await prow.textContent(), /92/);
+  await prow.locator('button:has-text("View Detail")').click(); await a.waitForSelector('#overlay .lsc-card'); await a.click('#overlay .overlay-foot button:has-text("Close")');
+  await a.click('.eash-sub-b:has-text("Rankings")'); assert.match(await a.textContent('.eash-rep'), /Score Card/, 'the trainee is ranked');
+  await a.click('.eash-pill:has-text("Admin Master Control")'); 
   await a.waitForFunction((n) => [...document.querySelectorAll('#ad-file-pick option')].some((o) => o.textContent.includes(n)), 'Score Card'); await a.selectOption('#ad-file-pick', { label: (await a.$$eval('#ad-file-pick option', (os, n) => os.map((o) => o.textContent).find((t) => t.includes(n)), 'Score Card')) }); await a.click('.ad-files button:has-text("Open")');
   await a.waitForSelector('#overlay .lsc-card');
-  assert.equal(await a.locator('#overlay .lsc-card .lsc-day').count(), 5);
-  assert.match(await a.locator('#overlay .lsc-pieces tbody tr').first().textContent(), /Best of 2 runs/, 'the trainer sees the same explanation');
+  assert.equal(await a.locator('#overlay .lsc-card tr.lsc-day').count(), 5);
+  assert.match(await a.locator('#overlay .lsc-parts tbody tr').first().textContent(), /Best of 2 runs/, 'the trainer sees the same explanation');
   // 🏅 Scorecards (the top bar): the trainee's row on 🏅 Scores, and their card
   await a.click('#overlay .overlay-foot button:has-text("Close")');
   await a.click('.nav button:has-text("Scorecards")');
