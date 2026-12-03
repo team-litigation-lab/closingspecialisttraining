@@ -86,7 +86,7 @@ window.LN_COURSE = {
           note: "The key slides. The full deck is in this day's handouts." },
         { id: "d1-video", kind: "video", title: "Liens, Lien Holders & Reductions",
           link: "https://drive.google.com/file/d/1rmdqifC5m_3c9FYDZkrzsUampVKmUMaY/view" },
-        { id: "d1-liens-lab", kind: "practice", sim: "lv1-sim", title: "Practice Lab: Liens and the Settlement Math", label: "Practice Lab", note: "Sort a file's liens by type, work a settlement down to the client's net, and put the first verification calls in order." },
+        { id: "d1-liens-lab", kind: "practice", sim: "lv1-sim", title: "Simulation: Liens and the Settlement Math", label: "Simulation", note: "Work John Doe's settled file: read the incoming documents, send and log the LV requests, then check the balances that come back and work out John's net." },
         { id: "d1-lv-deck", kind: "slides", deck: "lv-essentials", title: "Lien Balance Verification Essentials", slides: 36,
           note: "The key slides of the Medical Lien Balance Verification Training (Days 2 and 3). Both full decks are in this day's handouts." },
         { id: "d1-lv-tutorial", kind: "video", title: "Tutorial Video: Lien Balance Verification Request", label: "LV Tutorial",
@@ -112,7 +112,7 @@ window.LN_COURSE = {
               ["Be ready", "A demo missed because you weren't prepared counts as a missed performance and is not rescheduled."]
             ] }
           ] },
-        { id: "d1-practice", kind: "practice", sim: "lv", title: "Practice Session: LV Request Drill", label: "Practice Session",
+        { id: "d1-practice", kind: "practice", sim: "lv", title: "Simulation: LV Request Drill", label: "Simulation",
           note: "Practice the LV request before your recorded demo: the file name, the subject line and the Notes and Tasks entries, checked as you go." },
         { id: "d1-lv-demo", kind: "video", title: "Recorded Demo: Sending a Lien Balance Verification Request", label: "LV Recorded Demo",
           note: "Watch this while you wait for your turn to perform your own LV demo.",
@@ -181,7 +181,7 @@ window.LN_COURSE = {
             ] }
           ] },
         { id: "d2-practice", kind: "practice", sim: "plans", title: "Simulation: Health Subrogation", label: "Simulation",
-          note: "Work Global Health Blue-Shield's Notice of Lien to the final payoff, put the HI Subro workflow in order, then sort six plans' documents by the rules that govern them." },
+          note: "Work Global Health Blue-Shield's Notice of Lien to the final payoff, set up and audit Peach State's lien, then act on the ERISA and government plan letters on three files." },
         { id: "d2-deck", kind: "slides", deck: "erisa-key", title: "ERISA & Government Plan Liens", slides: 44,
           note: "The key slides. The full deck is in this day's handouts." },
         { id: "d2-video", kind: "video", title: "Health Subrogation: ERISA & Government Plan Liens",
@@ -199,7 +199,7 @@ window.LN_COURSE = {
               ["Request it in writing", "Request the corrected or final lien in writing, and keep it with the file"]
             ] }
           ] },
-        { id: "d2-plans-lab", kind: "practice", sim: "hs5-sim", title: "Practice Lab: TRICARE, ERISA, Reductions and PIP", label: "Practice Lab", note: "Work TRICARE, ERISA and personal plans, a reduction request and counter offer, UM/UIM and PIP against health insurance." },
+        { id: "d2-plans-lab", kind: "practice", sim: "hs5-sim", title: "Simulation: TRICARE, ERISA, Reductions and PIP", label: "Simulation", note: "Work TRICARE, ERISA and personal plans, a reduction request and counter offer, UM/UIM and PIP against health insurance." },
         { id: "d2-check", kind: "practice", sim: "cs2-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." },
         { id: "d2-handouts", kind: "files", title: "Handouts", label: "Handouts",
           note: "The full decks, to keep and read after the session.",
