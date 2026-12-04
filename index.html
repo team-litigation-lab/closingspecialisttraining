@@ -705,6 +705,32 @@ main.main-lab{max-width:1600px;margin:0 auto;padding:12px 20px 10px;}
   if(document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
 </script>
+<style>
+/* 📄 Process questions a page at a time; 📐 one screen for every step (desktop) */
+.qa-pager{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0;}
+.qa-pg{font-weight:800;color:#fff;font-variant-numeric:tabular-nums;}
+@media (min-width:1000px) and (min-height:480px){ .qa-list,.ag-list,.ag-focus{max-height:none !important;overflow:visible !important;} }
+@media (min-width:1000px) and (min-height:480px){ .lab-tasks{columns:2 380px;column-gap:24px;} .lab-tasks li{break-inside:avoid;} }
+@media (max-width:999px), (max-height:479px){ .qa-list > li[hidden]{display:block !important;} .qa-pager{display:none;} }
+</style>
+<script>
+// 📐 One screen, no scrolling: on a laptop or larger, a step whose content is taller than its stage is drawn smaller
+// (CSS zoom, down to 60%) until it fits. Slides, simulations and the Guide size themselves and are left alone.
+(function(){
+  function fitStage(sb){
+    var kids = [].filter.call(sb.children, function(c){ return !c.matches(".px-box, .slide-frame, .guide, .frame"); });
+    kids.forEach(function(c){ c.style.zoom = ""; });
+    if(innerWidth < 1000 || innerHeight < 480 || !kids.length || sb.querySelector(".slide-frame, .px-box")) return;
+    var z = 1;
+    while(sb.scrollHeight - sb.clientHeight > 1 && z > 0.6){ z = Math.round((z - 0.04) * 100) / 100; kids.forEach(function(c){ c.style.zoom = String(z); }); }
+  }
+  var q = false;
+  function all(){ q = false; document.querySelectorAll(".stage .stage-body").forEach(function(sb){ var key = innerWidth + "x" + innerHeight + ":" + sb.innerHTML.length; if(sb.dataset.fitKey === key) return; fitStage(sb); sb.dataset.fitKey = innerWidth + "x" + innerHeight + ":" + sb.innerHTML.length; }); }
+  function soon(){ if(!q){ q = true; requestAnimationFrame(all); } }
+  function start(){ new MutationObserver(soon).observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:["hidden"]}); window.addEventListener("resize", soon); soon(); }
+  if(document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+</script>
 <script>document.documentElement.classList.add("lsh-booting");setTimeout(function(){document.documentElement.classList.remove("lsh-booting");},4000);</script>
 </head>
 <body>
@@ -1288,7 +1314,8 @@ function moduleBody(m){
     return `<div class="qa-head"><span>Answer each question in your own words. ${state.isAdmin ? "" : "Your answers save to your account as you type."} Name your document <b class="mono">${esc(m.naming)}</b>.</span>
         ${state.isAdmin ? "" : `<span class="qa-count">${n}/${m.questions.length} answered</span><button class="btn btn-sm btn-primary" onclick="checkAnswers('${m.id}')">🏅 Check my answers</button><button class="btn btn-sm btn-orange" onclick="copyAnswers('${m.id}')">⧉ Copy all answers</button>`}</div>
       ${!state.isAdmin && ((state.progress || {}).answerGrades || {})[m.id] ? (() => { const g = state.progress.answerGrades[m.id]; return `<div class="qa-grade"><b>🏅 ${g.score}/100</b> · ${g.covered} of ${g.total} key concepts covered · checked ${esc(new Date(g.at).toLocaleString())}</div>`; })() : ""}
-      <ol class="qa-list">${m.questions.map((q, j) => `<li><p>${q.core ? '<span class="core-tag">★ Core</span> ' : ""}${esc(q.q)}</p>${qaFeedback(m, j)}${state.isAdmin ? "" : `<textarea rows="3" aria-label="Your answer to question ${j + 1}" oninput="saveAnswer('${m.id}',${j},this.value)">${esc(a[j] || "")}</textarea>`}</li>`).join("")}</ol>`;
+      ${m.questions.length > QA_PER ? `<div class="qa-pager"><button class="btn btn-sm btn-ghost" onclick="qaPage('${m.id}',-1)">← Previous questions</button><span class="mono qa-pg" id="qa-pg-${m.id}">Page ${qaPg(m) + 1} of ${Math.ceil(m.questions.length / QA_PER)}</span><button class="btn btn-sm btn-ghost" onclick="qaPage('${m.id}',1)">Next questions →</button></div>` : ""}
+      <ol class="qa-list" id="qa-${m.id}">${m.questions.map((q, j) => `<li value="${j + 1}" data-p="${Math.floor(j / QA_PER)}"${Math.floor(j / QA_PER) !== qaPg(m) ? " hidden" : ""}><p>${q.core ? '<span class="core-tag">★ Core</span> ' : ""}${esc(q.q)}</p>${qaFeedback(m, j)}${state.isAdmin ? "" : `<textarea rows="3" aria-label="Your answer to question ${j + 1}" oninput="saveAnswer('${m.id}',${j},this.value)">${esc(a[j] || "")}</textarea>`}</li>`).join("")}</ol>`;
   }
   if(m.kind === "guide"){
     return `<div class="guide">${m.sections.map((g, gi) => `<section class="guide-sec"><h3>${esc(g.h)}</h3>
@@ -1316,6 +1343,16 @@ function saveProgress(){
   if(state.isAdmin || !state.traineeId || !state.progress) return;
   clearTimeout(progressTimer);
   progressTimer = setTimeout(() => { kvSet("progress:" + state.traineeId, state.progress).catch(() => toast("Couldn't save your work. Check your connection.")); }, 600);
+}
+// 📄 Process questions, a page at a time (QA_PER to a page), so the step fits one screen.
+const QA_PER = 3;
+function qaPg(m){ state.qaPg = state.qaPg || {}; return Math.max(0, Math.min(Math.ceil(m.questions.length / QA_PER) - 1, state.qaPg[m.id] || 0)); }
+function qaPage(id, delta){
+  const m = moduleById(id); if(!m) return;
+  state.qaPg = state.qaPg || {}; state.qaPg[id] = qaPg(m) + delta; const pg = qaPg(m);
+  document.querySelectorAll(`#qa-${id} > li`).forEach((li) => { li.hidden = Number(li.dataset.p) !== pg; });
+  const c = document.getElementById("qa-pg-" + id); if(c) c.textContent = `Page ${pg + 1} of ${Math.ceil(m.questions.length / QA_PER)}`;
+  const f = document.querySelector(`#qa-${id} > li:not([hidden]) textarea`); if(f) f.focus({ preventScroll: true });
 }
 function saveAnswer(id, j, v){
   if(state.isAdmin || !state.traineeId) return;
