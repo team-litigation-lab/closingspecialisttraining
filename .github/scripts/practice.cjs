@@ -23,7 +23,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
       await p.click('.stage-bar .btn-primary'); await p.click('text=Slide Map');
       await p.evaluate((id) => { const d = dayByNum(state.dayNum); stepTo(stepsOf(d).findIndex((s) => s.type === 'module' && s.module.id === id)); }, m.id);   // straight to the module
     } else {   // 🧪 a simulation: on the Practice Lab page, not in the day's steps
-      assert.equal(await p.evaluate((id) => stepsOf(dayByNum(COURSE.days.find((d) => d.modules.some((x) => x.id === id)).day)).some((s) => s.module && s.module.id === id), m.id), false, `${m.id} is not a day step`);
+      assert.equal(await p.evaluate((id) => stepsOf(dayByNum(COURSE.days.find((d) => d.modules.some((x) => x.id === id)).day)).some((s) => s.type === 'module' && s.module.id === id), m.id), false, `${m.id} is not a day step`);
       await p.click('.nav button:has-text("Practice Lab")'); await p.waitForSelector('.lab-card');
       await p.click(`.lab-card[onclick*="'${m.id}'"] .lab-open`);
     }
