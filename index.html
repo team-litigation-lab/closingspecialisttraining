@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=Merriweather:wght@700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* The base tokens and building blocks are the CM course's (Case-Management-Training/index.html), so the two
    programs look the same; the classes keep their names there (.topbar, .card, .module-card, .page-hero). */
@@ -600,7 +600,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/portal-gate.js?v=2026.11.27-session"></script>
 <script src="/js/lsh-session.js?v=1"></script>   <!-- 🔓 signed in until 8 hours with no activity (before the page reads its tokens) -->
 <script src="/js/cs-decks.js?v=2026.12.03sls"></script>
-<script src="/js/cs-practice.js?v=2026.12.03lab"></script>
+<script src="/js/cs-practice.js?v=2026.12.04kc"></script>
 <script src="/js/hs-practice.js?v=2026.12.03kc"></script>
 <script src="/js/lv-practice.js?v=2026.12.03kc"></script>
 <script src="/js/cs-checks.js?v=2026.12.03sls"></script>
@@ -677,7 +677,34 @@ main.main-lab{max-width:1600px;margin:0 auto;padding:12px 20px 10px;}
   main.main-lab > .lab-stage{flex:1;min-height:0;display:flex;flex-direction:column;}
   main.main-lab > .lab-stage > .stage-body{flex:1;min-height:0;display:flex;flex-direction:column;}
 }
+/* 📘 The Guide in boxes: every section in its own card, side by side, the whole Guide on one screen (desktop) */
+@media (min-width:1000px) and (min-height:480px){
+  .guide{columns:3 340px;column-gap:12px;background:transparent !important;padding:2px !important;overflow:hidden !important;--gk:1;}
+  .guide-sec{break-inside:avoid;display:inline-block;width:100%;background:#fff;border:1.5px solid #E2E8F0;border-top:3px solid #E8B84B;border-radius:12px;padding:8px 10px !important;margin:0 0 10px !important;box-shadow:0 4px 14px rgba(26,34,56,.06);}
+  .guide-sec h3{font-size:calc(var(--gk) * 16px) !important;background:#1A2238;color:#fff !important;border-radius:8px;border-left:4px solid #E8B84B;padding:5px 10px;margin:0 0 6px !important;}
+  .guide-sec p,.guide-rows td,.guide-pre pre{font-size:calc(var(--gk) * 14.5px) !important;font-weight:600;}
+  .guide-rows th{font-size:calc(var(--gk) * 12.5px) !important;width:34% !important;padding:3px 6px !important;}
+  .guide-rows td{padding:3px 6px !important;}
+  .guide-pre{margin:4px 0 !important;} .guide-pre pre{padding:6px 10px !important;}
+  .guide-pre-h{padding:3px 8px !important;font-size:calc(var(--gk) * 12.5px) !important;}
+}
 </style>
+<script>
+// 📘 One screen: the Guide's type steps down until every box fits its stage (desktop only).
+(function(){
+  function fitGuide(g){
+    g.style.setProperty("--gk", "1");
+    if(innerWidth < 1000 || innerHeight < 480) return;
+    var k = 1;
+    while((g.scrollHeight > g.clientHeight + 1 || g.scrollWidth > g.clientWidth + 1) && k > 0.62){ k = Math.round((k - 0.03) * 100) / 100; g.style.setProperty("--gk", String(k)); }
+  }
+  var q = false;
+  function all(){ q = false; document.querySelectorAll(".guide").forEach(function(g){ if(!g.dataset.fitW || g.dataset.fitW !== innerWidth + "x" + innerHeight || !g.dataset.fitDone){ g.dataset.fitW = innerWidth + "x" + innerHeight; g.dataset.fitDone = "1"; fitGuide(g); } }); }
+  function soon(){ if(!q){ q = true; requestAnimationFrame(all); } }
+  function start(){ new MutationObserver(soon).observe(document.body, {childList:true, subtree:true}); window.addEventListener("resize", soon); soon(); }
+  if(document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+</script>
 <script>document.documentElement.classList.add("lsh-booting");setTimeout(function(){document.documentElement.classList.remove("lsh-booting");},4000);</script>
 </head>
 <body>
@@ -844,8 +871,21 @@ function stepsOf(d){
       if(deck) return deck.slides.map((sl, k) => ({ type: "module", module: mm, n: j + 1, slide: k, last: k === deck.slides.length - 1,
         title: `Module ${j + 1} · Slide ${k + 1} of ${deck.slides.length} · ${sl.title}` }));
       return [{ type: "module", module: mm, n: j + 1, title: `Module ${j + 1} · ${modLabel(m)}` }];
-    }))
-    .concat([{ type: "done", title: "Day Complete" }]);
+    }));
+}
+// ✍️ The day's Knowledge Check: it is linked from the last step and must be finished before the module can end.
+const IS_KC = (m) => m.kind === "practice" && /knowledge check/i.test(m.title || "");
+function kcOf(d){ return stepMods(d).find(IS_KC); }
+function kcDone(d){ const k = kcOf(d); return state.isAdmin || !k || !!(((state.progress || {}).practice || {})[k.id]); }
+function kcStep(d){ return stepsOf(d).findIndex((s) => s.type === "module" && IS_KC(s.module)); }
+// 🏁 END of Module: the last step's button. It records the day once every module (the Knowledge Check included) is done.
+function endModule(){
+  const d = dayByNum(state.dayNum), steps = stepsOf(d);
+  if(!kcDone(d)){ toast("Finish the Knowledge Check first."); const k = kcStep(d); if(k >= 0 && k !== state.step){ recordStep(d, state.step, k); state.step = k; } return goto("player"); }
+  recordStep(d, state.step, steps.length);
+  const p = ((state.trainee || {}).dayProgress || {})[d.day] || {};
+  if(!state.isAdmin && !p.done){ const left = stepMods(d).filter((m) => !(p.modules || {})[m.id]); if(left.length) toast(`Still to finish: ${left.map(modLabel).join(", ")}.`); }
+  goto("dashboard");
 }
 function dayProg(d, rec){ const dp = ((rec || state.trainee) || {}).dayProgress || {}; return dp[d.day] || dp[String(d.day)] || {}; }
 function moduleDone(m, rec){ const p = dayProg(dayByNum(m.day), rec); return !!(p.modules && p.modules[m.id]); }
@@ -858,10 +898,10 @@ function recordStep(d, from, to){
   if(state.isAdmin || !state.trainee) return;
   const steps = stepsOf(d), dp = state.trainee.dayProgress;
   const p = Object.assign({}, dp[d.day] || {}); p.modules = Object.assign({}, p.modules || {});
-  if(to > from && steps[from] && steps[from].type === "module" && (steps[from].slide == null || steps[from].last)){ const m = steps[from].module; if((m.kind !== "lab" || LNDesk.stageDone(m.stage)) && (m.kind !== "netsheet" || LNDesk.sheetOk(m.stage))) p.modules[m.id] = true; }
+  if(to > from && steps[from] && steps[from].type === "module" && (steps[from].slide == null || steps[from].last)){ const m = steps[from].module; if((m.kind !== "lab" || LNDesk.stageDone(m.stage)) && (m.kind !== "netsheet" || LNDesk.sheetOk(m.stage)) && (!IS_KC(m) || kcDone(d))) p.modules[m.id] = true; }
   p.step = to;
   const was = !!p.done;
-  if(steps[to] && steps[to].type === "done" && stepMods(d).every((m) => p.modules[m.id])) p.done = true;
+  if(to >= steps.length && stepMods(d).every((m) => p.modules[m.id])) p.done = true;
   if(p.done && !was){ p.doneAt = new Date().toISOString(); toast(`Day ${d.day} completed. Nice work!`); }
   dp[d.day] = p;
   state.trainee.lastActive = new Date().toISOString();
@@ -1179,7 +1219,7 @@ function viewPlayer(){
         <span class="mono step-count">Step ${i + 1} of ${steps.length}</span>
         <button class="btn btn-ghost pb-full" onclick="stageFullScreen()">⛶ Full screen</button>
         <button class="btn btn-ghost pb-pres" onclick="openPresenter()">🖥 Presenter view</button>
-        ${i < steps.length - 1 ? `<button class="btn btn-primary next-btn" onclick="stepTo(${i + 1})">Next →</button>` : `<button class="btn btn-primary next-btn" onclick="goto('dashboard')">Finish →</button>`}
+        ${i < steps.length - 1 ? `<button class="btn btn-primary next-btn" onclick="stepTo(${i + 1})">Next →</button>` : (kcDone(d) || (s.type === "module" && IS_KC(s.module)) ? `<button class="btn btn-primary next-btn" onclick="endModule()">🏁 END of Module</button>` : `<button class="btn btn-primary next-btn" onclick="endModule()">✍️ Knowledge Check first →</button>`)}
       </div>
     </div>
   </div>`;
@@ -1316,7 +1356,9 @@ function copyAnswers(id){ const m = moduleById(id); copyText(answersText(m, answ
 /* ---------- 📚 lesson decks kept on this site (kind "slides", js/cs-decks.js) ---------- */
 // A handout kept on this site ("/handouts/…pdf") opens as it is; a Drive file opens in Drive's viewer.
 function fileSrc(link, page){ const l = String(link || ""); return /^\/[a-z0-9/_.-]+\.pdf$/i.test(l) ? l : page ? lnEmbed.page("video", l) : lnEmbed.video(l); }
-function deckOf(m){ return (window.CS_DECKS || {})[m.deck] || null; }
+// A lesson deck, without its closing "Thank You" slide: the day isn't over when a deck ends.
+const DECK_CACHE = {};
+function deckOf(m){ const d = (window.CS_DECKS || {})[m.deck]; if(!d) return null; return DECK_CACHE[m.deck] || (DECK_CACHE[m.deck] = Object.assign({}, d, { slides: d.slides.filter((sl) => !/^thank you\b/i.test(sl.title || "")) })); }
 function slideAt(m){ const d = deckOf(m), n = d ? d.slides.length : 1; state.slideAt = state.slideAt || {}; return Math.max(0, Math.min(n - 1, state.slideAt[m.id] || 0)); }
 function slideCaption(deck, i){ const sl = deck.slides[i]; return `📚 Slide ${i + 1} of ${deck.slides.length}${sl.section ? " · " + esc(sl.section) : ""}`; }
 // Moves the deck by one slide; false at either end (so the arrow keys move on to the next step).
