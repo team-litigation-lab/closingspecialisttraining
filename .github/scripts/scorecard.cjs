@@ -26,14 +26,15 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await p.click('.nav button:has-text("Scorecard")');
   await p.waitForSelector('.lsc-mine tr.lsc-day');   // the standard LSH Scorecard (js/lsh-scorecard.js, set up by js/cs-scorecard-setup.js)
   const heads = await p.$$eval('.lsc-mine .lsc-parts >> nth=0', (t) => [...t[0].querySelectorAll('thead th')].map((th) => th.textContent.trim()));
-  assert.deepEqual(heads, ['Graded piece', 'Score', "Why, and what's next"], 'the standard column headings');
+  assert.deepEqual(heads, ['Activity', 'Score', '🧾 Why this score', '⭐ What you did great', '❌ What was wrong', '💡 What could have been done better'], 'the standard column headings');
   const days = await p.$$eval('.lsc-mine tr.lsc-day', (ss) => ss.map((x) => (x.cells[0].textContent + ' ' + x.cells[1].textContent + ' ' + ((x.querySelector('.lsc-remark') || {}).textContent || '')).replace(/\s+/g, ' ').trim()));
   assert.equal(days.length, 5, 'a group per day');
   assert.match(days[0], /92%/); assert.match(days[0], /Passed/, 'Day 1 passed');
   assert.match(days[1], /Needs work/, 'Day 2 below the pass mark'); assert.match(days[1], /practice \(70\)/, 'the remark names what to redo');
   assert.match(days[2], /In progress/, 'Day 3 has its practice still to do'); assert.match(days[2], /Still to do: practice/);
   assert.match(days[4], /Not started/);
-  const acts = await p.$$eval('.lsc-mine tr.lsc-day', (ds) => ds.map((d) => [...d.querySelectorAll('.lsc-parts tbody tr')].map((tr) => [...tr.children].map((td) => td.textContent.replace(/\s+/g, ' ').trim()))));
+  const acts = await p.$$eval('.lsc-mine tr.lsc-day', (ds) => ds.map((d) => { const w = d.nextElementSibling, at = w && w.classList.contains('lsc-day-why') ? w : d;   // (a day's graded pieces sit in the row under it)
+    return [...at.querySelectorAll('.lsc-parts tbody tr')].map((tr) => { const c = [...tr.children].map((td) => td.textContent.replace(/\s+/g, ' ').trim()); return [c[0], c[1], c.slice(2).join(' ')]; }); }));   // (the why: every column after the score)
   assert.equal(acts[0].length, 3, 'Day 1: two practice labs and the Knowledge Check (no case work)');
   assert.match(acts[0][0][1], /92/); assert.match(acts[0][0][2], /Best of 2 runs/); assert.match(acts[0][0][2], /8 of the 100 points were lost.*wasn't recorded/, 'says honestly the run details were not saved');
   assert.match(acts[1][0][2], /below the pass mark/); assert.match(acts[1][0][2], /aim for 80/);
