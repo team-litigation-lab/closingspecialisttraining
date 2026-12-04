@@ -136,6 +136,14 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await p.waitForTimeout(900);   // the save is debounced
   await p.reload(); await p.waitForSelector('.stage');   // a trainee resumes where they left off: the Day 5 step
   assert.equal(await p.evaluate(() => LNDesk.tasks('day3').every((t) => t.ok)), true, 'the desk is saved to the account');
+  // 🧰 the Practice Lab's hands-on jobs are graded from this same work, automatically, and kept on the trainee's record
+  const jobs = await p.evaluate(() => COURSE.days.flatMap((d) => d.modules).filter((m) => CSJobs.has(m)).map((m) => ({ id: m.id, sim: m.sim, score: CSJobs.score(m), rec: (state.progress.practice[m.id] || {}).best })));
+  for (const j of jobs) {
+    assert.ok(j.rec >= j.score, `${j.id}: the job's score is on the trainee's record`);
+    // the release round-trip, the reduction requests, the negotiation and the closing are all done here: 100 each;
+    // the first-numbers and LV jobs also count every document read and every email routing first time (three didn't)
+    assert.ok(['lv1-sim', 'lv'].includes(j.sim) ? j.score >= 80 && j.score < 100 : j.score === 100, `${j.id} (${j.sim}): ${j.score}`);
+  }
 
   // every case opens: each document, each draft, the Net Sheet and the tasks, with no page error
   for (const id of await p.evaluate(() => LNDesk.cases.map((c) => c.id))) {
