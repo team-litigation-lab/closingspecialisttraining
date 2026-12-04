@@ -784,7 +784,7 @@ css.textContent = `.ld{display:flex;flex-direction:column;gap:12px}
 .gs-tool{display:flex;align-items:center;gap:12px;margin:4px 10px;padding:4px 12px;background:#EDF2FA;border-radius:18px;font-size:13px;color:#444746;}
 .gs-tool b,.gs-tool i,.gs-tool s{font-family:Georgia, serif;} .gs-sep{width:1px;height:16px;background:#C7C7C7;}
 .gs-fx{display:flex;align-items:center;border-top:1px solid #E1E3E1;border-bottom:1px solid #E1E3E1;font-size:13px;min-height:26px;}
-.gs-ref{width:80px;padding:3px 8px;border-right:1px solid #E1E3E1;color:#202124;} .gs-fxi{padding:0 10px;color:#80868B;font-style:italic;border-right:1px solid #E1E3E1;} .gs-val{padding:3px 10px;font-family:inherit;}
+.gs-ref{width:80px;padding:3px 8px;border-right:1px solid #E1E3E1;color:#202124;} .gs-fxi{padding:0 10px;color:#5F6368;font-style:italic;border-right:1px solid #E1E3E1;} .gs-val{padding:3px 10px;font-family:inherit;}
 .gs-panes{overflow:hidden;}
 .gs-grid{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;}
 .gs-grid col.gs-rn{width:40px;}

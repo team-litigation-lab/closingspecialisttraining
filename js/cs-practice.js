@@ -688,7 +688,7 @@ window.CS_PRACTICE = {
 .px-kc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#1A2238;font-size:${K("14px")};}
 .px-kc-row > span{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;}
 .px-kc-count{color:#64748B;font-weight:700;font-variant-numeric:tabular-nums;}
-.px-pill{border-radius:9999px;padding:2px 10px;font-size:${K("11.5px")};font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#F1F5F9;color:#64748B;}
+.px-pill{border-radius:9999px;padding:2px 10px;font-size:${K("11.5px")};font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#F1F5F9;color:#475569;}
 .px-pill-on{background:#FEF3C7;color:#B45309;} .px-pill-done{background:#DCFCE7;color:#15803D;}
 .px-kc-task{background:#1A2238;color:#fff;border-radius:8px;padding:${K("6px")} 14px;font-weight:800;font-size:${K("14.5px")};display:flex;align-items:center;gap:8px;}
 .px-kc-task small{color:#CBD5E1;font-weight:600;} .px-sq{width:10px;height:10px;background:#3B82F6;border-radius:2px;display:inline-block;}
