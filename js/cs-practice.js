@@ -553,7 +553,7 @@ window.CS_PRACTICE = {
       const cont = docs.length && (/^\d{2}\/\d{2}\/\d{4}\s/.test(t) || /^["“…]/.test(t) || /^[A-Z][\w &'.]+\s·\s.*\$/.test(t) && docs[docs.length - 1].kind === "ledger");
       if(cont) return docs[docs.length - 1].lines.push(t);
       const kind = docKind(t), m = /^(.{3,70}?)(:|\s·\s|,\s(?=dated))/.exec(t);
-      docs.push({ kind, title: (m ? m[1] : t.slice(0, 48) + (t.length > 48 ? "…" : "")).replace(/^(fax|email|e-mail|letter|notice) from /i, ""), lines: [t] });
+      docs.push({ kind, title: (m && !/^\d{2}\/\d{2}\/\d{4}$/.test(m[1].trim()) ? m[1] : t.slice(0, 48) + (t.length > 48 ? "…" : "")).replace(/^(fax|email|e-mail|letter|notice) from /i, ""), lines: [t] });
     });
     return { head, docs };
   }
@@ -846,7 +846,13 @@ window.CS_PRACTICE = {
 `;
   if(typeof document !== "undefined" && document.getElementById && document.createElement && !document.getElementById("px-style")){ const s = document.createElement("style"); s.id = "px-style"; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
 
+  // 🎯 What a Skill Activity slide shows: the papers in its case file and the apps its tasks are done in.
+  function brief(m){ const sim = simOf(m); if(!sim) return null; const docs = [], apps = [];
+    sim.scenarios.forEach((sc) => docsOf(sc).docs.forEach((d) => docs.push(KIND[d.kind][0] + " " + d.title)));
+    steps(sim).forEach((x) => { const a = appOf(x.st); if(!apps.includes(a[1])) apps.push(a[1]); });
+    return { title: sim.title, intro: sim.intro, scenarios: sim.scenarios.map((sc) => ({ title: sc.title, n: sc.steps.length })), docs, apps, best: (saved(m.id) || {}).best }; }
   window.CSPractice = {
+    brief,
     doc(id, i){ const r = run(id); r.doc = i; const el = document.getElementById("px-" + id); if(!el) return; el.querySelectorAll(".px-paper").forEach((x) => { x.hidden = i >= 0 && Number(x.dataset.i) !== i; }); const pp = el.querySelector(".px-papers"); if(pp) pp.classList.toggle("px-spread", i < 0); el.querySelectorAll(".px-tray button").forEach((b, j) => { b.classList.toggle("on", j === i + 1); b.setAttribute("aria-selected", String(j === i + 1)); }); fit(el); },
     sims: () => sims(), steps: (sim) => steps(sim), fieldOk, evalNum, fit,
     html: (m) => { setTimeout(() => fit(document.getElementById("px-" + m.id)), 0); return `<div class="px-box" id="px-${m.id}">${html(m)}</div>`; },
