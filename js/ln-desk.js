@@ -789,9 +789,9 @@ css.textContent = `.ld{display:flex;flex-direction:column;gap:12px}
 .gs-grid{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;}
 .gs-grid col.gs-rn{width:40px;}
 .gs-grid th{background:#F8F9FA;color:#5F6368;font-weight:400;font-size:11.5px;border:1px solid #E1E3E1;text-align:center;padding:1px 0;}
-.gs-grid td{border:1px solid #E1E3E1;padding:0;height:24px;background:#fff;vertical-align:middle;overflow:hidden;white-space:nowrap;}
+.gs-grid td{border:1px solid #E1E3E1;padding:0;height:21px;background:#fff;vertical-align:middle;overflow:hidden;white-space:nowrap;}
 .gs-grid td.m{text-align:right;} .gs-grid td.sel{outline:2px solid #1A73E8;outline-offset:-2px;}
-.gs .ld-in{border:0 !important;border-radius:0 !important;background:transparent !important;width:100% !important;min-width:0 !important;height:23px;padding:0 6px !important;font:400 13px Arial, Roboto, sans-serif !important;color:#202124;}
+.gs .ld-in{border:0 !important;border-radius:0 !important;background:transparent !important;width:100% !important;min-width:0 !important;height:20px;padding:0 6px !important;font:400 13px Arial, Roboto, sans-serif !important;color:#202124;}
 .gs .ld-in:focus{outline:none;}
 .gs td.m .ld-in{text-align:right;}
 .gs output{font:400 13px Arial, Roboto, sans-serif !important;padding:0 6px;}

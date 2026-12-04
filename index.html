@@ -731,6 +731,34 @@ main.main-lab{max-width:1600px;margin:0 auto;padding:12px 20px 10px;}
   if(document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
 </script>
+<style>
+/* 🧪 the Practice Lab page on one screen (desktop): four cards across, each short */
+@media (min-width:1000px) and (min-height:480px){
+  .lab-hub{padding:0 4px 6px;} .lab-hub h1{font-size:clamp(22px, 1.7vw, 30px);margin:0 0 4px;} .lab-lead{font-size:14.5px;margin:0 0 10px;}
+  .lab-grid{grid-template-columns:repeat(4, minmax(0, 1fr));gap:12px;}
+  .lab-card-h{min-height:0;padding:8px 12px;} .lab-card-h .mh-title{font-size:16px;}
+  .lab-card-b{padding:8px 12px 10px;gap:6px;} .lab-card-b .module-icon{font-size:24px;}
+  .lab-desc{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+  .lab-status{font-size:12.5px;padding:4px 8px;} .lab-open{padding-top:7px !important;padding-bottom:7px !important;}
+  .ld-how{columns:2 420px;column-gap:28px;} .ld-how li{break-inside:avoid;}
+}
+</style>
+<script>
+// 📐 One screen for whole pages too (the Practice Lab, the Lien Desk): their content is drawn smaller, down to 70%, until the page stops scrolling.
+(function(){
+  function fitMain(){
+    var m = document.querySelector("main.main-practice, main.main-wide"); if(!m) return;
+    var kids = [].slice.call(m.children); kids.forEach(function(c){ c.style.zoom = ""; });
+    if(innerWidth < 1000 || innerHeight < 480) return;
+    var de = document.documentElement, z = 1;
+    while(de.scrollHeight - innerHeight > 1 && z > 0.62){ z = Math.round((z - 0.03) * 100) / 100; kids.forEach(function(c){ c.style.zoom = String(z); }); }
+  }
+  var q = false, key = "";
+  function soon(){ if(!q){ q = true; requestAnimationFrame(function(){ q = false; var m = document.querySelector("main.main-practice, main.main-wide"); var k = m ? innerWidth + "x" + innerHeight + ":" + m.innerHTML.length : ""; if(k && k !== key){ key = k; fitMain(); } }); } }
+  function start(){ new MutationObserver(soon).observe(document.body, {childList:true, subtree:true}); window.addEventListener("resize", function(){ key = ""; soon(); }); soon(); }
+  if(document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+</script>
 <script>document.documentElement.classList.add("lsh-booting");setTimeout(function(){document.documentElement.classList.remove("lsh-booting");},4000);</script>
 </head>
 <body>
