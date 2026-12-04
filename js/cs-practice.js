@@ -535,11 +535,24 @@ window.CS_PRACTICE = {
     return `<span class="px-dots" aria-hidden="true">${sim.scenarios.map((s, si) => `<span class="${si < steps(sim)[r.at].si ? "done" : si === steps(sim)[r.at].si ? "on" : ""}"></span>`).join("")}</span>`;
   }
 
+  // ✍️ The standard LSH Knowledge Check sheet: a navy header card, then a white worksheet card, centered.
+  const course = () => (typeof COURSE !== "undefined" ? COURSE : window.COURSE) || {};
+  const kcName = (m) => { const d = (course().days || []).find((x) => x.day === m.day || x.modules.some((y) => y.id === m.id)); return d ? `Day ${d.day} · ${d.title}` : m.title; };
+  function kcSheet(m, inner){
+    const track = course().track || course().title || "Training";
+    return `<div class="px-kcsheet"><header class="px-kc-hero"><span class="px-kc-eye">LSH NEXUS · ${E(String(track).toUpperCase())}</span>
+      <h2>✍️ ${E(kcName(m))}</h2><p>Answer every question; each one is graded as you go and your score saves to your account automatically. Finish it before you end the module.</p></header>
+      <div class="px-kc-card">${inner}</div></div>`;
+  }
   function html(m){
     const sim = simOf(m);
     if(!sim) return `<div class="empty">This practice session isn't set up yet.</div>`;
     const r = run(m.id), all = steps(sim), prev = saved(m.id), kc = isCheck(sim);
     if(r.at >= all.length) return doneHtml(m, sim, r);
+    if(r.at === 0 && !r.started && kc) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">0 of ${all.length} answered</span><span class="px-pill">Not started</span></span></div>
+      <div class="px-kc-intro"><p>${E(sim.intro)}</p>
+      <p class="px-meta">${all.filter((x) => !x.st.proc).length} questions + ${all.filter((x) => x.st.proc).length} process questions · graded automatically, out of 100${prev ? ` · your best so far: <b>${prev.best}</b>` : ""}</p>
+      <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">Start the Knowledge Check →</button></div>`);
     if(r.at === 0 && !r.started) return `<div class="px-card px-intro"><h3>${icon(sim)} ${E(sim.title)}</h3>
       ${kc ? "" : `<p class="px-desk">🗂 You're the <b>${E(role())}</b> on the file. Each scenario lands on your desk as it would at work: read the case file, take the call or the email, run the numbers, write the entries, and decide within your authority.</p>`}
       <p>${E(sim.intro)}</p>
@@ -548,8 +561,9 @@ window.CS_PRACTICE = {
     const cur = all[r.at], sc = sim.scenarios[cur.si], st = cur.st;
     const task = `<div class="px-card px-step">${st.who ? channelHtml(st) : ""}
         ${st.proc ? `<div class="px-tag">🧭 Process question</div>` : kc ? "" : `<div class="px-move">Your move</div>`}<p class="px-q">${E(st.q)}</p>${stepHtml(m, r, st)}</div>`;
-    if(kc) return `<div class="px-head"><span class="mono">✍️ Question ${r.at + 1} of ${all.length}</span><span class="mono">Score so far: ${scoreOf(r)}</span></div>
-      <div class="px-work px-work-kc">${task}</div>`;
+    if(kc) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${r.at + (r.answered ? 1 : 0)} of ${all.length} answered</span><span class="px-pill px-pill-on">In progress</span><span class="px-kc-count">Score so far: ${scoreOf(r)}</span></span></div>
+      <div class="px-kc-task"><span class="px-sq"></span>${st.proc ? "🧭 Process question" : "Question"} ${r.at + 1} <small>of ${all.length}</small></div>
+      <div class="px-work px-work-kc">${task}</div>`);
     return `<div class="px-head"><span class="mono">🎯 Scenario ${cur.si + 1} of ${sim.scenarios.length} ${dots(sim, r)} Step ${r.at + 1} of ${all.length}</span><span class="mono">Score so far: ${scoreOf(r)}</span></div>
       <div class="px-work"><section class="px-file" aria-label="Case file"><div class="px-file-h">📂 Case file · <b>${E(sc.title)}</b></div>
         <div class="px-doc px-brief">${sc.brief.map(fileLine).join("")}</div></section>${task}</div>`;
@@ -599,6 +613,9 @@ window.CS_PRACTICE = {
     const s = scoreOf(r), prev = saved(m.id), all = steps(sim);
     const per = isCheck(sim) ? "" : `<div class="px-review">${sim.scenarios.map((sc, si) => { const g = all.map((x, i) => [x, r.got[i]]).filter(([x, g]) => x.si === si && g); const e = g.reduce((a, [, x]) => a + x[0], 0), w = g.reduce((a, [, x]) => a + x[1], 0); const p = w ? Math.round(100 * e / w) : 0;
       return `<div class="px-rv ${p >= 80 ? "ok" : "bad"}"><span>${E(sc.title)}</span><b>${p}</b></div>`; }).join("")}</div>`;
+    if(isCheck(sim)) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${all.length} of ${all.length} answered</span><span class="px-pill px-pill-done">Submitted</span></span></div>
+      <div class="px-done"><h3>Score: ${s}/100</h3><p>${s >= 80 ? "Well done: you know today's lessons." : "Go back over the feedback, then try again: aim for 80 or more."}${prev ? ` Your best: <b>${prev.best}</b> (${prev.runs} run${prev.runs === 1 ? "" : "s"}).` : ""}</p>
+      <button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Try again</button></div>`);
     return `<div class="px-card px-done"><h3>${icon(sim)} ${E(sim.title)}: ${s}/100</h3>${per}
       <p>${s >= 80 ? (isCheck(sim) ? "Well done: you know today's lessons." : "Well done: you worked the file the way the job needs it.") : "Go back over the feedback, then try again: aim for 80 or more."}${prev ? ` Your best: <b>${prev.best}</b> (${prev.runs} run${prev.runs === 1 ? "" : "s"}).` : ""}</p>
       <button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Try again</button></div>`;
@@ -658,7 +675,27 @@ window.CS_PRACTICE = {
   const K = (px) => `calc(var(--px-k, 1) * ${px})`;
   const CSS = `
 /* 🎯✍️ The practice stage (js/cs-practice.js): light, over the American flag; one screen; the simulation workspace */
-.stage-shell:has(.px-box),.stage:has(.px-box){background:linear-gradient(180deg, rgba(255,255,255,.84), rgba(244,246,251,.9)), url("${FLAG}") center / cover no-repeat !important;color:#1E2340;}
+.stage-shell:has(.px-box),.stage:has(.px-box){background:linear-gradient(180deg, rgba(244,246,249,.87), rgba(244,246,249,.87)), url("${FLAG}") center / cover no-repeat !important;color:#1A2238;}
+.stage:has(.px-box)::before{content:none;}
+.stage:has(.px-kcsheet) .stage-title{display:none !important;}
+.stage-body:has(.px-kcsheet){display:flex !important;flex-direction:column;justify-content:center;}
+.px-kcsheet{max-width:920px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:${K("10px")};font-family:'Plus Jakarta Sans', Inter, system-ui, sans-serif;}
+.px-kc-hero{background:#1A2238;border-radius:14px;padding:${K("12px")} ${K("22px")};color:#fff;text-align:center;box-shadow:0 10px 24px -16px rgba(26,34,56,.6);}
+.px-kc-eye{display:inline-block;background:linear-gradient(135deg, #E8B84B 0%, #D49A2A 100%);color:#1A2238;border-radius:9999px;padding:2px 12px;font-size:${K("11.5px")};font-weight:800;letter-spacing:.08em;}
+.px-kc-hero h2{font-family:Merriweather, Georgia, serif;font-weight:700;font-size:${K("24px")};color:#fff !important;margin:${K("6px")} 0 ${K("4px")};}
+.px-kc-hero p{color:#CBD5E1;font-size:${K("13.5px")};font-weight:600;margin:0;}
+.px-kc-card{background:#fff;border-radius:14px;border-top:3px solid #E8B84B;box-shadow:0 4px 20px rgba(26,34,56,.08);padding:${K("12px")} ${K("20px")} ${K("14px")};display:flex;flex-direction:column;gap:${K("8px")};}
+.px-kc-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#1A2238;font-size:${K("14px")};}
+.px-kc-row > span{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.px-kc-count{color:#64748B;font-weight:700;font-variant-numeric:tabular-nums;}
+.px-pill{border-radius:9999px;padding:2px 10px;font-size:${K("11.5px")};font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:#F1F5F9;color:#64748B;}
+.px-pill-on{background:#FEF3C7;color:#B45309;} .px-pill-done{background:#DCFCE7;color:#15803D;}
+.px-kc-task{background:#1A2238;color:#fff;border-radius:8px;padding:${K("6px")} 14px;font-weight:800;font-size:${K("14.5px")};display:flex;align-items:center;gap:8px;}
+.px-kc-task small{color:#CBD5E1;font-weight:600;} .px-sq{width:10px;height:10px;background:#3B82F6;border-radius:2px;display:inline-block;}
+.px-kcsheet .px-work-kc .px-card{box-shadow:none;border:0;padding:0;}
+.px-kcsheet .px-q{color:#1A2238;}
+.px-kc-intro,.px-kcsheet .px-done{text-align:center;} .px-kc-intro p{font-size:${K("16px")};font-weight:600;color:#1E293B;margin:0 0 8px;}
+.px-kcsheet .btn-primary{background:linear-gradient(135deg, #E8B84B 0%, #D49A2A 100%) !important;color:#1A2238 !important;border:0 !important;}
 .stage-shell:has(.px-box){box-shadow:0 18px 40px -24px rgba(20,24,48,.45);border:1px solid #DDE1EC;}
 .stage:has(.px-box){box-shadow:none;border:1px solid rgba(30,35,64,.1);}
 .stage:has(.px-box) .stage-title{color:#1E2340 !important;text-shadow:none !important;font-size:${K("clamp(20px, 1.6vw, 28px)")} !important;margin-bottom:4px !important;padding-bottom:4px !important;text-align:center;}

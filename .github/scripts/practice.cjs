@@ -28,7 +28,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
       await p.click(`.lab-card[onclick*="'${m.id}'"] .lab-open`);
     }
     await p.waitForSelector(`#px-${m.id}`);
-    await p.click(`#px-${m.id} .px-intro button.btn-primary`);
+    await p.click(`#px-${m.id} :is(.px-intro, .px-kc-intro) button.btn-primary`);
     let wrongShown = false;
     for (;;) {
       const w = await p.evaluate((id) => CSPractice.where(id), m.id);
