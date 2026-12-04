@@ -969,6 +969,7 @@ function topbar(){
   const nav = [];
   if(state.isAdmin || state.traineeId){
     nav.push(`<button class="${state.view === "dashboard" ? "active" : ""}" onclick="goto('dashboard')">Dashboard</button>`);
+    if(HAS_DESK() && window.CSCaseProfile) nav.push(`<button class="${state.view === "caseprofile" ? "active" : ""}" onclick="goto('caseprofile')">📁 Case Profile</button>`);
     nav.push(`<button class="${state.view === "practice" || state.view === "lab" ? "active" : ""}" onclick="goto('practice')">🧪 Practice Lab</button>`);
     if(HAS_DESK()) nav.push(`<button class="${state.view === "desk" ? "active" : ""}" onclick="goto('desk')">🗂 Lien Desk</button>`);
     nav.push(state.isAdmin ? `<button class="${state.view === "scorecards" ? "active" : ""}" onclick="CSScore.openAdmin()">🏅 Scorecards</button>` : `<button class="${state.view === "scorecard" ? "active" : ""}" onclick="goto('scorecard')">🏅 Scorecard</button>`);
@@ -1591,10 +1592,11 @@ function render(){
   else if(state.view === "player" && dayByNum(state.dayNum)) main = viewPlayer();
   else if(state.view === "desk") main = LNDesk.view();
   else if(state.view === "practice") main = viewPracticeLab();
+  else if(state.view === "caseprofile" && window.CSCaseProfile) main = CSCaseProfile.html();
   else if(state.view === "lab" && moduleById(state.labId)) main = viewLab();
   else if(state.view === "scorecard" && !state.isAdmin) main = CSScore.view();
   else { state.view = "dashboard"; main = viewDashboard(); }
-  app.innerHTML = (state.view === "pendingApproval" ? "" : topbar()) + `<main class="${state.view === "desk" ? "main-wide" : state.view === "player" || state.view === "day" ? "main-player" : state.view === "lab" ? "main-lab" : state.view === "practice" ? "main-dash main-practice" : state.view === "dashboard" ? "main-dash" : ""}">${main}</main>` + footer();
+  app.innerHTML = (state.view === "pendingApproval" ? "" : topbar()) + `<main class="${state.view === "desk" ? "main-wide" : state.view === "player" || state.view === "day" ? "main-player" : state.view === "lab" ? "main-lab" : state.view === "practice" ? "main-dash main-practice" : state.view === "caseprofile" ? "main-dash main-practice main-cp" : state.view === "dashboard" ? "main-dash" : ""}">${main}</main>` + footer();
   if(window.CSPresenter) CSPresenter.refresh();
   if(document.querySelector(".ld-sheet")) LNDesk.after();   // the Lien Desk, or a Net Sheet embedded in a day's step
 }
@@ -1628,6 +1630,7 @@ function render(){
 <script src="/js/ln-viewer.js?v=2026.11.12"></script>
 <script src="/js/ln-deck.js?v=2026.11.26"></script>
 <script src="/js/ln-desk.js?v=2026.12.04n"></script>
+<script src="/js/cs-case-profile.js?v=2026.12.04"></script>
 <script src="/js/lsh-hero-logo.js?v=2"></script>
     <!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an LSH admin presses it in the Portal -->
     <script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>
