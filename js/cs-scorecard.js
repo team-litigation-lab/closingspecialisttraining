@@ -31,7 +31,7 @@ function piecesOf(d, rec, prog){
   const px = (prog || {}).practice || {}, ag = (prog || {}).answerGrades || {};
   const out = [];
   d.modules.forEach((m) => {
-    if(m.kind === "practice") out.push({ kind: "practice", label: "Practice", title: m.title, score: px[m.id] ? px[m.id].best : null, extra: px[m.id] ? `${px[m.id].runs} run${px[m.id].runs === 1 ? "" : "s"}, last ${px[m.id].last}` : "" });
+    if(m.kind === "practice") out.push({ kind: "practice", label: px[m.id] && px[m.id].job ? "Hands-on job" : "Practice", title: (px[m.id] && px[m.id].title) || m.title, score: px[m.id] ? px[m.id].best : null, extra: px[m.id] ? `${px[m.id].runs} run${px[m.id].runs === 1 ? "" : "s"}, last ${px[m.id].last}` : "" });
     if(m.kind === "lab") out.push({ kind: "case", label: "Case work", title: m.title, score: typeof dp.deskScore === "number" ? dp.deskScore : null, extra: "Lien Desk, automated grader" });
     if(m.kind === "questions") out.push({ kind: "questions", label: "Process questions", title: m.title, score: ag[m.id] ? ag[m.id].score : null, extra: ag[m.id] ? `${ag[m.id].covered} of ${ag[m.id].total} key concepts` : "" });
   });
@@ -83,6 +83,7 @@ function deskGrade(prog, stage){
 }
 function practiceRow(d, m, prog){
   const r = ((prog || {}).practice || {})[m.id];
+  if(r && r.job) return jobRow(d, m, r);
   if(!r || !isNum(r.best)) return { name: m.title, sub: "Practice · not run yet", score: null,
     why: ["Not run yet, so it isn't in the day's score."], great: [], wrong: [], better: [`Open ${m.title} in Day ${d.day}'s steps and play it through (${PASS} passes).`] };
   const runs = r.runs || 1, b = r.best;
@@ -92,6 +93,17 @@ function practiceRow(d, m, prog){
     great: b >= 100 ? ["Every step answered right."] : b >= PASS ? [`Passed at ${b}: most of the steps answered right.`] : b > 0 ? [`${b} of the 100 points earned.`] : [],
     wrong: b < 100 ? [`${100 - b} of the 100 points were lost. Which steps were missed wasn't recorded: the session shows each step's feedback during the run only.`] : [],
     better: b >= 100 ? [] : [b >= PASS ? "Practice again to lift the score: read each step's feedback before moving on." : `Go back over the feedback, then practice again: aim for ${PASS} or more.`] };
+}
+// 🧰 a Practice Lab job (js/cs-jobs.js): hands-on work in the Lien Desk, graded step by step from the work itself
+function jobRow(d, m, r){
+  const b = isNum(r.best) ? r.best : 0, steps = Array.isArray(r.steps) ? r.steps : [];
+  const done = steps.filter((s) => s.got >= s.w), part = steps.filter((s) => s.got > 0 && s.got < s.w), none = steps.filter((s) => !(s.got > 0));
+  return { name: r.title || m.title, sub: `Hands-on job · Lien Desk${r.submitted ? ` · submitted ${plural(r.runs || 1, "time")}` : ""}`, score: b,
+    why: [`Graded automatically from the work in the Lien Desk, step by step${isNum(r.last) && r.last !== b ? ` (now ${r.last}; the best is kept)` : ""}.`,
+      ...steps.map((s) => `${s.t}: ${s.got}/${s.w}`), passLine(b)],
+    great: done.map((s) => `Done: ${s.t}.`),
+    wrong: [...part.map((s) => `Part done: ${s.t} (${s.got}/${s.w}).`), ...none.map((s) => `Not done yet: ${s.t}.`)],
+    better: b >= 100 ? [] : [...part, ...none].slice(0, 3).map((s) => `Finish in the Lien Desk: ${s.t}.`) };
 }
 function caseRow(d, m, rec, prog){
   const dp = ((rec || {}).dayProgress || {})[d.day] || ((rec || {}).dayProgress || {})[String(d.day)] || {};
