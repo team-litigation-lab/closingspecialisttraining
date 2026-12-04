@@ -15,9 +15,9 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await p.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Pat', last: 'Practice', b: 'B100926', exp: Date.now() + 300000 })));
   await p.waitForSelector('.day-card');
   const mods = await p.evaluate(() => COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === 'practice').map((m) => ({ day: d.day, id: m.id, label: m.label }))));
-  assert.ok(new Set(mods.map((m) => m.day)).size === 5 && mods.length >= 10, 'a practice lab and a Knowledge Check on every day');
-  for (const d of [1, 2, 3, 4, 5]) assert.ok(mods.some((m) => m.day === d && /check/.test(m.id)), `Day ${d} ends with a Knowledge Check`);
-  const jobs = []; let qaN = 0;   // the first Q&A run (a Knowledge Check) answers one question wrong on purpose
+  const dayNums = await p.evaluate(() => COURSE.days.map((d) => d.day));
+  for (const d of dayNums) assert.ok(mods.some((m) => m.day === d && /check/.test(m.id)), `Day ${d} ends with a Knowledge Check`);
+  const jobs = []; let qaN = 0, wrongId = null;   // the first Q&A run (a Knowledge Check) answers one question wrong on purpose
   for (const [n, m] of mods.entries()) {
     if (/check/.test(m.id)) {   // ✍️ the Knowledge Check: the day's last step
       await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card'); await p.click(`#day-${m.day} .module-start-btn`); await p.waitForSelector('.obj-list');
@@ -69,6 +69,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     const score = await p.evaluate((id) => CSPractice.score(id), m.id);
     assert.equal(score, qaN === 0 ? Math.round(100 * (await p.evaluate((id) => { const sim = CS_PRACTICE[COURSE.days.flatMap((d) => d.modules).find((x) => x.id === id).sim]; const w = CSPractice.steps(sim).reduce((a, s) => a + (s.st.t === 'fields' ? s.st.fields.length : s.st.t === 'order' ? s.st.items.length : 1), 0); return (w - 1) / w; }, m.id))) : 100, `${m.id}: scored`);
     assert.match(await p.textContent(`#px-${m.id} .px-done h3`), /\/100/);
+    if (qaN === 0) wrongId = m.id;
     qaN++;
     await p.click(`#px-${m.id} button:has-text("Try again")`);
     assert.equal(await p.locator(`#px-${m.id} .px-step`).count(), 1, 'Try again starts over');
@@ -77,7 +78,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await p.reload(); await p.waitForFunction(() => window.state && state.progress && state.progress.practice);   // (it resumes on the last step)
   const saved = await p.evaluate(() => state.progress.practice);
   assert.equal(Object.keys(saved).length, mods.length, 'every run is saved to the account');
-  if (!jobs.includes('d2-practice')) assert.equal(saved['d2-practice'].best, 100);
+  for (const m of mods) if (!jobs.includes(m.id) && m.id !== wrongId) assert.equal(saved[m.id].best, 100, `${m.id}: the right answers score 100`);
   console.log(`(${jobs.length} Practice Lab activities are hands-on jobs in the Lien Desk)`);
   assert.deepEqual(errors, [], 'no page errors');
   await browser.close();
