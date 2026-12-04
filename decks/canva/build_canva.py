@@ -123,6 +123,33 @@ table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
 .cards.flow .card + .card::before{content:"";position:absolute;left:60px;top:-17px;width:6px;height:18px;background:#D2762B;}
 """
 
+
+# 🌤 The light design (as the CM, EA PA and Foundational decks): content slides on white with navy type, bold League
+# Spartan throughout, navy only for the title band's badge, the dividers and the cover. Long text is split into boxes.
+LIGHT = """
+section{font-family:'League Spartan',Arial,sans-serif !important;}
+section.content{background:#F7F8FB !important;color:#1A2238 !important;}
+section.content .title{color:#1A2238 !important;font-weight:800 !important;}
+section.content .kicker{color:#B45309 !important;font-weight:800 !important;}
+section.content .bar{background:#E8B84B !important;}
+section.content p, section.content li, section.content .lead, section.content .txt{color:#1A2238 !important;font-weight:700 !important;font-family:'League Spartan',Arial,sans-serif !important;}
+section.content .card{background:#FFFFFF !important;border:2px solid #E2E8F0;border-left:10px solid #D2762B !important;box-shadow:0 10px 24px -18px rgba(26,34,56,.45);}
+section.content .callout{background:#FFFFFF !important;border:2px solid #E2E8F0;border-left:12px solid #D2762B !important;}
+section.content .callout .big-ic{background:#FFF7ED !important;}
+section.content .ex{background:#FFFBEB !important;border-left-color:#E8B84B !important;}
+section.content .ex b{color:#B45309 !important;}
+section.content .why .node{background:#FFFFFF !important;border:2px solid #E2E8F0;}
+section.content .why-k{color:#B45309 !important;}
+section.content .big{color:rgba(26,34,56,.08) !important;}
+section.content .deco polygon:first-child{fill:#1A2238 !important;}
+section.content table{box-shadow:0 10px 24px -18px rgba(26,34,56,.45);}
+section.content td{color:#1A2238 !important;font-weight:700;}
+section.content ul li::marker, section.content ol li::marker{color:#D2762B;}
+section.content .bodyc > ul, section.content .bodyc > ol, section.content .img-side > ul, section.content .img-side > ol{padding-left:0;}
+section.content .bodyc > ul > li, section.content .bodyc > ol > li{list-style:none;background:#FFFFFF;border:2px solid #E2E8F0;border-left:10px solid #D2762B;border-radius:0 14px 14px 0;padding:10px 22px;margin:0 0 12px;}
+section.content .bodyc > ol{counter-reset:n;} section.content .bodyc > ol > li::before{counter-increment:n;content:counter(n) ". ";color:#D2762B;font-weight:800;}
+"""
+
 # the stripe and the wedge beside it, as on the Lien Negotiator slides (navy right of the stripe)
 DECO = ('<svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/>'
         '<polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg>')
@@ -171,7 +198,30 @@ def has_room(s):
 SHOWN = set()
 
 
+def sentences(t):
+    """A paragraph's sentences (a period, ? or ! followed by a space and a capital; not after e.g., i.e., Dr., No.)."""
+    parts = re.split(r"(?<!\be\.g)(?<!\bi\.e)(?<!\bDr)(?<!\bNo)(?<!\bvs)(?<=[.!?])\s+(?=[A-Z\"“(])", str(t).strip())
+    return [p for p in (x.strip() for x in parts) if p]
+
+
+def segment(s):
+    """Content longer than two sentences is split into boxes: a long lead becomes its sentences as cards."""
+    lead = s.get("lead")
+    if not lead or s.get("table") or s.get("letter") or s.get("image"):
+        return s
+    parts = sentences(lead)
+    if len(parts) <= 2:
+        return s
+    s = dict(s)
+    if s.get("bullets"):
+        s["lead"] = parts[0]; s["bullets"] = parts[1:] + list(s["bullets"])
+    else:
+        s.pop("lead"); s["bullets"] = parts
+    return s
+
+
 def body(s):
+    s = segment(s)
     topic = topic_of(s.get("kicker"), s["title"])
     key = (topic, (s.get("kicker") or "").split(" ·")[0])
     if topic in DIAGRAMS and has_room(s) and key not in SHOWN:
@@ -274,7 +324,7 @@ def build(path):
     count = len(pages)
     pages = "\n".join(pages)
     doc = (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{E(deck["title"])}</title>'
-           f"<style>{CSS}</style></head><body>\n{pages}\n</body></html>\n")
+           f"<style>{CSS}{LIGHT}</style></head><body>\n{pages}\n</body></html>\n")
     OUT.mkdir(exist_ok=True)
     (OUT / f'{deck["id"]}.html').write_text(doc, encoding="utf-8")
     print(f'built canva/{deck["id"]}.html: {count} slides')
