@@ -123,26 +123,33 @@
     const r = result(m); if(!r) return "";
     const c = r.x.c, F = window.LN_FIRM || {}, S = st(), p = ((S.progress || {}).practice || {})[m.id];
     const rv = p && p.submitted ? (p.review || { score: p.last, steps: p.steps || [] }) : null;
-    return `<div class="jb">
-      <section class="jb-order"><div class="jb-mail">
-        <div class="jb-mhead"><span class="jb-tag">📨 Work order</span><b>${E(r.j.title)}</b></div>
-        <dl><dt>From</dt><dd>${E(F.attorney || "Your attorney")}${F.name ? ` · ${E(F.name)}` : ""}</dd><dt>To</dt><dd>${E(S.isAdmin ? "the trainee" : "You")} · ${E(course().role || "Specialist")}</dd><dt>Re</dt><dd>${E(name(c))} · Case ${E(c.caseNo)}</dd></dl>
-        <div class="jb-yc">📂 Your Case</div><p class="jb-ask">${E(r.j.ask(c))}</p>
-        <p class="jb-tools"><button class="btn btn-ghost btn-sm" onclick="goto('caseprofile')">📁 Case Profile</button>${["file", "mail", "drafts", "sheet"].filter((k) => r.j.steps.some((t) => t.go === k)).map((k) => `<button class="btn btn-ghost btn-sm" onclick="CSJobs.open('${m.id}','${k}')">${APP[k][0]} ${APP[k][1]} ↗</button>`).join("")}</p>
-      </div></section>
-      <div class="jb-mid"><section class="jb-todo"><h3>✅ What to do</h3><ol>${(r.j.todo || r.steps.filter((t) => !t.na).map((t) => t.t)).map((t) => `<li>${E(t)}</li>`).join("")}</ol>
+    const who = E((F.attorney || "Your attorney").split(",")[0]);
+    const tools = ["file", "mail", "drafts", "sheet"].filter((k) => r.j.steps.some((t) => t.go === k));
+    // 🧭 View 4's stage: the header (title, SKILL ACTIVITY, Your Task, 💡 Tips), 📂 Your Case, WHAT TO DO, then the tools and the hand-in
+    return `<div class="jb jb-v4">
+      <header class="jb-head"><div class="jb-head-t"><div class="jb-head-row"><h2>${E(r.j.title)}</h2><span class="jb-badge">Skill Activity</span></div>
+        <p class="jb-sub"><b>Your Task:</b> a work order from ${E(F.attorney || "your attorney")}${F.name ? ` · ${E(F.name)}` : ""} · Re ${E(name(c))} · Case <span class="mono">${E(c.caseNo)}</span></p></div>
+        <button type="button" class="jb-tips-b" onclick="CSJobs.tips('${m.id}')">💡 Tips</button></header>
+      <section class="jb-order"><div class="jb-mail jb-case"><span class="jb-fold" aria-hidden="true">📂</span><div><div class="jb-yc">Your Case</div><p class="jb-ask">${E(r.j.ask(c))}</p></div></div></section>
+      <div class="jb-mid"><section class="jb-todo"><h3>What to do</h3><ol>${(r.j.todo || r.steps.filter((t) => !t.na).map((t) => t.t)).map((t) => `<li><span>${E(t)}</span></li>`).join("")}</ol>
         <p class="jb-where"><b>🧰 Where:</b> ${[...new Set(r.j.steps.map((t) => t.go))].map((k) => `${APP[k][0]} ${APP[k][1]}`).join(" · ")}</p>
-        ${r.j.output ? `<p class="jb-out"><b>🎯 Hand in:</b> ${E(r.j.output)}</p>` : ""}
-        <p class="jb-graded">Graded automatically from your work when you submit; the review appears here.</p></section>
-      ${rv ? `<section class="jb-steps"><h3>${E((F.attorney || "Your attorney").split(",")[0])}'s review <small>of your last submission</small></h3><ol>
+        ${r.j.output ? `<p class="jb-out"><b>🎯 Hand in:</b> ${E(r.j.output)}</p>` : ""}</section>
+      ${rv ? `<section class="jb-steps"><h3>${who}'s review <small>of your last submission</small></h3><ol>
         ${rv.steps.map((t) => { const g = t.w ? t.got / t.w : 0; return `<li class="${g >= 1 ? "ok" : g > 0 ? "part" : ""}"><span class="jb-ic">${g >= 1 ? "✓" : g > 0 ? "◐" : "✗"}</span><span class="jb-t">${E(t.t)}</span><b>${t.got}/${t.w}</b></li>`; }).join("")}
       </ol></section>` : ""}</div>
-      <aside class="jb-score">${rv ? `<div class="jb-ring ${rv.score >= 80 ? "pass" : ""}" style="--p:${rv.score}"><span>${rv.score}<small>/100</small></span></div>
-        <p>${rv.score >= 80 ? "✓ Passing." : "Passing is 80: finish the job and submit again."}</p>` : `<div class="jb-ring" style="--p:0"><span>–<small>/100</small></span></div><p>Not submitted yet. Passing is 80.</p>`}
-        <button class="btn btn-primary" onclick="CSJobs.submit('${m.id}')">📤 Submit to ${E((F.attorney || "your attorney").split(",")[0])}</button>
-        ${p && p.submitted ? `<p class="jb-best">Best ${p.best}/100 · submitted ${p.runs}×</p>` : ""}
-        <p class="jb-note">This is your own case: the work you do here counts in the Lien Desk too.</p></aside>
+      <footer class="jb-actions"><p class="jb-tools"><button class="btn btn-sm jb-tool" onclick="goto('caseprofile')">📁 Case Profile</button>${tools.map((k) => `<button class="btn btn-sm jb-tool" onclick="CSJobs.open('${m.id}','${k}')">${APP[k][0]} ${APP[k][1]} ↗</button>`).join("")}</p>
+        <aside class="jb-score">${rv ? `<div class="jb-ring ${rv.score >= 80 ? "pass" : ""}" style="--p:${rv.score}"><span>${rv.score}<small>/100</small></span></div>
+          <p>${rv.score >= 80 ? "✓ Passing." : "Passing is 80: finish the job and submit again."}${p && p.submitted ? ` <span class="jb-best">Best ${p.best}/100 · submitted ${p.runs}×</span>` : ""}</p>` : `<div class="jb-ring" style="--p:0"><span>–<small>/100</small></span></div><p>Not submitted yet. Passing is 80.</p>`}
+          <button class="btn btn-primary" onclick="CSJobs.submit('${m.id}')">📤 Submit to ${who}</button></aside></footer>
     </div>`;
+  }
+  // 💡 Tips: what the attorney checks, and how much each part is worth
+  function tips(id){
+    const m = (course().days || []).flatMap((d) => d.modules).find((x) => x.id === id), r = result(m); if(!r) return;
+    window.overlay(`<div class="mh-day">💡 Tips</div><div class="mh-title">${E(r.j.title)}</div>`,
+      `<div class="jb-tips"><p>Graded automatically from your own work when you press <b>📤 Submit</b>: your emails, drafts and Net Sheet. Passing is <b>80</b>, and you can submit again as often as you like.</p>
+      <h4>What gets checked</h4><ol>${r.steps.filter((s) => !s.na).map((s) => `<li><span>${E(s.t)}</span><b class="mono">${s.w} pts</b></li>`).join("")}</ol>
+      <p class="jb-tips-n">Your work here is your own case: it shows in the Lien Desk too.</p></div>`);
   }
   // the Skill Activity slide and the Practice Lab card: the steps at a glance
   function brief(m){ const r = result(m); return r ? { title: r.j.title, ask: r.j.ask(r.x.c), client: name(r.x.c), steps: r.steps.filter((s) => !s.na), score: r.score, apps: [...new Set(r.j.steps.map((s) => APP[s.go][0] + " " + APP[s.go][1]))] } : null; }
@@ -204,5 +211,5 @@
 .sa-steps li{display:flex;gap:8px;align-items:flex-start;font-size:15px;} .sa-steps li i{font-style:normal;font-weight:800;color:#15803D;min-width:18px;}
 `;
   if(typeof document !== "undefined" && document.head){ const s = document.createElement("style"); s.textContent = CSS; document.head.appendChild(s); }
-  window.CSJobs = { JOBS, has: (m) => !!jobOf(m), result, score: (m) => { const r = result(m); return r ? r.score : 0; }, sync, html, brief, bar, open, back, submit };
+  window.CSJobs = { JOBS, has: (m) => !!jobOf(m), result, score: (m) => { const r = result(m); return r ? r.score : 0; }, sync, html, brief, bar, open, back, submit, tips };
 })();

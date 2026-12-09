@@ -25,7 +25,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
       await p.evaluate((id) => { const d = dayByNum(state.dayNum); stepTo(stepsOf(d).findIndex((s) => s.type === 'module' && s.module.id === id)); }, m.id);   // straight to the module
     } else {   // 🧪 a simulation: on the Practice Lab page, not in the day's steps
       assert.equal(await p.evaluate((id) => stepsOf(dayByNum(COURSE.days.find((d) => d.modules.some((x) => x.id === id)).day)).some((s) => s.type === 'module' && s.module.id === id), m.id), false, `${m.id} is not a day step`);
-      await p.click('.nav button:has-text("Practice Lab")'); await p.waitForSelector('.lab-card');
+      await p.click('.nav button:has-text("Practice")'); await p.waitForSelector('.lab-card');
       await p.click(`.lab-card[onclick*="'${m.id}'"] .lab-open`);
       // 🧰 with a Lien Desk, the Practice Lab is the job itself: a work order done in the desk's tools, graded from the work
       if (await p.evaluate((id) => !!(window.CSJobs && HAS_DESK() && CSJobs.has(moduleById(id))), m.id)) {

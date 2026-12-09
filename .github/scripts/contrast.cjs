@@ -78,7 +78,7 @@ const nextStep = async (pg) => {
     for (let i = 1; i <= total; i++) { await check(`day ${day} step ${i}`); if (i < total) await nextStep(p); }
     await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card');
   }
-  await p.click('.nav button:has-text("Lien Desk")'); await p.waitForSelector('.ld-head');
+  await p.click('.nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Lien Desk")'); await p.waitForSelector('.ld-head');
   for (const t of ['Tasks', 'Case File', 'Email', 'Net Sheet', 'Drafts']) { await p.click(`.ld-tabs button:has-text("${t}")`); await check(`Lien Desk ${t}`); }
   await browser.close();
   if (fail.length) { console.error(fail.slice(0, 60).join('\n') + (fail.length > 60 ? `\n… and ${fail.length - 60} more` : '')); process.exit(1); }

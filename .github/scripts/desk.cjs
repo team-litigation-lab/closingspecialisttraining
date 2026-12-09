@@ -21,7 +21,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await p.waitForSelector('.day-card');
   // every trainee works the same case here: John Doe, the demo's own case (what a trainer's assignment does)
   await p.evaluate(() => { state.deskAssign = 'johndoe'; });
-  await p.click('.nav button:has-text("Lien Desk")');
+  await p.click('.nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Lien Desk")');
   await p.waitForSelector('.ld-head');
   assert.match(await p.textContent('.ld-case h1'), /John Doe/);
   await p.click('button:has-text("Watch the demo recording")');
