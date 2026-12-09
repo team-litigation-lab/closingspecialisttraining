@@ -23,7 +23,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     state.trainee.dayProgress[1] = Object.assign({}, state.trainee.dayProgress[1], { done: true });
     saveProgress();
   });
-  await p.click('.nav button:has-text("Scorecard")');
+  await p.click('.nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Scorecard")');
   await p.waitForSelector('.lsc-mine tr.lsc-day');   // the standard LSH Scorecard (js/lsh-scorecard.js, set up by js/cs-scorecard-setup.js)
   const heads = await p.$$eval('.lsc-mine .lsc-parts >> nth=0', (t) => [...t[0].querySelectorAll('thead th')].map((th) => th.textContent.trim()));
   assert.deepEqual(heads, ['Activity', 'Score', '🧾 Why this score', '⭐ What you did great', '❌ What was wrong', '💡 What could have been done better'], 'the standard column headings');
@@ -75,7 +75,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   assert.match(await a.locator('#overlay .lsc-parts tbody tr').first().textContent(), /Best of 2 runs/, 'the trainer sees the same explanation');
   // 🏅 Scorecards (the top bar): the trainee's row on 🏅 Scores, and their card
   await a.click('#overlay .overlay-foot button:has-text("Close")');
-  await a.click('.nav button:has-text("Scorecards")');
+  await a.click('.nav-dd-b:has-text("Tools")'); await a.click('.nav-dd-m button:has-text("Scorecards")');
   await a.waitForSelector('.lsc-admin #lsc-scores');
   const srow = a.locator('#lsc-scores tbody tr', { hasText: 'Score Card' });
   await srow.waitFor();

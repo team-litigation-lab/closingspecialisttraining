@@ -53,7 +53,7 @@ const T = (id, name, batch, extra) => Object.assign({ id, name, firstName: name.
     if (batch && m[0].batch !== batch) fail(`${L}: ${name} should be under batch ${batch}: "${m[0].batch}"`); };
 
   // 1–2. the first read, as the trainer opens 🏅 Scorecards from the top bar
-  await a.click('.nav button:has-text("Scorecards")');
+  await a.click('.nav-dd-b:has-text("Tools")'); await a.click('.nav-dd-m button:has-text("Scorecards")');
   await a.waitForSelector('.lsc-admin #lsc-scores', { timeout: 30000 }).catch(() => fail('🏅 Scorecards never drew its scores'));
   let s = await shown();
   want(s, 'Ana Old', OLD, 'first read'); want(s, 'Bo Old', OLD, 'first read'); want(s, 'Cal New', SHOW, 'first read'); want(s, 'Dia New', SHOW, 'first read');
@@ -98,7 +98,7 @@ const T = (id, name, batch, extra) => Object.assign({ id, name, firstName: name.
   const kept = await a.evaluate(async (id) => { const v = ((await api('/api/storage/get-many', { keys: ['scfb:' + id] })) || {}).values || {}; return v['scfb:' + id] || ''; }, halId);
   if (!/keep the notes tight/.test(kept) || /forged/.test(kept)) fail(`💬 scfb:<id> should hold the trainer's feedback, untouched: ${kept}`);
   // and their own 🏅 Scorecard
-  await t.click('.nav button:has-text("Scorecard")');
+  await t.click('.nav-dd-b:has-text("Tools")'); await t.click('.nav-dd-m button:has-text("Scorecard")');
   await t.waitForSelector('.lsc-mine #lsc-scores', { timeout: 10000 }).catch(() => fail("the trainee's 🏅 Scorecard never drew"));
   if (!/88%/.test((await t.textContent('.lsc-mine').catch(() => '')) || '')) fail("the trainee's 🏅 Scorecard should show the 88 they earned");
   if (!/Hal Late/.test((await t.textContent('.lsc-mine .lsc-hero').catch(() => '')) || '')) fail("the trainee's 🏅 Scorecard should name them");
