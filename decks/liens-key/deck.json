@@ -3,26 +3,38 @@
  "sections": [
   [
    1,
-   3,
+   6,
    "Liens"
   ],
   [
-   4,
-   4,
+   7,
+   7,
    "Part One"
   ],
   [
-   5,
-   15,
+   8,
+   30,
    "How to Identify Liens"
   ],
   [
-   16,
-   16,
+   31,
+   31,
    "Introduction"
   ]
  ],
  "sources": [
+  {
+   "src": "ln1",
+   "n": 3
+  },
+  {
+   "src": "ln1",
+   "n": 3
+  },
+  {
+   "src": "ln1",
+   "n": 3
+  },
   {
    "src": "ln1",
    "n": 3
@@ -73,7 +85,27 @@
   },
   {
    "src": "ln1",
-   "n": 10
+   "n": 7
+  },
+  {
+   "src": "ln1",
+   "n": 7
+  },
+  {
+   "src": "ln1",
+   "n": 8
+  },
+  {
+   "src": "ln1",
+   "n": 8
+  },
+  {
+   "src": "ln1",
+   "n": 9
+  },
+  {
+   "src": "ln1",
+   "n": 9
   },
   {
    "src": "ln1",
@@ -82,6 +114,34 @@
   {
    "src": "ln1",
    "n": 10
+  },
+  {
+   "src": "ln1",
+   "n": 10
+  },
+  {
+   "src": "ln1",
+   "n": 11
+  },
+  {
+   "src": "ln1",
+   "n": 11
+  },
+  {
+   "src": "ln1",
+   "n": 11
+  },
+  {
+   "src": "ln1",
+   "n": 12
+  },
+  {
+   "src": "ln1",
+   "n": 12
+  },
+  {
+   "src": "ln1",
+   "n": 12
   },
   {
    "src": "ln1",
@@ -90,6 +150,9 @@
  ],
  "titles": [
   "What Are Liens?",
+  "Lien vs. Debt",
+  "Liens and Subrogation",
+  "Not Every Lien is Subrogation",
   "Possible Lien Holders",
   "Possible Lien Holders",
   "How to Identify Liens",
@@ -100,10 +163,22 @@
   "Health Insurance Providers",
   "Health Insurance Providers",
   "Medicare",
+  "Medicaid",
+  "Medicaid: How to Identify",
   "Veterans Affairs",
+  "Workers’ Compensation",
+  "Workers’ Compensation: How to Identify",
+  "Child Support Liens",
+  "Child Support Liens: How to Identify",
   "Pre- Settlement Funding Companies",
   "Pre- Settlement Funding Companies",
   "Pre- Settlement Funding Companies: How to Identify",
+  "Third Party Funding Companies",
+  "Third Party Funding Companies: How to Identify",
+  "Third Party Funding Companies: How to Identify",
+  "Prior Attorneys",
+  "Prior Attorneys: When Does It Arise?",
+  "Prior Attorneys: How to Identify",
   "Lien Negotiation"
  ],
  "handouts": {
