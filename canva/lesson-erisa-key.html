@@ -1,0 +1,1066 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ERISA &amp; Government Plan Liens: Key Slides</title><style>
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Montserrat:wght@500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0E1124;font-family:'Montserrat',Arial,sans-serif;}
+section{position:relative;width:1920px;height:1080px;overflow:hidden;background:#23293A;color:#fff;margin:0 auto 40px;}
+/* the Lien Negotiator design: the photo panel with the LSH logo on the left, the navy panel, the orange diagonal
+   stripe and the white wedge beside it on the right; covers and section slides: navy with the photo past the stripe */
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block;}
+.panel{position:absolute;left:0;top:0;width:546px;height:1080px;display:block;}
+.deco{position:absolute;left:0;top:0;width:1920px;height:1080px;}
+.kicker{font-size:24px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#E8955A;}
+.title{font-family:'League Spartan',Arial,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.05;color:#fff;letter-spacing:.005em;}
+.bar{height:26px;background:#D2762B;margin:18px 0 30px;flex:none;}
+/* cover and section */
+.cover .wrap,.section .wrap{position:absolute;left:56px;top:250px;width:900px;}
+.cover .title{font-size:112px;margin-top:14px;}
+.section .title{font-size:96px;margin-top:14px;}
+.cover .lead,.section .lead{font-size:40px;font-weight:600;margin-top:28px;color:#E6E8F2;}
+/* content */
+.content .wrap{overflow-wrap:anywhere;position:absolute;left:600px;top:44px;width:980px;bottom:48px;display:flex;flex-direction:column;}
+.content .title{font-size:62px;margin-top:6px;}
+.bodyc{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:40px;}
+.lead{font-size:42px;line-height:1.36;font-weight:600;color:#fff;}
+.lead + ul,.lead + ol,.lead + .ex{margin-top:22px;padding-top:22px;border-top:4px solid #3E4560;}
+ul{list-style:square outside;padding-left:40px;} ol{list-style:decimal outside;padding-left:56px;}
+li{font-size:39px;line-height:1.34;font-weight:600;color:#fff;margin-bottom:24px;padding-left:6px;}
+li::marker{color:#D2762B;} ol li::marker{color:#F0B27A;font-weight:800;}
+ul.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:50px;}
+.ex{border-left:8px solid #D2762B;background:#2E3549;padding:20px 28px;}
+.ex b{display:block;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:#E8955A;margin-bottom:10px;}
+.ex li{font-size:35px;margin-bottom:8px;}
+.big{position:absolute;right:250px;top:330px;font-weight:800;font-size:360px;line-height:1;color:#FFFFFF;opacity:.06;}
+table{border-collapse:collapse;width:100%;font-size:28px;background:#fff;}
+th{background:#F4F6F8;color:#23293A;text-align:center;padding:14px 14px;font-weight:800;border:2px solid #D2762B;}
+td{padding:13px 14px;color:#2D3340;font-weight:600;border:2px solid #D2762B;text-align:center;}
+td:first-child{font-weight:800;}
+table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
+.letter{background:#fff;color:#2D3340;padding:28px 40px;border-top:8px solid #D2762B;}
+.letter p{font-size:28px;line-height:1.45;font-weight:500;margin-bottom:12px;}
+.letter p:first-child{font-weight:800;}
+.imgbox{background:#fff;padding:10px;display:flex;align-items:center;justify-content:center;flex:1;min-height:340px;}
+.imgbox img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
+.img-side{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px;justify-content:flex-start;}
+.img-side .lead{font-size:32px;} .img-side li{font-size:30px;}
+/* visual aids: an icon badge by every title, icon cards for the key points, a numbered chip per step, an icon callout */
+.head{display:flex;align-items:center;gap:26px;}
+.badge{flex:none;width:104px;height:104px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(210,118,43,.22);}
+.head .htext{min-width:0;flex:1;}
+.cards{display:flex;flex-direction:column;gap:16px;}
+.card{display:flex;align-items:center;gap:24px;background:#2E3549;border-left:8px solid #D2762B;border-radius:0 18px 18px 0;padding:16px 24px;}
+.card .txt{font-size:35px;line-height:1.3;font-weight:600;color:#fff;}
+.chip{flex:none;width:76px;height:76px;border-radius:16px;background:#D2762B;display:flex;align-items:center;justify-content:center;
+  font-family:'League Spartan',Arial,sans-serif;font-weight:800;font-size:40px;color:#fff;}
+.cards .txt{flex:1;min-width:0;}
+.callout{display:flex;align-items:center;gap:36px;background:#2E3549;border-radius:22px;padding:34px 40px;border-left:10px solid #D2762B;}
+.callout .big-ic{flex:none;width:150px;height:150px;border-radius:50%;background:#23293A;border:4px solid #D2762B;display:flex;align-items:center;justify-content:center;}
+.callout .lead{flex:1;}
+.ex b{display:flex;align-items:center;gap:12px;}
+.sec-ic{margin-top:46px;width:180px;height:180px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(210,118,43,.22);}
+/* the rationale diagram: nodes joined by arrows */
+.why{display:flex;align-items:stretch;gap:12px;margin-top:30px;}
+.why .node{flex:1;min-width:0;background:#F4F6F8;border-radius:16px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}
+.why .nic{width:72px;height:72px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;}
+.why .node p{font-size:23px;line-height:1.25;font-weight:700;color:#23293A;}
+.why .join{flex:none;align-self:center;font-family:'League Spartan',Arial,sans-serif;font-weight:800;font-size:54px;color:#D2762B;}
+.why-k{margin-top:26px;font-size:20px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#E8955A;}
+/* the topic divider (the user's pattern): the panel, a bar across the top, the section name small over the topic big,
+   an orange bar beside them, and the topic's picture on the right when there is one */
+.topic .tbar{position:absolute;left:600px;top:150px;width:1000px;height:22px;background:#D2762B;}
+.topic .twrap{position:absolute;left:600px;top:290px;width:1060px;height:520px;display:flex;align-items:center;gap:60px;}
+.topic .tvbar{flex:none;width:12px;align-self:stretch;background:#D2762B;}
+.topic .ttext{flex:1;min-width:0;}
+.topic .kicker{font-size:28px;letter-spacing:.2em;}
+.topic .ttitle{font-family:'Montserrat',Arial,sans-serif;font-weight:600;font-size:104px;line-height:1.05;text-transform:uppercase;color:#fff;margin-top:14px;}
+.topic .timg{flex:none;max-width:420px;max-height:460px;background:#fff;padding:16px;}
+.topic .timg img{max-width:388px;max-height:428px;display:block;}
+/* steps as a flow: the numbered cards joined by a line */
+.cards.flow{position:relative;}
+.cards.flow .card{position:relative;}
+.cards.flow .card + .card::before{content:"";position:absolute;left:60px;top:-17px;width:6px;height:18px;background:#D2762B;}
+
+section{font-family:'League Spartan',Arial,sans-serif !important;}
+section.content{background:#F7F8FB !important;color:#1A2238 !important;}
+section.content .title{color:#1A2238 !important;font-weight:800 !important;}
+section.content .kicker{color:#B45309 !important;font-weight:800 !important;}
+section.content .bar{background:#E8B84B !important;}
+section.content p, section.content li, section.content .lead, section.content .txt{color:#1A2238 !important;font-weight:700 !important;font-family:'League Spartan',Arial,sans-serif !important;}
+section.content .card{background:#FFFFFF !important;border:2px solid #E2E8F0;border-left:10px solid #D2762B !important;box-shadow:0 10px 24px -18px rgba(26,34,56,.45);}
+section.content .callout{background:#FFFFFF !important;border:2px solid #E2E8F0;border-left:12px solid #D2762B !important;}
+section.content .callout .big-ic{background:#FFF7ED !important;}
+section.content .ex{background:#FFFBEB !important;border-left-color:#E8B84B !important;}
+section.content .ex b{color:#B45309 !important;}
+section.content .why .node{background:#FFFFFF !important;border:2px solid #E2E8F0;}
+section.content .why-k{color:#B45309 !important;}
+section.content .big{color:rgba(26,34,56,.08) !important;}
+section.content .deco polygon:first-child{fill:#1A2238 !important;}
+section.content table{box-shadow:0 10px 24px -18px rgba(26,34,56,.45);}
+section.content td{color:#1A2238 !important;font-weight:700;}
+section.content ul li::marker, section.content ol li::marker{color:#D2762B;}
+section.content .bodyc > ul, section.content .bodyc > ol, section.content .img-side > ul, section.content .img-side > ol{padding-left:0;}
+section.content .bodyc > ul > li, section.content .bodyc > ol > li{list-style:none;background:#FFFFFF;border:2px solid #E2E8F0;border-left:10px solid #D2762B;border-radius:0 14px 14px 0;padding:10px 22px;margin:0 0 12px;}
+section.content .bodyc > ol{counter-reset:n;} section.content .bodyc > ol > li::before{counter-increment:n;content:counter(n) ". ";color:#D2762B;font-weight:800;}
+</style></head><body>
+<section class="cover" data-document-role="page" data-label="ERISA &amp; Government Plan Liens: Key Slides" data-speaker-notes=""><img class="bg" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/cover.jpg" alt=""><div class="wrap"><p class="kicker">Closing Specialist Training</p><h1 class="title">ERISA &amp; Government Plan Liens: Key Slides</h1><div class="sec-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></div></div></section>
+<section class="content" data-document-role="page" data-label="Why ERISA Liens Are Different" data-speaker-notes="Here is why ERISA liens are different. ERISA plans often claim an absolute right to reimbursement, and because ERISA is federal law, it can override state lien reduction rules. Two state defenses, the made whole doctrine and the common fund doctrine, may not apply. That means negotiation depends entirely on what the plan documents say. Remember the bottom line: ERISA liens are harder to reduce and carry higher risk if mishandled."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">ERISA Liens</p><h2 class="title">Why ERISA Liens Are Different</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><p class="txt">ERISA Plans often have an Absolute Right to reimbursement</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p class="txt">Federal Law can override State Lien Reduction Rules</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p class="txt">Common State Defenses may NOT apply: ❌ Made Whole Doctrine ❌ Common Fund Doctrine</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Why ERISA Liens Are Different" data-speaker-notes="Here is why ERISA liens are different. ERISA plans often claim an absolute right to reimbursement, and because ERISA is federal law, it can override state lien reduction rules. Two state defenses, the made whole doctrine and the common fund doctrine, may not apply. That means negotiation depends entirely on what the plan documents say. Remember the bottom line: ERISA liens are harder to reduce and carry higher risk if mishandled."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">ERISA Liens</p><h2 class="title">Why ERISA Liens Are Different</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
+  <path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" />
+  <path d="M12.5 15.5l2 2" />
+  <path d="M15 13l2 2" />
+</svg></span><p class="txt">Negotiation depends entirely on Plan Documents</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><p class="txt">Bottom Line: ERISA = Harder to reduce, Higher Risk if mishandled</p></div></div><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><p>The employer pays the claims</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M15 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2z" />
+  <path d="M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2" />
+</svg></span><p>The plan documents set the rights</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p>Federal ERISA rules govern the lien</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Made Whole Doctrine" data-speaker-notes="The made whole doctrine says a health plan gets reimbursed only after the client is made whole, meaning all of their losses are covered. In the example, medical bills are six thousand, total losses are ten thousand, and the case settles for eight thousand. The client has not been made whole, so the plan may get a reduced repayment. It protects the client first, but notice the note: it does not apply to ERISA liens."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">State Law Doctrines vs. ERISA</p><h2 class="title">Made Whole Doctrine</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Rule: Health Plan gets reimbursed only after Client is made whole (all Losses covered)</p><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><p class="txt">Note: Protects Client first, but does not apply to ERISA Liens</p></div></div><div class="ex"><b><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E8955A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" />
+  <path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" />
+  <path d="M9.7 17l4.6 0" />
+</svg> Example</b><ul><li>Medical Bills = $6,000</li><li>Total Losses = $10,000</li><li>Settlement = $8,000 → Plan may get reduced Repayment</li></ul></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Self-Funded vs. Fully Insured Plans" data-speaker-notes="This table is the core distinction. A self-funded plan is paid directly by the employer, is governed by federal ERISA, and is the hardest lien to reduce. A fully insured plan is paid by an insurance company, is governed by state law, and is easier. Now the note: a logo like BCBS or UHC does not automatically mean non-ERISA. Big carriers often just administer self-funded employer plans, so never decide the plan type from the card alone."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">ERISA Liens</p><h2 class="title">Self-Funded vs. Fully Insured Plans</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><p class="txt">Note: Logos like BCBS or UHC do not automatically mean non-ERISA.</p></div></div><table><thead><tr><th>Plan Type</th><th>Who Pays</th><th>Governing Law</th><th>Lien Difficulty</th></tr></thead><tbody><tr><td>Self-Funded (ERISA)</td><td>Employer directly</td><td>Federal ERISA</td><td>Hardest</td></tr><tr><td>Fully Insured (Non-ERISA)</td><td>Insurance Company</td><td>State Law</td><td>Easier</td></tr></tbody></table></div></div></section>
+<section class="content" data-document-role="page" data-label="Simple ERISA Spotting Checklist" data-speaker-notes="Here is a simple checklist for spotting a likely ERISA self-funded plan. Look for the employer&#x27;s name or logo on the plan documents, the employer listed as Plan Sponsor, a Summary Plan Description that says self-funded or ERISA plan, language saying the plan is not subject to state insurance laws, or payments coming from an employer benefit fund. Any one of these is a strong signal, so request the Summary Plan Description early."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">Identifying and Confirming ERISA Liens</p><h2 class="title">Simple ERISA Spotting Checklist</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">A Health Plan is most likely ERISA (Self-funded) if you see any of the Following:</p><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><p class="txt">✔ Employer’s Name or Logo on Plan Documents</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 12l2 2l4 -4" />
+</svg></span><p class="txt">✔ Employer listed as the Plan Sponsor</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 12l2 2l4 -4" />
+</svg></span><p class="txt">✔ Summary Plan Description (SPD) says “Self-funded” or “ERISA Plan”</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Simple ERISA Spotting Checklist" data-speaker-notes="Here is a simple checklist for spotting a likely ERISA self-funded plan. Look for the employer&#x27;s name or logo on the plan documents, the employer listed as Plan Sponsor, a Summary Plan Description that says self-funded or ERISA plan, language saying the plan is not subject to state insurance laws, or payments coming from an employer benefit fund. Any one of these is a strong signal, so request the Summary Plan Description early."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">Identifying and Confirming ERISA Liens</p><h2 class="title">Simple ERISA Spotting Checklist</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" />
+  <path d="M15 19l2 2l4 -4" />
+</svg></span><p class="txt">✔ Plan States it is NOT subject to State Insurance Laws</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><p class="txt">✔ Payments come from an Employer Benefit Fund</p></div></div><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><p>The employer pays the claims</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M15 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2z" />
+  <path d="M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2" />
+</svg></span><p>The plan documents set the rights</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p>Federal ERISA rules govern the lien</p></div></div></div></div></section>
+<section class="content has-big" data-document-role="page" data-label="Step 1: Identify the Source Document" data-speaker-notes="Now the verification flowchart. Step one is identifying your source document. What do you actually have in hand? It might be an EOB, a lien or reimbursement letter, a subrogation notice, or a demand from a recovery vendor such as Rawlings, Equian or Optum. Each one points you to who to contact next. Note in the file which document triggered the lien, then proceed to step two."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="big">1</div><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">ERISA Verification Flowchart (Step-by-Step)</p><h2 class="title">Step 1: Identify the Source Document</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">What Document do you have?</p><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 12l2 2l4 -4" />
+</svg></span><p class="txt">☐ EOB</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p class="txt">☐ Lien / Reimbursement Letter</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M21 17h-8l-3.5 -5h-6.5" />
+  <path d="M21 7h-8l-3.495 5" />
+  <path d="M18 10l3 -3l-3 -3" />
+  <path d="M18 20l3 -3l-3 -3" />
+</svg></span><p class="txt">☐ Subrogation Notice</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Step 1: Identify the Source Document" data-speaker-notes="Now the verification flowchart. Step one is identifying your source document. What do you actually have in hand? It might be an EOB, a lien or reimbursement letter, a subrogation notice, or a demand from a recovery vendor such as Rawlings, Equian or Optum. Each one points you to who to contact next. Note in the file which document triggered the lien, then proceed to step two."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">ERISA Verification Flowchart (Step-by-Step)</p><h2 class="title">Step 1: Identify the Source Document</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 12l2 2l4 -4" />
+</svg></span><p class="txt">☐ Demand from Rawlings / Equian / Optum</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+  <path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4z" />
+  <path d="M14 5a2 2 0 0 0 -2 2v10a2 2 0 0 1 -2 2" />
+</svg></span><p class="txt">➡️ Proceed to Step 2</p></div></div><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><p>The employer pays the claims</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M15 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2z" />
+  <path d="M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2" />
+</svg></span><p>The plan documents set the rights</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p>Federal ERISA rules govern the lien</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Quick Decision Rules" data-speaker-notes="These quick decision rules help you classify a plan fast. A TPA or ASO arrangement usually means ERISA. ASO does not mean non-ERISA, because the carrier is administering, not insuring. Rawlings and Equian are not the administrator; they are recovery vendors. And the simplest test: if the employer pays, it is ERISA; if the carrier pays, it is not. Use these as starting rules and confirm with the plan documents."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">ERISA Verification</p><h2 class="title">Quick Decision Rules</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><p class="txt">TPA or ASO = usually ERISA</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 12l2 2l4 -4" />
+</svg></span><p class="txt">ASO ≠ Non‑ERISA</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" />
+  <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" />
+</svg></span><p class="txt">Rawlings/Equian ≠ Administrator</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Quick Decision Rules" data-speaker-notes="These quick decision rules help you classify a plan fast. A TPA or ASO arrangement usually means ERISA. ASO does not mean non-ERISA, because the carrier is administering, not insuring. Rawlings and Equian are not the administrator; they are recovery vendors. And the simplest test: if the employer pays, it is ERISA; if the carrier pays, it is not. Use these as starting rules and confirm with the plan documents."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">ERISA Verification</p><h2 class="title">Quick Decision Rules</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><p class="txt">Employer pays = ERISA</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 12l2 2l4 -4" />
+</svg></span><p class="txt">Carrier pays = not ERISA</p></div></div><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><p>The employer pays the claims</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M15 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2z" />
+  <path d="M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2" />
+</svg></span><p>The plan documents set the rights</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p>Federal ERISA rules govern the lien</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Common Pitfalls" data-speaker-notes="These are the pitfalls we see most. First, Aetna means it&#x27;s insurance. Not necessarily, because Aetna ASO is ERISA. Second, no ERISA mentioned, so it is not ERISA. Wrong, ERISA can still apply, so request the documents. Third, the recovery vendor controls the lien. No, the plan&#x27;s rights come from the plan document, not the vendor&#x27;s letter. In every case the fix is the same: get and read the plan documents."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">ERISA Verification</p><h2 class="title">Common Pitfalls</h2></div></div><div class="bar"></div><div class="bodyc"><ul class="cols"><li>❌ “Aetna means it’s Insurance”</li><li>✅ Aetna ASO = ERISA</li><li>❌ “No ERISA mentioned, so not ERISA”</li><li>✅ ERISA can still apply — Request Documents</li><li>❌ “Recovery Vendor controls the Lien”</li><li>✅ Rights come from the Plan Document</li></ul></div></div></section>
+<section class="content" data-document-role="page" data-label="Quick Reference - ERISA Administrator Guide" data-speaker-notes="This is a quick reference for the names you will see on lien paperwork. UMR and Meritain are primary ERISA TPAs. Aetna, Cigna and BCBS, when acting as ASO, are ERISA administrators. Optum is usually not, since it is typically a pharmacy benefit manager or service provider. Rawlings and Equian are subrogation and recovery vendors. Keep this page handy when you open a new lien."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">Quick Reference</p><h2 class="title">Quick Reference - ERISA Administrator Guide</h2></div></div><div class="bar"></div><div class="bodyc"><table><thead><tr><th>Entity</th><th>ERISA TPA?</th><th>Typical Role</th></tr></thead><tbody><tr><td>UMR</td><td>✅ Yes</td><td>Primary ERISA TPA</td></tr><tr><td>Meritain</td><td>✅ Yes</td><td>Primary ERISA TPA</td></tr><tr><td>Aetna (ASO)</td><td>✅ Yes</td><td>ERISA Administrator</td></tr><tr><td>Cigna (ASO)</td><td>✅ Yes</td><td>ERISA Administrator</td></tr></tbody></table></div></div></section>
+<section class="content" data-document-role="page" data-label="Quick Reference - ERISA Administrator Guide" data-speaker-notes="This is a quick reference for the names you will see on lien paperwork. UMR and Meritain are primary ERISA TPAs. Aetna, Cigna and BCBS, when acting as ASO, are ERISA administrators. Optum is usually not, since it is typically a pharmacy benefit manager or service provider. Rawlings and Equian are subrogation and recovery vendors. Keep this page handy when you open a new lien."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">Quick Reference</p><h2 class="title">Quick Reference - ERISA Administrator Guide</h2></div></div><div class="bar"></div><div class="bodyc"><table><thead><tr><th>Entity</th><th>ERISA TPA?</th><th>Typical Role</th></tr></thead><tbody><tr><td>BCBS (ASO)</td><td>✅ Yes</td><td>ERISA Administrator</td></tr><tr><td>Optum</td><td>❌ Usually No</td><td>PBM or Pharmacy Benefit Manager/Services</td></tr><tr><td>Rawlings</td><td>❌ No</td><td>Subrogation Vendor</td></tr><tr><td>Equian</td><td>❌ No</td><td>Recovery Vendor</td></tr></tbody></table></div></div></section>
+<section class="content" data-document-role="page" data-label="1. Reviewing Plan Language for Ambiguity" data-speaker-notes="Even though ERISA liens are strong, reductions may be possible. The first strategy is reviewing plan language for ambiguity. In the example, the SPD mentions a reimbursement right, but the full plan document is missing or does not match. Pointing out that ERISA enforcement requires clear and consistent plan terms led to a reduction. Your job is to gather both documents and flag differences for the attorney."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">ERISA Negotiation Strategy (High-Level)</p><h2 class="title">1. Reviewing Plan Language for Ambiguity</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Even though ERISA Liens are strong, Reductions may be possible by:</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><p>The employer pays the claims</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M15 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2z" />
+  <path d="M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2" />
+</svg></span><p>The plan documents set the rights</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p>Federal ERISA rules govern the lien</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="1. Reviewing Plan Language for Ambiguity" data-speaker-notes="Even though ERISA liens are strong, reductions may be possible. The first strategy is reviewing plan language for ambiguity. In the example, the SPD mentions a reimbursement right, but the full plan document is missing or does not match. Pointing out that ERISA enforcement requires clear and consistent plan terms led to a reduction. Your job is to gather both documents and flag differences for the attorney."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">ERISA Negotiation Strategy (High-Level)</p><h2 class="title">1. Reviewing Plan Language for Ambiguity</h2></div></div><div class="bar"></div><div class="bodyc"><div class="ex"><b><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E8955A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" />
+  <path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" />
+  <path d="M9.7 17l4.6 0" />
+</svg> Example</b><ul><li>The Summary Plan Description (SPD) references a Reimbursement Right, but the Full Plan Document is missing or does not match the SPD Language. You point out that under ERISA, Enforcement requires Clear and Consistent Plan Terms, and the Administrator agrees to reduce the Lien due to the Lack of Definitive Language.</li></ul></div></div></div></section>
+<section class="content img-only" data-document-role="page" data-label="ERISA Lien Processing Workflow (Step by Step)" data-speaker-notes="This graphic lays out the ERISA lien processing workflow in eight steps: identify ERISA coverage, gather client authorizations, review and analyze the lien, request the payoff or demand statement, negotiate the lien, confirm the lien amount, prepare the settlement documents, and handle disbursement and case closure. A fixed workflow means nothing gets skipped when you are juggling many files. Walk through each box in order."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">ERISA Workflow</p><h2 class="title">ERISA Lien Processing Workflow (Step by Step)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="imgbox"><img src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/img/ln2/p41.png" alt="ERISA Lien Processing Workflow (Step by Step)"></div></div></div></section>
+<section class="content" data-document-role="page" data-label="ERISA Do’s and Don’ts" data-speaker-notes="Here are the do&#x27;s and don&#x27;ts. Do identify ERISA early, gather the plan documents, escalate to the attorney, and narrow unrelated charges. Do not promise reductions, apply state law arguments, negotiate without approval, or share ERISA opinions with clients. If a client asks whether their lien will be reduced, the answer is that the attorney is reviewing it. Following these rules prevents real-world negotiation mistakes."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">ERISA Workflow</p><h2 class="title">ERISA Do’s and Don’ts</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p class="txt">➡️ Prevents Mistakes in Real-world Lien Negotiation</p></div></div><table><thead><tr><th>DO:</th><th>DO NOT:</th></tr></thead><tbody><tr><td>Identify ERISA early</td><td>Promise Reductions</td></tr><tr><td>Gather Plan Documents</td><td>Apply State Law Arguments</td></tr><tr><td>Escalate to Attorney</td><td>Negotiate without Approval</td></tr><tr><td>Narrow Unrelated Charges</td><td>Communicate ERISA Opinions to Clients</td></tr></tbody></table></div></div></section>
+<section class="content" data-document-role="page" data-label="Real-World Negotiation Tips" data-speaker-notes="Reductions on ERISA liens are limited but possible. Three strategies: challenge unrelated charges, use proportional allocation, and present settlement hardship. If a request is denied, follow the escalation flow: a phone call to the adjuster, then supervisor review, then a written justification, then attorney escalation. Document each step so the attorney sees what was already tried, and do not give up after the first no."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-negotiation.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">ERISA Workflow</p><h2 class="title">Real-World Negotiation Tips</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Reductions are limited but possible</p><table><thead><tr><th>Strategies:</th><th>Escalation Flow if denied:</th></tr></thead><tbody><tr><td>Challenge Unrelated Charges</td><td>1. Phone Call to adjuster</td></tr><tr><td>Use Proportional Allocation</td><td>2. Supervisor Review</td></tr><tr><td>Present Settlement Hardship</td><td>3. Written Justification</td></tr><tr><td></td><td>4. Attorney Escalation</td></tr></tbody></table></div></div></section>
+<section class="content" data-document-role="page" data-label="Key Takeaways" data-speaker-notes="Let&#x27;s lock in the takeaways. Early identification prevents settlement delays. ERISA liens override state law. Documentation and authorization are essential. Negotiation is possible but limited, so always escalate to the attorney. And compliance ensures smooth disbursement. If you remember one thing, it is that finding ERISA late is what causes held settlements. Next, we look at some real sample documents."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" />
+  <path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" />
+  <path d="M9.7 17l4.6 0" />
+</svg></span><div class="htext"><p class="kicker">Wrap-Up</p><h2 class="title">Key Takeaways</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><p class="txt">Early Identification prevents Settlement Delays</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><p class="txt">ERISA Liens Override State Law</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6z" />
+  <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
+  <path d="M8 11v-4a4 4 0 1 1 8 0v4" />
+</svg></span><p class="txt">Documentation &amp; Authorization are essential</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Key Takeaways" data-speaker-notes="Let&#x27;s lock in the takeaways. Early identification prevents settlement delays. ERISA liens override state law. Documentation and authorization are essential. Negotiation is possible but limited, so always escalate to the attorney. And compliance ensures smooth disbursement. If you remember one thing, it is that finding ERISA late is what causes held settlements. Next, we look at some real sample documents."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-negotiation.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 12h1m8 -9v1m8 8h1m-15.4 -6.4l.7 .7m12.1 -.7l-.7 .7" />
+  <path d="M9 16a5 5 0 1 1 6 0a3.5 3.5 0 0 0 -1 3a2 2 0 0 1 -4 0a3.5 3.5 0 0 0 -1 -3" />
+  <path d="M9.7 17l4.6 0" />
+</svg></span><div class="htext"><p class="kicker">Wrap-Up</p><h2 class="title">Key Takeaways</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p class="txt">Negotiation is possible but limited → always escalate to Attorney</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><p class="txt">Compliance ensures Smooth Disbursement</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Section 3 – Quick Comparison Table" data-speaker-notes="This table compares private ERISA plans with government plans like Medicare and Medicaid. ERISA plans follow federal ERISA rules and enforce subrogation through plan terms. Government plans run on federal statutes and state regulations, with statutory recovery that is often mandatory. Negotiation flexibility is moderate for ERISA and limited for government plans. Coverage depends on plan documents for ERISA, versus broad uniform statutory rules for government plans."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-erisa.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><div class="htext"><p class="kicker">ERISA vs Government Health Plans – Key Differences</p><h2 class="title">Section 3 – Quick Comparison Table</h2></div></div><div class="bar"></div><div class="bodyc"><table><thead><tr><th>Feature</th><th>Private ERISA Plan</th><th>Government Plan (e.g., Medicare/Medicaid)</th></tr></thead><tbody><tr><td>Governing Law</td><td>Federal ERISA Rules</td><td>Federal Statutes + State Regulations</td></tr><tr><td>Subrogation</td><td>Enforceable via Plan Terms</td><td>Statutory Recovery Rules; often mandatory</td></tr><tr><td>Flexibility in Negotiation</td><td>Moderate; Lien Reductions possible</td><td>Limited; Strict Recovery Formulas</td></tr><tr><td>Coverage Scope</td><td>Based on Plan Documents</td><td>Broad Statutory Coverage; Uniform Rules</td></tr><tr><td>Coordination with Other Insurance</td><td>Allowed, but Plan Rules apply</td><td>Often preempts Other Insurance (Medicare Secondary Payer Rules)</td></tr></tbody></table></div></div></section>
+<section class="topic" data-document-role="page" data-label="Government Health Plans &amp; Lien Management" data-speaker-notes="Now we shift to government health plans and lien management: how Medicare, Medicaid, the VA and ERISA plans are processed in personal injury cases. Each has its own workflow. As we go, notice the shared pattern of identify, notify, get the amount, resolve and close with proof of release, and notice where each plan differs."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-lien.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="tbar"></div><div class="twrap"><div class="tvbar"></div><div class="ttext"><p class="kicker">How Medicare, Medicaid, VA, and ERISA Plans are Processed in PI Cases</p><h2 class="ttitle">Government Health Plans &amp; Lien Management</h2></div></div></section>
+<section class="content" data-document-role="page" data-label="Medicare Lien Workflow – Step by Step" data-speaker-notes="Here is the Medicare lien workflow at a glance. Identify Medicare involvement, report the claim to the BCRC, receive and review the Conditional Payment Letter, dispute unrelated charges, receive the Final Demand Letter, and then pay and close the case with proof of satisfaction. The next six slides take each step in turn. Remember we pay from the final demand, not the conditional payment letter."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg></span><div class="htext"><p class="kicker">Government Health Plans &amp; Lien Management</p><h2 class="title">Medicare Lien Workflow – Step by Step</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">1</span><p class="txt">Identify Medicare Involvement – Age 65+, SSDI, ESRD, ALS</p></div><div class="card"><span class="chip">2</span><p class="txt">Report PI Claim to BCRC (Beneficiary Contact Recovery Center) – provide Accident and Client Info</p></div><div class="card"><span class="chip">3</span><p class="txt">Conditional Payment Letter (CPL) – Review for Unrelated Services</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Medicare Lien Workflow – Step by Step" data-speaker-notes="Here is the Medicare lien workflow at a glance. Identify Medicare involvement, report the claim to the BCRC, receive and review the Conditional Payment Letter, dispute unrelated charges, receive the Final Demand Letter, and then pay and close the case with proof of satisfaction. The next six slides take each step in turn. Remember we pay from the final demand, not the conditional payment letter."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg></span><div class="htext"><p class="kicker">Government Health Plans &amp; Lien Management</p><h2 class="title">Medicare Lien Workflow – Step by Step</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">4</span><p class="txt">Review &amp; Dispute Unrelated Charges – submit Records or Physician Letters</p></div><div class="card"><span class="chip">5</span><p class="txt">Final Demand Letter – receive Final Amount owed</p></div><div class="card"><span class="chip">6</span><p class="txt">Payment &amp; Case Closure – Payment, Proof of Satisfaction, upload to Case File</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Identify Medicaid Coverage" data-speaker-notes="Now the Medicaid workflow. Step one is identifying Medicaid coverage. The client may qualify as low-income, as a child under EPSDT coverage, as disabled, or as pregnant. Look for state Medicaid cards and Medicaid EOBs. Remember that Medicaid is the payer of last resort, which means other coverage, including the settlement, is expected to pay first."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
+  <path d="M3 13h2l2 3l2 -6l1 3h3" />
+</svg></span><div class="htext"><p class="kicker">Medicaid Lien Workflow – Step by Step</p><h2 class="title">Identify Medicaid Coverage</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
+  <path d="M3 13h2l2 3l2 -6l1 3h3" />
+</svg></span><p class="txt">📌 Medicaid is the Payer of Last Resort</p></div></div><table><thead><tr><th>Client qualifies as:</th><th>Look for:</th></tr></thead><tbody><tr><td>Low-income</td><td>State Medicaid Cards</td></tr><tr><td>Child (EPSDT Coverage)</td><td>Medicaid EOBs</td></tr><tr><td>Disabled</td><td></td></tr><tr><td>Pregnant</td><td></td></tr></tbody></table></div></div></section>
+<section class="content has-big" data-document-role="page" data-label="Notify the State Medicaid Agency" data-speaker-notes="Step two is notifying the state Medicaid agency&#x27;s recovery unit. Provide the accident details, attorney information and the claim status. Each state has its own Medicaid recovery process, so check which unit handles recovery in the client&#x27;s state and what forms it requires before you send anything."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="big">2</div><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
+  <path d="M3 13h2l2 3l2 -6l1 3h3" />
+</svg></span><div class="htext"><p class="kicker">Medicaid Lien Workflow – Step by Step</p><h2 class="title">Notify the State Medicaid Agency</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Notify the State Medicaid Recovery Unit. Provide:</p><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M7 6l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-5m0 -6h8m-6 0v-5m2 0h-4" />
+  <path d="M14 8v-2" />
+  <path d="M19 12h2" />
+  <path d="M17.5 15.5l1.5 1.5" />
+  <path d="M17.5 8.5l1.5 -1.5" />
+</svg></span><p class="txt">Accident Details</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p class="txt">Attorney Information</p></div></div><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" />
+  <path d="M15 7a2 2 0 0 1 2 2" />
+  <path d="M15 3a6 6 0 0 1 6 6" />
+</svg></span><p>Report the claim to the BCRC</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M9 9l1 0" />
+  <path d="M9 13l6 0" />
+  <path d="M9 17l6 0" />
+</svg></span><p>Review the Conditional Payment Letter</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2" />
+</svg></span><p>Pay the final demand; get it closed</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Notify the State Medicaid Agency" data-speaker-notes="Step two is notifying the state Medicaid agency&#x27;s recovery unit. Provide the accident details, attorney information and the claim status. Each state has its own Medicaid recovery process, so check which unit handles recovery in the client&#x27;s state and what forms it requires before you send anything."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
+  <path d="M3 13h2l2 3l2 -6l1 3h3" />
+</svg></span><div class="htext"><p class="kicker">Medicaid Lien Workflow – Step by Step</p><h2 class="title">Notify the State Medicaid Agency</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+  <path d="M12 12m-5 0a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" />
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+</svg></span><p class="txt">Claim Status</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
+  <path d="M3 13h2l2 3l2 -6l1 3h3" />
+</svg></span><p class="txt">📌 Each State has its Own Medicaid Recovery Process</p></div></div></div></div></section>
+<section class="content has-big" data-document-role="page" data-label="Request Medicaid Lien Amount" data-speaker-notes="Step three is requesting the Medicaid lien amount. Ask for the statutory lien calculation. Medicaid provides the accident-related medical payments and the total lien amount it claims. Medicaid liens are limited to medical expenses only, so review the list and make sure nothing else has been included in the amount claimed."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="big">3</div><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
+  <path d="M3 13h2l2 3l2 -6l1 3h3" />
+</svg></span><div class="htext"><p class="kicker">Medicaid Lien Workflow – Step by Step</p><h2 class="title">Request Medicaid Lien Amount</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Request Statutory Lien Calculation. Medicaid provides:</p><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M7 6l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-5m0 -6h8m-6 0v-5m2 0h-4" />
+  <path d="M14 8v-2" />
+  <path d="M19 12h2" />
+  <path d="M17.5 15.5l1.5 1.5" />
+  <path d="M17.5 8.5l1.5 -1.5" />
+</svg></span><p class="txt">Accident-related Medical Payments</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p class="txt">Total Lien Amount claimed</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
+  <path d="M3 13h2l2 3l2 -6l1 3h3" />
+</svg></span><p class="txt">📌 Medicaid Liens are limited to Medical Expenses only</p></div></div></div></div></section>
+<section class="content has-big" data-document-role="page" data-label="Apply State-Specific Rules" data-speaker-notes="Step four is applying the state-specific rules. Medicaid lien rules vary by state. Some states allow proportional reductions, attorney fee offsets or client hardship considerations. State law controls how any reduction is calculated, so the attorney decides which rule applies to the file. Your job is to know the state and gather the numbers."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="big">4</div><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
+  <path d="M3 13h2l2 3l2 -6l1 3h3" />
+</svg></span><div class="htext"><p class="kicker">Medicaid Lien Workflow – Step by Step</p><h2 class="title">Apply State-Specific Rules</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Medicaid Lien Rules vary by State. Some States allow:</p><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M9 15l6 -6" />
+  <circle cx="9.5" cy="9.5" r=".5" fill="currentColor" />
+  <circle cx="14.5" cy="14.5" r=".5" fill="currentColor" />
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+</svg></span><p class="txt">Proportional Reductions</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p class="txt">Attorney Fee Offsets</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Apply State-Specific Rules" data-speaker-notes="Step four is applying the state-specific rules. Medicaid lien rules vary by state. Some states allow proportional reductions, attorney fee offsets or client hardship considerations. State law controls how any reduction is calculated, so the attorney decides which rule applies to the file. Your job is to know the state and gather the numbers."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
+  <path d="M3 13h2l2 3l2 -6l1 3h3" />
+</svg></span><div class="htext"><p class="kicker">Medicaid Lien Workflow – Step by Step</p><h2 class="title">Apply State-Specific Rules</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p class="txt">Client Hardship Considerations</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M9 15l6 -6" />
+  <circle cx="9.5" cy="9.5" r=".5" fill="currentColor" />
+  <circle cx="14.5" cy="14.5" r=".5" fill="currentColor" />
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+</svg></span><p class="txt">📌 State Law controls how Reductions are calculated</p></div></div></div></div></section>
+<section class="content has-big" data-document-role="page" data-label="Negotiate (If Allowed)" data-speaker-notes="Step five is negotiating, if the state allows it. Negotiation depends on the state statute. Consider the settlement amount, the attorney fees and costs, and the client&#x27;s net recovery when building the request. The warning matters: not all states allow negotiation, so confirm with the attorney before you ask for a reduction."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-negotiation.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="big">5</div><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
+  <path d="M3 13h2l2 3l2 -6l1 3h3" />
+</svg></span><div class="htext"><p class="kicker">Medicaid Lien Workflow – Step by Step</p><h2 class="title">Negotiate (If Allowed)</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Negotiation depends on State Statute. Consider:</p><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><p class="txt">Settlement Amount</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p class="txt">Attorney Fees and Costs</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Negotiate (If Allowed)" data-speaker-notes="Step five is negotiating, if the state allows it. Negotiation depends on the state statute. Consider the settlement amount, the attorney fees and costs, and the client&#x27;s net recovery when building the request. The warning matters: not all states allow negotiation, so confirm with the attorney before you ask for a reduction."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-negotiation.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
+  <path d="M3 13h2l2 3l2 -6l1 3h3" />
+</svg></span><div class="htext"><p class="kicker">Medicaid Lien Workflow – Step by Step</p><h2 class="title">Negotiate (If Allowed)</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p class="txt">Client’s Net Recovery</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
+  <path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" />
+  <path d="M12.5 15.5l2 2" />
+  <path d="M15 13l2 2" />
+</svg></span><p class="txt">⚠️ Not all States allow Negotiation</p></div></div></div></div></section>
+<section class="content has-big" data-document-role="page" data-label="Payment &amp; Case Closure" data-speaker-notes="Step six is payment and case closure. Submit payment to the state Medicaid agency and obtain the lien release and satisfaction confirmation. Upload the documents to the case file and the lien tracking system. The case is not closed until the lien release is confirmed, so keep following up until it is in the file."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="big">6</div><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
+  <path d="M3 13h2l2 3l2 -6l1 3h3" />
+</svg></span><div class="htext"><p class="kicker">Medicaid Lien Workflow – Step by Step</p><h2 class="title">Payment &amp; Case Closure</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Submit Payment to State Medicaid Agency. Obtain:</p><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p class="txt">Lien Release</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" />
+  <path d="M21 21l-6 -6" />
+  <path d="M7 10l2 2l4 -4" />
+</svg></span><p class="txt">Satisfaction Confirmation</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Payment &amp; Case Closure" data-speaker-notes="Step six is payment and case closure. Submit payment to the state Medicaid agency and obtain the lien release and satisfaction confirmation. Upload the documents to the case file and the lien tracking system. The case is not closed until the lien release is confirmed, so keep following up until it is in the file."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
+  <path d="M3 13h2l2 3l2 -6l1 3h3" />
+</svg></span><div class="htext"><p class="kicker">Medicaid Lien Workflow – Step by Step</p><h2 class="title">Payment &amp; Case Closure</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p class="txt">Upload Documents to: Case File · Lien Tracking System</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 12l2 2l4 -4" />
+</svg></span><p class="txt">📌 Case is not closed until Lien Release is confirmed</p></div></div></div></div></section>
+<section class="content has-big" data-document-role="page" data-label="Identify Medicaid Coverage" data-speaker-notes="Now the VA workflow. The first step is labeled identify Medicaid coverage, but here it is about identifying VA care. Determine whether the client received care at a VA hospital or VA clinic. Only accident-related care is subject to the lien. Check EOBs, VA medical records or provider letters to find out where the client was treated."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="big">1</div><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
+  <path d="M3 13h2l2 3l2 -6l1 3h3" />
+</svg></span><div class="htext"><p class="kicker">VA Health Care Lien Workflow – Step By Step</p><h2 class="title">Identify Medicaid Coverage</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Determine if the Client received Care at:</p><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M18 7v12a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-12l6 -4z" />
+  <path d="M10 13l2 -1l2 1" />
+  <path d="M10 17l2 -1l2 1" />
+  <path d="M10 9l2 -1l2 1" />
+</svg></span><p class="txt">VA Hospital</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 12l2 2l4 -4" />
+</svg></span><p class="txt">VA Clinic</p></div></div><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" />
+  <path d="M15 7a2 2 0 0 1 2 2" />
+  <path d="M15 3a6 6 0 0 1 6 6" />
+</svg></span><p>Report the claim to the BCRC</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M9 9l1 0" />
+  <path d="M9 13l6 0" />
+  <path d="M9 17l6 0" />
+</svg></span><p>Review the Conditional Payment Letter</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2" />
+</svg></span><p>Pay the final demand; get it closed</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Identify Medicaid Coverage" data-speaker-notes="Now the VA workflow. The first step is labeled identify Medicaid coverage, but here it is about identifying VA care. Determine whether the client received care at a VA hospital or VA clinic. Only accident-related care is subject to the lien. Check EOBs, VA medical records or provider letters to find out where the client was treated."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
+  <path d="M3 13h2l2 3l2 -6l1 3h3" />
+</svg></span><div class="htext"><p class="kicker">VA Health Care Lien Workflow – Step By Step</p><h2 class="title">Identify Medicaid Coverage</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M7 6l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-5m0 -6h8m-6 0v-5m2 0h-4" />
+  <path d="M14 8v-2" />
+  <path d="M19 12h2" />
+  <path d="M17.5 15.5l1.5 1.5" />
+  <path d="M17.5 8.5l1.5 -1.5" />
+</svg></span><p class="txt">📌 Only Accident-related Care is subject to Lien</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M18 7v12a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-12l6 -4z" />
+  <path d="M10 13l2 -1l2 1" />
+  <path d="M10 17l2 -1l2 1" />
+  <path d="M10 9l2 -1l2 1" />
+</svg></span><p class="txt">📌 Check EOBs, VA Medical Records, or Provider Letters</p></div></div></div></div></section>
+<section class="content has-big" data-document-role="page" data-label="VA Assertion of Claim" data-speaker-notes="Step two is the VA&#x27;s assertion of its claim. The VA asserts its lien under 38 U.S.C. section 1729 and claims reimbursement from the client&#x27;s settlement. Provide the VA with the accident details, attorney information and insurance details. The VA must be notified of the personal injury claim, and timely reporting prevents disputes or delays later."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-military.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="big">2</div><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M18 7v12a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-12l6 -4z" />
+  <path d="M10 13l2 -1l2 1" />
+  <path d="M10 17l2 -1l2 1" />
+  <path d="M10 9l2 -1l2 1" />
+</svg></span><div class="htext"><p class="kicker">VA Health Care Lien Workflow – Step By Step</p><h2 class="title">VA Assertion of Claim</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M18 7v12a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-12l6 -4z" />
+  <path d="M10 13l2 -1l2 1" />
+  <path d="M10 17l2 -1l2 1" />
+  <path d="M10 9l2 -1l2 1" />
+</svg></span><p class="txt">VA asserts Lien under 38 U.S.C. §1729</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p class="txt">Claims Reimbursement from Client Settlement</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M7 6l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-5m0 -6h8m-6 0v-5m2 0h-4" />
+  <path d="M14 8v-2" />
+  <path d="M19 12h2" />
+  <path d="M17.5 15.5l1.5 1.5" />
+  <path d="M17.5 8.5l1.5 -1.5" />
+</svg></span><p class="txt">Provide to VA: Accident Details · Attorney Information · Insurance Details</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="VA Assertion of Claim" data-speaker-notes="Step two is the VA&#x27;s assertion of its claim. The VA asserts its lien under 38 U.S.C. section 1729 and claims reimbursement from the client&#x27;s settlement. Provide the VA with the accident details, attorney information and insurance details. The VA must be notified of the personal injury claim, and timely reporting prevents disputes or delays later."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-military.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M18 7v12a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-12l6 -4z" />
+  <path d="M10 13l2 -1l2 1" />
+  <path d="M10 17l2 -1l2 1" />
+  <path d="M10 9l2 -1l2 1" />
+</svg></span><div class="htext"><p class="kicker">VA Health Care Lien Workflow – Step By Step</p><h2 class="title">VA Assertion of Claim</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M18 7v12a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-12l6 -4z" />
+  <path d="M10 13l2 -1l2 1" />
+  <path d="M10 17l2 -1l2 1" />
+  <path d="M10 9l2 -1l2 1" />
+</svg></span><p class="txt">📌 VA must be notified of the PI Claim</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M4 5m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+  <path d="M16 3l0 4" />
+  <path d="M8 3l0 4" />
+  <path d="M4 11l16 0" />
+  <path d="M8 15h2v2h-2z" />
+</svg></span><p class="txt">📌 Timely Reporting prevents Disputes or Delays</p></div></div></div></div></section>
+<section class="content has-big" data-document-role="page" data-label="Request Itemized Charges" data-speaker-notes="Step three is requesting itemized charges. Ask the VA for a detailed breakdown of charges and review it carefully for accident relation, dates of service, and services that are not covered or unrelated. Only accident-related treatment can be reimbursed, and documentation is key for both the review and any negotiation."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-military.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="big">3</div><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M18 7v12a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-12l6 -4z" />
+  <path d="M10 13l2 -1l2 1" />
+  <path d="M10 17l2 -1l2 1" />
+  <path d="M10 9l2 -1l2 1" />
+</svg></span><div class="htext"><p class="kicker">VA Health Care Lien Workflow – Step By Step</p><h2 class="title">Request Itemized Charges</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Request Detailed Breakdown of Charges from VA. Review carefully for:</p><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M7 6l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-5m0 -6h8m-6 0v-5m2 0h-4" />
+  <path d="M14 8v-2" />
+  <path d="M19 12h2" />
+  <path d="M17.5 15.5l1.5 1.5" />
+  <path d="M17.5 8.5l1.5 -1.5" />
+</svg></span><p class="txt">Accident Relation</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M4 5m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+  <path d="M16 3l0 4" />
+  <path d="M8 3l0 4" />
+  <path d="M4 11l16 0" />
+  <path d="M8 15h2v2h-2z" />
+</svg></span><p class="txt">Dates of Service</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 12l2 2l4 -4" />
+</svg></span><p class="txt">Services not covered or unrelated</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Request Itemized Charges" data-speaker-notes="Step three is requesting itemized charges. Ask the VA for a detailed breakdown of charges and review it carefully for accident relation, dates of service, and services that are not covered or unrelated. Only accident-related treatment can be reimbursed, and documentation is key for both the review and any negotiation."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-military.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M18 7v12a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-12l6 -4z" />
+  <path d="M10 13l2 -1l2 1" />
+  <path d="M10 17l2 -1l2 1" />
+  <path d="M10 9l2 -1l2 1" />
+</svg></span><div class="htext"><p class="kicker">VA Health Care Lien Workflow – Step By Step</p><h2 class="title">Request Itemized Charges</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M7 6l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-5m0 -6h8m-6 0v-5m2 0h-4" />
+  <path d="M14 8v-2" />
+  <path d="M19 12h2" />
+  <path d="M17.5 15.5l1.5 1.5" />
+  <path d="M17.5 8.5l1.5 -1.5" />
+</svg></span><p class="txt">📌 Only Accident-related Treatment can be reimbursed</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 12.572l-7.5 7.428l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.5 6.572" />
+  <path d="M12 6l-3.293 3.293a1 1 0 0 0 0 1.414l.543 .543c.69 .69 1.81 .69 2.5 0l1 -1a3.182 3.182 0 0 1 4.5 0l2.25 2.25" />
+  <path d="M12.5 15.5l2 2" />
+  <path d="M15 13l2 2" />
+</svg></span><p class="txt">📌 Documentation is key for Review and Negotiation</p></div></div></div></div></section>
+<section class="content has-big" data-document-role="page" data-label="Limited Negotiation" data-speaker-notes="Step four is limited negotiation. The VA may allow reductions based on hardship, or adjustments according to statutory formulas. But negotiation is very limited compared to ERISA, and most reductions require attorney review. So prepare the hardship facts and the numbers, and let the attorney decide whether to make the request."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-negotiation.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="big">4</div><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M18 7v12a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-12l6 -4z" />
+  <path d="M10 13l2 -1l2 1" />
+  <path d="M10 17l2 -1l2 1" />
+  <path d="M10 9l2 -1l2 1" />
+</svg></span><div class="htext"><p class="kicker">VA Health Care Lien Workflow – Step By Step</p><h2 class="title">Limited Negotiation</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">VA may allow:</p><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M9 15l6 -6" />
+  <circle cx="9.5" cy="9.5" r=".5" fill="currentColor" />
+  <circle cx="14.5" cy="14.5" r=".5" fill="currentColor" />
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+</svg></span><p class="txt">Reductions based on Hardship</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M4 3m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" />
+  <path d="M8 7m0 1a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1z" />
+  <path d="M8 14l0 .01" />
+  <path d="M12 14l0 .01" />
+  <path d="M16 14l0 .01" />
+  <path d="M8 17l0 .01" />
+  <path d="M12 17l0 .01" />
+  <path d="M16 17l0 .01" />
+</svg></span><p class="txt">Adjustments according to Statutory Formulas</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Limited Negotiation" data-speaker-notes="Step four is limited negotiation. The VA may allow reductions based on hardship, or adjustments according to statutory formulas. But negotiation is very limited compared to ERISA, and most reductions require attorney review. So prepare the hardship facts and the numbers, and let the attorney decide whether to make the request."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-negotiation.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M18 7v12a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-12l6 -4z" />
+  <path d="M10 13l2 -1l2 1" />
+  <path d="M10 17l2 -1l2 1" />
+  <path d="M10 9l2 -1l2 1" />
+</svg></span><div class="htext"><p class="kicker">VA Health Care Lien Workflow – Step By Step</p><h2 class="title">Limited Negotiation</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M3 21l18 0" />
+  <path d="M9 8l1 0" />
+  <path d="M9 12l1 0" />
+  <path d="M9 16l1 0" />
+  <path d="M14 8l1 0" />
+  <path d="M14 12l1 0" />
+  <path d="M14 16l1 0" />
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
+</svg></span><p class="txt">⚠️ Negotiation is very limited compared to ERISA</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M9 15l6 -6" />
+  <circle cx="9.5" cy="9.5" r=".5" fill="currentColor" />
+  <circle cx="14.5" cy="14.5" r=".5" fill="currentColor" />
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+</svg></span><p class="txt">📌 Most Reductions require Attorney Review</p></div></div></div></div></section>
+<section class="content has-big" data-document-role="page" data-label="Payment &amp; Case Closure" data-speaker-notes="The last step is payment and case closure. Submit payment to the VA for the final lien amount, obtain proof of satisfaction or a release, and upload it to the case file and the lien tracking system. The lien is not closed until the release is confirmed, and good documentation keeps the firm compliant and avoids liability."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-military.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="big">5</div><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M18 7v12a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-12l6 -4z" />
+  <path d="M10 13l2 -1l2 1" />
+  <path d="M10 17l2 -1l2 1" />
+  <path d="M10 9l2 -1l2 1" />
+</svg></span><div class="htext"><p class="kicker">VA Health Care Lien Workflow – Step By Step</p><h2 class="title">Payment &amp; Case Closure</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M18 7v12a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-12l6 -4z" />
+  <path d="M10 13l2 -1l2 1" />
+  <path d="M10 17l2 -1l2 1" />
+  <path d="M10 9l2 -1l2 1" />
+</svg></span><p class="txt">Submit Payment to VA for Final Lien Amount</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 12l2 2l4 -4" />
+</svg></span><p class="txt">Obtain Proof of Satisfaction / Release</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p class="txt">Upload to case File and Lien Tracking System</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Payment &amp; Case Closure" data-speaker-notes="The last step is payment and case closure. Submit payment to the VA for the final lien amount, obtain proof of satisfaction or a release, and upload it to the case file and the lien tracking system. The lien is not closed until the release is confirmed, and good documentation keeps the firm compliant and avoids liability."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-military.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M18 7v12a2 2 0 0 1 -2 2h-8a2 2 0 0 1 -2 -2v-12l6 -4z" />
+  <path d="M10 13l2 -1l2 1" />
+  <path d="M10 17l2 -1l2 1" />
+  <path d="M10 9l2 -1l2 1" />
+</svg></span><div class="htext"><p class="kicker">VA Health Care Lien Workflow – Step By Step</p><h2 class="title">Payment &amp; Case Closure</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p class="txt">📌 Lien is not considered closed until Release is confirmed</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M15 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2z" />
+  <path d="M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2" />
+</svg></span><p class="txt">📌 Documentation ensures Compliance and avoids Liability</p></div></div></div></div></section>
+</body></html>
