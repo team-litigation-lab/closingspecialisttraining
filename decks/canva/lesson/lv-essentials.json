@@ -1,0 +1,440 @@
+{
+ "id": "lesson-lv-essentials",
+ "title": "Lien Balance Verification Essentials",
+ "footer": "Lien Balance Verification · Day 2",
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "Closing Specialist Training",
+   "title": "Lien Balance Verification Essentials",
+   "src": [
+    "lv2",
+    4
+   ],
+   "notes": ""
+  },
+  {
+   "kicker": "Lien Balance Verification Request",
+   "title": "Process Flow",
+   "lead": "This Essential Step guarantees Protection for both the Firm and the Client from Medical Expenses that surpass the Established Limits, which could result in Increased Losses or Liability during the Claim’s Settlement Process.",
+   "type": "content",
+   "src": [
+    "lv2",
+    4
+   ],
+   "notes": "Why do we verify? This essential step protects both the firm and the client from medical expenses that go beyond the established limits. If we pay off a number nobody confirmed, the firm can carry the loss or the liability, and the client's net shrinks. Verifying the balance before settlement closes is how we avoid those surprises during the claim's settlement process."
+  },
+  {
+   "kicker": "Summary",
+   "title": "Purpose and Relevance",
+   "lead": "Verifying Lien Balances is essential in Legal and Financial Cases involving Medical Treatments. A Lien is a Legal Claim on Part of the Settlement owed to Healthcare Providers before the Client receives their Net Amount. This Verification ensures Accurate Allocation of Funds, safeguarding both the Client and the Company from Discrepancies.",
+   "notes": "Here we revisit the basics. A lien is a legal claim on part of the settlement, owed to healthcare providers before the client receives their net amount. Verification means getting the lienholder to confirm what is actually owed. That ensures accurate allocation of funds and protects both the client and the company from discrepancies. A common mistake is relying on an old bill amount from months ago. Ask the group: who gets paid first, the lienholders or the client?",
+   "type": "content",
+   "src": [
+    "lv3",
+    39
+   ]
+  },
+  {
+   "kicker": "Summary",
+   "title": "Impact on Settlements",
+   "lead": "Unverified Liens can significantly reduce the Final Amount the Client takes Home. Therefore, the Verification Process ensures all Bills and Liens are legitimate and accounted for, preventing overpayment or double Payment.",
+   "notes": "This slide is about the client's bottom line. Every dollar of lien we pay comes out of the client's net, so an unverified lien can significantly reduce what they take home. Verification confirms each bill and lien is legitimate and accounted for. Picture a provider that was already paid by health insurance but still shows the full charge; without verification we could pay it twice. Ask trainees: what two problems does verification prevent? Overpayment and double payment.",
+   "type": "content",
+   "src": [
+    "lv3",
+    40
+   ]
+  },
+  {
+   "kicker": "Process Flow",
+   "title": "Step 1: Gather Relevant Information",
+   "bullets": [
+    "Client Details: Full Name, Claim Number, Date of Birth, and Case Number.",
+    "Lienholder Information: Name of the Lienholder (e.g., Attorney, Health Insurance Provider, Medical Provider, or Hospital).",
+    "Service Details: The Dates of Service or Treatment, and the Total Amount claimed to be owed."
+   ],
+   "type": "content",
+   "src": [
+    "lv2",
+    5
+   ],
+   "notes": "Step one is gathering the relevant information. You need the client details: full name, claim number, date of birth and case number. You need the lienholder information, meaning who is holding the lien, whether that is an attorney, a health insurer, a medical provider or a hospital. And you need the service details: the dates of service or treatment and the total amount claimed. Missing details slow everything down, so check this list before you draft."
+  },
+  {
+   "kicker": "Process Flow",
+   "title": "Step 2: Draft the Lien Balance Verification Request",
+   "lead": "The Request should be formal, Concise, and provide the Essential Information needed by the Lienholder to process the Verification.",
+   "type": "content",
+   "src": [
+    "lv2",
+    6
+   ],
+   "notes": "Step two is drafting the Lien Balance Verification request. Keep it formal and concise. The lienholder's billing team should be able to read it quickly and know whose account we are asking about and what we need back. Include the essential information from step one so they can process the verification without having to come back to us with questions."
+  },
+  {
+   "kicker": "Lien Balance Verification Request",
+   "title": "Process Flow",
+   "lead": "When contacting Collections Agencies regarding Liens that have been sent to them, be sure to inquire about the Clients' Balances. Additionally, request an Email or Fax Confirmation that clearly displays the Clients' Balances.",
+   "type": "content",
+   "src": [
+    "lv2",
+    8
+   ],
+   "notes": "Sometimes a provider has sent the account to a collections agency. When that happens, the agency is who you contact about the balance. Ask specifically for the client's balance, and do not settle for a verbal figure. Request an email or fax confirmation that clearly displays the balance, so the file has written proof of what the agency says is owed."
+  },
+  {
+   "kicker": "Process Flow",
+   "title": "Request Letter for Lien Verification",
+   "image": "/decks/canva/img/lv2/p09.png",
+   "type": "content",
+   "src": [
+    "lv2",
+    9
+   ],
+   "notes": "Here is a sample request letter for lien verification. Notice the callouts. Edit the line showing how it is being sent, facsimile, email or both, and make sure the fax number or email address matches. Add your initials beside the attorney's initials in small caps. The response section asks for last day of treatment, whether treatment is complete, total charges, insurance payments, adjustments and the final lien balance, plus a billing statement."
+  },
+  {
+   "kicker": "Process Flow",
+   "title": "Step 3: Send the Lien Balance Verification Request",
+   "lead": "Send the Request via Certified Mail, Email, or Fax (depending on the Entity’s Preference ) ensuring you have a Record of the Request for tracking and Follow-up.",
+   "type": "content",
+   "src": [
+    "lv2",
+    10
+   ],
+   "notes": "Step three is sending the request. Use whatever method the lienholder prefers, whether that is certified mail, email or fax. Whichever you use, make sure you keep a record that it went out. That record is what lets you follow up with confidence and show exactly when the request was made, for example the fax confirmation sheet or the sent email saved to the file."
+  },
+  {
+   "kicker": "Process Flow",
+   "title": "Step 4: Review the Lienholder’s Response",
+   "lead": "Once you receive the Response, review the Balance Details and ensure all Charges are accurate and consistent with what has been documented in your Records.",
+   "type": "content",
+   "src": [
+    "lv2",
+    11
+   ],
+   "notes": "Step four is reviewing the lienholder's response. Do not just copy the balance into the file. Review the balance details and make sure every charge is accurate and consistent with what is already documented in our records, such as treatment dates and payments we know about. If something does not match, that is a discrepancy to raise before the number is relied on."
+  },
+  {
+   "kicker": "Step 4: Review the Lienholder’s Response",
+   "title": "Process Flow",
+   "lead": "If you received a Verified Information via Phone, proceed to sending a Confirmation Letter or Email for Documentation Purposes.",
+   "type": "content",
+   "src": [
+    "lv2",
+    12
+   ],
+   "notes": "Sometimes a billing representative will verify the balance over the phone. That is helpful, but a phone call is not documentation. Follow up by sending a confirmation letter or email that puts what you were told in writing. That way the file has a record if the number is ever questioned later. Let's look at an example of that confirmation email next."
+  },
+  {
+   "kicker": "Process Flow",
+   "title": "Step 5: Negotiate if Necessary",
+   "lead": "If Discrepancies are found or if the Lien Amount is higher than expected, engage in Negotiations with the Lienholder to resolve any Issues or Disputes.",
+   "type": "content",
+   "src": [
+    "lv2",
+    14
+   ],
+   "notes": "Step five is negotiating if necessary. If the response shows discrepancies, or the lien amount is higher than expected, we engage with the lienholder to resolve the issue or dispute. Sometimes that simply means correcting an error. Other times it means a reduction request, which is covered in the reductions training. Always follow the firm's approval process and get any agreed amount in writing."
+  },
+  {
+   "kicker": "Process Flow",
+   "title": "Step 1",
+   "lead": "Access your CMS and navigate to the Meds Tab to locate the Provider to whom you will be sending the Request to.",
+   "type": "content",
+   "src": [
+    "lv2",
+    16
+   ],
+   "notes": "Step one in the CMS is opening the client's matter and going to the Meds Tab, where the treating providers are listed. Find the provider you are sending the request to, and confirm it is the right entity and location. Picking the wrong provider entry means the request goes to the wrong place or carries the wrong contact details."
+  },
+  {
+   "kicker": "Process Flow",
+   "title": "Step 2",
+   "lead": "Navigate to the Medical LOR & Lien Balance Verification Section within the Meds Tab.",
+   "bullets": [
+    "Then, proceed to the Lien BV for Provider and Lien Holder, and select the “Lien BV v2 – Provider and Lien Holder (Date)” Template."
+   ],
+   "type": "content",
+   "src": [
+    "lv2",
+    20
+   ],
+   "notes": "Step three is selecting the template. Within the Meds Tab, go to the Medical LOR and Lien Balance Verification section. Then open Lien BV for Provider and Lien Holder and select the template called Lien BV v2, Provider and Lien Holder, with the date. Using the current template keeps every letter consistent and makes sure it asks for all the right fields."
+  },
+  {
+   "kicker": "Step 5",
+   "title": "Process Flow",
+   "image": "/decks/canva/img/lv2/p28.png",
+   "type": "content",
+   "src": [
+    "lv2",
+    28
+   ],
+   "notes": "Here is a sample healthcare provider balance verification form. It is clearly marked as not a medical records or bills request, so the provider does not route it to records. It names the facility and the client, the date of loss and dates of service, and asks for total charges, insurance available, whether any insurance has not been billed, the amount already paid, and the payors on the account."
+  },
+  {
+   "kicker": "Process Flow",
+   "title": "Step 6",
+   "lead": "Save the Letter in your CMS or Drive, adhering to your Firm's Established Protocols.",
+   "type": "content",
+   "src": [
+    "lv2",
+    31
+   ],
+   "notes": "Next, save the letter in your CMS or Drive, following the firm's established protocols for naming and location. A saved letter is your proof of what was asked and when, and it lets anyone on the team pick up the file and follow up if you are out."
+  },
+  {
+   "kicker": "Process Flow",
+   "title": "Final Lien Ledger",
+   "lead": "A Final Lien Ledger is a Detailed Document that summarizes all Transactions related to the Lien, including Charges, Credits, Payments, and Adjustments. This Ledger is typically used to ensure that all Financial Aspects of the Lien have been accounted for accurately before closing out the Lien with a Final Payment.",
+   "type": "content",
+   "src": [
+    "lv2",
+    38
+   ],
+   "notes": "A Final Lien Ledger is a detailed document summarizing every transaction on the lien: charges, credits, payments and adjustments. Its purpose is to make sure every financial piece is accounted for accurately before we close out the lien with a final payment. Think of it as the reconciliation behind the balance figure."
+  },
+  {
+   "kicker": "Final Lien Ledger",
+   "title": "Process Flow",
+   "type": "content",
+   "src": [
+    "lv2",
+    39
+   ],
+   "notes": "When the ledger arrives, verify it before you save it. Check the name of the client, the name of the medical provider, the last day of treatment, the final lien balance amount, and the date it was signed. A ledger with the wrong client name or the wrong provider should never be filed as final.",
+   "lead": "Once received, Verify the Accuracy of the Document and save accordingly:",
+   "bullets": [
+    "Name of the Client",
+    "Name of the Medical Provider",
+    "LDT (Last Day of Treatment)"
+   ]
+  },
+  {
+   "kicker": "Final Lien Ledger",
+   "title": "Process Flow",
+   "type": "content",
+   "src": [
+    "lv2",
+    39
+   ],
+   "notes": "When the ledger arrives, verify it before you save it. Check the name of the client, the name of the medical provider, the last day of treatment, the final lien balance amount, and the date it was signed. A ledger with the wrong client name or the wrong provider should never be filed as final.",
+   "bullets": [
+    "Final Lien Balance Amount",
+    "Date Signed"
+   ]
+  },
+  {
+   "kicker": "Final Lien Ledger",
+   "title": "Key Points",
+   "type": "content",
+   "src": [
+    "lv2",
+    40
+   ],
+   "notes": "Here are the key points a Final Lien Ledger should show. Outstanding charges, meaning the original charges that built the balance. Payments made to the lienholder, with dates and amounts. Adjustments, such as negotiated discounts, documented clearly. And once the lien is fully paid, the balance should show zero dollars, meaning the lien has been satisfied.",
+   "bullets": [
+    "Outstanding Charges: Detail any Original Charges that contributed to the Lien Balance.",
+    "Payments: Include all Payments made to the Lienholder, Specifying Dates and Amounts."
+   ]
+  },
+  {
+   "kicker": "Final Lien Ledger",
+   "title": "Key Points",
+   "type": "content",
+   "src": [
+    "lv2",
+    40
+   ],
+   "notes": "Here are the key points a Final Lien Ledger should show. Outstanding charges, meaning the original charges that built the balance. Payments made to the lienholder, with dates and amounts. Adjustments, such as negotiated discounts, documented clearly. And once the lien is fully paid, the balance should show zero dollars, meaning the lien has been satisfied.",
+   "bullets": [
+    "Adjustments: If any Reductions or Adjustments were applied to the Lien (e.g., Negotiated Discounts), those should be documented.",
+    "Final Payment: Once the Lien has been fully paid, the Balance should reflect $0, signifying that the Lien has been satisfied."
+   ]
+  },
+  {
+   "kicker": "Final Lien Ledger",
+   "title": "Process Flow",
+   "lead": "Ensure that the Final Lien Ledger is free of Discrepancies, as it will serve as the Partial Reference for fully resolving the Case. It is essential that all Parties involved are fully informed of the Final Balance to maintain Transparency.",
+   "type": "content",
+   "src": [
+    "lv2",
+    41
+   ],
+   "notes": "The ledger must be free of discrepancies, because it serves as a reference for resolving the case. If something does not reconcile, such as a missing payment or a reduction that was not applied, resolve it before disbursement. Everyone involved should know the final balance, so the process stays transparent and there are no surprises."
+  },
+  {
+   "kicker": "Process Flow",
+   "title": "Tracking",
+   "bullets": [
+    "Ensure your CRM or Tracking System is updated with each Client's Balance as per their Respective Provider.",
+    "Store all Confirmation Documents and Files from Providers—whether received via Email, Fax, or Portal—within your CRM."
+   ],
+   "type": "content",
+   "src": [
+    "lv2",
+    43
+   ],
+   "notes": "Keep your CRM or tracking system updated with each client's balance for each provider. Then store every confirmation document from providers in the CRM, whether it arrived by email, fax or portal. That way the file shows both the current verified number and the proof behind it, and nobody has to hunt through an inbox to find it."
+  },
+  {
+   "kicker": "Tracking",
+   "title": "Process Flow",
+   "lead": "Update the Balance Verification Tracker to ensure that Requests were sent for Balance Verification for all the Clients. Make certain that the Notes on the Trackers are precise and accurate for more Straightforward Tracking in the Future, especially if there are Changes to the Balances for each Provider in Relation to the Client's Case.",
+   "type": "content",
+   "src": [
+    "lv2",
+    49
+   ],
+   "notes": "Update the Balance Verification Tracker so we can confirm requests were sent for every client, not just the ones we remembered. Keep your notes precise and accurate. The next person reading them needs to know what was sent, to whom, and what came back, especially when a provider's balance changes during the client's case."
+  },
+  {
+   "kicker": "Entities Involved",
+   "title": "Participating Entities",
+   "lead": "Several Entities can place a Lien on a Client's Injury Claim to ensure they are reimbursed once a Settlement is reached. These Liens represent a Legal Right to a Portion of the Settlement Funds for the Payment of Services rendered or Costs incurred.",
+   "notes": "Now we cover who can place a lien on a claim. Several types of entities can hold a lien, and each one represents a legal right to a portion of the settlement for services rendered or costs incurred. Knowing who the lienholder is shapes who you contact and what documents you request. For example, a provider lien and a lien owned by a funding company are verified with different parties. Ask the group to name as many types of lienholders as they can before we go through them.",
+   "type": "content",
+   "src": [
+    "lv3",
+    4
+   ]
+  },
+  {
+   "kicker": "Participating Entities",
+   "title": "Medical Providers",
+   "lead": "Doctors, Chiropractors, and Other Medical Professionals who provided Care on a Lien Basis can claim Reimbursement for their Services from the Settlement. These Liens ensure that the Medical Professionals are compensated for the Treatments provided to the Client without Upfront Payment.",
+   "notes": "First, medical providers. Doctors, chiropractors and other professionals who treated the client on a lien basis can claim reimbursement from the settlement. Treating on lien means the client did not pay upfront, and the provider waits for the case to resolve. These are among the most common liens a Settlement and Liens Specialist sees. For example, a chiropractor who treated the client for months after the accident will expect payment from the settlement. Ask trainees: why would a provider agree to wait for payment?",
+   "type": "content",
+   "src": [
+    "lv3",
+    5
+   ]
+  },
+  {
+   "kicker": "Participating Entities",
+   "title": "Hospitals",
+   "lead": "Hospitals can place Liens for the Services they rendered, including Emergency Care, Surgeries, and any Other Medical Treatments. In some Cases, the Hospital may place a Lien even if Health Insurance covered some Costs, depending on State Laws and Specific Agreements.",
+   "notes": "Next, hospitals. Hospitals can place liens for emergency care, surgeries and other treatment. Note the point on the slide: in some cases a hospital may place a lien even when health insurance covered part of the costs, depending on state law and specific agreements. That is exactly why we verify instead of assuming. A hospital lien may show the full billed charges while the insurer already paid a portion. Your job is to confirm what is actually owed and flag anything unusual to the attorney.",
+   "type": "content",
+   "src": [
+    "lv3",
+    6
+   ]
+  },
+  {
+   "kicker": "Participating Entities",
+   "title": "Third Party Lien Funders",
+   "lead": "Private Companies that provide Loans or Cash Advances for Medical Bills or Legal Fees in Exchange for a Claim against the Settlement.",
+   "notes": "Third-party lien funders are private companies that provide loans or cash advances for medical bills or legal fees in exchange for a claim against the settlement. They are not the treating provider, so their paperwork and balances look different. Always get a current figure in writing close to disbursement. A common mistake is paying the provider directly when the right to payment actually belongs to the funder. Next, we look at duplicate liens, where this often matters.",
+   "type": "content",
+   "src": [
+    "lv3",
+    11
+   ]
+  },
+  {
+   "kicker": "Process Flow",
+   "title": "When a Lien Is Held by a Funder",
+   "lead": "Observe that in this Instance, the Liens are handled by RDG Holdings, LLC instead of the Facility itself.",
+   "bullets": [
+    "This Scenario occurs when Medical Providers sell their Invoices, transferring their Rights to reimbursement to a Third-party Entity, typically a Lienholder or a Medical Finance Company."
+   ],
+   "notes": "In this example, the liens are handled by RDG Holdings, LLC instead of the facility itself. This happens when a medical provider sells its invoices, transferring its right to reimbursement to a third party such as a lienholder or medical finance company. Practically, the verification request goes to that company, not the clinic. Ask the group: if the clinic says the account is zero, does that mean nothing is owed? Not necessarily, because the balance may now sit with the funder.",
+   "type": "content",
+   "src": [
+    "lv3",
+    15
+   ]
+  },
+  {
+   "kicker": "Process Flow",
+   "title": "Check for Duplicate Liens",
+   "lead": "In some Cases, the Same Medical Bill may be sold to Multiple Parties, resulting in Duplicate Liens. Ensure that there is only one Valid Lienholder for the Same Set of Services.",
+   "notes": "Now duplicate liens. Sometimes the same medical bill gets sold to more than one party, and you end up with two lienholders claiming the same services. There should only be one valid lienholder for any given set of services. If we pay both, the client's net is reduced twice for the same treatment. Watch for liens with the same dates of service and similar amounts from different companies. Ask trainees: what would make you suspect a duplicate?",
+   "type": "content",
+   "src": [
+    "lv3",
+    18
+   ]
+  },
+  {
+   "kicker": "Process Flow",
+   "title": "Request Lien Documentation",
+   "lead": "Request Lien Documentation from all Lien Claimants, including the Lien Agreement, Proof of Assignment from the Medical Provider, and supporting Filings or Notices. Compare Dates and Details to find Inconsistencies or Duplications.",
+   "notes": "When you suspect duplicates, request lien documentation from every claimant. That means the lien agreement, proof of assignment from the medical provider, and any supporting filings or notices. Then compare the dates and details side by side. If one assignment is dated before another, or the dates of service only partly overlap, those inconsistencies tell you where to dig. Do not decide who is valid on your own; document the conflict and escalate it.",
+   "type": "content",
+   "src": [
+    "lv3",
+    19
+   ]
+  },
+  {
+   "kicker": "Process Flow",
+   "title": "Verify with the Original Provider",
+   "lead": "Contact the Original Medical Provider to verify the Assigned Debt Party. Clarify if Multiple Lienholders were assigned or if an Administrative Error occurred, ensuring only Legitimate Lienholders claim the Payment.",
+   "notes": "Next, go back to the source. Contact the original medical provider and ask them to confirm who the debt was assigned to. Clarify whether multiple lienholders were assigned or whether it was an administrative error. The provider's confirmation, in writing, is what lets us pay only the legitimate lienholder. Ask the group: why is the provider the best party to settle a duplicate dispute?",
+   "type": "content",
+   "src": [
+    "lv3",
+    20
+   ]
+  },
+  {
+   "kicker": "Chartswap",
+   "title": "What Is ChartSwap?",
+   "lead": "ChartSwap is a Secure, HIPAA-compliant Platform designed to facilitate the Exchange of Medical Records, Bills, and Other Related Documents between requesting Parties and Healthcare Providers. It streamlines the Process of Fulfilling Medical Records Requests, especially in the Context of Insurance Claims, Personal Injury Cases, and Legal Proceedings.",
+   "notes": "ChartSwap is a secure, HIPAA-compliant platform for exchanging medical records, bills and related documents between requesting parties and healthcare providers. It streamlines records requests in insurance claims, personal injury cases and legal proceedings. Because it is HIPAA-compliant, it is a safe channel for protected health information. Some providers route requests through it rather than answering fax or email. Ask trainees whether they have seen ChartSwap requests in a file before.",
+   "type": "content",
+   "src": [
+    "lv3",
+    26
+   ]
+  },
+  {
+   "kicker": "Chartswap",
+   "title": "ChartSwap for Lien Documents",
+   "lead": "In Cases where Medical Providers have placed Liens on Settlements or Judgments (common in Personal Injury Claims), ChartSwap facilitates the Exchange of Lien-related Documents. Providers can upload Bills or Lien Information, and Lienholders or Law Firms can access and download them for Verification.",
+   "notes": "ChartSwap also supports lien documents. When providers have placed liens on a settlement, they can upload bills or lien information, and law firms or lienholders can access and download them for verification. When you pull a document from the platform, it still goes through the same review: check the client, provider, dates and balance, then save it to the CMS. A common mistake is leaving it in your downloads folder.",
+   "type": "content",
+   "src": [
+    "lv3",
+    27
+   ]
+  },
+  {
+   "kicker": "Summary",
+   "title": "Key Take Aways",
+   "lead": "Accuracy is Key: Keeping Accurate Records and verifying Liens ensures that Settlements are processed smoothly, reducing the Risk of Disputes or Overpayments.",
+   "notes": "First takeaway: accuracy is key. Accurate records and verified liens let settlements be processed smoothly and reduce the risk of disputes or overpayment. Every step we covered serves that goal. If you are ever unsure whether a number is current and confirmed in writing, treat it as unverified. Ask the group: what is one accuracy check you will add to your own routine this week?",
+   "type": "content",
+   "src": [
+    "lv3",
+    45
+   ]
+  },
+  {
+   "kicker": "Summary",
+   "title": "Key Take Aways",
+   "lead": "Communication Matters: Regular and Clear Communication with Lienholders, Healthcare Providers, and Third-party Handlers is essential to the Lien Verification Process.",
+   "notes": "Second takeaway: communication matters. Regular and clear communication with lienholders, healthcare providers and third-party handlers keeps the verification process moving. That means clear requests, timely follow-ups and written confirmation of phone calls. A polite follow-up with the exact account details often gets a faster response than a vague second request. Ask trainees: which of these three groups do you contact most often?",
+   "type": "content",
+   "src": [
+    "lv3",
+    46
+   ]
+  },
+  {
+   "kicker": "Summary",
+   "title": "Key Take Aways",
+   "lead": "Preparedness: Having a Separate Tracker and Documentation for each Case ensures that you are always ready to resolve Discrepancies if something goes wrong during the Process.",
+   "notes": "Final takeaway: preparedness. Keep a separate tracker and documentation for each case so you are always ready to resolve a discrepancy if something goes wrong. When a lienholder disputes a balance at closing, the person with the saved documents, the written confirmation and the tracker resolves it quickly. To wrap up, take questions before we move on.",
+   "type": "content",
+   "src": [
+    "lv3",
+    47
+   ]
+  }
+ ]
+}

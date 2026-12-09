@@ -1,0 +1,535 @@
+{
+ "id": "lesson-liens-key",
+ "title": "Liens & Lien Holders: Key Slides",
+ "footer": "Lien Negotiator Role · Part 1",
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "Closing Specialist Training",
+   "title": "Liens & Lien Holders: Key Slides",
+   "src": [
+    "ln1",
+    3
+   ],
+   "notes": ""
+  },
+  {
+   "type": "content",
+   "kicker": "Liens",
+   "title": "What Are Liens?",
+   "lead": "In Personal Injury Cases, a Lien is a Legal Claim placed on a Portion of the Injured Person's Settlement or Court Award by a Third Party who is owed Money.",
+   "bullets": [
+    "These Liens ensure that Certain Parties are repaid from the Settlement Funds before the Injured Person receives the Rest."
+   ],
+   "notes": "Let's start with the basic definition. In a personal injury case, a lien is a legal claim placed on a portion of the injured person's settlement or court award by a third party who is owed money. The key point for you as a Settlement and Liens Specialist is the order of payment. Lienholders are repaid from the settlement funds before the injured person receives the rest. So every lien we miss or mishandle directly affects what the client takes home.",
+   "src": [
+    "ln1",
+    3
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Liens",
+   "title": "Lien vs. Debt",
+   "table": {
+    "head": [
+     "",
+     "Lien",
+     "Debt"
+    ],
+    "rows": [
+     [
+      "What it is",
+      "A Legal Claim on a specific Asset: here, the Settlement",
+      "Money the Client owes, tied to no Asset"
+     ],
+     [
+      "Where it comes from",
+      "A Statute, a Contract (Health Plan, LOP) or a Court",
+      "A Bill, a Loan or a Card Balance"
+     ],
+     [
+      "How it is paid",
+      "From the Settlement, before the Client is paid",
+      "By the Client, from their own Money"
+     ],
+     [
+      "If it is ignored",
+      "The Firm can be liable to the Lien Holder",
+      "It stays between the Client and the Creditor"
+     ]
+    ]
+   },
+   "notes": "A lien and a debt are not the same thing, and the difference decides what we do. A lien is a legal claim on a specific asset, and in our cases that asset is the settlement. It comes from a statute, like Medicare, Medicaid, hospital and child support liens, from a contract, like a health plan or a letter of protection, or from a court. It is paid out of the settlement before the client receives anything, and if the firm disburses while ignoring it, the firm and the attorney can be liable to the lien holder. A debt is simply money the client owes, like a credit card or a loan. It is not attached to the settlement. It stays between the client and the creditor, and we never pay a client's ordinary debt from trust unless the client instructs it in writing and the attorney approves.",
+   "src": [
+    "ln1",
+    3
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Liens",
+   "title": "Liens and Subrogation",
+   "lead": "Subrogation is a Payer's Right to be repaid from the Recovery for the Injury Bills it covered.",
+   "bullets": [
+    "Who: a Health Plan, Medicare, Medicaid or Workers' Comp",
+    "Subrogation is the Right; the Lien is how it is collected",
+    "Every Subrogation Claim shows up on the File as a Lien"
+   ],
+   "notes": "So how do liens and subrogation connect? Subrogation is a right. When a health plan, Medicare, Medicaid or workers' compensation pays the client's accident bills, it steps into the client's shoes and gets the right to be repaid from the recovery. The lien is how that right is collected: the payer asserts it against the settlement. That is why every subrogation claim shows up on the file as a lien.",
+   "src": [
+    "ln1",
+    3
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Liens",
+   "title": "Not Every Lien is Subrogation",
+   "lead": "These Lien Holders are owed Money, but they paid no Bills as an Insurer:",
+   "bullets": [
+    "A Provider treating on a Lien or LOP",
+    "A Funding Company",
+    "A Child Support Agency or a Prior Attorney",
+    "Same Work either way: Identify, Verify, Reduce, Pay before the Client"
+   ],
+   "notes": "But the reverse is not true. A provider treating on a lien or a letter of protection, a funding company, a child support agency or a prior attorney all hold liens, yet none of them paid the client's bills as an insurer, so they are not subrogation. For you, the work is the same either way: identify it, verify it, ask for a reduction, and pay it before the client.",
+   "src": [
+    "ln1",
+    3
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Liens",
+   "title": "Possible Lien Holders",
+   "table": {
+    "head": [
+     "Lienholder",
+     "What They Want Reimbursed"
+    ],
+    "rows": [
+     [
+      "Health Insurance Provider",
+      "Medical Bills they covered related to the Injury"
+     ],
+     [
+      "Medical Providers",
+      "Treatment provided on a Lien Basis (no Upfront Payment)"
+     ],
+     [
+      "Medicare/Medicaid",
+      "Government-paid Medical Expenses"
+     ],
+     [
+      "Workers’ Compensation",
+      "Benefits paid to the Injured Worker"
+     ],
+     [
+      "Veterans Affairs (VA)",
+      "Medical Care provided by the VA for Accident-related Injuries"
+     ]
+    ]
+   },
+   "notes": "This table lists who might hold a lien and what each wants reimbursed. A health insurance provider wants back the medical bills it covered for the injury. Medical providers who treated on a lien basis, with no upfront payment, want payment for that treatment. Medicare and Medicaid want government-paid medical expenses. Workers' compensation wants benefits paid to the injured worker. And Veterans Affairs wants the cost of VA medical care for accident-related injuries.",
+   "src": [
+    "ln1",
+    4
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Liens",
+   "title": "Possible Lien Holders",
+   "table": {
+    "head": [
+     "Lienholder",
+     "What They Want Reimbursed"
+    ],
+    "rows": [
+     [
+      "Child Support Agency",
+      "Past-due Child Support (can attach to any Legal Settlement)"
+     ],
+     [
+      "Pre- Settlement Funding Companies",
+      "Advances to Personal Injury Plaintiffs while their Case is pending."
+     ],
+     [
+      "Third Party Funding Companies",
+      "What they paid a Certain Provider Upfront (will then hold the Lien instead of the Medical Provider)"
+     ],
+     [
+      "Prior Attorneys",
+      "Costs for Legal Work performed before Withdrawal or Substitution."
+     ]
+    ]
+   },
+   "notes": "The list continues. A child support agency can claim past-due child support, and it can attach to any legal settlement. Pre-settlement funding companies want back advances made to plaintiffs while the case was pending. Third party funding companies want what they paid a provider upfront, and they then hold the lien instead of the provider. Prior attorneys want costs for legal work performed before withdrawal or substitution. Keep this whole list in mind on every file.",
+   "src": [
+    "ln1",
+    4
+   ]
+  },
+  {
+   "type": "section",
+   "kicker": "Part One",
+   "title": "How to Identify Liens",
+   "src": [
+    "ln1",
+    5
+   ],
+   "notes": "Now we move into Part One, how to identify liens. You cannot negotiate a lien you do not know about. Over the next slides we start with a case audit checklist, then walk through each type of lienholder: health insurance, Medicare, Veterans Affairs, workers' compensation, child support, pre-settlement funding, third party funding, and prior attorneys. For each one, focus on how you find out whether it exists."
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Case Audit",
+   "notes": "Identifying liens starts with a case audit. These are the questions to ask on every file. Does the client have private health insurance? Have they received Medicare or Medicaid benefits? Have they been treated at a Veterans Affairs facility? Did any medical provider treat on a lien basis? A yes to any of these means there may be a lienholder waiting to be repaid from the settlement, so note it and follow up.",
+   "src": [
+    "ln1",
+    5
+   ],
+   "bullets": [
+    "Does the Client have Private Health Insurance?",
+    "Has the Client received Medicare Benefits?",
+    "Has the Client received Medicaid Benefits?"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Case Audit",
+   "notes": "Identifying liens starts with a case audit. These are the questions to ask on every file. Does the client have private health insurance? Have they received Medicare or Medicaid benefits? Have they been treated at a Veterans Affairs facility? Did any medical provider treat on a lien basis? A yes to any of these means there may be a lienholder waiting to be repaid from the settlement, so note it and follow up.",
+   "src": [
+    "ln1",
+    5
+   ],
+   "bullets": [
+    "Has the Client received Treatment from a Veterans Affairs Facility?",
+    "Did any Medical Provider Treat on a Lien Basis?"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Case Audit",
+   "notes": "The audit continues. Is there any pre-settlement funding or lawsuit loan? Is the client receiving workers' compensation benefits? Does the client owe child support? And was there a prior attorney on the case? Together these nine questions line up with the lienholders we just saw in the table. Work through all of them every time, because a single missed lien can hold up the disbursement or come back after the case is closed.",
+   "src": [
+    "ln1",
+    5
+   ],
+   "bullets": [
+    "Is there any Pre-settlement Funding or Lawsuit Loan?",
+    "Is the Client receiving Workers' Compensation Benefits?"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Case Audit",
+   "notes": "The audit continues. Is there any pre-settlement funding or lawsuit loan? Is the client receiving workers' compensation benefits? Does the client owe child support? And was there a prior attorney on the case? Together these nine questions line up with the lienholders we just saw in the table. Work through all of them every time, because a single missed lien can hold up the disbursement or come back after the case is closed.",
+   "src": [
+    "ln1",
+    5
+   ],
+   "bullets": [
+    "Does the Client owe Child Support?",
+    "Was there a Prior Attorney on the Case?"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Health Insurance Providers",
+   "numbered": true,
+   "notes": "For health insurance, follow these steps in order. First verify whether the client has health insurance and get their HI ID. Then check whether the client was taken to the emergency room. Review the hospital bill to see if health insurance covered any expenses. If there are paid hospital bills, call the insurer and ask whether they are handling the subrogation. Then file the subrogation claim, and finally get the final subrogation lien letter for the file.",
+   "src": [
+    "ln1",
+    6
+   ],
+   "bullets": [
+    "Verify whether the Client has Health Insurance and obtain their HI ID.",
+    "Verify whether the Client has been taken to the Emergency Room.",
+    "Review the Hospital Bill to see if HI covered any Expenses."
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Health Insurance Providers",
+   "numbered": true,
+   "notes": "For health insurance, follow these steps in order. First verify whether the client has health insurance and get their HI ID. Then check whether the client was taken to the emergency room. Review the hospital bill to see if health insurance covered any expenses. If there are paid hospital bills, call the insurer and ask whether they are handling the subrogation. Then file the subrogation claim, and finally get the final subrogation lien letter for the file.",
+   "src": [
+    "ln1",
+    6
+   ],
+   "bullets": [
+    "If there are paid Hospital Bills, call HI Insurance and check if they are handling the Subrogation or not.",
+    "File the Subrogation Claim.",
+    "Get Final Subrogation Lien Letter."
+   ],
+   "start": 4
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Medicare",
+   "bullets": [
+    "If the Client qualifies for Medicare, contact the Medicare Hotline to submit the Subrogation Claim, regardless of whether they were transported to the Emergency Room or not."
+   ],
+   "notes": "Medicare works a little differently from private health insurance. If the client qualifies for Medicare, you contact the Medicare hotline to submit the subrogation claim. Pay attention to the last part of this slide: you do this regardless of whether the client was transported to the emergency room or not. So with Medicare, an ER visit is not the trigger. Qualifying for Medicare is enough to start the claim.",
+   "src": [
+    "ln1",
+    7
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Medicaid",
+   "lead": "Medicaid is the State's Health Program for Clients with Limited Income. When it pays for Accident-related Care, the State has a Statutory Right to be repaid from the Settlement.",
+   "bullets": [
+    "Recovery is limited to the Settlement's Medical Portion (Arkansas v. Ahlborn, 2006); each State sets its own Formula",
+    "A Medicaid Managed-care Plan may handle the Recovery itself"
+   ],
+   "notes": "Medicaid is the state's health program for people with limited income. When Medicaid pays for care related to the accident, the state has a statutory right to be repaid from the settlement, so it is a lien you must find on every file. Two things to know. First, the U.S. Supreme Court held in Arkansas versus Ahlborn in 2006 that the state can recover only from the part of the settlement that represents medical care, and each state sets its own formula for that. Second, many clients are in a Medicaid managed-care plan, and that plan may handle the recovery itself rather than the state agency. The attorney decides any argument about the formula; your job is to find the lien and get the numbers.",
+   "src": [
+    "ln1",
+    7
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Medicaid: How to Identify",
+   "bullets": [
+    "Ask the Client at Intake; look for a Medicaid Card or Managed-care Plan",
+    "Check the Hospital and Provider Bills for Medicaid Payments",
+    "Notify the State Medicaid Recovery Unit (or its Recovery Contractor)",
+    "Get the itemized Payment Ledger: only Accident-related Charges",
+    "Get the Final Lien Amount in Writing before Disbursement"
+   ],
+   "notes": "To identify a Medicaid lien, ask the client at intake and look for a Medicaid card or a managed-care plan card. Check the hospital and provider bills for Medicaid payments, because clients do not always mention it. Then notify the state Medicaid recovery unit, or the contractor it uses, of the claim. Ask for the itemized payment ledger and check that only accident-related charges are on it; anything unrelated should come off. And as with every lien, get the final amount in writing before anything is disbursed.",
+   "src": [
+    "ln1",
+    7
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Veterans Affairs",
+   "lead": "Each VA Facility has a Revenue Office responsible for Third-party Recoveries. Call and ask for:",
+   "bullets": [
+    "The Third-Party Liability Unit",
+    "Confirmation of any Active Lien or Subrogation Claim",
+    "A Copy of the Lien or Billing Statement"
+   ],
+   "notes": "If the client was treated by Veterans Affairs, remember that each VA facility has a Revenue Office responsible for third-party recoveries. When you call, ask for three things. Ask for the Third-Party Liability Unit. Ask for confirmation of any active lien or subrogation claim. And ask for a copy of the lien or billing statement. That statement is what goes into the file and later into the net sheet.",
+   "src": [
+    "ln1",
+    7
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Workers’ Compensation",
+   "lead": "A Workers’ Compensation Lien allows the Employer's Insurance Carrier (or sometimes the Employer itself) to recover Benefits paid, such as:",
+   "bullets": [
+    "Medical Expenses",
+    "Temporary Disability Payments",
+    "Permanent Impairment Benefits"
+   ],
+   "notes": "A workers' compensation lien lets the employer's insurance carrier, or sometimes the employer itself, recover benefits it paid. That can include medical expenses, temporary disability payments, and permanent impairment benefits. So if the injury happened on the job, or the client is receiving comp benefits, expect that the carrier will want to be repaid from the settlement. On the next slide we look at how to identify one.",
+   "src": [
+    "ln1",
+    8
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Workers’ Compensation: How to Identify",
+   "bullets": [
+    "Ask the Client During Intake",
+    "Check the Court or Comp Board Records",
+    "Contact the Workers’ Comp Carrier"
+   ],
+   "notes": "Here is how to identify a workers' compensation lien. First, ask the client during intake. Second, check the court or comp board records. Third, contact the workers' comp carrier directly. Each step confirms the one before it. The client may not remember every benefit paid, so the records and the carrier are where you get the real picture before settlement funds are distributed.",
+   "src": [
+    "ln1",
+    8
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Child Support Liens",
+   "lead": "Child Support is a Statutory Lien that allows the Government to collect Unpaid Child Support from Legal Recoveries. Can attach to any Lump-sum Payment, including:",
+   "bullets": [
+    "Personal Injury Settlements",
+    "Workers’ Compensation Awards",
+    "Insurance Payouts"
+   ],
+   "notes": "Child support liens are statutory, meaning they come from law. They allow the government to collect unpaid child support from legal recoveries. This lien can attach to any lump-sum payment, including personal injury settlements, workers' compensation awards, and insurance payouts. So even though it has nothing to do with the accident, a child support lien can still take part of the client's settlement.",
+   "src": [
+    "ln1",
+    9
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Child Support Liens: How to Identify",
+   "bullets": [
+    "Ask the Client During Intake",
+    "Check Public Records & Agency Databases",
+    "Watch for a Notice of Lien"
+   ],
+   "notes": "To identify a child support lien, start by asking the client during intake. Then check public records and agency databases. And watch for a notice of lien arriving on the file. Clients do not always volunteer this information, which is why the records check and the notice matter. If a notice comes in, make sure it is logged so it is handled before disbursement.",
+   "src": [
+    "ln1",
+    9
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Pre- Settlement Funding Companies",
+   "notes": "Pre-settlement funding is a non-recourse cash advance based on the expected value of a pending claim. The company is repaid only if the plaintiff wins or settles. Clients usually use these funds for medical expenses, for rent, utilities, or living costs, and in some cases for legal expenses. Because many clients are under financial pressure while a case is pending, this kind of funding comes up often.",
+   "src": [
+    "ln1",
+    10
+   ],
+   "lead": "Pre - Settlement Funding is a Non-recourse Cash Advance based on the Expected Value of a Pending Claim.",
+   "bullets": [
+    "The Company is repaid only if the Plaintiff wins or Settles",
+    "Funds are usually used for:",
+    "Medical Expenses"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Pre- Settlement Funding Companies",
+   "notes": "Pre-settlement funding is a non-recourse cash advance based on the expected value of a pending claim. The company is repaid only if the plaintiff wins or settles. Clients usually use these funds for medical expenses, for rent, utilities, or living costs, and in some cases for legal expenses. Because many clients are under financial pressure while a case is pending, this kind of funding comes up often.",
+   "src": [
+    "ln1",
+    10
+   ],
+   "bullets": [
+    "Rent, Utilities, or Living Costs",
+    "Legal Expenses (in some Cases)"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Pre- Settlement Funding Companies: How to Identify",
+   "lead": "🔒 Because it's non-recourse, the Client owes nothing if they lose the Case — but Repayment is required if Funds are recovered.",
+   "bullets": [
+    "Ask the Client",
+    "Check for Funding Agreements or Notices",
+    "Contact the Funding Company"
+   ],
+   "notes": "Here is what non-recourse means in practice. The client owes nothing if they lose the case, but repayment is required if funds are recovered. Since our cases are settling, assume repayment is due. To identify this lien, ask the client, check for funding agreements or notices in the file, and contact the funding company to confirm what is owed.",
+   "src": [
+    "ln1",
+    10
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Third Party Funding Companies",
+   "lead": "Third-party Funding Companies provide Financial Assistance to Personal Injury Plaintiffs and Medical Providers by advancing Funds in Exchange for a Lien on a Future Settlement. These are Non-recourse Loans or Assignments that must be identified, tracked, and resolved before distributing Settlement Funds.",
+   "notes": "Third-party funding companies advance funds to personal injury plaintiffs and to medical providers in exchange for a lien on a future settlement. These are non-recourse loans or assignments. Remember from the table that when a funder pays a provider upfront, the funder then holds the lien instead of the provider. Every one of these must be identified, tracked, and resolved before settlement funds are distributed.",
+   "src": [
+    "ln1",
+    11
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Third Party Funding Companies: How to Identify",
+   "notes": "To identify third-party funding, ask the client, review the client file, check with the medical provider, and contact the funding company. Checking with the medical provider matters here, because the provider may have sold or assigned its bill to a funder without the client knowing. If that happened, the funder is the party you negotiate with and pay, not the provider.",
+   "src": [
+    "ln1",
+    11
+   ],
+   "bullets": [
+    "Ask the Client",
+    "Review the Client File"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Third Party Funding Companies: How to Identify",
+   "notes": "To identify third-party funding, ask the client, review the client file, check with the medical provider, and contact the funding company. Checking with the medical provider matters here, because the provider may have sold or assigned its bill to a funder without the client knowing. If that happened, the funder is the party you negotiate with and pay, not the provider.",
+   "src": [
+    "ln1",
+    11
+   ],
+   "bullets": [
+    "Check With the Medical Provider",
+    "Contact the Funding Company"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Prior Attorneys",
+   "lead": "A Prior Attorney Lien (also called an Attorney’s Charging Lien or Quantum Meruit Claim) arises when a Previous Lawyer worked on a Personal Injury Case but was terminated or replaced before the Case settled. That Attorney may have a Legal Right to Payment from the Settlement Proceeds.",
+   "notes": "A prior attorney lien, also called an attorney's charging lien or a quantum meruit claim, arises when a previous lawyer worked on the personal injury case but was terminated or replaced before it settled. That attorney may have a legal right to payment from the settlement proceeds. So if the client came to us from another firm, the earlier lawyer's work may still need to be paid for out of the settlement.",
+   "src": [
+    "ln1",
+    12
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Prior Attorneys: When Does It Arise?",
+   "bullets": [
+    "The Client changes Attorneys Mid-case",
+    "The Original Attorney Withdraws or is discharged",
+    "The Case eventually settles or is awarded Damages"
+   ],
+   "notes": "When does a prior attorney lien arise? There are three conditions on this slide. The client changes attorneys mid-case. The original attorney withdraws or is discharged. And the case eventually settles or is awarded damages. When all of that has happened, the earlier lawyer may claim part of the proceeds. So whenever a file came to us from another lawyer, treat it as a possible lien until you confirm otherwise.",
+   "src": [
+    "ln1",
+    12
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Prior Attorneys: How to Identify",
+   "bullets": [
+    "Ask the Client",
+    "Review the Case File",
+    "Contact the Former Attorney"
+   ],
+   "notes": "To identify a prior attorney lien, ask the client whether anyone else represented them, review the case file, and contact the former attorney. The former attorney is the one who can tell you whether they are asserting a claim against the settlement. Get their position in writing and save it to the file, so it can be resolved before the settlement funds are distributed.",
+   "src": [
+    "ln1",
+    12
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Introduction",
+   "title": "Lien Negotiation",
+   "lead": "Lien Negotiation is the Process of communicating with Medical Providers, Insurance Companies, or Government Agencies to reduce or resolve Claims for Repayment (Liens) on a Personal Injury Settlement. The Goal is to lower the Amount owed, ensuring the Client receives the Highest Possible Share of their Settlement while satisfying all Legal and Contractual Obligations.",
+   "notes": "Once liens are identified, we negotiate them. Lien negotiation is the process of communicating with medical providers, insurance companies, or government agencies to reduce or resolve claims for repayment on a personal injury settlement. The goal is to lower the amount owed so the client receives the highest possible share of the settlement, while still satisfying all legal and contractual obligations. We reduce, we do not avoid.",
+   "src": [
+    "ln1",
+    13
+   ]
+  }
+ ]
+}
