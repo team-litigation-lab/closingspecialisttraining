@@ -41,6 +41,78 @@
   {
    "type": "content",
    "kicker": "Liens",
+   "title": "Lien vs. Debt",
+   "table": {
+    "head": [
+     "",
+     "Lien",
+     "Debt"
+    ],
+    "rows": [
+     [
+      "What it is",
+      "A Legal Claim on a specific Asset: here, the Settlement",
+      "Money the Client owes, tied to no Asset"
+     ],
+     [
+      "Where it comes from",
+      "A Statute, a Contract (Health Plan, LOP) or a Court",
+      "A Bill, a Loan or a Card Balance"
+     ],
+     [
+      "How it is paid",
+      "From the Settlement, before the Client is paid",
+      "By the Client, from their own Money"
+     ],
+     [
+      "If it is ignored",
+      "The Firm can be liable to the Lien Holder",
+      "It stays between the Client and the Creditor"
+     ]
+    ]
+   },
+   "notes": "A lien and a debt are not the same thing, and the difference decides what we do. A lien is a legal claim on a specific asset, and in our cases that asset is the settlement. It comes from a statute, like Medicare, Medicaid, hospital and child support liens, from a contract, like a health plan or a letter of protection, or from a court. It is paid out of the settlement before the client receives anything, and if the firm disburses while ignoring it, the firm and the attorney can be liable to the lien holder. A debt is simply money the client owes, like a credit card or a loan. It is not attached to the settlement. It stays between the client and the creditor, and we never pay a client's ordinary debt from trust unless the client instructs it in writing and the attorney approves.",
+   "src": [
+    "ln1",
+    3
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Liens",
+   "title": "Liens and Subrogation",
+   "lead": "Subrogation is a Payer's Right to be repaid from the Recovery for the Injury Bills it covered.",
+   "bullets": [
+    "Who: a Health Plan, Medicare, Medicaid or Workers' Comp",
+    "Subrogation is the Right; the Lien is how it is collected",
+    "Every Subrogation Claim shows up on the File as a Lien"
+   ],
+   "notes": "So how do liens and subrogation connect? Subrogation is a right. When a health plan, Medicare, Medicaid or workers' compensation pays the client's accident bills, it steps into the client's shoes and gets the right to be repaid from the recovery. The lien is how that right is collected: the payer asserts it against the settlement. That is why every subrogation claim shows up on the file as a lien.",
+   "src": [
+    "ln1",
+    3
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Liens",
+   "title": "Not Every Lien is Subrogation",
+   "lead": "These Lien Holders are owed Money, but they paid no Bills as an Insurer:",
+   "bullets": [
+    "A Provider treating on a Lien or LOP",
+    "A Funding Company",
+    "A Child Support Agency or a Prior Attorney",
+    "Same Work either way: Identify, Verify, Reduce, Pay before the Client"
+   ],
+   "notes": "But the reverse is not true. A provider treating on a lien or a letter of protection, a funding company, a child support agency or a prior attorney all hold liens, yet none of them paid the client's bills as an insurer, so they are not subrogation. For you, the work is the same either way: identify it, verify it, ask for a reduction, and pay it before the client.",
+   "src": [
+    "ln1",
+    3
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Liens",
    "title": "Possible Lien Holders",
    "table": {
     "head": [
@@ -218,6 +290,38 @@
     "If the Client qualifies for Medicare, contact the Medicare Hotline to submit the Subrogation Claim, regardless of whether they were transported to the Emergency Room or not."
    ],
    "notes": "Medicare works a little differently from private health insurance. If the client qualifies for Medicare, you contact the Medicare hotline to submit the subrogation claim. Pay attention to the last part of this slide: you do this regardless of whether the client was transported to the emergency room or not. So with Medicare, an ER visit is not the trigger. Qualifying for Medicare is enough to start the claim.",
+   "src": [
+    "ln1",
+    7
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Medicaid",
+   "lead": "Medicaid is the State's Health Program for Clients with Limited Income. When it pays for Accident-related Care, the State has a Statutory Right to be repaid from the Settlement.",
+   "bullets": [
+    "Recovery is limited to the Settlement's Medical Portion (Arkansas v. Ahlborn, 2006); each State sets its own Formula",
+    "A Medicaid Managed-care Plan may handle the Recovery itself"
+   ],
+   "notes": "Medicaid is the state's health program for people with limited income. When Medicaid pays for care related to the accident, the state has a statutory right to be repaid from the settlement, so it is a lien you must find on every file. Two things to know. First, the U.S. Supreme Court held in Arkansas versus Ahlborn in 2006 that the state can recover only from the part of the settlement that represents medical care, and each state sets its own formula for that. Second, many clients are in a Medicaid managed-care plan, and that plan may handle the recovery itself rather than the state agency. The attorney decides any argument about the formula; your job is to find the lien and get the numbers.",
+   "src": [
+    "ln1",
+    7
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "How to Identify Liens",
+   "title": "Medicaid: How to Identify",
+   "bullets": [
+    "Ask the Client at Intake; look for a Medicaid Card or Managed-care Plan",
+    "Check the Hospital and Provider Bills for Medicaid Payments",
+    "Notify the State Medicaid Recovery Unit (or its Recovery Contractor)",
+    "Get the itemized Payment Ledger: only Accident-related Charges",
+    "Get the Final Lien Amount in Writing before Disbursement"
+   ],
+   "notes": "To identify a Medicaid lien, ask the client at intake and look for a Medicaid card or a managed-care plan card. Check the hospital and provider bills for Medicaid payments, because clients do not always mention it. Then notify the state Medicaid recovery unit, or the contractor it uses, of the claim. Ask for the itemized payment ledger and check that only accident-related charges are on it; anything unrelated should come off. And as with every lien, get the final amount in writing before anything is disbursed.",
    "src": [
     "ln1",
     7

@@ -79,7 +79,7 @@ window.LN_COURSE = {
         ]
       },
       modules: [
-        { id: "d1-deck", kind: "slides", deck: "liens-key", title: "Liens & Lien Holders", slides: 16,
+        { id: "d1-deck", kind: "slides", deck: "liens-key", title: "Liens & Lien Holders", slides: 31,
           note: "What a lien is, who holds one and how to identify them. Subrogation and reductions are taught on Day 2 and Day 4." },
         { id: "d1-video", kind: "video", title: "Liens, Lien Holders & Reductions",
           link: "https://drive.google.com/file/d/1rmdqifC5m_3c9FYDZkrzsUampVKmUMaY/view" },
