@@ -48,7 +48,7 @@
         { go: "mail", w: 40, t: "Each lienholder or health plan confirms its payoff (your request routed and answered)", got: (x) => share(lienP(x).length ? lienP(x) : provP(x), (p) => verified(x, p)) },
         { go: "sheet", w: 60, t: "Every lien and balance on the Net Sheet, and it ties out", got: (x) => ck(x, "initial") }
       ] },
-    "hs5-sim": { title: "Draft and Send the Reduction Requests", when: "Day 2",
+    "hs5-sim": { title: "Draft and Send the Reduction Requests", when: "Day 3",
       ask: (c) => `Let's bring ${name(c)}'s bills down. Ask for a reduction wherever we can.`,
       todo: ["From the 📁 Case File and the 📊 Net Sheet, pick the bills you can reduce: provider balances still owed.", "Open the ✍️ Drafting Tool and draft a Reduction Request for each one. File name: MED - Provider's name - Reduction Request (your first name). Fill in the client, the date of loss, what PIP paid, the current balance and the amount you are asking for.", "💾 Save each draft.", "In ✉️ Email, send each one to the provider's billing office. Subject: Billing Reduction Request | LAST NAME, FIRST NAME. Attach the Reduction Request.", "Read each reply: billing must accept the request. If it comes back, fix what was missing and send it again."],
       output: "A correct Reduction Request for every bill you can reduce, sent and accepted by billing.",

@@ -54,7 +54,8 @@ main.main-dash:has(.acad-dash){flex:1;min-height:0;max-width:none !important;pad
 .acad-dash .dash-hero-row{margin-top:6px !important;}
 /* tier 2: the utility cards (left half) and the five KPI tiles (right half) */
 .dash-util{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.util-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.util-cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;}
+.acad-grid .ac-atlas.ac-wide{grid-column:span 2;}
 .util-card{background:var(--ac-navy2);border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;border-top:3px solid var(--ac-amber);}
 .util-pill{display:block;border:1.5px solid rgba(245,158,11,.75);border-radius:999px;color:#fff;font:800 clamp(13px,1.85vh,16px)/1.2 var(--ac-head);text-align:center;padding:7px 12px;}
 .util-go{display:block;text-align:center;border:0;border-radius:999px;background:var(--ac-gold-g);color:var(--ac-navy) !important;font:800 15px var(--ac-head);padding:8px 12px;cursor:pointer;text-decoration:none;box-shadow:0 6px 14px -6px rgba(217,119,6,.8);transition:transform .15s;}
@@ -103,7 +104,7 @@ button.kpi{cursor:pointer;} button.kpi:hover{border-color:var(--ac-amber);}
 .ac-atlas-act{justify-content:center;padding:6px;background:#fff;}
 .ac-atlas-act .atlas-open{flex:none !important;background:var(--ac-navy) !important;border-radius:999px;padding:8px 26px !important;letter-spacing:.06em;}
 .ac-atlas-act .atlas-open:hover{background:var(--ac-amber) !important;color:var(--ac-navy) !important;}
-@media (max-width:900px){ body:has(.acad-dash){height:auto;overflow:auto;} .dash-util,.util-cards{grid-template-columns:1fr;} .acad-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-template-rows:none;} .kpi-strip{grid-template-columns:repeat(3,1fr);} }
+@media (max-width:900px){ body:has(.acad-dash){height:auto;overflow:auto;} .dash-util,.util-cards{grid-template-columns:1fr;} .util-cards{grid-auto-flow:row;} .acad-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-template-rows:none;} .kpi-strip{grid-template-columns:repeat(3,1fr);} }
 
 /* ---------- 🧭 Views 2 and 3: the module banner over the stage, the footer bar under it ---------- */
 .stage .mod-banner{background:var(--ac-navy);border-radius:12px;margin:-4px -4px 8px;padding:8px 14px 0;overflow:hidden;flex:none;}
