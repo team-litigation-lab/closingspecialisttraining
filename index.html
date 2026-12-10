@@ -630,7 +630,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/cs-presenter.js?v=2026.12.04ls"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.04g"></script>
-<script src="/js/cs-course.js?v=2026.12.10e"></script>
+<script src="/js/cs-course.js?v=2026.12.10f"></script>
 <script src="/js/lsh-scorecard.js?v=2026.12.03-eapa"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
 <script src="/js/lsh-admin-shell.js?v=2026.12.09v5"></script>   <!-- 🛡 Admin in the EA / PA sections -->
 <script src="/js/cs-tracking.js?v=2026.12.09v5"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
@@ -1196,11 +1196,19 @@ function openVideos(day, id){
   const o = document.querySelector("#overlay .overlay-card"); if(o) o.classList.add("vid-ov");
   if(!state.isAdmin && state.trainee && CSVideos.unlocked(mm)){ const dp = state.trainee.dayProgress, q = Object.assign({}, dp[d.day] || {}); q.modules = Object.assign({}, q.modules || {}, { [m.id]: true }); dp[d.day] = q; saveTrainee(); }
 }
-// 🧪 a Day card's Practice Lab link opens a pick of that day's activities (on every day, even with one), each opening its own
+// 🧪 a Day card's Practice Lab link opens a pick of that day's activities (on every day, even with one), each opening its own.
+// A day with pickCaseWork: true also lists its case work (the Lien Desk round and the Net Sheet), each opening its step in the day.
+const IS_CASEWORK = (m) => m.kind === "lab" || m.kind === "netsheet";
+function pickMods(d){ return labMods(d).concat(d.pickCaseWork ? d.modules.filter(IS_CASEWORK) : []); }
+function caseWorkStatus(m){
+  if(state.isAdmin) return { cls: "st-notstarted", text: "Case work · trainees do this at their desk" };
+  let ok = false; try{ ok = m.kind === "lab" ? LNDesk.stageDone(m.stage) : LNDesk.sheetOk(m.stage); }catch(e){}
+  return ok ? { cls: "st-done", text: "Case work · done" } : { cls: "st-notstarted", text: "Case work · in the day's steps" };
+}
 function openLabs(day){
-  const d = dayByNum(day); if(!d) return; const ls = labMods(d); if(!ls.length) return;
-  const items = ls.map((x, j) => { const m = Object.assign({ day: d.day }, x), s = labStatus(m), t = JOB(m) ? CSJobs.brief(m).title : labTitle(m);
-    return `<li><button type="button" class="la-item lab-pick${s.cls === "st-done" ? " done" : ""}" onclick="closeOverlay();goto('lab','${x.id}')"><span class="la-n">${s.cls === "st-done" ? "✓" : j + 1}</span><span class="la-t"><b>${esc(t)}</b><small>${esc(s.text)}</small></span><span class="lt-go">Open →</span></button></li>`; }).join("");
+  const d = dayByNum(day); if(!d) return; const ls = pickMods(d); if(!ls.length) return;
+  const items = ls.map((x, j) => { const m = Object.assign({ day: d.day }, x), cw = IS_CASEWORK(m), s = cw ? caseWorkStatus(m) : labStatus(m), t = cw ? m.title : JOB(m) ? CSJobs.brief(m).title : labTitle(m);
+    return `<li><button type="button" class="la-item lab-pick${s.cls === "st-done" ? " done" : ""}" onclick="closeOverlay();${cw ? `openModule(${d.day},'${x.id}')` : `goto('lab','${x.id}')`}"><span class="la-n">${s.cls === "st-done" ? "✓" : j + 1}</span><span class="la-t"><b>${esc(t)}</b><small>${esc(s.text)}</small></span><span class="lt-go">Open →</span></button></li>`; }).join("");
   overlay(`<div class="mh-day">Day ${d.day} · 🧪 Practice Lab</div><div class="mh-title">Pick an activity</div>`, `<ol class="la-list lab-picks">${items}</ol>`);
 }
 function dayStatusLine(d, st, sc){
@@ -1239,7 +1247,7 @@ function utilStrip(sc){
 // 🧭 Tier 3: four columns × two rows: a card per day (Start / Continue / Review, ☰ Topics; 🎬 Videos | 🧪 Practice Lab at its
 // foot), then 🗂 Your Case, and the 📚 LSH Atlas (two columns wide) (the Knowledge Base) in the bottom-right corner.
 function dayCardHtml(d, sc){
-  const st = state.isAdmin ? "new" : dayStatus(d), line = dayStatusLine(d, st, sc), v = videoMods(d).length, l = labMods(d).length;
+  const st = state.isAdmin ? "new" : dayStatus(d), line = dayStatusLine(d, st, sc), v = videoMods(d).length, l = pickMods(d).length;
   const foot = [v ? `<button class="dc-foot" onclick="openVideos(${d.day})">📹 Video${v > 1 ? "s" : ""} <span>· ${v}</span></button>` : "", l ? `<button class="dc-foot dc-lab" onclick="openLabs(${d.day})">🧪 Practice Lab <span>· ${l}</span></button>` : ""].filter(Boolean);
   return `<article class="module-card day-card acad-card mc-${st}" id="day-${d.day}">
     <div class="ac-head"><div class="mh-title"><span class="ac-day">Day ${d.day}<i class="ac-dot"> · </i></span>${esc(d.title)}</div>${!state.isAdmin && st !== "new" ? `<span class="ac-st ac-st-${st}" title="${esc(line.replace(/<[^>]+>/g, ""))}">${st === "done" ? "✓" : `${dayCount(d)}/${stepMods(d).length}`}</span>` : ""}</div>
