@@ -242,6 +242,7 @@ window.LN_COURSE = {
       title: "Settlement Negotiation & Reductions",
       theme: "Releases, Process Questions, Reduction Requests & the Initial Net Sheet",
       icon: "⚖️",
+      pickCaseWork: true,   // the Day card's 🧪 Practice Lab pick lists the case work too
       objectives: [
         "Explain the post-settlement process, and how you work with attorneys, clients and providers",
         "Explain a settlement release, what the client waives, and why the terms are reviewed with the client",
