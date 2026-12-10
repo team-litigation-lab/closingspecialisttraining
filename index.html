@@ -626,13 +626,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/cs-practice.js?v=2026.12.04sa"></script>
 <script src="/js/hs-practice.js?v=2026.12.03kc"></script>
 <script src="/js/lv-practice.js?v=2026.12.03kc"></script>
-<script src="/js/cs-checks.js?v=2026.12.03sls"></script>
+<script src="/js/cs-checks.js?v=2026.12.10a"></script>
 <script src="/js/cs-presenter.js?v=2026.12.04ls"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.04g"></script>
-<script src="/js/cs-course.js?v=2026.12.04lab2"></script>
+<script src="/js/cs-course.js?v=2026.12.10a"></script>
 <script src="/js/lsh-scorecard.js?v=2026.12.03-eapa"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
-<script src="/js/lsh-admin-shell.js?v=2026.12.03a"></script>   <!-- 🛡 Admin in the EA / PA sections -->
+<script src="/js/lsh-admin-shell.js?v=2026.12.09v5"></script>   <!-- 🛡 Admin in the EA / PA sections -->
+<script src="/js/cs-tracking.js?v=2026.12.09v5"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
 <script src="/js/cs-scorecard-setup.js?v=2026.12.03-cmfeat"></script>
 <script src="/js/ln-desk-cases.js?v=2026.11.12"></script>
 <style>html.lsh-booting #app{visibility:hidden;}
@@ -1201,9 +1202,7 @@ function dayStatusLine(d, st, sc){
   if(st === "done") return "✓ Completed";
   return "";
 }
-// 🧭 Tier 2 of the dashboard: two dark cards on the left (📌 Training Expectations and Company Policies, 🧰 Know Your Tools,
-// each with Start →) and, on the right, one dark strip of five tiles (program, lessons, ranking, batch sheet, tests today).
-const EXPECT_URL = "https://cm-training-activity.pages.dev/api/launch?program=" + encodeURIComponent("STANDARD TRAINING");
+// 🧭 Tier 2 of the dashboard: a dark card on the left (🧰 Know Your Tools, with Start →) and, on the right, one dark strip of five tiles (program, lessons, ranking, batch sheet, tests today).
 function utilStrip(sc){
   const kt = COURSE.days.find((x) => x.modules.some((m) => m.kind === "tools")), ktm = kt && kt.modules.find((x) => x.kind === "tools");
   const n = COURSE.days.length, mods = COURSE.days.flatMap((d) => stepMods(d).map((m) => Object.assign({ day: d.day }, m)));
@@ -1217,7 +1216,6 @@ function utilStrip(sc){
   const sheet = state.isAdmin ? "CSScore.openAdmin()" : "goto('scorecard')";
   return `<section class="dash-util">
     <div class="util-cards">
-      <div class="util-card"><span class="util-pill">Setting of Training Expectations and Company Policies</span><a class="util-go" href="${EXPECT_URL}" target="_blank" rel="noopener" title="Opens the orientation in the Standard Foundational Training">Start →</a></div>
       <div class="util-card"><span class="util-pill">Know Your Tools</span>${ktm ? `<button type="button" class="util-go" onclick="openModule(${kt.day},'${ktm.id}')">Start →</button>` : `<button type="button" class="util-go" onclick="goto('desk')">Start →</button>`}</div>
     </div>
     <div class="kpi-strip" aria-label="${state.isAdmin ? "Course at a glance" : "Your progress"}">
@@ -1230,7 +1228,7 @@ function utilStrip(sc){
   </section>`;
 }
 // 🧭 Tier 3: four columns × two rows: a card per day (Start / Continue / Review, ☰ Topics; 🎬 Videos | 🧪 Practice Lab at its
-// foot), then 🗂 Your Case and 🧪 Practice Lab, and the 📚 LSH Atlas (the Knowledge Base) in the bottom-right corner.
+// foot), then 🗂 Your Case, and the 📚 LSH Atlas (two columns wide) (the Knowledge Base) in the bottom-right corner.
 function dayCardHtml(d, sc){
   const st = state.isAdmin ? "new" : dayStatus(d), line = dayStatusLine(d, st, sc), v = videoMods(d).length, l = labMods(d).length;
   const foot = [v ? `<button class="dc-foot" onclick="openVideos(${d.day})">📹 Video${v > 1 ? "s" : ""} <span>· ${v}</span></button>` : "", l ? `<button class="dc-foot dc-lab" onclick="${l === 1 ? `goto('lab','${labMods(d)[0].id}')` : "goto('practice')"}">🧪 Practice Lab <span>· ${l}</span></button>` : ""].filter(Boolean);
@@ -1243,20 +1241,14 @@ function dayCardHtml(d, sc){
 }
 function viewDashboard(){
   const sc = state.isAdmin ? null : CSScore.compute(state.trainee, state.progress);
-  const labs = COURSE.days.flatMap((d) => labMods(d)), labsDone = state.isAdmin ? 0 : labs.filter((m) => labStatus(m).cls === "st-done").length;
   const extra = [];
   if(HAS_DESK()) extra.push(`<article class="module-card acad-card ac-tool" id="card-desk">
     <div class="ac-head"><div class="mh-title">Your Case · Lien Desk</div></div>
     <div class="ac-body"><div class="module-icon" aria-hidden="true">🗂</div><p class="ac-theme">The Case File, Email, the Drafting Tool and the Net Sheet</p></div>
     <div class="ac-act"><button class="module-start-btn" onclick="goto('desk')">Start</button></div>
     <div class="ac-foot ac-split">${window.CSCaseProfile ? `<button class="dc-foot" onclick="goto('caseprofile')">📁 Case Profile</button>` : ""}<button class="dc-foot" onclick="goto('desk');LNDesk.tab('mail')">✉️ Email</button></div></article>`);
-  extra.push(`<article class="module-card acad-card ac-tool" id="card-lab">
-    <div class="ac-head"><div class="mh-title">Practice Lab</div></div>
-    <div class="ac-body"><div class="module-icon" aria-hidden="true">🧪</div><p class="ac-theme">Every Skill Activity, graded: ${labs.length} work orders</p></div>
-    <div class="ac-act"><button class="module-start-btn" onclick="goto('practice')">Start</button></div>
-    <div class="ac-foot ac-split"><span class="dc-foot">${state.isAdmin ? `🧪 ${labs.length} activities` : `✓ ${labsDone}/${labs.length} passed`}</span><button class="dc-foot" onclick="${state.isAdmin ? "CSScore.openAdmin()" : "goto('scorecard')"}">🏅 Scorecard</button></div></article>`);
   const cats = ["Liens", "Lien Verification", "Health Subro", "ERISA & Gov Plans", "Settlement", "Reductions", "Disbursement"];
-  const atlas = `<article class="module-card acad-card ac-atlas" id="card-atlas">
+  const atlas = `<article class="module-card acad-card ac-atlas${COURSE.days.length + extra.length === 6 ? " ac-wide" : ""}" id="card-atlas">
     <div class="ac-head"><div class="mh-title">LSH Atlas</div></div>
     <div class="ac-body"><div class="atlas-pills">${cats.map((c, k) => `<span class="atlas-pill ap-${k}">${esc(c)}</span>`).join("")}</div></div>
     <div class="ac-act ac-atlas-act"><a class="atlas-open" href="${KB_URL}" target="_blank" rel="noopener">Open ↗</a></div></article>`;
@@ -1864,10 +1856,10 @@ function render(){
 <script src="/js/ln-deck.js?v=2026.11.26"></script>
 <script src="/js/ln-desk.js?v=2026.12.04g"></script>
 <script src="/js/cs-case-profile.js?v=2026.12.04b"></script>
-<script src="/js/cs-jobs.js?v=2026.12.09academy"></script>
+<script src="/js/cs-jobs.js?v=2026.12.10a"></script>
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js"></script>
-<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.09a">
+<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.10a">
     <!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an LSH admin presses it in the Portal -->
     <script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>
 </body>

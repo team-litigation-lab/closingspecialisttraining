@@ -149,7 +149,7 @@ Object.assign(window.CS_PRACTICE, {
 
   "cs2-check": {
     title: "Day 2 Knowledge Check",
-    intro: "Check what you learned today about health insurance subrogation, ERISA plans and government plan liens.",
+    intro: "Check what you learned today about health insurance subrogation, Medicare, Medicaid, PIP and the lien workflow.",
     scenarios: [
       {
         title: "Knowledge questions",
@@ -185,50 +185,15 @@ Object.assign(window.CS_PRACTICE, {
             { a: "PIP pays first; health insurance may cover the remaining costs once PIP benefits are exhausted", ok: true, fb: "Right. Coordination of benefits makes sure neither policy pays more than the total medical expenses." },
             { a: "Both pay every bill in full", fb: "Coordination of benefits prevents that: neither policy pays more than the total medical expenses." }
           ] },
-          { t: "choice", q: "The plan is self-funded ERISA. Can you lean on the Made Whole Doctrine to reduce the lien?", options: [
-            { a: "No: Made Whole (and Common Fund) may not apply to ERISA liens; negotiation depends on the plan documents", ok: true, fb: "Right. Made Whole protects the client first under state law, but federal ERISA can override it." },
-            { a: "Yes: Made Whole always protects the client first", fb: "Made Whole is a state law doctrine. It may not apply to a self-funded ERISA plan." },
-            { a: "Yes, but only if the settlement is under $10,000.00", fb: "There is no such threshold. Made Whole may not apply to ERISA liens at all." }
-          ] },
-          { t: "choice", q: "The plan's letter never mentions ERISA. Can you treat the plan as non-ERISA?", options: [
-            { a: "Yes: if it isn't mentioned, it isn't ERISA", fb: "That's a common pitfall. ERISA can still apply, so request the plan documents." },
-            { a: "Yes, as long as the card shows a big insurer's logo", fb: "Logos like BCBS or UHC don't mean non-ERISA. Request the plan documents." },
-            { a: "No: ERISA can still apply, so request the plan documents to confirm", ok: true, fb: "Right. An ERISA card can look like a standard HMO card. The plan documents (the SPD) settle it." }
-          ] },
-          { t: "choice", q: "John Doe asks whether his ERISA plan will agree to a reduction. What do you do?", options: [
-            { a: "Tell him a reduction is likely so he isn't worried", fb: "Don't promise reductions or give ERISA opinions to clients. Escalate to the attorney." },
-            { a: "Don't promise a reduction or share ERISA opinions; escalate to the attorney", ok: true, fb: "Right. ERISA's don'ts: promise reductions, apply state law arguments, negotiate without approval, or communicate ERISA opinions to clients." },
-            { a: "Explain the state's Made Whole rule to him", fb: "State law arguments may not apply to ERISA, and ERISA opinions aren't shared with the client." }
-          ] },
           { t: "choice", q: "Medicaid has paid for John Doe's accident care and the case is settling. What should you keep in mind?", options: [
             { a: "Medicaid's lien covers medical and lost wages", fb: "Medicaid liens are limited to medical expenses only." },
             { a: "Every state lets you negotiate a Medicaid lien the same way", fb: "Each state has its own Medicaid recovery process, and not all states allow negotiation." },
             { a: "Its lien is limited to medical expenses, the state's rules control any reduction, and the case isn't closed until the lien release is confirmed", ok: true, fb: "Right. Pay the final lien, get the lien release and satisfaction confirmation, and upload them to the case file and lien tracking system." }
           ] },
-          { t: "choice", who: "EOB", line: "Administered by BCBS of Georgia · Plan Sponsor: Lakeside Freight, Inc. · Self-funded group health plan", q: "What kind of plan is this, and what governs its reduction?", options: [
-            { a: "Fully insured BCBS: state law governs", fb: "BCBS is only the administrator (ASO) for a self-funded employer plan. That makes it ERISA self-funded, not state-regulated." },
-            { a: "ERISA self-funded: federal law and the plan's own terms; Made Whole and Common Fund may not apply", ok: true, fb: "Right. The employer is the plan sponsor and funds the plan. A BCBS logo doesn't mean non-ERISA." },
-            { a: "Medicaid: the state statute governs", fb: "There's no state agency here: an employer plan, self-funded, administered by BCBS." }
-          ] },
-          { t: "choice", who: "Lien letter", line: "Peach State Health Plan · Fully insured group policy GRP-41208 · Notice of subrogation interest", q: "What governs this plan's reduction?", options: [
-            { a: "Federal ERISA preemption: the plan's terms override state law", fb: "That's for a self-funded plan. This policy is fully insured, so state law governs." },
-            { a: "Nothing: health plans can't claim a share of a settlement", fb: "It can, through subrogation. The question is whose rules apply: here, the state's." },
-            { a: "State law: the insurance company pays the claims, so the state regulates it", ok: true, fb: "Right. Fully insured (non-ERISA): the carrier pays, state law governs, and the lien is easier to reduce." }
-          ] },
           { t: "choice", who: "Notice", line: "Notice of Lien · State Department of Community Health (Medicaid) · Recipient: John Doe", q: "Whose rules govern this lien?", options: [
             { a: "The state's Medicaid recovery statute and process", ok: true, fb: "Right. Medicaid is state-administered: its lien and any reduction follow the state's statute, and not every state allows negotiation." },
             { a: "ERISA: it's a health plan", fb: "Medicaid is a government program, not an ERISA plan." },
             { a: "The treating provider's billing policy", fb: "This is Medicaid's own lien, under state law." }
-          ] },
-          { t: "choice", who: "Letter", line: "Equian, on behalf of the Lakeside Freight, Inc. Employee Health Plan · Reimbursement demand: $8,420.00", q: "What do you do before you negotiate?", options: [
-            { a: "Pay the $8,420.00 so the file can close", fb: "Never pay an unverified figure. Confirm the plan type and audit the itemization first." },
-            { a: "Ignore it: recovery vendors aren't lien holders", fb: "The vendor asserts the plan's rights. Verify the plan and the claim, then negotiate." },
-            { a: "Confirm the plan's funding and terms: request the plan documents (SPD) and an itemized lien", ok: true, fb: "Right. Equian is a recovery vendor, not the administrator. The plan's rights come from the plan document, so check it." }
-          ] },
-          { t: "choice", who: "Letter", line: "Department of Veterans Affairs · Office of General Counsel · Notice of claim for medical care provided", q: "How is this claim handled?", options: [
-            { a: "Under state law, like a fully insured plan", fb: "The VA asserts its lien under federal law, 38 U.S.C. §1729, not state insurance law." },
-            { a: "As a federal recovery claim: request the itemized charges, and resolve it with the VA before disbursing", ok: true, fb: "Right. Only accident-related care is reimbursed, negotiation is very limited, and the lien isn't closed until the release is confirmed." },
-            { a: "John Doe handles it after the settlement", fb: "The claim is paid from the recovery. Resolve it before funds go out." }
           ] },
           { t: "choice", who: "Letter", line: "Benefits Coordination & Recovery Center · Conditional Payment Letter · Medicare beneficiary: John Doe", q: "What does this letter mean for the settlement?", options: [
             { a: "Medicare has paid conditionally and must be repaid: review it for unrelated services, and get the final demand before disbursing", ok: true, fb: "Right. Under the Medicare Secondary Payer statute, Medicare pays conditionally when another party is liable, then recovers from the settlement." },
@@ -448,8 +413,49 @@ Object.assign(window.CS_PRACTICE, {
 
   "cs4-check": {
     title: "Day 3 Knowledge Check",
-    intro: "Check what you learned today about the post-settlement process, the kinds of liens, the settlement release, the Net Sheet and the closing statement.",
+    intro: "Check what you learned today about ERISA and government plan liens, the post-settlement process, the kinds of liens, the settlement release, the Net Sheet and the closing statement.",
     scenarios: [
+      {
+        title: "ERISA & Government Plans",
+        brief: ["Answer each question from the ERISA & Government Plan Liens slides and the Health Plan Guide."],
+        steps: [
+          { t: "choice", q: "The plan is self-funded ERISA. Can you lean on the Made Whole Doctrine to reduce the lien?", options: [
+            { a: "No: Made Whole (and Common Fund) may not apply to ERISA liens; negotiation depends on the plan documents", ok: true, fb: "Right. Made Whole protects the client first under state law, but federal ERISA can override it." },
+            { a: "Yes: Made Whole always protects the client first", fb: "Made Whole is a state law doctrine. It may not apply to a self-funded ERISA plan." },
+            { a: "Yes, but only if the settlement is under $10,000.00", fb: "There is no such threshold. Made Whole may not apply to ERISA liens at all." },
+          ] },
+          { t: "choice", q: "The plan's letter never mentions ERISA. Can you treat the plan as non-ERISA?", options: [
+            { a: "Yes: if it isn't mentioned, it isn't ERISA", fb: "That's a common pitfall. ERISA can still apply, so request the plan documents." },
+            { a: "Yes, as long as the card shows a big insurer's logo", fb: "Logos like BCBS or UHC don't mean non-ERISA. Request the plan documents." },
+            { a: "No: ERISA can still apply, so request the plan documents to confirm", ok: true, fb: "Right. An ERISA card can look like a standard HMO card. The plan documents (the SPD) settle it." },
+          ] },
+          { t: "choice", q: "John Doe asks whether his ERISA plan will agree to a reduction. What do you do?", options: [
+            { a: "Tell him a reduction is likely so he isn't worried", fb: "Don't promise reductions or give ERISA opinions to clients. Escalate to the attorney." },
+            { a: "Don't promise a reduction or share ERISA opinions; escalate to the attorney", ok: true, fb: "Right. ERISA's don'ts: promise reductions, apply state law arguments, negotiate without approval, or communicate ERISA opinions to clients." },
+            { a: "Explain the state's Made Whole rule to him", fb: "State law arguments may not apply to ERISA, and ERISA opinions aren't shared with the client." },
+          ] },
+          { t: "choice", who: "EOB", line: "Administered by BCBS of Georgia · Plan Sponsor: Lakeside Freight, Inc. · Self-funded group health plan", q: "What kind of plan is this, and what governs its reduction?", options: [
+            { a: "Fully insured BCBS: state law governs", fb: "BCBS is only the administrator (ASO) for a self-funded employer plan. That makes it ERISA self-funded, not state-regulated." },
+            { a: "ERISA self-funded: federal law and the plan's own terms; Made Whole and Common Fund may not apply", ok: true, fb: "Right. The employer is the plan sponsor and funds the plan. A BCBS logo doesn't mean non-ERISA." },
+            { a: "Medicaid: the state statute governs", fb: "There's no state agency here: an employer plan, self-funded, administered by BCBS." },
+          ] },
+          { t: "choice", who: "Lien letter", line: "Peach State Health Plan · Fully insured group policy GRP-41208 · Notice of subrogation interest", q: "What governs this plan's reduction?", options: [
+            { a: "Federal ERISA preemption: the plan's terms override state law", fb: "That's for a self-funded plan. This policy is fully insured, so state law governs." },
+            { a: "Nothing: health plans can't claim a share of a settlement", fb: "It can, through subrogation. The question is whose rules apply: here, the state's." },
+            { a: "State law: the insurance company pays the claims, so the state regulates it", ok: true, fb: "Right. Fully insured (non-ERISA): the carrier pays, state law governs, and the lien is easier to reduce." },
+          ] },
+          { t: "choice", who: "Letter", line: "Equian, on behalf of the Lakeside Freight, Inc. Employee Health Plan · Reimbursement demand: $8,420.00", q: "What do you do before you negotiate?", options: [
+            { a: "Pay the $8,420.00 so the file can close", fb: "Never pay an unverified figure. Confirm the plan type and audit the itemization first." },
+            { a: "Ignore it: recovery vendors aren't lien holders", fb: "The vendor asserts the plan's rights. Verify the plan and the claim, then negotiate." },
+            { a: "Confirm the plan's funding and terms: request the plan documents (SPD) and an itemized lien", ok: true, fb: "Right. Equian is a recovery vendor, not the administrator. The plan's rights come from the plan document, so check it." },
+          ] },
+          { t: "choice", who: "Letter", line: "Department of Veterans Affairs · Office of General Counsel · Notice of claim for medical care provided", q: "How is this claim handled?", options: [
+            { a: "Under state law, like a fully insured plan", fb: "The VA asserts its lien under federal law, 38 U.S.C. §1729, not state insurance law." },
+            { a: "As a federal recovery claim: request the itemized charges, and resolve it with the VA before disbursing", ok: true, fb: "Right. Only accident-related care is reimbursed, negotiation is very limited, and the lien isn't closed until the release is confirmed." },
+            { a: "John Doe handles it after the settlement", fb: "The claim is paid from the recovery. Resolve it before funds go out." },
+          ] },
+        ]
+      },
       {
         title: "Knowledge questions",
         brief: ["Answer each question from today's lesson slides and Digital Handouts."],

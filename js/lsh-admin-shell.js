@@ -173,7 +173,7 @@ async function archiveBatch(k, restore){
   toast(restore ? "Batch restored." : "Batch archived."); render();
 }
 
-const SUBS = [["cards", "🏅 Scorecards"], ["ranks", "🏆 Rankings & Progress Report"], ["people", "👥 Trainees & Actions"]];
+const SUBS = [["cards", "🏅 Scorecards"], ["ranks", "🏆 Rankings & Progress Report"], ["people", "👥 Trainees & Actions"], ["sheet", "📋 Batch Sheet"], ["weekly", "📈 Weekly Progress & Ranking"]];
 const AMC = [["files", "🗂 Trainee Files"], ["videos", "🎬 Videos"], ["links", "⚙ Course Links"]];
 function pills(sec){
   return `<div class="eash-pills" role="tablist">
@@ -190,6 +190,9 @@ function scoreHtml(){
   if(S().rows == null) return `<div class="eash-page">${strip(SUBS, sub, "sub")}<div class="eash-part" style="text-align:center">Loading the trainees…</div></div>`;
   const k = pickBatch();
   if(!k) return `<div class="eash-page">${banner("🏅 Scorecard", "", "")}${strip(SUBS, sub, "sub")}<div class="empty-note">No trainees yet: a batch appears here as trainees sign in from the Training Portal.</div></div>`;
+  // 📋 Batch Sheet and 📈 Weekly Progress & Ranking (js/cs-tracking.js): their own navy header
+  if((sub === "sheet" || sub === "weekly") && window.CSTrack)
+    return `<div class="eash-page">${strip(SUBS, sub, "sub")}${window.CSTrack.html(sub, k, { members, batches, statsOf, summaryOf })}</div>`;
   const live = members(k, false), all = members(k, true), kq = Q(k);
   const opts = batches().map((x) => `<option value="${E(x)}" ${x === k ? "selected" : ""}>${E(x)}${members(x, false).length ? "" : " (archived)"}</option>`).join("");
   const acts = `<label class="eash-f">Batch <select onchange="LSHAdmin.batch(this.value)">${opts}</select></label>

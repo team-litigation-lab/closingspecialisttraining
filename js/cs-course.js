@@ -120,7 +120,7 @@ window.LN_COURSE = {
     {
       day: 2,
       title: "Health Subrogation",
-      theme: "The HI Subro Workflow, ERISA & Government Plans",
+      theme: "The HI Subro Workflow, Medicare, Medicaid & PIP",
       icon: "💊",
       objectives: [
         "Explain a Notice of Lien: why the health plan waits to be repaid from the settlement, and what it covers",
@@ -129,8 +129,7 @@ window.LN_COURSE = {
         "Confirm receipt within 15 to 30 days, and send a Lien Protection Letter when the company asks for 1P/3P information",
         "Review the subro lien against the bills: send an Abundance Letter for a missing claim, and a Removal Request for an unrelated one",
         "Request the final lien when the case moves to settlement, update the disbursement sheet, and weigh a cost-benefit analysis before fighting a bill",
-        "Request a reduction and handle each outcome: approved, rejected or a counter offer",
-        "Tell a self-funded ERISA plan from a fully insured one, and work Medicare, Medicaid, VA and TRICARE liens step by step"
+        "Request a reduction and handle each outcome: approved, rejected or a counter offer"
       ],
       topics: [
         { h: "What Health Insurance Subrogation Is", slides: "Essentials 1–6" },
@@ -139,10 +138,7 @@ window.LN_COURSE = {
         { h: "LOR, HIPAA & Critical Details", slides: "Essentials 15–18" },
         { h: "The HI Subro Workflow: Notice of Lien to the Final Lien and the Ledger", slides: "Essentials 19–28" },
         { h: "Medicare & Medicaid", slides: "Essentials 29–36" },
-        { h: "Reductions, PIP & UM/UIM", slides: "Essentials 37–43" },
-        { h: "ERISA Liens: Basics, Verification and Negotiation", slides: "ERISA 1–13" },
-        { h: "Government Plans: Medicare, Medicaid & the VA", slides: "ERISA 14–18" },
-        { h: "Health Plan Guide: Whose Law Governs the Reduction" }
+        { h: "Reductions, PIP & UM/UIM", slides: "Essentials 37–43" }
       ],
       modules: [
         { id: "d2-hs-deck", kind: "slides", deck: "hs-essentials", title: "Health Subrogation Essentials", slides: 53,
@@ -171,11 +167,45 @@ window.LN_COURSE = {
           ] },
         { id: "d2-practice", kind: "practice", sim: "plans", title: "Simulation: Health Subrogation", label: "Simulation",
           note: "Work Global Health Blue-Shield's Notice of Lien to the final payoff, set up and audit Peach State's lien, then act on the ERISA and government plan letters on three files." },
-        { id: "d2-deck", kind: "slides", deck: "erisa-key", title: "ERISA & Government Plan Liens", slides: 44,
+        { id: "d2-check", kind: "practice", sim: "cs2-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." },
+      ]
+    },
+    {
+      day: 3,
+      title: "Settlement Negotiation",
+      theme: "ERISA & Government Plans, Releases, Settlement Resistance & Process Questions",
+      icon: "⚖️",
+      objectives: [
+        "Tell a self-funded ERISA plan from a fully insured one, and work Medicare, Medicaid, VA and TRICARE liens step by step",
+        "Explain the post-settlement process, and how you work with attorneys, clients and providers",
+        "Tell statutory, contractual and medical provider liens apart, and what each means legally",
+        "Know the documents a case needs, from a simple case to one with third-party liens, child support and extensive treatment",
+        "Build a persuasive reduction request: what providers weigh, and the documentation that moves them",
+        "Explain a settlement release, what the client waives, and why the terms are reviewed with the client",
+        "Hold the ethical line: the decision to settle is the client's, and offers and counteroffers belong to the attorney"
+      ],
+      topics: [
+        { h: "ERISA Liens: Basics, Verification and Negotiation", slides: "ERISA 1–13" },
+        { h: "Government Plans: Medicare, Medicaid & the VA", slides: "ERISA 14–18" },
+        { h: "Health Plan Guide: Whose Law Governs the Reduction" },
+        { h: "Settlement Negotiation: the Post-Settlement Process, Liens, Resistance, the Release, the Net Sheet and the Closing Statement" },
+        { h: "Digital Handouts: Required Documents, Settlement Resistance, Settlement Release, Net Sheet, Closing Statement" },
+        { h: "Answering Process Questions (individual activity)" }
+      ],
+      trainerNotes: {
+        "agenda": ["AM: ERISA & Government Plan Liens, then the Digital Handouts and Answering Process Questions. PM: the discussion."],
+        "d4-questions": [
+          "If time is limited, use only the five ★ Core questions.",
+          "After the discussion, send these materials in the training GC: https://drive.google.com/drive/folders/16YmI2zIJYxqbAeyYIaTxzYSapTv7ukz-",
+          "Discussion folder: https://drive.google.com/drive/folders/1sQRjiWureRoEK1eyS2t6rG5SCb91QL2w"
+        ]
+      },
+      modules: [
+        { id: "d2-deck", kind: "slides", group: "AM · ERISA & Government Plans", deck: "erisa-key", title: "ERISA & Government Plan Liens", slides: 44,
           note: "The key slides." },
-        { id: "d2-video", kind: "video", title: "Health Subrogation: ERISA & Government Plan Liens",
+        { id: "d2-video", kind: "video", group: "AM · ERISA & Government Plans", title: "Health Subrogation: ERISA & Government Plan Liens",
           link: "https://drive.google.com/file/d/1sUjQCpEqkrvf802Ck23aajx4Z2ox8zgE/view" },
-        { id: "d2-plan-guide", kind: "guide", title: "Health Plan Guide", label: "Health Plan Guide",
+        { id: "d2-plan-guide", kind: "guide", group: "AM · ERISA & Government Plans", title: "Health Plan Guide", label: "Health Plan Guide",
           sections: [
             { h: "Whose law governs the reduction", rows: [
               ["Fully insured group plan", "State law governs the reduction"],
@@ -188,37 +218,7 @@ window.LN_COURSE = {
               ["Request it in writing", "Request the corrected or final lien in writing, and keep it with the file"]
             ] }
           ] },
-        { id: "d2-plans-lab", kind: "practice", sim: "hs5-sim", title: "Simulation: TRICARE, ERISA, Reductions and PIP", label: "Simulation", note: "Work TRICARE, ERISA and personal plans, a reduction request and counter offer, UM/UIM and PIP against health insurance." },
-        { id: "d2-check", kind: "practice", sim: "cs2-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." },
-      ]
-    },
-    {
-      day: 3,
-      title: "Settlement Negotiation",
-      theme: "Releases, Settlement Resistance & Process Questions",
-      icon: "⚖️",
-      objectives: [
-        "Explain the post-settlement process, and how you work with attorneys, clients and providers",
-        "Tell statutory, contractual and medical provider liens apart, and what each means legally",
-        "Know the documents a case needs, from a simple case to one with third-party liens, child support and extensive treatment",
-        "Build a persuasive reduction request: what providers weigh, and the documentation that moves them",
-        "Explain a settlement release, what the client waives, and why the terms are reviewed with the client",
-        "Hold the ethical line: the decision to settle is the client's, and offers and counteroffers belong to the attorney"
-      ],
-      topics: [
-        { h: "Settlement Negotiation: the Post-Settlement Process, Liens, Resistance, the Release, the Net Sheet and the Closing Statement" },
-        { h: "Digital Handouts: Required Documents, Settlement Resistance, Settlement Release, Net Sheet, Closing Statement" },
-        { h: "Answering Process Questions (individual activity)" }
-      ],
-      trainerNotes: {
-        "agenda": ["AM: the Digital Handouts, then Answering Process Questions. PM: the discussion."],
-        "d4-questions": [
-          "If time is limited, use only the five ★ Core questions.",
-          "After the discussion, send these materials in the training GC: https://drive.google.com/drive/folders/16YmI2zIJYxqbAeyYIaTxzYSapTv7ukz-",
-          "Discussion folder: https://drive.google.com/drive/folders/1sQRjiWureRoEK1eyS2t6rG5SCb91QL2w"
-        ]
-      },
-      modules: [
+        { id: "d2-plans-lab", kind: "practice", group: "AM · ERISA & Government Plans", sim: "hs5-sim", title: "Simulation: TRICARE, ERISA, Reductions and PIP", label: "Simulation", note: "Work TRICARE, ERISA and personal plans, a reduction request and counter offer, UM/UIM and PIP against health insurance." },
         { id: "d4-deck", kind: "slides", deck: "settlement-key", title: "Settlement Negotiation", group: "AM · Answering Process Questions",
           note: "Releases, settlement resistance, the net sheet and the closing statement." },
         { id: "d4-practice", kind: "practice", sim: "settlement", title: "Simulation: Settlement Negotiation", label: "Simulation", group: "AM · Answering Process Questions",
