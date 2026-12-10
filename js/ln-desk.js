@@ -22,7 +22,7 @@
 
 /* Which course day each desk stage counts on. The stage names ("day2", "day3") are the desk's own two rounds of work;
    a course places them on its own days with deskDays in its course file (Closing Specialist: Day 3 and Day 5). */
-function deskDay(stage){ var m = Object.assign({ day2: 2, day3: 3 }, (window.LN_COURSE || {}).deskDays || {}); return m[stage]; }
+function deskDay(stage){ var m = Object.assign({ day1: 1, day2: 2, day3: 3 }, (window.LN_COURSE || {}).deskDays || {}); return m[stage]; }
 (function(){
 "use strict";
 const F = window.LN_FIRM, CASES = window.LN_CASES;
@@ -297,13 +297,20 @@ function checkSheet(stage){
    the final Net Sheet (30) · the Closing Statement (15) · sent to the client and signed (10). Kept in the desk
    (grade), so a trainer sees it, and written to the day's score on the trainee's record. */
 const REFUSAL = /unable to locate this account|routes reduction requests by subject|don't see the settlement release|addressed to another provider|isn't in this case's contacts|statement is out of date|Please correct the letter/i;
+// the documents on file (not the ones that came by email)
+function fileDocIds(c, w){ return docs(c, w).filter((d) => d.group !== "Received by email").map((d) => d.id); }
 function grade(stage, c, w){
   c = c || CASE(); w = w || W();
   const items = [], add = (label, max, got, note) => items.push({ label, max, got: Math.max(0, Math.min(max, Math.round(got * 10) / 10)), note });
   const share = (list, max, f) => list.length ? list.reduce((s, x) => s + f(x), 0) * max / list.length : max;
   const ck = (st) => w.checks[st] && w.checks[st].total ? w.checks[st].passed / w.checks[st].total : 0;
   const red = c.payees.filter(reducible);
-  if(stage === "day2"){
+  if(stage === "day1"){
+    const file = fileDocIds(c, w);
+    add("Every bill, ledger, PIP log and lien letter on file read", 30, share(file, 30, (id) => w.viewed[id] ? 1 : 0));
+    add("A current balance or payoff confirmed by every provider and lienholder", 40, share(c.payees, 40, (p) => (w.got.verified || {})[p.id] || w.got.corrected[p.id] ? 1 : 0));
+    add("The updated bill or payoff wherever the file is out of date", 30, share(outdated(c), 30, (p) => w.got.corrected[p.id] ? 1 : 0));
+  } else if(stage === "day2"){
     add("The Settlement Release(s) sent to the trainer, all attached", 10, w.got.releaseSent ? 10 : 0);
     add("The fully executed release received", 5, w.got.exec ? 5 : 0);
     add("The initial Net Sheet ties out", 40, 40 * ck("initial"), w.checks.initial ? `${w.checks.initial.passed}/${w.checks.initial.total} lines at the last check` : "not checked yet");
@@ -322,12 +329,14 @@ function grade(stage, c, w){
   return { stage, score, pass: score >= 80, items };
 }
 // the grade is kept in the desk (the trainer reads it) and as the day's score on the trainee's record (the Portal reads it)
+// a round counts on a day only where the course has its case-work step
+function deskOn(stage){ return ((window.LN_COURSE || {}).days || []).some((d) => d.modules.some((m) => m.kind === "lab" && m.stage === stage)); }
 function keepGrade(){
   const w = W(), S = window.state;
-  try{ w.grade = { day2: grade("day2"), day3: grade("day3"), at: new Date().toISOString() }; }catch(e){ return; }
+  try{ w.grade = { day1: grade("day1"), day2: grade("day2"), day3: grade("day3"), at: new Date().toISOString() }; }catch(e){ return; }
   const t = S.trainee; if(!t || S.isAdmin) return;
   t.dayProgress = t.dayProgress || {};
-  ["day2", "day3"].map((k) => [k, deskDay(k)]).forEach(([k, n]) => { const p = t.dayProgress[n] = Object.assign({}, t.dayProgress[n] || {}); if(p.deskScore !== w.grade[k].score){ p.deskScore = w.grade[k].score; p.score = w.grade[k].score; } });
+  ["day1", "day2", "day3"].filter((k) => deskOn(k)).map((k) => [k, deskDay(k)]).forEach(([k, n]) => { const p = t.dayProgress[n] = Object.assign({}, t.dayProgress[n] || {}); if(p.deskScore !== w.grade[k].score){ p.deskScore = w.grade[k].score; p.score = w.grade[k].score; } });
   if(typeof window.saveTrainee === "function") window.saveTrainee();
 }
 function gradeCard(g, title){
@@ -364,6 +373,11 @@ function csIssues(c, w){
 function tasks(stage){
   const c = CASE(), w = W(), sent = (w.mail || []).filter((m) => m.dir === "out"), inbox = (w.mail || []).filter((m) => m.dir === "in");
   const red = c.payees.filter(reducible);
+  if(stage === "day1"){ const file = fileDocIds(c, w); return [
+    { go: "file", t: "Open and read every bill, ledger, PIP log and lien letter in the Case File", ok: file.every((id) => w.viewed[id]) },
+    { go: "mail", t: "Email every provider and lienholder for a current balance or payoff (the client's full name and DOL)", ok: c.payees.every((p) => (w.got.verified || {})[p.id] || w.got.corrected[p.id]) },
+    { go: "mail", t: "Get the updated bill or payoff wherever the file is out of date", ok: outdated(c).every((p) => w.got.corrected[p.id]) }
+  ]; }
   if(stage === "day2") return [
     { go: "file", t: "Open the Settlement Release Form(s) in the Case File", ok: c.settlements.every((s) => w.viewed["release-" + s.type]) },
     { go: "mail", t: "Email the Settlement Release(s) to your trainer", ok: !!w.got.releaseSent },
@@ -508,7 +522,7 @@ function head(c, w){
 // order, each with where it is done and the next one to do marked, and that round's score beside them.
 const GO = { file: "📁 Case File", mail: "✉️ Email", sheet: "🧮 Net Sheet", drafts: "✍️ Drafts" };
 function vTasks(c, w){
-  const rounds = [["day2", "The release, the initial Net Sheet, the Reduction Requests"], ["day3", "Updated bills, reductions, the Closing Statement"]];
+  const rounds = [["day1", "Every balance verified, updated bills and payoffs"], ["day2", "The release, the initial Net Sheet, the Reduction Requests"], ["day3", "Updated bills, reductions, the Closing Statement"]].filter(([k]) => deskOn(k));
   const stage = UI.stage || (tasks("day2").every((t) => t.ok) ? "day3" : "day2");
   const list = tasks(stage), next = list.findIndex((t) => !t.ok), g = grade(stage);
   const pill = ([k, h]) => { const l = tasks(k), d = l.filter((t) => t.ok).length;

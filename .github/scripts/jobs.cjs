@@ -56,7 +56,6 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
       const g2 = LNDesk.grade('day2').items, g3 = LNDesk.grade('day3').items;
       const item = (g, re) => { const i = g.find((t) => re.test(t.label)); return Math.round((i.got / i.max) * 1000) / 1000; };
       out.align = {
-        initial: [at('plans', 1), item(g2, /initial Net Sheet/)],   // (Day 1's job has no Net Sheet)
         final: [at('negotiation', 1), at('disbursement', 0), item(g3, /final Net Sheet/)],
       };
       // the release round-trip, the reduction answers, the client

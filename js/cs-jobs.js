@@ -19,6 +19,8 @@
   const lienP = (x) => x.c.payees.filter((p) => p.lien);
   const provP = (x) => x.c.payees.filter((p) => !p.lien);
   const healthP = (x) => lienP(x).filter((p) => /health/i.test(p.type || ""));
+  // the health plan's lien notice, and the bill of every provider it paid
+  const healthDocs = (x) => healthP(x).map((p) => "bill-" + p.id).concat(provP(x).filter((p) => p.health).map((p) => "bill-" + p.id));
 
   // Each step: what to do, where (the desk tab), its weight, and got(x) → 0..1 from the trainee's own work.
   const JOBS = {
@@ -43,11 +45,11 @@
       ] },
     "plans": { title: "Work the Health Insurance Lien", when: "Day 2",
       ask: (c) => `${name(c)}'s health plan paid for some of the care and has a lien on the settlement. Work the lien and show me where we stand.`,
-      todo: ["In the 📁 Case File, open the health plan's lien notice and the bills it paid.", "Check each claim on the lien against the date of loss: only accident-related care belongs on it.", "In ✉️ Email, write to the plan's subrogation or recovery department for its current lien amount: the client's full name, the date of loss and the member or claim number.", "Read the reply and note the lien figure.", "Open the 📊 Net Sheet: enter the settlement, the attorney's fee, the costs, the health plan's lien and every other balance on the file.", "Press ✓ Check initial sheet and fix anything it flags until the sheet ties out."],
-      output: "The health plan's lien confirmed in writing, and an initial Net Sheet that ties out.",
+      todo: ["In the 📁 Case File, open the health plan's lien notice and the bills it paid.", "Check each claim on the lien against the date of loss: only accident-related care belongs on it.", "In ✉️ Email, write to the plan's subrogation or recovery department for its current lien amount: the client's full name, the date of loss and the member or claim number.", "Read the reply and note the lien figure."],
+      output: "The health plan's lien notice and the bills it paid reviewed, and its lien amount confirmed in writing.",
       steps: [
-        { go: "mail", w: 40, t: "The health plan confirms its lien amount (your request routed and answered)", got: (x) => share(healthP(x).length ? healthP(x) : lienP(x), (p) => verified(x, p)) },
-        { go: "sheet", w: 60, t: "The health plan's lien and every balance on the Net Sheet, and it ties out", got: (x) => ck(x, "initial") }
+        { go: "mail", w: 70, t: "The health plan confirms its lien amount (your request routed and answered)", got: (x) => share(healthP(x).length ? healthP(x) : lienP(x), (p) => verified(x, p)) },
+        { go: "file", w: 30, t: "Open the health plan's lien notice and every bill it paid in the Case File", got: (x) => share(healthDocs(x), (id) => x.w.viewed[id]) }
       ] },
     "hs5-sim": { title: "Draft and Send the Reduction Requests", when: "Day 4",
       ask: (c) => `Let's bring ${name(c)}'s bills down. Ask for a reduction wherever we can.`,
@@ -148,7 +150,7 @@
   function tips(id){
     const m = (course().days || []).flatMap((d) => d.modules).find((x) => x.id === id), r = result(m); if(!r) return;
     window.overlay(`<div class="mh-day">💡 Tips</div><div class="mh-title">${E(r.j.title)}</div>`,
-      `<div class="jb-tips"><p>Graded automatically from your own work when you press <b>📤 Submit</b>: your emails, drafts and Net Sheet. Passing is <b>80</b>, and you can submit again as often as you like.</p>
+      `<div class="jb-tips"><p>Graded automatically from your own work when you press <b>📤 Submit</b>: your ${[...new Set(r.j.steps.map((s) => ({ file: "Case File", mail: "emails", drafts: "drafts", sheet: "Net Sheet" })[s.go]))].join(", ").replace(/, ([^,]*)$/, " and $1")}. Passing is <b>80</b>, and you can submit again as often as you like.</p>
       <h4>What gets checked</h4><ol>${r.steps.filter((s) => !s.na).map((s) => `<li><span>${E(s.t)}</span><b class="mono">${s.w} pts</b></li>`).join("")}</ol>
       <p class="jb-tips-n">Your work here is your own case: it shows in the Lien Desk too.</p></div>`);
   }
