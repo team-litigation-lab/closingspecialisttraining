@@ -2,6 +2,291 @@
    CS_DECKS: deck id -> its title and slides ({ n, img, title, section, text, from, handout, notes }), shown by a "slides" module.
    A lesson deck holds the most important slides; "from" names the full deck and slide, "handout" is its PDF. */
 window.CS_DECKS = {
+ "closing-key": {
+  "title": "Closing & Disbursement",
+  "slides": [
+   {
+    "n": 1,
+    "img": "/decks/closing-key/01.webp",
+    "title": "From the Initial to the Final Net Sheet",
+    "section": "The Final Net Sheet",
+    "text": [
+     "On Day 4 the Net Sheet showed the Balances on File. The Final Net Sheet shows what will actually be paid.",
+     "Every Bill updated to its Current Balance",
+     "Every Lien at its Written Final Payoff, and every Reduction at its Agreed Amount"
+    ],
+    "from": "Closing & Disbursement, slide 2",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "The initial net sheet you built on Day 4 was a working estimate: it used the balances in the file. The final net sheet is the one the closing statement is built from, so every figure on it has to be the figure that will actually be paid. That means current balances, written final payoffs and the agreed reduction amounts, nothing estimated. Ask the group: what is the difference between a lien notice amount and a final payoff?"
+   },
+   {
+    "n": 2,
+    "img": "/decks/closing-key/02.webp",
+    "title": "Update What Is Out of Date",
+    "section": "The Final Net Sheet",
+    "text": [
+     "Check the Date on every Bill and Payoff in the File",
+     "Request an Updated Bill or Payoff wherever it is out of Date"
+    ],
+    "from": "Closing & Disbursement, slide 3",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "Before you finalize anything, check the date on every bill and payoff. A provider statement from three months ago may not show a later PIP payment, and a funding company's payoff grows every month. Wherever the file is out of date, request the updated bill or payoff, using the client's full name and date of loss so the request routes the first time."
+   },
+   {
+    "n": 3,
+    "img": "/decks/closing-key/03.webp",
+    "title": "Update What Is Out of Date",
+    "section": "The Final Net Sheet",
+    "text": [
+     "Square each Bill: Charges − PIP − Other Payments − Adjustments",
+     "Replace the Old Figure with the Current Balance on the Net Sheet"
+    ],
+    "from": "Closing & Disbursement, slide 3",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "When the updated bill arrives, square it again against the PIP log and the EOBs: charges, minus PIP, minus other payments, minus adjustments, equals the balance owed. Only then replace the old figure on the net sheet. If the squared figure and the provider's figure don't agree, ask the provider to post the missing payment before you go further."
+   },
+   {
+    "n": 4,
+    "img": "/decks/closing-key/04.webp",
+    "title": "Final Payoff Letters",
+    "section": "The Final Net Sheet",
+    "text": [
+     "A Final Payoff Letter is the Lienholder's written Statement of the Amount that satisfies its Claim.",
+     "No Payoff Letter, no Payment: a Verbal Figure is not a Payoff",
+     "Check its Expiration: many Payoffs are good for 30 Days"
+    ],
+    "from": "Closing & Disbursement, slide 4",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "Every lien is paid at the figure in its final payoff letter, never at a figure someone said on the phone. Read each letter for its expiration date: many payoffs are only good for thirty days, and a funding company's payoff keeps growing. If the funds won't clear in time, ask in writing for the payoff to be extended before it lapses. Check question: the reduction was agreed by phone yesterday. Can you put it on the final net sheet?"
+   },
+   {
+    "n": 5,
+    "img": "/decks/closing-key/05.webp",
+    "title": "Check the Final Sheet",
+    "section": "The Final Net Sheet",
+    "text": [
+     "Line | Where the Figure comes from",
+     "Gross Settlement | The Settlement Release(s)",
+     "Attorney Fee | The Fee Agreement's Percentage",
+     "Case Costs | The Cost Ledger, with Receipts",
+     "Medical Bills | Updated Bills and Agreed Reductions",
+     "Liens | Written Final Payoff Letters"
+    ],
+    "from": "Closing & Disbursement, slide 5",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "Here is where each line of the final net sheet comes from. The gross from the release or releases, the fee from the fee agreement, the costs from the receipted cost ledger, each medical bill at its updated balance or its agreed reduction, and each lien at its written final payoff. If you can't point to the document behind a figure, the figure isn't final yet. Then run the final check in the Net Sheet and fix anything it flags."
+   },
+   {
+    "n": 6,
+    "img": "/decks/closing-key/06.webp",
+    "title": "What the Closing Statement Is",
+    "section": "The Closing Statement",
+    "text": [
+     "The Closing Statement is the Client's written Accounting of the Settlement: where every Dollar goes.",
+     "Built from the Final Net Sheet",
+     "Reviewed and signed by the Client before any Money goes out"
+    ],
+    "from": "Closing & Disbursement, slide 6",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "The net sheet is your working calculation. The closing statement is the document the client sees and signs: the written accounting of the settlement, from the gross amount down to the client's net. It is built from the final net sheet, and nothing is disbursed until the client has reviewed and signed it."
+   },
+   {
+    "n": 7,
+    "img": "/decks/closing-key/07.webp",
+    "title": "Match the Net Sheet to the Cent",
+    "section": "The Closing Statement",
+    "text": [
+     "Every Line on the Closing Statement equals its Line on the Final Net Sheet",
+     "Any Change after the Client signs means a new Closing Statement, signed again"
+    ],
+    "from": "Closing & Disbursement, slide 7",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "The closing statement must match the final net sheet to the cent. Read them side by side, line by line, before anything goes to the client. If a figure changes after the client has signed, for example a payoff comes in higher, the old statement is no longer accurate: you prepare a new one and the client signs again. You never pay a figure the client hasn't seen."
+   },
+   {
+    "n": 8,
+    "img": "/decks/closing-key/08.webp",
+    "title": "Name It and Send It",
+    "section": "The Closing Statement",
+    "text": [
+     "File Name: Client's Name - Closing Statement (your name)",
+     "Subject: LAST NAME, FIRST NAME - Closing Statement and Settlement Release Form/s",
+     "Attach: the Closing Statement and every Settlement Release Form"
+    ],
+    "from": "Closing & Disbursement, slide 8",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "The firm's naming conventions make every document findable. The file is named with the client's name, Closing Statement, and your name in brackets. The email to the client uses the subject line last name, first name, dash, Closing Statement and Settlement Release Form or Forms, and it attaches the closing statement with every release form. In the demo this afternoon, these are checked exactly."
+   },
+   {
+    "n": 9,
+    "img": "/decks/closing-key/09.webp",
+    "title": "Common Closing Statement Errors",
+    "section": "The Closing Statement",
+    "text": [
+     "A Lump Sum for Costs, or a Bill at its Old Balance",
+     "A Figure that doesn't match the Net Sheet, or a missing Release Form"
+    ],
+    "from": "Closing & Disbursement, slide 9",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "These are the errors that send a closing statement back. Costs shown as one lump sum instead of itemized. A bill at its old balance instead of the updated or agreed amount. A figure that doesn't match the net sheet. And a missing release form in the email. Each of them either confuses the client or delays the disbursement."
+   },
+   {
+    "n": 10,
+    "img": "/decks/closing-key/10.webp",
+    "title": "Disbursement & the Trust Account",
+    "section": "Disbursement & the Trust Account",
+    "text": [],
+    "from": "Closing & Disbursement, slide 10",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "Now we follow the money. The settlement check goes into the firm's trust account, and from there every payment goes out. The rules that govern that account are the attorney's ethics rules, so this is where accuracy matters most."
+   },
+   {
+    "n": 11,
+    "img": "/decks/closing-key/11.webp",
+    "title": "The Trust Account",
+    "section": "Disbursement & the Trust Account",
+    "text": [
+     "Settlement Funds belong to the Client and the Lienholders, not to the Firm, so they go into the Firm's Trust (IOLTA) Account.",
+     "Never mixed with the Firm's own Money",
+     "Every Deposit and Payment recorded on the Client's Ledger"
+    ],
+    "from": "Closing & Disbursement, slide 11",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "Settlement money belongs to the client and the people the client owes, not to the firm. So it goes into the firm's trust account, often an IOLTA account, and is never mixed with the firm's operating money. ABA Model Rule 1.15 and each state's version of it govern this account. Every deposit and every payment is recorded on that client's ledger."
+   },
+   {
+    "n": 12,
+    "img": "/decks/closing-key/12.webp",
+    "title": "Good Funds: Wait for the Check to Clear",
+    "section": "Disbursement & the Trust Account",
+    "text": [
+     "Nothing goes out until the Settlement Funds have cleared in Trust",
+     "Rules vary by State: Washington and Nevada bar paying before the Check clears; follow the Firm's Policy"
+    ],
+    "from": "Closing & Disbursement, slide 12",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "Good funds means the money is actually collected in the trust account, not just deposited. Paying out before the check clears means paying with other clients' money if it bounces. Rules vary by state. Washington's RPC 1.15A bars disbursing until deposits have cleared, and a Nevada ethics opinion says the same. Florida allows disbursing against an insurer's check before it clears, at the lawyer's risk. Our rule in training is simple: nothing goes out until the funds have cleared, unless the attorney says otherwise."
+   },
+   {
+    "n": 13,
+    "img": "/decks/closing-key/13.webp",
+    "title": "Disputed Funds Stay in Trust",
+    "section": "Disbursement & the Trust Account",
+    "text": [
+     "Pay the Undisputed Amounts promptly",
+     "Hold the Disputed Portion of a Lien in Trust until it is resolved, and escalate to the Attorney"
+    ],
+    "from": "Closing & Disbursement, slide 13",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "Under the trust rules, undisputed funds go out promptly, but if a lienholder has a real claim to part of the money, that portion stays in trust until the dispute is resolved. You don't decide the dispute yourself, and the money is not released to the client while it is open. Escalate to the attorney, who decides how it is resolved."
+   },
+   {
+    "n": 14,
+    "img": "/decks/closing-key/14.webp",
+    "title": "The Disbursement Order",
+    "section": "Disbursement & the Trust Account",
+    "text": [
+     "The Funds clear and the Client's signed Closing Statement is on File",
+     "Each Lien and Provider is paid at its Final Figure, by its own Check"
+    ],
+    "from": "Closing & Disbursement, slide 14",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "The order matters. First, the funds have cleared and the signed closing statement is on file. Then every lien and provider is paid at its final figure, each by its own check or payment, matching the closing statement line for line."
+   },
+   {
+    "n": 15,
+    "img": "/decks/closing-key/15.webp",
+    "title": "The Disbursement Order",
+    "section": "Disbursement & the Trust Account",
+    "text": [
+     "The Attorney Fee and Costs move to the Firm, as on the Closing Statement",
+     "The Client's Net is disbursed, and the Ledger reconciles to $0.00"
+    ],
+    "from": "Closing & Disbursement, slide 14",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "The attorney fee and reimbursed costs move to the firm exactly as the closing statement shows them, and the client's net goes to the client. When every payment is out, the client's trust ledger must reconcile to zero. A ledger that doesn't come to zero means something was missed."
+   },
+   {
+    "n": 16,
+    "img": "/decks/closing-key/16.webp",
+    "title": "Close Every Lien in Writing",
+    "section": "Disbursement & the Trust Account",
+    "text": [
+     "Get a Release, Satisfaction or Zero-balance Letter for every Lien paid",
+     "Save it to the Case File and close the Lien in the Tracker"
+    ],
+    "from": "Closing & Disbursement, slide 15",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "A lien isn't closed when the check goes out. It is closed when the lienholder confirms in writing that it has been satisfied: a lien release, a satisfaction letter or a zero-balance statement. Save it to the case file and close it in the lien tracker. Without that proof, the client can be billed again years later."
+   },
+   {
+    "n": 17,
+    "img": "/decks/closing-key/17.webp",
+    "title": "The W-9 and the 1099",
+    "section": "Disbursement & the Trust Account",
+    "text": [
+     "The Carrier asks for the Firm's W-9 before it issues the Check",
+     "Tax Questions from the Client go to their Tax Adviser, never to you"
+    ],
+    "from": "Closing & Disbursement, slide 16",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "Insurers report payments made to an attorney on Form 1099, which is why the carrier asks for the firm's W-9 before it issues the settlement check. If a client asks whether the settlement is taxable, don't answer it: that is a question for their tax adviser."
+   },
+   {
+    "n": 18,
+    "img": "/decks/closing-key/18.webp",
+    "title": "Minors and Wrongful-Death Settlements",
+    "section": "Disbursement & the Trust Account",
+    "text": [
+     "Many States require a Court to approve a Minor's Settlement before any Money is disbursed.",
+     "Nevada: District-Court Approval and a Blocked Account (NRS 41.200)",
+     "California: a Petition on Form MC-350; Texas: a Guardian ad Litem may be appointed"
+    ],
+    "from": "Closing & Disbursement, slide 17",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "When a claimant is a minor, many states require court approval of the settlement before any money goes out, and the minor's share often goes into a blocked account. Nevada requires district-court approval and a blocked account, with small net amounts exempt. California uses a petition on form MC-350. Texas courts may appoint a guardian ad litem. Wrongful-death settlements can need approval too. Thresholds vary by state, so flag every minor or death claim to the attorney."
+   },
+   {
+    "n": 19,
+    "img": "/decks/closing-key/19.webp",
+    "title": "Last-Minute Liens",
+    "section": "Disbursement & the Trust Account",
+    "text": [
+     "A Child Support Lien can arrive days before Disbursement, through the Carrier",
+     "Hold the Amount, get the Agency's written Payoff, and update the Closing Statement"
+    ],
+    "from": "Closing & Disbursement, slide 18",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "Some liens arrive at the last minute. A child support agency can learn of the settlement through the insurer and assert its lien days before disbursement. When that happens, hold the amount, get the agency's written payoff, and update the net sheet and the closing statement. The client signs the corrected statement before anything goes out."
+   },
+   {
+    "n": 20,
+    "img": "/decks/closing-key/20.webp",
+    "title": "Mistakes That Stop a Disbursement",
+    "section": "Disbursement & the Trust Account",
+    "text": [
+     "Paying before the Funds clear, or before a Final Payoff is in Writing",
+     "Disbursing without the Client's signed Closing Statement"
+    ],
+    "from": "Closing & Disbursement, slide 19",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "These are the mistakes that create real liability for the firm and the client. Paying before the funds clear. Paying on a verbal figure instead of a written final payoff. Disbursing without the client's signed closing statement. Each of them can leave a lien unpaid or the trust account short."
+   },
+   {
+    "n": 21,
+    "img": "/decks/closing-key/21.webp",
+    "title": "Escalate to the Attorney",
+    "section": "Disbursement & the Trust Account",
+    "text": [
+     "A disputed Lien, a Minor or Wrongful-Death Claim, or a Client who won't sign",
+     "Any Figure that changes after the Client has signed"
+    ],
+    "from": "Closing & Disbursement, slide 20",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "Your role is to prepare, check and document. The decisions belong to the attorney. Escalate a disputed lien, any minor or wrongful-death claim, a client who won't sign, and any figure that changes after the client signed. When in doubt, ask before money moves, not after."
+   }
+  ]
+ },
  "erisa-key": {
   "title": "ERISA & Government Plan Liens: Key Slides",
   "slides": [

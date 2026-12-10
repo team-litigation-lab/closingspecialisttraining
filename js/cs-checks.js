@@ -476,7 +476,7 @@ Object.assign(window.CS_PRACTICE, {
 
   "cs5-check": {
     title: "Day 5 Knowledge Check",
-    intro: "Check what you learned today about the live demo: the Reduction Request, the Final Net Sheet, the Closing Statement and their naming conventions.",
+    intro: "Check what you learned today: closing and disbursement, and the live demo (the Reduction Request, the Final Net Sheet, the Closing Statement and their naming conventions).",
     scenarios: [
       {
         title: "Knowledge questions",
@@ -581,6 +581,37 @@ Object.assign(window.CS_PRACTICE, {
             { a: "One part: the Closing Statement only", fb: "There are two halves: the initial Net Sheet and Reduction Request, then the final Net Sheet and Closing Statement." },
             { a: "First half: the initial Net Sheet and the Medical Reduction Request; second half: the final Net Sheet and the Closing Statement", ok: true, fb: "Right. Keep the Demo Guide's reference materials open: they're the ones used in the sample demo." },
             { a: "First half: the LV request; second half: the Reduction Request", fb: "The LV request was Day 1's demo. Today: initial Net Sheet and Reduction Request, then final Net Sheet and Closing Statement." }
+          ] }
+        ]
+      },
+      {
+        title: "Closing & Disbursement",
+        brief: ["Answer each question from today's lessons: The Final Net Sheet & the Closing Statement, and Disbursement & the Trust Account. Client: John Doe."],
+        steps: [
+          { t: "choice", q: "A provider agreed to a reduction by phone yesterday. Can the figure go on John Doe's Final Net Sheet?", options: [
+            { a: "Not until the agreed amount is confirmed in a written payoff letter", ok: true, fb: "Right. No payoff letter, no payment: a verbal figure is not a payoff." },
+            { a: "Yes: the provider agreed to it", fb: "A verbal figure isn't final. Get the agreed amount in writing first." },
+            { a: "Yes, if you note the call in the file", fb: "A call note isn't a payoff. The Final Net Sheet uses written figures only." }
+          ] },
+          { t: "choice", q: "After John signs the Closing Statement, a lienholder's final payoff comes in $120.00 higher. What do you do?", options: [
+            { a: "Update the Net Sheet, prepare a new Closing Statement, and have John sign it again before anything goes out", ok: true, fb: "Right. Any change after the client signs means a new Closing Statement, signed again." },
+            { a: "Pay the higher figure: it's only $120.00", fb: "John never pays a figure he hasn't seen. Prepare a new Closing Statement for his signature." },
+            { a: "Pay the old figure and let the lienholder bill John", fb: "That leaves the lien open. Update the figures and get John's signature on the corrected statement." }
+          ] },
+          { t: "choice", q: "The settlement check was deposited this morning. When can the payments go out?", options: [
+            { a: "Once the funds have cleared in the trust account, and the signed Closing Statement is on file", ok: true, fb: "Right. Good funds first: paying before the check clears means paying with other clients' money if it bounces." },
+            { a: "Today: the check is from an insurance company", fb: "Rules vary by state, and some bar it outright. Wait for the funds to clear unless the attorney says otherwise." },
+            { a: "As soon as John asks for his net", fb: "The funds must clear and the signed Closing Statement must be on file first." }
+          ] },
+          { t: "choice", q: "A health plan disputes part of what you offered, and the attorney hasn't resolved it yet. What happens to that amount?", options: [
+            { a: "The disputed portion stays in trust until it's resolved; the undisputed amounts go out promptly", ok: true, fb: "Right. Hold only what's in dispute, pay the rest, and escalate to the attorney." },
+            { a: "It goes to John, who can deal with the plan himself", fb: "A real claim to part of the money keeps that part in trust until the dispute is resolved." },
+            { a: "Nothing goes out to anyone until the dispute is resolved", fb: "Undisputed funds go out promptly. Only the disputed portion is held." }
+          ] },
+          { t: "choice", q: "Every check has gone out on John Doe's file. What closes each lien?", options: [
+            { a: "A written release, satisfaction or zero-balance letter from the lienholder, saved to the file and closed in the tracker", ok: true, fb: "Right. A lien is closed when the lienholder confirms it in writing, not when the check is mailed." },
+            { a: "The cleared check", fb: "A cleared check isn't proof the lien is satisfied. Get the release in writing." },
+            { a: "Nothing: once it's paid, it's closed", fb: "Without written proof, the client can be billed again later. Get the release." }
           ] }
         ]
       },

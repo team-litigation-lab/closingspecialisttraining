@@ -6,7 +6,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
 (async () => {
   let keys = process.argv.slice(2);
-  if (!keys.length) keys = fs.readdirSync(path.join(ROOT, 'decks', 'canva')).filter((f) => /^((ln|lv|hs)\d|settlement)\.json$/.test(f)).map((f) => f.replace('.json', ''));
+  if (!keys.length) keys = fs.readdirSync(path.join(ROOT, 'decks', 'canva')).filter((f) => /^((ln|lv|hs)\d|settlement|closing)\.json$/.test(f)).map((f) => f.replace('.json', ''));
   const b = await chromium.launch();
   for (const key of keys) {
     const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });

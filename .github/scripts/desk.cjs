@@ -144,8 +144,9 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     // The LV job counts a confirmed balance from every provider and lienholder: this run asked only the two out of date
     // (2 of 6: 13), updated both (40) and three replies asked for a fix (routing 8/20): 61. The first-numbers job counts
     // every document on file read; this run opened only some of them.
-    // The lien job: one of John's two lienholders confirmed its payoff in this run (20 of 40), the sheet ties out: 80.
-    const want = { lv: 61, plans: 80 }[j.sim];
+    // The health insurance lien job: this run confirmed only the funding company's payoff, not the health plan's (0 of 40),
+    // and the sheet ties out: 60.
+    const want = { lv: 61, plans: 60 }[j.sim];
     if (want != null) assert.equal(j.score, want, `${j.id} (${j.sim}): ${j.score}`);
     else if (j.sim === 'lv1-sim') assert.ok(j.score >= 60 && j.score < 100, `${j.id} (${j.sim}): ${j.score}`);
     else assert.equal(j.score, 100, `${j.id} (${j.sim}): ${j.score}`);

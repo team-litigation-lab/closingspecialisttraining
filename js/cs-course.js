@@ -176,8 +176,8 @@ window.LN_COURSE = {
               ["Before disbursing", "Never issue settlement proceeds without the final payoff letter"]
             ] }
           ] },
-        { id: "d2-practice", kind: "practice", sim: "plans", title: "Simulation: Health Subrogation", label: "Simulation",
-          note: "Work Global Health Blue-Shield's Notice of Lien to the final payoff, set up and audit Peach State's lien, then act on the ERISA and government plan letters on three files." },
+        { id: "d2-practice", kind: "practice", sim: "plans", title: "Simulation: Health Insurance Lien", label: "Simulation",
+          note: "Work the health plan's lien on your case: audit it against the date of loss, get the lien amount confirmed in writing, and put it on the Net Sheet." },
         { id: "d2-check", kind: "practice", sim: "cs2-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." },
       ]
     },
@@ -233,7 +233,7 @@ window.LN_COURSE = {
               ["Request it in writing", "Request the corrected or final lien in writing, and keep it with the file"]
             ] }
           ] },
-        { id: "d2-plans-lab", kind: "practice", sim: "hs5-sim", title: "Simulation: TRICARE, ERISA, Reductions and PIP", label: "Simulation", note: "Work TRICARE, ERISA and personal plans, a reduction request and counter offer, UM/UIM and PIP against health insurance." },
+        { id: "d3-gov-lab", kind: "practice", sim: "gov-plans", title: "Simulation: ERISA & Government Plan Letters", label: "Simulation", note: "Act on the letters that land on the file: a self-funded ERISA plan, Medicare's Conditional Payment Letter, a Medicaid notice, the VA and TRICARE." },
         { id: "d3-erisa-check", kind: "practice", sim: "cs3e-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lesson, scored out of 100, with feedback on every answer." },
       ]
     },
@@ -296,6 +296,7 @@ window.LN_COURSE = {
             { icon: "🔎", name: "NPI Lookup", what: "Find a provider that isn't easily identifiable.", how: "npino.com, or npidb.org.", link: "https://npino.com/" },
             { icon: "🏅", name: "Automated Grader", what: "Scores each round of case work out of 100, with what earned and missed points.", how: "Lien Desk → 📋 Tasks shows your score; it updates as you work." }
           ] },
+        { id: "d2-plans-lab", kind: "practice", group: "PM · Lien Negotiation & Reductions", sim: "hs5-sim", title: "Simulation: Draft and Send the Reduction Requests", label: "Simulation", note: "Draft a Reduction Request for every bill you can reduce on your case, and send each one to billing." },
         { id: "d3-practice", kind: "practice", group: "PM · Lien Negotiation & Reductions", sim: "negotiation", title: "Simulation: Reduction Call with a Provider", label: "Simulation",
           note: "Work out the pro-rata figures, then take the call with Riverton Spine & Rehab's billing office: every reduction needs a reason and the math, in writing." },
         { id: "d3-lab", kind: "lab", group: "PM · Lien Negotiation & Reductions", stage: "day2", title: "Your Case: the Release, the Initial Net Sheet and the Reduction Request", label: "Case Activity",
@@ -334,19 +335,23 @@ window.LN_COURSE = {
       theme: "Final Net Sheet, Closing Statement & Disbursement",
       icon: "🧾",
       objectives: [
-        "Request updated bills and payoffs where the file is out of date",
+        "Request updated bills and payoffs where the file is out of date, and get every final payoff in writing",
         "Send the Reduction Requests and finalize the Net Sheet with the agreed amounts",
         "Draft the Closing Statement and make it match the Net Sheet exactly",
         "Send the Closing Statement with the Settlement Release Form(s) to the client, under the firm's naming conventions",
+        "Disburse from the trust account in the right order, once the funds clear, and close every lien in writing",
         "Pass the live demo: Net Sheet, Reduction Request and Closing Statement"
       ],
       takeaways: [
+        "Nothing goes out until the funds clear in trust",
         "Request updated bills where the file is out of date",
         "The Closing Statement must match the Net Sheet exactly",
         "Never disburse without the final payoff letter",
         "Follow the naming conventions and subject lines"
       ],
       topics: [
+        { h: "The Final Net Sheet & the Closing Statement: Updated Bills, Final Payoffs, Closing Statement Rules and Naming" },
+        { h: "Disbursement & the Trust Account: Good Funds, Disputed Funds, the Disbursement Order, Lien Releases and Minors" },
         { h: "Live Demo: Drafting and Sending the Reduction Request and the Closing Statement" },
         { h: "Demo Guide: Naming Conventions, Subject Lines and Letter Templates" },
         { h: "Your Case: Updated Bills, Reductions and the Closing Statement" },
@@ -355,7 +360,7 @@ window.LN_COURSE = {
         { h: "Materials for Additional Reference" }
       ],
       trainerNotes: {
-        "agenda": ["AM: the Tutorial Demo Recording and the Demo Guide, then the case activity. PM: the live demo, then Shadowing and Training Video Viewing."],
+        "agenda": ["AM: the two lessons (The Final Net Sheet & the Closing Statement; Disbursement & the Trust Account), the Tutorial Demo Recording and the Demo Guide, then the case activity. PM: the live demo, then Shadowing and Training Video Viewing."],
         "d3-demo": ["Send the Demo Guide's reminders and instructions in the training GC, with the two folders (reference materials, and the completed sample outputs)."],
         "d5-shadowing": ["Communicate with the shadow buddy and give them the list of attendees. Remind trainees in the training GC of their shadowing time and to set the To-Do: Shadowing Settlement and Liens Specialist Role. If no shadowing buddy is available, these recorded shadowing videos stand in for it."],
         "done": [
@@ -365,6 +370,12 @@ window.LN_COURSE = {
         ]
       },
       modules: [
+        { id: "d5-cs-deck", kind: "slides", deck: "closing-key", group: "AM · Closing & Disbursement Lessons", title: "The Final Net Sheet & the Closing Statement", label: "Lesson",
+          pick: ["settlement-key#36", 1, 2, 3, 4, 5, 6, "settlement-key#41", 7, "settlement-key#42", "settlement-key#43", 8, 9], slides: 13,
+          note: "Finalize the Net Sheet with current bills, written payoffs and agreed reductions, then build the Closing Statement from it, to the cent." },
+        { id: "d5-disb-deck", kind: "slides", deck: "closing-key", group: "AM · Closing & Disbursement Lessons", title: "Disbursement & the Trust Account", label: "Lesson",
+          pick: [10, "reductions-key#3", "settlement-key#10", 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], slides: 14,
+          note: "Follow the money out of the trust account: good funds, disputed funds, the disbursement order, lien releases, and the ledger back to $0.00." },
         { id: "d3-demo", kind: "video", title: "Drafting and Sending Reduction Request and Closing Statement", label: "Live Demo", group: "Live Demo · Tutorial Demo Recording",
           note: "While you review this recording to prepare for your demo, keep the Demo Guide's reference materials open: they are the ones used in the sample demo.",
           link: "https://drive.google.com/file/d/1EcVjtKuR-cYQ-K3QomaADzBiJ05Apu6X/view" },

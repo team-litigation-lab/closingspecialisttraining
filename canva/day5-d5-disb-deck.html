@@ -1,0 +1,330 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Day 5 · Disbursement &amp; the Trust Account</title><style>
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Montserrat:wght@500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0E1124;font-family:'Montserrat',Arial,sans-serif;}
+section{position:relative;width:1920px;height:1080px;overflow:hidden;background:#23293A;color:#fff;margin:0 auto 40px;}
+/* the Lien Negotiator design: the photo panel with the LSH logo on the left, the navy panel, the orange diagonal
+   stripe and the white wedge beside it on the right; covers and section slides: navy with the photo past the stripe */
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block;}
+.panel{position:absolute;left:0;top:0;width:546px;height:1080px;display:block;}
+.deco{position:absolute;left:0;top:0;width:1920px;height:1080px;}
+.kicker{font-size:24px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#E8955A;}
+.title{font-family:'League Spartan',Arial,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.05;color:#fff;letter-spacing:.005em;}
+.bar{height:26px;background:#D2762B;margin:18px 0 30px;flex:none;}
+/* cover and section */
+.cover .wrap,.section .wrap{position:absolute;left:56px;top:250px;width:900px;}
+.cover .title{font-size:112px;margin-top:14px;}
+.section .title{font-size:96px;margin-top:14px;}
+.cover .lead,.section .lead{font-size:40px;font-weight:600;margin-top:28px;color:#E6E8F2;}
+/* content */
+.content .wrap{overflow-wrap:anywhere;position:absolute;left:600px;top:44px;width:980px;bottom:48px;display:flex;flex-direction:column;}
+.content .title{font-size:62px;margin-top:6px;}
+.bodyc{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:40px;}
+.lead{font-size:42px;line-height:1.36;font-weight:600;color:#fff;}
+.lead + ul,.lead + ol,.lead + .ex{margin-top:22px;padding-top:22px;border-top:4px solid #3E4560;}
+ul{list-style:square outside;padding-left:40px;} ol{list-style:decimal outside;padding-left:56px;}
+li{font-size:39px;line-height:1.34;font-weight:600;color:#fff;margin-bottom:24px;padding-left:6px;}
+li::marker{color:#D2762B;} ol li::marker{color:#F0B27A;font-weight:800;}
+ul.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:50px;}
+.ex{border-left:8px solid #D2762B;background:#2E3549;padding:20px 28px;}
+.ex b{display:block;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:#E8955A;margin-bottom:10px;}
+.ex li{font-size:35px;margin-bottom:8px;}
+.big{position:absolute;right:250px;top:330px;font-weight:800;font-size:360px;line-height:1;color:#FFFFFF;opacity:.06;}
+table{border-collapse:collapse;width:100%;font-size:28px;background:#fff;}
+th{background:#F4F6F8;color:#23293A;text-align:center;padding:14px 14px;font-weight:800;border:2px solid #D2762B;}
+td{padding:13px 14px;color:#2D3340;font-weight:600;border:2px solid #D2762B;text-align:center;}
+td:first-child{font-weight:800;}
+table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
+.letter{background:#fff;color:#2D3340;padding:28px 40px;border-top:8px solid #D2762B;}
+.letter p{font-size:28px;line-height:1.45;font-weight:500;margin-bottom:12px;}
+.letter p:first-child{font-weight:800;}
+.imgbox{background:#fff;padding:10px;display:flex;align-items:center;justify-content:center;flex:1;min-height:340px;}
+.imgbox img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
+.img-side{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px;justify-content:flex-start;}
+.img-side .lead{font-size:32px;} .img-side li{font-size:30px;}
+/* visual aids: an icon badge by every title, icon cards for the key points, a numbered chip per step, an icon callout */
+.head{display:flex;align-items:center;gap:26px;}
+.badge{flex:none;width:104px;height:104px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(210,118,43,.22);}
+.head .htext{min-width:0;flex:1;}
+.cards{display:flex;flex-direction:column;gap:16px;}
+.card{display:flex;align-items:center;gap:24px;background:#2E3549;border-left:8px solid #D2762B;border-radius:0 18px 18px 0;padding:16px 24px;}
+.card .txt{font-size:35px;line-height:1.3;font-weight:600;color:#fff;}
+.chip{flex:none;width:76px;height:76px;border-radius:16px;background:#D2762B;display:flex;align-items:center;justify-content:center;
+  font-family:'League Spartan',Arial,sans-serif;font-weight:800;font-size:40px;color:#fff;}
+.cards .txt{flex:1;min-width:0;}
+.callout{display:flex;align-items:center;gap:36px;background:#2E3549;border-radius:22px;padding:34px 40px;border-left:10px solid #D2762B;}
+.callout .big-ic{flex:none;width:150px;height:150px;border-radius:50%;background:#23293A;border:4px solid #D2762B;display:flex;align-items:center;justify-content:center;}
+.callout .lead{flex:1;}
+.ex b{display:flex;align-items:center;gap:12px;}
+.sec-ic{margin-top:46px;width:180px;height:180px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(210,118,43,.22);}
+/* the rationale diagram: nodes joined by arrows */
+.why{display:flex;align-items:stretch;gap:12px;margin-top:30px;}
+.why .node{flex:1;min-width:0;background:#F4F6F8;border-radius:16px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}
+.why .nic{width:72px;height:72px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;}
+.why .node p{font-size:23px;line-height:1.25;font-weight:700;color:#23293A;}
+.why .join{flex:none;align-self:center;font-family:'League Spartan',Arial,sans-serif;font-weight:800;font-size:54px;color:#D2762B;}
+.why-k{margin-top:26px;font-size:20px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#E8955A;}
+/* the topic divider (the user's pattern): the panel, a bar across the top, the section name small over the topic big,
+   an orange bar beside them, and the topic's picture on the right when there is one */
+.topic .tbar{position:absolute;left:600px;top:150px;width:1000px;height:22px;background:#D2762B;}
+.topic .twrap{position:absolute;left:600px;top:290px;width:1060px;height:520px;display:flex;align-items:center;gap:60px;}
+.topic .tvbar{flex:none;width:12px;align-self:stretch;background:#D2762B;}
+.topic .ttext{flex:1;min-width:0;}
+.topic .kicker{font-size:28px;letter-spacing:.2em;}
+.topic .ttitle{font-family:'Montserrat',Arial,sans-serif;font-weight:600;font-size:104px;line-height:1.05;text-transform:uppercase;color:#fff;margin-top:14px;}
+.topic .timg{flex:none;max-width:420px;max-height:460px;background:#fff;padding:16px;}
+.topic .timg img{max-width:388px;max-height:428px;display:block;}
+/* steps as a flow: the numbered cards joined by a line */
+.cards.flow{position:relative;}
+.cards.flow .card{position:relative;}
+.cards.flow .card + .card::before{content:"";position:absolute;left:60px;top:-17px;width:6px;height:18px;background:#D2762B;}
+
+section{font-family:'League Spartan',Arial,sans-serif !important;}
+section.content{background:#F7F8FB !important;color:#1A2238 !important;}
+section.content .title{color:#1A2238 !important;font-weight:800 !important;}
+section.content .kicker{color:#B45309 !important;font-weight:800 !important;}
+section.content .bar{background:#E8B84B !important;}
+section.content p, section.content li, section.content .lead, section.content .txt{color:#1A2238 !important;font-weight:700 !important;font-family:'League Spartan',Arial,sans-serif !important;}
+section.content .card{background:#FFFFFF !important;border:2px solid #E2E8F0;border-left:10px solid #D2762B !important;box-shadow:0 10px 24px -18px rgba(26,34,56,.45);}
+section.content .callout{background:#FFFFFF !important;border:2px solid #E2E8F0;border-left:12px solid #D2762B !important;}
+section.content .callout .big-ic{background:#FFF7ED !important;}
+section.content .ex{background:#FFFBEB !important;border-left-color:#E8B84B !important;}
+section.content .ex b{color:#B45309 !important;}
+section.content .why .node{background:#FFFFFF !important;border:2px solid #E2E8F0;}
+section.content .why-k{color:#B45309 !important;}
+section.content .big{color:rgba(26,34,56,.08) !important;}
+section.content .deco polygon:first-child{fill:#1A2238 !important;}
+section.content table{box-shadow:0 10px 24px -18px rgba(26,34,56,.45);}
+section.content td{color:#1A2238 !important;font-weight:700;}
+section.content ul li::marker, section.content ol li::marker{color:#D2762B;}
+section.content .bodyc > ul, section.content .bodyc > ol, section.content .img-side > ul, section.content .img-side > ol{padding-left:0;}
+section.content .bodyc > ul > li, section.content .bodyc > ol > li{list-style:none;background:#FFFFFF;border:2px solid #E2E8F0;border-left:10px solid #D2762B;border-radius:0 14px 14px 0;padding:10px 22px;margin:0 0 12px;}
+section.content .bodyc > ol{counter-reset:n;} section.content .bodyc > ol > li::before{counter-increment:n;content:counter(n) ". ";color:#D2762B;font-weight:800;}
+</style></head><body>
+<section class="cover" data-document-role="page" data-label="Disbursement &amp; the Trust Account" data-speaker-notes=""><img class="bg" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/cover.jpg" alt=""><div class="wrap"><p class="kicker">Closing Specialist Training · Day 5</p><h1 class="title">Disbursement &amp; the Trust Account</h1><div class="sec-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></div></div></section>
+<section class="topic" data-document-role="page" data-label="Disbursement &amp; the Trust Account" data-speaker-notes="Now we follow the money. The settlement check goes into the firm&#x27;s trust account, and from there every payment goes out. The rules that govern that account are the attorney&#x27;s ethics rules, so this is where accuracy matters most."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-settlement.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="tbar"></div><div class="twrap"><div class="tvbar"></div><div class="ttext"><p class="kicker">Disbursement &amp; the Trust Account</p><h2 class="ttitle">Disbursement &amp; the Trust Account</h2></div></div></section>
+<section class="content" data-document-role="page" data-label="Settlement and Disbursement" data-speaker-notes="This is the closing checklist we will keep coming back to. Reduction net sheet requirements, medical bill reductions, final lien letters, the settlement release, the net sheet draft, and finally the closing statement. Think of it as the path from settled case to money in the client&#x27;s hands. Each item depends on the one before it. For example, you cannot finish a reliable net sheet draft while a lien letter still shows an old balance. A common mistake is treating the closing statement as the starting point and working backward from a number someone wants to see. We build forward from documents. Transition: before we work through the checklist, we need two definitions, subrogation and reduction."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-settlement.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><div class="htext"><p class="kicker">Checklist</p><h2 class="title">Settlement and Disbursement</h2></div></div><div class="bar"></div><div class="bodyc"><ul class="cols"><li>Reduction Net Sheet Requirements</li><li>Medical Bill Reductions</li><li>Settlement Release</li><li>Net Sheet Draft</li><li>Closing Statement</li><li>Final Lien Letters</li></ul></div></div></section>
+<section class="content" data-document-role="page" data-label="From Settled to Disbursed" data-speaker-notes="Steps five to eight finish the file. The settlement check is deposited the same day and must clear in the trust account before anything goes out. You pull a fresh, written final balance for every lien, finalize the net sheet, and draft a closing statement that matches it exactly. The attorney reviews it, then the client reviews it line by line and signs. Only then are liens and providers paid from their payoff letters, the client&#x27;s net disbursed, and the trust ledger reconciled to zero dollars. Then the closing letter goes out. Ask: what happens if one payoff letter is still missing at step eight?"><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-settlement.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><div class="htext"><p class="kicker">The Post-Settlement Process</p><h2 class="title">From Settled to Disbursed</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">3</span><p class="txt">The Client reviews and signs the Closing Statement</p></div><div class="card"><span class="chip">4</span><p class="txt">Liens and Providers are paid, the Client&#x27;s Net is disbursed and the Ledger reconciles to $0.00</p></div></div><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><p>Gross settlement</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p>Attorney fees and costs</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p>Liens and medical bills</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg></span><p>= The client&#x27;s net</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="The Trust Account" data-speaker-notes="Settlement money belongs to the client and the people the client owes, not to the firm. So it goes into the firm&#x27;s trust account, often an IOLTA account, and is never mixed with the firm&#x27;s operating money. ABA Model Rule 1.15 and each state&#x27;s version of it govern this account. Every deposit and every payment is recorded on that client&#x27;s ledger."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-settlement.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><div class="htext"><p class="kicker">Disbursement &amp; the Trust Account</p><h2 class="title">The Trust Account</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Settlement Funds belong to the Client and the Lienholders, not to the Firm, so they go into the Firm&#x27;s Trust (IOLTA) Account.</p><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 9v4" />
+  <path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z" />
+  <path d="M12 16h.01" />
+</svg></span><p class="txt">Never mixed with the Firm&#x27;s own Money</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p class="txt">Every Deposit and Payment recorded on the Client&#x27;s Ledger</p></div></div><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><p>Gross settlement</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p>Attorney fees and costs</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p>Liens and medical bills</p></div><span class="join">−</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" />
+  <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" />
+</svg></span><p>= The client&#x27;s net</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Good Funds: Wait for the Check to Clear" data-speaker-notes="Good funds means the money is actually collected in the trust account, not just deposited. Paying out before the check clears means paying with other clients&#x27; money if it bounces. Rules vary by state. Washington&#x27;s RPC 1.15A bars disbursing until deposits have cleared, and a Nevada ethics opinion says the same. Florida allows disbursing against an insurer&#x27;s check before it clears, at the lawyer&#x27;s risk. Our rule in training is simple: nothing goes out until the funds have cleared, unless the attorney says otherwise."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-settlement.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><div class="htext"><p class="kicker">Disbursement &amp; the Trust Account</p><h2 class="title">Good Funds: Wait for the Check to Clear</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><p class="txt">Nothing goes out until the Settlement Funds have cleared in Trust</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" />
+  <path d="M15 19l2 2l4 -4" />
+</svg></span><p class="txt">Rules vary by State: Washington and Nevada bar paying before the Check clears; follow the Firm&#x27;s Policy</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Disputed Funds Stay in Trust" data-speaker-notes="Under the trust rules, undisputed funds go out promptly, but if a lienholder has a real claim to part of the money, that portion stays in trust until the dispute is resolved. You don&#x27;t decide the dispute yourself, and the money is not released to the client while it is open. Escalate to the attorney, who decides how it is resolved."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-settlement.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><div class="htext"><p class="kicker">Disbursement &amp; the Trust Account</p><h2 class="title">Disputed Funds Stay in Trust</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2" />
+</svg></span><p class="txt">Pay the Undisputed Amounts promptly</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p class="txt">Hold the Disputed Portion of a Lien in Trust until it is resolved, and escalate to the Attorney</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="The Disbursement Order" data-speaker-notes="The order matters. First, the funds have cleared and the signed closing statement is on file. Then every lien and provider is paid at its final figure, each by its own check or payment, matching the closing statement line for line."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-settlement.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><div class="htext"><p class="kicker">Disbursement &amp; the Trust Account</p><h2 class="title">The Disbursement Order</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">1</span><p class="txt">The Funds clear and the Client&#x27;s signed Closing Statement is on File</p></div><div class="card"><span class="chip">2</span><p class="txt">Each Lien and Provider is paid at its Final Figure, by its own Check</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="The Disbursement Order" data-speaker-notes="The attorney fee and reimbursed costs move to the firm exactly as the closing statement shows them, and the client&#x27;s net goes to the client. When every payment is out, the client&#x27;s trust ledger must reconcile to zero. A ledger that doesn&#x27;t come to zero means something was missed."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-settlement.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><div class="htext"><p class="kicker">Disbursement &amp; the Trust Account</p><h2 class="title">The Disbursement Order</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">3</span><p class="txt">The Attorney Fee and Costs move to the Firm, as on the Closing Statement</p></div><div class="card"><span class="chip">4</span><p class="txt">The Client&#x27;s Net is disbursed, and the Ledger reconciles to $0.00</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Close Every Lien in Writing" data-speaker-notes="A lien isn&#x27;t closed when the check goes out. It is closed when the lienholder confirms in writing that it has been satisfied: a lien release, a satisfaction letter or a zero-balance statement. Save it to the case file and close it in the lien tracker. Without that proof, the client can be billed again years later."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-lien.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><div class="htext"><p class="kicker">Disbursement &amp; the Trust Account</p><h2 class="title">Close Every Lien in Writing</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p class="txt">Get a Release, Satisfaction or Zero-balance Letter for every Lien paid</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 12l2 2l4 -4" />
+</svg></span><p class="txt">Save it to the Case File and close the Lien in the Tracker</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="The W-9 and the 1099" data-speaker-notes="Insurers report payments made to an attorney on Form 1099, which is why the carrier asks for the firm&#x27;s W-9 before it issues the settlement check. If a client asks whether the settlement is taxable, don&#x27;t answer it: that is a question for their tax adviser."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-settlement.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><div class="htext"><p class="kicker">Disbursement &amp; the Trust Account</p><h2 class="title">The W-9 and the 1099</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" />
+  <path d="M15 19l2 2l4 -4" />
+</svg></span><p class="txt">The Carrier asks for the Firm&#x27;s W-9 before it issues the Check</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p class="txt">Tax Questions from the Client go to their Tax Adviser, never to you</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Minors and Wrongful-Death Settlements" data-speaker-notes="When a claimant is a minor, many states require court approval of the settlement before any money goes out, and the minor&#x27;s share often goes into a blocked account. Nevada requires district-court approval and a blocked account, with small net amounts exempt. California uses a petition on form MC-350. Texas courts may appoint a guardian ad litem. Wrongful-death settlements can need approval too. Thresholds vary by state, so flag every minor or death claim to the attorney."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-settlement.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><div class="htext"><p class="kicker">Disbursement &amp; the Trust Account</p><h2 class="title">Minors and Wrongful-Death Settlements</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Many States require a Court to approve a Minor&#x27;s Settlement before any Money is disbursed.</p><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p class="txt">Nevada: District-Court Approval and a Blocked Account (NRS 41.200)</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M15 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2z" />
+  <path d="M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2" />
+</svg></span><p class="txt">California: a Petition on Form MC-350; Texas: a Guardian ad Litem may be appointed</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Last-Minute Liens" data-speaker-notes="Some liens arrive at the last minute. A child support agency can learn of the settlement through the insurer and assert its lien days before disbursement. When that happens, hold the amount, get the agency&#x27;s written payoff, and update the net sheet and the closing statement. The client signs the corrected statement before anything goes out."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-lien.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><div class="htext"><p class="kicker">Disbursement &amp; the Trust Account</p><h2 class="title">Last-Minute Liens</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M8 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M18 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M2 5h2.5l1.632 4.897a6 6 0 0 0 5.693 4.103h2.675a5.5 5.5 0 0 0 0 -11h-.5v6" />
+  <path d="M6 9h14" />
+  <path d="M9 17l1 -3" />
+  <path d="M16 14l1 3" />
+</svg></span><p class="txt">A Child Support Lien can arrive days before Disbursement, through the Carrier</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><p class="txt">Hold the Amount, get the Agency&#x27;s written Payoff, and update the Closing Statement</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Mistakes That Stop a Disbursement" data-speaker-notes="These are the mistakes that create real liability for the firm and the client. Paying before the funds clear. Paying on a verbal figure instead of a written final payoff. Disbursing without the client&#x27;s signed closing statement. Each of them can leave a lien unpaid or the trust account short."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-settlement.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><div class="htext"><p class="kicker">Disbursement &amp; the Trust Account</p><h2 class="title">Mistakes That Stop a Disbursement</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><p class="txt">Paying before the Funds clear, or before a Final Payoff is in Writing</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p class="txt">Disbursing without the Client&#x27;s signed Closing Statement</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Escalate to the Attorney" data-speaker-notes="Your role is to prepare, check and document. The decisions belong to the attorney. Escalate a disputed lien, any minor or wrongful-death claim, a client who won&#x27;t sign, and any figure that changes after the client signed. When in doubt, ask before money moves, not after."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-settlement.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><div class="htext"><p class="kicker">Disbursement &amp; the Trust Account</p><h2 class="title">Escalate to the Attorney</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-2.5" />
+  <path d="M12 17v1m0 -8v1" />
+</svg></span><p class="txt">A disputed Lien, a Minor or Wrongful-Death Claim, or a Client who won&#x27;t sign</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 12l2 2l4 -4" />
+</svg></span><p class="txt">Any Figure that changes after the Client has signed</p></div></div></div></div></section>
+</body></html>

@@ -33,6 +33,7 @@ SOURCE_NAMES = {
     "ln2": "The Lien Negotiator Role · Part 2: ERISA & Government Plans",
     "lv1": "Medical Lien Balance Verification Training · Day 1",
     "erisa": "ERISA & Government Plan Liens",
+    "closing": "Closing & Disbursement",
 }
 # headers repeated on every slide of a deck, which aren't a slide's own title
 SKIP = {"hi subro work flow", "fundamentals", "step by step guide"}
