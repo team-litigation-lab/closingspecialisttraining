@@ -1,0 +1,132 @@
+{
+ "title": "Closing & Disbursement",
+ "sections": [
+  [
+   1,
+   5,
+   "The Final Net Sheet"
+  ],
+  [
+   6,
+   9,
+   "The Closing Statement"
+  ],
+  [
+   10,
+   21,
+   "Disbursement & the Trust Account"
+  ]
+ ],
+ "sources": [
+  {
+   "src": "closing",
+   "n": 2
+  },
+  {
+   "src": "closing",
+   "n": 3
+  },
+  {
+   "src": "closing",
+   "n": 3
+  },
+  {
+   "src": "closing",
+   "n": 4
+  },
+  {
+   "src": "closing",
+   "n": 5
+  },
+  {
+   "src": "closing",
+   "n": 6
+  },
+  {
+   "src": "closing",
+   "n": 7
+  },
+  {
+   "src": "closing",
+   "n": 8
+  },
+  {
+   "src": "closing",
+   "n": 9
+  },
+  {
+   "src": "closing",
+   "n": 10
+  },
+  {
+   "src": "closing",
+   "n": 11
+  },
+  {
+   "src": "closing",
+   "n": 12
+  },
+  {
+   "src": "closing",
+   "n": 13
+  },
+  {
+   "src": "closing",
+   "n": 14
+  },
+  {
+   "src": "closing",
+   "n": 14
+  },
+  {
+   "src": "closing",
+   "n": 15
+  },
+  {
+   "src": "closing",
+   "n": 16
+  },
+  {
+   "src": "closing",
+   "n": 17
+  },
+  {
+   "src": "closing",
+   "n": 18
+  },
+  {
+   "src": "closing",
+   "n": 19
+  },
+  {
+   "src": "closing",
+   "n": 20
+  }
+ ],
+ "titles": [
+  "From the Initial to the Final Net Sheet",
+  "Update What Is Out of Date",
+  "Update What Is Out of Date",
+  "Final Payoff Letters",
+  "Check the Final Sheet",
+  "What the Closing Statement Is",
+  "Match the Net Sheet to the Cent",
+  "Name It and Send It",
+  "Common Closing Statement Errors",
+  "Disbursement & the Trust Account",
+  "The Trust Account",
+  "Good Funds: Wait for the Check to Clear",
+  "Disputed Funds Stay in Trust",
+  "The Disbursement Order",
+  "The Disbursement Order",
+  "Close Every Lien in Writing",
+  "The W-9 and the 1099",
+  "Minors and Wrongful-Death Settlements",
+  "Last-Minute Liens",
+  "Mistakes That Stop a Disbursement",
+  "Escalate to the Attorney"
+ ],
+ "handouts": {
+  "closing": "/handouts/std-closing.pdf"
+ }
+}

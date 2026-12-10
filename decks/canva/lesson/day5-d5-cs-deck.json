@@ -1,0 +1,232 @@
+{
+ "id": "day5-d5-cs-deck",
+ "title": "Day 5 · The Final Net Sheet & the Closing Statement",
+ "footer": "Settlement and Liens Specialist Training · Day 5",
+ "slides": [
+  {
+   "type": "cover",
+   "kicker": "Closing Specialist Training · Day 5",
+   "title": "The Final Net Sheet & the Closing Statement",
+   "src": [
+    "settlement",
+    25
+   ],
+   "notes": ""
+  },
+  {
+   "type": "content",
+   "kicker": "The Net Sheet & the Closing Statement",
+   "title": "The Net Sheet",
+   "notes": "The net sheet is your working calculation, the NET SETTLEMENT CALCULATIONS sheet you will work on Day 4. It starts from the gross settlement, subtracts the attorney's fee and the case expenses, then the medical bills and non-medical liens, and arrives at the total net to the client. Its function is to show, before any money moves, exactly what the client will receive after deductions. It supports the attorney's settlement discussion, it sets your max offers in reductions, and its final version becomes the closing statement. Next slide: a worked example.",
+   "src": [
+    "settlement",
+    25
+   ],
+   "bullets": [
+    "Minus Medical Bills and Liens, after Reductions",
+    "Equals the Client's Net"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "The Final Net Sheet",
+   "title": "From the Initial to the Final Net Sheet",
+   "lead": "On Day 4 the Net Sheet showed the Balances on File. The Final Net Sheet shows what will actually be paid.",
+   "bullets": [
+    "Every Bill updated to its Current Balance",
+    "Every Lien at its Written Final Payoff, and every Reduction at its Agreed Amount"
+   ],
+   "notes": "The initial net sheet you built on Day 4 was a working estimate: it used the balances in the file. The final net sheet is the one the closing statement is built from, so every figure on it has to be the figure that will actually be paid. That means current balances, written final payoffs and the agreed reduction amounts, nothing estimated. Ask the group: what is the difference between a lien notice amount and a final payoff?",
+   "src": [
+    "closing",
+    2
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "The Final Net Sheet",
+   "title": "Update What Is Out of Date",
+   "numbered": true,
+   "bullets": [
+    "Check the Date on every Bill and Payoff in the File",
+    "Request an Updated Bill or Payoff wherever it is out of Date"
+   ],
+   "notes": "Before you finalize anything, check the date on every bill and payoff. A provider statement from three months ago may not show a later PIP payment, and a funding company's payoff grows every month. Wherever the file is out of date, request the updated bill or payoff, using the client's full name and date of loss so the request routes the first time.",
+   "src": [
+    "closing",
+    3
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "The Final Net Sheet",
+   "title": "Update What Is Out of Date",
+   "numbered": true,
+   "start": 3,
+   "bullets": [
+    "Square each Bill: Charges − PIP − Other Payments − Adjustments",
+    "Replace the Old Figure with the Current Balance on the Net Sheet"
+   ],
+   "notes": "When the updated bill arrives, square it again against the PIP log and the EOBs: charges, minus PIP, minus other payments, minus adjustments, equals the balance owed. Only then replace the old figure on the net sheet. If the squared figure and the provider's figure don't agree, ask the provider to post the missing payment before you go further.",
+   "src": [
+    "closing",
+    3
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "The Final Net Sheet",
+   "title": "Final Payoff Letters",
+   "lead": "A Final Payoff Letter is the Lienholder's written Statement of the Amount that satisfies its Claim.",
+   "bullets": [
+    "No Payoff Letter, no Payment: a Verbal Figure is not a Payoff",
+    "Check its Expiration: many Payoffs are good for 30 Days"
+   ],
+   "notes": "Every lien is paid at the figure in its final payoff letter, never at a figure someone said on the phone. Read each letter for its expiration date: many payoffs are only good for thirty days, and a funding company's payoff keeps growing. If the funds won't clear in time, ask in writing for the payoff to be extended before it lapses. Check question: the reduction was agreed by phone yesterday. Can you put it on the final net sheet?",
+   "src": [
+    "closing",
+    4
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "The Final Net Sheet",
+   "title": "Check the Final Sheet",
+   "table": {
+    "head": [
+     "Line",
+     "Where the Figure comes from"
+    ],
+    "rows": [
+     [
+      "Gross Settlement",
+      "The Settlement Release(s)"
+     ],
+     [
+      "Attorney Fee",
+      "The Fee Agreement's Percentage"
+     ],
+     [
+      "Case Costs",
+      "The Cost Ledger, with Receipts"
+     ],
+     [
+      "Medical Bills",
+      "Updated Bills and Agreed Reductions"
+     ],
+     [
+      "Liens",
+      "Written Final Payoff Letters"
+     ]
+    ]
+   },
+   "notes": "Here is where each line of the final net sheet comes from. The gross from the release or releases, the fee from the fee agreement, the costs from the receipted cost ledger, each medical bill at its updated balance or its agreed reduction, and each lien at its written final payoff. If you can't point to the document behind a figure, the figure isn't final yet. Then run the final check in the Net Sheet and fix anything it flags.",
+   "src": [
+    "closing",
+    5
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "The Closing Statement",
+   "title": "What the Closing Statement Is",
+   "lead": "The Closing Statement is the Client's written Accounting of the Settlement: where every Dollar goes.",
+   "bullets": [
+    "Built from the Final Net Sheet",
+    "Reviewed and signed by the Client before any Money goes out"
+   ],
+   "notes": "The net sheet is your working calculation. The closing statement is the document the client sees and signs: the written accounting of the settlement, from the gross amount down to the client's net. It is built from the final net sheet, and nothing is disbursed until the client has reviewed and signed it.",
+   "src": [
+    "closing",
+    6
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "The Net Sheet & the Closing Statement",
+   "title": "The Closing Statement",
+   "notes": "The closing statement reflects the full financial breakdown of a personal injury case. It shows the gross settlement amount, the attorney fee and how it was computed under the fee agreement, every case cost itemized line by line, every medical bill and lien paid with its agreed amount, and the client's net. The client reviews and signs it before any disbursement. On Day 5 you will draft one with the firm's naming convention: client's name, closing statement, then your name. It goes to the client with the settlement release forms.",
+   "src": [
+    "settlement",
+    29
+   ],
+   "bullets": [
+    "Each Medical Bill and Lien paid, at its Agreed Amount",
+    "The Client's Net, signed and acknowledged by the Client"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "The Closing Statement",
+   "title": "Match the Net Sheet to the Cent",
+   "bullets": [
+    "Every Line on the Closing Statement equals its Line on the Final Net Sheet",
+    "Any Change after the Client signs means a new Closing Statement, signed again"
+   ],
+   "notes": "The closing statement must match the final net sheet to the cent. Read them side by side, line by line, before anything goes to the client. If a figure changes after the client has signed, for example a payoff comes in higher, the old statement is no longer accurate: you prepare a new one and the client signs again. You never pay a figure the client hasn't seen.",
+   "src": [
+    "closing",
+    7
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "The Net Sheet & the Closing Statement",
+   "title": "Closing Statement Rules",
+   "bullets": [
+    "ABA Model Rule 1.5(c): a Written Statement at the End of a Contingent Fee Matter",
+    "Florida Rule 4-1.5(f)(5): itemize all Costs and Fees, signed by the Client and each Lawyer, kept six Years",
+    "Requirements vary by State"
+   ],
+   "notes": "The rules behind the closing statement come from the attorney's ethics rules. ABA Model Rule 1.5(c) requires a written statement at the end of a contingent fee matter showing the outcome, the remittance to the client and the method of computing it. Florida's Rule 4-1.5(f)(5) is the strictest verified standard: it requires a closing statement that itemizes all costs and each participating lawyer's fee, signed by the client and every participating lawyer, and kept for six years. In New York, some courts require closing statements to be filed. Other states differ, so follow your firm's template.",
+   "src": [
+    "settlement",
+    30
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "The Net Sheet & the Closing Statement",
+   "title": "Transparency Builds Trust",
+   "bullets": [
+    "Itemize every Deduction, with no Lump Sums",
+    "Explain it Line by Line, and answer every Question",
+    "The Client's Signature shows they reviewed and agreed"
+   ],
+   "notes": "Transparency is what makes the closing statement work. When every deduction is itemized, the client can see exactly where each dollar went, and there is nothing hidden to argue about later. Explaining it line by line gives the client the chance to ask questions before signing, not after the money is gone. The signature records that they reviewed and agreed to the figures. In one Florida discipline case, an unsigned closing statement with costs that were not itemized contributed to the lawyer's discipline. Transparency protects the client, the firm and you.",
+   "src": [
+    "settlement",
+    31
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "The Closing Statement",
+   "title": "Name It and Send It",
+   "example": [
+    "File Name: Client's Name - Closing Statement (your name)",
+    "Subject: LAST NAME, FIRST NAME - Closing Statement and Settlement Release Form/s",
+    "Attach: the Closing Statement and every Settlement Release Form"
+   ],
+   "notes": "The firm's naming conventions make every document findable. The file is named with the client's name, Closing Statement, and your name in brackets. The email to the client uses the subject line last name, first name, dash, Closing Statement and Settlement Release Form or Forms, and it attaches the closing statement with every release form. In the demo this afternoon, these are checked exactly.",
+   "src": [
+    "closing",
+    8
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "The Closing Statement",
+   "title": "Common Closing Statement Errors",
+   "bullets": [
+    "A Lump Sum for Costs, or a Bill at its Old Balance",
+    "A Figure that doesn't match the Net Sheet, or a missing Release Form"
+   ],
+   "notes": "These are the errors that send a closing statement back. Costs shown as one lump sum instead of itemized. A bill at its old balance instead of the updated or agreed amount. A figure that doesn't match the net sheet. And a missing release form in the email. Each of them either confuses the client or delays the disbursement.",
+   "src": [
+    "closing",
+    9
+   ]
+  }
+ ]
+}

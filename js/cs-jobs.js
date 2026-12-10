@@ -18,6 +18,7 @@
   const name = (c) => `${c.client.first} ${c.client.last}`;
   const lienP = (x) => x.c.payees.filter((p) => p.lien);
   const provP = (x) => x.c.payees.filter((p) => !p.lien);
+  const healthP = (x) => lienP(x).filter((p) => /health/i.test(p.type || ""));
 
   // Each step: what to do, where (the desk tab), its weight, and got(x) → 0..1 from the trainee's own work.
   const JOBS = {
@@ -40,15 +41,15 @@
         { go: "mail", w: 40, t: "Get the updated bill or payoff wherever the file is out of date", got: (x) => share(x.outdated, (p) => x.w.got.corrected[p.id]) },
         { go: "mail", w: 20, t: "Every email routes the first time (subject line, client's full name and DOL, attachments)", got: (x) => { const n = out(x).length, r = (x.w.mail || []).filter((m) => m.dir === "in" && x.refusal.test(m.body || "")).length; return n ? Math.max(0, 1 - r / 5) : 0; } }
       ] },
-    "plans": { title: "Health Plan and Lien Payoffs", when: "Day 2",
-      ask: (c) => `Work the liens on ${name(c)}'s file and show me where we stand.`,
-      todo: ["In the 📁 Case File, open each lien letter and health plan notice, and note the plan type (ERISA, Medicare, Medicaid, private).", "In ✉️ Email, write to each lien holder or plan for its final payoff: the client's full name, the date of loss and the member or claim number.", "Read every reply and note the payoff figure.", "Open the 📊 Net Sheet: enter the settlement, the attorney's fee, the costs, and every lien and balance.", "Press ✓ Check initial sheet and fix anything it flags until the sheet ties out."],
-      output: "A payoff confirmed by each lien holder or plan, and an initial Net Sheet that ties out.",
+    "plans": { title: "Work the Health Insurance Lien", when: "Day 2",
+      ask: (c) => `${name(c)}'s health plan paid for some of the care and has a lien on the settlement. Work the lien and show me where we stand.`,
+      todo: ["In the 📁 Case File, open the health plan's lien notice and the bills it paid.", "Check each claim on the lien against the date of loss: only accident-related care belongs on it.", "In ✉️ Email, write to the plan's subrogation or recovery department for its current lien amount: the client's full name, the date of loss and the member or claim number.", "Read the reply and note the lien figure.", "Open the 📊 Net Sheet: enter the settlement, the attorney's fee, the costs, the health plan's lien and every other balance on the file.", "Press ✓ Check initial sheet and fix anything it flags until the sheet ties out."],
+      output: "The health plan's lien confirmed in writing, and an initial Net Sheet that ties out.",
       steps: [
-        { go: "mail", w: 40, t: "Each lienholder or health plan confirms its payoff (your request routed and answered)", got: (x) => share(lienP(x).length ? lienP(x) : provP(x), (p) => verified(x, p)) },
-        { go: "sheet", w: 60, t: "Every lien and balance on the Net Sheet, and it ties out", got: (x) => ck(x, "initial") }
+        { go: "mail", w: 40, t: "The health plan confirms its lien amount (your request routed and answered)", got: (x) => share(healthP(x).length ? healthP(x) : lienP(x), (p) => verified(x, p)) },
+        { go: "sheet", w: 60, t: "The health plan's lien and every balance on the Net Sheet, and it ties out", got: (x) => ck(x, "initial") }
       ] },
-    "hs5-sim": { title: "Draft and Send the Reduction Requests", when: "Day 3",
+    "hs5-sim": { title: "Draft and Send the Reduction Requests", when: "Day 4",
       ask: (c) => `Let's bring ${name(c)}'s bills down. Ask for a reduction wherever we can.`,
       todo: ["From the 📁 Case File and the 📊 Net Sheet, pick the bills you can reduce: provider balances still owed.", "Open the ✍️ Drafting Tool and draft a Reduction Request for each one. File name: MED - Provider's name - Reduction Request (your first name). Fill in the client, the date of loss, what PIP paid, the current balance and the amount you are asking for.", "💾 Save each draft.", "In ✉️ Email, send each one to the provider's billing office. Subject: Billing Reduction Request | LAST NAME, FIRST NAME. Attach the Reduction Request.", "Read each reply: billing must accept the request. If it comes back, fix what was missing and send it again."],
       output: "A correct Reduction Request for every bill you can reduce, sent and accepted by billing.",

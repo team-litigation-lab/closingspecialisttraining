@@ -123,7 +123,7 @@ window.CS_PRACTICE = {
 
   plans: {
     title: "Health Subrogation Simulation",
-    intro: "Three of John Doe's health plan liens: work Global Health Blue-Shield's Notice of Lien to the final payoff, set up and audit Peach State's claim, then handle the ERISA and government plan letters that land on the file.",
+    intro: "Two of John Doe's health insurance liens: work Global Health Blue-Shield's Notice of Lien to the final payoff, then set up and audit Peach State's claim. ERISA and government plan letters are on Day 3.",
     scenarios: [
       {
         title: "Global Health Blue-Shield: Notice of Lien to final payoff",
@@ -200,9 +200,16 @@ window.CS_PRACTICE = {
             { a: "Pay $1,860.00 so the file can close", fb: "The state's rules give John a reduction argument. Request it first." }
           ] }
         ]
-      },
+      }
+    ]
+  },
+
+  "gov-plans": {
+    title: "ERISA & Government Plan Letters",
+    intro: "The ERISA and government plan letters that land on John Doe's files: a self-funded ERISA plan, Medicare's Conditional Payment Letter, a Medicaid notice, then the VA and TRICARE. Today's date in these cases is 11/26/2026.",
+    scenarios: [
       {
-        title: "The letters on the file: ERISA and government plans",
+        title: "ERISA, Medicare and Medicaid letters",
         brief: ["Three more of John Doe's files, one letter each:",
           "File A · EOB: \"Administered by BCBS of Georgia · Plan Sponsor: Hartwell Logistics, Inc. · Self-funded group health plan\"",
           "File B · Settlement $60,000.00 · Fee $20,000.00 · Costs $1,500.00 · Medicare Conditional Payment Letter: $9,400.00, including $650.00 of diabetic supplies dated 11/2025, before the accident",
@@ -223,6 +230,42 @@ window.CS_PRACTICE = {
             { a: "The settlement breakdown: the total recovery, the attorney fees and the case expenses", ok: true, fb: "Right. Medicaid uses the breakdown to set its final lien under the state's rules. After you pay it, get the lien release." },
             { a: "Only the gross settlement amount", fb: "Medicaid needs the full breakdown (total recovery, fees and expenses) to work out the final lien." },
             { a: "Nothing: Medicaid's notice amount is final", fb: "The notice isn't the final amount. Send the settlement details and get the final lien in writing." }
+          ] }
+        ]
+      },
+      {
+        title: "The VA and TRICARE letters",
+        brief: ["Two more of John Doe's files:",
+          "File D · Intake: John was taken to the VA Medical Center after the accident and followed up at a VA clinic. No lien letter is on file yet.",
+          "File E · John's spouse is active duty; John is covered by TRICARE. A TRICARE contractor letter asks for a completed DD Form 2527 (Statement of Personal Injury: Possible Third Party Liability)."],
+        steps: [
+          { t: "choice", q: "File D: John was treated at a VA facility, and there is no lien letter yet. What do you do?", options: [
+            { a: "Call the facility's Revenue Office, ask for the Third-Party Liability Unit, and confirm any active claim and get a copy of the billing statement", ok: true, fb: "Right. Each VA facility's Revenue Office handles third-party recoveries. Confirm the claim and get the charges in writing." },
+            { a: "Nothing: no letter means no VA claim", fb: "The VA can assert its claim at any time (38 U.S.C. § 1729). Ask the Revenue Office before you disburse." },
+            { a: "Ask John to pay the VA himself after the case closes", fb: "The VA's claim is on the settlement. Confirm it and resolve it before money goes out." }
+          ] },
+          { t: "choice", q: "The VA's itemized charges arrive. What do you review them for?", options: [
+            { a: "Accident relation, dates of service, and services not covered or unrelated to the accident", ok: true, fb: "Right. Only accident-related treatment can be reimbursed. Dispute the rest with records." },
+            { a: "Only the total: the VA's figures are final", fb: "Review every line. Unrelated care comes off with documentation." },
+            { a: "Whether the VA is a network provider", fb: "Networks don't matter here. Check each charge against the accident and the dates of service." }
+          ] },
+          { t: "choice", q: "John asks whether the VA will reduce its claim. What's the right answer for the file?", options: [
+            { a: "Negotiation with the VA is limited (hardship or its statutory adjustments), and any reduction request goes through the attorney", ok: true, fb: "Right. VA negotiation is far more limited than ERISA. Most reductions need attorney review." },
+            { a: "Promise John a one-third reduction, like the other liens", fb: "Never promise outcomes. VA reductions are limited and go through the attorney." },
+            { a: "The VA never reduces, so don't ask", fb: "It may allow hardship reductions or statutory adjustments, through the attorney." }
+          ] },
+          { t: "choice", q: "File E: what do you do with TRICARE's request?", options: [
+            { a: "Flag it to the attorney and help John complete and return the DD Form 2527, then request TRICARE's itemized claim", ok: true, fb: "Right. TRICARE's recovery starts with the DD 2527 statement. Get the itemized claim before anything is paid." },
+            { a: "Ignore it: TRICARE is just health insurance with no recovery rights", fb: "TRICARE is a federal program with recovery rights. Answer the DD 2527 request." },
+            { a: "Send the defendant's insurer the form to fill in", fb: "The DD 2527 is the injured person's statement. John completes it, with the attorney's review." }
+          ] },
+          { t: "order", q: "Put the VA lien's close-out in order.", items: [
+            "Confirm the VA's claim with the facility's Revenue Office",
+            "Request the itemized charges and dispute unrelated care",
+            "Get the VA's final lien amount in writing",
+            "Pay the final amount from the settlement",
+            "Get the proof of satisfaction or release",
+            "Upload it to the case file and close the lien in the tracker"
           ] }
         ]
       }

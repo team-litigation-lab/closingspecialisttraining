@@ -302,3 +302,9 @@ html body .topbar .nav .nav-dd-m button,html body .topbar .nav .nav-dd-m a{backg
 html body .topbar .nav .nav-dd-m button:hover,html body .topbar .nav .nav-dd-m a:hover{background:#FEF3C7 !important;}
 .ac-day .ac-dot{font-size:0;}
 .acad-card::before,.acad-card::after{display:none !important;content:none !important;}
+/* 🧪 a Day card's Practice Lab pick: one row per activity, each opening it */
+.lab-picks{gap:10px;min-width:min(520px,80vw);}
+.lab-picks .la-item{align-items:center;padding:14px 16px;}
+.lab-picks .la-t b{font-size:17px;}
+.lab-picks .lt-go{margin-left:auto;flex:none;font:800 14px var(--ac-head);color:var(--ac-navy);}
+.lab-picks .la-item:hover .lt-go{color:#B45309;}

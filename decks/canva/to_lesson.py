@@ -21,7 +21,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 CANVA = ROOT / "decks" / "canva"
 RENDER = Path(tempfile.gettempdir()) / "cs-std-render"
-HANDOUT = {k: f"/handouts/std-{k}.pdf" for k in ("ln1", "ln2", "lv1", "lv2", "lv3", "hs1", "hs2", "hs3", "hs4", "hs5", "settlement")}
+HANDOUT = {k: f"/handouts/std-{k}.pdf" for k in ("ln1", "ln2", "lv1", "lv2", "lv3", "hs1", "hs2", "hs3", "hs4", "hs5", "settlement", "closing")}
 
 
 def render(key):
