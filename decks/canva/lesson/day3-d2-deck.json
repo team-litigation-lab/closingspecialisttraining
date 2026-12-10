@@ -1,17 +1,39 @@
 {
- "id": "lesson-erisa-key",
- "title": "ERISA & Government Plan Liens: Key Slides",
+ "id": "day3-d2-deck",
+ "title": "Day 3 · ERISA Plans",
  "footer": "Lien Negotiator Role · Part 2 · ERISA & Government Plans",
  "slides": [
   {
    "type": "cover",
    "kicker": "Closing Specialist Training · Day 3",
-   "title": "ERISA & Government Plan Liens: Key Slides",
+   "title": "ERISA Plans",
    "src": [
-    "ln2",
-    4
+    "hs2",
+    15
    ],
    "notes": ""
+  },
+  {
+   "kicker": "Types of Health Insurance",
+   "title": "Employer-Sponsored Insurance",
+   "lead": "Provided by Employers as a Benefit to Employees. Often includes Coverage for the Employee and their Family, with the Employer covering a Portion of the Premium.",
+   "notes": "The first type is employer-sponsored insurance. It is provided by employers as a benefit to employees and often covers the employee and their family, with the employer paying a portion of the premium. This is one of the most common types you will see on injury files. When a client says their insurance is through work, write that down right away, because the kind of employer plan can affect the reimbursement rules that apply.",
+   "type": "content",
+   "src": [
+    "hs2",
+    15
+   ]
+  },
+  {
+   "kicker": "Health Insurances",
+   "title": "Erisa",
+   "lead": "ERISA Plans - Commonly referred to as Employee Retirement and Income Security Act Plans, these are “Employer-sponsored Health Plans.” It can be challenging to determine whether your Client is an ERISA Member, as their Health Insurance Card resembles Standard HMO Health Insurance Cards. As highlighted in the Case of US Airways v. McCutchen, it is essential to request the Plan Documents for Clarification.",
+   "notes": "This slide covers ERISA plans, which are employer-sponsored health plans. The tricky part is identifying them, because an ERISA member's card often looks just like an ordinary HMO card. That is why we request the plan documents. The US Airways v. McCutchen case is the reminder that the plan's terms matter, so we need to see them before assuming anything about the lien. Ask the group: what do we request when we suspect ERISA?",
+   "type": "content",
+   "src": [
+    "hs5",
+    9
+   ]
   },
   {
    "type": "content",
@@ -461,374 +483,6 @@
    "src": [
     "ln2",
     51
-   ]
-  },
-  {
-   "type": "section",
-   "kicker": "How Medicare, Medicaid, VA, and ERISA Plans are Processed in PI Cases",
-   "title": "Government Health Plans & Lien Management",
-   "notes": "Now we shift to government health plans and lien management: how Medicare, Medicaid, the VA and ERISA plans are processed in personal injury cases. Each has its own workflow. As we go, notice the shared pattern of identify, notify, get the amount, resolve and close with proof of release, and notice where each plan differs.",
-   "src": [
-    "ln2",
-    58
-   ]
-  },
-  {
-   "type": "content",
-   "kicker": "Government Health Plans & Lien Management",
-   "title": "Medicare Lien Workflow – Step by Step",
-   "numbered": true,
-   "notes": "Here is the Medicare lien workflow at a glance. Identify Medicare involvement, report the claim to the BCRC, receive and review the Conditional Payment Letter, dispute unrelated charges, receive the Final Demand Letter, and then pay and close the case with proof of satisfaction. The next six slides take each step in turn. Remember we pay from the final demand, not the conditional payment letter.",
-   "src": [
-    "ln2",
-    61
-   ],
-   "bullets": [
-    "Identify Medicare Involvement – Age 65+, SSDI, ESRD, ALS",
-    "Report PI Claim to BCRC (Beneficiary Contact Recovery Center) – provide Accident and Client Info",
-    "Conditional Payment Letter (CPL) – Review for Unrelated Services"
-   ]
-  },
-  {
-   "type": "content",
-   "kicker": "Government Health Plans & Lien Management",
-   "title": "Medicare Lien Workflow – Step by Step",
-   "numbered": true,
-   "notes": "Here is the Medicare lien workflow at a glance. Identify Medicare involvement, report the claim to the BCRC, receive and review the Conditional Payment Letter, dispute unrelated charges, receive the Final Demand Letter, and then pay and close the case with proof of satisfaction. The next six slides take each step in turn. Remember we pay from the final demand, not the conditional payment letter.",
-   "src": [
-    "ln2",
-    61
-   ],
-   "bullets": [
-    "Review & Dispute Unrelated Charges – submit Records or Physician Letters",
-    "Final Demand Letter – receive Final Amount owed",
-    "Payment & Case Closure – Payment, Proof of Satisfaction, upload to Case File"
-   ],
-   "start": 4
-  },
-  {
-   "type": "content",
-   "kicker": "Medicaid Lien Workflow – Step by Step",
-   "title": "Identify Medicaid Coverage",
-   "bullets": [
-    "📌 Medicaid is the Payer of Last Resort"
-   ],
-   "table": {
-    "head": [
-     "Client qualifies as:",
-     "Look for:"
-    ],
-    "rows": [
-     [
-      "Low-income",
-      "State Medicaid Cards"
-     ],
-     [
-      "Child (EPSDT Coverage)",
-      "Medicaid EOBs"
-     ],
-     [
-      "Disabled",
-      ""
-     ],
-     [
-      "Pregnant",
-      ""
-     ]
-    ]
-   },
-   "notes": "Now the Medicaid workflow. Step one is identifying Medicaid coverage. The client may qualify as low-income, as a child under EPSDT coverage, as disabled, or as pregnant. Look for state Medicaid cards and Medicaid EOBs. Remember that Medicaid is the payer of last resort, which means other coverage, including the settlement, is expected to pay first.",
-   "src": [
-    "ln2",
-    63
-   ]
-  },
-  {
-   "type": "content",
-   "kicker": "Medicaid Lien Workflow – Step by Step",
-   "title": "Notify the State Medicaid Agency",
-   "notes": "Step two is notifying the state Medicaid agency's recovery unit. Provide the accident details, attorney information and the claim status. Each state has its own Medicaid recovery process, so check which unit handles recovery in the client's state and what forms it requires before you send anything.",
-   "src": [
-    "ln2",
-    63
-   ],
-   "lead": "Notify the State Medicaid Recovery Unit. Provide:",
-   "bullets": [
-    "Accident Details",
-    "Attorney Information"
-   ],
-   "big": "2"
-  },
-  {
-   "type": "content",
-   "kicker": "Medicaid Lien Workflow – Step by Step",
-   "title": "Notify the State Medicaid Agency",
-   "notes": "Step two is notifying the state Medicaid agency's recovery unit. Provide the accident details, attorney information and the claim status. Each state has its own Medicaid recovery process, so check which unit handles recovery in the client's state and what forms it requires before you send anything.",
-   "src": [
-    "ln2",
-    63
-   ],
-   "bullets": [
-    "Claim Status",
-    "📌 Each State has its Own Medicaid Recovery Process"
-   ]
-  },
-  {
-   "type": "content",
-   "kicker": "Medicaid Lien Workflow – Step by Step",
-   "title": "Request Medicaid Lien Amount",
-   "big": "3",
-   "lead": "Request Statutory Lien Calculation. Medicaid provides:",
-   "bullets": [
-    "Accident-related Medical Payments",
-    "Total Lien Amount claimed",
-    "📌 Medicaid Liens are limited to Medical Expenses only"
-   ],
-   "notes": "Step three is requesting the Medicaid lien amount. Ask for the statutory lien calculation. Medicaid provides the accident-related medical payments and the total lien amount it claims. Medicaid liens are limited to medical expenses only, so review the list and make sure nothing else has been included in the amount claimed.",
-   "src": [
-    "ln2",
-    63
-   ]
-  },
-  {
-   "type": "content",
-   "kicker": "Medicaid Lien Workflow – Step by Step",
-   "title": "Apply State-Specific Rules",
-   "notes": "Step four is applying the state-specific rules. Medicaid lien rules vary by state. Some states allow proportional reductions, attorney fee offsets or client hardship considerations. State law controls how any reduction is calculated, so the attorney decides which rule applies to the file. Your job is to know the state and gather the numbers.",
-   "src": [
-    "ln2",
-    63
-   ],
-   "lead": "Medicaid Lien Rules vary by State. Some States allow:",
-   "bullets": [
-    "Proportional Reductions",
-    "Attorney Fee Offsets"
-   ],
-   "big": "4"
-  },
-  {
-   "type": "content",
-   "kicker": "Medicaid Lien Workflow – Step by Step",
-   "title": "Apply State-Specific Rules",
-   "notes": "Step four is applying the state-specific rules. Medicaid lien rules vary by state. Some states allow proportional reductions, attorney fee offsets or client hardship considerations. State law controls how any reduction is calculated, so the attorney decides which rule applies to the file. Your job is to know the state and gather the numbers.",
-   "src": [
-    "ln2",
-    63
-   ],
-   "bullets": [
-    "Client Hardship Considerations",
-    "📌 State Law controls how Reductions are calculated"
-   ]
-  },
-  {
-   "type": "content",
-   "kicker": "Medicaid Lien Workflow – Step by Step",
-   "title": "Negotiate (If Allowed)",
-   "notes": "Step five is negotiating, if the state allows it. Negotiation depends on the state statute. Consider the settlement amount, the attorney fees and costs, and the client's net recovery when building the request. The warning matters: not all states allow negotiation, so confirm with the attorney before you ask for a reduction.",
-   "src": [
-    "ln2",
-    63
-   ],
-   "lead": "Negotiation depends on State Statute. Consider:",
-   "bullets": [
-    "Settlement Amount",
-    "Attorney Fees and Costs"
-   ],
-   "big": "5"
-  },
-  {
-   "type": "content",
-   "kicker": "Medicaid Lien Workflow – Step by Step",
-   "title": "Negotiate (If Allowed)",
-   "notes": "Step five is negotiating, if the state allows it. Negotiation depends on the state statute. Consider the settlement amount, the attorney fees and costs, and the client's net recovery when building the request. The warning matters: not all states allow negotiation, so confirm with the attorney before you ask for a reduction.",
-   "src": [
-    "ln2",
-    63
-   ],
-   "bullets": [
-    "Client’s Net Recovery",
-    "⚠️ Not all States allow Negotiation"
-   ]
-  },
-  {
-   "type": "content",
-   "kicker": "Medicaid Lien Workflow – Step by Step",
-   "title": "Payment & Case Closure",
-   "notes": "Step six is payment and case closure. Submit payment to the state Medicaid agency and obtain the lien release and satisfaction confirmation. Upload the documents to the case file and the lien tracking system. The case is not closed until the lien release is confirmed, so keep following up until it is in the file.",
-   "src": [
-    "ln2",
-    63
-   ],
-   "lead": "Submit Payment to State Medicaid Agency. Obtain:",
-   "bullets": [
-    "Lien Release",
-    "Satisfaction Confirmation"
-   ],
-   "big": "6"
-  },
-  {
-   "type": "content",
-   "kicker": "Medicaid Lien Workflow – Step by Step",
-   "title": "Payment & Case Closure",
-   "notes": "Step six is payment and case closure. Submit payment to the state Medicaid agency and obtain the lien release and satisfaction confirmation. Upload the documents to the case file and the lien tracking system. The case is not closed until the lien release is confirmed, so keep following up until it is in the file.",
-   "src": [
-    "ln2",
-    63
-   ],
-   "bullets": [
-    "Upload Documents to: Case File · Lien Tracking System",
-    "📌 Case is not closed until Lien Release is confirmed"
-   ]
-  },
-  {
-   "type": "content",
-   "kicker": "VA Health Care Lien Workflow – Step By Step",
-   "title": "Identify Medicaid Coverage",
-   "notes": "Now the VA workflow. The first step is labeled identify Medicaid coverage, but here it is about identifying VA care. Determine whether the client received care at a VA hospital or VA clinic. Only accident-related care is subject to the lien. Check EOBs, VA medical records or provider letters to find out where the client was treated.",
-   "src": [
-    "ln2",
-    64
-   ],
-   "lead": "Determine if the Client received Care at:",
-   "bullets": [
-    "VA Hospital",
-    "VA Clinic"
-   ],
-   "big": "1"
-  },
-  {
-   "type": "content",
-   "kicker": "VA Health Care Lien Workflow – Step By Step",
-   "title": "Identify Medicaid Coverage",
-   "notes": "Now the VA workflow. The first step is labeled identify Medicaid coverage, but here it is about identifying VA care. Determine whether the client received care at a VA hospital or VA clinic. Only accident-related care is subject to the lien. Check EOBs, VA medical records or provider letters to find out where the client was treated.",
-   "src": [
-    "ln2",
-    64
-   ],
-   "bullets": [
-    "📌 Only Accident-related Care is subject to Lien",
-    "📌 Check EOBs, VA Medical Records, or Provider Letters"
-   ]
-  },
-  {
-   "type": "content",
-   "kicker": "VA Health Care Lien Workflow – Step By Step",
-   "title": "VA Assertion of Claim",
-   "notes": "Step two is the VA's assertion of its claim. The VA asserts its lien under 38 U.S.C. section 1729 and claims reimbursement from the client's settlement. Provide the VA with the accident details, attorney information and insurance details. The VA must be notified of the personal injury claim, and timely reporting prevents disputes or delays later.",
-   "src": [
-    "ln2",
-    64
-   ],
-   "bullets": [
-    "VA asserts Lien under 38 U.S.C. §1729",
-    "Claims Reimbursement from Client Settlement",
-    "Provide to VA: Accident Details · Attorney Information · Insurance Details"
-   ],
-   "big": "2"
-  },
-  {
-   "type": "content",
-   "kicker": "VA Health Care Lien Workflow – Step By Step",
-   "title": "VA Assertion of Claim",
-   "notes": "Step two is the VA's assertion of its claim. The VA asserts its lien under 38 U.S.C. section 1729 and claims reimbursement from the client's settlement. Provide the VA with the accident details, attorney information and insurance details. The VA must be notified of the personal injury claim, and timely reporting prevents disputes or delays later.",
-   "src": [
-    "ln2",
-    64
-   ],
-   "bullets": [
-    "📌 VA must be notified of the PI Claim",
-    "📌 Timely Reporting prevents Disputes or Delays"
-   ]
-  },
-  {
-   "type": "content",
-   "kicker": "VA Health Care Lien Workflow – Step By Step",
-   "title": "Request Itemized Charges",
-   "notes": "Step three is requesting itemized charges. Ask the VA for a detailed breakdown of charges and review it carefully for accident relation, dates of service, and services that are not covered or unrelated. Only accident-related treatment can be reimbursed, and documentation is key for both the review and any negotiation.",
-   "src": [
-    "ln2",
-    64
-   ],
-   "lead": "Request Detailed Breakdown of Charges from VA. Review carefully for:",
-   "bullets": [
-    "Accident Relation",
-    "Dates of Service",
-    "Services not covered or unrelated"
-   ],
-   "big": "3"
-  },
-  {
-   "type": "content",
-   "kicker": "VA Health Care Lien Workflow – Step By Step",
-   "title": "Request Itemized Charges",
-   "notes": "Step three is requesting itemized charges. Ask the VA for a detailed breakdown of charges and review it carefully for accident relation, dates of service, and services that are not covered or unrelated. Only accident-related treatment can be reimbursed, and documentation is key for both the review and any negotiation.",
-   "src": [
-    "ln2",
-    64
-   ],
-   "bullets": [
-    "📌 Only Accident-related Treatment can be reimbursed",
-    "📌 Documentation is key for Review and Negotiation"
-   ]
-  },
-  {
-   "type": "content",
-   "kicker": "VA Health Care Lien Workflow – Step By Step",
-   "title": "Limited Negotiation",
-   "notes": "Step four is limited negotiation. The VA may allow reductions based on hardship, or adjustments according to statutory formulas. But negotiation is very limited compared to ERISA, and most reductions require attorney review. So prepare the hardship facts and the numbers, and let the attorney decide whether to make the request.",
-   "src": [
-    "ln2",
-    64
-   ],
-   "lead": "VA may allow:",
-   "bullets": [
-    "Reductions based on Hardship",
-    "Adjustments according to Statutory Formulas"
-   ],
-   "big": "4"
-  },
-  {
-   "type": "content",
-   "kicker": "VA Health Care Lien Workflow – Step By Step",
-   "title": "Limited Negotiation",
-   "notes": "Step four is limited negotiation. The VA may allow reductions based on hardship, or adjustments according to statutory formulas. But negotiation is very limited compared to ERISA, and most reductions require attorney review. So prepare the hardship facts and the numbers, and let the attorney decide whether to make the request.",
-   "src": [
-    "ln2",
-    64
-   ],
-   "bullets": [
-    "⚠️ Negotiation is very limited compared to ERISA",
-    "📌 Most Reductions require Attorney Review"
-   ]
-  },
-  {
-   "type": "content",
-   "kicker": "VA Health Care Lien Workflow – Step By Step",
-   "title": "Payment & Case Closure",
-   "notes": "The last step is payment and case closure. Submit payment to the VA for the final lien amount, obtain proof of satisfaction or a release, and upload it to the case file and the lien tracking system. The lien is not closed until the release is confirmed, and good documentation keeps the firm compliant and avoids liability.",
-   "src": [
-    "ln2",
-    64
-   ],
-   "bullets": [
-    "Submit Payment to VA for Final Lien Amount",
-    "Obtain Proof of Satisfaction / Release",
-    "Upload to case File and Lien Tracking System"
-   ],
-   "big": "5"
-  },
-  {
-   "type": "content",
-   "kicker": "VA Health Care Lien Workflow – Step By Step",
-   "title": "Payment & Case Closure",
-   "notes": "The last step is payment and case closure. Submit payment to the VA for the final lien amount, obtain proof of satisfaction or a release, and upload it to the case file and the lien tracking system. The lien is not closed until the release is confirmed, and good documentation keeps the firm compliant and avoids liability.",
-   "src": [
-    "ln2",
-    64
-   ],
-   "bullets": [
-    "📌 Lien is not considered closed until Release is confirmed",
-    "📌 Documentation ensures Compliance and avoids Liability"
    ]
   }
  ]

@@ -54,7 +54,7 @@ window.LN_COURSE = {
       objectives: [
         "Explain what a lien is and why it is paid from the settlement before the client",
         "Name every possible lien holder and what each wants reimbursed",
-        "Identify liens from intake: health insurance, Medicare, Medicaid, VA, Workers' Compensation and Child Support",
+        "Identify liens from intake: health insurance, Workers' Compensation and Child Support (Medicare, Medicaid and the VA are on Day 3)",
         "Spot pre-settlement funding, third-party funding and prior attorney liens",
         "Tell subrogation from a reduction",
         "Draft and send a Lien Balance Verification (LV) request by e-mail or e-filing, and confirm a balance given by phone in writing",
@@ -69,9 +69,10 @@ window.LN_COURSE = {
         "Spot duplicate liens and keep the tracker current"
       ],
       topics: [
-        { h: "What Liens Are, Who Holds Them and How to Identify Them", slides: "1–16" },
-        { h: "Lien Balance Verification Essentials: Why Verify, the Request Step by Step, the CMS, the Final Lien Ledger and Tracking", slides: "LV 1–21" },
-        { h: "Who Can Place a Lien, Duplicate Liens, ChartSwap and Key Takeaways", slides: "LV 22–34" },
+        { h: "Liens & Lien Holders: What Liens Are, Lien Types, Subrogation and the Case Audit" },
+        { h: "Workers' Comp, Child Support, Funding Companies and Prior Attorneys" },
+        { h: "Lien Balance Verification: the Request Step by Step, the Final Lien Ledger and Tracking" },
+        { h: "Duplicate Liens, ChartSwap and Key Takeaways" },
         { h: "Tutorial Video: Lien Balance Verification Request" },
         { h: "LV Guide: Naming Convention, Notes & Tasks Templates, Subject Line" },
         { h: "Recorded Demo: Sending a Lien Balance Verification Request" }
@@ -85,12 +86,12 @@ window.LN_COURSE = {
         ]
       },
       modules: [
-        { id: "d1-deck", kind: "slides", deck: "liens-key", title: "Liens & Lien Holders", slides: 31,
+        { id: "d1-deck", kind: "slides", deck: "liens-key", slides: 31, pick: [1, 2, "settlement-key#12", "settlement-key#13", 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 19, 20, 21, "settlement-key#19", 22, 23, 24, 25, 26, 27, "lv-essentials#27", "lv-essentials#28", 28, 29, 30], title: "Liens & Lien Holders",
           note: "What a lien is, who holds one and how to identify them. Subrogation is taught on Day 2, ERISA and government plans on Day 3, and reductions on Day 4." },
         { id: "d1-video", kind: "video", title: "Liens, Lien Holders & Reductions",
           link: "https://drive.google.com/file/d/1rmdqifC5m_3c9FYDZkrzsUampVKmUMaY/view" },
         { id: "d1-liens-lab", kind: "practice", sim: "lv1-sim", title: "Lien Verification Email Sim", label: "LV Email Sim", note: "Open John Doe's settled file, identify every lien holder, and e-mail each one for a lien balance verification." },
-        { id: "d1-lv-deck", kind: "slides", deck: "lv-essentials", title: "Lien Balance Verification Essentials", slides: 36,
+        { id: "d1-lv-deck", kind: "slides", deck: "lv-essentials", slides: 34, pick: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 29, 30, 31, 32, 33, 34, 35, 36], title: "Lien Balance Verification Essentials",
           note: "The key slides of the Medical Lien Balance Verification Training (Days 2 and 3)." },
         { id: "d1-lv-tutorial", kind: "video", title: "Tutorial Video: Lien Balance Verification Request", label: "LV Tutorial",
           note: "Take notes as you watch: they become your process guide for the demo.",
@@ -126,7 +127,7 @@ window.LN_COURSE = {
     {
       day: 2,
       title: "Health Subrogation",
-      theme: "The HI Subro Workflow, Medicare, Medicaid & PIP",
+      theme: "The HI Subro Workflow, PIP & UM/UIM",
       icon: "💊",
       objectives: [
         "Explain a Notice of Lien: why the health plan waits to be repaid from the settlement, and what it covers",
@@ -135,7 +136,7 @@ window.LN_COURSE = {
         "Confirm receipt within 15 to 30 days, and send a Lien Protection Letter when the company asks for 1P/3P information",
         "Review the subro lien against the bills: send an Abundance Letter for a missing claim, and a Removal Request for an unrelated one",
         "Request the final lien when the case moves to settlement, update the disbursement sheet, and weigh a cost-benefit analysis before fighting a bill",
-        "Request a reduction and handle each outcome: approved, rejected or a counter offer"
+        "Coordinate health insurance with PIP and UM/UIM"
       ],
       takeaways: [
         "A Notice of Lien means the plan expects repayment from the settlement",
@@ -144,16 +145,14 @@ window.LN_COURSE = {
         "Request the final lien before disbursing"
       ],
       topics: [
-        { h: "What Health Insurance Subrogation Is", slides: "Essentials 1–6" },
-        { h: "Types of Health Insurance", slides: "Essentials 7–10" },
-        { h: "Initiating Subrogation", slides: "Essentials 11–14" },
-        { h: "LOR, HIPAA & Critical Details", slides: "Essentials 15–18" },
-        { h: "The HI Subro Workflow: Notice of Lien to the Final Lien and the Ledger", slides: "Essentials 19–28" },
-        { h: "Medicare & Medicaid", slides: "Essentials 29–36" },
-        { h: "Reductions, PIP & UM/UIM", slides: "Essentials 37–43" }
+        { h: "What Health Insurance Subrogation Is, and Who Handles the Recovery" },
+        { h: "Personal Insurance and Spotting a Subrogation Claim" },
+        { h: "Initiating Subrogation: LOR, HIPAA & Critical Details" },
+        { h: "The HI Subro Workflow: Notice of Lien to the Final Lien and the Ledger" },
+        { h: "PIP, UM/UIM & Coordination of Benefits" }
       ],
       modules: [
-        { id: "d2-hs-deck", kind: "slides", deck: "hs-essentials", title: "Health Subrogation Essentials", slides: 53,
+        { id: "d2-hs-deck", kind: "slides", deck: "hs-essentials", slides: 33, pick: [1, 2, 3, 4, 5, 6, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 50, 51, 52, 53], title: "Health Insurance Subrogation",
           note: "The key slides of the five-day Health Insurance Subrogation Training." },
         { id: "d2-hi-guide", kind: "guide", title: "HI Subro Guide", label: "HI Subro Guide",
           sections: [
@@ -194,8 +193,10 @@ window.LN_COURSE = {
         "Never promise a client an ERISA reduction: escalate to the attorney"
       ],
       topics: [
-        { h: "ERISA Liens: Basics, Verification and Negotiation", slides: "ERISA 1–13" },
-        { h: "Government Plans: Medicare, Medicaid & the VA", slides: "ERISA 14–18" },
+        { h: "ERISA Plans: Why They Differ, Spotting One, the Workflow and Negotiation" },
+        { h: "Medicare: the Conditional Payment Letter, the Demand and the Fixed Percentage Option" },
+        { h: "Medicaid: the State's Lien, State Rules and Medicaid vs. Medicare" },
+        { h: "Veterans Affairs (VA): the Assertion of Claim to Closure" },
         { h: "Health Plan Guide: Whose Law Governs the Reduction" }
       ],
       takeaways: [
@@ -209,8 +210,14 @@ window.LN_COURSE = {
         "agenda": ["AM: ERISA & Government Plan Liens (the slides and the recorded session). PM: the Health Plan Guide, the TRICARE / ERISA simulation and the Knowledge Check."]
       },
       modules: [
-        { id: "d2-deck", kind: "slides", deck: "erisa-key", title: "ERISA & Government Plan Liens", slides: 44,
-          note: "The key slides." },
+        { id: "d2-deck", kind: "slides", deck: "erisa-key", slides: 23, pick: ["hs-essentials#7", "hs-essentials#10", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], title: "ERISA Plans",
+          note: "ERISA plans: why they differ, self-funded vs. fully insured, spotting one, the workflow and negotiation." },
+        { id: "d3-medicare", kind: "slides", deck: "erisa-key", slides: 12, pick: [22, "hs-essentials#8", "hs-essentials#9", "liens-key#14", "hs-essentials#34", "hs-essentials#35", "hs-essentials#36", "hs-essentials#37", "hs-essentials#38", "hs-essentials#39", 23, 24], title: "Medicare",
+          note: "Medicare from intake to the final demand: the Conditional Payment Letter, why it must be paid, and the Fixed Percentage Option." },
+        { id: "d3-medicaid", kind: "slides", deck: "erisa-key", slides: 18, pick: ["liens-key#15", "liens-key#16", 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, "hs-essentials#40", "hs-essentials#41", "hs-essentials#42", "hs-essentials#43", "hs-essentials#44", "hs-essentials#45"], title: "Medicaid",
+          note: "Medicaid's statutory right to be repaid: identifying it, notifying the state, its lien amount and each state's rules." },
+        { id: "d3-va", kind: "slides", deck: "erisa-key", slides: 11, pick: ["liens-key#17", 35, 36, 37, 38, 39, 40, 41, 42, 43, 44], title: "Veterans Affairs (VA)",
+          note: "A VA assertion of claim: identifying VA care, itemized charges, limited negotiation and closing the lien." },
         { id: "d2-video", kind: "video", title: "Health Subrogation: ERISA & Government Plan Liens",
           link: "https://drive.google.com/file/d/1sUjQCpEqkrvf802Ck23aajx4Z2ox8zgE/view" },
         { id: "d2-plan-guide", kind: "guide", title: "Health Plan Guide", label: "Health Plan Guide",
@@ -243,7 +250,7 @@ window.LN_COURSE = {
         "Work a settled case from the executed release to the Reduction Requests",
         "Square every bill with the PIP log, and draft the initial Net Sheet",
         "Build a persuasive Bill Reduction Request under the firm's naming convention and subject line",
-        "Give every reduction a reason and the math, in writing, and get a written payoff"
+        "Give every reduction a reason and the math, in writing, handle each outcome (approved, rejected or a counter offer), and get a written payoff"
       ],
       topics: [
         { h: "Settlement Negotiation: the Post-Settlement Process, Liens, Resistance, the Release, the Net Sheet and the Closing Statement" },
@@ -271,11 +278,11 @@ window.LN_COURSE = {
         ]
       },
       modules: [
-        { id: "d4-deck", kind: "slides", deck: "settlement-key", title: "Settlement Negotiation", slides: 28, pick: [1, 2, 4, 6, 7, 9, 11, 12, 13, 15, 17, 19, 20, 21, 28, 29, 31, 32, 34, 35, 37, 38, 39, 40, 44, 45, 46, 47], group: "AM · Settlement Negotiation & Process Questions",
+        { id: "d4-deck", kind: "slides", deck: "settlement-key", slides: 24, pick: [1, 2, 4, 6, 7, 9, 15, 17, 20, 21, 28, 29, 31, 32, 34, 35, 37, 38, 39, 40, 44, 45, 46, 47], title: "Settlement Negotiation", group: "AM · Settlement Negotiation & Process Questions",
           note: "Releases, settlement resistance, the net sheet and the closing statement." },
         { id: "d4-practice", kind: "practice", sim: "settlement", title: "Simulation: Settlement Negotiation", label: "Simulation", group: "AM · Settlement Negotiation & Process Questions",
           note: "An offer comes in: prepare what the attorney needs, handle a resistant client and review the release, within your role." },
-        { id: "d3-deck", kind: "slides", group: "PM · Lien Negotiation & Reductions", deck: "reductions-key", title: "Reductions", slides: 21, pick: [1, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 23, 24, 26, 28, 29, 33],
+        { id: "d3-deck", kind: "slides", group: "PM · Lien Negotiation & Reductions", slides: 24, pick: ["liens-key#31", 1, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 23, 24, "hs-essentials#46", "hs-essentials#47", "hs-essentials#48", "hs-essentials#49", 26, 28, 29, 33], deck: "reductions-key", title: "Reductions",
           note: "The reduction lessons from the Lien Negotiator deck: when lien negotiation starts, subrogation vs. reduction, the eight steps from the third-party payors to close-out, and medical bill reductions." },
         { id: "d3-tools", kind: "tools", group: "PM · Lien Negotiation & Reductions", title: "Know Your Tools", label: "Know Your Tools",
           note: "Everything you use to work a settled case, before you start yours.",

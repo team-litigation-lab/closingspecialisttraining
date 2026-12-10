@@ -1,6 +1,6 @@
 {
- "id": "lesson-lv-essentials",
- "title": "Lien Balance Verification Essentials",
+ "id": "day1-d1-lv-deck",
+ "title": "Day 1 · Lien Balance Verification Essentials",
  "footer": "Lien Balance Verification · Day 2",
  "slides": [
   {
@@ -321,31 +321,6 @@
    "src": [
     "lv3",
     6
-   ]
-  },
-  {
-   "kicker": "Participating Entities",
-   "title": "Third Party Lien Funders",
-   "lead": "Private Companies that provide Loans or Cash Advances for Medical Bills or Legal Fees in Exchange for a Claim against the Settlement.",
-   "notes": "Third-party lien funders are private companies that provide loans or cash advances for medical bills or legal fees in exchange for a claim against the settlement. They are not the treating provider, so their paperwork and balances look different. Always get a current figure in writing close to disbursement. A common mistake is paying the provider directly when the right to payment actually belongs to the funder. Next, we look at duplicate liens, where this often matters.",
-   "type": "content",
-   "src": [
-    "lv3",
-    11
-   ]
-  },
-  {
-   "kicker": "Process Flow",
-   "title": "When a Lien Is Held by a Funder",
-   "lead": "Observe that in this Instance, the Liens are handled by RDG Holdings, LLC instead of the Facility itself.",
-   "bullets": [
-    "This Scenario occurs when Medical Providers sell their Invoices, transferring their Rights to reimbursement to a Third-party Entity, typically a Lienholder or a Medical Finance Company."
-   ],
-   "notes": "In this example, the liens are handled by RDG Holdings, LLC instead of the facility itself. This happens when a medical provider sells its invoices, transferring its right to reimbursement to a third party such as a lienholder or medical finance company. Practically, the verification request goes to that company, not the clinic. Ask the group: if the clinic says the account is zero, does that mean nothing is owed? Not necessarily, because the balance may now sit with the funder.",
-   "type": "content",
-   "src": [
-    "lv3",
-    15
    ]
   },
   {

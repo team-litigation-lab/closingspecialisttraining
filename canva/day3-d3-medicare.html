@@ -1,0 +1,266 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Day 3 · Medicare</title><style>
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Montserrat:wght@500;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0E1124;font-family:'Montserrat',Arial,sans-serif;}
+section{position:relative;width:1920px;height:1080px;overflow:hidden;background:#23293A;color:#fff;margin:0 auto 40px;}
+/* the Lien Negotiator design: the photo panel with the LSH logo on the left, the navy panel, the orange diagonal
+   stripe and the white wedge beside it on the right; covers and section slides: navy with the photo past the stripe */
+.bg{position:absolute;left:0;top:0;width:1920px;height:1080px;display:block;}
+.panel{position:absolute;left:0;top:0;width:546px;height:1080px;display:block;}
+.deco{position:absolute;left:0;top:0;width:1920px;height:1080px;}
+.kicker{font-size:24px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#E8955A;}
+.title{font-family:'League Spartan',Arial,sans-serif;font-weight:800;text-transform:uppercase;line-height:1.05;color:#fff;letter-spacing:.005em;}
+.bar{height:26px;background:#D2762B;margin:18px 0 30px;flex:none;}
+/* cover and section */
+.cover .wrap,.section .wrap{position:absolute;left:56px;top:250px;width:900px;}
+.cover .title{font-size:112px;margin-top:14px;}
+.section .title{font-size:96px;margin-top:14px;}
+.cover .lead,.section .lead{font-size:40px;font-weight:600;margin-top:28px;color:#E6E8F2;}
+/* content */
+.content .wrap{overflow-wrap:anywhere;position:absolute;left:600px;top:44px;width:980px;bottom:48px;display:flex;flex-direction:column;}
+.content .title{font-size:62px;margin-top:6px;}
+.bodyc{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:40px;}
+.lead{font-size:42px;line-height:1.36;font-weight:600;color:#fff;}
+.lead + ul,.lead + ol,.lead + .ex{margin-top:22px;padding-top:22px;border-top:4px solid #3E4560;}
+ul{list-style:square outside;padding-left:40px;} ol{list-style:decimal outside;padding-left:56px;}
+li{font-size:39px;line-height:1.34;font-weight:600;color:#fff;margin-bottom:24px;padding-left:6px;}
+li::marker{color:#D2762B;} ol li::marker{color:#F0B27A;font-weight:800;}
+ul.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:50px;}
+.ex{border-left:8px solid #D2762B;background:#2E3549;padding:20px 28px;}
+.ex b{display:block;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:#E8955A;margin-bottom:10px;}
+.ex li{font-size:35px;margin-bottom:8px;}
+.big{position:absolute;right:250px;top:330px;font-weight:800;font-size:360px;line-height:1;color:#FFFFFF;opacity:.06;}
+table{border-collapse:collapse;width:100%;font-size:28px;background:#fff;}
+th{background:#F4F6F8;color:#23293A;text-align:center;padding:14px 14px;font-weight:800;border:2px solid #D2762B;}
+td{padding:13px 14px;color:#2D3340;font-weight:600;border:2px solid #D2762B;text-align:center;}
+td:first-child{font-weight:800;}
+table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
+.letter{background:#fff;color:#2D3340;padding:28px 40px;border-top:8px solid #D2762B;}
+.letter p{font-size:28px;line-height:1.45;font-weight:500;margin-bottom:12px;}
+.letter p:first-child{font-weight:800;}
+.imgbox{background:#fff;padding:10px;display:flex;align-items:center;justify-content:center;flex:1;min-height:340px;}
+.imgbox img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
+.img-side{flex:1;min-height:0;display:flex;flex-direction:column;gap:18px;justify-content:flex-start;}
+.img-side .lead{font-size:32px;} .img-side li{font-size:30px;}
+/* visual aids: an icon badge by every title, icon cards for the key points, a numbered chip per step, an icon callout */
+.head{display:flex;align-items:center;gap:26px;}
+.badge{flex:none;width:104px;height:104px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px rgba(210,118,43,.22);}
+.head .htext{min-width:0;flex:1;}
+.cards{display:flex;flex-direction:column;gap:16px;}
+.card{display:flex;align-items:center;gap:24px;background:#2E3549;border-left:8px solid #D2762B;border-radius:0 18px 18px 0;padding:16px 24px;}
+.card .txt{font-size:35px;line-height:1.3;font-weight:600;color:#fff;}
+.chip{flex:none;width:76px;height:76px;border-radius:16px;background:#D2762B;display:flex;align-items:center;justify-content:center;
+  font-family:'League Spartan',Arial,sans-serif;font-weight:800;font-size:40px;color:#fff;}
+.cards .txt{flex:1;min-width:0;}
+.callout{display:flex;align-items:center;gap:36px;background:#2E3549;border-radius:22px;padding:34px 40px;border-left:10px solid #D2762B;}
+.callout .big-ic{flex:none;width:150px;height:150px;border-radius:50%;background:#23293A;border:4px solid #D2762B;display:flex;align-items:center;justify-content:center;}
+.callout .lead{flex:1;}
+.ex b{display:flex;align-items:center;gap:12px;}
+.sec-ic{margin-top:46px;width:180px;height:180px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(210,118,43,.22);}
+/* the rationale diagram: nodes joined by arrows */
+.why{display:flex;align-items:stretch;gap:12px;margin-top:30px;}
+.why .node{flex:1;min-width:0;background:#F4F6F8;border-radius:16px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}
+.why .nic{width:72px;height:72px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;}
+.why .node p{font-size:23px;line-height:1.25;font-weight:700;color:#23293A;}
+.why .join{flex:none;align-self:center;font-family:'League Spartan',Arial,sans-serif;font-weight:800;font-size:54px;color:#D2762B;}
+.why-k{margin-top:26px;font-size:20px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#E8955A;}
+/* the topic divider (the user's pattern): the panel, a bar across the top, the section name small over the topic big,
+   an orange bar beside them, and the topic's picture on the right when there is one */
+.topic .tbar{position:absolute;left:600px;top:150px;width:1000px;height:22px;background:#D2762B;}
+.topic .twrap{position:absolute;left:600px;top:290px;width:1060px;height:520px;display:flex;align-items:center;gap:60px;}
+.topic .tvbar{flex:none;width:12px;align-self:stretch;background:#D2762B;}
+.topic .ttext{flex:1;min-width:0;}
+.topic .kicker{font-size:28px;letter-spacing:.2em;}
+.topic .ttitle{font-family:'Montserrat',Arial,sans-serif;font-weight:600;font-size:104px;line-height:1.05;text-transform:uppercase;color:#fff;margin-top:14px;}
+.topic .timg{flex:none;max-width:420px;max-height:460px;background:#fff;padding:16px;}
+.topic .timg img{max-width:388px;max-height:428px;display:block;}
+/* steps as a flow: the numbered cards joined by a line */
+.cards.flow{position:relative;}
+.cards.flow .card{position:relative;}
+.cards.flow .card + .card::before{content:"";position:absolute;left:60px;top:-17px;width:6px;height:18px;background:#D2762B;}
+
+section{font-family:'League Spartan',Arial,sans-serif !important;}
+section.content{background:#F7F8FB !important;color:#1A2238 !important;}
+section.content .title{color:#1A2238 !important;font-weight:800 !important;}
+section.content .kicker{color:#B45309 !important;font-weight:800 !important;}
+section.content .bar{background:#E8B84B !important;}
+section.content p, section.content li, section.content .lead, section.content .txt{color:#1A2238 !important;font-weight:700 !important;font-family:'League Spartan',Arial,sans-serif !important;}
+section.content .card{background:#FFFFFF !important;border:2px solid #E2E8F0;border-left:10px solid #D2762B !important;box-shadow:0 10px 24px -18px rgba(26,34,56,.45);}
+section.content .callout{background:#FFFFFF !important;border:2px solid #E2E8F0;border-left:12px solid #D2762B !important;}
+section.content .callout .big-ic{background:#FFF7ED !important;}
+section.content .ex{background:#FFFBEB !important;border-left-color:#E8B84B !important;}
+section.content .ex b{color:#B45309 !important;}
+section.content .why .node{background:#FFFFFF !important;border:2px solid #E2E8F0;}
+section.content .why-k{color:#B45309 !important;}
+section.content .big{color:rgba(26,34,56,.08) !important;}
+section.content .deco polygon:first-child{fill:#1A2238 !important;}
+section.content table{box-shadow:0 10px 24px -18px rgba(26,34,56,.45);}
+section.content td{color:#1A2238 !important;font-weight:700;}
+section.content ul li::marker, section.content ol li::marker{color:#D2762B;}
+section.content .bodyc > ul, section.content .bodyc > ol, section.content .img-side > ul, section.content .img-side > ol{padding-left:0;}
+section.content .bodyc > ul > li, section.content .bodyc > ol > li{list-style:none;background:#FFFFFF;border:2px solid #E2E8F0;border-left:10px solid #D2762B;border-radius:0 14px 14px 0;padding:10px 22px;margin:0 0 12px;}
+section.content .bodyc > ol{counter-reset:n;} section.content .bodyc > ol > li::before{counter-increment:n;content:counter(n) ". ";color:#D2762B;font-weight:800;}
+</style></head><body>
+<section class="cover" data-document-role="page" data-label="Medicare" data-speaker-notes=""><img class="bg" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/cover.jpg" alt=""><div class="wrap"><p class="kicker">Closing Specialist Training · Day 3</p><h1 class="title">Medicare</h1><div class="sec-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg></div></div></section>
+<section class="topic" data-document-role="page" data-label="Government Health Plans &amp; Lien Management" data-speaker-notes="Now we shift to government health plans and lien management: how Medicare, Medicaid, the VA and ERISA plans are processed in personal injury cases. Each has its own workflow. As we go, notice the shared pattern of identify, notify, get the amount, resolve and close with proof of release, and notice where each plan differs."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-lien.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="tbar"></div><div class="twrap"><div class="tvbar"></div><div class="ttext"><p class="kicker">How Medicare, Medicaid, VA, and ERISA Plans are Processed in PI Cases</p><h2 class="ttitle">Government Health Plans &amp; Lien Management</h2></div></div></section>
+<section class="content" data-document-role="page" data-label="Government Programs" data-speaker-notes="Here are the government programs. Medicare is the federal program for people sixty-five and older and some younger people with disabilities. Medicaid is a joint federal and state program for low-income individuals and families. CHIP, the Children&#x27;s Health Insurance Program, covers children in low-income families who do not qualify for Medicaid but still need affordable coverage. A common mistake is mixing up Medicare and Medicaid when talking to clients, so be careful with those two names."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-subrogation.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" />
+  <path d="M15 19l2 2l4 -4" />
+</svg></span><div class="htext"><p class="kicker">Types of Health Insurance</p><h2 class="title">Government Programs</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg></span><p class="txt">Medicare: Federal Program for People aged 65 and older, and some Younger Individuals with Disabilities.</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
+  <path d="M3 13h2l2 3l2 -6l1 3h3" />
+</svg></span><p class="txt">Medicaid: Joint Federal and State Program providing Health Coverage to Low-income Individuals and Families.</p></div></div><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" />
+  <path d="M15 19l2 2l4 -4" />
+</svg></span><p>The health plan pays the accident bills</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M7 6l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-5m0 -6h8m-6 0v-5m2 0h-4" />
+  <path d="M14 8v-2" />
+  <path d="M19 12h2" />
+  <path d="M17.5 15.5l1.5 1.5" />
+  <path d="M17.5 8.5l1.5 -1.5" />
+</svg></span><p>The client settles with the at-fault party</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
+  <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
+</svg></span><p>The plan is repaid from the settlement</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Government Programs" data-speaker-notes="Here are the government programs. Medicare is the federal program for people sixty-five and older and some younger people with disabilities. Medicaid is a joint federal and state program for low-income individuals and families. CHIP, the Children&#x27;s Health Insurance Program, covers children in low-income families who do not qualify for Medicaid but still need affordable coverage. A common mistake is mixing up Medicare and Medicaid when talking to clients, so be careful with those two names."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-subrogation.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" />
+  <path d="M15 19l2 2l4 -4" />
+</svg></span><div class="htext"><p class="kicker">Types of Health Insurance</p><h2 class="title">Government Programs</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M19.5 13.572l-7.5 7.428l-2.896 -2.868m-6.117 -8.104a5 5 0 0 1 9.013 -3.022a5 5 0 1 1 7.5 6.572" />
+  <path d="M3 13h2l2 3l2 -6l1 3h3" />
+</svg></span><p class="txt">CHIP (Children&#x27;s Health Insurance Program): Covers Children in Low-income Families who do not qualify for Medicaid but need Affordable Coverage.</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Medicare" data-speaker-notes="Medicare works a little differently from private health insurance. If the client qualifies for Medicare, you contact the Medicare hotline to submit the subrogation claim. Pay attention to the last part of this slide: you do this regardless of whether the client was transported to the emergency room or not. So with Medicare, an ER visit is not the trigger. Qualifying for Medicare is enough to start the claim."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg></span><div class="htext"><p class="kicker">How to Identify Liens</p><h2 class="title">Medicare</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg></span><p class="txt">If the Client qualifies for Medicare, contact the Medicare Hotline to submit the Subrogation Claim, regardless of whether they were transported to the Emergency Room or not.</p></div></div><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" />
+  <path d="M15 7a2 2 0 0 1 2 2" />
+  <path d="M15 3a6 6 0 0 1 6 6" />
+</svg></span><p>Report the claim to the BCRC</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M9 9l1 0" />
+  <path d="M9 13l6 0" />
+  <path d="M9 17l6 0" />
+</svg></span><p>Review the Conditional Payment Letter</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2" />
+</svg></span><p>Pay the final demand; get it closed</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Opening Medicare Subrogation" data-speaker-notes="To open Medicare subrogation, you send a letter of representation and a HIPAA authorization to Medicare&#x27;s Coordination of Benefits and Recovery Center, or you open a claim in the Medicare portal. The sample card is shown again because you will need the client&#x27;s Medicare information to do either. A common mistake is waiting to open the claim. Ask the group: where on the card do you find the Medicare number?"><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg></span><div class="htext"><p class="kicker">Medicare</p><h2 class="title">Opening Medicare Subrogation</h2></div></div><div class="bar"></div><div class="bodyc"><div class="img-side"><p class="lead">To open Subrogation, you will need to send a Letter of Representation and HIPAA to the Coordination of Benefits and Recovery Center of Medicare or open a Claim in the Medicare Portal.</p><div class="imgbox"><img src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/img/hs4/p12.png" alt="Opening Medicare Subrogation"></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Medicare and Conditional Payment Letter" data-speaker-notes="A conditional payment letter is a crucial document whenever Medicare has paid for treatment related to an injury or illness that another party is liable for. Those payments are called conditional because Medicare expects to be repaid from the recovery. Review the letter like any lien ledger: check the dates, the providers, and whether each charge relates to the accident."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg></span><div class="htext"><p class="kicker">Medicare</p><h2 class="title">Medicare and Conditional Payment Letter</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">A Conditional Payment Letter from Medicare is a Crucial Document in Cases where Medicare has made Payments related to an Injury or Illness that is also subject to another Party&#x27;s Liability.</p><p class="why-k">How it works</p><div class="why"><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M5 4h4l2 5l-2.5 1.5a11 11 0 0 0 5 5l1.5 -2.5l5 2v4a2 2 0 0 1 -2 2a16 16 0 0 1 -15 -15a2 2 0 0 1 2 -2" />
+  <path d="M15 7a2 2 0 0 1 2 2" />
+  <path d="M15 3a6 6 0 0 1 6 6" />
+</svg></span><p>Report the claim to the BCRC</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />
+  <path d="M9 9l1 0" />
+  <path d="M9 13l6 0" />
+  <path d="M9 17l6 0" />
+</svg></span><p>Review the Conditional Payment Letter</p></div><span class="join">→</span><div class="node"><span class="nic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16l-3 -2l-2 2l-2 -2l-2 2l-2 -2l-3 2m4 -14h6m-6 4h6m-2 4h2" />
+</svg></span><p>Pay the final demand; get it closed</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Medicare and Conditional Payment Letter" data-speaker-notes="This is the law behind it, the Medicare Secondary Payer statute, at 42 U.S.C. 1395y(b)(2). Medicare may not pay if medical expenses can reasonably be expected to be paid under workers&#x27; compensation, auto, liability or no-fault insurance, including self-insurance. That is why Medicare is treated as secondary on injury cases. Ask the group: name the types of coverage listed here that put Medicare in the secondary position."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg></span><div class="htext"><p class="kicker">Medicare</p><h2 class="title">Medicare and Conditional Payment Letter</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">MEDICARE SECONDARY PAYER (MSP) STATUTE</p><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M7 20l10 0" />
+  <path d="M6 6l6 -1l6 1" />
+  <path d="M12 3l0 17" />
+  <path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+  <path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0" />
+</svg></span><p class="txt">42 U.S.C. 1395y(b)(2)</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg></span><p class="txt">Medicare “may not” pay if Medical Expenses can be reasonably expected to be paid under WC, Auto, Liability or No Fault Insurance (including Selfinsurance).</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Why Medicaire Lien Letters are Crucial" data-speaker-notes="Treble damages means up to three times the lien amount. If Medicare&#x27;s lien is not paid, Medicare can claim that from any responsible party, and the list includes the defendant&#x27;s insurer, the client&#x27;s insurer, or the law firm. So an unpaid Medicare lien is a risk to the firm, not just to the client. Ask the group: who can Medicare pursue if the lien goes unpaid?"><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-lien.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg></span><div class="htext"><p class="kicker">Medicare</p><h2 class="title">Why Medicaire Lien Letters are Crucial</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">Treble Damages</p><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg></span><p class="txt">If Medicare’s Lien is not paid, they can claim up to three (3) times the Lien Amount from any Responsible Party, which includes the Defendant’s Insurer, the Client’s Insurer, or the Law Firm.</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Demand Amount" data-speaker-notes="Once the case settles and you request the final lien, Medicare requires you to complete the settlement detail document. That information lets Medicare calculate what it is owed and assess whether the case qualifies for a reduction. Make sure the figures match the settlement documents and closing statement exactly, including fees and costs, because inconsistent numbers lead to delays."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg></span><div class="htext"><p class="kicker">Medicare</p><h2 class="title">Demand Amount</h2></div></div><div class="bar"></div><div class="bodyc"><div class="callout"><span class="big-ic"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#D2762B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg></span><p class="lead">When a Case is settled and you&#x27;ve requested a Final Subrogation Lien, Medicare will require you to complete the Settlement Detail Document. This allows Medicare to accurately evaluate the Amount owed to them and to assess whether the Case qualifies for a Reduction.</p></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Fixed % Option for Medicare Members" data-speaker-notes="This is Medicare&#x27;s fixed percentage option. If the case settles for five thousand dollars or less, Medicare will agree to accept twenty-five percent of the settlement amount, regardless of how large its lien is. As the slide says, this situation is quite uncommon, but know it exists and raise it with your attorney when a small Medicare case comes across your desk."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg></span><div class="htext"><p class="kicker">Medicare</p><h2 class="title">Fixed % Option for Medicare Members</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">If the Case results in a Settlement of $5,000 or less, Medicare will agree to accept 25% of the Settlement Amount, regardless of the Size of any Lien they may have.</p><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 12l2 2l4 -4" />
+</svg></span><p class="txt">* This Situation is quite uncommon.</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Medicare Lien Workflow – Step by Step" data-speaker-notes="Here is the Medicare lien workflow at a glance. Identify Medicare involvement, report the claim to the BCRC, receive and review the Conditional Payment Letter, dispute unrelated charges, receive the Final Demand Letter, and then pay and close the case with proof of satisfaction. The next six slides take each step in turn. Remember we pay from the final demand, not the conditional payment letter."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg></span><div class="htext"><p class="kicker">Government Health Plans &amp; Lien Management</p><h2 class="title">Medicare Lien Workflow – Step by Step</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">1</span><p class="txt">Identify Medicare Involvement – Age 65+, SSDI, ESRD, ALS</p></div><div class="card"><span class="chip">2</span><p class="txt">Report PI Claim to BCRC (Beneficiary Contact Recovery Center) – provide Accident and Client Info</p></div><div class="card"><span class="chip">3</span><p class="txt">Conditional Payment Letter (CPL) – Review for Unrelated Services</p></div></div></div></div></section>
+<section class="content" data-document-role="page" data-label="Medicare Lien Workflow – Step by Step" data-speaker-notes="Here is the Medicare lien workflow at a glance. Identify Medicare involvement, report the claim to the BCRC, receive and review the Conditional Payment Letter, dispute unrelated charges, receive the Final Demand Letter, and then pay and close the case with proof of satisfaction. The next six slides take each step in turn. Remember we pay from the final demand, not the conditional payment letter."><img class="panel" src="https://closingspecialisttraining.legalsupporthelp.workers.dev/decks/canva/brand/topic-medicare.jpg" alt="Legal Support Help"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#D2762B"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 20l-7.5 -7.428a5 5 0 1 1 7.5 -6.566a5 5 0 1 1 7.96 6.053" />
+  <path d="M16 19h6" />
+  <path d="M19 16v6" />
+</svg></span><div class="htext"><p class="kicker">Government Health Plans &amp; Lien Management</p><h2 class="title">Medicare Lien Workflow – Step by Step</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards flow"><div class="card"><span class="chip">4</span><p class="txt">Review &amp; Dispute Unrelated Charges – submit Records or Physician Letters</p></div><div class="card"><span class="chip">5</span><p class="txt">Final Demand Letter – receive Final Amount owed</p></div><div class="card"><span class="chip">6</span><p class="txt">Payment &amp; Case Closure – Payment, Proof of Satisfaction, upload to Case File</p></div></div></div></div></section>
+</body></html>
