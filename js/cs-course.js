@@ -334,6 +334,7 @@ window.LN_COURSE = {
       title: "Closing & Settlement Demo",
       theme: "Final Net Sheet, Closing Statement & Disbursement",
       icon: "🧾",
+      pickCaseWork: true,   // the Day card's 🧪 Practice Lab pick lists the case work too
       objectives: [
         "Request updated bills and payoffs where the file is out of date, and get every final payoff in writing",
         "Send the Reduction Requests and finalize the Net Sheet with the agreed amounts",
