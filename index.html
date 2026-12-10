@@ -1196,10 +1196,9 @@ function openVideos(day, id){
   const o = document.querySelector("#overlay .overlay-card"); if(o) o.classList.add("vid-ov");
   if(!state.isAdmin && state.trainee && CSVideos.unlocked(mm)){ const dp = state.trainee.dayProgress, q = Object.assign({}, dp[d.day] || {}); q.modules = Object.assign({}, q.modules || {}, { [m.id]: true }); dp[d.day] = q; saveTrainee(); }
 }
-// 🧪 a Day card's Practice Lab link opens that day's activity itself: with one, straight in; with more, a pick of them, each opening its own
+// 🧪 a Day card's Practice Lab link opens a pick of that day's activities (on every day, even with one), each opening its own
 function openLabs(day){
   const d = dayByNum(day); if(!d) return; const ls = labMods(d); if(!ls.length) return;
-  if(ls.length === 1){ closeOverlay(); return goto("lab", ls[0].id); }
   const items = ls.map((x, j) => { const m = Object.assign({ day: d.day }, x), s = labStatus(m), t = JOB(m) ? CSJobs.brief(m).title : labTitle(m);
     return `<li><button type="button" class="la-item lab-pick${s.cls === "st-done" ? " done" : ""}" onclick="closeOverlay();goto('lab','${x.id}')"><span class="la-n">${s.cls === "st-done" ? "✓" : j + 1}</span><span class="la-t"><b>${esc(t)}</b><small>${esc(s.text)}</small></span><span class="lt-go">Open →</span></button></li>`; }).join("");
   overlay(`<div class="mh-day">Day ${d.day} · 🧪 Practice Lab</div><div class="mh-title">Pick an activity</div>`, `<ol class="la-list lab-picks">${items}</ol>`);
