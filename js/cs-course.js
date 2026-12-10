@@ -180,7 +180,7 @@ window.LN_COURSE = {
             ] }
           ] },
         { id: "d2-practice", kind: "practice", sim: "plans", title: "Simulation: Health Insurance Lien", label: "Simulation",
-          note: "Work the health plan's lien on your case: audit it against the date of loss, get the lien amount confirmed in writing, and put it on the Net Sheet." },
+          note: "On your case: contact the health insurance's Member Services, identify the subrogation company, initiate subrogation with the Letter of Subrogation and the signed HIPAA, and get the plan's lien confirmed in writing." },
         { id: "d2-check", kind: "practice", sim: "cs2-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." },
       ]
     },

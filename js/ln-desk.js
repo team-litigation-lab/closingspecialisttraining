@@ -147,9 +147,40 @@ function docSettlement(c, s){
   <table class="meta"><tr><td><b>To:</b> ${E(F.attorney)}, ${E(F.name)}</td><td><b>Date:</b> ${E(s.date)}</td></tr><tr><td><b>Claimant:</b> ${E(clientLF(c))}</td><td><b>Claim No.:</b> ${E(s.claimNo)}</td></tr><tr><td><b>Our insured:</b> ${E(s.insured)}</td><td><b>Date of loss:</b> ${E(c.dol)}</td></tr></table>
   <p>This confirms our agreement to resolve the ${s.type === "UM" ? "uninsured/underinsured motorist" : "bodily injury"} claim for the total sum of <b>${E(money(s.amount))}</b>.${s.note ? ` ${E(s.note)}` : ""} Payment will issue upon receipt of the fully executed Release of All Claims. Please have your client sign and notarize the enclosed release and return it to our office.</p>`);
 }
+/* 🏥 the client's health insurance: its Member Services (the number on the back of the card) and the plan's subrogation
+   company (the lienholder that holds the plan's health subrogation lien). Day 2: ask Member Services who handles subrogation,
+   then open the subrogation file with the Letter of Subrogation and the signed HIPAA. */
+function hiPlan(c){ return c.payees.find((p) => p.lien && /health/i.test(p.type || "")) || null; }
+function hiOf(c){
+  const p = hiPlan(c); if(!p) return null;
+  const insurer = String(p.name).split(/\s+[—–-]\s+/)[0], dom = String(p.email || "").split("@")[1] || "healthplan.example";
+  return { p, insurer, email: "memberservices@" + dom, memberId: "MBR-" + String(c.caseNo || "").replace(/\D/g, "").slice(-8) };
+}
+function docHiCard(c){
+  const h = hiOf(c);
+  return wrap("Health insurance card", `<div class="org">${E(h.insurer)}</div><div class="orgsub">Member ID card (front and back), from the intake</div><h1>Health Insurance Card</h1>
+  <table class="meta"><tr><td><b>Member:</b> ${E(c.client.first)} ${E(c.client.last)}</td><td><b>Member ID:</b> ${E(h.memberId)}</td></tr><tr><td><b>Plan:</b> ${E(h.insurer)}</td><td><b>Date of birth:</b> ${E(c.client.dob || "")}</td></tr></table>
+  <div class="box"><b>Back of the card · Member Services:</b> ${E(h.email)}<br>Questions about benefits, claims or who handles recovery and subrogation for this plan: contact Member Services.</div>`);
+}
+function docLos(c){
+  const h = hiOf(c);
+  return wrap("Letter of Subrogation", `${letterhead()}<h1>Letter of Subrogation</h1>
+  <table class="meta"><tr><td><b>Re:</b> ${E(clientLF(c))}</td><td><b>Date of loss:</b> ${E(c.dol)}</td></tr><tr><td><b>Plan:</b> ${E(h.insurer)}</td><td><b>Member ID:</b> ${E(h.memberId)}</td></tr></table>
+  <p>Please be advised that ${E(F.name)} represents the above member for injuries sustained in the accident of ${E(c.dol)}. To the extent your plan paid accident-related benefits, please open a subrogation file, send us an itemized statement of the payments you claim, and direct all future correspondence on this matter to our office.</p>
+  <p>Enclosed: the member's signed HIPAA authorization and a copy of the health insurance card.</p><p>Sincerely,<br>${E(F.attorney)}<br>${E(F.name)}</p>`);
+}
+function docHipaa(c){
+  return wrap("HIPAA Authorization", `${letterhead()}<h1>HIPAA Authorization (signed)</h1><p>I, <b>${E(c.client.first)} ${E(c.client.last)}</b>, authorize my health plan and medical providers to release my billing, claims and payment information related to the accident of ${E(c.dol)} to ${E(F.name)}, my attorneys.</p>
+  <div class="box">Signed: ${E(c.client.first)} ${E(c.client.last)} · on file with the retainer</div>`);
+}
 // every document in the case file, the ones that came by email included
 function docs(c, w){
   const out = [{ id: "retainer", group: "Intake", title: "Contingency Fee Agreement", html: () => docRetainer(c) }];
+  if(hiOf(c)){
+    out.push({ id: "hicard", group: "Intake", title: `Health Insurance Card · ${hiOf(c).insurer}`, html: () => docHiCard(c) });
+    out.push({ id: "los", group: "Intake", title: "Letter of Subrogation (ready to send)", html: () => docLos(c) });
+    out.push({ id: "hipaa", group: "Intake", title: "HIPAA Authorization (signed)", html: () => docHipaa(c) });
+  }
   c.settlements.forEach((s) => {
     out.push({ id: "settle-" + s.type, group: "Settlement", title: `Settlement Confirmation · ${s.type} · ${s.carrier}`, html: () => docSettlement(c, s) });
     out.push({ id: "release-" + s.type, group: "Settlement", title: `Settlement Release Form · ${s.type}`, release: s.type, html: () => docRelease(c, s, false) });
@@ -397,7 +428,9 @@ function tasks(stage){
 
 /* ---------- the email simulator ---------- */
 function book(c){
+  const h = hiOf(c);
   return [{ who: "trainer", name: F.trainer.name, email: F.trainer.email }, { who: "client", name: `${c.client.first} ${c.client.last} (client)`, email: c.client.email }]
+    .concat(h ? [{ who: "hi", name: `${h.insurer} · Member Services`, email: h.email }] : [])
     .concat(c.payees.map((p) => ({ who: "payee", id: p.id, name: `${p.name} (${p.lien ? "lienholder" : "billing"})`, email: p.email })));
 }
 function attachables(c, w){
@@ -405,6 +438,7 @@ function attachables(c, w){
   if(w.got.exec) c.settlements.forEach((s) => out.push({ kind: "doc", ref: "exec-" + s.type, name: `Fully Executed Release · ${s.type}` }));
   c.payees.filter((p) => w.drafts.rr[p.id] && w.drafts.rr[p.id].file).forEach((p) => out.push({ kind: "rr", ref: p.id, name: w.drafts.rr[p.id].file }));
   if(w.drafts.cs && w.drafts.cs.file) out.push({ kind: "cs", ref: "cs", name: w.drafts.cs.file });
+  if(hiOf(c)) [["los", "Letter of Subrogation"], ["hipaa", "HIPAA Authorization (signed)"], ["hicard", "Health Insurance Card"]].forEach(([ref, name]) => out.push({ kind: "doc", ref, name }));
   out.push({ kind: "doc", ref: "costs", name: "Case Cost Ledger" });
   return out;
 }
@@ -428,6 +462,13 @@ function respond(c, w, out){
     w.got.releaseSent = true; w.got.execOn = todayStr();
     deliver(w, { from: F.trainer.name, fromEmail: F.trainer.email, subject: `Fully Executed Release${c.settlements.length > 1 ? "s" : ""} | ${lf}`, body: `Hi,\n\nAttached is the fully executed release${c.settlements.length > 1 ? "s" : ""} for ${lf} (DOL ${c.dol}): signed by the client, countersigned by the carrier, and notarized. The settlement funds will issue against ${c.settlements.length > 1 ? "them" : "it"}.\n\nYou can now draft the initial Net Sheet.` + sig("Training Desk"),
       att: c.settlements.map((s) => ({ kind: "doc", ref: "exec-" + s.type, name: `${c.client.first} ${c.client.last} – Fully Executed Release ${s.type}` })), onArrive: "exec" }, 2200);
+    return;
+  }
+  if(to.who === "hi"){
+    const h = hiOf(c), ms = { from: `${h.insurer} · Member Services`, fromEmail: h.email }, dolOk = all.includes(c.dol) || all.includes(c.dol.replace(/\/20(\d\d)$/, "/$1"));
+    if(!hasClient || !(dolOk || all.includes(low(h.memberId)))){ deliver(w, Object.assign({ subject: re, body: `Hello,\n\nWe couldn't locate the member. Please include the member's full name and the date of loss (or the member ID on the card) so we can help.` + sig("Member Services", h.insurer) }, ms)); return; }
+    w.got.hiAsked = true;
+    deliver(w, Object.assign({ subject: re, body: `Hello,\n\nThank you for contacting ${h.insurer}. Recovery and subrogation for this plan are handled by:\n\n${h.p.name}\n${h.p.address || ""}\n${h.p.email}\n\nPlease send them your Letter of Subrogation with the member's signed HIPAA authorization and a copy of the card. We can't discuss claims details by phone without the HIPAA.` + sig("Member Services", h.insurer) }, ms));
     return;
   }
   if(to.who === "client"){
@@ -474,6 +515,16 @@ function respond(c, w, out){
       ? (approved === 0 ? `Good day,\n\nThank you for your request. We agree to waive the outstanding balance of ${money(cur.balance)} on ${lf}'s account: $0.00 is due. Our signed acceptance is attached.` : `Good day,\n\nThank you for your request. We accept ${money(approved)} as payment in full for ${lf}'s account (balance ${money(cur.balance)}). Our signed acceptance is attached.`) + sig(p.lien ? "Recovery Department" : "Billing Department", p.name)
       : `Good day,\n\nThank you for your request. We are unable to accept ${money(ask)}. The lowest we can accept is ${money(floor)} as payment in full for ${lf}'s account (balance ${money(cur.balance)}). Our written offer is attached; please use this figure.` + sig(p.lien ? "Recovery Department" : "Billing Department", p.name),
       att: [{ kind: "reply", ref: "approval-" + p.id, name: `${ask >= floor ? "Reduction Approval" : "Counter-Offer"} · ${p.name}`, html: letter }] }, from), 2600);
+    return;
+  }
+  // 🏥 the plan's subrogation company: the Letter of Subrogation and the signed HIPAA open the subrogation file
+  const att = (out.att || []).map((a) => a.ref), hp = hiPlan(c);
+  if(hp && p.id === hp.id && (att.includes("los") || att.includes("hipaa"))){
+    if(!att.includes("los") || !att.includes("hipaa")){ deliver(w, Object.assign({ subject: re, body: `Good day,\n\nTo open a subrogation file we need both the Letter of Subrogation and the member's signed HIPAA authorization. Please send the ${att.includes("los") ? "HIPAA authorization" : "Letter of Subrogation"} as well.` + sig("Recovery Department", p.name) }, from)); return; }
+    w.got.subroOpened = w.got.subroOpened || {}; w.got.subroOpened[p.id] = true;
+    w.got.verified = w.got.verified || {}; w.got.verified[p.id] = true;
+    deliver(w, Object.assign({ subject: re, body: `Good day,\n\nWe received your Letter of Subrogation and the signed HIPAA for ${lf} (DOL ${c.dol}) and have opened a subrogation file. Our lien notice and itemization are attached: the plan's current lien is ${money(figures(p, true).balance)}. Please keep us updated on the case and request the final lien when it settles.` + sig("Recovery Department", p.name),
+      att: [{ kind: "doc", ref: "bill-" + p.id, name: `Lien Notice · ${p.name}` }] }, from));
     return;
   }
   // a request for an updated bill or payoff

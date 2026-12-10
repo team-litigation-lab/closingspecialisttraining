@@ -130,7 +130,7 @@ const nextStep = async (pg) => {
       await p.evaluate(() => { const k = kcOf(dayByNum(state.dayNum)); state.progress.practice = state.progress.practice || {}; state.progress.practice[k.id] = { best: 90, last: 90, runs: 1, at: new Date().toISOString() }; });
       await p.evaluate((t) => stepTo(t - 1), total); await p.waitForSelector('.stage-module');
       assert.match(await p.textContent('.next-btn'), /END of Module/, `day ${day}: END of Module once the Knowledge Check is done`);
-      const hasLab = day === 4 || day === 5;
+      const hasLab = day === 1 || day === 4 || day === 5;   // the days with a case-work step in the Lien Desk
       assert.equal(await p.locator('.trainer-notes').count(), 0, 'a trainee never sees trainer notes');
       await nextStep(p);   // END of Module → the dashboard
       await p.waitForSelector('.day-card');
@@ -145,8 +145,8 @@ const nextStep = async (pg) => {
     await p.waitForTimeout(600);   // the save is debounced
     await p.reload();
     await p.waitForSelector('.day-card');
-    assert.equal(await p.locator('.day-card.mc-done').count(), 3, `${tag}: Days 1, 2 and 3 saved as complete (Days 4 and 5 wait for the case)`);
-    assert.match(await p.getAttribute('.completion-ribbon', 'aria-label'), /^60% /, 'the ribbon shows three days of five');
+    assert.equal(await p.locator('.day-card.mc-done').count(), 2, `${tag}: Days 2 and 3 saved as complete (Days 1, 4 and 5 wait for the case)`);
+    assert.match(await p.getAttribute('.completion-ribbon', 'aria-label'), /^40% /, 'the ribbon shows two days of five (Day 1 now waits for its case work)');
     await p.context().close();
   }
 
