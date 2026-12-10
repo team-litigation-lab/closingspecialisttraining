@@ -139,14 +139,13 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   // 🧰 the Practice Lab's hands-on jobs are graded from this same work, automatically, and kept on the trainee's record
   const jobs = await p.evaluate(() => COURSE.days.flatMap((d) => d.modules).filter((m) => CSJobs.has(m)).map((m) => ({ id: m.id, sim: m.sim, score: CSJobs.score(m), rec: (state.progress.practice[m.id] || {}).best })));
   for (const j of jobs) {
-    assert.ok(j.rec >= j.score, `${j.id}: the job's score is on the trainee's record`);
+    assert.ok((j.rec || 0) >= j.score, `${j.id}: the job's score is on the trainee's record (${j.rec} / ${j.score})`);
     // the release round-trip, the reduction requests, the negotiation and the closing are all done here: 100 each.
     // The LV job counts a confirmed balance from every provider and lienholder: this run asked only the two out of date
     // (2 of 6: 13), updated both (40) and three replies asked for a fix (routing 8/20): 61. The first-numbers job counts
     // every document on file read; this run opened only some of them.
-    // The health insurance lien job: this run confirmed only the funding company's payoff, not the health plan's (0 of 40),
-    // and the sheet ties out: 60.
-    const want = { lv: 61, plans: 60 }[j.sim];
+    // The health insurance lien job: this run never writes to Member Services or the subrogation company: 0.
+    const want = { lv: 61, plans: 0 }[j.sim];
     if (want != null) assert.equal(j.score, want, `${j.id} (${j.sim}): ${j.score}`);
     else if (j.sim === 'lv1-sim') assert.ok(j.score >= 60 && j.score < 100, `${j.id} (${j.sim}): ${j.score}`);
     else assert.equal(j.score, 100, `${j.id} (${j.sim}): ${j.score}`);

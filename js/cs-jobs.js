@@ -19,6 +19,8 @@
   const lienP = (x) => x.c.payees.filter((p) => p.lien);
   const provP = (x) => x.c.payees.filter((p) => !p.lien);
   const healthP = (x) => lienP(x).filter((p) => /health/i.test(p.type || ""));
+  // the health plan's lien notice, and the bill of every provider it paid
+  const healthDocs = (x) => (x.docs.some((d) => d.id === "hicard") ? ["hicard"] : []).concat(provP(x).filter((p) => p.health).map((p) => "bill-" + p.id));
 
   // Each step: what to do, where (the desk tab), its weight, and got(x) → 0..1 from the trainee's own work.
   const JOBS = {
@@ -42,12 +44,14 @@
         { go: "mail", w: 20, t: "Every email routes the first time (subject line, client's full name and DOL, attachments)", got: (x) => { const n = out(x).length, r = (x.w.mail || []).filter((m) => m.dir === "in" && x.refusal.test(m.body || "")).length; return n ? Math.max(0, 1 - r / 5) : 0; } }
       ] },
     "plans": { title: "Work the Health Insurance Lien", when: "Day 2",
-      ask: (c) => `${name(c)}'s health plan paid for some of the care and has a lien on the settlement. Work the lien and show me where we stand.`,
-      todo: ["In the 📁 Case File, open the health plan's lien notice and the bills it paid.", "Check each claim on the lien against the date of loss: only accident-related care belongs on it.", "In ✉️ Email, write to the plan's subrogation or recovery department for its current lien amount: the client's full name, the date of loss and the member or claim number.", "Read the reply and note the lien figure.", "Open the 📊 Net Sheet: enter the settlement, the attorney's fee, the costs, the health plan's lien and every other balance on the file.", "Press ✓ Check initial sheet and fix anything it flags until the sheet ties out."],
-      output: "The health plan's lien confirmed in writing, and an initial Net Sheet that ties out.",
+      ask: (c) => `${name(c)}'s health insurance paid for some of the care. Find out who handles its subrogation, open the subrogation file, and confirm what the plan claims.`,
+      todo: ["In the 📁 Case File, open the Health Insurance Card and the bills the plan paid (the bills that show a health insurance payment).", "In ✉️ Email, write to the plan's Member Services (on the back of the card): the client's full name and the date of loss, and ask who handles recovery and subrogation for the plan. Never give out the defendant's insurance or claim number.", "Read the reply: it names the subrogation company and where to send your letter.", "Initiate subrogation: email the subrogation company the Letter of Subrogation with the signed HIPAA authorization (and the card), with the client's full name and DOL.", "Read their reply: the subrogation file is open and the lien notice is attached. Check each claim on it against the date of loss: only accident-related care belongs on the lien."],
+      output: "The subrogation company identified, the subrogation file opened with the Letter of Subrogation and HIPAA, and the plan's lien amount confirmed in writing.",
       steps: [
-        { go: "mail", w: 40, t: "The health plan confirms its lien amount (your request routed and answered)", got: (x) => share(healthP(x).length ? healthP(x) : lienP(x), (p) => verified(x, p)) },
-        { go: "sheet", w: 60, t: "The health plan's lien and every balance on the Net Sheet, and it ties out", got: (x) => ck(x, "initial") }
+        { go: "file", w: 10, t: "Open the Health Insurance Card and every bill the plan paid in the Case File", got: (x) => share(healthDocs(x), (id) => x.w.viewed[id]) },
+        { go: "mail", w: 25, t: "Contact the health insurance's Member Services and identify the subrogation company", got: (x) => x.w.got.hiAsked ? 1 : 0 },
+        { go: "mail", w: 35, t: "Initiate subrogation: the Letter of Subrogation and the signed HIPAA sent to the subrogation company", got: (x) => share(healthP(x), (p) => (x.w.got.subroOpened || {})[p.id]) },
+        { go: "mail", w: 30, t: "The subrogation company confirms the plan's lien amount (your request routed and answered)", got: (x) => share(healthP(x).length ? healthP(x) : lienP(x), (p) => verified(x, p)) }
       ] },
     "hs5-sim": { title: "Draft and Send the Reduction Requests", when: "Day 4",
       ask: (c) => `Let's bring ${name(c)}'s bills down. Ask for a reduction wherever we can.`,
@@ -148,7 +152,7 @@
   function tips(id){
     const m = (course().days || []).flatMap((d) => d.modules).find((x) => x.id === id), r = result(m); if(!r) return;
     window.overlay(`<div class="mh-day">💡 Tips</div><div class="mh-title">${E(r.j.title)}</div>`,
-      `<div class="jb-tips"><p>Graded automatically from your own work when you press <b>📤 Submit</b>: your emails, drafts and Net Sheet. Passing is <b>80</b>, and you can submit again as often as you like.</p>
+      `<div class="jb-tips"><p>Graded automatically from your own work when you press <b>📤 Submit</b>: your ${[...new Set(r.j.steps.map((s) => ({ file: "Case File", mail: "emails", drafts: "drafts", sheet: "Net Sheet" })[s.go]))].join(", ").replace(/, ([^,]*)$/, " and $1")}. Passing is <b>80</b>, and you can submit again as often as you like.</p>
       <h4>What gets checked</h4><ol>${r.steps.filter((s) => !s.na).map((s) => `<li><span>${E(s.t)}</span><b class="mono">${s.w} pts</b></li>`).join("")}</ol>
       <p class="jb-tips-n">Your work here is your own case: it shows in the Lien Desk too.</p></div>`);
   }

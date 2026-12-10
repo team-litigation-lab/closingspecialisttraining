@@ -44,13 +44,14 @@ window.LN_COURSE = {
   role: "Settlement and Liens Specialist",
   // The Lien Desk's two rounds of case work count on these days: the release, initial Net Sheet and Reduction Requests
   // on Day 4 (Lien Negotiation), the updated bills, final Net Sheet and Closing Statement on Day 5 (Closing).
-  deskDays: { day2: 4, day3: 5 },
+  deskDays: { day1: 1, day2: 4, day3: 5 },
   days: [
     {
       day: 1,
       title: "Liens & Lien Balance Verification",
       theme: "Liens, Lien Holders & the LV Request",
       icon: "🔎",
+      pickCaseWork: true,   // the Day card's 🧪 Practice Lab pick lists the case work too
       objectives: [
         "Explain what a lien is and why it is paid from the settlement before the client",
         "Name every possible lien holder and what each wants reimbursed",
@@ -118,6 +119,8 @@ window.LN_COURSE = {
           ] },
         { id: "d1-practice", kind: "practice", sim: "lv", title: "Simulation: LV Request Drill", label: "Simulation",
           note: "Practice the LV request before your recorded demo: the file name, the subject line and the Notes and Tasks entries, checked as you go." },
+        { id: "d1-lab", kind: "lab", stage: "day1", title: "Your Case: Verify Every Balance", label: "Case Activity",
+          note: "Your assigned case, in the Lien Desk: read every bill, ledger, PIP log and lien letter on file, email each provider and lienholder for a current balance or payoff, and get the updated bill wherever the file is out of date. No Net Sheet yet: that starts on Day 4." },
         { id: "d1-lv-demo", kind: "video", title: "Recorded Demo: Sending a Lien Balance Verification Request", label: "LV Recorded Demo",
           note: "Watch this while you wait for your turn to perform your own LV demo.",
           link: "https://drive.google.com/file/d/1Q55zhsC-Oi2A1kQSo-CoBr3C7DsFmFmv/view" },
@@ -177,7 +180,7 @@ window.LN_COURSE = {
             ] }
           ] },
         { id: "d2-practice", kind: "practice", sim: "plans", title: "Simulation: Health Insurance Lien", label: "Simulation",
-          note: "Work the health plan's lien on your case: audit it against the date of loss, get the lien amount confirmed in writing, and put it on the Net Sheet." },
+          note: "On your case: contact the health insurance's Member Services, identify the subrogation company, initiate subrogation with the Letter of Subrogation and the signed HIPAA, and get the plan's lien confirmed in writing." },
         { id: "d2-check", kind: "practice", sim: "cs2-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." },
       ]
     },

@@ -56,7 +56,6 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
       const g2 = LNDesk.grade('day2').items, g3 = LNDesk.grade('day3').items;
       const item = (g, re) => { const i = g.find((t) => re.test(t.label)); return Math.round((i.got / i.max) * 1000) / 1000; };
       out.align = {
-        initial: [at('plans', 1), item(g2, /initial Net Sheet/)],   // (Day 1's job has no Net Sheet)
         final: [at('negotiation', 1), at('disbursement', 0), item(g3, /final Net Sheet/)],
       };
       // the release round-trip, the reduction answers, the client
@@ -85,7 +84,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     if (r.settleAfterRelease != null) assert.equal(r.settleAfterRelease, 20, `${id}: the release round-trip starts at 20 with the release opened`);
     // a bounced request earns nothing for that provider, and costs the routing step
     if (r.lvAfterBounce) { assert.equal(r.lvAfterBounce[0], 0, `${id}: a bounced request is not a verified balance`); assert.ok(r.lvAfterBounce[2] < 1, `${id}: a bounce costs the routing step`); assert.equal(r.lvAfterVerified[0], 1, `${id}: every balance verified`); assert.equal(r.lvAfterCorrected[1], 1, `${id}: every out-of-date bill updated`); }
-    if (r.plansAfterVerified) assert.equal(r.plansAfterVerified[0], 1, `${id}: every lien payoff confirmed`);
+    if (r.plansAfterVerified) assert.equal(r.plansAfterVerified[3], 1, `${id}: the health plan's lien confirmed`);
     if (r.lv1AfterMail) assert.deepEqual(r.lv1AfterMail, [1, 1, 1], `${id}: mail that arrives later doesn't lower the documents step; every lien holder reached`);
     // each job step reads the same share as the Lien Desk's own grade line
     for (const [k, v0] of Object.entries(r.align)) { const v = v0.filter((n) => n != null); if (v.length < 2) continue; assert.ok(Math.max(...v) - Math.min(...v) < 0.01, `${id}: ${k} agrees with the Lien Desk's grader (${v.join(' / ')})`); }   // (the desk rounds points to 0.1)
