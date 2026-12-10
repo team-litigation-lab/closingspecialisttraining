@@ -138,7 +138,7 @@ const nextStep = async (pg) => {
     // The Slide Map jumps to a step.
     await p.click('#day-4 .module-start-btn'); await p.waitForSelector('.obj-list li');
     await p.click('.stage-bar .btn-primary'); await p.waitForSelector('.stage');
-    await p.click('text=Slide Map'); await p.click('#overlay .map-list li:nth-child(3) button');
+    await p.click('text=Slide Map'); await p.click('#overlay .map-list li:has-text("Know Your Tools") button');
     await p.waitForSelector('.stage-module'); assert.match(await p.textContent('.stage-title'), /Know Your Tools/, 'the Slide Map jumps to a module');
     await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card');
     await p.waitForTimeout(600);   // the save is debounced

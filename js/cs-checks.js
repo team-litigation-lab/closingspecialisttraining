@@ -263,17 +263,68 @@ Object.assign(window.CS_PRACTICE, {
 
   "cs3-check": {
     title: "Day 4 Knowledge Check",
-    intro: "Check what you learned today about lien negotiation, squaring bills and requesting reductions.",
+    intro: "Check what you learned today about settlement negotiation, the release, squaring bills and requesting reductions.",
     scenarios: [
       {
-        title: "Knowledge questions",
-        brief: ["Answer each question from today's lesson slides and Know Your Tools."],
+        title: "Settlement Negotiation",
+        brief: ["Answer each question from the Settlement Negotiation slides and the Digital Handouts."],
         steps: [
-          { t: "choice", q: "When does lien negotiation begin, and when must it be finished?", options: [
-            { a: "Right after the settlement negotiations are finalized, and before the client's funds are disbursed", ok: true, fb: "Right. The goal is to reduce the liens legally and ethically, maximizing the client's net recovery, before any money goes out." },
-            { a: "At intake, and before the demand is sent", fb: "At intake you identify the payors. Lien negotiation starts once the settlement is finalized." },
-            { a: "After the client's net is disbursed", fb: "It must be completed before the client's funds are disbursed." }
+          { t: "choice", q: "What does a statutory lien mean legally?", options: [
+            { a: "The law sets the amount, caps, notice and priority, and some payors can hold the firm liable if it disburses too early", ok: true, fb: "Right. Medicare, Medicaid, child support and workers' comp are statutory: the law decides." },
+            { a: "It can be ignored until the client agrees to pay it", fb: "A statutory lien is set by law, and some payors can hold the firm liable for disbursing too early." },
+            { a: "Its terms are whatever the plan document says", fb: "That's a contractual lien. A statutory lien's terms come from the law." }
           ] },
+          { t: "choice", q: "John Doe's chiropractor treated him under a Letter of Protection. What does that LOP mean for the firm?", options: [
+            { a: "Nothing: the client deals with the chiropractor directly", fb: "An LOP is a promise to pay from the settlement, and the firm must protect known third-party claims." },
+            { a: "The chiropractor is paid only if there's money left after the client's net", fb: "Liens are paid from the settlement before the client receives the rest." },
+            { a: "It's a promise to pay from the settlement, and the firm must protect known third-party claims", ok: true, fb: "Right. It's a medical provider lien, created by the LOP (or a state provider-lien statute)." }
+          ] },
+          { t: "choice", q: "A child support lien is served on the insurer just before disbursement. What do you do?", options: [
+            { a: "Disburse anyway: it arrived too late", fb: "Past-due child support is a statutory lien that can attach to the settlement. Hold the amount in trust." },
+            { a: "Hold the amount in trust and get the child support agency's written payoff", ok: true, fb: "Right. It can be served through automated claim matching, sometimes just before disbursement." },
+            { a: "Ask the client whether they want to pay it", fb: "It isn't optional. Hold the amount and get the agency's written payoff." }
+          ] },
+          { t: "choice", q: "Compared with a simple case, what does a case with third-party liens, child support and extensive treatment add to the documents?", options: [
+            { a: "Nothing: every case needs the same documents", fb: "A complex case adds lien notices, itemizations and final demands, the agency's payoff, complete records and a lien log." },
+            { a: "Only a second copy of the release", fb: "It adds each lienholder's notices, itemizations and final demands, the child support payoff, complete bills and records, and a lien log." },
+            { a: "Each lienholder's notices, itemizations and final demands, the child support agency's written payoff, complete bills and records with unrelated charges flagged, and a lien log", ok: true, fb: "Right. A simple case needs the signed release, itemized bills squared with the PIP log and EOBs, written payoffs, the Net Sheet and the signed Closing Statement." }
+          ] },
+          { t: "choice", q: "What does the carrier usually need before it issues the settlement check?", options: [
+            { a: "The Closing Statement signed by the client", fb: "The Closing Statement is for the client. The carrier needs the signed release and the firm's W-9." },
+            { a: "The signed release and the firm's W-9", ok: true, fb: "Right. Send the signed release and W-9 to the carrier so the check can issue." },
+            { a: "Every provider's final payoff letter", fb: "Payoffs are for the disbursement. The carrier needs the signed release and the W-9." }
+          ] },
+          { t: "choice", q: "Should the client see the Net Sheet before the lien negotiations are final?", options: [
+            { a: "Never: only after every reduction is agreed", fb: "An estimate, clearly labeled, can be shared before, so the client and attorney can weigh the offer." },
+            { a: "Yes, as the final figures", fb: "Before negotiations end, it's only an estimate. The final Net Sheet comes once every reduction is agreed in writing." },
+            { a: "As a clearly labeled estimate before; the final Net Sheet only once every reduction is agreed in writing", ok: true, fb: "Right. The final figures are the ones that go on the Closing Statement." }
+          ] },
+          { t: "choice", q: "John Doe is hesitating over the offer. Which of these crosses the ethical line?", options: [
+            { a: "Explaining the numbers, the risks and the attorney's recommendation", fb: "That's fine. Pressure, threats, rushing the client to sign or holding funds cross the line." },
+            { a: "Holding his funds until he agrees to sign", ok: true, fb: "Right. Never hold funds to force a decision: under ABA Model Rule 1.2(a), whether to settle is the client's decision." },
+            { a: "Telling him the attorney will discuss the offer with him", fb: "That's within your role. The line is pressure, threats, rushing or holding funds to force a decision." }
+          ] },
+          { t: "choice", q: "After John Doe signs the settlement release, can he bring another claim for this accident?", options: [
+            { a: "Yes, within 30 days of signing", fb: "A signed release is final. He waives further claims for this accident." },
+            { a: "No: the release is final and binding once signed", ok: true, fb: "Right. That's why the terms are reviewed with the client before he signs." },
+            { a: "Only if his injuries get worse", fb: "The release covers future claims too, even if his injuries get worse." }
+          ] },
+          { t: "choice", q: "What does John Doe usually give up when he signs the release?", options: [
+            { a: "Only his right to a jury trial; he can still claim for new symptoms", fb: "He gives up future claims too, even if his injuries get worse." },
+            { a: "His right to the settlement payment", fb: "He gets the payment. In exchange, he gives up his claims against the released parties." },
+            { a: "The right to sue the released parties for this accident, and future claims even if his injuries worsen; usually he also promises to pay the liens and hold them harmless", ok: true, fb: "Right. Releases often add statements about Medicare status and payments, too." }
+          ] },
+          { t: "choice", q: "Reviewing the defense's release, which of these is a point to check and flag for the attorney?", options: [
+            { a: "Whether it's general or limited, and whether it also releases UM/UIM or other parties", ok: true, fb: "Right. Also check who indemnifies (\"all liens known and unknown\"?), the Medicare representations, confidentiality, dismissal timing and separate checks to lienholders." },
+            { a: "The font and page layout", fb: "Review the terms: general or limited, UM/UIM, indemnity, Medicare, confidentiality, dismissal timing, separate checks." },
+            { a: "Nothing: the defense drafts it, so it's standard", fb: "A release gives up the client's rights. Its terms are reviewed, and anything unusual is flagged." }
+          ] }
+        ]
+      },
+      {
+        title: "Reductions",
+        brief: ["Answer each question from the Reductions slides and Know Your Tools."],
+        steps: [
           { t: "choice", q: "How do you square a provider's bill with the PIP log?", options: [
             { a: "Charges + PIP payments = balance owed", fb: "PIP payments come off the charges, not on top of them." },
             { a: "Charges – PIP – other payments – adjustments = balance owed", ok: true, fb: "Right. Every bill is squared this way before it goes on the Net Sheet." },
@@ -284,20 +335,10 @@ Object.assign(window.CS_PRACTICE, {
             { a: "$3,000.00", fb: "That's the charges. Take off PIP, other payments and adjustments." },
             { a: "$900.00", ok: true, fb: "Right. $3,000.00 – $1,800.00 – $200.00 – $100.00 = $900.00." }
           ] },
-          { t: "choice", q: "The provider's own ledger doesn't show a PIP payment that the PIP log does. Which do you trust?", options: [
-            { a: "Square the bill with the PIP log: the provider's ledger can lag behind it", ok: true, fb: "Right. The PIP log shows what the carrier paid each provider, and when. Check every date: a bill can be out of date." },
-            { a: "The provider's ledger: it's the provider's bill", fb: "The provider's ledger can lag behind the PIP log. Square the bill with the PIP log." },
-            { a: "Neither: leave the bill off the Net Sheet", fb: "Every bill goes on the Net Sheet, squared with the PIP log." }
-          ] },
           { t: "choice", q: "What goes on the initial Net Sheet?", options: [
             { a: "Only the medical bills", fb: "The Net Sheet runs from the settlement down to the net: settlement, fees, expenses, medical bills and liens." },
             { a: "The settlement and the client's net only", fb: "It shows every line between them: fees, expenses, medical bills and liens." },
             { a: "The settlement, the fee, the expenses, the medical bills and the liens, down to the total net settlement", ok: true, fb: "Right. Draft it up to the point where you send the Reduction Requests, then ✓ Check initial sheet." }
-          ] },
-          { t: "choice", q: "As the case nears settlement, what do you pull together to help the attorney prepare for negotiation?", options: [
-            { a: "Only the settlement release", fb: "Negotiation prep needs the records and the figures: medical records, billing summaries, any hardship letter and a preliminary disbursement sheet." },
-            { a: "Medical records, billing summaries, any hardship letter from the client, and a preliminary disbursement sheet", ok: true, fb: "Right. That's step 4 of 8, Prepare for Negotiation: show how much remains for the client after deductions." },
-            { a: "The demand letter and the police report", fb: "Those build the claim. For lien negotiation, gather the records, billing summaries, hardship letter and preliminary disbursement sheet." }
           ] },
           { t: "choice", q: "How do you work out your maximum offer on a provider's bill?", options: [
             { a: "Compare the final bill to the standard pricing for that treatment, which can vary by state", ok: true, fb: "Right. Identify the final bill or lien and compare it to standard pricing: that sets your maximum offer." },
@@ -314,25 +355,10 @@ Object.assign(window.CS_PRACTICE, {
             { a: "Yes: it's still wise to negotiate them lower and settle them from the total settlement", ok: true, fb: "Right. The goal is a higher net for the client, and no debt collector calls after the case closes." },
             { a: "Only if the bills are higher than the settlement", fb: "Negotiate them whatever their size: every reduction increases the client's net." }
           ] },
-          { t: "choice", q: "Every payment has been made. What does close-out (step 8 of 8) require?", options: [
-            { a: "Shred the payoff letters: the case is over", fb: "Keep them. A final copy of the disbursement sheet, payoff letters and receipts is saved for audit or future reference." },
-            { a: "Nothing: paying the liens closes the case", fb: "Close-out means confirming every lien is resolved and the documentation is complete." },
-            { a: "Confirm every lien is resolved, and save the final disbursement sheet, payoff letters and receipts in the case file", ok: true, fb: "Right. The file is kept complete for audit or future reference." }
-          ] },
-          { t: "choice", q: "What is a settlement, and why do parties often settle before trial?", options: [
-            { a: "A court order setting damages, issued after a jury verdict", fb: "That's a judgment. A settlement is a voluntary agreement that ends the dispute without a trial." },
-            { a: "A voluntary agreement that ends the dispute and dismisses any litigation; it's faster, avoids ongoing legal fees, and a jury's verdict isn't guaranteed", ok: true, fb: "Right. The settlement fixes the gross amount that every fee, cost, bill and lien is paid from." },
-            { a: "An offer the defendant can withdraw after it's signed", fb: "A settlement is an agreement that ends the dispute. Once the release is signed it's final." }
-          ] },
           { t: "choice", q: "A provider agrees on the phone to reduce John Doe's bill. When can you pay the reduced amount?", options: [
             { a: "Right away: a phone agreement is binding", fb: "No payment is made until the provider issues written confirmation of the new, reduced amount." },
             { a: "Once the client approves the figure", fb: "The trigger is the provider's written confirmation, reviewed for accuracy and saved to the case file." },
             { a: "Only after the provider issues written confirmation of the new amount, and you've reviewed it and saved it to the case file", ok: true, fb: "Right. No written payoff, no reduction." }
-          ] },
-          { t: "choice", q: "What does the subrogation and lien log track?", options: [
-            { a: "How much each third party has paid, what payments are still pending, and whether any portion is disputed", ok: true, fb: "Right. It keeps the case organized, so the settlement breakdown later reflects every required repayment." },
-            { a: "The client's appointments and treatment notes", fb: "The log tracks money: what each third party paid, what's pending and what's disputed." },
-            { a: "Only the liens that have been reduced", fb: "It tracks every third party's payments, pending payments and disputes, reduced or not." }
           ] },
           { t: "choice", q: "How is a reduction request preferably sent?", options: [
             { a: "By text message to the billing manager", fb: "Send it by email or snail mail, so there's a written record." },
@@ -344,44 +370,26 @@ Object.assign(window.CS_PRACTICE, {
             { a: "Contact each provider and negotiate reductions so John Doe still receives something from the settlement", ok: true, fb: "Right. It's your job to ask providers for reductions, so he isn't left with nothing, or with debt collectors calling later." },
             { a: "Pay the bills in the order they arrived until the money runs out", fb: "That leaves unpaid bills and no net. Negotiate reductions first." }
           ] },
-          { t: "choice", q: "What is true of Letter of Protection (LOP) prices?", options: [
-            { a: "They are not regulated, vary widely by provider and region, and insurers often challenge LOP bills in court as inflated", ok: true, fb: "Right. Some states, like Texas and Florida, have seen litigation over excessive LOP charges." },
-            { a: "They are capped by federal law at the Medicare rate", fb: "LOP prices are not regulated. They vary widely by provider and region." },
-            { a: "They always match the provider's cash price", fb: "LOP prices are usually much higher than cash prices: the deck's table shows LOP rates two to four times the cash rate." }
-          ] },
           { t: "choice", q: "A Miami provider bills $2,200.00 for John Doe's cervical MRI under an LOP. The deck's price table shows $550.00 cash for the same scan. How does that help you?", options: [
             { a: "It doesn't: LOP and cash prices can't be compared", fb: "Comparing the final bill to standard pricing is exactly how you set your maximum offer." },
             { a: "It proves the bill is fraudulent", fb: "LOP prices are higher for known reasons (payment risk, expected reductions). The comparison supports a reduction, not a fraud claim." },
             { a: "It's the standard pricing you compare the bill against to set your maximum offer for the reduction", ok: true, fb: "Right. The LOP rate includes a margin for expected reductions, so asking for a reduction is reasonable." }
-          ] },
-          { t: "choice", q: "The deck's sample request asks a provider to reduce a $7,000.00 bill to $3,000.00 on a $10,000.00 settlement. What reason does it give?", options: [
-            { a: "The provider overcharged for the care", fb: "The letter thanks the provider for the care. Its reason is a fair, proportional share of a limited settlement." },
-            { a: "A fair and proportional distribution of the limited settlement proceeds, so all liens can be reasonably satisfied", ok: true, fb: "Right. Reduction requests often argue fairness, proportionality to the settlement, or the client's financial need." },
-            { a: "The client refuses to pay the full bill", fb: "The argument is proportionality: a limited settlement has to cover every lien and obligation." }
-          ] },
-          { t: "choice", q: "When should the third-party payors on John Doe's file be identified?", options: [
-            { a: "As soon as the file is opened: PIP, health insurance, Medicaid, Medicare and any providers treating on a lien", ok: true, fb: "Right. A thorough intake and a review of the medical bills and insurance information reveal every payor." },
-            { a: "Once the case settles", fb: "That's too late to plan. Payors are identified as soon as the personal injury file is opened." },
-            { a: "Only when a payor sends a lien letter", fb: "Don't wait for letters. Identify every payor at intake: PIP, health insurance, Medicaid, Medicare and lien providers." }
-          ] },
-          { t: "choice", q: "You contact a payor to confirm whether it's asserting a subrogation right or lien. What do you ask for?", options: [
-            { a: "A verbal yes or no is enough", fb: "Get it in writing, with an itemized ledger or payment summary." },
-            { a: "Its settlement offer", fb: "A payor doesn't make settlement offers. Ask for written confirmation and an itemized ledger or payment summary." },
-            { a: "Confirmation in writing, with an itemized ledger or a payment summary of the exact amounts paid for the client", ok: true, fb: "Right. Save it in the case file and update it regularly." }
           ] }
         ]
       },
       {
         title: "Process questions",
-        brief: ["Put the day's workflow in order, and pick the next step."],
+        brief: ["Choose what you would do next on the job."],
         steps: [
-          { t: "order", proc: true, q: "Put these steps of lien work in order, from the subrogation log to close-out.", items: [
-            "Track payments in the subrogation and lien log",
-            "Prepare for negotiation with records, billing summaries and a preliminary disbursement sheet",
-            "Draft and send the reduction request the attorney approves",
-            "Get written confirmation of the reduced amount",
-            "Update the Final Net Sheet and pay after attorney review",
-            "Close out: save the final disbursement sheet, payoff letters and receipts"
+          { t: "choice", proc: true, q: "The attorney confirms in writing that John Doe accepted the offer. The defense's release arrives. What do you do next?", options: [
+            { a: "Send it to John Doe to sign and return", fb: "Review it first: flag unusual terms for the attorney, and make sure it's explained to him before he signs." },
+            { a: "Review it, flag any unusual terms for the attorney, and make sure it's reviewed with John Doe before he signs", ok: true, fb: "Right. Acceptance is confirmed in writing, then the release is reviewed with the client and signed." },
+            { a: "Send it to the carrier with the W-9", fb: "The carrier needs the signed release. It's reviewed with the client and signed first." }
+          ] },
+          { t: "choice", proc: true, q: "The release says the law firm will indemnify the defendant for any of John Doe's liens. What do you do?", options: [
+            { a: "Strike the clause and send the release back", fb: "Never edit the release yourself. Flag it for the attorney." },
+            { a: "Have John Doe sign: it binds the firm, not him", fb: "A clause making the lawyer or firm indemnify is a red flag. Flag it for the attorney before anything is signed." },
+            { a: "Flag it to the attorney as a red flag before anything is signed", ok: true, fb: "Right. A clause making the lawyer or firm indemnify is a red flag. Ethics opinions treat it as prohibited." }
           ] },
           { t: "order", proc: true, q: "Put your Day 4 case activity in order.", items: [
             "Download the Settlement Release(s)",
@@ -396,11 +404,6 @@ Object.assign(window.CS_PRACTICE, {
             { a: "Ask the provider what reduction it usually gives", fb: "Work out your own maximum offer first, from standard pricing." },
             { a: "Pay the bill so the provider is willing to talk", fb: "Nothing is paid before the reduction is agreed in writing." }
           ] },
-          { t: "choice", proc: true, q: "You sent a reduction request to a provider a week ago and haven't heard back. What do you do?", options: [
-            { a: "Treat silence as a yes and use the reduced figure", fb: "No written confirmation, no reduction. Follow up." },
-            { a: "Use the full bill on the Net Sheet and stop asking", fb: "Keep working the reduction: follow up until there's a response." },
-            { a: "Follow up, and document all correspondence until a response is received", ok: true, fb: "Right. Every call and email goes in the file until the provider replies." }
-          ] },
           { t: "choice", proc: true, q: "The provider's billing office agrees on the phone to reduce John Doe's $4,800.00 balance to $3,600.00. What do you do next?", options: [
             { a: "Update the Final Net Sheet to $3,600.00 and pay it", fb: "Not yet. Get the agreement in writing first." },
             { a: "Ask for written confirmation of the $3,600.00, review it for accuracy, and save it to the case file", ok: true, fb: "Right. Then the reduced figure goes on the Final Net Sheet and is paid after attorney review." },
@@ -411,9 +414,9 @@ Object.assign(window.CS_PRACTICE, {
     ]
   },
 
-  "cs4-check": {
+  "cs3e-check": {
     title: "Day 3 Knowledge Check",
-    intro: "Check what you learned today about ERISA and government plan liens, the post-settlement process, the kinds of liens, the settlement release, the Net Sheet and the closing statement.",
+    intro: "Check what you learned today about ERISA and government plan liens.",
     scenarios: [
       {
         title: "ERISA & Government Plans",
@@ -454,146 +457,6 @@ Object.assign(window.CS_PRACTICE, {
             { a: "As a federal recovery claim: request the itemized charges, and resolve it with the VA before disbursing", ok: true, fb: "Right. Only accident-related care is reimbursed, negotiation is very limited, and the lien isn't closed until the release is confirmed." },
             { a: "John Doe handles it after the settlement", fb: "The claim is paid from the recovery. Resolve it before funds go out." },
           ] },
-        ]
-      },
-      {
-        title: "Knowledge questions",
-        brief: ["Answer each question from today's lesson slides and Digital Handouts."],
-        steps: [
-          { t: "choice", q: "An ERISA plan's reimbursement clause gives it a claim on John Doe's settlement. What kind of lien is that?", options: [
-            { a: "Statutory: created by a law", fb: "Statutory liens come from a law (Medicare, Medicaid, child support, workers' comp). A plan's clause is contractual." },
-            { a: "Contractual: created by a policy, plan or agreement", ok: true, fb: "Right. For a contractual lien, the plan's or agreement's terms decide, so get the plan document." },
-            { a: "Medical provider: created by a Letter of Protection", fb: "A medical provider lien comes from an LOP or a provider-lien statute. A plan's reimbursement clause is contractual." }
-          ] },
-          { t: "choice", q: "What does a statutory lien mean legally?", options: [
-            { a: "The law sets the amount, caps, notice and priority, and some payors can hold the firm liable if it disburses too early", ok: true, fb: "Right. Medicare, Medicaid, child support and workers' comp are statutory: the law decides." },
-            { a: "It can be ignored until the client agrees to pay it", fb: "A statutory lien is set by law, and some payors can hold the firm liable for disbursing too early." },
-            { a: "Its terms are whatever the plan document says", fb: "That's a contractual lien. A statutory lien's terms come from the law." }
-          ] },
-          { t: "choice", q: "John Doe's chiropractor treated him under a Letter of Protection. What does that LOP mean for the firm?", options: [
-            { a: "Nothing: the client deals with the chiropractor directly", fb: "An LOP is a promise to pay from the settlement, and the firm must protect known third-party claims." },
-            { a: "The chiropractor is paid only if there's money left after the client's net", fb: "Liens are paid from the settlement before the client receives the rest." },
-            { a: "It's a promise to pay from the settlement, and the firm must protect known third-party claims", ok: true, fb: "Right. It's a medical provider lien, created by the LOP (or a state provider-lien statute)." }
-          ] },
-          { t: "choice", q: "A child support lien is served on the insurer just before disbursement. What do you do?", options: [
-            { a: "Disburse anyway: it arrived too late", fb: "Past-due child support is a statutory lien that can attach to the settlement. Hold the amount in trust." },
-            { a: "Hold the amount in trust and get the child support agency's written payoff", ok: true, fb: "Right. It can be served through automated claim matching, sometimes just before disbursement." },
-            { a: "Ask the client whether they want to pay it", fb: "It isn't optional. Hold the amount and get the agency's written payoff." }
-          ] },
-          { t: "choice", q: "Compared with a simple case, what does a case with third-party liens, child support and extensive treatment add to the documents?", options: [
-            { a: "Nothing: every case needs the same documents", fb: "A complex case adds lien notices, itemizations and final demands, the agency's payoff, complete records and a lien log." },
-            { a: "Only a second copy of the release", fb: "It adds each lienholder's notices, itemizations and final demands, the child support payoff, complete bills and records, and a lien log." },
-            { a: "Each lienholder's notices, itemizations and final demands, the child support agency's written payoff, complete bills and records with unrelated charges flagged, and a lien log", ok: true, fb: "Right. A simple case needs the signed release, itemized bills squared with the PIP log and EOBs, written payoffs, the Net Sheet and the signed Closing Statement." }
-          ] },
-          { t: "choice", q: "Which of these do providers weigh when deciding on a reduction?", options: [
-            { a: "The settlement amount and any policy limit, the total of all liens, what PIP or insurance already paid, client hardship and a prompt lump-sum payment", ok: true, fb: "Right. Back each with documentation: proof of the settlement, a lien summary with the pro-rata math, a flagged ledger and a hardship letter." },
-            { a: "How long the firm has worked with them", fb: "Providers weigh the settlement, the total liens, what's already been paid, hardship and prompt payment." },
-            { a: "Whether the client was polite during treatment", fb: "The factors are financial: the settlement, the liens against it, prior payments, hardship and prompt payment." }
-          ] },
-          { t: "choice", q: "You want to send John Doe's hardship letter with a reduction request. What do you need first?", options: [
-            { a: "Nothing: it's part of the file", fb: "A hardship letter is sent with the client's consent." },
-            { a: "The provider's permission", fb: "It's the client's information. Send it only with the client's consent." },
-            { a: "John Doe's consent", ok: true, fb: "Right. A hardship letter is persuasive documentation, sent with the client's consent." }
-          ] },
-          { t: "choice", q: "What does the carrier usually need before it issues the settlement check?", options: [
-            { a: "The Closing Statement signed by the client", fb: "The Closing Statement is for the client. The carrier needs the signed release and the firm's W-9." },
-            { a: "The signed release and the firm's W-9", ok: true, fb: "Right. Send the signed release and W-9 to the carrier so the check can issue." },
-            { a: "Every provider's final payoff letter", fb: "Payoffs are for the disbursement. The carrier needs the signed release and the W-9." }
-          ] },
-          { t: "choice", q: "Should the client see the Net Sheet before the lien negotiations are final?", options: [
-            { a: "Never: only after every reduction is agreed", fb: "An estimate, clearly labeled, can be shared before, so the client and attorney can weigh the offer." },
-            { a: "Yes, as the final figures", fb: "Before negotiations end, it's only an estimate. The final Net Sheet comes once every reduction is agreed in writing." },
-            { a: "As a clearly labeled estimate before; the final Net Sheet only once every reduction is agreed in writing", ok: true, fb: "Right. The final figures are the ones that go on the Closing Statement." }
-          ] },
-          { t: "choice", q: "John Doe is hesitating over the offer. Which of these crosses the ethical line?", options: [
-            { a: "Explaining the numbers, the risks and the attorney's recommendation", fb: "That's fine. Pressure, threats, rushing the client to sign or holding funds cross the line." },
-            { a: "Holding his funds until he agrees to sign", ok: true, fb: "Right. Never hold funds to force a decision: under ABA Model Rule 1.2(a), whether to settle is the client's decision." },
-            { a: "Telling him the attorney will discuss the offer with him", fb: "That's within your role. The line is pressure, threats, rushing or holding funds to force a decision." }
-          ] },
-          { t: "choice", q: "After John Doe signs the settlement release, can he bring another claim for this accident?", options: [
-            { a: "Yes, within 30 days of signing", fb: "A signed release is final. He waives further claims for this accident." },
-            { a: "No: the release is final and binding once signed", ok: true, fb: "Right. That's why the terms are reviewed with the client before he signs." },
-            { a: "Only if his injuries get worse", fb: "The release covers future claims too, even if his injuries get worse." }
-          ] },
-          { t: "choice", q: "What does John Doe usually give up when he signs the release?", options: [
-            { a: "Only his right to a jury trial; he can still claim for new symptoms", fb: "He gives up future claims too, even if his injuries get worse." },
-            { a: "His right to the settlement payment", fb: "He gets the payment. In exchange, he gives up his claims against the released parties." },
-            { a: "The right to sue the released parties for this accident, and future claims even if his injuries worsen; usually he also promises to pay the liens and hold them harmless", ok: true, fb: "Right. Releases often add statements about Medicare status and payments, too." }
-          ] },
-          { t: "choice", q: "Reviewing the defense's release, which of these is a point to check and flag for the attorney?", options: [
-            { a: "Whether it's general or limited, and whether it also releases UM/UIM or other parties", ok: true, fb: "Right. Also check who indemnifies (\"all liens known and unknown\"?), the Medicare representations, confidentiality, dismissal timing and separate checks to lienholders." },
-            { a: "The font and page layout", fb: "Review the terms: general or limited, UM/UIM, indemnity, Medicare, confidentiality, dismissal timing, separate checks." },
-            { a: "Nothing: the defense drafts it, so it's standard", fb: "A release gives up the client's rights. Its terms are reviewed, and anything unusual is flagged." }
-          ] },
-          { t: "choice", q: "Gross settlement $25,000.00, fee $8,333.33, costs $650.00. A provider's balance is $6,400.00. What is the pro-rata ask?", options: [
-            { a: "$3,200.00, half the balance", fb: "There's no fixed half. Scale the balance by the net share: $6,400.00 × $16,016.67 ÷ $25,000.00." },
-            { a: "$6,400.00, the full balance", fb: "The pro-rata reduction takes off the provider's share of the fee and costs: $6,400.00 × $16,016.67 ÷ $25,000.00." },
-            { a: "$4,100.27: $6,400.00 × $16,016.67 ÷ $25,000.00", ok: true, fb: "Right. Fee and costs are 35.93% of the settlement; the ask is the balance times what's left, with the math in writing." }
-          ] },
-          { t: "choice", q: "A provider agreed on the phone to $3,000.00, but its payoff letter says $3,400.00. What goes on the Closing Statement?", options: [
-            { a: "$3,000.00, the figure you agreed", fb: "No written payoff, no reduction. The statement uses the figure in the letter, so get a corrected letter if $3,000.00 was agreed." },
-            { a: "$3,400.00, the figure in the letter, until a corrected payoff letter comes in", ok: true, fb: "Right. No written payoff, no reduction: ask the provider for a corrected letter at the agreed figure." },
-            { a: "The average, $3,200.00", fb: "Never split the difference. The statement uses the written payoff figure." }
-          ] },
-          { t: "choice", q: "What does Florida Rule 4-1.5(f)(5) require of a closing statement?", options: [
-            { a: "Nothing: closing statements are optional", fb: "Florida requires one, itemized, signed by the client and each lawyer, and kept six years." },
-            { a: "That it itemize all costs and fees, be signed by the client and each lawyer, and be kept for six years", ok: true, fb: "Right. ABA Model Rule 1.5(c) also requires a written statement at the end of a contingent fee matter. Requirements vary by state." },
-            { a: "Only the client's net, signed by the client", fb: "It itemizes every cost and fee, and every participating lawyer signs too." }
-          ] },
-          { t: "choice", q: "How does a transparent closing statement show John Doe's deductions?", options: [
-            { a: "As one lump sum labeled \"fees and liens\"", fb: "No lump sums. Itemize every deduction and explain it line by line." },
-            { a: "Only the total, to keep it simple", fb: "Transparency means every deduction is itemized and explained." },
-            { a: "Every deduction itemized, with no lump sums, explained line by line, and signed by him to show he reviewed and agreed", ok: true, fb: "Right. Transparency builds trust and prevents disputes." }
-          ] },
-          { t: "choice", q: "Why must the Net Sheet match the Closing Statement exactly?", options: [
-            { a: "The Closing Statement is what the client signs and what the money follows; any difference means a wrong disbursement", ok: true, fb: "Right. Fix any mismatch from the written payoffs before the client signs." },
-            { a: "It doesn't matter: the Net Sheet is only internal", fb: "The Net Sheet's final figures are the ones that go on the Closing Statement. A mismatch means a wrong disbursement." },
-            { a: "So the carrier can issue the check", fb: "The carrier needs the release and W-9. The match matters because the money follows the Closing Statement." }
-          ] },
-          { t: "choice", q: "How far can you go when negotiating a provider's reduction?", options: [
-            { a: "As far as the provider will accept", fb: "You negotiate within the max offer the attorney approves, and escalate if the provider won't move." },
-            { a: "Only within the max offer the attorney approves", ok: true, fb: "Right. You work under attorney supervision: counter within the max offer, and escalate to the attorney if the provider won't move." },
-            { a: "Whatever John Doe tells you to offer", fb: "The max offer comes from the attorney, who advises the client." }
-          ] },
-          { t: "choice", q: "John Doe's settlement: $40,000.00 gross, fee $13,333.33, costs $486.75, agreed medical bills and liens $5,820.00. What is his net?", options: [
-            { a: "$26,666.67", fb: "That only takes off the fee. Subtract the costs and the medical bills and liens too." },
-            { a: "$34,180.00", fb: "That only takes off the bills and liens. Subtract the fee and costs too." },
-            { a: "$20,359.92", ok: true, fb: "Right. $40,000.00 − $13,333.33 − $486.75 − $5,820.00 = $20,359.92." }
-          ] }
-        ]
-      },
-      {
-        title: "Process questions",
-        brief: ["Put the day's workflow in order, and pick the next step."],
-        steps: [
-          { t: "order", proc: true, q: "Put the steps from a signed release to a disbursed case in order.", items: [
-            "John Doe reviews and signs the release",
-            "The signed release and the firm's W-9 go to the carrier",
-            "The check is deposited and the funds clear in trust",
-            "Every final payoff is in writing and the Closing Statement matches the Net Sheet",
-            "John Doe reviews and signs the Closing Statement",
-            "Liens and providers are paid, his net is disbursed, and the ledger reconciles to $0.00"
-          ] },
-          { t: "choice", proc: true, q: "The attorney confirms in writing that John Doe accepted the offer. The defense's release arrives. What do you do next?", options: [
-            { a: "Send it to John Doe to sign and return", fb: "Review it first: flag unusual terms for the attorney, and make sure it's explained to him before he signs." },
-            { a: "Review it, flag any unusual terms for the attorney, and make sure it's reviewed with John Doe before he signs", ok: true, fb: "Right. Acceptance is confirmed in writing, then the release is reviewed with the client and signed." },
-            { a: "Send it to the carrier with the W-9", fb: "The carrier needs the signed release. It's reviewed with the client and signed first." }
-          ] },
-          { t: "choice", proc: true, q: "You've countered at the attorney's max offer, restating the reason and the math. The provider still won't move. What do you do?", options: [
-            { a: "Escalate to the attorney", ok: true, fb: "Right. You negotiate only within the approved max offer; beyond it, the attorney decides." },
-            { a: "Raise your offer until the provider agrees", fb: "You can't go past the attorney's max offer. Escalate." },
-            { a: "Leave the provider off the Closing Statement", fb: "Never leave a lien off the statement. Escalate to the attorney." }
-          ] },
-          { t: "choice", proc: true, q: "The release says the law firm will indemnify the defendant for any of John Doe's liens. What do you do?", options: [
-            { a: "Strike the clause and send the release back", fb: "Never edit the release yourself. Flag it for the attorney." },
-            { a: "Have John Doe sign: it binds the firm, not him", fb: "A clause making the lawyer or firm indemnify is a red flag. Flag it for the attorney before anything is signed." },
-            { a: "Flag it to the attorney as a red flag before anything is signed", ok: true, fb: "Right. A clause making the lawyer or firm indemnify is a red flag. Ethics opinions treat it as prohibited." }
-          ] },
-          { t: "choice", proc: true, q: "The funds have cleared in trust. One lienholder's amount is still disputed. What do you do with that amount?", options: [
-            { a: "Pay the lienholder what it claims, to close the file", fb: "Don't pay a disputed figure. Hold it in trust until it's resolved in writing." },
-            { a: "Hold it in trust until the dispute is resolved", ok: true, fb: "Right. An unconfirmed or disputed amount stays in trust until it is resolved." },
-            { a: "Give it to John Doe and let him deal with the lienholder", fb: "Liens are paid before the client. A disputed amount stays in trust." }
-          ] }
         ]
       }
     ]

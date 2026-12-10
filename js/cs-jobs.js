@@ -56,7 +56,7 @@
         { go: "drafts", w: 60, t: "Draft each Reduction Request correctly in the Drafting Tool", got: (x) => x.reducible.length ? x.reducible.reduce((a, p) => a + (x.w.drafts.rr[p.id] && x.w.drafts.rr[p.id].file ? Math.max(0, 1 - x.rrIssues(p).length / 4) : 0), 0) / x.reducible.length : null },
         { go: "mail", w: 40, t: "Send each Reduction Request, attached, and billing accepts it (subject line, current balance)", got: (x) => share(x.reducible, (p) => !!x.w.got.answered[p.id]) }
       ] },
-    "settlement": { title: "The Settlement Release Round-Trip", when: "Day 3",
+    "settlement": { title: "The Settlement Release Round-Trip", when: "Day 4",
       ask: (c) => `${name(c)}'s settlement needs its paperwork. Take care of the release.`,
       todo: ["In the 📁 Case File, open each Settlement Release Form (BI, UM).", "In ✉️ Email, press ✉️ New email to your trainer with every release attached, each named by its type (Client's Name - Settlement Release Form BI / UM).", "Watch for the reply: the fully executed release comes back attached. Open it and keep it on file."],
       output: "The fully executed release(s) on file before anything is disbursed.",

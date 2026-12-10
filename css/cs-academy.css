@@ -126,6 +126,14 @@ button.kpi{cursor:pointer;} button.kpi:hover{border-color:var(--ac-amber);}
 .stage-agenda .ag-tag-a{background:var(--ac-amber) !important;color:var(--ac-navy) !important;}
 .stage-agenda .ag-focus{border:1px solid var(--ac-line) !important;border-radius:12px !important;}
 .stage-agenda .ag-keys{column-count:2;}
+/* a long activity title stays inside its card: two lines at most, a size down, the whole title on hover */
+html body .stage-agenda .ag-t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+html body .stage-agenda .ag-t.ag-t-long{font-size:clamp(16px,2.6vh,24px);line-height:1.12;-webkit-line-clamp:3;}
+/* a day with many activities (Day 4): smaller rows so the list fits the screen */
+html body .stage-agenda .ag-many .ag-row{padding:clamp(2px,0.5vh,8px) 14px !important;gap:12px;}
+html body .stage-agenda .ag-many .ag-t,html body .stage-agenda .ag-many .ag-t.ag-t-long{font-size:clamp(14px,2.05vh,21px);line-height:1.08;-webkit-line-clamp:2;}
+html body .stage-agenda .ag-many .ag-n{font-size:clamp(18px,2.6vh,26px) !important;}
+html body .stage-agenda .ag-many .ag-tag{font-size:11px;padding:3px 9px;}
 .stage-agenda .ag-keys li{break-inside:avoid;}
 /* the footer bar: ← Previous · 🗺 Slide Map · the progress dots on the left; NEXT UP and Next → on the right */
 .player-bar{display:flex !important;align-items:center;justify-content:space-between;gap:10px;background:#fff !important;border:1px solid var(--ac-line) !important;border-radius:12px !important;padding:7px 10px !important;}

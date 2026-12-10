@@ -626,11 +626,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/cs-practice.js?v=2026.12.04sa"></script>
 <script src="/js/hs-practice.js?v=2026.12.03kc"></script>
 <script src="/js/lv-practice.js?v=2026.12.03kc"></script>
-<script src="/js/cs-checks.js?v=2026.12.10a"></script>
+<script src="/js/cs-checks.js?v=2026.12.10c"></script>
 <script src="/js/cs-presenter.js?v=2026.12.04ls"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.04g"></script>
-<script src="/js/cs-course.js?v=2026.12.10a"></script>
+<script src="/js/cs-course.js?v=2026.12.10c"></script>
 <script src="/js/lsh-scorecard.js?v=2026.12.03-eapa"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
 <script src="/js/lsh-admin-shell.js?v=2026.12.09v5"></script>   <!-- 🛡 Admin in the EA / PA sections -->
 <script src="/js/cs-tracking.js?v=2026.12.09v5"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
@@ -1033,9 +1033,11 @@ const IS_CHECK = (m) => (m.kind === "practice" && /knowledge check/i.test(m.titl
 const KB_URL = "https://cm-training-activity.pages.dev/api/launch?tool=kb";
 // ✍️ The day's Knowledge Check: it is linked from the last step and must be finished before the module can end.
 const IS_KC = (m) => m.kind === "practice" && /knowledge check/i.test(m.title || "");
+// (a day can have more than one: Day 4 has one for Settlement Negotiation and one for Reductions; every one must be done)
+const kcTaken = (m) => !!(((state.progress || {}).practice || {})[m.id]);
 function kcOf(d){ return stepMods(d).find(IS_KC); }
-function kcDone(d){ const k = kcOf(d); return state.isAdmin || !k || !!(((state.progress || {}).practice || {})[k.id]); }
-function kcStep(d){ return stepsOf(d).findIndex((s) => s.type === "module" && IS_KC(s.module)); }
+function kcDone(d){ return state.isAdmin || stepMods(d).filter(IS_KC).every(kcTaken); }
+function kcStep(d){ const st = stepsOf(d), k = st.findIndex((s) => s.type === "module" && IS_KC(s.module) && !kcTaken(s.module)); return k >= 0 ? k : st.findIndex((s) => s.type === "module" && IS_KC(s.module)); }
 // 🏁 END of Module: the last step's button. It records the day once every module (the Knowledge Check included) is done.
 function endModule(){
   const d = dayByNum(state.dayNum), steps = stepsOf(d);
@@ -1412,7 +1414,7 @@ function agendaHtml(d){
   const rows = stepMods(d).map((m, k) => {
     const t = tag(m), assess = t === "Assessment";
     return `<button type="button" class="ag-row" onclick="stepTo(${first(m)})"><span class="ag-n">${String(k + 1).padStart(2, "0")}</span>
-      <span class="ag-t">${esc(m.title)}</span><span class="ag-tag${assess ? " ag-tag-a" : ""}">${esc(t)}</span></button>`;
+      <span class="ag-t${m.title.length > 20 ? " ag-t-long" : ""}" title="${esc(m.title)}">${esc(m.title)}</span><span class="ag-tag${assess ? " ag-tag-a" : ""}">${esc(t)}</span></button>`;
   }).join("");
   const objective = d.objective || d.objectives[0].replace(/\.?$/, ".");
   const short = (h) => h.split(/:\s|\s\(|,\s|\s&\s(?=\w+\s\w)/)[0].replace(/^(Tutorial Video|Recorded Demo|Recorded Session|Simulation|Practice Session):\s*/i, "");
@@ -1420,7 +1422,7 @@ function agendaHtml(d){
   if(keys.length < 4) keys = keys.concat(d.objectives.map((o) => short(o.replace(/^(Explain|Tell|Know|Build|Hold|Name|Use|Draft|Work|Read|Follow|Apply|Identify)\s+(the\s+)?/i, "")).replace(/^./, (c) => c.toUpperCase())));
   const takeaways = (d.takeaways || [...new Set(keys)]).slice(0, 6);
   return `<div class="ag">
-    <section class="ag-seq"><h3>Activity &amp; Task Sequence</h3><div class="ag-list">${rows}</div></section>
+    <section class="ag-seq"><h3>Activity &amp; Task Sequence</h3><div class="ag-list${stepMods(d).length > 5 ? " ag-many" : ""}">${rows}</div></section>
     <section class="ag-focus"><h3>Today's Focus</h3>
       <p class="ag-focus-line"><span class="ag-sq"></span>${esc(d.focus || "Focus on " + d.theme)}</p>
       <h4>🎯 Objective</h4><p class="ag-obj">${esc(objective)}</p>
@@ -1650,7 +1652,9 @@ function copyAnswers(id){ const m = moduleById(id); copyText(answersText(m, answ
 function fileSrc(link, page){ const l = String(link || ""); return /^\/[a-z0-9/_.-]+\.pdf$/i.test(l) ? l : page ? lnEmbed.page("video", l) : lnEmbed.video(l); }
 // A lesson deck, without its closing "Thank You" slide: the day isn't over when a deck ends.
 const DECK_CACHE = {};
-function deckOf(m){ const d = (window.CS_DECKS || {})[m.deck]; if(!d) return null; return DECK_CACHE[m.deck] || (DECK_CACHE[m.deck] = Object.assign({}, d, { slides: d.slides.filter((sl) => !/^thank you\b/i.test(sl.title || "")) })); }
+// a module can show part of a deck: pick lists the slide numbers (1-based) it keeps, in order (Day 4 shows the core of two decks)
+function deckOf(m){ const d = (window.CS_DECKS || {})[m.deck]; if(!d) return null; const key = m.pick ? m.deck + ":" + m.id : m.deck;
+  return DECK_CACHE[key] || (DECK_CACHE[key] = Object.assign({}, d, { slides: (m.pick ? m.pick.map((n) => d.slides[n - 1]).filter(Boolean) : d.slides).filter((sl) => !/^thank you\b/i.test(sl.title || "")) })); }
 function slideAt(m){ const d = deckOf(m), n = d ? d.slides.length : 1; state.slideAt = state.slideAt || {}; return Math.max(0, Math.min(n - 1, state.slideAt[m.id] || 0)); }
 function slideCaption(deck, i){ const sl = deck.slides[i]; return `📚 Slide ${i + 1} of ${deck.slides.length}${sl.section ? " · " + esc(sl.section) : ""}`; }
 // Moves the deck by one slide; false at either end (so the arrow keys move on to the next step).
@@ -1856,10 +1860,10 @@ function render(){
 <script src="/js/ln-deck.js?v=2026.11.26"></script>
 <script src="/js/ln-desk.js?v=2026.12.04g"></script>
 <script src="/js/cs-case-profile.js?v=2026.12.04b"></script>
-<script src="/js/cs-jobs.js?v=2026.12.10a"></script>
+<script src="/js/cs-jobs.js?v=2026.12.10b"></script>
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js"></script>
-<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.10a">
+<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.10b">
     <!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an LSH admin presses it in the Portal -->
     <script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>
 </body>

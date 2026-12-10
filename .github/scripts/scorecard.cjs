@@ -16,7 +16,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   const p = await browser.newPage({ viewport: { width: 1366, height: 768 } }); p.on('pageerror', (e) => errors.push(e.message));
   await p.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Score', last: 'Card', b: 'B100926', exp: Date.now() + 300000 })));
   await p.waitForSelector('.day-card');
-  // Day 1: steps done, every practice 92 → Passed. Day 2: practice 70 → Needs work. Day 3 (Settlement Negotiation): questions graded 85, practice not yet → In progress.
+  // Day 1: steps done, every practice 92 → Passed. Day 2: practice 70 → Needs work. Day 3 (ERISA): not started. Day 4 (Settlement Negotiation & Reductions): questions graded 85, practice not yet → In progress.
   await p.evaluate(() => {
     state.progress.practice = { 'd1-practice': { best: 92, last: 92, runs: 2 }, 'd1-liens-lab': { best: 92, last: 92, runs: 2 }, 'd1-check': { best: 92, last: 92, runs: 2 }, 'd2-practice': { best: 70, last: 70, runs: 1 } };
     state.progress.answerGrades = { 'd4-questions': { score: 85, covered: 50, total: 60, per: [{ c: 6, t: 6, w: 40 }, { c: 3, t: 6, w: 30 }, { c: 4, t: 4, w: 12 }] } };
@@ -31,7 +31,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   assert.equal(days.length, 5, 'a group per day');
   assert.match(days[0], /92%/); assert.match(days[0], /Passed/, 'Day 1 passed');
   assert.match(days[1], /Needs work/, 'Day 2 below the pass mark'); assert.match(days[1], /practice \(70\)/, 'the remark names what to redo');
-  assert.match(days[2], /In progress/, 'Day 3 has its practice still to do'); assert.match(days[2], /Still to do: practice/);
+  assert.match(days[2], /Not started/, 'Day 3 not started'); assert.match(days[3], /In progress/, 'Day 4 has its practice still to do'); assert.match(days[3], /Still to do: practice/);
   assert.match(days[4], /Not started/);
   const acts = await p.$$eval('.lsc-mine tr.lsc-day', (ds) => ds.map((d) => { const w = d.nextElementSibling, at = w && w.classList.contains('lsc-day-why') ? w : d;   // (a day's graded pieces sit in the row under it)
     return [...at.querySelectorAll('.lsc-parts tbody tr')].map((tr) => { const c = [...tr.children].map((td) => td.textContent.replace(/\s+/g, ' ').trim()); return [c[0], c[1], c.slice(2).join(' ')]; }); }));   // (the why: every column after the score)
@@ -39,7 +39,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   assert.match(acts[0][0][1], /92/); assert.match(acts[0][0][2], /Best of 2 runs/); assert.match(acts[0][0][2], /8 of the 100 points were lost.*wasn't recorded/, 'says honestly the run details were not saved');
   assert.match(acts[1][0][2], /below the pass mark/); assert.match(acts[1][0][2], /aim for 80/);
   assert.match(acts[3].map((r) => r[0]).join(' '), /Case work · not graded yet/, 'Day 4 has case work, not done yet');
-  const q = acts[2].find((r) => /Process questions/.test(r[0]));
+  const q = acts[3].find((r) => /Process questions/.test(r[0]));
   assert.match(q[1], /85/); assert.match(q[2], /50 of 60 key concepts/); assert.match(q[2], /Q2: 3 of 6 key concepts/); assert.match(q[2], /Q3: under 25 words/); assert.match(q[2], /Q1: every key concept covered/);
   for(const r of acts.flat()) assert.ok(r[2].length, 'no blank cell');
   const sum = (await p.textContent('.lsc-mine .lsc-pt-h')).replace(/\s+/g, ' ');
