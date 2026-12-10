@@ -1,6 +1,6 @@
 {
- "id": "lesson-settlement-key",
- "title": "Settlement Negotiation",
+ "id": "day4-d4-deck",
+ "title": "Day 4 · Settlement Negotiation",
  "footer": "Settlement and Liens Specialist Training · Day 3",
  "slides": [
   {
@@ -105,68 +105,6 @@
   {
    "type": "content",
    "kicker": "Liens and Required Documents",
-   "title": "What Is a Lien?",
-   "lead": "A Lien is a Legal Claim placed on a Portion of the Injured Person's Settlement by a Third Party who is owed Money.",
-   "bullets": [
-    "Liens are repaid from the Settlement Funds before the Client receives the Rest."
-   ],
-   "notes": "This definition comes from the Lien Negotiator deck. A lien is a legal claim placed on a portion of the injured person's settlement or court award by a third party who is owed money. These liens ensure that certain parties are repaid from the settlement funds before the injured person receives the rest. That is why a lien never simply disappears because the client would like more money. It is paid, reduced by agreement, or held in trust while it is disputed. Next, we sort liens into three kinds, because the kind decides which rules apply.",
-   "src": [
-    "settlement",
-    8
-   ]
-  },
-  {
-   "type": "content",
-   "kicker": "Liens and Required Documents",
-   "title": "Statutory, Contractual and Medical Provider Liens",
-   "table": {
-    "head": [
-     "Lien",
-     "Created by",
-     "Examples"
-    ],
-    "rows": [
-     [
-      "Statutory",
-      "A Law or Statute",
-      "Medicare, Medicaid, Child Support, Workers' Comp, State Hospital Liens"
-     ],
-     [
-      "Contractual",
-      "A Policy, Plan or Agreement",
-      "Health Plan Reimbursement Clauses, ERISA Plans, Funding Agreements"
-     ],
-     [
-      "Medical Provider",
-      "A Letter of Protection (LOP) or a State Provider-lien Statute",
-      "Doctors, Chiropractors and Hospitals treating on a Lien"
-     ]
-    ]
-   },
-   "notes": "Here are the three kinds side by side. A statutory lien exists because a law creates it: Medicare under the Medicare Secondary Payer Act, Medicaid, child support under federal and state law, workers' comp, and hospital lien statutes in many states. A contractual lien comes from an agreement, such as the reimbursement clause in a health plan or an ERISA plan document. A medical provider lien comes from a letter of protection, a promise to pay the provider from the settlement, or in some states from a provider-lien statute. Which states have provider-lien statutes, and on what terms, varies widely, so always check.",
-   "src": [
-    "settlement",
-    9
-   ]
-  },
-  {
-   "type": "content",
-   "kicker": "Liens and Required Documents",
-   "title": "What Each Lien Means Legally",
-   "notes": "Legally, the kind of lien decides who can make you pay and how much. Statutory liens follow the statute: caps, perfection rules and priority. In Texas, a release is not valid unless a perfected hospital lien is paid. Medicare and Medicare Advantage can hold a firm liable for disbursing too early. Contractual liens depend on the plan's terms, and whether a plan is insured or self-funded under ERISA changes which state protections apply. Provider liens under an LOP are usually a contract, and the firm has a duty under ABA Model Rule 1.15 to protect funds that a known third party claims. All of this varies by state, so the attorney classifies each payor.",
-   "src": [
-    "settlement",
-    10
-   ],
-   "bullets": [
-    "Statutory: the Law sets the Amount, Caps, Notice and Priority; some Payors can hold the Firm liable if it disburses too early",
-    "Contractual: the Plan or Agreement's Terms decide, so get the Plan Document"
-   ]
-  },
-  {
-   "type": "content",
-   "kicker": "Liens and Required Documents",
    "title": "Required Documents: Simple Case",
    "numbered": true,
    "notes": "A simple case has one settlement, a few providers and no outside liens. Even so, the file needs four things. The signed settlement release. Itemized bills and ledgers for every provider, squared with the PIP log using the formula you will use on Day 4: charges minus PIP, minus other payments, minus adjustments equals the balance owed. A written payoff or reduction agreement for every provider. And the net sheet, plus the closing statement signed by the client. A common mistake is trusting a provider's ledger without checking the date, because it can lag behind the PIP log.",
@@ -193,21 +131,6 @@
    "bullets": [
     "Lien Notices, Itemizations and Final Demands from each Lienholder",
     "The Child Support Agency's Written Payoff"
-   ]
-  },
-  {
-   "type": "content",
-   "kicker": "Liens and Required Documents",
-   "title": "Child Support Liens",
-   "lead": "Past-due Child Support is a Statutory Lien that can attach to a Personal Injury Settlement.",
-   "bullets": [
-    "It can be served on the Insurer through Automated Claim Matching, sometimes just before Disbursement",
-    "Hold the Amount in Trust and get the Agency's Written Payoff"
-   ],
-   "notes": "Child support is a statutory lien. Federal law requires every state to make overdue support a lien by operation of law, and it lets agencies match parents who owe support against insurers' claim data. The Child Support Lien Network, for example, matches against claims daily and serves liens on the insurer before settlement. So a child support lien can surface late, even two days before disbursement. When it does, you hold that amount in trust, get the agency's written payoff, and let the attorney decide how it is paid. Rules on arrears and intercepts vary by state.",
-   "src": [
-    "settlement",
-    13
    ]
   },
   {

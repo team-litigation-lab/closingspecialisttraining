@@ -77,7 +77,8 @@ const nextStep = async (pg) => {
         if (await p.locator('.frame iframe').count()) assert.match(await p.getAttribute('.frame iframe', 'src'), new RegExp(`${DECK.source}|${VIDEO.source}`), what);
         if (await p.locator('.slide-frame').count()) {
           // a lesson deck kept on this site: the slide shows alone (no chip, caption or buttons), and its right half pages it
-          const first = /\/01\.webp$/.test(await p.getAttribute('.slide-frame img', 'src'));
+          // (the module's first slide: a topic can start with another deck's slide, so go by the counter, not the file name)
+          const first = /Slide 1 of \d+/.test((await p.locator('[id^="sl-cap-"]').first().textContent().catch(() => '')) || '');
           assert.match(await p.getAttribute('.slide-frame img', 'src'), /^\/decks\/[a-z-]+\/\d\d\.webp$/, what);
           await p.waitForFunction(() => { const i = document.querySelector('.slide-frame img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 10000 }).catch(() => assert.fail(what + ': the slide image loads'));
           assert.equal(await p.locator('.stage-body .frame-actions, .stage-body .frame-btns').count(), 0, what + ': nothing but the slide');

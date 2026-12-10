@@ -626,11 +626,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/cs-practice.js?v=2026.12.04sa"></script>
 <script src="/js/hs-practice.js?v=2026.12.03kc"></script>
 <script src="/js/lv-practice.js?v=2026.12.03kc"></script>
-<script src="/js/cs-checks.js?v=2026.12.10c"></script>
+<script src="/js/cs-checks.js?v=2026.12.10d"></script>
 <script src="/js/cs-presenter.js?v=2026.12.04ls"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.04g"></script>
-<script src="/js/cs-course.js?v=2026.12.10c"></script>
+<script src="/js/cs-course.js?v=2026.12.10d"></script>
 <script src="/js/lsh-scorecard.js?v=2026.12.03-eapa"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
 <script src="/js/lsh-admin-shell.js?v=2026.12.09v5"></script>   <!-- 🛡 Admin in the EA / PA sections -->
 <script src="/js/cs-tracking.js?v=2026.12.09v5"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
@@ -1652,9 +1652,11 @@ function copyAnswers(id){ const m = moduleById(id); copyText(answersText(m, answ
 function fileSrc(link, page){ const l = String(link || ""); return /^\/[a-z0-9/_.-]+\.pdf$/i.test(l) ? l : page ? lnEmbed.page("video", l) : lnEmbed.video(l); }
 // A lesson deck, without its closing "Thank You" slide: the day isn't over when a deck ends.
 const DECK_CACHE = {};
-// a module can show part of a deck: pick lists the slide numbers (1-based) it keeps, in order (Day 4 shows the core of two decks)
-function deckOf(m){ const d = (window.CS_DECKS || {})[m.deck]; if(!d) return null; const key = m.pick ? m.deck + ":" + m.id : m.deck;
-  return DECK_CACHE[key] || (DECK_CACHE[key] = Object.assign({}, d, { slides: (m.pick ? m.pick.map((n) => d.slides[n - 1]).filter(Boolean) : d.slides).filter((sl) => !/^thank you\b/i.test(sl.title || "")) })); }
+// a module can show part of a deck, or gather one topic from several: pick lists its slides in order, each a slide number
+// (1-based) of the module's deck or "deck#n" from another lesson deck (Day 3's Medicare gathers the Liens, HI and ERISA decks' slides)
+function deckOf(m){ const all = window.CS_DECKS || {}, d = all[m.deck]; if(!d) return null; const key = m.pick ? m.deck + ":" + m.id : m.deck;
+  const at = (ref) => { const r = /^([a-z0-9-]+)#(\d+)$/.exec(String(ref)); const dk = r ? all[r[1]] : d; return dk && dk.slides[(r ? +r[2] : +ref) - 1]; };
+  return DECK_CACHE[key] || (DECK_CACHE[key] = Object.assign({}, d, { title: m.pick ? m.title : d.title, slides: (m.pick ? m.pick.map(at).filter(Boolean) : d.slides).filter((sl) => !/^thank you\b/i.test(sl.title || "")) })); }
 function slideAt(m){ const d = deckOf(m), n = d ? d.slides.length : 1; state.slideAt = state.slideAt || {}; return Math.max(0, Math.min(n - 1, state.slideAt[m.id] || 0)); }
 function slideCaption(deck, i){ const sl = deck.slides[i]; return `📚 Slide ${i + 1} of ${deck.slides.length}${sl.section ? " · " + esc(sl.section) : ""}`; }
 // Moves the deck by one slide; false at either end (so the arrow keys move on to the next step).

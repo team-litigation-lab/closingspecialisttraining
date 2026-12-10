@@ -149,7 +149,7 @@ Object.assign(window.CS_PRACTICE, {
 
   "cs2-check": {
     title: "Day 2 Knowledge Check",
-    intro: "Check what you learned today about health insurance subrogation, Medicare, Medicaid, PIP and the lien workflow.",
+    intro: "Check what you learned today about health insurance subrogation, the HI subro workflow and PIP.",
     scenarios: [
       {
         title: "Knowledge questions",
@@ -170,35 +170,10 @@ Object.assign(window.CS_PRACTICE, {
             { a: "Add the amount to the lien yourself", fb: "The plan updates its own lien. Give it time to process the claim, then request again." },
             { a: "Allow more time for the claim to process, and request the lien again after a month", ok: true, fb: "Right. If it was billed correctly, claims processing takes time. Request again after 1 month." }
           ] },
-          { t: "choice", q: "Why is Medicare's lien letter so important to resolve before disbursing?", options: [
-            { a: "If Medicare's lien isn't paid, it can recover a multiple of the lien amount from any responsible party, including the law firm", ok: true, fb: "Right. The defendant's insurer, the client's insurer or the law firm can be held responsible. The slide calls it treble damages; the federal statute itself provides double damages." },
-            { a: "Medicare charges a late fee of 10% a month", fb: "The risk is multiple damages (the slide says up to three times, the statute double) claimed from any responsible party." },
-            { a: "Medicare will cancel the client's coverage", fb: "The risk is multiple damages, claimed from any responsible party, the law firm included." }
-          ] },
-          { t: "choice", q: "John Doe's case settles for $5,000.00, and he's a Medicare member. What option might apply?", options: [
-            { a: "Medicare waives its lien entirely", fb: "Medicare doesn't waive it. Under the Fixed Percentage Option it accepts 25% of the settlement." },
-            { a: "Medicare takes 50% of the lien amount", fb: "The fixed option is 25% of the settlement amount, not a share of the lien." },
-            { a: "Medicare accepts 25% of the settlement, whatever the size of its lien", ok: true, fb: "Right. It's the Fixed Percentage Option for small physical-trauma settlements: the slide says $5,000.00 or less, and since 10/02/2023 the ceiling is $10,000.00. It's quite uncommon." }
-          ] },
           { t: "choice", q: "John Doe has both PIP and health insurance. Which usually pays first?", options: [
             { a: "Health insurance, then PIP", fb: "It's the other way round: PIP usually pays first, and health insurance covers what's left after PIP is exhausted." },
             { a: "PIP pays first; health insurance may cover the remaining costs once PIP benefits are exhausted", ok: true, fb: "Right. Coordination of benefits makes sure neither policy pays more than the total medical expenses." },
             { a: "Both pay every bill in full", fb: "Coordination of benefits prevents that: neither policy pays more than the total medical expenses." }
-          ] },
-          { t: "choice", q: "Medicaid has paid for John Doe's accident care and the case is settling. What should you keep in mind?", options: [
-            { a: "Medicaid's lien covers medical and lost wages", fb: "Medicaid liens are limited to medical expenses only." },
-            { a: "Every state lets you negotiate a Medicaid lien the same way", fb: "Each state has its own Medicaid recovery process, and not all states allow negotiation." },
-            { a: "Its lien is limited to medical expenses, the state's rules control any reduction, and the case isn't closed until the lien release is confirmed", ok: true, fb: "Right. Pay the final lien, get the lien release and satisfaction confirmation, and upload them to the case file and lien tracking system." }
-          ] },
-          { t: "choice", who: "Notice", line: "Notice of Lien · State Department of Community Health (Medicaid) · Recipient: John Doe", q: "Whose rules govern this lien?", options: [
-            { a: "The state's Medicaid recovery statute and process", ok: true, fb: "Right. Medicaid is state-administered: its lien and any reduction follow the state's statute, and not every state allows negotiation." },
-            { a: "ERISA: it's a health plan", fb: "Medicaid is a government program, not an ERISA plan." },
-            { a: "The treating provider's billing policy", fb: "This is Medicaid's own lien, under state law." }
-          ] },
-          { t: "choice", who: "Letter", line: "Benefits Coordination & Recovery Center · Conditional Payment Letter · Medicare beneficiary: John Doe", q: "What does this letter mean for the settlement?", options: [
-            { a: "Medicare has paid conditionally and must be repaid: review it for unrelated services, and get the final demand before disbursing", ok: true, fb: "Right. Under the Medicare Secondary Payer statute, Medicare pays conditionally when another party is liable, then recovers from the settlement." },
-            { a: "It's a courtesy notice: disburse and let Medicare bill the client", fb: "Medicare's claim follows the settlement funds. It has to be resolved before money goes out." },
-            { a: "Treat it like an ERISA plan and negotiate under the plan's terms", fb: "Medicare follows its own federal recovery rules, not an ERISA plan's terms." }
           ] },
           { t: "choice", q: "A Notice of Lien arrives from John Doe's health insurer. What is it telling the firm?", options: [
             { a: "That the insurer has denied his accident claims", fb: "It says the opposite: the insurer may have paid accident-related claims and expects to be repaid." },
@@ -209,16 +184,6 @@ Object.assign(window.CS_PRACTICE, {
             { a: "So the insurer doesn't notify the defendant about the health insurance, which could lead to a lien on the file", ok: true, fb: "Right. If the subrogation department insists on it, decide whether to release it; a Lien Protection Letter can stand in." },
             { a: "Because the health insurer already has them", fb: "It doesn't, and you keep it that way: sharing them can lead the insurer to notify the defendant." },
             { a: "Because sharing insurance details is illegal", fb: "It isn't illegal. It's avoided so the insurer doesn't go to the defendant, which can put a lien on the file." }
-          ] },
-          { t: "choice", q: "John Doe is a Medicare member. How do you open Medicare subrogation?", options: [
-            { a: "Wait until the case settles, then call Medicare", fb: "Medicare subrogation is opened as soon as the case is set up, whether or not he was treated under Medicare." },
-            { a: "Ask the treating hospital to notify Medicare", fb: "The firm opens it: send the LOR and HIPAA to the BCRC, or open a claim in the Medicare portal." },
-            { a: "Send a Letter of Representation and HIPAA to Medicare's Benefits Coordination & Recovery Center, or open a claim in the Medicare portal", ok: true, fb: "Right. Do it as soon as the case is set up: Medicare clients are the exception to waiting for paid bills." }
-          ] },
-          { t: "choice", q: "John Doe's case has settled and you've requested Medicare's final lien. What will Medicare ask you to complete?", options: [
-            { a: "A new Letter of Representation", fb: "The LOR opened the claim. At settlement, Medicare asks for the Settlement Detail Document." },
-            { a: "The Settlement Detail Document, so it can work out what it's owed and whether the case qualifies for a reduction", ok: true, fb: "Right. The settlement details (gross amount, fees and costs) drive Medicare's final demand." },
-            { a: "An Abundance Letter", fb: "An Abundance Letter is for a paid claim missing from a lien. Medicare's final demand needs the Settlement Detail Document." }
           ] }
         ]
       },
@@ -226,21 +191,6 @@ Object.assign(window.CS_PRACTICE, {
         title: "Process questions",
         brief: ["Put the day's workflows in order, and pick the next step."],
         steps: [
-          { t: "order", proc: true, q: "Put Medicare's lien workflow in order.", items: [
-            "Identify Medicare involvement: age 65+, SSDI, ESRD or ALS",
-            "Report the injury claim to the BCRC with the accident and client details",
-            "Review the Conditional Payment Letter for unrelated services",
-            "Dispute unrelated charges with records or physician letters",
-            "Receive the Final Demand Letter with the amount owed",
-            "Pay, get proof of satisfaction, and upload it to the case file"
-          ] },
-          { t: "order", proc: true, q: "Put the Medicaid lien steps in order.", items: [
-            "Notify the State Medicaid Recovery Unit with the accident, attorney and claim details",
-            "Request the statutory lien calculation",
-            "Apply the state's own reduction rules",
-            "Negotiate, if the state allows it",
-            "Pay the agency and get the lien release and satisfaction confirmation"
-          ] },
           { t: "choice", proc: true, q: "You sent the Letter of Subrogation, the signed HIPAA and the HI card 20 days ago. What do you do next?", options: [
             { a: "Request the final lien", fb: "The final lien comes when the case moves to settlement. First confirm the letter was received." },
             { a: "Verify with the subrogation company that the letter was received and a case was set up", ok: true, fb: "Right. Confirm receipt within 15 to 30 days. The initial lien typically takes 30 days." },
@@ -250,11 +200,6 @@ Object.assign(window.CS_PRACTICE, {
             { a: "Request the final lien (some companies want the settlement information first), and update the disbursement sheet", ok: true, fb: "Right. Never issue settlement proceeds without the final payoff letter." },
             { a: "Pay the initial lien amount", fb: "The initial lien can change. Request the final lien before anything is paid." },
             { a: "Close the subrogation claim: the plan was notified", fb: "The claim stays open until the final lien is paid. Request the final lien now." }
-          ] },
-          { t: "choice", proc: true, q: "An ERISA plan's adjuster turns down your reduction request on a phone call. What is the next step in the escalation flow?", options: [
-            { a: "Tell John Doe the plan won't budge", fb: "Don't share ERISA opinions with the client. Follow the escalation flow: supervisor review comes next." },
-            { a: "Ask for a supervisor review", ok: true, fb: "Right. Phone call to the adjuster, then supervisor review, then a written justification, then attorney escalation." },
-            { a: "Go straight to the attorney", fb: "The attorney is the last step. After the adjuster's no, ask for a supervisor review, then send a written justification." }
           ] }
         ]
       }
@@ -416,7 +361,7 @@ Object.assign(window.CS_PRACTICE, {
 
   "cs3e-check": {
     title: "Day 3 Knowledge Check",
-    intro: "Check what you learned today about ERISA and government plan liens.",
+    intro: "Check what you learned today about ERISA plans, Medicare, Medicaid and VA liens.",
     scenarios: [
       {
         title: "ERISA & Government Plans",
@@ -457,6 +402,73 @@ Object.assign(window.CS_PRACTICE, {
             { a: "As a federal recovery claim: request the itemized charges, and resolve it with the VA before disbursing", ok: true, fb: "Right. Only accident-related care is reimbursed, negotiation is very limited, and the lien isn't closed until the release is confirmed." },
             { a: "John Doe handles it after the settlement", fb: "The claim is paid from the recovery. Resolve it before funds go out." },
           ] },
+        ]
+      },
+      {
+        title: "Medicare, Medicaid & the VA",
+        brief: ["Answer each question from the Medicare, Medicaid and VA slides."],
+        steps: [
+          { t: "choice", q: "Why is Medicare's lien letter so important to resolve before disbursing?", options: [
+            { a: "If Medicare's lien isn't paid, it can recover a multiple of the lien amount from any responsible party, including the law firm", ok: true, fb: "Right. The defendant's insurer, the client's insurer or the law firm can be held responsible. The slide calls it treble damages; the federal statute itself provides double damages." },
+            { a: "Medicare charges a late fee of 10% a month", fb: "The risk is multiple damages (the slide says up to three times, the statute double) claimed from any responsible party." },
+            { a: "Medicare will cancel the client's coverage", fb: "The risk is multiple damages, claimed from any responsible party, the law firm included." }
+          ] },
+          { t: "choice", q: "John Doe's case settles for $5,000.00, and he's a Medicare member. What option might apply?", options: [
+            { a: "Medicare waives its lien entirely", fb: "Medicare doesn't waive it. Under the Fixed Percentage Option it accepts 25% of the settlement." },
+            { a: "Medicare takes 50% of the lien amount", fb: "The fixed option is 25% of the settlement amount, not a share of the lien." },
+            { a: "Medicare accepts 25% of the settlement, whatever the size of its lien", ok: true, fb: "Right. It's the Fixed Percentage Option for small physical-trauma settlements: the slide says $5,000.00 or less, and since 10/02/2023 the ceiling is $10,000.00. It's quite uncommon." }
+          ] },
+          { t: "choice", q: "Medicaid has paid for John Doe's accident care and the case is settling. What should you keep in mind?", options: [
+            { a: "Medicaid's lien covers medical and lost wages", fb: "Medicaid liens are limited to medical expenses only." },
+            { a: "Every state lets you negotiate a Medicaid lien the same way", fb: "Each state has its own Medicaid recovery process, and not all states allow negotiation." },
+            { a: "Its lien is limited to medical expenses, the state's rules control any reduction, and the case isn't closed until the lien release is confirmed", ok: true, fb: "Right. Pay the final lien, get the lien release and satisfaction confirmation, and upload them to the case file and lien tracking system." }
+          ] },
+          { t: "choice", who: "Notice", line: "Notice of Lien · State Department of Community Health (Medicaid) · Recipient: John Doe", q: "Whose rules govern this lien?", options: [
+            { a: "The state's Medicaid recovery statute and process", ok: true, fb: "Right. Medicaid is state-administered: its lien and any reduction follow the state's statute, and not every state allows negotiation." },
+            { a: "ERISA: it's a health plan", fb: "Medicaid is a government program, not an ERISA plan." },
+            { a: "The treating provider's billing policy", fb: "This is Medicaid's own lien, under state law." }
+          ] },
+          { t: "choice", who: "Letter", line: "Benefits Coordination & Recovery Center · Conditional Payment Letter · Medicare beneficiary: John Doe", q: "What does this letter mean for the settlement?", options: [
+            { a: "Medicare has paid conditionally and must be repaid: review it for unrelated services, and get the final demand before disbursing", ok: true, fb: "Right. Under the Medicare Secondary Payer statute, Medicare pays conditionally when another party is liable, then recovers from the settlement." },
+            { a: "It's a courtesy notice: disburse and let Medicare bill the client", fb: "Medicare's claim follows the settlement funds. It has to be resolved before money goes out." },
+            { a: "Treat it like an ERISA plan and negotiate under the plan's terms", fb: "Medicare follows its own federal recovery rules, not an ERISA plan's terms." }
+          ] },
+          { t: "choice", q: "John Doe is a Medicare member. How do you open Medicare subrogation?", options: [
+            { a: "Wait until the case settles, then call Medicare", fb: "Medicare subrogation is opened as soon as the case is set up, whether or not he was treated under Medicare." },
+            { a: "Ask the treating hospital to notify Medicare", fb: "The firm opens it: send the LOR and HIPAA to the BCRC, or open a claim in the Medicare portal." },
+            { a: "Send a Letter of Representation and HIPAA to Medicare's Benefits Coordination & Recovery Center, or open a claim in the Medicare portal", ok: true, fb: "Right. Do it as soon as the case is set up: Medicare clients are the exception to waiting for paid bills." }
+          ] },
+          { t: "choice", q: "John Doe's case has settled and you've requested Medicare's final lien. What will Medicare ask you to complete?", options: [
+            { a: "A new Letter of Representation", fb: "The LOR opened the claim. At settlement, Medicare asks for the Settlement Detail Document." },
+            { a: "The Settlement Detail Document, so it can work out what it's owed and whether the case qualifies for a reduction", ok: true, fb: "Right. The settlement details (gross amount, fees and costs) drive Medicare's final demand." },
+            { a: "An Abundance Letter", fb: "An Abundance Letter is for a paid claim missing from a lien. Medicare's final demand needs the Settlement Detail Document." }
+          ] }
+        ]
+      },
+      {
+        title: "Process questions",
+        brief: ["Choose what you would do next on the job."],
+        steps: [
+          { t: "order", proc: true, q: "Put Medicare's lien workflow in order.", items: [
+            "Identify Medicare involvement: age 65+, SSDI, ESRD or ALS",
+            "Report the injury claim to the BCRC with the accident and client details",
+            "Review the Conditional Payment Letter for unrelated services",
+            "Dispute unrelated charges with records or physician letters",
+            "Receive the Final Demand Letter with the amount owed",
+            "Pay, get proof of satisfaction, and upload it to the case file"
+          ] },
+          { t: "order", proc: true, q: "Put the Medicaid lien steps in order.", items: [
+            "Notify the State Medicaid Recovery Unit with the accident, attorney and claim details",
+            "Request the statutory lien calculation",
+            "Apply the state's own reduction rules",
+            "Negotiate, if the state allows it",
+            "Pay the agency and get the lien release and satisfaction confirmation"
+          ] },
+          { t: "choice", proc: true, q: "An ERISA plan's adjuster turns down your reduction request on a phone call. What is the next step in the escalation flow?", options: [
+            { a: "Tell John Doe the plan won't budge", fb: "Don't share ERISA opinions with the client. Follow the escalation flow: supervisor review comes next." },
+            { a: "Ask for a supervisor review", ok: true, fb: "Right. Phone call to the adjuster, then supervisor review, then a written justification, then attorney escalation." },
+            { a: "Go straight to the attorney", fb: "The attorney is the last step. After the adjuster's no, ask for a supervisor review, then send a written justification." }
+          ] }
         ]
       }
     ]

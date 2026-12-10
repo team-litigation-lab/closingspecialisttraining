@@ -1,17 +1,28 @@
 {
- "id": "lesson-reductions-key",
- "title": "Reductions: Key Slides",
+ "id": "day4-d3-deck",
+ "title": "Day 4 · Reductions",
  "footer": "Lien Negotiator Role · Part 1",
  "slides": [
   {
    "type": "cover",
    "kicker": "Closing Specialist Training · Day 4",
-   "title": "Reductions: Key Slides",
+   "title": "Reductions",
    "src": [
     "ln1",
-    15
+    13
    ],
    "notes": ""
+  },
+  {
+   "type": "content",
+   "kicker": "Introduction",
+   "title": "Lien Negotiation",
+   "lead": "Lien Negotiation is the Process of communicating with Medical Providers, Insurance Companies, or Government Agencies to reduce or resolve Claims for Repayment (Liens) on a Personal Injury Settlement. The Goal is to lower the Amount owed, ensuring the Client receives the Highest Possible Share of their Settlement while satisfying all Legal and Contractual Obligations.",
+   "notes": "Once liens are identified, we negotiate them. Lien negotiation is the process of communicating with medical providers, insurance companies, or government agencies to reduce or resolve claims for repayment on a personal injury settlement. The goal is to lower the amount owed so the client receives the highest possible share of the settlement, while still satisfying all legal and contractual obligations. We reduce, we do not avoid.",
+   "src": [
+    "ln1",
+    13
+   ]
   },
   {
    "type": "content",
@@ -26,27 +37,6 @@
     "ln1",
     15
    ]
-  },
-  {
-   "type": "section",
-   "kicker": "Part Two",
-   "title": "Subrogation and Reduction",
-   "notes": "Two words you'll hear on every settled case: subrogation and reduction. Let's define each, then walk the eight steps.",
-   "src": [
-    "ln1",
-    18
-   ]
-  },
-  {
-   "type": "content",
-   "kicker": "Subrogation and Reduction",
-   "title": "What Is Subrogation?",
-   "notes": "Subrogation is the legal right of an insurance company or other third-party payer to seek reimbursement from the settlement for benefits it already paid on the client's behalf. The slide's example is simple. A PIP insurer pays six thousand dollars in medical bills, and the client later settles for thirty thousand. The PIP insurer may demand repayment of that six thousand, in full or in part, depending on state law and the policy terms. Notice that phrase. Whether and how much they can recover is not automatic, and it is the attorney's call, not ours. A common mistake is assuming that because insurance paid the bill, the bill is gone. Check question: who in our example has the subrogation right?",
-   "src": [
-    "ln1",
-    18
-   ],
-   "lead": "Subrogation is the Legal Right of an Insurance Company (or Other Third-party Payer) to seek Reimbursement from the Settlement or Award you receive, for Benefits they already paid on your Behalf."
   },
   {
    "type": "content",
@@ -224,6 +214,64 @@
     "Send a Request for Reduction preferably via Email or Snail Mail."
    ],
    "start": 2
+  },
+  {
+   "kicker": "Reduction",
+   "title": "Steps to Request a Reduction",
+   "lead": "To request a Reduction on Subrogation Liens, you generally need to follow these Steps:",
+   "bullets": [
+    "Identify the Subrogation Lien Holder: Determine which Insurance Company or Entity holds the Lien. This could be the Client's Health Insurance Company, Auto Insurer, or another Party involved."
+   ],
+   "notes": "To request a reduction, the first step is identifying who actually holds the lien. It could be the client's health insurer, an auto insurer, or another party involved. Sending a reduction request to the wrong entity simply wastes time while the settlement sits. A common mistake is negotiating with one lien holder while a second is still unaddressed. How would you confirm you have found every lien holder?",
+   "type": "content",
+   "src": [
+    "hs5",
+    29
+   ]
+  },
+  {
+   "kicker": "Reduction",
+   "title": "Steps to Request a Reduction",
+   "notes": "Step three is preparing the request. Draft a formal request that states the reason for the reduction, such as financial hardship or the portion of the settlement used for medical expenses, and attach supporting documents such as financial statements, medical bills and settlement details. A specific, documented request is far more persuasive than a one-line email asking for a discount.",
+   "type": "content",
+   "src": [
+    "hs5",
+    31
+   ],
+   "lead": "To request a Reduction on Subrogation Liens, you generally need to follow these Steps:",
+   "bullets": [
+    "Prepare a Reduction Request: Draft a Formal Request for a Reduction in the Lien Amount. This Request should include:",
+    "The Reason for the Reduction (e.g., Financial Hardship, Portion of the Settlement used for Medical Expenses)."
+   ]
+  },
+  {
+   "kicker": "Reduction",
+   "title": "Steps to Request a Reduction",
+   "notes": "Step three is preparing the request. Draft a formal request that states the reason for the reduction, such as financial hardship or the portion of the settlement used for medical expenses, and attach supporting documents such as financial statements, medical bills and settlement details. A specific, documented request is far more persuasive than a one-line email asking for a discount.",
+   "type": "content",
+   "src": [
+    "hs5",
+    31
+   ],
+   "bullets": [
+    "Supporting Documentation to justify the Request (e.g., Financial Statements, Medical Bills, Settlement Details)."
+   ]
+  },
+  {
+   "kicker": "Reduction",
+   "title": "Requesting for Reduction",
+   "lead": "You can request a Reduction of the Subrogation Lien Amount, leading to three Possible Outcomes:",
+   "bullets": [
+    "Approved Reduction: Your Request is approved, and you can pay the Lower Amount.",
+    "Rejected Request: Your Request for Lien Reduction is denied.",
+    "Counter Offer: Insurance Companies may counter with a Different Amount, asking for Settlement Information before you decide whether to accept their Offer."
+   ],
+   "notes": "A reduction request leads to one of three outcomes. It may be approved, and you pay the lower amount. It may be rejected, and the request is denied. Or the insurer may counter with a different amount, often asking for settlement information first. Whatever happens, get the result in writing, and do not accept a counter offer without checking with the attorney.",
+   "type": "content",
+   "src": [
+    "hs5",
+    34
+   ]
   },
   {
    "type": "content",
