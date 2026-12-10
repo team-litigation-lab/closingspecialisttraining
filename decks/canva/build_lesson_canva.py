@@ -25,16 +25,28 @@ def deck_days():
     return out
 
 
+def deck_picks():
+    """The slides a lesson module keeps (pick: 1-based numbers in js/cs-course.js), so the Canva copy matches the course."""
+    out = {}
+    for line in COURSE.read_text(encoding="utf-8").splitlines():
+        m = re.search(r'kind: "slides".*?deck: "([a-z0-9-]+)".*?pick: \[([0-9, ]+)\]', line)
+        if m:
+            out.setdefault(m.group(1), [int(x) for x in m.group(2).split(",")])
+    return out
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     lessons = json.loads((SRC / "lessons.json").read_text(encoding="utf-8"))
-    days = deck_days()
+    days, picks = deck_days(), deck_picks()
     for lesson, spec in lessons.items():
         decks, slides = {}, []
         for key, page in spec["pages"]:
             if key not in decks:
                 decks[key] = json.loads((SRC / f"{key}.json").read_text(encoding="utf-8"))
             slides += [s for s in decks[key]["slides"] if s.get("src") == [key, page] and s.get("type", "content") != "cover"]
+        if lesson in picks:
+            slides = [slides[n - 1] for n in picks[lesson] if n <= len(slides)]
         first = decks[spec["pages"][0][0]]
         day = days.get(lesson)
         label = f"Closing Specialist Training · Day {day}" if day else "Closing Specialist Training"

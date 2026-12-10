@@ -62,6 +62,12 @@ window.LN_COURSE = {
         "Name the LV file and log it with the Notes and Tasks templates",
         "Complete the recorded LV demo in 45 minutes or less"
       ],
+      takeaways: [
+        "A lien is paid from the settlement before the client is",
+        "Identify every lien holder from the intake",
+        "Verify every balance in writing with an LV request",
+        "Spot duplicate liens and keep the tracker current"
+      ],
       topics: [
         { h: "What Liens Are, Who Holds Them and How to Identify Them", slides: "1–16" },
         { h: "Lien Balance Verification Essentials: Why Verify, the Request Step by Step, the CMS, the Final Lien Ledger and Tracking", slides: "LV 1–21" },
@@ -80,7 +86,7 @@ window.LN_COURSE = {
       },
       modules: [
         { id: "d1-deck", kind: "slides", deck: "liens-key", title: "Liens & Lien Holders", slides: 31,
-          note: "What a lien is, who holds one and how to identify them. Subrogation and reductions are taught on Day 2 and Day 4." },
+          note: "What a lien is, who holds one and how to identify them. Subrogation is taught on Day 2, ERISA and government plans on Day 3, and reductions on Day 4." },
         { id: "d1-video", kind: "video", title: "Liens, Lien Holders & Reductions",
           link: "https://drive.google.com/file/d/1rmdqifC5m_3c9FYDZkrzsUampVKmUMaY/view" },
         { id: "d1-liens-lab", kind: "practice", sim: "lv1-sim", title: "Lien Verification Email Sim", label: "LV Email Sim", note: "Open John Doe's settled file, identify every lien holder, and e-mail each one for a lien balance verification." },
@@ -131,6 +137,12 @@ window.LN_COURSE = {
         "Request the final lien when the case moves to settlement, update the disbursement sheet, and weigh a cost-benefit analysis before fighting a bill",
         "Request a reduction and handle each outcome: approved, rejected or a counter offer"
       ],
+      takeaways: [
+        "A Notice of Lien means the plan expects repayment from the settlement",
+        "Send the Letter of Subrogation with the signed HIPAA and the HI card",
+        "Audit the lien against the bills: Abundance Letter or Removal Request",
+        "Request the final lien before disbursing"
+      ],
       topics: [
         { h: "What Health Insurance Subrogation Is", slides: "Essentials 1–6" },
         { h: "Types of Health Insurance", slides: "Essentials 7–10" },
@@ -172,40 +184,36 @@ window.LN_COURSE = {
     },
     {
       day: 3,
-      title: "Settlement Negotiation",
-      theme: "ERISA & Government Plans, Releases, Settlement Resistance & Process Questions",
-      icon: "⚖️",
+      title: "ERISA & Government Plans",
+      theme: "ERISA, Medicare, Medicaid, VA & TRICARE Liens",
+      icon: "🏛️",
       objectives: [
         "Tell a self-funded ERISA plan from a fully insured one, and work Medicare, Medicaid, VA and TRICARE liens step by step",
-        "Explain the post-settlement process, and how you work with attorneys, clients and providers",
-        "Tell statutory, contractual and medical provider liens apart, and what each means legally",
-        "Know the documents a case needs, from a simple case to one with third-party liens, child support and extensive treatment",
-        "Build a persuasive reduction request: what providers weigh, and the documentation that moves them",
-        "Explain a settlement release, what the client waives, and why the terms are reviewed with the client",
-        "Hold the ethical line: the decision to settle is the client's, and offers and counteroffers belong to the attorney"
+        "Check the plan type before you ask for a reduction: it decides which rules you can lean on",
+        "Audit a plan's itemization against the bills, and request the corrected or final lien in writing",
+        "Never promise a client an ERISA reduction: escalate to the attorney"
       ],
       topics: [
         { h: "ERISA Liens: Basics, Verification and Negotiation", slides: "ERISA 1–13" },
         { h: "Government Plans: Medicare, Medicaid & the VA", slides: "ERISA 14–18" },
-        { h: "Health Plan Guide: Whose Law Governs the Reduction" },
-        { h: "Settlement Negotiation: the Post-Settlement Process, Liens, Resistance, the Release, the Net Sheet and the Closing Statement" },
-        { h: "Digital Handouts: Required Documents, Settlement Resistance, Settlement Release, Net Sheet, Closing Statement" },
-        { h: "Answering Process Questions (individual activity)" }
+        { h: "Health Plan Guide: Whose Law Governs the Reduction" }
+      ],
+      takeaways: [
+        "Check the plan type before asking for a reduction",
+        "Self-funded ERISA: federal law and the plan's own terms govern",
+        "Fully insured plan: state law governs the reduction",
+        "Medicare, Medicaid, VA and TRICARE each follow their own recovery rules",
+        "Request the plan documents when the letter doesn't say"
       ],
       trainerNotes: {
-        "agenda": ["AM: ERISA & Government Plan Liens, then the Digital Handouts and Answering Process Questions. PM: the discussion."],
-        "d4-questions": [
-          "If time is limited, use only the five ★ Core questions.",
-          "After the discussion, send these materials in the training GC: https://drive.google.com/drive/folders/16YmI2zIJYxqbAeyYIaTxzYSapTv7ukz-",
-          "Discussion folder: https://drive.google.com/drive/folders/1sQRjiWureRoEK1eyS2t6rG5SCb91QL2w"
-        ]
+        "agenda": ["AM: ERISA & Government Plan Liens (the slides and the recorded session). PM: the Health Plan Guide, the TRICARE / ERISA simulation and the Knowledge Check."]
       },
       modules: [
-        { id: "d2-deck", kind: "slides", group: "AM · ERISA & Government Plans", deck: "erisa-key", title: "ERISA & Government Plan Liens", slides: 44,
+        { id: "d2-deck", kind: "slides", deck: "erisa-key", title: "ERISA & Government Plan Liens", slides: 44,
           note: "The key slides." },
-        { id: "d2-video", kind: "video", group: "AM · ERISA & Government Plans", title: "Health Subrogation: ERISA & Government Plan Liens",
+        { id: "d2-video", kind: "video", title: "Health Subrogation: ERISA & Government Plan Liens",
           link: "https://drive.google.com/file/d/1sUjQCpEqkrvf802Ck23aajx4Z2ox8zgE/view" },
-        { id: "d2-plan-guide", kind: "guide", group: "AM · ERISA & Government Plans", title: "Health Plan Guide", label: "Health Plan Guide",
+        { id: "d2-plan-guide", kind: "guide", title: "Health Plan Guide", label: "Health Plan Guide",
           sections: [
             { h: "Whose law governs the reduction", rows: [
               ["Fully insured group plan", "State law governs the reduction"],
@@ -218,13 +226,81 @@ window.LN_COURSE = {
               ["Request it in writing", "Request the corrected or final lien in writing, and keep it with the file"]
             ] }
           ] },
-        { id: "d2-plans-lab", kind: "practice", group: "AM · ERISA & Government Plans", sim: "hs5-sim", title: "Simulation: TRICARE, ERISA, Reductions and PIP", label: "Simulation", note: "Work TRICARE, ERISA and personal plans, a reduction request and counter offer, UM/UIM and PIP against health insurance." },
-        { id: "d4-deck", kind: "slides", deck: "settlement-key", title: "Settlement Negotiation", group: "AM · Answering Process Questions",
+        { id: "d2-plans-lab", kind: "practice", sim: "hs5-sim", title: "Simulation: TRICARE, ERISA, Reductions and PIP", label: "Simulation", note: "Work TRICARE, ERISA and personal plans, a reduction request and counter offer, UM/UIM and PIP against health insurance." },
+        { id: "d3-erisa-check", kind: "practice", sim: "cs3e-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lesson, scored out of 100, with feedback on every answer." },
+      ]
+    },
+    {
+      day: 4,
+      title: "Settlement Negotiation & Reductions",
+      theme: "Releases, Process Questions, Reduction Requests & the Initial Net Sheet",
+      icon: "⚖️",
+      objectives: [
+        "Explain the post-settlement process, and how you work with attorneys, clients and providers",
+        "Explain a settlement release, what the client waives, and why the terms are reviewed with the client",
+        "Hold the ethical line: the decision to settle is the client's, and offers and counteroffers belong to the attorney",
+        "Tell statutory, contractual and medical provider liens apart, and know the documents a case needs",
+        "Work a settled case from the executed release to the Reduction Requests",
+        "Square every bill with the PIP log, and draft the initial Net Sheet",
+        "Build a persuasive Bill Reduction Request under the firm's naming convention and subject line",
+        "Give every reduction a reason and the math, in writing, and get a written payoff"
+      ],
+      topics: [
+        { h: "Settlement Negotiation: the Post-Settlement Process, Liens, Resistance, the Release, the Net Sheet and the Closing Statement" },
+        { h: "Digital Handouts: Required Documents, Settlement Resistance, Settlement Release, Net Sheet, Closing Statement" },
+        { h: "Answering Process Questions (individual activity)" },
+        { h: "Reductions: Subrogation vs. Reduction, the Eight Steps and Medical Bill Reductions" },
+        { h: "Know Your Tools: the Lien Desk, Case File, PIP Log, Net Sheet, Email and Drafts" },
+        { h: "Your Case: the Release, the Initial Net Sheet and the Reduction Request" },
+        { h: "The Initial Net Sheet" },
+        { h: "Reduction & Disbursement Training" }
+      ],
+      takeaways: [
+        "The decision to settle is the client's",
+        "Review the release terms with the client",
+        "Square every bill with the PIP log",
+        "Every reduction needs a reason and the math, in writing",
+        "Get the payoff in writing"
+      ],
+      trainerNotes: {
+        "agenda": ["AM: Settlement Negotiation, the Digital Handouts and Answering Process Questions, then the discussion. PM: Reductions, Know Your Tools and Your Case (the release, the initial Net Sheet and the Reduction Request)."],
+        "d4-questions": [
+          "If time is limited, use only the five ★ Core questions.",
+          "After the discussion, send these materials in the training GC: https://drive.google.com/drive/folders/16YmI2zIJYxqbAeyYIaTxzYSapTv7ukz-",
+          "Discussion folder: https://drive.google.com/drive/folders/1sQRjiWureRoEK1eyS2t6rG5SCb91QL2w"
+        ]
+      },
+      modules: [
+        { id: "d4-deck", kind: "slides", deck: "settlement-key", title: "Settlement Negotiation", slides: 28, pick: [1, 2, 4, 6, 7, 9, 11, 12, 13, 15, 17, 19, 20, 21, 28, 29, 31, 32, 34, 35, 37, 38, 39, 40, 44, 45, 46, 47], group: "AM · Settlement Negotiation & Process Questions",
           note: "Releases, settlement resistance, the net sheet and the closing statement." },
-        { id: "d4-practice", kind: "practice", sim: "settlement", title: "Simulation: Settlement Negotiation", label: "Simulation", group: "AM · Answering Process Questions",
+        { id: "d4-practice", kind: "practice", sim: "settlement", title: "Simulation: Settlement Negotiation", label: "Simulation", group: "AM · Settlement Negotiation & Process Questions",
           note: "An offer comes in: prepare what the attorney needs, handle a resistant client and review the release, within your role." },
-        { id: "d4-check", kind: "practice", sim: "cs4-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lesson, scored out of 100, with feedback on every answer." },
-        { id: "d4-questions", kind: "questions", title: "Process Questions", label: "Process Questions", group: "AM · Answering Process Questions",
+        { id: "d3-deck", kind: "slides", group: "PM · Lien Negotiation & Reductions", deck: "reductions-key", title: "Reductions", slides: 21, pick: [1, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 23, 24, 26, 28, 29, 33],
+          note: "The reduction lessons from the Lien Negotiator deck: when lien negotiation starts, subrogation vs. reduction, the eight steps from the third-party payors to close-out, and medical bill reductions." },
+        { id: "d3-tools", kind: "tools", group: "PM · Lien Negotiation & Reductions", title: "Know Your Tools", label: "Know Your Tools",
+          note: "Everything you use to work a settled case, before you start yours.",
+          items: [
+            { icon: "🗂", name: "Lien Desk", what: "Your assigned case, start to finish: Tasks, Case File, Email, Net Sheet and Drafts in one place.", how: "Top bar → 🗂 Lien Desk, or the Case Activity step.", go: "desk" },
+            { icon: "📁", name: "Case File", what: "The release(s), the settlement letter, itemized bills and ledgers, the PIP log, lien notices and payoff letters, the cost ledger and the retainer.", how: "Check every date: a bill or payoff can be out of date." },
+            { icon: "📊", name: "PIP Log", what: "What the PIP carrier paid each provider, and when. The provider's own ledger can lag behind it.", how: "Square every bill with it: charges – PIP – other payments – adjustments = balance owed." },
+            { icon: "🧮", name: "Net Sheet", what: "NET SETTLEMENT CALCULATIONS: settlement, fees, expenses, medical bills, non-medical liens, total net settlement.", how: "✓ Check initial sheet (Day 4) and ✓ Check final sheet (Day 5) tell you what ties out." },
+            { icon: "✉️", name: "Email", what: "Your inbox for the case: the trainer, each provider's billing office, the lienholders and the client.", how: "Subject: Type of Request | LAST NAME, FIRST NAME. Include the client's full name and DOL." },
+            { icon: "✍️", name: "Drafts", what: "The BILL REDUCTION REQUEST letter and the SETTLEMENT CLOSING STATEMENT, with a live preview.", how: "MED - Provider's name - Reduction Request (your first name) · Client's Name – Closing Statement (your name)." },
+            { icon: "🔎", name: "NPI Lookup", what: "Find a provider that isn't easily identifiable.", how: "npino.com, or npidb.org.", link: "https://npino.com/" },
+            { icon: "🏅", name: "Automated Grader", what: "Scores each round of case work out of 100, with what earned and missed points.", how: "Lien Desk → 📋 Tasks shows your score; it updates as you work." }
+          ] },
+        { id: "d3-practice", kind: "practice", group: "PM · Lien Negotiation & Reductions", sim: "negotiation", title: "Simulation: Reduction Call with a Provider", label: "Simulation",
+          note: "Work out the pro-rata figures, then take the call with Riverton Spine & Rehab's billing office: every reduction needs a reason and the math, in writing." },
+        { id: "d3-lab", kind: "lab", group: "PM · Lien Negotiation & Reductions", stage: "day2", title: "Your Case: the Release, the Initial Net Sheet and the Reduction Request", label: "Case Activity",
+          note: "You're assigned a settled case. Download the Settlement Release(s) and handle the process from there: email the release(s) to your trainer, who sends back the fully executed release. Once it's in, draft the initial Net Sheet, up to the point where you'll send the Reduction Request." },
+        { id: "d3-netsheet", kind: "netsheet", group: "PM · Lien Negotiation & Reductions", stage: "initial", title: "The Initial Net Sheet", label: "Initial Net Sheet",
+          note: "Work your case's Net Sheet right here: the settlement, the fee, the expenses, and each provider's balance squared with the PIP log. Then ✓ Check initial sheet." },
+        { id: "d3-training", kind: "videos", group: "PM · Lien Negotiation & Reductions", title: "Reduction & Disbursement Training", label: "Training Video",
+          note: "How reductions are asked for, agreed and paid out of the settlement.",
+          items: [
+            { title: "Reduction & Disbursement Training", label: "Training Video", link: "https://drive.google.com/file/d/1rv1Vwatczu3JVegzpEA_pAMxwXsO0EIl/view" }
+          ] },
+        { id: "d4-questions", kind: "questions", title: "Process Questions", label: "Process Questions", group: "AM · Settlement Negotiation & Process Questions",
           naming: "Closing_Specialist_Process_Questions_Answers (your name)",
           // core: the five the facilitator uses when time is limited. keys: the automated grader's key concepts, each
           // a group of words of which any one counts (a stem like "negotiat" matches negotiate / negotiation).
@@ -241,53 +317,6 @@ window.LN_COURSE = {
             { q: "Analyze the net sheet's function in summarizing what the client will receive after deductions. Why must it match the closing statement exactly?", core: true, keys: [["net sheet"], ["deduct", "fee", "cost", "lien"], ["receive", "net", "take home", "take-home"], ["match", "same", "consisten", "exact"], ["closing statement"]] },
             { q: "Judge whether the net sheet should be presented before or after lien negotiations are finalized and why.", keys: [["before", "after"], ["final", "finaliz", "agreed", "approved"], ["reduc", "negotiat"], ["accurate", "exact", "change", "estimate"], ["client"]] },
             { q: "Assess whether it's appropriate for the legal team to pressure clients to accept settlements. Where is the ethical boundary?", keys: [["pressure", "coerc", "force"], ["ethic", "professional", "rule"], ["client"], ["decision", "decide", "choice", "informed", "right"], ["attorney", "advice", "advise", "recommend"]] }
-          ] }
-      ]
-    },
-    {
-      day: 4,
-      title: "Lien Negotiation & Reductions",
-      theme: "Reduction Requests & the Initial Net Sheet",
-      icon: "🤝",
-      objectives: [
-        "Work a settled case from the executed release to the Reduction Requests",
-        "Square every bill with the PIP log: charges – PIP – other payments – adjustments = balance owed",
-        "Draft the initial Net Sheet: settlement, fees, expenses, medical bills and liens",
-        "Draft a Bill Reduction Request under the firm's naming convention and subject line",
-        "Give every reduction a reason and the math, in writing, and get a written payoff"
-      ],
-      topics: [
-        { h: "Reductions: Subrogation vs. Reduction, the Eight Steps and Medical Bill Reductions", slides: "1–18" },
-        { h: "Know Your Tools: the Lien Desk, Case File, PIP Log, Net Sheet, Email and Drafts" },
-        { h: "Your Case: the Release, the Initial Net Sheet and the Reduction Request" },
-        { h: "The Initial Net Sheet" },
-        { h: "Reduction & Disbursement Training" }
-      ],
-      modules: [
-        { id: "d3-deck", kind: "slides", deck: "reductions-key", title: "Reductions", slides: 33,
-          note: "The reduction lessons from the Lien Negotiator deck: when lien negotiation starts, subrogation vs. reduction, the eight steps from the third-party payors to close-out, and medical bill reductions." },
-        { id: "d3-tools", kind: "tools", title: "Know Your Tools", label: "Know Your Tools",
-          note: "Everything you use to work a settled case, before you start yours.",
-          items: [
-            { icon: "🗂", name: "Lien Desk", what: "Your assigned case, start to finish: Tasks, Case File, Email, Net Sheet and Drafts in one place.", how: "Top bar → 🗂 Lien Desk, or the Case Activity step.", go: "desk" },
-            { icon: "📁", name: "Case File", what: "The release(s), the settlement letter, itemized bills and ledgers, the PIP log, lien notices and payoff letters, the cost ledger and the retainer.", how: "Check every date: a bill or payoff can be out of date." },
-            { icon: "📊", name: "PIP Log", what: "What the PIP carrier paid each provider, and when. The provider's own ledger can lag behind it.", how: "Square every bill with it: charges – PIP – other payments – adjustments = balance owed." },
-            { icon: "🧮", name: "Net Sheet", what: "NET SETTLEMENT CALCULATIONS: settlement, fees, expenses, medical bills, non-medical liens, total net settlement.", how: "✓ Check initial sheet (Day 4) and ✓ Check final sheet (Day 5) tell you what ties out." },
-            { icon: "✉️", name: "Email", what: "Your inbox for the case: the trainer, each provider's billing office, the lienholders and the client.", how: "Subject: Type of Request | LAST NAME, FIRST NAME. Include the client's full name and DOL." },
-            { icon: "✍️", name: "Drafts", what: "The BILL REDUCTION REQUEST letter and the SETTLEMENT CLOSING STATEMENT, with a live preview.", how: "MED - Provider's name - Reduction Request (your first name) · Client's Name – Closing Statement (your name)." },
-            { icon: "🔎", name: "NPI Lookup", what: "Find a provider that isn't easily identifiable.", how: "npino.com, or npidb.org.", link: "https://npino.com/" },
-            { icon: "🏅", name: "Automated Grader", what: "Scores each round of case work out of 100, with what earned and missed points.", how: "Lien Desk → 📋 Tasks shows your score; it updates as you work." }
-          ] },
-        { id: "d3-practice", kind: "practice", sim: "negotiation", title: "Simulation: Reduction Call with a Provider", label: "Simulation",
-          note: "Work out the pro-rata figures, then take the call with Riverton Spine & Rehab's billing office: every reduction needs a reason and the math, in writing." },
-        { id: "d3-lab", kind: "lab", stage: "day2", title: "Your Case: the Release, the Initial Net Sheet and the Reduction Request", label: "Case Activity",
-          note: "You're assigned a settled case. Download the Settlement Release(s) and handle the process from there: email the release(s) to your trainer, who sends back the fully executed release. Once it's in, draft the initial Net Sheet, up to the point where you'll send the Reduction Request." },
-        { id: "d3-netsheet", kind: "netsheet", stage: "initial", title: "The Initial Net Sheet", label: "Initial Net Sheet",
-          note: "Work your case's Net Sheet right here: the settlement, the fee, the expenses, and each provider's balance squared with the PIP log. Then ✓ Check initial sheet." },
-        { id: "d3-training", kind: "videos", title: "Reduction & Disbursement Training", label: "Training Video",
-          note: "How reductions are asked for, agreed and paid out of the settlement.",
-          items: [
-            { title: "Reduction & Disbursement Training", label: "Training Video", link: "https://drive.google.com/file/d/1rv1Vwatczu3JVegzpEA_pAMxwXsO0EIl/view" }
           ] },
         { id: "d3-check", kind: "practice", sim: "cs3-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." }
       ]
@@ -303,6 +332,12 @@ window.LN_COURSE = {
         "Draft the Closing Statement and make it match the Net Sheet exactly",
         "Send the Closing Statement with the Settlement Release Form(s) to the client, under the firm's naming conventions",
         "Pass the live demo: Net Sheet, Reduction Request and Closing Statement"
+      ],
+      takeaways: [
+        "Request updated bills where the file is out of date",
+        "The Closing Statement must match the Net Sheet exactly",
+        "Never disburse without the final payoff letter",
+        "Follow the naming conventions and subject lines"
       ],
       topics: [
         { h: "Live Demo: Drafting and Sending the Reduction Request and the Closing Statement" },
