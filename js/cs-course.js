@@ -200,6 +200,7 @@ window.LN_COURSE = {
         { h: "Medicare: the Conditional Payment Letter, the Demand and the Fixed Percentage Option" },
         { h: "Medicaid: the State's Lien, State Rules and Medicaid vs. Medicare" },
         { h: "Veterans Affairs (VA): the Assertion of Claim to Closure" },
+        { h: "Mock websites: the Medicare Recovery Portal, the Form 5500 search and a plan's recovery portal, and the Medicaid TPL portal" },
         { h: "Health Plan Guide: Whose Law Governs the Reduction" }
       ],
       takeaways: [
@@ -210,15 +211,51 @@ window.LN_COURSE = {
         "Request the plan documents when the letter doesn't say"
       ],
       trainerNotes: {
-        "agenda": ["AM: ERISA & Government Plan Liens (the slides and the recorded session). PM: the Health Plan Guide, the TRICARE / ERISA simulation and the Knowledge Check."]
+        "agenda": ["AM: ERISA & Government Plan Liens (the slides and the recorded session). PM: the mock websites (Form 5500 search and the plan recovery portal, the Medicare Recovery Portal, the Medicaid TPL portal), the Medicaid and Health Plan Guides, the VA & TRICARE simulation and the Knowledge Check."]
       },
       modules: [
         { id: "d2-deck", kind: "slides", deck: "erisa-key", slides: 23, pick: ["hs-essentials#7", "hs-essentials#10", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], title: "ERISA Plans",
           note: "ERISA plans: why they differ, self-funded vs. fully insured, spotting one, the workflow and negotiation." },
+        { id: "d3-erisa-portal", kind: "practice", sim: "portal-erisa", title: "Mock Website: Form 5500 Search & the Plan's Recovery Portal", label: "Mock Website",
+          note: "Classify John's plan on a replica of the Form 5500 filing search, then work the lien on a fictional administrator's recovery portal: documents, plan documents, disputes, the reduction request and the close-out." },
         { id: "d3-medicare", kind: "slides", deck: "erisa-key", slides: 12, pick: [22, "hs-essentials#8", "hs-essentials#9", "liens-key#14", "hs-essentials#34", "hs-essentials#35", "hs-essentials#36", "hs-essentials#37", "hs-essentials#38", "hs-essentials#39", 23, 24], title: "Medicare",
           note: "Medicare from intake to the final demand: the Conditional Payment Letter, why it must be paid, and the Fixed Percentage Option." },
+        { id: "d3-medicare-portal", kind: "practice", sim: "portal-medicare", title: "Mock Website: Medicare Recovery Portal", label: "Mock Website",
+          note: "On a training replica of Medicare's recovery portal: report the case, upload the Proof of Representation, dispute unrelated claims, submit the settlement, check the Final Demand and pay it within 60 days." },
         { id: "d3-medicaid", kind: "slides", deck: "erisa-key", slides: 18, pick: ["liens-key#15", "liens-key#16", 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, "hs-essentials#40", "hs-essentials#41", "hs-essentials#42", "hs-essentials#43", "hs-essentials#44", "hs-essentials#45"], title: "Medicaid",
           note: "Medicaid's statutory right to be repaid: identifying it, notifying the state, its lien amount and each state's rules." },
+        { id: "d3-medicaid-guide", kind: "guide", title: "Medicaid Lien Guide", label: "Medicaid Lien Guide",
+          sections: [
+            { h: "Where Medicaid's right comes from", rows: [
+              ["Federal law", "Every state Medicaid program must seek repayment from liable third parties, and the recipient assigns their medical-payment rights to the state (42 U.S.C. § 1396a(a)(25), § 1396k)"],
+              ["State law", "Each state's statute creates the lien, says how notice is given and sets the recovery formula"],
+              ["Managed care", "A Medicaid managed care plan (MCO) may assert its own lien for what it paid: confirm whether the state, the MCO or both are claiming"]
+            ], p: "Find out at intake whether the client is on Medicaid, and notify the state's Third Party Liability (TPL) unit early." },
+            { h: "What the Supreme Court says", rows: [
+              ["Arkansas v. Ahlborn (2006)", "The state may recover only from the part of the settlement that is for medical expenses, not the whole settlement"],
+              ["Wos v. E.M.A. (2013)", "A state can't take a fixed one-third of every settlement without a way to prove a lower medical share"],
+              ["Gallardo v. Marstiller (2022)", "The state may recover from the part for past and future medical expenses"]
+            ], p: "Allocation arguments are the attorney's: you flag them, and hold the disputed amount in trust." },
+            { h: "State formulas: examples", rows: [
+              ["Florida (§ 409.910(11)(f))", "Fees deemed 25% of the recovery; after fees and taxable costs, Medicaid takes half of what remains, capped at what it paid. The attorney can ask an administrative judge for a lower amount"],
+              ["Pro-rata states", "Medicaid's lien is reduced by its share of the fees and costs, like Medicare's procurement-cost reduction"],
+              ["Every state", "Check the state's own statute and its TPL unit's forms: the formula, the notice and the payment rules differ"]
+            ] },
+            { h: "The Medicaid lien, step by step", rows: [
+              ["1. Notify", "Tell the TPL unit about the claim; get the Notice of Lien and the claims history"],
+              ["2. Audit", "Dispute every claim that isn't accident-related, with records"],
+              ["3. Report the settlement", "Send the total recovery, the fees and the costs"],
+              ["4. Final amount", "Get the state's final lien in writing (apply the formula and check it)"],
+              ["5. Pay and release", "Pay from the trust account and get the satisfaction of lien before the client's share goes out"]
+            ] },
+            { h: "Medicaid vs. Medicare", rows: [
+              ["Who runs it", "Medicaid: each state (and its MCOs). Medicare: the federal government"],
+              ["Amount", "Medicaid: the state's formula and Ahlborn/Gallardo limits. Medicare: conditional payments less procurement costs"],
+              ["Deadline", "Medicaid: the state's rules. Medicare: 60 days from the Final Demand"]
+            ] }
+          ] },
+        { id: "d3-medicaid-portal", kind: "practice", sim: "portal-medicaid", title: "Mock Website: Medicaid TPL Portal", label: "Mock Website",
+          note: "On a training replica of a state Medicaid Third Party Liability portal: find the case, dispute unrelated claims, report the settlement and work the state's recovery formula." },
         { id: "d3-va", kind: "slides", deck: "erisa-key", slides: 11, pick: ["liens-key#17", 35, 36, 37, 38, 39, 40, 41, 42, 43, 44], title: "Veterans Affairs (VA)",
           note: "A VA assertion of claim: identifying VA care, itemized charges, limited negotiation and closing the lien." },
         { id: "d2-video", kind: "video", title: "Health Subrogation: ERISA & Government Plan Liens",
@@ -236,7 +273,7 @@ window.LN_COURSE = {
               ["Request it in writing", "Request the corrected or final lien in writing, and keep it with the file"]
             ] }
           ] },
-        { id: "d3-gov-lab", kind: "practice", sim: "gov-plans", title: "Simulation: ERISA & Government Plan Letters", label: "Simulation", note: "Act on the letters that land on the file: a self-funded ERISA plan, Medicare's Conditional Payment Letter, a Medicaid notice, the VA and TRICARE." },
+        { id: "d3-gov-lab", kind: "practice", sim: "gov-plans", title: "Simulation: VA & TRICARE Letters", label: "Simulation", note: "Act on the VA and TRICARE letters that land on the file." },
         { id: "d3-erisa-check", kind: "practice", sim: "cs3e-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lesson, scored out of 100, with feedback on every answer." },
       ]
     },

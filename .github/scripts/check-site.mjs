@@ -34,10 +34,11 @@ const { LN_COURSE, lnEmbed, CS_DECKS, CS_PRACTICE } = ctx.window;
 for (const [k, sim] of Object.entries(CS_PRACTICE || {})) for (const sc of sim.scenarios || []) {
   if (!sc.title || !Array.isArray(sc.brief) || !Array.isArray(sc.steps) || !sc.steps.length) fail.push(`js/cs-practice.js ${k}: every scenario needs a title, a brief and steps`);
   for (const st of sc.steps || []) {
-    if (!['choice', 'fields', 'number', 'order'].includes(st.t)) fail.push(`js/cs-practice.js ${k}: unknown step kind ${st.t}`);
+    if (!['choice', 'fields', 'number', 'order', 'pick'].includes(st.t)) fail.push(`js/cs-practice.js ${k}: unknown step kind ${st.t}`);
     if (st.t === 'choice' && ((st.options || []).filter((o) => o.ok).length !== 1 || st.options.some((o) => !o.fb))) fail.push(`js/cs-practice.js ${k}: "${st.q}" needs exactly one right option, and feedback on every option`);
     if (st.t === 'fields' && (st.fields || []).some((f) => { try { new RegExp(f.re, 'i'); return !f.answer; } catch (e) { return true; } })) fail.push(`js/cs-practice.js ${k}: "${st.q}" has a box without a valid rule or answer`);
     if (st.t === 'number' && (typeof st.answer !== 'number' || typeof st.tol !== 'number')) fail.push(`js/cs-practice.js ${k}: "${st.q}" needs a numeric answer and tol`);
+    if (st.t === 'pick' && !((st.items || []).length > 1 && st.items.some((x) => x.ok) && st.fb)) fail.push(`js/cs-practice.js ${k}: "${st.q}" needs 2+ items, at least one right, and feedback`);
     if (st.t === 'order' && !((st.items || []).length > 2)) fail.push(`js/cs-practice.js ${k}: "${st.q}" needs at least 3 items`);
   }
 }

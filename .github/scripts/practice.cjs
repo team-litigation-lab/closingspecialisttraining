@@ -66,13 +66,17 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
         assert.equal(await p.locator(`${box} .px-fb.bad`).count(), 0, `${m.id}: the model answers pass their rules`);
       } else if (st.t === 'number') {
         await p.fill(`#px-${m.id}-n`, String(st.answer)); await p.click(`${box} button:has-text("Check")`);
+      } else if (st.t === 'pick') {
+        for (const [i, x] of st.items.entries()) if (x.ok) await p.check(`#px-${m.id}-p${i}`);
+        await p.click(`${box} button:has-text("Check")`);
+        assert.equal(await p.locator(`${box} ul.px-picks li.bad`).count(), 0, `${m.id}: the right picks pass`);
       } else if (st.t === 'order') {
         for (const item of st.items) await p.locator(`${box} .px-opt`, { hasText: item }).first().click();
       }
       await p.click(`${box} .px-next button`);
     }
     const score = await p.evaluate((id) => CSPractice.score(id), m.id);
-    assert.equal(score, qaN === 0 ? Math.round(100 * (await p.evaluate((id) => { const sim = CS_PRACTICE[COURSE.days.flatMap((d) => d.modules).find((x) => x.id === id).sim]; const w = CSPractice.steps(sim).reduce((a, s) => a + (s.st.t === 'fields' ? s.st.fields.length : s.st.t === 'order' ? s.st.items.length : 1), 0); return (w - 1) / w; }, m.id))) : 100, `${m.id}: scored`);
+    assert.equal(score, qaN === 0 ? Math.round(100 * (await p.evaluate((id) => { const sim = CS_PRACTICE[COURSE.days.flatMap((d) => d.modules).find((x) => x.id === id).sim]; const w = CSPractice.steps(sim).reduce((a, s) => a + (s.st.t === 'fields' ? s.st.fields.length : s.st.t === 'order' || s.st.t === 'pick' ? s.st.items.length : 1), 0); return (w - 1) / w; }, m.id))) : 100, `${m.id}: scored`);
     assert.match(await p.textContent(`#px-${m.id} .px-done h3`), /\/100/);
     if (qaN === 0) wrongId = m.id;
     qaN++;
