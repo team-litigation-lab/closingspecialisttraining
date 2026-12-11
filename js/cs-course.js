@@ -39,7 +39,7 @@
 window.LN_COURSE = {
   title: "Settlement and Liens Specialist Training",
   track: "Settlement and Liens Specialist Track",
-  headline: "Settlement and Liens Specialist Professional Development Workshop",
+  headline: "Settlement & Liens Specialist Certification",
   // The trainee's role, as it signs the Lien Desk's letters.
   role: "Settlement and Liens Specialist",
   // The Lien Desk's two rounds of case work count on these days: the release, initial Net Sheet and Reduction Requests
@@ -48,7 +48,7 @@ window.LN_COURSE = {
   days: [
     {
       day: 1,
-      title: "Liens & Lien Balance Verification",
+      title: "Liens & Lien Verification Certification",
       theme: "Liens, Lien Holders & the LV Request",
       icon: "🔎",
       pickCaseWork: true,   // the Day card's 🧪 Practice Lab pick lists the case work too
@@ -129,7 +129,7 @@ window.LN_COURSE = {
     },
     {
       day: 2,
-      title: "Health Subrogation",
+      title: "Health Subrogation Certification",
       theme: "The HI Subro Workflow, PIP & UM/UIM",
       icon: "💊",
       objectives: [
@@ -186,7 +186,7 @@ window.LN_COURSE = {
     },
     {
       day: 3,
-      title: "ERISA & Government Plans",
+      title: "ERISA & Government Plans Certification",
       theme: "ERISA, Medicare, Medicaid, VA & TRICARE Liens",
       icon: "🏛️",
       objectives: [
@@ -279,7 +279,7 @@ window.LN_COURSE = {
     },
     {
       day: 4,
-      title: "Settlement Negotiation & Reductions",
+      title: "Settlement Negotiation & Reductions Certification",
       theme: "Releases, Process Questions, Reduction Requests & the Initial Net Sheet",
       icon: "⚖️",
       pickCaseWork: true,   // the Day card's 🧪 Practice Lab pick lists the case work too
@@ -372,7 +372,7 @@ window.LN_COURSE = {
     },
     {
       day: 5,
-      title: "Closing & Settlement Demo",
+      title: "Closing & Disbursement Certification",
       theme: "Final Net Sheet, Closing Statement & Disbursement",
       icon: "🧾",
       pickCaseWork: true,   // the Day card's 🧪 Practice Lab pick lists the case work too

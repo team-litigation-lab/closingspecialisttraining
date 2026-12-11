@@ -1169,7 +1169,7 @@ function dashBanner(){
       <div class="dash-hero-ribbon">${completionRibbonSvg(pct)}</div>
       <div class="dash-hero-text">
         <p class="eyebrow">${esc((COURSE.track || "Settlement and Liens Specialist Track").toUpperCase())}</p>
-        <h1>${SPARK(true)}${esc(COURSE.headline || "Settlement and Liens Specialist Professional Development Workshop")}${SPARK(false)}</h1>
+        <h1>${SPARK(true)}${esc(COURSE.headline || "Settlement & Liens Specialist Certification")}${SPARK(false)}</h1>
         <p class="dash-sub">${esc(COURSE.subtitle || `${COURSE.days.length} days, hands-on: liens and lien verification, health subrogation, settlement negotiation, reductions and the closing.`)}</p>
       </div>
     </div>
@@ -1232,17 +1232,15 @@ function utilStrip(sc){
   const date = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
   const tile = (v, l, s, on, cls) => `<${on ? `button type="button" onclick="${on}"` : "div"} class="kpi${cls ? " " + cls : ""}"><b>${v}</b><span>${l}</span>${s ? `<small>${s}</small>` : ""}</${on ? "button" : "div"}>`;
   const sheet = state.isAdmin ? "CSScore.openAdmin()" : "goto('scorecard')";
+  const nextDay = COURSE.days.find((d) => !dayProg(d).done);
   return `<section class="dash-util">
     <div class="util-cards">
       <div class="util-card"><span class="util-pill">Master Toolkit</span>${ktm ? `<button type="button" class="util-go" onclick="openModule(${kt.day},'${ktm.id}')">Start →</button>` : `<button type="button" class="util-go" onclick="goto('desk')">Start →</button>`}</div>
     </div>
-    <div class="kpi-strip" aria-label="${state.isAdmin ? "Course at a glance" : "Your progress"}">
-      ${state.isAdmin ? tile(n, "Training days") : tile(pct + "%", "Program complete", `<i class="kpi-bar"><i style="width:${pct}%"></i></i>`)}
-      ${state.isAdmin ? tile(mods.length, "Lessons") : tile(`${doneMods}/${mods.length}`, "Lessons finished")}
-      ${tile("🏆", "Ranking", state.isAdmin ? "The batch, ranked" : "Weekly, from your trainer", sheet, "kpi-icon")}
-      ${tile("📋", "Batch Sheet", "Progress, scores, daily outputs, rank", sheet, "kpi-icon kpi-gold")}
-      ${state.isAdmin ? tile(`${CSScore.PASS}%`, "Pass mark", "On every graded piece") : tile(`${gradedToday}/${graded.length}`, `Tests today · ${esc(date)}`, `${gradedDone} of ${graded.length} done${gradedDone === graded.length ? " · all done ✓" : ""}`)}
-    </div>
+    ${state.isAdmin ? `<div class="get-cert get-cert-admin"><b>GET CERTIFIED!</b><span>Trainees see their path to the ${esc(COURSE.role || "Specialist")} Certification here.</span><button type="button" class="get-cert-go" onclick="${sheet}">📋 Batch Sheet</button></div>`
+      : `<div class="get-cert" role="region" aria-label="Get certified"><b>GET CERTIFIED!</b><span>Finish all ${n} days and pass every graded piece (${CSScore.PASS}% or better) to earn your ${esc(COURSE.role || "Specialist")} Certification.</span>
+      <i class="get-cert-bar" aria-hidden="true"><i style="width:${pct}%"></i></i><small>${pct}% of the way there</small>
+      <div class="get-cert-acts"><button type="button" class="get-cert-go" onclick="${nextDay ? `openDay(${nextDay.day})` : sheet}">${nextDay ? `Continue Day ${nextDay.day} →` : "See your result →"}</button><button type="button" class="get-cert-alt" onclick="${sheet}">My Scorecard</button></div></div>`}
   </section>`;
 }
 // 🧭 Tier 3: four columns × two rows: a card per day (Start / Continue / Review, ☰ Topics; 🎬 Videos | 🧪 Practice Lab at its
@@ -1288,12 +1286,13 @@ const labTitle = (m) => String(m.title || "").replace(/^(Simulation|Practice Lab
 function viewPracticeLab(){
   if(window.CSJobs) CSJobs.sync();
   const cards = COURSE.days.flatMap((d) => labMods(d).map((m) => ({ d, m })));
-  return `<section class="lab-hub"><p class="eyebrow">Practice Lab</p><h1>${HAS_DESK() ? "The Job, Hands-On: Work Your Case" : "Work the File: Real-World Simulations"}</h1>
+  return `<section class="lab-hub"><p class="eyebrow">Practice Lab</p><h1>${HAS_DESK() ? "Hands-On Case Work Certification" : "Real-World Simulations Certification"}</h1>
     <p class="lab-lead">${HAS_DESK() ? `You're the ${esc(COURSE.role || "Specialist")} on your assigned case. Every activity is a work order from the attorney, done in the real tools: the Case File, Email, the Drafting Tool and the Net Sheet. Providers, lienholders, the client and your trainer answer what you send, and each job is graded automatically from your work.` : `You're the ${esc(COURSE.role || "Specialist")} on John Doe's file. Each simulation hands you the documents as they arrive, then the calls, emails, figures and entries the job asks for. Every day's Practice Lab is open: start any of them at any time, and try again as often as you like.`}</p>
     ${HAS_DESK() ? `<div class="lab-tools">${[["file", "📁", "Case File (CMS)", "Your case's release, bills, PIP log, lien letters and costs"], ["mail", "✉️", "Email Simulator", "Send and receive: providers, lienholders, the client and your trainer answer"], ["drafts", "✍️", "Drafting Tool", "Reduction requests and the Closing Statement, with a live preview"], ["sheet", "📊", "Net Sheet (Google Sheets)", "The settlement, fee, costs and every balance, checked as you go"]].map(([k, ic, t, n]) => `<button class="lab-tool" onclick="goto('desk');LNDesk.tab('${k}')"><span class="lt-ic">${ic}</span><span><b>${t}</b><small>${n}</small></span><span class="lt-go">Open ↗</span></button>`).join("")}</div>` : ""}
-    <div class="lab-grid">${cards.map(({ d, m }) => { const s = labStatus(m), sim = (window.CS_PRACTICE || {})[m.sim] || {}, n = (sim.scenarios || []).reduce((a, x) => a + x.steps.length, 0);
+    <div class="lab-grid">${cards.map(({ d, m }, i) => { const s = labStatus(m), sim = (window.CS_PRACTICE || {})[m.sim] || {}, n = (sim.scenarios || []).reduce((a, x) => a + x.steps.length, 0);
       const jb = JOB(m) ? CSJobs.brief(m) : null;
-      return `<div class="card lab-card${jb ? " lab-card-job" : ""}" onclick="goto('lab','${m.id}')">
+      const dayHead = !i || cards[i - 1].d.day !== d.day ? `<h2 class="lab-dayhead"><span>Day ${d.day}</span>${esc(d.title)}</h2>` : "";
+      return `${dayHead}<div class="card lab-card${jb ? " lab-card-job" : ""}" onclick="goto('lab','${m.id}')">
         <div class="lab-card-h"><div class="mh-day">Day ${d.day} · Practice Lab</div><div class="mh-title">${esc(jb ? jb.title : labTitle(m))}</div></div>
         <div class="lab-card-b"><div class="module-icon" aria-hidden="true">${d.icon || "🎯"}</div>
           <p class="lab-desc">${esc(jb ? jb.ask : m.note || sim.intro || "")}</p>

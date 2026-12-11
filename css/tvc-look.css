@@ -86,3 +86,90 @@ html body .stage::before,html body .stage-shell::before,html body .player-bar::b
 html body .player-bar::after{background:linear-gradient(90deg,#2545D3 0%,#B8A5FF 100%) !important;}
 html body .cp-hero{background:var(--tvc-banner) !important;background-color:#182A7A !important;border-radius:22px !important;}
 html body .ac-foot .dc-foot span{color:#434D74 !important;}
+
+/* ============================================================
+   🧱 The Virtual Circle layouts (structure, not just colour). Same buttons, same actions.
+   ============================================================ */
+/* the top bar on a phone: the mark and sign-out on one row, the menu as one swipeable row under it */
+@media (max-width:760px){
+  html body .topbar-inner{flex-wrap:wrap !important;gap:6px !important;padding:6px 12px !important;}
+  html body .topbar .brand{order:1;} html body .topbar-right{order:2;display:contents !important;}
+  html body header.topbar .nav{order:3;width:100%;flex-wrap:nowrap !important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 4px !important;justify-content:flex-start !important;}
+  html body header.topbar .nav::-webkit-scrollbar{display:none;}
+  html body header.topbar .nav > *{flex:none !important;}
+  html body .topbar .nav-signout{order:2;margin-left:auto;}
+}
+
+/* the dashboard: the banner across the top, the Day cards as the main column, a side rail with the Master Toolkit and the stats */
+@media (min-width:1000px){
+  html body .acad-dash{display:grid !important;grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"hero hero" "grid rail";gap:14px !important;align-items:start;}
+  html body .acad-dash > .dash-top{grid-area:hero;}
+  html body .acad-dash > .dash-util{grid-area:rail;display:flex !important;flex-direction:column;gap:12px;position:sticky;top:76px;}
+  html body .acad-dash > .acad-grid{grid-area:grid;grid-template-columns:repeat(3,minmax(0,1fr)) !important;grid-template-rows:none !important;grid-auto-rows:minmax(max-content,auto) !important;}
+  html body .acad-dash .util-cards{grid-auto-flow:row !important;}
+  html body .acad-dash .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr)) !important;padding:10px !important;}
+  html body .acad-dash .kpi-strip > :last-child:nth-child(odd){grid-column:1 / -1;}
+  html body .acad-grid .ac-atlas{grid-column:1 / -1 !important;}
+  html body .acad-grid .ac-atlas .ac-body{flex-direction:row !important;gap:14px;}
+}
+/* each Day card reads as a step on a path: a numbered medallion on the left of its title */
+html body .acad-card .ac-head{text-align:left !important;}
+html body .acad-card .ac-head .mh-title{display:flex !important;align-items:center;gap:10px;}
+html body .acad-card .ac-day{flex:none;width:46px;height:46px;border-radius:50%;display:grid !important;place-items:center;background:var(--ac-navy);color:#FFD24D !important;font-size:10px !important;letter-spacing:.06em !important;line-height:1.05;text-align:center;box-shadow:0 0 0 3px #F5B915;}
+html body .acad-card .ac-head .mh-title{text-align:left;}
+
+/* the lesson screens: the title on the left and allowed to wrap (never cut to "Day…"); Today's Focus first, the task list as a rail on the right */
+html body .stage .mod-banner{padding:12px 18px 0 !important;}
+html body .mb-row{justify-content:flex-start !important;flex-wrap:wrap;gap:8px 12px;}
+html body .mb-day{position:static !important;}
+html body .mb-badge{position:static !important;margin-left:auto;}
+html body .stage .mod-banner .stage-title{padding:0 !important;text-align:left !important;white-space:normal !important;overflow:visible !important;text-overflow:clip !important;max-width:none !important;flex:1 1 320px;}
+html body .mb-sub{text-align:left !important;padding-left:18px !important;}
+@media (min-width:901px){
+  html body .stage-agenda .ag{grid-template-columns:minmax(0,62fr) minmax(0,38fr) !important;}
+  html body .stage-agenda .ag-seq{order:2;} html body .stage-agenda .ag-focus{order:1;}
+}
+@media (max-width:900px){
+  html body .stage-agenda .ag{display:flex !important;flex-direction:column;gap:12px;}
+  html body .stage-agenda .ag-keys{column-count:1 !important;}
+  html body .stage .mod-banner .stage-title{font-size:22px !important;}
+}
+
+/* the Practice Lab: the work grouped by day, each day under its own heading */
+html body .lab-hub .lab-dayhead{grid-column:1 / -1;display:flex;align-items:center;gap:12px;margin:8px 0 0;font:800 18px/1.2 var(--ac-head);color:var(--ac-navy);}
+html body .lab-hub .lab-dayhead span{flex:none;background:var(--ac-navy);color:#FFD24D;border-radius:999px;padding:4px 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;}
+html body .lab-hub .lab-dayhead::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,#B8A5FF,transparent);}
+html body .lab-hub .lab-card-h .mh-day{display:none !important;}
+@media (min-width:1000px){ html body .lab-hub .lab-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;} }
+
+/* the Case Profile: the sections as a rail on the left, the open section beside it */
+html body .cp-kicker{margin:0 0 4px;font:800 12px var(--ac-head);letter-spacing:.14em;text-transform:uppercase;color:#FFD24D;}
+@media (min-width:1000px){
+  html body .cp{display:grid !important;grid-template-columns:250px minmax(0,1fr);grid-template-areas:"admin admin" "hero hero" "tabs card";gap:14px;align-items:start;}
+  html body .cp > .cp-admin{grid-area:admin;} html body .cp > .cp-foot{grid-column:1 / -1;grid-row:4;} html body .cp > .cp-hero{grid-area:hero;} html body .cp > .cp-card{grid-area:card;margin:0 !important;}
+  html body .cp > .cp-tabs{grid-area:tabs;display:flex !important;flex-direction:column;gap:6px;position:sticky;top:76px;background:#fff;border:1.5px solid var(--ac-line);border-radius:20px;padding:10px;}
+  html body .cp-tabs button{height:auto !important;min-height:38px;text-align:left !important;padding:8px 12px !important;border-radius:12px !important;border:0 !important;background:transparent !important;}
+  html body .cp-tabs button:hover{background:var(--tvc-lilac) !important;}
+  html body .cp-tabs button.on{background:var(--ac-navy) !important;color:#FFD24D !important;}
+}
+
+/* ⭐ GET CERTIFIED! — the banner in place of the progress tiles */
+html body .get-cert{display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px;border-radius:22px;color:#fff;
+  background:radial-gradient(circle at 100% 0%, rgba(245,185,21,.45) 0 46px, transparent 47px),linear-gradient(135deg,#2545D3 0%,#182A7A 55%,#0F1B4D 100%) !important;background-color:#182A7A !important;box-shadow:0 14px 30px -20px rgba(37,69,211,.9);}
+html body .get-cert b{font:900 clamp(24px,3.2vh,30px)/1 var(--ac-head);letter-spacing:.02em;color:#FFD24D;}
+html body .get-cert span{font:600 14.5px/1.4 var(--ac-head);color:#fff;}
+html body .get-cert small{font:700 12.5px var(--ac-head);color:#ECE6FF;}
+html body .get-cert-bar{display:block;height:8px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden;}
+html body .get-cert-bar i{display:block;height:100%;background:linear-gradient(90deg,#FFD24D,#F5B915);}
+html body .get-cert-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px;}
+html body .get-cert-go,html body .get-cert-alt{border:0;border-radius:999px;padding:10px 16px;font:800 14.5px var(--ac-head);cursor:pointer;}
+html body .get-cert-go{flex:1;background:linear-gradient(180deg,#FFD24D,#F5B915);color:#0F1B4D;}
+html body .get-cert-alt{background:#fff;color:#0F1B4D;}
+html body .get-cert-go:hover,html body .get-cert-alt:hover{filter:brightness(1.05);}
+@media (max-width:640px){
+  html body .acad-grid{grid-template-columns:minmax(0,1fr) !important;}
+  html body .acad-dash .dash-top > .dash-hero{padding:0 !important;}
+  html body .acad-dash .dash-hero.has-tvc-logo > .tvc-hero-logo{display:none !important;}
+  html body .acad-card .ac-act > button,html body .acad-card .ac-act > a{border-radius:999px !important;}
+}
+html body .acad-grid .ac-atlas,html body .acad-grid .ac-atlas.ac-wide{grid-column:1 / -1 !important;}
