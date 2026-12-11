@@ -30,11 +30,14 @@ ul.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:50px;}
 .ex b{display:block;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:#E8955A;margin-bottom:10px;}
 .ex li{font-size:35px;margin-bottom:8px;}
 .big{position:absolute;right:250px;top:330px;font-weight:800;font-size:360px;line-height:1;color:#FFFFFF;opacity:.06;}
-table{border-collapse:collapse;width:100%;font-size:28px;background:#fff;}
-th{background:#F4F6F8;color:#23293A;text-align:center;padding:14px 14px;font-weight:800;border:2px solid #D2762B;}
-td{padding:13px 14px;color:#2D3340;font-weight:600;border:2px solid #D2762B;text-align:center;}
+table{border-collapse:collapse;width:100%;font-size:36px;line-height:1.22;background:#fff;}
+/* a table cell breaks only between words: "Statutory" stays whole and its column takes the room it needs */
+th,td{overflow-wrap:normal;word-break:normal;hyphens:none;}
+th{background:#F4F6F8;color:#23293A;text-align:center;padding:16px 16px;font-weight:800;border:2px solid #D2762B;}
+td{padding:15px 16px;color:#2D3340;font-weight:600;border:2px solid #D2762B;text-align:center;}
 td:first-child{font-weight:800;}
-table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
+table.wide{font-size:30px;} table.wide th,table.wide td{padding:12px 10px;}
+table.dense{font-size:26px;} table.dense th,table.dense td{padding:9px 8px;}
 .letter{background:#fff;color:#2D3340;padding:28px 40px;border-top:8px solid #D2762B;}
 .letter p{font-size:28px;line-height:1.45;font-weight:500;margin-bottom:12px;}
 .letter p:first-child{font-weight:800;}

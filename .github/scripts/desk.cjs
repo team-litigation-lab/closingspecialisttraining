@@ -147,7 +147,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     // The health insurance lien job: this run never writes to Member Services or the subrogation company: 0.
     const want = { lv: 61, plans: 0 }[j.sim];
     if (want != null) assert.equal(j.score, want, `${j.id} (${j.sim}): ${j.score}`);
-    else if (j.sim === 'lv1-sim') assert.ok(j.score >= 60 && j.score < 100, `${j.id} (${j.sim}): ${j.score}`);
+    else if (j.sim === 'lv1-sim') assert.ok(j.score >= 20 && j.score < 60, `${j.id} (${j.sim}): ${j.score}`);   // Day 1 is before the settlement: this run e-mailed every lien holder but opened only the release and a few documents
     else assert.equal(j.score, 100, `${j.id} (${j.sim}): ${j.score}`);
   }
 

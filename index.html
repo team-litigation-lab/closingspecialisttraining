@@ -624,7 +624,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <link rel="stylesheet" href="/css/lsh-nexus.css?v=2026.12.04b">
 <script src="/js/portal-gate.js?v=2026.11.27-session"></script>
 <script src="/js/lsh-session.js?v=1"></script>   <!-- 🔓 signed in until 8 hours with no activity (before the page reads its tokens) -->
-<script src="/js/cs-decks.js?v=2026.12.10e"></script>
+<script src="/js/cs-decks.js?v=2026.12.11t"></script>
 <script src="/js/cs-practice.js?v=2026.12.11f"></script>
 <script src="/js/hs-practice.js?v=2026.12.03kc"></script>
 <script src="/js/lv-practice.js?v=2026.12.03kc"></script>
@@ -634,7 +634,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/cs-presenter.js?v=2026.12.04ls"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.04g"></script>
-<script src="/js/cs-course.js?v=2026.12.11f"></script>
+<script src="/js/cs-course.js?v=2026.12.11t"></script>
 <script src="/js/lsh-scorecard.js?v=2026.12.03-eapa"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
 <script src="/js/lsh-admin-shell.js?v=2026.12.09v5"></script>   <!-- 🛡 Admin in the EA / PA sections -->
 <script src="/js/cs-tracking.js?v=2026.12.09v5"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
@@ -755,7 +755,7 @@ main.main-lab{max-width:1600px;margin:0 auto;padding:12px 20px 10px;}
   function fitStage(sb){
     var kids = [].filter.call(sb.children, function(c){ return !c.matches(".px-box, .slide-frame, .guide, .frame"); });
     kids.forEach(function(c){ c.style.zoom = ""; });
-    if(innerWidth < 1000 || innerHeight < 480 || !kids.length || sb.querySelector(".slide-frame, .px-box")) return;
+    if(innerWidth < 1000 || innerHeight < 480 || !kids.length || sb.querySelector(".slide-frame, .px-box, .jb")) return;   // a work order keeps its full size: it scrolls
     var z = 1;
     while(sb.scrollHeight - sb.clientHeight > 1 && z > 0.6){ z = Math.round((z - 0.04) * 100) / 100; kids.forEach(function(c){ c.style.zoom = String(z); }); }
   }
@@ -931,7 +931,7 @@ function goto(view, arg){
   if(view === "lab"){ state.labId = arg || state.labId; if(!moduleById(state.labId)) state.view = "practice"; } else if(view !== "player") state.labFrom = null;
   if(view !== "desk" && view !== "lab") state.jobFrom = null;
   if((view === "day" || view === "player") && !dayByNum(state.dayNum)) state.view = "dashboard";
-  if(state.traineeId) store(TOKEN_KEYS.last, JSON.stringify({view: state.view, dayNum: state.dayNum, step: state.step}));
+  if(state.traineeId && !POP) store(TOKEN_KEYS.last, JSON.stringify({view: state.view, dayNum: state.dayNum, step: state.step}));
   render();
   window.scrollTo(0, 0);
 }
@@ -1381,7 +1381,7 @@ function viewLab(){
       <button class="btn btn-ghost btn-sm" onclick="continueDay('${m.id}')">Return to Day ${d.day}</button></div>
     <div class="lab-split">
       <aside class="lab-side"><h3>Day ${d.day}'s Activities</h3><ol class="la-list">${side}</ol>
-        <button type="button" class="btn btn-ghost btn-sm la-all" onclick="goto('practice')">🧪 Every activity</button></aside>
+        <button type="button" class="btn btn-ghost btn-sm la-all" onclick="goto('practice')">🧪 Every activity</button>${JOB(m) && CSJobs.rail ? CSJobs.rail(m) : ""}</aside>
       ${JOB(m) ? `<div class="stage stage-module lab-stage lab-job"><h2 class="stage-title">🧰 ${esc(title)}</h2><div class="stage-body">${CSJobs.html(m)}</div></div>` : `<div class="stage stage-module lab-stage"><h2 class="stage-title">${esc(m.title)}</h2><div class="stage-body">${aiCallBar(m)}${window.CSPractice ? CSPractice.html(m) : ""}</div></div>`}
     </div>`;
 }
@@ -1639,6 +1639,23 @@ function saveProgress(){
   if(state.isAdmin || !state.traineeId || !state.progress) return;
   clearTimeout(progressTimer);
   progressTimer = setTimeout(() => { kvSet("progress:" + state.traineeId, state.progress).catch(() => toast("Couldn't save your work. Check your connection.")); }, 600);
+  try{ if(PROGRESS_CH) PROGRESS_CH.postMessage({ id: state.traineeId, progress: state.progress }); }catch(e){}
+}
+// 🪟 the worksheet and the tools it pops up (?pop=desk|caseprofile) share the trainee's work: each window tells the
+// others when it saves, so the worksheet's grade sees the e-mails sent in the pop-up, and nothing older overwrites it.
+const PROGRESS_CH = (typeof BroadcastChannel === "function") ? new BroadcastChannel("cs-progress") : null;
+if(PROGRESS_CH) PROGRESS_CH.onmessage = (e) => {
+  const d = e.data || {}; if(!d.progress || d.id !== state.traineeId) return;
+  state.progress = d.progress;
+  const typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+  if(!typing && ["lab", "practice", "dashboard", "scorecard", "caseprofile"].includes(state.view)) render();
+};
+// a pop-up tool window: ?pop=desk&tab=mail&job=<module id>, or ?pop=caseprofile
+const POP = (() => { try{ const q = new URLSearchParams(location.search), v = q.get("pop"); return /^(desk|caseprofile)$/.test(v || "") ? { view: v, tab: q.get("tab") || "", job: q.get("job") || "" } : null; }catch(e){ return null; } })();
+if(POP) document.documentElement.classList.add("cs-pop");
+function popHead(){
+  const m = POP && POP.job && moduleById(POP.job);
+  return `<div class="pop-head"><b>🧰 ${state.view === "caseprofile" ? "📁 Case Profile" : "Your tools"}</b>${m ? `<span>for <i>${esc(m.title)}</i></span>` : ""}<span class="pop-hint">Work here beside your worksheet: it updates as you go.</span><button class="btn btn-sm" onclick="window.close()">✕ Close</button></div>`;
 }
 // 📄 Process questions, a page at a time (QA_PER to a page), so the step fits one screen.
 const QA_PER = 3;
@@ -1859,13 +1876,13 @@ function render(){
   else if(state.view === "scorecards" && state.isAdmin) main = CSScore.adminView();
   else if(state.view === "day" && dayByNum(state.dayNum)) main = viewDay();
   else if(state.view === "player" && dayByNum(state.dayNum)) main = viewPlayer();
-  else if(state.view === "desk") main = (window.CSJobs ? CSJobs.bar() : "") + LNDesk.view();
+  else if(state.view === "desk") main = (POP ? popHead() : window.CSJobs ? CSJobs.bar() : "") + LNDesk.view();
   else if(state.view === "practice") main = viewPracticeLab();
-  else if(state.view === "caseprofile" && window.CSCaseProfile) main = CSCaseProfile.html();
+  else if(state.view === "caseprofile" && window.CSCaseProfile) main = (POP ? popHead() : "") + CSCaseProfile.html();
   else if(state.view === "lab" && moduleById(state.labId)) main = viewLab();
   else if(state.view === "scorecard" && !state.isAdmin) main = CSScore.view();
   else { state.view = "dashboard"; main = viewDashboard(); }
-  app.innerHTML = (state.view === "pendingApproval" ? "" : topbar()) + `<main class="${state.view === "desk" ? "main-wide" : state.view === "player" || state.view === "day" ? "main-player" : state.view === "lab" ? "main-lab" : state.view === "practice" ? "main-dash main-practice" : state.view === "caseprofile" ? "main-dash main-practice main-cp" : state.view === "dashboard" ? "main-dash" : ""}">${main}</main>` + footer();
+  app.innerHTML = (state.view === "pendingApproval" || (POP && state.view !== "login") ? "" : topbar()) + `<main class="${state.view === "desk" ? "main-wide" : state.view === "player" || state.view === "day" ? "main-player" : state.view === "lab" ? "main-lab" : state.view === "practice" ? "main-dash main-practice" : state.view === "caseprofile" ? "main-dash main-practice main-cp" : state.view === "dashboard" ? "main-dash" : ""}">${main}</main>` + footer();
   if(window.CSPresenter) CSPresenter.refresh();
   if(document.querySelector(".ld-sheet")) LNDesk.after();   // the Lien Desk, or a Net Sheet embedded in a day's step
 }
@@ -1884,6 +1901,10 @@ function render(){
     await loadTrainee();
     if(traineeBlocked()) state.view = "pendingApproval";
   }
+  if(state.view === "boot" && POP && (state.isAdmin || state.traineeId)){
+    state.view = POP.view; if(POP.job) state.jobFrom = POP.job;
+    if(POP.view === "desk" && POP.tab && window.LNDesk){ render(); LNDesk.tab(POP.tab); }
+  }
   if(state.view === "boot"){
     if(state.isAdmin) state.view = "dashboard";
     else if(state.traineeId){ state.view = "dashboard"; if(state.resumePending && typeof window.resumeWhereLeftOff === "function"){ window.resumeWhereLeftOff(); } }
@@ -1901,10 +1922,10 @@ function render(){
 <script src="/js/ln-deck.js?v=2026.11.26"></script>
 <script src="/js/ln-desk.js?v=2026.12.11e"></script>
 <script src="/js/cs-case-profile.js?v=2026.12.11d"></script>
-<script src="/js/cs-jobs.js?v=2026.12.11f"></script>
+<script src="/js/cs-jobs.js?v=2026.12.11w"></script>
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js"></script>
-<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.11e">
+<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.11w">
     <!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an LSH admin presses it in the Portal -->
     <script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>
 </body>
