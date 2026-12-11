@@ -1,0 +1,49 @@
+{
+  "day": 2,
+  "title": "Health Insurance Subrogation, Step by Step",
+  "dayTitle": "Health Subrogation Mastery",
+  "about": "How a health plan's right to be repaid works, and the subrogation workflow from intake to the final lien, with PIP and UM/UIM.",
+  "intro": "Welcome to Day 2. Yesterday you met every kind of lien holder. Today we follow the most common one, the client's health insurance, from the first sign of a claim at intake all the way to the final lien. By the end you will know each step of the health insurance subrogation workflow, and what to send at each one.",
+  "scenes": [
+    { "img": "decks/hs-essentials/01.webp",
+      "say": "Health insurance subrogation is how a health plan gets repaid for medical bills it paid because someone else caused the accident. When the client settles with the at fault party, the plan has the right to recover what it paid. Remember that what a health plan pays is usually a discounted amount, far less than the client would have owed without insurance. That is good news for the client's net." },
+    { "img": "decks/hs-essentials/05.webp",
+      "say": "Most plans do not chase the money themselves. Subrogation companies act for them, recovering the costs from the at fault party's insurer, or working with the law firm when the client is represented. To find out which company handles a particular plan, ask member services, or the provider." },
+    { "img": "decks/hs-essentials/11.webp",
+      "say": "Not every plan has a claim. If the client pays for their own personal insurance, not through an employer, the insurer may have no subrogation right at all, and the client may owe nothing back. Employer plans and government programs are different, and an employer plan may be an {ERISA|Erissa} plan, which you will learn tomorrow." },
+    { "img": "decks/hs-essentials/12.webp",
+      "say": "How do you spot a subrogation claim? Start with the intake and the accident questionnaire. Was the client taken by ambulance? Treated at the hospital? Look at the treatment and the procedures, and at the hospital bill. If health insurance paid any of it, there is almost certainly a claim to set up." },
+    { "img": "decks/hs-essentials/17.webp",
+      "say": "To open the claim, send the Letter of Representation with a signed {HIPAA|hippa} authorization to the subrogation department, and make sure they actually received it. One caution matters here. Do not give the plan the defendant's auto insurance or claim number. Doing so can let the plan go straight to the other side and complicate the case." },
+    { "card": { "kicker": "HI Subro Workflow", "h": "Intake to the Letter of Subrogation",
+        "rows": [
+          ["1 · Intake", "Check the intake for the accident questionnaire"],
+          ["2 · Transport", "Confirm whether the client was taken to the hospital"],
+          ["3 · HI information", "Call member services: how to send the LOR and HIPAA, and who handles subrogation"],
+          ["4 · CMS", "Set up the health subro information in the case system"],
+          ["5 · Letter of Subrogation", "Generate it, attach the signed HIPAA, and state how it is sent"],
+          ["6 · Send", "With the HI card, by fax, e-mail or regular mail"]
+        ] },
+      "say": "Here is the workflow. One, check the intake. Two, confirm whether the client was transported. Three, call member services, using the number on the back of the insurance card, and ask how to send the letter and who handles subrogation. Four, set up the health subrogation details in the case system. Five, generate the Letter of Subrogation with the signed {HIPAA|hippa}, and say how it will be sent. Six, send it with the insurance card." },
+    { "img": "decks/hs-essentials/27.webp",
+      "say": "Step seven: confirm receipt. Within fifteen to thirty days, check with the subrogation company that your letter arrived and a case is set up. The first lien usually takes about thirty days. Some companies will not open a case without first party or third party insurance information. In that situation, send a Lien Protection Letter, which assures them the lien will be paid when the case resolves." },
+    { "img": "decks/hs-essentials/26.webp",
+      "say": "What comes back is a Notice of Lien. It tells the firm that the plan paid claims for this accident and expects to be repaid from the settlement. Save it in the health insurance tab and update the amount on file. A notice is not the final figure, so treat it as the start of your review, not the end." },
+    { "img": "decks/hs-essentials/29.webp",
+      "say": "Step eight: review the lien against the bills. Every claim, the hospital, the emergency physician, radiology, the ambulance, should match a bill. If a bill shows the plan paid but the claim is missing from the lien, send an Abundance Letter. If the lien includes care that has nothing to do with the accident, send a Removal Request." },
+    { "img": "decks/hs-essentials/32.webp",
+      "say": "Pick your battles. Before you fight a bill, weigh a cost benefit analysis: is the amount worth the work it takes to remove it? Check that the dates and services on the plan's ledger link to the accident, and request bills or records only when you actually need them." },
+    { "img": "decks/hs-essentials/31.webp",
+      "say": "Step nine: when the case moves to settlement, request the final lien. Some companies want the settlement details first. Update the disbursement sheet with the final figure. And never issue settlement money without the final payoff letter in hand." },
+    { "img": "decks/hs-essentials/51.webp",
+      "say": "Last, how health insurance fits with auto coverage. When both {PIP|pip} and health insurance are available, {PIP|pip} usually pays first, and the health plan picks up what is left once {PIP|pip} runs out. After paying, the health plan can also assert its claim against any uninsured or underinsured motorist coverage, called {UM/UIM|U.M. or U.I.M.}. Coordination of benefits keeps anyone from paying the same bill twice." }
+  ],
+  "outro": "That's Day 2. A Notice of Lien means the plan expects to be repaid from the settlement. Send the Letter of Subrogation with the signed {HIPAA|hippa} and the insurance card, audit the lien against the bills, and always request the final lien before anything is paid. Tomorrow, on Day 3, we look at the plans with their own rules: {ERISA|Erissa}, Medicare, Medicaid and the {VA|V.A.}.",
+  "takeaways": [
+    "A Notice of Lien means the plan expects repayment from the settlement",
+    "Send the Letter of Subrogation with the signed HIPAA and the HI card",
+    "Audit the lien against the bills: Abundance Letter or Removal Request",
+    "Request the final lien before disbursing"
+  ],
+  "next": "Day 3 · ERISA & Government Plans Mastery"
+}

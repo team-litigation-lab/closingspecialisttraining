@@ -23,12 +23,14 @@
                                  (canva.com/design/<id>/<token>/view); the page
                                  embeds it as …/view?embed, so trainees see the
                                  slides, never the editor.
-                  kind "video" — a recorded session on Google Drive. link: the
-                                 file link (drive.google.com/file/d/<id>/view);
-                                 the page embeds it as …/preview. The file must
-                                 be shared with whoever takes the course (the
-                                 thevirtualcircle.com Workspace, or anyone with
-                                 the link), or the player asks them to sign in.
+                  kind "video" — the day's video (one per day, on its Day card).
+                                 link: "/videos/day<N>.mp4", a narrated video kept
+                                 on this site (built by videos/build_videos.mjs from
+                                 videos/src/day<N>.json, with its captions
+                                 day<N>.vtt and poster day<N>.jpg beside it), played
+                                 in the page's own player. A Google Drive file link
+                                 (drive.google.com/file/d/<id>/view) still works too:
+                                 the page embeds it as …/preview.
    A module is complete when the trainee moves on from it (Next), and the day
    when they finish its last step.
 
@@ -74,13 +76,12 @@ window.LN_COURSE = {
         { h: "Workers' Comp, Child Support, Funding Companies and Prior Attorneys" },
         { h: "Lien Balance Verification: the Request Step by Step, the Final Lien Ledger and Tracking" },
         { h: "Duplicate Liens, ChartSwap and Key Takeaways" },
-        { h: "Tutorial Video: Lien Balance Verification Request" },
         { h: "LV Guide: Naming Convention, Notes & Tasks Templates, Subject Line" },
-        { h: "Recorded Demo: Sending a Lien Balance Verification Request" }
+        { h: "Day 1 Video: Liens, Lien Holders & the LV Request" }
       ],
       trainerNotes: {
-        "agenda": ["AM: the liens deck and recorded session, then the LV Tutorial Video. PM: the recorded LV demo (45 minutes max), then shadowing."],
-        "d1-lv-demo": [
+        "agenda": ["AM: the liens and LV decks, then the Day 1 video (Liens, Lien Holders & the LV Request) on the Day card. PM: each trainee's recorded LV demo (45 minutes max), then shadowing."],
+        "d1-lv-guide": [
           "All trainees must be fully prepared to perform their scheduled demonstrations. A missed demonstration due to unpreparedness counts as a missed performance and is not rescheduled.",
           "The only valid reason to reschedule is a Training Team factor: lack of time in the session, a scheduling conflict the training team caused, or a technical limitation.",
           "LV Demo metric, Time Management & Efficiency: the ideal completion time is 45 minutes. Going beyond it is a significant deduction."
@@ -89,14 +90,12 @@ window.LN_COURSE = {
       modules: [
         { id: "d1-deck", kind: "slides", deck: "liens-key", slides: 31, pick: [1, 2, "settlement-key#12", "settlement-key#13", 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 19, 20, 21, "settlement-key#19", 22, 23, 24, 25, 26, 27, "lv-essentials#27", "lv-essentials#28", 28, 29, 30], title: "Liens & Lien Holders",
           note: "What a lien is, who holds one and how to identify them. Subrogation is taught on Day 2, ERISA and government plans on Day 3, and reductions on Day 4." },
-        { id: "d1-video", kind: "video", title: "Liens, Lien Holders & Reductions",
-          link: "https://drive.google.com/file/d/1rmdqifC5m_3c9FYDZkrzsUampVKmUMaY/view" },
+        { id: "d1-video", kind: "video", title: "Liens, Lien Holders & the LV Request", label: "Day 1 Video",
+          note: "The whole day in one narrated video: what a lien is, who holds one, the case audit, and the LV request step by step, with the naming convention, the Notes and Tasks entries and what your LV demo is measured on. Take notes as you watch: they become your process guide for the demo.",
+          link: "/videos/day1.mp4" },
         { id: "d1-liens-lab", kind: "practice", sim: "lv1-sim", title: "Lien Verification Email Sim", label: "LV Email Sim", note: "Open John Doe's settled file, identify every lien holder, and e-mail each one for a lien balance verification." },
         { id: "d1-lv-deck", kind: "slides", deck: "lv-essentials", slides: 34, pick: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 29, 30, 31, 32, 33, 34, 35, 36], title: "Lien Balance Verification Essentials",
           note: "The key slides of the Medical Lien Balance Verification Training (Days 2 and 3)." },
-        { id: "d1-lv-tutorial", kind: "video", title: "Tutorial Video: Lien Balance Verification Request", label: "LV Tutorial",
-          note: "Take notes as you watch: they become your process guide for the demo.",
-          link: "https://drive.google.com/file/d/1wRXRh8TySsosyxurXzhtCYwbXDJyN9A9/view" },
         { id: "d1-lv-guide", kind: "guide", title: "LV Guide", label: "LV Guide",
           sections: [
             { h: "Naming convention", rows: [
@@ -121,9 +120,6 @@ window.LN_COURSE = {
           note: "Practice the LV request before your recorded demo: the file name, the subject line and the Notes and Tasks entries, checked as you go." },
         { id: "d1-lab", kind: "lab", stage: "day1", title: "Your Case: Verify Every Balance", label: "Case Activity",
           note: "Your assigned case, in the Lien Desk: read every bill, ledger, PIP log and lien letter on file, email each provider and lienholder for a current balance or payoff, and get the updated bill wherever the file is out of date. No Net Sheet yet: that starts on Day 4." },
-        { id: "d1-lv-demo", kind: "video", title: "Recorded Demo: Sending a Lien Balance Verification Request", label: "LV Recorded Demo",
-          note: "Watch this while you wait for your turn to perform your own LV demo.",
-          link: "https://drive.google.com/file/d/1Q55zhsC-Oi2A1kQSo-CoBr3C7DsFmFmv/view" },
         { id: "d1-check", kind: "practice", sim: "cs1-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." },
       ]
     },
@@ -179,6 +175,9 @@ window.LN_COURSE = {
               ["Before disbursing", "Never issue settlement proceeds without the final payoff letter"]
             ] }
           ] },
+        { id: "d2-hs-video", kind: "video", title: "Health Insurance Subrogation, Step by Step", label: "Day 2 Video",
+          note: "The whole day in one narrated video: spotting a health insurance subrogation claim, the Letter of Subrogation with the signed HIPAA, the nine-step workflow to the final lien, and PIP and UM/UIM.",
+          link: "/videos/day2.mp4" },
         { id: "d2-practice", kind: "practice", sim: "plans", title: "Simulation: Health Insurance Lien", label: "Simulation",
           note: "On your case: contact the health insurance's Member Services, identify the subrogation company, initiate subrogation with the Letter of Subrogation and the signed HIPAA, and get the plan's lien confirmed in writing." },
         { id: "d2-check", kind: "practice", sim: "cs2-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." },
@@ -211,7 +210,7 @@ window.LN_COURSE = {
         "Request the plan documents when the letter doesn't say"
       ],
       trainerNotes: {
-        "agenda": ["AM: ERISA & Government Plan Liens (the slides and the recorded session). PM: the Virtual Circle portals (PlanScope™ and SubroLink™ for the ERISA plan, MediTrak™ for Medicare, StateClaim™ for Medicaid), the Medicaid and Health Plan Guides, the VA & TRICARE simulation and the Knowledge Check."]
+        "agenda": ["AM: ERISA & Government Plan Liens (the slides, then the Day 3 video on the Day card). PM: the Virtual Circle portals (PlanScope™ and SubroLink™ for the ERISA plan, MediTrak™ for Medicare, StateClaim™ for Medicaid), the Medicaid and Health Plan Guides, the VA & TRICARE simulation and the Knowledge Check."]
       },
       modules: [
         { id: "d2-deck", kind: "slides", deck: "erisa-key", slides: 23, pick: ["hs-essentials#7", "hs-essentials#10", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], title: "ERISA Plans",
@@ -258,8 +257,9 @@ window.LN_COURSE = {
           note: "On StateClaim™, the state Medicaid recovery portal: find the case, dispute unrelated claims, report the settlement and work the state's recovery formula." },
         { id: "d3-va", kind: "slides", deck: "erisa-key", slides: 11, pick: ["liens-key#17", 35, 36, 37, 38, 39, 40, 41, 42, 43, 44], title: "Veterans Affairs (VA)",
           note: "A VA assertion of claim: identifying VA care, itemized charges, limited negotiation and closing the lien." },
-        { id: "d2-video", kind: "video", title: "Health Subrogation: ERISA & Government Plan Liens",
-          link: "https://drive.google.com/file/d/1sUjQCpEqkrvf802Ck23aajx4Z2ox8zgE/view" },
+        { id: "d2-video", kind: "video", title: "ERISA & Government Plan Liens", label: "Day 3 Video",
+          note: "The whole day in one narrated video: self-funded vs. fully insured plans, spotting an ERISA plan, and the Medicare, Medicaid and VA liens step by step.",
+          link: "/videos/day3.mp4" },
         { id: "d2-plan-guide", kind: "guide", title: "Health Plan Guide", label: "Health Plan Guide",
           sections: [
             { h: "Whose law governs the reduction", rows: [
@@ -301,7 +301,7 @@ window.LN_COURSE = {
         { h: "Master Toolkit: the Lien Desk, Case File, PIP Log, Net Sheet, Email and Drafts" },
         { h: "Your Case: the Release, the Initial Net Sheet and the Reduction Request" },
         { h: "The Initial Net Sheet" },
-        { h: "Reduction & Disbursement Training" }
+        { h: "Day 4 Video: Settlement, Reductions & the Net Sheet" }
       ],
       takeaways: [
         "The decision to settle is the client's",
@@ -344,11 +344,9 @@ window.LN_COURSE = {
           note: "You're assigned a settled case. Download the Settlement Release(s) and handle the process from there: email the release(s) to your trainer, who sends back the fully executed release. Once it's in, draft the initial Net Sheet, up to the point where you'll send the Reduction Request." },
         { id: "d3-netsheet", kind: "netsheet", group: "PM · Lien Negotiation & Reductions", stage: "initial", title: "The Initial Net Sheet", label: "Initial Net Sheet",
           note: "Work your case's Net Sheet right here: the settlement, the fee, the expenses, and each provider's balance squared with the PIP log. Then ✓ Check initial sheet." },
-        { id: "d3-training", kind: "videos", group: "PM · Lien Negotiation & Reductions", title: "Reduction & Disbursement Training", label: "Training Video",
-          note: "How reductions are asked for, agreed and paid out of the settlement.",
-          items: [
-            { title: "Reduction & Disbursement Training", label: "Training Video", link: "https://drive.google.com/file/d/1rv1Vwatczu3JVegzpEA_pAMxwXsO0EIl/view" }
-          ] },
+        { id: "d3-training", kind: "video", group: "PM · Lien Negotiation & Reductions", title: "Settlement, Reductions & the Net Sheet", label: "Day 4 Video",
+          note: "The whole day in one narrated video: your role after settlement, the release, and how reductions are asked for, agreed in writing and carried into the Net Sheet and the trust account.",
+          link: "/videos/day4.mp4" },
         { id: "d4-questions", kind: "questions", title: "Process Questions", label: "Process Questions", group: "AM · Settlement Negotiation & Process Questions",
           naming: "Closing_Specialist_Process_Questions_Answers (your name)",
           // core: the five the facilitator uses when time is limited. keys: the automated grader's key concepts, each
@@ -398,13 +396,15 @@ window.LN_COURSE = {
         { h: "Demo Guide: Naming Conventions, Subject Lines and Letter Templates" },
         { h: "Your Case: Updated Bills, Reductions and the Closing Statement" },
         { h: "The Final Net Sheet" },
-        { h: "Shadowing and Training Video Viewing" },
-        { h: "Materials for Additional Reference" }
+        { h: "Shadowing a Settlement and Liens Specialist" },
+        { h: "Day 5 Video: Closing Statement, Disbursement & Your Demo" }
       ],
       trainerNotes: {
-        "agenda": ["AM: the two lessons (The Final Net Sheet & the Closing Statement; Disbursement & the Trust Account), the Tutorial Demo Recording and the Demo Guide, then the case activity. PM: the live demo, then Shadowing and Training Video Viewing."],
-        "d3-demo": ["Send the Demo Guide's reminders and instructions in the training GC, with the two folders (reference materials, and the completed sample outputs)."],
-        "d5-shadowing": ["Communicate with the shadow buddy and give them the list of attendees. Remind trainees in the training GC of their shadowing time and to set the To-Do: Shadowing Settlement and Liens Specialist Role. If no shadowing buddy is available, these recorded shadowing videos stand in for it."],
+        "agenda": [
+          "AM: the two lessons (The Final Net Sheet & the Closing Statement; Disbursement & the Trust Account), the Day 5 video (on the Day card) and the Demo Guide, then the case activity. PM: the live demo, then shadowing.",
+          "Shadowing: communicate with the shadow buddy and give them the list of attendees. Remind trainees in the training GC of their shadowing time and to set the To-Do: Shadowing Settlement and Liens Specialist Role."
+        ],
+        "d5-guide": ["Send the Demo Guide's reminders and instructions in the training GC, with the two folders (reference materials, and the completed sample outputs)."],
         "done": [
           "Facilitator's Reference for the Demo (Reduction Request, Settlement Release Forms and Closing Statement). Activity 1.1, Francesse: https://drive.google.com/file/d/1Mtwe--GLG9DbvXzVCMFICvC5mzEVmm6d/view · Activity 1.2, La'norris: https://drive.google.com/file/d/1Vnlead_ANzvmm2XjF0H-cIR6-oBqsBv7/view",
           "Materials for the demo: https://drive.google.com/drive/folders/1sljuF-iV-HRf_i7hLcck8iNBq6TnfHES",
@@ -418,9 +418,9 @@ window.LN_COURSE = {
         { id: "d5-disb-deck", kind: "slides", deck: "closing-key", group: "AM · Closing & Disbursement Lessons", title: "Disbursement & the Trust Account", label: "Lesson",
           pick: [10, "reductions-key#3", "settlement-key#10", 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], slides: 14,
           note: "Follow the money out of the trust account: good funds, disputed funds, the disbursement order, lien releases, and the ledger back to $0.00." },
-        { id: "d3-demo", kind: "video", title: "Drafting and Sending Reduction Request and Closing Statement", label: "Live Demo", group: "Live Demo · Tutorial Demo Recording",
-          note: "While you review this recording to prepare for your demo, keep the Demo Guide's reference materials open: they are the ones used in the sample demo.",
-          link: "https://drive.google.com/file/d/1EcVjtKuR-cYQ-K3QomaADzBiJ05Apu6X/view" },
+        { id: "d3-demo", kind: "video", title: "Closing Statement, Disbursement & Your Demo", label: "Day 5 Video", group: "Live Demo · Day 5 Video",
+          note: "The whole day in one narrated video: the final Net Sheet, the Closing Statement, disbursement from the trust account, both halves of your live demo, and what to watch for when you shadow. Keep the Demo Guide open as you watch.",
+          link: "/videos/day5.mp4" },
         { id: "d5-guide", kind: "guide", title: "Demo Guide", label: "Demo Guide", group: "Live Demo · Reference",
           sections: [
             { h: "Reference materials", links: [
@@ -449,34 +449,25 @@ window.LN_COURSE = {
           note: "Continue your case, step by step, just like the demo: request updated bills and payoffs where the file is out of date (the provider sends the corrected bill), send your Reduction Requests, finalize the Net Sheet, draft the Closing Statement, and send it with the Settlement Release Form(s) to the client." },
         { id: "d5-netsheet", kind: "netsheet", stage: "final", title: "The Final Net Sheet", label: "Final Net Sheet", group: "Live Demo · Your Case",
           note: "Finalize your Net Sheet here: the corrected bills, the updated payoffs and each agreed reduction. Then ✓ Check final sheet. Your Closing Statement must match it exactly." },
-        { id: "d5-shadowing", kind: "videos", title: "Shadowing and Training Video Viewing", label: "Training & Shadowing Videos", group: "PM · Shadowing and Training Video Viewing",
-          note: "Please go over these videos for your next task.",
-          items: [
-            { title: "Lien Negotiator Recording", label: "Training Video", link: "https://drive.google.com/file/d/1stDohvUe3okRlq7HB8qU5uTfgD6e3I6h/view" },
-            { title: "Kenneth, September 27", label: "Shadowing Video", link: "https://drive.google.com/file/d/1q0J7C0Fz1G7OsPooJLK_1bRg8VaHl-6p/view" }
-          ] },
         { id: "d5-check", kind: "practice", sim: "cs5-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's demo and the closing work, scored out of 100, with feedback on every answer." },
-        { id: "d5-reference", kind: "videos", title: "Materials for Additional Reference", label: "Reference Videos", group: "Materials for Additional Reference",
-          note: "Shadowing videos for additional reference.",
-          items: [
-            { title: "Kenneth, September 28", label: "Shadowing Video", link: "https://drive.google.com/file/d/16VEGXqkzxDVLcwadQXNbfWhUPicZweHP/view" },
-            { title: "Discussion with Kenneth", label: "Shadowing Video", link: "https://drive.google.com/file/d/1CMfB9tqOFrWamJfm-VZGtRX8wELiWXFa/view" },
-            { title: "Bill, August 25, with William Allanigue (more in Tagalog)", label: "Shadowing Video", link: "https://drive.google.com/file/d/1Nq9oXyPmxcll2Yob4PKz3MZ4yNvGCTUh/view" }
-          ] }
       ]
     }
   ]
 };
 
 /* The embeddable address for a share link. Returns "" for anything that isn't
-   a Canva design or a Drive file, so a typo never puts a stranger's page in the frame. */
+   a Canva design, a Drive file or one of this site's own videos (/videos/<name>.mp4),
+   so a typo never puts a stranger's page in the frame. */
 window.lnEmbed = {
   deck: function(link){
     var m = /^https:\/\/(?:www\.)?canva\.com\/design\/([A-Za-z0-9_-]+)\/([A-Za-z0-9_-]+)/.exec(String(link || "").trim());
     return m ? "https://www.canva.com/design/" + m[1] + "/" + m[2] + "/view?embed" : "";
   },
+  // a video kept on this site: its captions (.vtt) and poster (.jpg) sit beside it, under the same name
+  local: function(link){ var s = String(link || "").trim(); return /^\/videos\/[a-z0-9_-]+\.mp4$/i.test(s) ? s : ""; },
   video: function(link){
     var s = String(link || "").trim();
+    if(this.local(s)) return s;
     var m = /^https:\/\/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/.exec(s) || /^https:\/\/drive\.google\.com\/open\?id=([A-Za-z0-9_-]+)/.exec(s);
     return m ? "https://drive.google.com/file/d/" + m[1] + "/preview" : "";
   },

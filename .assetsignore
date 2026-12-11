@@ -7,3 +7,5 @@ wrangler.json
 cards/build_pages.py
 plan
 *.whl
+videos/src
+videos/build_videos.mjs

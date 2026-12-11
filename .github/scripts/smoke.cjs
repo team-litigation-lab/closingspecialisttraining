@@ -181,7 +181,7 @@ const nextStep = async (pg) => {
   await a.click('#overlay .overlay-foot .btn');
   // 🎬 a recorded video opens for every batch once the trainer ticks it
   await a.click('.eash-sub-b:has-text("Videos")');
-  await a.locator('#vl-admin label', { hasText: 'Liens, Lien Holders & Reductions' }).locator('input').check();
+  await a.locator('#vl-admin label', { hasText: 'Liens, Lien Holders & the LV Request' }).locator('input').check();
   await a.waitForSelector('#toast.show:has-text("opened for all batches")');
   await a.click('.eash-sub-b:has-text("Course Links")');
   await a.fill('#cl-d1-video', 'https://example.com/not-drive');

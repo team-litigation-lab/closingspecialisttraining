@@ -1,0 +1,47 @@
+{
+  "day": 4,
+  "title": "Settlement, Reductions & the Net Sheet",
+  "dayTitle": "Settlement Negotiation & Reductions Mastery",
+  "about": "The post-settlement process, the release, and how reductions are asked for, agreed in writing and carried into the Net Sheet.",
+  "intro": "Welcome to Day 4. The case has settled, and your work as a Settlement and Liens Specialist really begins. Today covers the post-settlement process, the settlement release, and reductions: how they are asked for, how they are agreed, and how they flow into the Net Sheet and, later, out of the trust account.",
+  "scenes": [
+    { "img": "decks/settlement-key/01.webp",
+      "say": "A settlement is a voluntary agreement that ends the dispute, and it fixes one number: the gross amount. Every fee, cost, bill and lien is then paid out of that known, limited figure. That is why lien negotiation starts right after the settlement, and must be finished before the client's money goes out." },
+    { "img": "decks/settlement-key/02.webp",
+      "say": "Your role, under the attorney's supervision: gather the documents and audit every bill and ledger. Run the math: the Net Sheet, the Reduction Requests and the Closing Statement. Track every payoff, deadline and follow up in writing. And prepare everything for the attorney's review." },
+    { "img": "decks/settlement-key/45.webp",
+      "say": "Hold the ethical line. Whether to accept a settlement is the client's decision. The attorney advises and recommends, and offers and counteroffers belong to the attorney. You prepare the figures and explain them. Explaining the numbers is fine. Pressuring or rushing a client to sign is over the line, and funds are never held back to force a decision." },
+    { "img": "decks/settlement-key/28.webp",
+      "say": "The settlement release is the document in which the client gives up their claims in exchange for the payment. Once signed, it is final and binding. The client cannot sue again for this accident, even if the injuries get worse, and usually promises to pay the liens. Review the terms with the client before they sign, flag anything unusual for the attorney, and never edit a release yourself." },
+    { "img": "decks/reductions-key/07.webp",
+      "say": "Now, reductions. Subrogation is a payer's right to be repaid. A reduction is a negotiated decrease in what the lienholder or provider will accept. For example, a six thousand dollar lien might be reduced to three thousand, and the client keeps more of the recovery. Providers who treated on a letter of protection often build in room for exactly this." },
+    { "img": "decks/reductions-key/09.webp",
+      "say": "Reductions follow a clear sequence. Identify every third party payer: {PIP|pip}, health insurance, Medicare, Medicaid. Confirm in writing whether each one is asserting a lien, and get an itemization. Then keep a subrogation and lien log of what each one paid, what is pending and what is disputed." },
+    { "img": "decks/settlement-key/22.webp",
+      "say": "Before you ask, know what a provider weighs. The settlement amount and any policy limit. The total of all the liens and bills against that settlement. What {PIP|pip} or insurance already paid. And the client's hardship, along with the offer of a prompt, lump sum payment." },
+    { "img": "decks/settlement-key/26.webp",
+      "say": "Show the math. In this example, the gross settlement is {$25,000|twenty five thousand dollars}. The fee and costs come to {35.93%|thirty five point nine three percent} of it, so the client's share is {$16,016.67|sixteen thousand and sixteen dollars and sixty seven cents}. Apply that same share to the provider's balance of {$6,400|sixty four hundred dollars}, and the ask is {$4,100.27|four thousand one hundred dollars and twenty seven cents}. The reason and the math go in the letter, in writing." },
+    { "card": { "kicker": "Reduction Request", "h": "Name it, send it, follow it",
+        "rows": [
+          ["File name", "MED - Provider's name - Reduction Request (your first name)"],
+          ["Subject line", "Type of Request | LAST NAME, FIRST NAME of the client"],
+          ["Example", "Billing Reduction Request | DOE, JOHN TEST"],
+          ["Attach", "The Bill Reduction Request letter, with the reason and the math"]
+        ] },
+      "say": "Each Reduction Request is named {MED|med}, the provider's name, Reduction Request, and your first name in brackets. The subject line is the type of request, then the client's last name and first name in capitals. Thank the provider for the client's care, ask for their help reducing the bill, attach the letter, and follow up until you have an answer." },
+    { "img": "decks/settlement-key/27.webp",
+      "say": "A provider can approve, reject, or counter. Counter only within the maximum the attorney approved, restating the reason and the math, and escalate to the attorney if the provider will not move. And remember: no written payoff, no reduction. Until the agreed amount is in a letter, the Net Sheet uses the figure on file." },
+    { "img": "decks/settlement-key/37.webp",
+      "say": "Every agreed figure flows into the Net Sheet. Start with the gross settlement. Subtract the attorney fee and the case costs. Subtract the medical bills and liens at their agreed amounts. What is left is the client's net. Today you draft the initial Net Sheet for your case, squaring every bill with the {PIP|pip} log." },
+    { "img": "decks/settlement-key/44.webp",
+      "say": "And the money itself? Nothing is disbursed until the settlement funds clear in the trust account. Any amount that is disputed or not yet confirmed stays in trust until it is resolved. When the case is finished, its trust ledger ends at zero. Tomorrow you take this all the way to the Closing Statement." }
+  ],
+  "outro": "That's Day 4. The decision to settle is the client's. Review the release with the client, square every bill with the {PIP|pip} log, give every reduction a reason and the math, in writing, and get the payoff in writing. Tomorrow, on Day 5, you finish the case: the final Net Sheet, the Closing Statement and disbursement.",
+  "takeaways": [
+    "The decision to settle is the client's",
+    "Review the release terms with the client",
+    "Every reduction needs a reason and the math, in writing",
+    "Get the payoff in writing"
+  ],
+  "next": "Day 5 · Closing & Disbursement Mastery"
+}

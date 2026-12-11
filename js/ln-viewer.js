@@ -5,7 +5,8 @@
    wide and centred, draggable by its header, ⛶ Full Screen (the browser's own full screen, so
    sharing the screen in Google Meet shows only the video), ↗ opens the original in a new tab,
    ✕ closes it. The player is the largest 16:9 the pane allows.
-   Any <a class="viewer-link" data-kind="video" data-title="…" href="…"> opens in it.
+   Any <a class="viewer-link" data-kind="video" data-title="…" href="…"> opens in it. A video kept on this site
+   (/videos/<name>.mp4) plays in a <video> player, with its captions (<name>.vtt) and poster (<name>.jpg).
    ============================================================ */
 (function(){
 "use strict";
@@ -22,7 +23,7 @@ body.lv-dragging{user-select:none;}
 #lecture-viewer-open-link:hover,#lecture-viewer-fullscreen:hover{background:rgba(255,255,255,.15);}
 #lecture-viewer-close:hover{background:#dc2626;border-color:#dc2626;}
 #lecture-viewer-body{flex:1;position:relative;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;}
-#lecture-viewer-body iframe{width:100%;height:100%;border:none;background:#000;}
+#lecture-viewer-body iframe,#lecture-viewer-body video{width:100%;height:100%;border:none;background:#000;display:block;}
 #lecture-viewer-pane.maximized{border-radius:0;}`;
 document.head.appendChild(css);
 
@@ -46,7 +47,7 @@ function embedUrl(url){
   return null;
 }
 function fit(){
-  const body = $("lecture-viewer-body"), f = body.querySelector("iframe"); if(!f) return;
+  const body = $("lecture-viewer-body"), f = body.querySelector("iframe, video"); if(!f) return;
   let w = body.clientWidth, h = body.clientHeight; if(w <= 0 || h <= 0) return;
   const hh = w / (16 / 9); if(hh > h) w = h * (16 / 9); else h = hh;
   f.style.width = Math.round(w) + "px"; f.style.height = Math.round(h) + "px";
@@ -71,11 +72,14 @@ function toggleMax(){
 }
 document.addEventListener("fullscreenchange", () => { if(!fsEl() && pane.classList.contains("maximized")) setMax(false); });
 function open(item){
-  const src = embedUrl(item.url);
+  const src = embedUrl(item.url), mp4 = /^\/videos\/[a-z0-9_-]+\.mp4$/i.test(String(item.url || "").trim()) ? String(item.url).trim() : "";
+  document.querySelectorAll("video").forEach((v) => { try{ v.pause(); }catch(_){} });   // one video plays at a time
   $("lecture-viewer-title").textContent = item.title || "Recorded Lecture";
   const link = $("lecture-viewer-open-link");
   if(item.url){ link.href = String(item.url).replace(/\/preview$/, "/view"); link.style.display = "inline-block"; } else link.style.display = "none";
-  $("lecture-viewer-body").innerHTML = src ? `<iframe src="${esc(src)}" title="${esc(item.title || "Video")}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+  const base = mp4.replace(/\.mp4$/i, "");
+  $("lecture-viewer-body").innerHTML = mp4 ? `<video controls autoplay playsinline preload="metadata" poster="${esc(base)}.jpg" src="${esc(mp4)}" title="${esc(item.title || "Video")}"><track kind="captions" src="${esc(base)}.vtt" srclang="en" label="English" default></video>`
+    : src ? `<iframe src="${esc(src)}" title="${esc(item.title || "Video")}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
     : `<div style="color:#94a3b8;font-size:12px;padding:40px">This link can't be previewed inline. <a href="${esc(item.url || "")}" target="_blank" rel="noopener" style="color:#dc2626">Open it in a new tab →</a></div>`;
   pane.classList.remove("maximized"); $("lecture-viewer-fullscreen").textContent = "⛶";
   reset(); pane.classList.add("open"); fit();

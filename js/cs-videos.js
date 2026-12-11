@@ -1,7 +1,7 @@
 /* ============================================================
    🎬 Recorded videos stay locked until the trainer opens them, after the discussion (as on the CM and EA / PA courses).
 
-   Every video module (kind "video" or "videos": the recorded sessions, tutorials and demos) shows a 🔒 panel to a
+   Every video module (kind "video" or "videos": each day's video) shows a 🔒 panel to a
    trainee, and the day card's ▶ Video shows 🔒 Video, until a trainer ticks it in Admin → 🎬 Unlock videos, for every
    batch or for one. A trainer always sees and plays every video.
 
@@ -82,5 +82,30 @@ async function toggle(id, on){
   toast(`${m ? m.title : "The video"}: ${on ? "opened" : "locked"} for ${sel === "__all" ? "all batches" : sel}. Trainees see it within a minute.`);
   render();
 }
-window.CSVideos = { KEY, unlocked, why, lockedHtml, adminSection, pick, toggle, load, shape };
+/* ---------- ▶ the day's video, kept on this site (/videos/day<N>.mp4) ----------
+   Each day has one narrated video of its own (videos/build_videos.mjs). It plays in the page's own player, with its
+   poster and captions (day<N>.jpg, day<N>.vtt) beside it; ⧉ Pop out plays it in the pop-out viewer (js/ln-viewer.js).
+   index.html's moduleBody() draws a "video" module as a Drive frame, so it is wrapped here, once the page has defined it:
+   an unlocked video module whose link is one of this site's videos gets this player; everything else is unchanged. */
+function playerHtml(m, link){
+  const fid = "fr-" + m.id, base = link.replace(/\.mp4$/i, "");
+  return `${m.note ? `<p class="vc-note" style="color:inherit">${E(m.note)}</p>` : ""}<div class="frame-box"><div class="frame" id="${fid}" style="position:relative">
+      <video class="tvc-video" controls preload="metadata" playsinline poster="${E(base)}.jpg" src="${E(link)}" title="${E(m.title)}"
+        style="position:absolute;inset:0;width:100%;height:100%;display:block;background:#000;object-fit:contain"><track kind="captions" src="${E(base)}.vtt" srclang="en" label="English" default></video></div></div>
+    <div class="frame-actions" style="color:inherit"><span>🎬 ${E(m.title)} · a Virtual Circle training video · captions on (CC turns them off)</span>
+      <span class="frame-btns"><button class="btn btn-sm btn-ghost" type="button" onclick="frameFull('${fid}')">⛶ Full screen</button><a class="btn btn-sm btn-ghost viewer-link" data-kind="video" data-title="${E(m.title)}" href="${E(link)}">⧉ Pop out</a></span></div>`;
+}
+function hook(){
+  const base = window.moduleBody;
+  if(typeof base !== "function" || base.tvcVideo) return;
+  const wrapped = function(m){
+    const link = m && m.kind === "video" && window.lnEmbed.local(window.linkOf ? window.linkOf(m) : m.link);
+    return link && unlocked(m) ? playerHtml(m, link) : base.apply(this, arguments);
+  };
+  wrapped.tvcVideo = true;
+  window.moduleBody = wrapped;
+}
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", hook); else hook();
+
+window.CSVideos = { KEY, unlocked, why, lockedHtml, adminSection, pick, toggle, load, shape, playerHtml };
 })();

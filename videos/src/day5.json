@@ -1,0 +1,55 @@
+{
+  "day": 5,
+  "title": "Closing Statement, Disbursement & Your Demo",
+  "dayTitle": "Closing & Disbursement Mastery",
+  "about": "From the final Net Sheet to the Closing Statement and disbursement, and how to prepare for your live demo and shadowing.",
+  "intro": "Welcome to Day 5, the last day of the track. Today you finish a case the way a Settlement and Liens Specialist does every week: update what is out of date, finalize the Net Sheet, build the Closing Statement, and follow the money out of the trust account. This video also walks through what your live demo will ask of you.",
+  "scenes": [
+    { "img": "decks/closing-key/01.webp",
+      "say": "On Day 4, the Net Sheet used the balances in the file. It was a working estimate. The final Net Sheet is the one the Closing Statement is built from, so every figure on it must be the figure that will actually be paid: current balances, written final payoffs, and the agreed reductions. Nothing estimated." },
+    { "img": "decks/closing-key/02.webp",
+      "say": "So check the date on every bill and every payoff in the file. Wherever one is out of date, request an updated bill or payoff from the provider. Then square each bill: the charges, minus what {PIP|pip} paid, minus other payments, minus adjustments, equals the balance owed. Replace the old figure with the current one." },
+    { "img": "decks/closing-key/04.webp",
+      "say": "A final payoff letter is the lienholder's written statement of the amount that satisfies its claim. No payoff letter, no payment. A figure given over the phone is not a payoff. And check the expiration: many payoffs are only good until a certain date." },
+    { "card": { "kicker": "Live Demo · First half", "h": "The Reduction Request",
+        "rows": [
+          ["Step 1", "Draft the initial Net Sheet from the file"],
+          ["Step 2", "Draft the Bill Reduction Request: the reason and the math"],
+          ["File name", "MED - Provider's name - Reduction Request (your first name only)"],
+          ["Subject line", "Billing Reduction Request | DOE, JOHN TEST"]
+        ] },
+      "say": "Your live demo has two halves. In the first half, you draft the initial Net Sheet, then the Bill Reduction Request, and send it to the provider's billing office. Use the naming convention exactly, and the subject line with the type of request and the client's name in capitals. Open the e-mail by thanking the provider for the client's care, and close with your full name and title." },
+    { "img": "decks/closing-key/06.webp",
+      "say": "In the second half, you build the Closing Statement. It is the client's written accounting of the settlement, where every dollar goes. It is built from the final Net Sheet, and the client reviews and signs it before any money goes out." },
+    { "img": "decks/closing-key/07.webp",
+      "say": "The rule that matters most: the Closing Statement matches the Net Sheet to the cent. Every line on one equals its line on the other. If any figure changes after the client signs, that means a new Closing Statement, signed again." },
+    { "img": "decks/closing-key/08.webp",
+      "say": "Name it with the client's name, Closing Statement, and your name. The subject line is the client's last name and first name, then Closing Statement and Settlement Release Forms. Attach the Closing Statement and every release. If there are two types of settlement, such as bodily injury and uninsured motorist, name each release by its type." },
+    { "img": "decks/closing-key/09.webp",
+      "say": "These are the errors that come up most in demos and in real files. A lump sum for costs instead of each cost itemized. A bill left at its old balance. A figure that does not match the Net Sheet. Or a release form missing from the e-mail. Check for each one before you send." },
+    { "img": "decks/closing-key/11.webp",
+      "say": "Now, disbursement. Settlement funds belong to the client and the lienholders, not the firm, so they go into the firm's trust account and are never mixed with the firm's own money. Nothing goes out until the funds have cleared. Disputed amounts stay in trust until they are resolved, and the undisputed amounts are paid promptly." },
+    { "img": "decks/closing-key/14.webp",
+      "say": "The order matters. First the funds clear, and the client's signed Closing Statement is on file. Then each lien and provider is paid at its final figure, by its own check. The attorney fee and costs move to the firm, as shown on the Closing Statement. Then the client's net is paid, and the trust ledger reconciles to zero." },
+    { "img": "decks/closing-key/16.webp",
+      "say": "Close every lien in writing. For each lien paid, get a release, a satisfaction, or a zero balance letter, save it to the case file, and close the lien in the tracker. Watch for last minute liens too: a child support lien can arrive days before disbursement. Hold the amount, get the agency's written payoff, and update the Closing Statement." },
+    { "img": "decks/closing-key/21.webp",
+      "say": "Know when to escalate to the attorney: a disputed lien, a minor's or a wrongful death claim, a client who will not sign, or any figure that changes after the client has signed. You prepare and explain. The attorney decides." },
+    { "card": { "kicker": "This afternoon", "h": "Shadowing a Settlement and Liens Specialist",
+        "rows": [
+          ["Before", "Set your To-Do: Shadowing Settlement and Liens Specialist Role, and confirm your time"],
+          ["Watch for", "How each bill is squared, how a reduction is asked for, and how every payoff is confirmed in writing"],
+          ["Ask", "Why each step happens in that order, and what gets escalated to the attorney"],
+          ["After", "Note one habit you will copy on your own cases"]
+        ] },
+      "say": "After your demo, you shadow a working Settlement and Liens Specialist. Watch how each bill is squared, how a reduction is requested and followed up, and how every payoff is confirmed in writing. Ask why each step happens in the order it does, and what gets escalated. Then write down one habit you will copy on your own cases." }
+  ],
+  "outro": "That's Day 5, and the end of the track. Nothing goes out until the funds clear in trust. Update what is out of date, never disburse without a written final payoff, and make the Closing Statement match the Net Sheet exactly. Thank you for training with The Virtual Circle. Good luck in your demo.",
+  "takeaways": [
+    "Nothing goes out until the funds clear in trust",
+    "Request updated bills where the file is out of date",
+    "The Closing Statement must match the Net Sheet exactly",
+    "Never disburse without the final payoff letter"
+  ],
+  "next": "Your live demo, then shadowing"
+}
