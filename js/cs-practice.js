@@ -206,7 +206,7 @@ window.CS_PRACTICE = {
 
   "gov-plans": {
     title: "VA & TRICARE Letters",
-    intro: "The VA and TRICARE letters that land on John Doe's files. (Medicare, Medicaid and the ERISA plan are worked on their mock websites.) Today's date in these cases is 11/26/2026.",
+    intro: "The VA and TRICARE letters that land on John Doe's files. (Medicare, Medicaid and the ERISA plan are worked on the LSH portals.) Today's date in these cases is 11/26/2026.",
     scenarios: [
       {
         title: "The VA and TRICARE letters",
@@ -586,12 +586,14 @@ window.CS_PRACTICE = {
     if(d.kind === "note" || d.kind === "call") return `<div class="pp pp-note"><div class="pp-nh">🗂 CMS · Notes · ${E(date || "today")}</div><div class="pp-b">${body}</div></div>`;
     return `<div class="pp pp-letter"><div class="pp-lh"><b>${E(from)}</b><span>${E(date)}</span></div><div class="pp-b">${body}</div></div>`;
   }
-  function trayHtml(id, sc, r){
+  function trayHtml(id, sc, r, issued){
     if(r.docSc !== sc.title){ r.docSc = sc.title; r.doc = -1; }
-    const { head, docs } = docsOf(sc), at = r.doc == null || r.doc < 0 || docs.length < 2 ? -1 : Math.min(r.doc, docs.length - 1);
+    const base = docsOf(sc), head = base.head, docs = base.docs.concat((issued || []).map((d) => ({ kind: d.kind || "letter", title: d.title, lines: d.lines, fresh: true })));
+    if(r.newDoc){ r.newDoc = false; r.doc = docs.length - 1; }
+    const at = r.doc == null || r.doc < 0 || docs.length < 2 ? -1 : Math.min(r.doc, docs.length - 1);
     return `${head.length ? `<div class="px-hdr">${head.map(fileLine).join("")}</div>` : ""}
-      ${docs.length > 1 ? `<div class="px-tray" role="tablist"><button type="button" role="tab" aria-selected="${at < 0}" class="${at < 0 ? "on" : ""}" onclick="CSPractice.doc('${id}',-1)">▦ All papers</button>${docs.map((d, i) => `<button type="button" role="tab" aria-selected="${i === at}" class="${i === at ? "on" : ""}" onclick="CSPractice.doc('${id}',${i})">${KIND[d.kind][0]} ${E(d.title.length > 28 ? d.title.slice(0, 27) + "…" : d.title)}</button>`).join("")}</div>` : ""}
-      <div class="px-papers${at < 0 && docs.length > 1 ? " px-spread" : ""}">${docs.map((d, i) => `<div class="px-paper" data-i="${i}"${at < 0 || i === at ? "" : " hidden"}>${paper(d)}</div>`).join("")}</div>`;
+      ${docs.length > 1 ? `<div class="px-tray" role="tablist"><button type="button" role="tab" aria-selected="${at < 0}" class="${at < 0 ? "on" : ""}" onclick="CSPractice.doc('${id}',-1)">▦ All papers</button>${docs.map((d, i) => `<button type="button" role="tab" aria-selected="${i === at}" class="${i === at ? "on" : ""}" onclick="CSPractice.doc('${id}',${i})">${d.fresh ? "★ " : ""}${KIND[d.kind][0]} ${E(d.title.length > 28 ? d.title.slice(0, 27) + "…" : d.title)}</button>`).join("")}</div>` : ""}
+      <div class="px-papers${at < 0 && docs.length > 1 ? " px-spread" : ""}">${docs.map((d, i) => `<div class="px-paper${d.fresh ? " px-fresh" : ""}" data-i="${i}"${at < 0 || i === at ? "" : " hidden"}>${d.fresh ? `<div class="px-fresh-tag">📄 Issued to you on the portal</div>` : ""}${paper(d)}</div>`).join("")}</div>`;
   }
   // 🖥 Each task in the app it happens in: Mail, the CMS, Drafts, Sheets, the phone, a checklist.
   function appOf(st){
@@ -626,7 +628,7 @@ window.CS_PRACTICE = {
       <p class="px-meta">${all.filter((x) => !x.st.proc).length} questions + ${all.filter((x) => x.st.proc).length} process questions · graded automatically, out of 100${prev ? ` · your best so far: <b>${prev.best}</b>` : ""}</p>
       <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">Start the Knowledge Check →</button></div>`);
     if(r.at === 0 && !r.started) return `<div class="px-card px-intro"><h3>${icon(sim)} ${E(sim.title)}</h3>
-      ${kc ? "" : sitesOf(sim).length ? `<p class="px-desk">🌐 You're the <b>${E(role())}</b> on the file, working on ${sitesOf(sim).map((x) => `<b>${E(x.name)}</b>`).join(" and ")}: training replicas of the real websites, with the case file beside you. Nothing you enter leaves this page.</p>` : `<p class="px-desk">🗂 You're the <b>${E(role())}</b> on the file. Each scenario lands on your desk as it would at work: read the case file, take the call or the email, run the numbers, write the entries, and decide within your authority.</p>`}
+      ${kc ? "" : sitesOf(sim).length ? `<p class="px-desk">🌐 You're the <b>${E(role())}</b> on the file, working on ${sitesOf(sim).map((x) => `<b>${E(x.name)}</b>`).join(" and ")}: LSH's training replicas of the real portals, with the case file beside you. Each document you request is issued into your case file as you go. Nothing you enter leaves this page.</p>` : `<p class="px-desk">🗂 You're the <b>${E(role())}</b> on the file. Each scenario lands on your desk as it would at work: read the case file, take the call or the email, run the numbers, write the entries, and decide within your authority.</p>`}
       <p>${E(sim.intro)}</p>
       <p class="px-meta">${kc ? `${all.filter((x) => !x.st.proc).length} questions + ${all.filter((x) => x.st.proc).length} process questions` : `${sim.scenarios.length} scenario${sim.scenarios.length === 1 ? "" : "s"} · ${all.length} step${all.length === 1 ? "" : "s"}`} · scored out of 100${prev ? ` · your best so far: <b>${prev.best}</b>` : ""}</p>
       <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">${kc ? "Start the Knowledge Check" : "Start the simulation"} →</button></div>`;
@@ -641,20 +643,20 @@ window.CS_PRACTICE = {
       <div class="px-work px-work-kc">${task}</div>`);
     return `<div class="px-head"><span class="mono">🎯 Scenario ${cur.si + 1} of ${sim.scenarios.length} ${dots(sim, r)} Step ${r.at + 1} of ${all.length}</span><span class="mono">Score so far: ${scoreOf(r)}</span></div>
       <div class="px-work${site ? " px-work-site" : ""}"><section class="px-file" aria-label="Case file"><div class="px-file-h">📂 Case file · <b>${E(sc.title)}</b></div>
-        <div class="px-doc px-brief">${trayHtml(m.id, sc, r)}</div></section>${task}</div>`;
+        <div class="px-doc px-brief">${trayHtml(m.id, sc, r, all.filter((x, i) => x.st.issues && (i < r.at || (i === r.at && r.answered))).map((x) => x.st.issues))}</div></section>${task}</div>`;
   }
 
-  // 🌐 A mock website (a training replica of a portal the job is done on): the address bar, the training banner, the
+  // 🌐 An LSH portal (a training replica of a portal the job is done on): the address bar, the training banner, the
   // site's own header and menu (the step's page lit), what the page shows (screen), then the task on that page.
   function siteHtml(m, r, s, st){
     const page = st.page || s.nav[0];
     return `<div class="px-card px-step px-site" style="--site:${E(s.color || "#1F3A5F")}">
       <div class="px-url"><span class="px-tl"><i></i><i></i><i></i></span><span class="px-addr">🔒 ${E(s.url)}${E(st.path || "/" + page.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}</span></div>
       <div class="px-sim-banner" role="note">🧪 ${E(s.banner || "Training simulation · Not a real government website · Nothing you enter is sent anywhere")}</div>
-      <div class="px-site-h"><span class="px-site-logo">${E(s.logo || "▣")}</span><span><b>${E(s.name)}</b><small>${E(s.tag || "")}</small></span><span class="px-site-user">👤 ${E(s.user || "LSH Law Firm · training account")}</span></div>
+      <div class="px-site-h"><span class="px-site-logo">LSH</span><span><b>${E(s.brand || s.name)}</b><small>${E(s.tag || "")}</small></span><span class="px-site-user">👤 ${E(s.user || "LSH Law Firm · training account")}</span></div>
       <div class="px-site-b"><nav class="px-site-nav" aria-label="${E(s.name)} menu">${s.nav.map((n) => `<span class="${n === page ? "on" : ""}">${E(n)}</span>`).join("")}</nav>
         <div class="px-site-main"><h4>${E(page)}</h4>${(st.screen || []).length ? `<div class="px-screen">${st.screen.map(fileLine).join("")}</div>` : ""}${st.who ? channelHtml(st) : ""}
-          <div class="px-move">Your move</div><p class="px-q">${E(st.q)}</p>${stepHtml(m, r, st)}</div></div></div>`;
+          <div class="px-move">Your move</div><p class="px-q">${E(st.q)}</p>${r.answered && st.issues ? `<div class="px-issued">📄 ${E(s.name)} issued <b>${E(st.issues.title)}</b>. It's in your case file, on the left.</div>` : ""}${stepHtml(m, r, st)}</div></div></div>`;
   }
   function stepHtml(m, r, st){
     const id = m.id, done = r.answered;
@@ -742,7 +744,7 @@ window.CS_PRACTICE = {
     if(f) f.focus({ preventScroll: true });
     if(innerWidth < 1000 || innerHeight < 480){ const after = el.querySelector(".px-next, .px-done") || el.querySelector(".px-step"); if(after && after.scrollIntoView) after.scrollIntoView({ block: "nearest" }); }
   }
-  function record(id, st, earned){ const r = run(id); r.got[r.at] = [earned, worth(st)]; r.answered = true; }
+  function record(id, st, earned){ const r = run(id); r.got[r.at] = [earned, worth(st)]; r.answered = true; if(st.issues){ r.newDoc = true; if(window.toast) window.toast("📄 New document in your case file: " + st.issues.title); } }
   function current(id){ const m = window.moduleById(id), sim = simOf(m); return steps(sim)[run(id).at].st; }
   function finish(id){
     const m = window.moduleById(id), r = run(id), s = scoreOf(r), st = window.state;
@@ -883,7 +885,11 @@ window.CS_PRACTICE = {
 .px-sim-banner{background:#FFF4CC;color:#6B4E00;font-weight:800;font-size:${K("13px")};padding:4px 12px;border-bottom:1px solid #E9D48A;}
 .px-site-h{display:flex;align-items:center;gap:12px;background:var(--site);color:#fff;padding:8px 14px;}
 .px-site-h b{display:block;font-size:${K("18px")};} .px-site-h small{display:block;opacity:.85;font-size:${K("12px")};}
-.px-site-logo{font-size:${K("22px")};} .px-site-user{margin-left:auto;font-size:${K("12px")};opacity:.9;}
+.px-site-logo{font:900 ${K("13px")} var(--font-display, inherit);background:#fff;color:var(--site);border-radius:6px;padding:3px 6px;letter-spacing:.04em;}
+.px-site-h b{letter-spacing:.08em;}
+.px-issued{background:#E8F1FF;border:1px solid #B7CCF2;color:#123A73;border-radius:8px;padding:6px 10px;margin:0 0 8px;font-weight:700;font-size:${K("14px")};}
+.px-fresh-tag{background:#123A73;color:#fff;font-weight:800;font-size:${K("12px")};padding:3px 10px;border-radius:6px 6px 0 0;display:inline-block;}
+.px-fresh .pp{outline:2px solid #3B82F6;} .px-site-user{margin-left:auto;font-size:${K("12px")};opacity:.9;}
 .px-site-b{display:flex;min-height:0;}
 .px-site-nav{display:flex;flex-direction:column;gap:2px;background:#F2F4F8;padding:8px 6px;min-width:150px;border-right:1px solid #DDE3EE;}
 .px-site-nav span{padding:5px 10px;border-radius:6px;font-size:${K("13px")};color:#3C4A63;}
