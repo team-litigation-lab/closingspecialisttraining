@@ -1354,7 +1354,7 @@ function viewLab(){
   const side = acts.map((x, j) => { const s = labStatus(Object.assign({ day: d.day }, x)), done = s.cls === "st-done", on = x.id === m.id;
     return `<li><button type="button" class="la-item${on ? " on" : done ? " done" : ""}" onclick="${on ? "" : `goto('lab','${x.id}')`}"${on ? ' aria-current="step"' : ""}><span class="la-n">${done && !on ? "✓" : j + 1}</span><span class="la-t"><b>${esc(JOB(x) ? CSJobs.brief(x).title : labTitle(x))}</b><small>${esc(s.text)}</small></span></button></li>`; }).join("");
   return `<div class="lab-top"><button class="back-link" onclick="${state.labFrom ? "backToSlide()" : "goto('practice')"}">${state.labFrom ? `← Back to Day ${d.day}` : "← Back to the Practice Lab"}</button>
-      <nav class="lab-crumb" aria-label="Breadcrumb"><span>Practice Lab</span><span>Day ${d.day}</span><span>Activity ${k + 1} of ${acts.length}</span><b>${esc(title)}</b></nav>
+      <nav class="lab-crumb" aria-label="Breadcrumb"><span>Practice Lab</span><span>Day ${d.day}</span>${k >= 0 ? `<span>Activity ${k + 1} of ${acts.length}</span>` : ""}<b>${esc(title)}</b></nav>
       <button class="btn btn-ghost btn-sm" onclick="goto('day',${d.day})">Return to Day ${d.day}</button></div>
     <div class="lab-split">
       <aside class="lab-side"><h3>Day ${d.day}'s Activities</h3><ol class="la-list">${side}</ol>
