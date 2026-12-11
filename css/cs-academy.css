@@ -308,3 +308,64 @@ html body .topbar .nav .nav-dd-m button:hover,html body .topbar .nav .nav-dd-m a
 .lab-picks .la-t b{font-size:17px;}
 .lab-picks .lt-go{margin-left:auto;flex:none;font:800 14px var(--ac-head);color:var(--ac-navy);}
 .lab-picks .la-item:hover .lt-go{color:#B45309;}
+
+/* ---------- 🧭 View 4: a simulation in the Practice Lab (the portal sims, the calls, the knowledge checks) ----------
+   The same frame as a work-order activity: white stage, amber edge, a navy title bar; no flag behind the work.
+   On a laptop the case file and the task are two panes of equal height that fill the stage and scroll inside,
+   so the type keeps its size instead of shrinking to fit. Presentation only. */
+.lab-top > .btn-ghost{border:1.5px solid var(--ac-navy) !important;border-radius:999px !important;padding:6px 14px !important;background:#fff !important;color:var(--ac-navy) !important;font:800 14px var(--ac-head) !important;white-space:nowrap;}
+.lab-top > .btn-ghost:hover{background:var(--ac-navy) !important;color:#fff !important;}
+.lab-side .la-all{display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px dashed var(--ac-line) !important;border-radius:10px !important;background:#F8FAFC !important;color:var(--ac-navy) !important;font:800 14px var(--ac-head) !important;padding:8px 10px !important;}
+.lab-side .la-all:hover{border-color:var(--ac-amber) !important;background:#FFFBEB !important;}
+.lab-split .lab-stage:has(.px-box){background:#fff !important;background-image:none !important;border:2px solid var(--ac-amber) !important;border-radius:12px !important;padding:0 !important;box-shadow:0 14px 30px -20px rgba(15,23,42,.55) !important;color:var(--ac-navy);display:flex;flex-direction:column;}
+.lab-split .lab-stage:has(.px-box) .corner{display:none !important;}
+.lab-split .lab-stage:has(.px-box) > .stage-title{flex:none;display:block !important;margin:0 !important;padding:10px 18px !important;background:var(--ac-navy) !important;color:#fff !important;text-align:left !important;font:800 clamp(18px,2.6vh,24px)/1.2 var(--ac-head) !important;border-bottom:3px solid var(--ac-amber);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.lab-split .lab-stage:has(.px-kcsheet) > .stage-title{display:none !important;}
+.lab-split .lab-stage:has(.px-box) > .stage-title::before,.lab-split .lab-stage:has(.px-box) > .stage-title::after{display:none !important;content:none !important;}
+.lab-split .lab-stage:has(.px-box) > .stage-body{flex:1;min-height:0;padding:10px 14px 12px !important;display:flex;flex-direction:column;overflow:auto;}
+.lab-split .lab-stage .px-box{max-width:none;flex:1;min-height:0;}
+.lab-split .lab-stage .px-head{justify-content:flex-start;gap:10px;font-size:14px !important;}
+.lab-split .lab-stage .px-head .mono{background:#F8FAFC;border-color:var(--ac-line);padding:3px 12px;font-family:var(--ac-head);}
+.lab-split .lab-stage .px-file-h{font:700 14px/1.35 var(--ac-head);padding:8px 14px;border-bottom-color:var(--ac-amber);}
+.lab-split .lab-stage .px-file-h b{color:#FCD34D;}
+.lab-split .lab-stage .px-site-h{padding:8px 16px;}
+.lab-split .lab-stage .px-file .px-kv{grid-template-columns:minmax(0,8.5em) minmax(0,1fr);}
+.lab-split .lab-stage .px-site-user{flex:none;white-space:nowrap;}
+.lab-split .lab-stage .px-site-nav{min-width:168px;padding:8px;}
+.lab-split .lab-stage .px-site-nav span{padding:6px 10px;font-size:14px;}
+.lab-split .lab-stage .px-site-main{padding:12px 18px;}
+.lab-split .lab-stage .px-site-main .px-move{display:block;}
+.lab-split .lab-stage .px-site-main .px-q{text-align:left;font-size:19px !important;line-height:1.3;}
+.lab-split .lab-stage .px-site-main .px-fields,.lab-split .lab-stage .px-site-main .px-num,.lab-split .lab-stage .px-site-main .px-opts,.lab-split .lab-stage .px-site-main .px-fb{max-width:none;}
+.lab-split .lab-stage .px-site-main .px-opt{text-align:left !important;}
+.lab-split .lab-stage .px-site-main .px-step > .btn-primary,.lab-split .lab-stage .px-site-main > .btn-primary,.lab-split .lab-stage .px-site-main .px-next{align-self:flex-start;justify-content:flex-start;}
+@media (min-width:1000px) and (min-height:480px){
+  .lab-split .lab-stage:has(.px-box) > .stage-body{overflow:hidden !important;}
+  .lab-split .lab-stage .px-box{overflow:hidden;}
+  .lab-split .lab-stage .px-work{flex:1;min-height:0;align-items:stretch;}
+  .lab-split .lab-stage .px-work-site{grid-template-columns:minmax(0,38fr) minmax(0,62fr);}
+  .lab-split .lab-stage .px-work > *{min-height:0;max-height:100%;overflow:auto;}
+  .lab-split .lab-stage .px-file{display:flex;flex-direction:column;overflow:hidden;}
+  .lab-split .lab-stage .px-file > .px-file-h{flex:none;}
+  .lab-split .lab-stage .px-file > .px-doc{flex:1;min-height:0;overflow:auto;}
+  .lab-split .lab-stage .px-site{display:flex;flex-direction:column;overflow:hidden;}
+  .lab-split .lab-stage .px-site > *{flex:none;}
+  .lab-split .lab-stage .px-site > .px-site-b{flex:1;min-height:0;}
+  .lab-split .lab-stage .px-site-nav{overflow:auto;}
+  .lab-split .lab-stage .px-site-main{overflow:auto;}
+}
+/* a phone or a narrow window: the lab page scrolls as one page (the one-screen lock is for laptops) */
+@media (max-width:980px){
+  body:has(.lab-split){height:auto !important;overflow:visible !important;display:block !important;}
+  body:has(.lab-split) #app,main.main-lab:has(.lab-split){display:block !important;}
+  .lab-split{display:flex !important;flex-direction:column;}
+  .lab-split .lab-stage,.lab-split .lab-stage > .stage-body,.lab-side{overflow:visible !important;}
+  .lab-split .lab-stage:has(.px-box) > .stage-title{white-space:normal;}
+  .lab-top{flex-wrap:wrap;}
+  .lab-crumb{display:none;}
+  .jb-v4 .jb-actions{position:static;}
+  .jb-v4 .jb-score{flex-wrap:wrap;min-width:0;max-width:100%;}
+  .lab-split .lab-stage .px-site-h{flex-wrap:wrap;}
+  .lab-split .lab-stage .px-site-user{white-space:normal;margin-left:0;}
+  .lab-split .lab-stage .px-file .px-kv{grid-template-columns:minmax(0,1fr);gap:2px;}
+}
