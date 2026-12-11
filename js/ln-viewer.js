@@ -1,6 +1,6 @@
 /* ============================================================
    🎬 The pop-out viewer, as the Legal VA Foundational Track has it (Foundational-Training,
-   js/ft-updates.js: "Drive files open in the pop-out viewer", itself the LSH Training Portal's
+   js/ft-updates.js: "Drive files open in the pop-out viewer", itself the Virtual Circle Training Portal's
    Recorded Lectures viewer). A video card, or ⛶ Pop out under a video, plays the video here:
    wide and centred, draggable by its header, ⛶ Full Screen (the browser's own full screen, so
    sharing the screen in Google Meet shows only the video), ↗ opens the original in a new tab,
@@ -15,7 +15,7 @@ css.textContent = `#lecture-viewer-pane{position:fixed;right:24px;bottom:24px;wi
 #lecture-viewer-pane.open{display:flex;}
 body.lv-dragging iframe{pointer-events:none;}
 body.lv-dragging{user-select:none;}
-#lecture-viewer-header{background:#161829;color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;cursor:move;user-select:none;flex-shrink:0;border-bottom:2px solid #dc2626;}
+#lecture-viewer-header{background:#0B1540;color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;cursor:move;user-select:none;flex-shrink:0;border-bottom:2px solid #dc2626;}
 #lecture-viewer-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:12px;}
 #lecture-viewer-actions{display:flex;gap:6px;flex-shrink:0;align-items:center;}
 #lecture-viewer-open-link,#lecture-viewer-fullscreen,#lecture-viewer-close{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;font-size:12px;font-weight:700;font-family:inherit;border-radius:5px;padding:4px 8px;cursor:pointer;text-decoration:none;line-height:1.4;display:inline-block;}

@@ -1,5 +1,5 @@
 /* ============================================================
-   📁 Case Profile: the trainee's assigned case as a reference dossier (LSH Nexus Client / Case Profile view).
+   📁 Case Profile: the trainee's assigned case as a reference dossier (Virtual Circle Client / Case Profile view).
    The case is the one the Lien Desk plays (LNDesk.caseOf(): assigned by the trainer in Admin → Trainees → Case,
    or the trainee's own case), so the profile, the emails, the Net Sheet and the grader never disagree.
    Twelve tabs, in two rows of six. A trainer can open any of the cases; only a trainer sees the case's
@@ -151,7 +151,7 @@
 .cp-admin{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:8px 14px;font-size:13.5px;color:#1E293B;font-weight:600;}
 .cp-assign{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-left:auto;padding-left:14px;border-left:1px solid #BFDBFE;font-size:13.5px;color:#1E293B;}
 .cp-assign select{padding:5px 8px;border-radius:8px;border:1px solid #CBD5E1;font:inherit;min-width:240px;}
-.cp-assign-btn{background:#B45309;color:#fff;border:0;border-radius:9999px;padding:7px 16px;font:inherit;font-weight:800;cursor:pointer;}
+.cp-assign-btn{background:#5B3FC4;color:#fff;border:0;border-radius:9999px;padding:7px 16px;font:inherit;font-weight:800;cursor:pointer;}
 .cp-assign-btn:hover{background:#92400E;}
 .cp-assign-who{color:#475569;font-weight:600;}
 .cp-unassign{border:0;background:none;color:#B91C1C;cursor:pointer;font-weight:800;padding:0 2px;}
@@ -159,27 +159,27 @@
 .cp-back{font-size:17px !important;padding:11px 26px !important;}
 .cp-foot span{color:#475569;font-size:14px;font-weight:600;}
 .cp-admin select{margin-left:6px;padding:4px 8px;border-radius:8px;border:1px solid #CBD5E1;font:inherit;}
-.cp-hero{display:flex;gap:20px;align-items:center;background:#1A2238;border-radius:14px;padding:18px 24px;color:#fff;box-shadow:0 10px 30px -18px rgba(26,34,56,.7);background-image:radial-gradient(circle at 100% 50%, rgba(217,119,36,.25), transparent 45%);}
-.cp-emblem{width:88px;height:88px;flex:none;border-radius:10px;border:1.5px solid #E8B84B;background:#1E2742;display:grid;place-items:center;font-size:44px;}
-.cp-hero h1{font-family:Merriweather, Georgia, serif;font-weight:700;font-size:clamp(22px, 2vw, 28px);color:#fff;margin:0 0 4px;}
+.cp-hero{display:flex;gap:20px;align-items:center;background:#0F1B4D;border-radius:14px;padding:18px 24px;color:#fff;box-shadow:0 10px 30px -18px rgba(15,27,77,.7);background-image:radial-gradient(circle at 100% 50%, rgba(245,185,21,.25), transparent 45%);}
+.cp-emblem{width:88px;height:88px;flex:none;border-radius:10px;border:1.5px solid #F5B915;background:#142469;display:grid;place-items:center;font-size:44px;}
+.cp-hero h1{font-family:Outfit, 'Plus Jakarta Sans', sans-serif;font-weight:700;font-size:clamp(22px, 2vw, 28px);color:#fff;margin:0 0 4px;}
 .cp-sub{margin:0 0 4px;color:#E2E8F0;font-size:14.5px;font-weight:600;}
-.cp-epi{margin:0;color:#E8B84B;font-size:13px;font-weight:600;font-style:italic;}
+.cp-epi{margin:0;color:#F5B915;font-size:13px;font-weight:600;font-style:italic;}
 .cp-tabs{display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:10px;}
-.cp-tabs button{height:40px;border-radius:10px;border:1px solid #E2E8F0;background:#fff;color:#1A2238;font:700 12.5px 'Plus Jakarta Sans', Inter, sans-serif;cursor:pointer;padding:0 6px;line-height:1.15;}
-.cp-tabs button:hover{border-color:#E8B84B;}
-.cp-tabs button.on{background:#1A2238;color:#fff;border-color:#1A2238;}
-.cp-card{background:#fff;border-radius:14px;border:1px solid #E2E8F0;border-top:3px solid #E8B84B;box-shadow:0 4px 20px rgba(26,34,56,.06);padding:20px 28px;color:#1E293B;font-size:15px;line-height:1.6;font-weight:500;}
-.cp-eye{font-size:12px;font-weight:700;color:#B45309;}
-.cp-card h2{font-family:Merriweather, Georgia, serif;font-weight:700;font-size:21px;color:#1A2238;margin:4px 0 12px;}
-.cp-card h4{margin:12px 0 4px;color:#1A2238;font-size:15px;}
+.cp-tabs button{height:40px;border-radius:10px;border:1px solid #E2E8F0;background:#fff;color:#0F1B4D;font:700 12.5px 'Plus Jakarta Sans', Inter, sans-serif;cursor:pointer;padding:0 6px;line-height:1.15;}
+.cp-tabs button:hover{border-color:#F5B915;}
+.cp-tabs button.on{background:#0F1B4D;color:#fff;border-color:#0F1B4D;}
+.cp-card{background:#fff;border-radius:14px;border:1px solid #E2E8F0;border-top:3px solid #F5B915;box-shadow:0 4px 20px rgba(15,27,77,.06);padding:20px 28px;color:#1E293B;font-size:15px;line-height:1.6;font-weight:500;}
+.cp-eye{font-size:12px;font-weight:700;color:#5B3FC4;}
+.cp-card h2{font-family:Outfit, 'Plus Jakarta Sans', sans-serif;font-weight:700;font-size:21px;color:#0F1B4D;margin:4px 0 12px;}
+.cp-card h4{margin:12px 0 4px;color:#0F1B4D;font-size:15px;}
 .cp-card p{margin:0 0 10px;}
-.cp-hl{color:#B45309;font-weight:700;}
+.cp-hl{color:#5B3FC4;font-weight:700;}
 .cp-kv{display:grid;grid-template-columns:minmax(140px, max-content) 1fr;gap:4px 18px;margin:0 0 10px;}
 .cp-kv dt{color:#64748B;font-weight:700;font-size:13.5px;} .cp-kv dd{margin:0;font-weight:600;}
 .cp-list{margin:0 0 10px;padding-left:20px;} .cp-list li{margin:3px 0;}
 .cp-note{background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:8px 12px;font-size:14px;}
 .cp-key{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:8px 12px;margin-top:8px;font-size:14px;}
-.cp-t{width:100%;border-collapse:collapse;font-size:14px;} .cp-t th{text-align:left;background:#F4F6F9;color:#1A2238;padding:6px 10px;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;}
+.cp-t{width:100%;border-collapse:collapse;font-size:14px;} .cp-t th{text-align:left;background:#FFFCF0;color:#0F1B4D;padding:6px 10px;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;}
 .cp-t td{padding:5px 10px;border-bottom:1px solid #E2E8F0;} .cp-t .m{text-align:right;font-variant-numeric:tabular-nums;}
 .cp-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
 @media (max-width:999px){ .cp-tabs{grid-template-columns:repeat(2, minmax(0, 1fr));} .cp-2{grid-template-columns:1fr;} .cp-hero{flex-direction:column;align-items:flex-start;} }

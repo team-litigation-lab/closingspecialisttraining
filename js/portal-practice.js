@@ -1,5 +1,5 @@
 /* ============================================================
-   🌐 Day 3's LSH portals (MediTrak™, PlanScope™, SubroLink™, StateClaim™): the Medicare, ERISA and Medicaid lien work done the way it's done at work, on the
+   🌐 Day 3's Virtual Circle portals (MediTrak™, PlanScope™, SubroLink™, StateClaim™): the Medicare, ERISA and Medicaid lien work done the way it's done at work, on the
    portal. Each one is a TRAINING REPLICA: a made-up name, a made-up address (.example, so nothing can ever be
    reached), no official seal or logo, and a banner on every page that says it is a simulation. Nothing a
    trainee enters leaves the page.
@@ -14,30 +14,30 @@
 (function () {
   const P = window.CS_PRACTICE = window.CS_PRACTICE || {};
 
-  const MEDICARE = { name: "LSH MediTrak™", brand: "MEDITRAK", tag: "Medicare recovery: report, dispute, settle, pay · LSH training replica",
-    url: "https://meditrak.lsh-training.example", color: "#12395E",
+  const MEDICARE = { name: "MediTrak™", brand: "MEDITRAK", tag: "Medicare recovery: report, dispute, settle, pay · training replica",
+    url: "https://meditrak.tvc-training.example", color: "#12395E",
     nav: ["Case Lookup", "Report a Case", "Authorization", "Conditional Payments", "Dispute", "Settlement", "Final Demand", "Payment"] };
-  const FILINGS = { name: "LSH PlanScope™", brand: "PLANSCOPE", tag: "Form 5500 plan filing search · LSH training replica",
-    url: "https://planscope.lsh-training.example", color: "#2B4C7E",
+  const FILINGS = { name: "PlanScope™", brand: "PLANSCOPE", tag: "Form 5500 plan filing search · training replica",
+    url: "https://planscope.tvc-training.example", color: "#2B4C7E",
     nav: ["Search Filings", "Results", "Filing Detail", "Schedules"] };
-  const TPA = { name: "LSH SubroLink™", brand: "SUBROLINK", tag: "Health plan recovery portal · Summit Benefit Administrators (fictional)",
-    url: "https://subrolink.lsh-training.example", color: "#1F5E55",
+  const TPA = { name: "SubroLink™", brand: "SUBROLINK", tag: "Health plan recovery portal · Summit Benefit Administrators (fictional)",
+    url: "https://subrolink.tvc-training.example", color: "#1F5E55",
     banner: "Training simulation · Fictional company · Not a real website · Nothing you enter is sent anywhere",
     nav: ["Open a Claim", "Documents", "Plan Documents", "Itemized Lien", "Reduction Request", "Payment & Release"] };
-  const MEDICAID = { name: "LSH StateClaim™", brand: "STATECLAIM", tag: "State Medicaid Third Party Liability recovery · LSH training replica",
-    url: "https://stateclaim.lsh-training.example", color: "#5B2C6F",
+  const MEDICAID = { name: "StateClaim™", brand: "STATECLAIM", tag: "State Medicaid Third Party Liability recovery · training replica",
+    url: "https://stateclaim.tvc-training.example", color: "#5B2C6F",
     nav: ["Case Search", "Notice of Lien", "Claims History", "Settlement", "Lien Calculator", "Payment & Release"] };
 
   P["portal-medicare"] = {
-    title: "LSH MediTrak™: the Medicare Lien",
+    title: "MediTrak™: the Medicare Lien",
     site: MEDICARE,
-    intro: "John Doe is on Medicare, and Medicare paid for some of his accident care. Work his Medicare lien on LSH MediTrak™ from start to finish: report the case, authorize the firm, dispute what isn't related, submit the settlement, check the Final Demand and pay it on time. Today's date is 10/05/2026.",
+    intro: "John Doe is on Medicare, and Medicare paid for some of his accident care. Work his Medicare lien on MediTrak™ from start to finish: report the case, authorize the firm, dispute what isn't related, submit the settlement, check the Final Demand and pay it on time. Today's date is 10/05/2026.",
     scenarios: [
       {
         title: "Report the case and dispute the Conditional Payment Letter",
         brief: [
           "Client: John Doe · DOB 04/22/1958 · Medicare Beneficiary Identifier (MBI) 1EG4-TE5-MK72 · Date of injury 03/14/2026 · rear-end collision",
-          "Proof of Representation form: signed by John Doe on 04/02/2026, authorizing LSH Law Firm to act for him with Medicare on this injury",
+          "Proof of Representation form: signed by John Doe on 04/02/2026, authorizing Virtual Circle Law Firm to act for him with Medicare on this injury",
           "Treatment ledger: Riverton General ER 03/14/2026 · Riverton Imaging MRI 04/09/2026 · Riverton PT 04/2026 to 06/2026 · Riverton Orthopedics follow-ups",
           "Intake questionnaire: John has had type 2 diabetes for years, treated by Valley Endocrinology. Nothing about his eyes was hurt in the crash."
         ],
@@ -125,8 +125,8 @@
   };
 
   P["portal-erisa"] = {
-    title: "LSH PlanScope™ & SubroLink™: the ERISA Plan Lien",
-    intro: "John Doe's health plan paid for his care and wants it back. First find out on LSH PlanScope™ (the Form 5500 filing search) whether his plan is self-funded or fully insured. Then work the lien on LSH SubroLink™, the plan administrator's recovery portal: open the claim, send the right documents, get the plan documents, dispute the unrelated charges and ask for a reduction. Today's date is 10/05/2026.",
+    title: "PlanScope™ & SubroLink™: the ERISA Plan Lien",
+    intro: "John Doe's health plan paid for his care and wants it back. First find out on PlanScope™ (the Form 5500 filing search) whether his plan is self-funded or fully insured. Then work the lien on SubroLink™, the plan administrator's recovery portal: open the claim, send the right documents, get the plan documents, dispute the unrelated charges and ask for a reduction. Today's date is 10/05/2026.",
     scenarios: [
       {
         title: "Is the plan self-funded? Search its Form 5500",
@@ -233,9 +233,9 @@
   };
 
   P["portal-medicaid"] = {
-    title: "LSH StateClaim™: the Medicaid Lien",
+    title: "StateClaim™: the Medicaid Lien",
     site: MEDICAID,
-    intro: "Medicaid paid for John Doe's surgery and rehab, and the state wants it back. Work the lien on LSH StateClaim™, the state's Third Party Liability portal: find the case, dispute what isn't related, report the settlement and work out the state's share with its recovery formula (a Florida-style formula). Today's date is 10/26/2026.",
+    intro: "Medicaid paid for John Doe's surgery and rehab, and the state wants it back. Work the lien on StateClaim™, the state's Third Party Liability portal: find the case, dispute what isn't related, report the settlement and work out the state's share with its recovery formula (a Florida-style formula). Today's date is 10/26/2026.",
     scenarios: [
       {
         title: "Find the case and dispute the claims history",

@@ -1,13 +1,13 @@
 // 🏅 Scorecards picks up every new trainee and every new batch by itself: each approved trainee once, in their batch,
-// while the page is open, whatever else is in the store. The trainer's 🏅 Scorecards is the standard LSH Scorecard
-// (js/lsh-scorecard.js, set up by js/cs-scorecard-setup.js): it lists every trainee:<id> record and reads their grades.
-// Nothing is registered by hand: a trainee the LSH Training Portal signs in gets an approved trainee:<id> record
+// while the page is open, whatever else is in the store. The trainer's 🏅 Scorecards is the standard Scorecard
+// (js/tvc-scorecard.js, set up by js/cs-scorecard-setup.js): it lists every trainee:<id> record and reads their grades.
+// Nothing is registered by hand: a trainee the Virtual Circle Training Portal signs in gets an approved trainee:<id> record
 // (worker.js /api/auth/portal), and from then on they must be on the Scorecard. Checked, as a trainer:
 //   1. trainees in an existing batch and in a brand-new batch (its Batch ID typed "b 11-28-26", and day-first B281126)
 //      are each listed once, under B112826, and the batch picker offers B112826 once;
 //   2. a trainee not yet approved, a rejected one and an archived one are not listed;
 //   3. with the page open, a trainee who signs in from the Portal for the first time is listed on the next background
-//      read (LSHScorecard.reload(), what the page does once a minute), and so is the practice score they then earn,
+//      read (TVCScorecard.reload(), what the page does once a minute), and so is the practice score they then earn,
 //      with no ↻ Refresh; their own 🏅 Scorecard shows the same score;
 //   4. a key the store lists with no record behind it (KV's list runs behind a delete) never stops the page from
 //      taking in a new trainee, on a background read or a first one.
@@ -47,7 +47,7 @@ const T = (id, name, batch, extra) => Object.assign({ id, name, firstName: name.
     for (const r of seed) await kvSet('trainee:' + r.id, r);
     await kvSet('progress:ana-old--b092526', { practice: { [prac.id]: { best: 95, last: 95, runs: 1 } } });
   }, { seed, prac });
-  const shown = () => a.evaluate(() => LSHScorecard.rows().map((r) => ({ id: r.id, name: r.name, batch: r.batch })));
+  const shown = () => a.evaluate(() => TVCScorecard.rows().map((r) => ({ id: r.id, name: r.name, batch: r.batch })));
   const want = (s, name, batch, L) => { const m = s.filter((r) => r.name === name);
     if (m.length !== 1) return fail(`${L}: ${name} should be listed once on 🏅 Scorecards: ${m.length} time(s)`);
     if (batch && m[0].batch !== batch) fail(`${L}: ${name} should be under batch ${batch}: "${m[0].batch}"`); };
@@ -70,18 +70,18 @@ const T = (id, name, batch, extra) => Object.assign({ id, name, firstName: name.
   await t.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Hal', last: 'Late', b: NEW, exp: Date.now() + 5 * 60 * 1000 })));
   await t.waitForSelector('.day-card');
   await t.waitForTimeout(600);   // the trainee record's save is debounced
-  await a.evaluate(() => LSHScorecard.reload());
+  await a.evaluate(() => TVCScorecard.reload());
   s = await shown(); want(s, 'Hal Late', SHOW, 'a trainee who signed in with the page open');
   if (!(await a.locator('#lsc-scores td.lsc-name', { hasText: 'Hal Late' }).count())) fail('Hal Late should be drawn on 🏅 Scores with no ↻ Refresh');
   await t.evaluate(async (prac) => { state.progress.practice = Object.assign({}, state.progress.practice, { [prac.id]: { best: 88, last: 88, runs: 1 } }); await kvSet('progress:' + state.traineeId, state.progress); }, prac);
-  await a.evaluate(() => LSHScorecard.reload());
+  await a.evaluate(() => TVCScorecard.reload());
   const cell = await a.evaluate((n) => { const hs = [...document.querySelectorAll('#lsc-scores thead tr.lsc-head th')].map((x) => x.textContent.trim()), i = hs.indexOf(`Day ${n} %`);
     const tr = [...document.querySelectorAll('#lsc-scores tbody tr')].find((x) => /Hal Late/.test(x.cells[0].textContent)); return tr && i >= 0 ? tr.cells[i].textContent.trim() : null; }, prac.day);
   if (cell !== '88%') fail(`Hal Late's practice score should reach their Day ${prac.day} cell without a ↻ Refresh: "${cell}"`);
   // 💬 📐 📚 Case Management's card features (the standard): the trainer's feedback on a graded piece (scfb:<id>: theirs to read,
   // never to write), the rubric profile, each day's progress line
   const halId = await t.evaluate(() => state.traineeId);
-  await a.evaluate((id) => LSHScorecard.pick(id), halId);
+  await a.evaluate((id) => TVCScorecard.pick(id), halId);
   await a.waitForSelector('.lsc-admin .lsc-card .lsc-fb textarea', { state: 'attached', timeout: 10000 }).catch(() => fail("💬 a trainee's card should have a feedback box under each graded piece"));
   const card = await a.evaluate(() => ({ rub: [...document.querySelectorAll('.lsc-admin .lsc-card .lsc-rubric tbody tr')].map((x) => x.innerText.replace(/\s+/g, ' ').trim()),
     lines: [...document.querySelectorAll('.lsc-admin .lsc-card .lsc-dayline')].map((x) => x.innerText) }));
@@ -114,11 +114,11 @@ const T = (id, name, batch, extra) => Object.assign({ id, name, firstName: name.
     CSScoreSource.list = async (p) => { const k = await l(p); return p === 'trainee:' ? k.concat(['trainee:gone-merged--b112826']) : k; };
     await kvSet('trainee:ivy-next--b112826', { id: 'ivy-next--b112826', name: 'Ivy Next', firstName: 'Ivy', lastName: 'Next', batch: 'B112826', registeredAt: new Date().toISOString(), approved: true });
   });
-  await a.evaluate(() => LSHScorecard.reload());   // one background read, awaited: no second chance
+  await a.evaluate(() => TVCScorecard.reload());   // one background read, awaited: no second chance
   s = await shown(); want(s, 'Ivy Next', SHOW, 'a background read with a listed key that has no record');
   if (s.some((r) => /gone-merged/.test(r.id))) fail('a listed key with no record should not become a row');
-  await a.evaluate(() => LSHScorecard.refresh());
-  await a.waitForFunction(() => LSHScorecard.rows().some((r) => r.name === 'Ivy Next'), null, { timeout: 30000 }).catch(() => {});
+  await a.evaluate(() => TVCScorecard.refresh());
+  await a.waitForFunction(() => TVCScorecard.rows().some((r) => r.name === 'Ivy Next'), null, { timeout: 30000 }).catch(() => {});
   s = await shown(); want(s, 'Ivy Next', SHOW, 'a first read with a listed key that has no record'); want(s, 'Ana Old', OLD, 'a first read with a listed key that has no record');
 
   // the trainer's other tools still open: Admin's trainee list and one trainee's panel, with the standard card

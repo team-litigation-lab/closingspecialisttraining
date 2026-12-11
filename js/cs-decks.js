@@ -3552,7 +3552,7 @@ window.CS_DECKS = {
     "n": 49,
     "img": "/decks/settlement-key/49.webp",
     "title": "Thank You!",
-    "section": "Legal Support Help",
+    "section": "The Virtual Circle",
     "text": [],
     "from": "settlement, slide 36",
     "handout": "/handouts/std-settlement.pdf",

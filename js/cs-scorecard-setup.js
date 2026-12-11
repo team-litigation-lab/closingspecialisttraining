@@ -1,8 +1,8 @@
 /* ============================================================
-   🏅 This course on the standard LSH Scorecard (js/lsh-scorecard.js, the same file in every linear LSH course).
+   🏅 This course on the standard Scorecard (js/tvc-scorecard.js, the same file in every linear Virtual Circle course).
    It plugs in what this course grades, with CSScore's own computation (js/cs-scorecard.js): each day's score, result
    and remark, and a row per graded piece with its 🧾 why, ⭐ done well, ❌ what was wrong and 💡 to do better.
-   Every approved trainee (trainee:<id>, written by the Worker when the LSH Training Portal signs them in) is on the
+   Every approved trainee (trainee:<id>, written by the Worker when the Virtual Circle Training Portal signs them in) is on the
    trainer's 🏅 Scorecards by themselves, in their batch, read again once a minute while the page is open.
 
    It reads, per trainee: trainee:<id> (dayProgress) and progress:<id> (practice, answerGrades, answers, desk), in one
@@ -11,7 +11,7 @@
    ============================================================ */
 (function(){
 "use strict";
-if(!window.LSHScorecard || !window.CSScore || !window.LN_COURSE) return;
+if(!window.TVCScorecard || !window.CSScore || !window.LN_COURSE) return;
 const COURSE = () => window.LN_COURSE;
 const asObj = (v) => { if(v && typeof v === "string"){ try{ v = JSON.parse(v); }catch(e){ return null; } } return v && typeof v === "object" ? v : null; };
 
@@ -49,7 +49,7 @@ function compute(rec, extra){
 }
 
 window.CSScoreSetup = { compute };
-LSHScorecard.setup({
+TVCScorecard.setup({
   course: COURSE().title,
   pass: CSScore.PASS,
   days: () => COURSE().days.map((d) => ({ n: d.day, title: d.title })),

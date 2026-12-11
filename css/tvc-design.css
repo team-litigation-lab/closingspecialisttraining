@@ -1,0 +1,37 @@
+/* Virtual Circle design tokens (visual layer only; loaded last). No routes, ids, handlers or storage are touched.
+   Navy #0F1B4D / #142469, slate #1a2e84 / #1A2E84, gold #F5B915 → #F0B20D, Virtual Circle gold #F5B915,
+   canvas #FFFCF0, white cards; Plus Jakarta Sans for the UI and reading, Outfit for hero titles. */
+:root{
+  --navy:#0F1B4D; --navy-deep:#0F1B4D; --navy-soft:#1a2e84;
+  --orange:#F5B915; --orange-deep:#5B3FC4;
+  --btn-gold:linear-gradient(135deg, #F5B915 0%, #F0B20D 100%);
+  --btn-gold-hover:linear-gradient(135deg, #FFC93A 0%, #F5B915 100%);
+  --btn-gold-ink:#0F1B4D; --btn-gold-glow:rgba(245,185,21,.45);
+  --bg:#FFFCF0; --paper:#FFFFFF; --ink:#1E293B; --ink-soft:#334155; --line:#E2E8F0;
+  --font-ui:'Plus Jakarta Sans', Inter, system-ui, sans-serif;
+  --g-navy:linear-gradient(135deg, #0F1B4D 0%, #142469 60%, #1a2e84 100%);
+}
+body{font-family:var(--font-ui);background:#FFFCF0;color:#1E293B;}
+body, input, textarea, select, button{font-family:var(--font-ui);}
+.topbar{background-color:#0F1B4D !important;}
+.dash-top h1, .px-kc-hero h2, .lab-hub h1{font-family:Outfit, 'Plus Jakarta Sans', sans-serif !important;font-weight:700 !important;}
+.eyebrow{color:#5B3FC4;letter-spacing:.08em;font-weight:700;}
+.pill, .stage-chip{border-radius:9999px;}
+.card{border-radius:12px;}
+html body.tvc-logo-in-hero .topbar .brand > img.brand-mark{display:block !important;}
+.dc-cm .dc-status, .dc-cm .dc-status b{color:#0F1B4D !important;}
+/* the top bar never overlaps: the track title gives way to the nav */
+@media (min-width:1000px){
+  .topbar .brand{min-width:0;flex:1 1 auto;overflow:hidden;}
+  .topbar .brand-text{min-width:0;overflow:hidden;}
+  .topbar .brand-text b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .topbar .nav{flex:none;}
+}
+/* the nav always stays clickable above a long track name */
+.topbar .nav{position:relative;z-index:3;}
+.topbar .brand{overflow:hidden;min-width:0;}
+
+/* 📖 lesson content in League Spartan (the steps, the Guide, the agenda, process questions, Knowledge Checks, simulations) */
+.stage, .stage-body, .stage-body *:not(.mono):not(code):not(pre):not(input):not(textarea), .stage-title{font-family:'Plus Jakarta Sans', Inter, sans-serif !important;}
+.px-box, .px-box *:not(.mono):not(input), .px-kcsheet *:not(.mono){font-family:'Plus Jakarta Sans', Inter, sans-serif !important;}
+.px-kc-hero h2, .cp-hero h1, .cp-card h2{font-family:Outfit, 'Plus Jakarta Sans', sans-serif !important;}

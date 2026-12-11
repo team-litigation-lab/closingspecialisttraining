@@ -14,33 +14,33 @@ const U = (src) => E(new URL(src, location.href).href);   // the presenter windo
 
 const CSS = `
 *{box-sizing:border-box;} html,body{margin:0;height:100%;}
-body{font-family:'League Spartan','Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;background:linear-gradient(135deg,#1E2340 0%,#2B3158 60%,#353C68 100%);color:#fff;display:flex;flex-direction:column;}
-header{display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:3px solid #DB8437;background:#1A1F38;}
-header b{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#F5C99A;}
-header .where{flex:1;min-width:0;font-size:14px;font-weight:600;color:#D9DCEA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.pill{border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;background:rgba(219,132,55,.18);border:1.5px solid rgba(240,192,138,.75);color:#fff;}
+body{font-family:'League Spartan','Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;background:linear-gradient(135deg,#0F1B4D 0%,#1A2E84 60%,#2A3A9A 100%);color:#fff;display:flex;flex-direction:column;}
+header{display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:3px solid #F5B915;background:#1A1F38;}
+header b{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#FFE08A;}
+header .where{flex:1;min-width:0;font-size:14px;font-weight:600;color:#E2DCF7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pill{border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;background:rgba(245,185,21,.18);border:1.5px solid rgba(255,210,77,.75);color:#fff;}
 .clock{font-family:'IBM Plex Mono',monospace;}
 main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;padding:16px 18px;}
 .now,.side{min-height:0;display:flex;flex-direction:column;gap:10px;}
-.lbl{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#F5C99A;text-align:center;}
-.slide{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#141832;border-radius:14px;overflow:hidden;border:3px solid #DB8437;}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#FFE08A;text-align:center;}
+.slide{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#141832;border-radius:14px;overflow:hidden;border:3px solid #F5B915;}
 .slide img{max-width:100%;max-height:100%;object-fit:contain;display:block;}
 .next{height:30%;min-height:120px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;overflow:hidden;opacity:.92;}
 .next img{max-width:100%;max-height:100%;object-fit:contain;}
-.next.end{background:rgba(255,255,255,.08);color:#C9CCDD;font-weight:700;}
-.notes{flex:1;min-height:0;overflow:auto;background:#FFFDF8;color:#141A2E;border-radius:14px;padding:18px 22px;font-size:22px;font-weight:700;line-height:1.5;border:1px solid rgba(240,192,138,.6);}
-.notes h2{margin:0 0 8px;font-size:22px;text-align:center;color:#1E2340;}
+.next.end{background:rgba(255,255,255,.08);color:#C9BFF0;font-weight:700;}
+.notes{flex:1;min-height:0;overflow:auto;background:#FFFCF0;color:#0B1540;border-radius:14px;padding:18px 22px;font-size:22px;font-weight:700;line-height:1.5;border:1px solid rgba(255,210,77,.6);}
+.notes h2{margin:0 0 8px;font-size:22px;text-align:center;color:#0F1B4D;}
 .notes .t{font-size:19px;font-weight:800;color:#8A4A12;text-align:center;margin:0 0 12px;}
 .notes ul{margin:8px 0 0;padding-left:24px;font-size:21px;font-weight:700;} .notes li{margin:0 0 8px;}
-.notes .empty{color:#5A6078;font-style:italic;text-align:center;}
+.notes .empty{color:#434D74;font-style:italic;text-align:center;}
 footer{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 18px;background:#1A1F38;border-top:1px solid rgba(255,255,255,.12);}
-footer button{font:inherit;font-weight:800;font-size:16px;border-radius:999px;padding:10px 26px;cursor:pointer;border:1.5px solid rgba(240,192,138,.75);background:rgba(219,132,55,.18);color:#fff;}
-footer button.go{background:linear-gradient(180deg, #fde7b0 0%, #f5c451 50%, #e0a43a 100%);border-color:#e0a43a;color:#1E2340;}
+footer button{font:inherit;font-weight:800;font-size:16px;border-radius:999px;padding:10px 26px;cursor:pointer;border:1.5px solid rgba(255,210,77,.75);background:rgba(245,185,21,.18);color:#fff;}
+footer button.go{background:linear-gradient(180deg, #fde7b0 0%, #f7c02e 50%, #f0b20d 100%);border-color:#f0b20d;color:#0F1B4D;}
 footer button.go:hover{background:linear-gradient(180deg, #ffefc4 0%, #f7cf6a 50%, #e8b04a 100%);filter:none;}
 footer button:hover{filter:brightness(1.12);}
-footer .count{font-family:'IBM Plex Mono',monospace;font-size:15px;color:#D9DCEA;min-width:150px;text-align:center;}
+footer .count{font-family:'IBM Plex Mono',monospace;font-size:15px;color:#E2DCF7;min-width:150px;text-align:center;}
 .step{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:24px;}
-.step h1{margin:0;font-size:32px;} .step p{margin:0;font-size:18px;color:#D9DCEA;max-width:60ch;}
+.step h1{margin:0;font-size:32px;} .step p{margin:0;font-size:18px;color:#E2DCF7;max-width:60ch;}
 @media (max-width:900px){ main{grid-template-columns:1fr;} }
 `;
 
@@ -94,7 +94,7 @@ function refresh(){
   if(!bound || !doc.getElementById("pv-main")){
     bound = true;
     doc.open();
-    doc.write(`<!doctype html><html><head><meta charset="utf-8"><title>🖥 Presenter view · ${E(window.LN_COURSE.track || "Settlement and Liens Specialist Track")}</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&display=swap" rel="stylesheet"><style>${CSS}</style></head><body>
+    doc.write(`<!doctype html><html><head><meta charset="utf-8"><title>🖥 Presenter view · ${E(window.LN_COURSE.track || "Settlement and Liens Specialist Track")}</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=display=swap" rel="stylesheet"><style>${CSS}</style></head><body>
       <header><b>🖥 Presenter view</b><span class="where" id="pv-where"></span><span class="pill clock" id="pv-clock">⏱ 00:00:00</span><button class="pill" id="pv-reset" style="cursor:pointer">Reset timer</button></header>
       <main><section class="now" id="pv-main"></section><section class="side" id="pv-side"></section></main>
       <footer><button id="pv-prev">‹ Previous</button><span class="count" id="pv-count"></span><button class="go" id="pv-next">Next ›</button></footer></body></html>`);

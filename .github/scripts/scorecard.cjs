@@ -1,6 +1,6 @@
 // 🏅 The Scorecard (js/cs-scorecard.js): a trainee's page reads their practice, case work and process-question
 // scores against the pass mark (Passed, Needs work, In progress, Not started, with remarks and totals) and explains
-// each score in the standard why-this-score rows (the standard LSH Scorecard, js/lsh-scorecard.js), and a
+// each score in the standard why-this-score rows (the standard Scorecard, js/tvc-scorecard.js), and a
 // trainer's Admin → 👥 Trainees lists the batch with each day's score and opens a trainee's card; 🏅 Scorecards has their row.
 // Usage: node .github/scripts/scorecard.cjs http://localhost:8787/   (the site served by .github/scripts/server.mjs)
 const { chromium } = require('playwright');
@@ -24,7 +24,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     saveProgress();
   });
   await p.click('.nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Scorecard")');
-  await p.waitForSelector('.lsc-mine tr.lsc-day');   // the standard LSH Scorecard (js/lsh-scorecard.js, set up by js/cs-scorecard-setup.js)
+  await p.waitForSelector('.lsc-mine tr.lsc-day');   // the standard Scorecard (js/tvc-scorecard.js, set up by js/cs-scorecard-setup.js)
   const heads = await p.$$eval('.lsc-mine .lsc-parts >> nth=0', (t) => [...t[0].querySelectorAll('thead th')].map((th) => th.textContent.trim()));
   assert.deepEqual(heads, ['Activity', 'Score', '🧾 Why this score', '⭐ What you did great', '❌ What was wrong', '💡 What could have been done better'], 'the standard column headings');
   const days = await p.$$eval('.lsc-mine tr.lsc-day', (ss) => ss.map((x) => (x.cells[0].textContent + ' ' + x.cells[1].textContent + ' ' + ((x.querySelector('.lsc-remark') || {}).textContent || '')).replace(/\s+/g, ' ').trim()));

@@ -1,4 +1,4 @@
-/* 🔓 Signed in until 8 hours with no activity: the LSH Training Portal's rule, on every course.
+/* 🔓 Signed in until 8 hours with no activity: the Virtual Circle Training Portal's rule, on every course.
    A session token (worker.js makeToken, "<role>.<subject>.<expiry ms>.<signature>") lasts SESSION_IDLE_HOURS, 8 hours
    from when it was last renewed. While a page of this course is open and in view it is renewed every 10 minutes
    (worker.js /api/auth/refresh), and at once when the tab comes back into view, so closing the tab or the browser no
@@ -6,7 +6,7 @@
    (that takes the Portal again, or the admin password), and Log out and a revoked trainee still end the session at once.
    Loaded in <head>, before the page reads its tokens: a token that has already run out is dropped here, so the page
    opens signed out (the Portal note) instead of failing its first request. Asks nothing while the tab is in the
-   background. The same file in every LSH course repo; change it in all of them. */
+   background. The same file in every Virtual Circle course repo; change it in all of them. */
 (function(){
   "use strict";
   var IDLE_MS = 8 * 3600e3, EVERY_MS = 10 * 60e3, LEGACY_MS = 13 * 3600e3;
@@ -44,5 +44,5 @@
   setInterval(renew, 60e3);
   setTimeout(renew, 5000);
   document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible") renew(); });
-  window.lshSessionRenew = renew;
+  window.tvcSessionRenew = renew;
 })();

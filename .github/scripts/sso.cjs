@@ -18,7 +18,7 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
   const KV = { get: async (k) => store.get(k) ?? null, put: async (k, v) => { store.set(k, String(v)); }, delete: async (k) => { store.delete(k); },
     list: async ({ prefix = '' } = {}) => ({ keys: [...store.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })), list_complete: true }) };
   const ASSETS = { fetch: async () => new Response('<html>APP_BUILD = "test"</html>', { headers: { 'Content-Type': 'text/html' } }) };
-  const base = { LSH_KV: KV, ASSETS, MASTER_ADMIN_PASSWORD: 'admin-pass', PORTAL_SSO_SECRET: SECRET };
+  const base = { TVC_KV: KV, ASSETS, MASTER_ADMIN_PASSWORD: 'admin-pass', PORTAL_SSO_SECRET: SECRET };
   const call = async (env, p, body, tok) => {
     const r = await worker.fetch(new Request('http://x' + p, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, tok ? { Authorization: 'Bearer ' + tok } : {}), body: JSON.stringify(body || {}) }), env);
     return { status: r.status, j: await r.json() };
@@ -77,7 +77,7 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
   r = await call(base, '/api/storage/get', { key: 'release:jane-doe--b100926' }, tTok); assert.equal(r.status, 200);
   r = await call(base, '/api/checkin', { training: 'Settlement and Liens Specialist Training' }, tTok);
   assert.equal(r.j.ok, true);
-  // 🔓 signed in until 8 hours with no activity (worker.js SESSION_IDLE_HOURS, js/lsh-session.js): a trainee's and a
+  // 🔓 signed in until 8 hours with no activity (worker.js SESSION_IDLE_HOURS, js/tvc-session.js): a trainee's and a
   // trainer's sign-in lasts 8 hours and a page in use renews it, so 7 hours away is still signed in and 9 hours away isn't
   // (a trainee's name + batch can't bring it back either). It was 12 hours for a trainer, however busy, and 30 days for a trainee.
   {
@@ -106,7 +106,7 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
       }
     } finally { Date.now = realNow; }
   }
-  // 🔓 the page's side (js/lsh-session.js, in <head>): a stored sign-in that has run out (9 hours idle) is dropped before
+  // 🔓 the page's side (js/tvc-session.js, in <head>): a stored sign-in that has run out (9 hours idle) is dropped before
   // the page reads it, one 7 hours idle is kept and renewed, and a hidden tab asks nothing
   {
     const vm = require('node:vm'), fs = require('node:fs');
@@ -118,16 +118,16 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
     const sb = { localStorage: ls, sessionStorage: ss, document: { get visibilityState() { return vis; }, addEventListener() {} }, setInterval: (f) => { interval = f; }, setTimeout() {},
       fetch: async (u, o) => { asked.push([u, o.headers.Authorization]); return { ok: true, json: async () => ({ token: 'renewed' }) }; } };
     sb.window = sb; vm.createContext(sb);
-    vm.runInContext(fs.readFileSync(path.join(process.cwd(), 'js/lsh-session.js'), 'utf8'), sb);
+    vm.runInContext(fs.readFileSync(path.join(process.cwd(), 'js/tvc-session.js'), 'utf8'), sb);
     const f = ((m) => assert.fail(m));
     if (ls.getItem('a') !== null || ss.getItem('old') !== null) f('a stored sign-in that has run out (9 hours idle) should be dropped when the page opens');
     if (ls.getItem('t') !== t7 || ls.getItem('other') !== 'kept') f('a stored sign-in 7 hours idle (and anything else stored) should be kept');
     sb.state = { authToken: t7, adminToken: '' }; sb.setTraineeToken = (t) => { set.push(t); sb.state.authToken = t; }; sb.setAdminToken = () => {};
-    vis = 'hidden'; await sb.lshSessionRenew();
+    vis = 'hidden'; await sb.tvcSessionRenew();
     if (asked.length) f('a tab in the background should ask nothing');
-    vis = 'visible'; await sb.lshSessionRenew();
+    vis = 'visible'; await sb.tvcSessionRenew();
     if (asked.length !== 1 || asked[0][0] !== '/api/auth/refresh' || asked[0][1] !== 'Bearer ' + t7 || set[0] !== 'renewed') f(`a sign-in in use should be renewed: ${JSON.stringify({ asked, set })}`);
-    sb.state.authToken = tok('t', 8); await sb.lshSessionRenew();
+    sb.state.authToken = tok('t', 8); await sb.tvcSessionRenew();
     if (asked.length !== 1) f('a sign-in renewed in the last 10 minutes should not be renewed again');
     if (typeof interval !== 'function') f('the renewal should run on a timer');
   }

@@ -111,7 +111,7 @@ On Day 4 the trainee prepares everything the attorney needs to negotiate and acc
 | 9:15–10:15 | Reduction, Settlement and Disbursement: how liens and fees shape what the client nets | FT Day 17 PM discussion | Lesson |
 | 10:15–11:00 | Required Documents and Settlement Resistance: the adjuster's usual objections and the record that answers each one | FT Day 18 handouts | Breakout |
 | 11:00–12:00 | **Answer the adjuster:** reply to Keystone's 11/04/2026 letter point by point, citing the record. Flag the counteroffer and the records request for the attorney | Whitfield Day 5 reply draft | Graded writing |
-| 1:00–2:00 | The BI Settlement Net Sheet: Stream 1 at the Tender | CM Day 3 activity, LSH Net Sheet | Graded activity |
+| 1:00–2:00 | The BI Settlement Net Sheet: Stream 1 at the Tender | CM Day 3 activity, Net Sheet | Graded activity |
 | 2:00–2:45 | The UM Settlement Net Sheet: Stream 2 | CM Day 3 activity | Activity |
 | 2:45–3:45 | Settlement Release Clause Review and Attorney Approval | CM Day 3 activity and FT Day 18 Settlement Release handout | Graded activity |
 | 3:45–4:30 | Closing the $40,000 Gross Recovery | CM Day 3 activity | Activity |

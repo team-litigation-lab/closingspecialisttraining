@@ -63,9 +63,9 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await p.click('.ld-list button:has-text("Settlement Release Form · BI")');
   const rel = await p.locator('.ld-doc').getAttribute('srcdoc');
   assert.match(rel, /Release of All Claims/); assert.match(rel, /John Doe and Mary Doe/, 'the spouse joins the release');
-  let r = await send('training@lshlawfirm.example', 'Settlement Release | DOE, JOHN', 'Good day! Please see the attached release.', []);
+  let r = await send('training@tvclawfirm.example', 'Settlement Release | DOE, JOHN', 'Good day! Please see the attached release.', []);
   assert.match(r.body, /don't see the settlement release attached/, 'no attachment: the trainer asks for it');
-  r = await send('training@lshlawfirm.example', 'Settlement Release | DOE, JOHN', 'Good day! Attached is the settlement release.', [['Settlement Release Form · BI']]);
+  r = await send('training@tvclawfirm.example', 'Settlement Release | DOE, JOHN', 'Good day! Attached is the settlement release.', [['Settlement Release Form · BI']]);
   assert.match(r.subject, /Fully Executed Release/); assert.equal(r.att.length, 1);
   await tab('Email'); // reading the inbox records the arrival
   // the demo's own initial Net Sheet: each balance squared with the PIP log (Colonnade $6,272.66, not its ledger's $6,286.20)

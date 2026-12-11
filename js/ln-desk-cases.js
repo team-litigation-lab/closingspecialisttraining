@@ -1,6 +1,6 @@
 /* ============================================================
    🗂 The Lien Desk's practice cases (js/ln-desk.js plays them).
-   Every case is one settled personal injury file at LSH Law Firm, worked
+   Every case is one settled personal injury file at Virtual Circle Law Firm, worked
    from the settlement release to the signed closing statement, the way the
    Day 3 demo does it: the release round-trip, the initial Net Sheet, updated
    bills, reduction requests, the final Net Sheet, the closing statement, and
@@ -47,12 +47,12 @@
      challenges   what the trainee has to catch (shown to a trainer only)
    ============================================================ */
 window.LN_FIRM = {
-  name: "LSH Law Firm",
+  name: "Virtual Circle Law Firm",
   address: "4100 Legacy Drive, Suite 300 · Plano, TX 75024",
   phone: "(972) 555-0140",
-  email: "lienteam@lshlawfirm.example",
+  email: "lienteam@tvclawfirm.example",
   attorney: "Elijah Thorne, Esq.",
-  trainer: { name: "Training Desk (your trainer)", email: "training@lshlawfirm.example" }
+  trainer: { name: "Training Desk (your trainer)", email: "training@tvclawfirm.example" }
 };
 
 window.LN_CASES = [
@@ -61,7 +61,7 @@ window.LN_CASES = [
     source: "The demo's case (Activity 1.2 and the closing statement activity, La'norris Campbell: the demo's John Test Doe)",
     client: { first: "John", last: "Doe", spouse: "Mary Doe", he: "he", dob: "08/13/1990", phone: "(239) 555-0144", email: "john.doe@mail.example", address: "4419 Palm Tree Blvd, Cape Coral, FL 33904" },
     venue: { state: "Florida", county: "Lee" },
-    dol: "07/01/2025", caseNo: "LSH-2025-MVA-070122",
+    dol: "07/01/2025", caseNo: "TVC-2025-MVA-070122",
     facts: "Motor vehicle accident in Fort Myers, FL. His wife, Mary Doe, joins the release (loss of consortium).",
     injury: "Neck and back sprain/strain; chiropractic and therapy, MRI.",
     settlements: [
@@ -136,7 +136,7 @@ window.LN_CASES = [
     source: "Activity 1.1 (Francesse)",
     client: { first: "Jane", last: "Doe", he: "she", dob: "04/19/1990", phone: "(407) 555-0162", email: "jane.doe@mail.example", address: "1180 Lake Underhill Rd, Orlando, FL 32803" },
     venue: { state: "Florida", county: "Orange" },
-    dol: "01/23/2026", caseNo: "LSH-2026-UMB-012323",
+    dol: "01/23/2026", caseNo: "TVC-2026-UMB-012323",
     facts: "Motor vehicle accident; UM bodily injury claim under the family's auto policy (named insured Marie Doe). A suit was filed before it settled.",
     injury: "Neck and back injuries; chiropractic and rehab, MRI.",
     settlements: [
@@ -210,7 +210,7 @@ window.LN_CASES = [
     source: "Activity 2 (Maniram)",
     client: { first: "James", last: "Doe", he: "he", dob: "02/11/1979", phone: "(239) 555-0117", email: "james.doe@mail.example", address: "516 Williams Ave, Lehigh Acres, FL 33972" },
     venue: { state: "Florida", county: "Lee" },
-    dol: "05/10/2025", caseNo: "LSH-2025-MVA-051022",
+    dol: "05/10/2025", caseNo: "TVC-2025-MVA-051022",
     facts: "Motor vehicle accident. BI settled at the at-fault driver's limits; the UM/UIM claim settled after suit was filed, with a dismissal with prejudice.",
     injury: "Cervical and lumbar disc displacement, facet syndrome; therapy, orthopedics, MRI, chiropractic.",
     settlements: [
@@ -288,7 +288,7 @@ window.LN_CASES = [
   {
     id: "miller",
     client: { first: "Sarah", last: "Miller", dob: "06/14/1996", phone: "(214) 555-0187", email: "sarah.miller@mail.example", address: "2218 Juniper Lane, Dallas, TX 75204" },
-    dol: "03/10/2026", caseNo: "LSH-2026-MVA-310418",
+    dol: "03/10/2026", caseNo: "TVC-2026-MVA-310418",
     facts: "Rear-end collision at a red light. Low property damage ($1,200).",
     injury: "Whiplash (Grade II), persistent headaches, cervical strain.",
     settlements: [
@@ -358,7 +358,7 @@ window.LN_CASES = [
   {
     id: "chen",
     client: { first: "David", last: "Chen", dob: "08/02/1973", phone: "(469) 555-0132", email: "david.chen@mail.example", address: "915 Willow Creek Drive, Richardson, TX 75080" },
-    dol: "01/05/2026", caseNo: "LSH-2026-PED-105227",
+    dol: "01/05/2026", caseNo: "TVC-2026-PED-105227",
     facts: "Struck in a crosswalk by a rideshare driver logged into the app without a passenger (period 1).",
     injury: "Tibial plateau fracture; ORIF surgery (plates and screws).",
     settlements: [
@@ -416,7 +416,7 @@ window.LN_CASES = [
   {
     id: "rodriguez",
     client: { first: "Elena", last: "Rodriguez", dob: "11/19/1984", phone: "(972) 555-0164", email: "elena.rodriguez@mail.example", address: "4410 Cedar Springs Road, Apt 12, Dallas, TX 75219" },
-    dol: "02/20/2026", caseNo: "LSH-2026-MVA-220513",
+    dol: "02/20/2026", caseNo: "TVC-2026-MVA-220513",
     facts: "5-car chain reaction on a foggy highway; client was Car #3. Car #5 is the primary tortfeasor with minimum limits ($25k).",
     injury: "Herniated discs at C4-C5 and C5-C6; spinal fusion recommended.",
     settlements: [
@@ -479,7 +479,7 @@ window.LN_CASES = [
   {
     id: "thompson",
     client: { first: "Mark", last: "Thompson", dob: "04/27/1991", phone: "(214) 555-0119", email: "mark.thompson@mail.example", address: "618 Bishop Avenue, Dallas, TX 75208" },
-    dol: "12/31/2025", caseNo: "LSH-2025-DUI-123190",
+    dol: "12/31/2025", caseNo: "TVC-2025-DUI-123190",
     facts: "Head-on collision with a drunk driver (arrested at the scene, 0.18 BAC). Suit filed 06/02/2026 with a punitive damages claim.",
     injury: "Broken nose, wrist fracture, and PTSD.",
     settlements: [
@@ -537,7 +537,7 @@ window.LN_CASES = [
   {
     id: "winslow",
     client: { first: "Gladys", last: "Winslow", dob: "02/03/1952", phone: "(972) 555-0150", email: "gladys.winslow@mail.example", address: "301 Meadowbrook Court, Garland, TX 75040" },
-    dol: "04/01/2026", caseNo: "LSH-2026-PRM-401066",
+    dol: "04/01/2026", caseNo: "TVC-2026-PRM-401066",
     facts: "Slipped on a clear liquid in a grocery store's produce aisle; no wet floor sign.",
     injury: "Fractured hip; partial hip replacement.",
     settlements: [
@@ -593,7 +593,7 @@ window.LN_CASES = [
   {
     id: "taylor",
     client: { first: "James", last: "Taylor", dob: "07/30/2003", phone: "(817) 555-0171", email: "jt.taylor@mail.example", address: "2207 Lipscomb Street, Fort Worth, TX 76110" },
-    dol: "03/15/2026", caseNo: "LSH-2026-UM-315904",
+    dol: "03/15/2026", caseNo: "TVC-2026-UM-315904",
     facts: "A phantom vehicle swerved into JT's lane; he swerved and hit a concrete barrier. No contact; an independent witness corroborated the phantom driver.",
     injury: "Mild traumatic brain injury; post-concussion syndrome.",
     settlements: [
@@ -650,7 +650,7 @@ window.LN_CASES = [
   {
     id: "vane",
     client: { first: "Sophie", last: "Vane", dob: "09/09/1998", phone: "(214) 555-0193", email: "sophie.vane@mail.example", address: "5530 Bryan Street, Apt 4C, Dallas, TX 75206" },
-    dol: "04/10/2026", caseNo: "LSH-2026-BIK-410275",
+    dol: "04/10/2026", caseNo: "TVC-2026-BIK-410275",
     facts: "Cyclist struck by a car door opened suddenly by a parked driver. Liability was contested.",
     injury: "Road rash and an AC joint sprain (shoulder); a $5,000 carbon fiber bike destroyed.",
     settlements: [
@@ -707,7 +707,7 @@ window.LN_CASES = [
   {
     id: "lee",
     client: { first: "Robert", last: "Lee", dob: "01/22/1981", phone: "(469) 555-0125", email: "robert.lee@mail.example", address: "8124 Forest Ridge Drive, Plano, TX 75025" },
-    dol: "11/20/2025", caseNo: "LSH-2025-COM-112067",
+    dol: "11/20/2025", caseNo: "TVC-2025-COM-112067",
     facts: "Backed into by a commercial delivery van in a parking lot.",
     injury: "Lumbar disc bulge with radiating leg numbness.",
     settlements: [
@@ -765,7 +765,7 @@ window.LN_CASES = [
   {
     id: "peterson",
     client: { first: "Bradley", last: "Peterson", dob: "05/05/1988", phone: "(281) 555-0108", email: "brick.peterson@mail.example", address: "1416 Heights Blvd, Houston, TX 77008" },
-    dol: "04/18/2026", caseNo: "LSH-2026-MC-418390",
+    dol: "04/18/2026", caseNo: "TVC-2026-MC-418390",
     facts: "Motorcyclist (\"Brick\") laid the bike down to avoid a car pulling out of a side street. No contact; helmet worn.",
     injury: "Severe road rash (degloving injury on the leg) and fractured ribs.",
     settlements: [
@@ -826,7 +826,7 @@ window.LN_CASES = [
     id: "ortiz",
     client: { first: "Mia", last: "Ortiz", guardian: "Carla Ortiz (mother and natural guardian)", dob: "09/14/2017", phone: "(407) 555-0172", email: "carla.ortiz@mail.example", address: "1180 Lake Underhill Road, Apt 4B, Orlando, FL 32803" },
     venue: { state: "Florida", county: "Orange" },
-    dol: "05/09/2026", caseNo: "LSH-2026-PED-509210",
+    dol: "05/09/2026", caseNo: "TVC-2026-PED-509210",
     facts: "Mia (8) was hit by a car in a school crosswalk. Her mother, Carla Ortiz, signs for her as parent and natural guardian. The household owns no car, so there is no PIP. Mia is on Medicaid.",
     injury: "Fractured left tibia (cast, no surgery), concussion; physical therapy.",
     settlements: [
@@ -884,7 +884,7 @@ window.LN_CASES = [
     id: "hassan",
     client: { first: "Omar", last: "Hassan", dob: "06/14/1979", phone: "(404) 555-0181", email: "omar.hassan@mail.example", address: "2275 Peachtree Road NE, Apt 1402, Atlanta, GA 30309" },
     venue: { state: "Georgia", county: "Fulton" },
-    dol: "01/18/2026", caseNo: "LSH-2026-MVA-118337",
+    dol: "01/18/2026", caseNo: "TVC-2026-MVA-118337",
     facts: "T-boned at an intersection by a driver who ran a red light. Omar's employer health plan paid most of the hospital stay; the hospital also filed a hospital lien in the county.",
     injury: "Fractured pelvis and two ribs; four-day hospital stay, then physical therapy.",
     settlements: [
@@ -939,7 +939,7 @@ window.LN_CASES = [
     id: "brooks",
     client: { first: "Andre", last: "Brooks", dob: "12/02/1990", phone: "(702) 555-0193", email: "andre.brooks@mail.example", address: "6120 W. Tropicana Avenue, Unit 218, Las Vegas, NV 89103" },
     venue: { state: "Nevada", county: "Clark" },
-    dol: "03/03/2026", caseNo: "LSH-2026-MVA-303481",
+    dol: "03/03/2026", caseNo: "TVC-2026-MVA-303481",
     facts: "Rear-ended while making a delivery in his employer's van. Workers' comp paid his medical care and lost wages; it denied chiropractic, which his own health plan then paid.",
     injury: "Lumbar strain with radiculopathy; nerve testing, chiropractic.",
     settlements: [
@@ -997,7 +997,7 @@ window.LN_CASES = [
     id: "nguyen",
     client: { first: "Tricia", last: "Nguyen", dob: "04/30/1995", phone: "(253) 555-0127", email: "tricia.nguyen@mail.example", address: "3714 N. Proctor Street, Tacoma, WA 98407" },
     venue: { state: "Washington", county: "Pierce" },
-    dol: "02/27/2026", caseNo: "LSH-2026-MVA-227905",
+    dol: "02/27/2026", caseNo: "TVC-2026-MVA-227905",
     facts: "Hit head-on by a driver who crossed the center line. The at-fault driver had only the $25,000 minimum limits, and Tricia has no UIM coverage. Her own PIP paid first, then her health plan.",
     injury: "Fractured right wrist (surgery recommended but not yet done), cervical strain.",
     settlements: [

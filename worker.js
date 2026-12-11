@@ -1,17 +1,17 @@
 /**
- * LSH Settlement and Liens Specialist Track — Cloudflare Worker (secured)
+ * Settlement and Liens Specialist Track — Cloudflare Worker (secured)
  *
  * The same sign-in and storage rules as the Case Management course's Worker
  * (Case-Management-Training/worker.js), cut down to what this course uses:
  * the Portal's single sign-on, the admin password, the trainee's progress,
  * the automatic Time In, and admin-only lists.
  *
- * All storage lives in the shared LSH_KV namespace under an "cs:" key prefix,
+ * All storage lives in the shared TVC_KV namespace under an "cs:" key prefix,
  * so Settlement and Liens Specialist trainees, progress and settings never mix with the CM or
  * EA/PA records in the same namespace.
  *
  * Secrets (Cloudflare → this Worker → Settings → Variables and Secrets):
- *   MASTER_ADMIN_PASSWORD — admin sign-in (the LSH Training Portal's master admin password: one password on
+ *   MASTER_ADMIN_PASSWORD — admin sign-in (the Virtual Circle Training Portal's master admin password: one password on
  *                        every platform). Setting it switches on SECURE MODE: every storage request must carry
  *                        a signed session token.
  *   PORTAL_SSO_SECRET  — the Portal sign-in secret (the same value as the Portal's). Trainees are signed in
@@ -23,7 +23,7 @@
 /* ---------- KV with the "cs:" namespace prefix ---------- */
 const KV_PREFIX = "cs:";
 function kvOf(env) {
-  const raw = env.LSH_KV;
+  const raw = env.TVC_KV;
   if (!raw) return null;
   return {
     get: (k) => raw.get(KV_PREFIX + k),
@@ -46,7 +46,7 @@ async function hmac(secret, msg) {
   const sig = await crypto.subtle.sign("HMAC", key, enc.encode(msg));
   return btoa(String.fromCharCode(...new Uint8Array(sig))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
-// The admin password: MASTER_ADMIN_PASSWORD, the LSH Training Portal's master admin password (one password signs an admin in on the Portal and on every platform).
+// The admin password: MASTER_ADMIN_PASSWORD, the Virtual Circle Training Portal's master admin password (one password signs an admin in on the Portal and on every platform).
 function adminPass(env) { return env.MASTER_ADMIN_PASSWORD || ""; }
 // The admin password is compared as a person types it. Both the stored and the typed password are read without spaces or line
 // breaks around them, quotes pasted around the whole password, invisible characters (zero-width spaces, soft hyphens) or curly
@@ -74,9 +74,9 @@ function adminPassStatus(env) {
   return "MASTER_ADMIN_PASSWORD" + (ignored.length ? ` (had ${ignored.join(", ")}: ignored)` : "") + odd;
 }
 function secretOf(env) { return env.SESSION_SECRET || adminPass(env); }
-// 🔓 A sign-in lasts until 8 hours with no activity (the LSH Training Portal's rule): every session token, a trainer's
+// 🔓 A sign-in lasts until 8 hours with no activity (the Virtual Circle Training Portal's rule): every session token, a trainer's
 // and a trainee's, runs out SESSION_IDLE_HOURS after it was made, and a page of the course that is open and in view
-// renews it every 10 minutes (/api/auth/refresh, js/lsh-session.js). So closing the tab or the browser doesn't sign
+// renews it every 10 minutes (/api/auth/refresh, js/tvc-session.js). So closing the tab or the browser doesn't sign
 // anyone out; 8 hours with no page open does, and so do Log out and a revoked trainee. (It was 12 hours for a trainer
 // however busy; a trainee's was 30 days.)
 const SESSION_IDLE_HOURS = 8;
@@ -103,14 +103,14 @@ function safeEqual(a, b) {
   return r === 0;
 }
 
-/* ---------- Main Portal sign-in: the LSH Training Portal signs a trainee in, this site trusts its ticket ----------
+/* ---------- Main Portal sign-in: the Virtual Circle Training Portal signs a trainee in, this site trusts its ticket ----------
    ticket = "<base64url JSON {first, last, b, exp}>.<HMAC-SHA256 of that text, keyed with PORTAL_SSO_SECRET>"
    (an administrator's ticket is {r: "a", exp}: they were signed in on the Portal with the master admin password).
    exp is epoch milliseconds; a ticket is good for a few minutes, so a copied link is no use later. */
 const PORTAL_TICKET_MAX_MS = 10 * 60 * 1000;
 // The Portal secret, without any space or line break pasted around it (the Portal does the same).
 function portalSecret(env) { return String(env.PORTAL_SSO_SECRET || "").trim(); }
-/* Single sign-on: the LSH Training Portal is the only way a trainee gets in, on every LSH platform. The same
+/* Single sign-on: the Virtual Circle Training Portal is the only way a trainee gets in, on every Virtual Circle platform. The same
    rule as the CMS (portalOnly in its functions/_portal.js): on as soon as this program has an admin password,
    whether or not the Portal secret is set yet. A name + batch typed at /api/auth/trainee is refused — the
    sign-in screen hasn't offered that form since js/portal-gate.js took it over — and only a trainee already
@@ -164,14 +164,14 @@ function slugPart(t) {
   return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
 /* A Batch ID is B + the date the batch started, as MMDDYY: B100926 for 9 October 2026. The same rule on every
-   LSH platform (canonicalBatch in the CMS's functions/_utils.js). Whatever is typed — any capitals, spaces or
-   dashes, the B left off, a four-digit year, or the older long forms B09102026 and B09102026-LSHTRAINEE-001 —
+   Virtual Circle platform (canonicalBatch in the CMS's functions/_utils.js). Whatever is typed — any capitals, spaces or
+   dashes, the B left off, a four-digit year, or the older long forms B09102026 and B09102026-…TRAINEE-001 —
    reads as that one form, so B100926, "b 10-09-26" and B10092026 are the same batch. A Batch ID given out
    before as B + DDMMYY reads the same as before. "" when it isn't a real date. */
 const batchRealDay = (mm, dd, yy) => { const d = new Date(Date.UTC(2000 + yy, mm - 1, dd)); return mm >= 1 && mm <= 12 && dd >= 1 && d.getUTCMonth() === mm - 1; };
 function canonicalBatch(raw) {
   const v = String(raw || "").toUpperCase().replace(/[\s\-]/g, "");
-  const m = /^B?(\d{2})(\d{2})(\d{4}|\d{2})(?:LSH[A-Z]*\d+)?$/.exec(v);
+  const m = /^B?(\d{2})(\d{2})(\d{4}|\d{2})(?:[A-Z]+\d+)?$/.exec(v);
   if (!m) return "";
   const yy = m[3].slice(-2);
   if (!batchRealDay(+m[1], +m[2], +yy) && !batchRealDay(+m[2], +m[1], +yy)) return "";
@@ -200,7 +200,7 @@ function canRead(tok, key) {
   if (tok.role === "a") return true;
   // assign:<id> (the Lien Desk case a trainer assigned) and release:<id> (a fully executed release a trainer uploaded):
   // a trainee reads their own, and only a trainer writes them. So does scfb:<id>, a trainer's 💬 feedback on each graded
-  // piece of their Scorecard (js/lsh-scorecard.js).
+  // piece of their Scorecard (js/tvc-scorecard.js).
   return OWN(tok.id).includes(key) || key === `scfb:${tok.id}` || key === `assign:${tok.id}` || key === `release:${tok.id}` || PUBLIC_READ.some((re) => re.test(key));
 }
 async function traineeWrite(env, tok, key, value) {
@@ -279,7 +279,7 @@ export default {
         return new Response(res.body, { status: res.status, headers: h });
       }
       if (request.method !== "POST") return json({ error: "POST only" }, 405);
-      if (!kv) return json({ error: "LSH_KV namespace is not bound on this Worker." }, 500);
+      if (!kv) return json({ error: "TVC_KV namespace is not bound on this Worker." }, 500);
 
       /* ---------- auth ---------- */
       if (path === "/api/auth/status") return json({ secure, portalOnly: portalOnly(env), portalSecret: !!portalSecret(env) });
@@ -316,7 +316,7 @@ export default {
         const { newId, rawId, legacyId } = candidateIds(name, batch);
         let own = null;
         if (portalOnly(env)) {
-          // Trainees come in through the LSH Training Portal (/api/auth/portal). A name + batch typed here is
+          // Trainees come in through the Virtual Circle Training Portal (/api/auth/portal). A name + batch typed here is
           // accepted only to renew the session of a trainee who is already signed in on this device.
           own = await readTraineeTokenGrace(env, request);
           if (!own || (own.id !== newId && own.id !== rawId && own.id !== legacyId)) return json({ error: "portal-required" }, 403);
@@ -336,19 +336,19 @@ export default {
         if (!portalOnly(env)) return json({ error: "not-configured" }, 501);
         // Single sign-on is on, but this Worker has no PORTAL_SSO_SECRET, so no ticket can be checked and nobody
         // can be signed in. Say which setting is missing rather than letting it read as an expired link.
-        if (!portalSecret(env)) return json({ error: "This program isn't connected to the LSH Training Portal yet. Please tell your administrator: PORTAL_SSO_SECRET needs to be set on this program's Worker, to the same value as the Portal's.", code: "portal-secret-missing" }, 503);
+        if (!portalSecret(env)) return json({ error: "This program isn't connected to the Virtual Circle Training Portal yet. Please tell your administrator: PORTAL_SSO_SECRET needs to be set on this program's Worker, to the same value as the Portal's.", code: "portal-secret-missing" }, 503);
         const { ticket } = await request.json().catch(() => ({}));
         const why = {};
         const who = await readPortalTicket(env, ticket, why);
         if (!who) return json({ error: why.r === "signature"
-          ? "The LSH Training Portal couldn't be verified (code: bad-signature). Please tell your administrator: the Portal and this program need the same sign-in secret."
-          : "This sign-in link has expired. Open the program again from the LSH Training Portal.", code: why.r || "format" }, 401);
+          ? "The Virtual Circle Training Portal couldn't be verified (code: bad-signature). Please tell your administrator: the Portal and this program need the same sign-in secret."
+          : "This sign-in link has expired. Open the program again from the Virtual Circle Training Portal.", code: why.r || "format" }, 401);
         if (who.system) return json({ admin: true, token: await makeToken(env, "a", "admin", SESSION_IDLE_HOURS) });
         if (who.admin) {
           // Single sign-on for trainers too: an administrator signed in on the Main Portal opens every program as a
           // trainer, with no second password here. Their ticket works once, so a copy of the link (browser history,
           // a forwarded URL) can't sign anyone in again inside its 5 minutes.
-          if (!(await useTicketOnce(kv, ticket))) return json({ error: "This sign-in link was already used. Open the program again from the LSH Training Portal.", code: "used" }, 401);
+          if (!(await useTicketOnce(kv, ticket))) return json({ error: "This sign-in link was already used. Open the program again from the Virtual Circle Training Portal.", code: "used" }, 401);
           return json({ admin: true, name: who.name, token: await makeToken(env, "a", "admin", SESSION_IDLE_HOURS) });
         }
         const res = await traineeSession(who.name, who.batch, "");
@@ -367,7 +367,7 @@ export default {
       const tok = secure ? await readToken(env, request) : { role: "a", id: "open-mode" };
       if (!tok) return json({ error: "Sign-in required" }, 401);
 
-      /* ---------- 🔓 a session in use is renewed (js/lsh-session.js): 8 hours from now (SESSION_IDLE_HOURS) ----------
+      /* ---------- 🔓 a session in use is renewed (js/tvc-session.js): 8 hours from now (SESSION_IDLE_HOURS) ----------
          A page of the course that is open and in view asks every 10 minutes, so a trainer's tab left open through a long
          day never drops a live call with "Sign-in required". An expired token (8 hours with no page of the course open)
          is never renewed: that still takes a sign-in, and a revoked trainee was turned away just above. */

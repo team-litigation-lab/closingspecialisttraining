@@ -1,9 +1,9 @@
 /* ============================================================
-   🏅 LSH SCORECARD: THE STANDARD SCORECARD OF EVERY LINEAR LSH COURSE (all but Foundational Training)
+   🏅 Virtual Circle SCORECARD: THE STANDARD SCORECARD OF EVERY LINEAR Virtual Circle COURSE (all but Foundational Training)
    The same file in every course repo: change it in one, copy it to all. A course plugs in what it grades with one
-   call, LSHScorecard.setup({...}) in its own js/<course>-scorecard-setup.js; everything else is here:
+   call, TVCScorecard.setup({...}) in its own js/<course>-scorecard-setup.js; everything else is here:
 
-   📥 EVERY TRAINEE, BY THEMSELVES. A trainee the LSH Training Portal signs in gets an approved trainee:<id> record
+   📥 EVERY TRAINEE, BY THEMSELVES. A trainee the Virtual Circle Training Portal signs in gets an approved trainee:<id> record
       (the course's Worker); from then on they are on the Scorecard with nothing done by hand:
       · every trainee:<id> record is read (the store's list, then 100 at a time), and each one's other records (setup keys);
       · approved, not rejected, not archived, not merged into another account (merged:<id>), each counted once;
@@ -48,7 +48,7 @@
    ============================================================ */
 (function(){
 "use strict";
-if(typeof window === "undefined" || window.LSHScorecard) return;
+if(typeof window === "undefined" || window.TVCScorecard) return;
 const E = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
 const fin = v => typeof v === "number" && isFinite(v);
 const pct = v => !fin(v) ? "—" : C && C.show ? C.show(v) : Math.max(0, Math.min(100, Math.round(v))) + "%";
@@ -57,11 +57,11 @@ const unit = () => (C && C.unit) || "%";
 const passTxt = () => (C && C.passText) || (((C && C.pass) || 80) + "%");
 let C = null;   // the course's setup
 
-/* ---------- 🏷 the Batch ID: B + MMDDYY, whatever was typed (the same rule as every LSH platform's canonicalBatch) ---------- */
+/* ---------- 🏷 the Batch ID: B + MMDDYY, whatever was typed (the same rule as every Virtual Circle platform's canonicalBatch) ---------- */
 const realDay = (mm, dd, yy) => { const d = new Date(Date.UTC(2000 + yy, mm - 1, dd)); return mm >= 1 && mm <= 12 && dd >= 1 && d.getUTCMonth() === mm - 1; };
 function canonicalBatch(raw){
   const v = String(raw || "").toUpperCase().replace(/[\s\-]/g, "");
-  const m = /^B?(\d{2})(\d{2})(\d{4}|\d{2})(?:LSH[A-Z]*\d+)?$/.exec(v); if(!m) return "";
+  const m = /^B?(\d{2})(\d{2})(\d{4}|\d{2})(?:[A-Z]+\d+)?$/.exec(v); if(!m) return "";
   const yy = m[3].slice(-2);
   if(!realDay(+m[1], +m[2], +yy) && !realDay(+m[2], +m[1], +yy)) return "";
   return "B" + m[1] + m[2] + yy;
@@ -145,7 +145,7 @@ function scoresHtml(rows, mine){
   const nCols = 1 + (mine ? 0 : 1) + D.length + 2, letter = i => (i >= 26 ? String.fromCharCode(64 + Math.floor(i / 26)) : "") + String.fromCharCode(65 + i % 26);
   const letters = `<tr class="lsc-letters">${Array.from({length: nCols}, (_, i) => `<th${i === 0 ? ` class="lsc-name"` : ""}>${letter(i)}</th>`).join("")}</tr>`;
   const head = letters + `<tr class="lsc-head"><th class="lsc-name">Trainee</th>${mine ? "" : "<th>Batch</th>"}${D.map(d => `<th title="${E(d.title || "")}">Day ${E(d.n)} ${E(unit())}</th>`).join("")}<th>Overall ${E(unit())}</th><th>Result</th></tr>`;
-  const body = rows.map(r => `<tr${mine ? "" : ` tabindex="0" onclick="LSHScorecard.pick('${E(r.id)}')" onkeydown="if(event.key==='Enter')LSHScorecard.pick('${E(r.id)}')"`} class="${r.id === S.pick ? "on" : ""}">
+  const body = rows.map(r => `<tr${mine ? "" : ` tabindex="0" onclick="TVCScorecard.pick('${E(r.id)}')" onkeydown="if(event.key==='Enter')TVCScorecard.pick('${E(r.id)}')"`} class="${r.id === S.pick ? "on" : ""}">
     <td class="lsc-name">${E(r.name)}</td>${mine ? "" : `<td>${E(r.batch)}</td>`}
     ${D.map(d => { const x = dayOf(r, d.n); return `<td class="lsc-n lsc-c lsc-v-${tierOf(x.score)}" title="${E((x.result || "Not started") + (x.remark ? " · " + x.remark : ""))}">${pct(x.score)}</td>`; }).join("")}
     <td class="lsc-n lsc-c lsc-v-${tierOf(r.c.overall)}"><b>${pct(r.c.overall)}</b></td><td class="lsc-resc">${resPill(r.c.result)}</td></tr>`).join("");
@@ -187,9 +187,9 @@ function fbHtml(r, d, p, mine){
   if(mine) return f && f.text ? `<div class="lsc-fb lsc-fb-read"><b>💬 From your trainer</b><p>${E(f.text)}</p>${f.at ? `<small>${E(fmtDay(f.at))}</small>` : ""}</div>` : "";
   return `<div class="lsc-fb" data-id="${E(r.id)}" data-k="${E(k)}"><b>💬 Your feedback to ${E(r.name.split(" ")[0])}</b>
     <textarea rows="2" placeholder="What they did well and what to work on (the trainee sees this on their Scorecard)">${E((f && f.text) || "")}</textarea>
-    <span class="lsc-fb-row"><button type="button" onclick="LSHScorecard.saveFb(this)">💾 Save feedback</button><small class="lsc-fb-st">${f && f.at ? `Saved ${E(fmtDay(f.at))}` : ""}</small></span></div>`;
+    <span class="lsc-fb-row"><button type="button" onclick="TVCScorecard.saveFb(this)">💾 Save feedback</button><small class="lsc-fb-st">${f && f.at ? `Saved ${E(fmtDay(f.at))}` : ""}</small></span></div>`;
 }
-/* the trainee card, in the standard format of every LSH scorecard (Foundational's Batch Sheet card, as Case Management's
+/* the trainee card, in the standard format of every scorecard (Foundational's Batch Sheet card, as Case Management's
    Scorecard has it): the name and the pills in a navy band, then wide tables, each row a label on the side, its score and how */
 // a day's results table is open when the day has a scored piece (as Foundational's days in detail), unless the reader closed
 // or opened it: their choice is kept through a redraw
@@ -217,7 +217,7 @@ function cardHtml(r, mine){
       <td class="lsc-pt-f"><p class="lsc-dayline">${x.progress ? `<span>${E(x.progress)}</span>` : ""}<span>🧩 ${done} of ${ps.length} graded piece${ps.length === 1 ? "" : "s"} done</span></p>
         ${line ? `<div class="lsc-pt-line">${line}</div>` : ""}${x.remark ? `<p class="lsc-remark">${E(x.remark)}</p>` : ""}
         ${parts || x.remark ? "" : `<p class="lsc-remark">Nothing graded on this day yet.</p>`}</td></tr>
-      ${parts ? `<tr class="lsc-day-why"><td colspan="3"><details class="lsc-parts-d"${isOpen(r.id + "|" + d.n, done > 0) ? " open" : ""} ontoggle="LSHScorecard.toggled('${E(r.id)}|${E(d.n)}',this.open)"><summary><span class="lsc-pd-arr" aria-hidden="true"></span>Day ${E(d.n)}: what makes up this score</summary>${parts}</details></td></tr>` : ""}`; };
+      ${parts ? `<tr class="lsc-day-why"><td colspan="3"><details class="lsc-parts-d"${isOpen(r.id + "|" + d.n, done > 0) ? " open" : ""} ontoggle="TVCScorecard.toggled('${E(r.id)}|${E(d.n)}',this.open)"><summary><span class="lsc-pd-arr" aria-hidden="true"></span>Day ${E(d.n)}: what makes up this score</summary>${parts}</details></td></tr>` : ""}`; };
   return `<section class="lsc-sec lsc-card" id="lsc-card-${E(r.id)}"><h3 class="lsc-pt-h"><b class="lsc-pt-name">👤 ${E(r.name)}</b>${r.batch ? `<i>${E(r.batch)}</i>` : ""}
       ${pill("Overall", pct(r.c.overall), "lsc-v-" + tierOf(r.c.overall))}${pill("Days passed", `${passed} / ${D.length}`)}${pill("Pass mark", E(passTxt()))}${resPill(r.c.result)}</h3>
     <div class="lsc-pt-wrap">
@@ -229,18 +229,18 @@ function cardHtml(r, mine){
     ${rubricHtml(r)}</div></section>`;
 }
 function hero(title, sub, tools, chips){
-  return `<div class="lsc-hero"><div><p class="lsc-k">Legal Support Help · ${E(C.course || "Training")}</p><h2>🏅 ${E(title)}</h2><p class="lsc-sub">${sub}</p>${tools ? `<div class="lsc-tools">${tools}</div>` : ""}</div>${chips ? `<div class="lsc-chips">${chips}</div>` : ""}</div>`;
+  return `<div class="lsc-hero"><div><p class="lsc-k">The Virtual Circle · ${E(C.course || "Training")}</p><h2>🏅 ${E(title)}</h2><p class="lsc-sub">${sub}</p>${tools ? `<div class="lsc-tools">${tools}</div>` : ""}</div>${chips ? `<div class="lsc-chips">${chips}</div>` : ""}</div>`;
 }
 function adminHtml(){
   if(!C) return "";
   if(!S.rows && !S.loading) loadAll();
   else if(S.rows && !S.loading && Date.now() - S.at > FRESH_MS) loadAll();   // in the background: the rows shown stay
-  if(!S.rows) return `<div class="lsc-page lsc-admin">${hero("Scorecards", S.failed ? "The trainees couldn't be read just now (the connection didn't answer)." : "Collecting every trainee's grades…", S.failed ? `<button type="button" onclick="LSHScorecard.refresh()">↻ Try again</button>` : "", "")}</div>`;
+  if(!S.rows) return `<div class="lsc-page lsc-admin">${hero("Scorecards", S.failed ? "The trainees couldn't be read just now (the connection didn't answer)." : "Collecting every trainee's grades…", S.failed ? `<button type="button" onclick="TVCScorecard.refresh()">↻ Try again</button>` : "", "")}</div>`;
   const batches = [...new Set(S.rows.map(r => r.batch).filter(Boolean))].sort((a, b) => b.localeCompare(a));
   const rows = shown(), on = rows.find(r => r.id === S.pick) || rows[0] || null;
-  const tools = `<label class="lsc-pick">Batch <select onchange="LSHScorecard.batch(this.value)"><option value="">All batches</option>${batches.map(b => `<option value="${E(b)}"${b === S.batch ? " selected" : ""}>${E(b)}</option>`).join("")}</select></label>
-    ${rows.length ? `<label class="lsc-pick">Trainee <select onchange="LSHScorecard.pick(this.value)">${rows.map(r => `<option value="${E(r.id)}"${on && r.id === on.id ? " selected" : ""}>${E(r.name)}</option>`).join("")}</select></label>` : ""}
-    <button type="button" onclick="LSHScorecard.csv()">⬇ Download</button><button type="button" onclick="LSHScorecard.refresh()">↻ Refresh</button>`;
+  const tools = `<label class="lsc-pick">Batch <select onchange="TVCScorecard.batch(this.value)"><option value="">All batches</option>${batches.map(b => `<option value="${E(b)}"${b === S.batch ? " selected" : ""}>${E(b)}</option>`).join("")}</select></label>
+    ${rows.length ? `<label class="lsc-pick">Trainee <select onchange="TVCScorecard.pick(this.value)">${rows.map(r => `<option value="${E(r.id)}"${on && r.id === on.id ? " selected" : ""}>${E(r.name)}</option>`).join("")}</select></label>` : ""}
+    <button type="button" onclick="TVCScorecard.csv()">⬇ Download</button><button type="button" onclick="TVCScorecard.refresh()">↻ Refresh</button>`;
   const chips = `<span>${rows.length} trainee${rows.length === 1 ? "" : "s"}</span><span>${rows.filter(r => /pass|ready|certif/i.test(r.c.result || "")).length} passing</span>`;
   return `<div class="lsc-page lsc-admin">${hero("Scorecards", S.batch ? `Batch <b>${E(S.batch)}</b>` : "All batches", tools, chips)}
     ${scoresHtml(rows, false)}${on ? cardHtml(on, false) : ""}</div>`;
@@ -299,7 +299,7 @@ async function saveFb(btn){
   btn.disabled = false;
 }
 
-window.LSHScorecard = {
+window.TVCScorecard = {
   setup(cfg){ C = cfg || null; S.rows = null; S.sig = ""; M.row = null; },
   adminHtml, mineHtml, cardHtml, scoresHtml, saveFb, dimsOf, rubricHtml,
   toggled(k, on){ OPEN.set(k, !!on); },
@@ -310,67 +310,67 @@ window.LSHScorecard = {
   rows: () => S.rows || [], shown, csv, canonicalBatch, batchShow
 };
 
-const st = document.createElement("style"); st.id = "lsh-scorecard"; st.textContent = `
-.lsc-page{width:100%;max-width:none;box-sizing:border-box;margin:0 auto;display:flex;flex-direction:column;gap:16px;font-family:'Inter',Arial,sans-serif;color:#1E2340;}
-.lsc-hero{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding:18px 22px;border-radius:16px;background:linear-gradient(135deg,#1E2340 0%,#2B3266 100%);color:#fff;}
+const st = document.createElement("style"); st.id = "tvc-scorecard"; st.textContent = `
+.lsc-page{width:100%;max-width:none;box-sizing:border-box;margin:0 auto;display:flex;flex-direction:column;gap:16px;font-family:'Inter',Arial,sans-serif;color:#0F1B4D;}
+.lsc-hero{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;padding:18px 22px;border-radius:16px;background:linear-gradient(135deg,#0F1B4D 0%,#2B3266 100%);color:#fff;}
 .lsc-hero .lsc-k{margin:0 0 2px;font:800 13px/1.3 'Inter',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#F2C08A;}
 .lsc-hero h2{margin:0;font:900 28px/1.2 'Poppins','Inter',sans-serif;color:#fff;} .lsc-hero .lsc-sub{margin:4px 0 0;font:700 16px/1.4 'Inter',sans-serif;color:#DDE1EE;}
 .lsc-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center;}
-.lsc-tools button,.lsc-tools select{font:800 15px/1 'Inter',sans-serif;padding:9px 14px;border-radius:10px;border:0;background:#fff;color:#1E2340;cursor:pointer;}
+.lsc-tools button,.lsc-tools select{font:800 15px/1 'Inter',sans-serif;padding:9px 14px;border-radius:10px;border:0;background:#fff;color:#0F1B4D;cursor:pointer;}
 .lsc-pick{display:flex;align-items:center;gap:6px;font:800 15px/1 'Inter',sans-serif;color:#fff;}
 .lsc-chips{display:flex;gap:8px;flex-wrap:wrap;} .lsc-chips span{padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font:800 14px/1 'Inter',sans-serif;}
-.lsc-sec{background:#fff;border-radius:14px;box-shadow:0 10px 26px -18px rgba(20,24,48,.6);overflow:hidden;}
-.lsc-sec > h3{display:flex;align-items:baseline;gap:10px;margin:0;padding:10px 16px;background:#1E2340;color:#fff;font:900 20px/1.2 'Poppins','Inter',sans-serif;}
+.lsc-sec{background:#fff;border-radius:14px;box-shadow:0 10px 26px -18px rgba(11,21,64,.6);overflow:hidden;}
+.lsc-sec > h3{display:flex;align-items:baseline;gap:10px;margin:0;padding:10px 16px;background:#0F1B4D;color:#fff;font:900 20px/1.2 'Poppins','Inter',sans-serif;}
 .lsc-sec > h3 span{font:700 14px/1 'Inter',sans-serif;color:#C9CFE0;}
 .lsc-note,.lsc-remark,.lsc-passline{margin:10px 16px;font:700 15px/1.45 'Inter',sans-serif;color:#2B3147;}
 .lsc-passline{margin:0;padding:12px 16px;border-radius:12px;background:#fff;}
 .lsc-wrap{overflow-x:auto;padding:0 16px 14px;}
 .lsc-t{width:100%;border-collapse:collapse;font:700 15px/1.35 'Inter',sans-serif;}
-.lsc-t th{background:#F1F3F8;color:#1E2340;font-weight:800;padding:9px 10px;border:1px solid #DDE1EA;text-align:center;white-space:nowrap;}
+.lsc-t th{background:#F1F3F8;color:#0F1B4D;font-weight:800;padding:9px 10px;border:1px solid #DDE1EA;text-align:center;white-space:nowrap;}
 .lsc-t td{padding:8px 10px;border:1px solid #E3E6EE;vertical-align:middle;}
 .lsc-t .lsc-name{text-align:left;position:sticky;left:0;background:#fff;font-weight:800;white-space:nowrap;min-width:180px;}
-.lsc-t tbody tr[tabindex]{cursor:pointer;} .lsc-t tbody tr[tabindex]:hover td:not(.lsc-c),.lsc-t tbody tr.on td:not(.lsc-c){background:#FFF7EE;} .lsc-t tbody tr.on td.lsc-name{box-shadow:inset 4px 0 0 #DB8437;}
+.lsc-t tbody tr[tabindex]{cursor:pointer;} .lsc-t tbody tr[tabindex]:hover td:not(.lsc-c),.lsc-t tbody tr.on td:not(.lsc-c){background:#FFFCF0;} .lsc-t tbody tr.on td.lsc-name{box-shadow:inset 4px 0 0 #F5B915;}
 .lsc-n{text-align:center;white-space:nowrap;}
 /* 🏅 Scores as a spreadsheet (Case Management's sheet): lettered columns, the name fixed on the side, each score's cell toned */
 .lsc-sheet .lsc-letters th{background:#F8F9FA;color:#5F6368;font:600 13px/1 'Inter',sans-serif;padding:4px 6px;}
 .lsc-sheet .lsc-head th{white-space:normal;min-width:84px;vertical-align:middle;}
 .lsc-sheet td,.lsc-sheet th{border-color:#C9CED8;} .lsc-sheet .lsc-name{border-right:3px solid #C9CED8;}
 .lsc-sheet td.lsc-c{font:800 17px 'Inter',sans-serif;} .lsc-sheet td.lsc-resc{white-space:nowrap;}
-.lsc-c.lsc-v-ok{background:#E6F4EA;color:#0B5D1E;} .lsc-c.lsc-v-mid{background:#FFF4E0;color:#7A4B00;} .lsc-c.lsc-v-bad{background:#FDE8E8;color:#A50E0E;} .lsc-c.lsc-v-none{color:#5F6368;}
-.lsc-t tbody tr[tabindex]:hover td.lsc-name,.lsc-t tbody tr.on td.lsc-name{background:#FFF7EE;}
-.lsc-key{margin:0 16px 14px;font:600 15px/1.45 'Inter',sans-serif;color:#1E2340;}
+.lsc-c.lsc-v-ok{background:#E6F4EA;color:#0B5D1E;} .lsc-c.lsc-v-mid{background:#FFF6CF;color:#7A4B00;} .lsc-c.lsc-v-bad{background:#FDE8E8;color:#A50E0E;} .lsc-c.lsc-v-none{color:#5F6368;}
+.lsc-t tbody tr[tabindex]:hover td.lsc-name,.lsc-t tbody tr.on td.lsc-name{background:#FFFCF0;}
+.lsc-key{margin:0 16px 14px;font:600 15px/1.45 'Inter',sans-serif;color:#0F1B4D;}
 .lsc-t-ok{color:#166534;} .lsc-t-mid{color:#92400E;} .lsc-t-bad{color:#B42318;} .lsc-t-none{color:#8A90A6;}
 .lsc-res{display:inline-block;padding:3px 10px;border-radius:999px;font:800 13px/1.3 'Inter',sans-serif;white-space:nowrap;}
-.lsc-res.lsc-ok{background:#DCFCE7;color:#166534;} .lsc-res.lsc-bad{background:#FDECEC;color:#B42318;} .lsc-res.lsc-mid{background:#FEF3C7;color:#92400E;} .lsc-res.lsc-none{background:#EEF0F6;color:#4A5170;}
+.lsc-res.lsc-ok{background:#DCFCE7;color:#166534;} .lsc-res.lsc-bad{background:#FDECEC;color:#B42318;} .lsc-res.lsc-mid{background:#FEF3C7;color:#92400E;} .lsc-res.lsc-none{background:#ECE6FF;color:#4A5170;}
 td.lsc-none{text-align:center;font-style:italic;}
-/* the trainee card: the standard LSH card (Foundational's Batch Sheet card) — a navy band, then wide label · score · how tables */
+/* the trainee card: the standard Virtual Circle card (Foundational's Batch Sheet card) — a navy band, then wide label · score · how tables */
 .lsc-card{border:1px solid #DDE1EC;}
-.lsc-sec > h3.lsc-pt-h{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;padding:14px 16px;background:linear-gradient(135deg,#1E2340,#33406B);}
+.lsc-sec > h3.lsc-pt-h{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;padding:14px 16px;background:linear-gradient(135deg,#0F1B4D,#33406B);}
 .lsc-pt-name{color:#fff;font:800 24px 'Poppins','Inter',Arial,sans-serif;margin-right:6px;} .lsc-pt-h > i{color:#FFD9A8;font:700 15px 'Inter',sans-serif;font-style:normal;}
-.lsc-pt-k{display:inline-flex;align-items:baseline;gap:7px;padding:5px 14px;border-radius:999px;background:#fff;border:2px solid #C9D1E6;color:#1E2340;font:700 16px 'Poppins','Inter',Arial,sans-serif;}
-.lsc-pt-k b{font-size:22px;} .lsc-sec > h3 span.lsc-pt-k{color:#1E2340;font:700 16px 'Poppins','Inter',Arial,sans-serif;} .lsc-pt-h .lsc-res{font-size:16px;padding:6px 14px;}
+.lsc-pt-k{display:inline-flex;align-items:baseline;gap:7px;padding:5px 14px;border-radius:999px;background:#fff;border:2px solid #C9D1E6;color:#0F1B4D;font:700 16px 'Poppins','Inter',Arial,sans-serif;}
+.lsc-pt-k b{font-size:22px;} .lsc-sec > h3 span.lsc-pt-k{color:#0F1B4D;font:700 16px 'Poppins','Inter',Arial,sans-serif;} .lsc-pt-h .lsc-res{font-size:16px;padding:6px 14px;}
 .lsc-pt-wrap{overflow-x:auto;padding:12px 14px 14px;}
 .lsc-pt-t{border-collapse:collapse;width:100%;table-layout:fixed;font:16.5px/1.45 'Inter',Arial,sans-serif;color:#1F2433;} .lsc-pt-t + .lsc-pt-t{margin-top:14px;}
 .lsc-pt-t > * > tr > th,.lsc-pt-t > * > tr > td{border:1px solid #9AA3B5;padding:8px 10px;text-align:left;vertical-align:top;}
 .lsc-pt-t col.lsc-c1{width:250px;} .lsc-pt-t col.lsc-c2{width:120px;}
-.lsc-pt-sec th{background:#1E2340;color:#fff;font:800 17px 'Poppins','Inter',Arial,sans-serif;}
-.lsc-pt-m{font-weight:800;color:#1E2340;vertical-align:middle !important;} .lsc-pt-m .lsc-res{margin-top:6px;}
+.lsc-pt-sec th{background:#0F1B4D;color:#fff;font:800 17px 'Poppins','Inter',Arial,sans-serif;}
+.lsc-pt-m{font-weight:800;color:#0F1B4D;vertical-align:middle !important;} .lsc-pt-m .lsc-res{margin-top:6px;}
 .lsc-pt-m .lsc-dn{display:inline-block;} .lsc-pt-m .lsc-dt{display:block;margin:4px 0 0;font:700 14px/1.35 'Inter',sans-serif;color:#475569;}
 .lsc-pt-v{font-weight:800;font-size:20px;text-align:center !important;vertical-align:middle !important;}
-.lsc-pt-v.lsc-v-ok{background:#E6F4EA;color:#0B5D1E;} .lsc-pt-v.lsc-v-mid{background:#FFF4E0;color:#7A4B00;} .lsc-pt-v.lsc-v-bad{background:#FDE8E8;color:#A50E0E;} .lsc-pt-v.lsc-v-none{background:#F1F3F4;color:#5F6368;}
+.lsc-pt-v.lsc-v-ok{background:#E6F4EA;color:#0B5D1E;} .lsc-pt-v.lsc-v-mid{background:#FFF6CF;color:#7A4B00;} .lsc-pt-v.lsc-v-bad{background:#FDE8E8;color:#A50E0E;} .lsc-pt-v.lsc-v-none{background:#F1F3F4;color:#5F6368;}
 .lsc-pt-k.lsc-v-ok b{color:#137333;} .lsc-pt-k.lsc-v-mid b{color:#B06000;} .lsc-pt-k.lsc-v-bad b{color:#C5221F;}
 .lsc-pt-f{font-weight:600;font-size:15.5px;} .lsc-pt-f .lsc-dayline{margin:0 0 6px;} .lsc-pt-f .lsc-remark{margin:4px 0 8px;}
-.lsc-pt-all td{border-bottom:3px solid #1E2340 !important;}
-.lsc-parts{width:100%;border-collapse:collapse;font:700 14.5px/1.4 'Inter',Arial,sans-serif;color:#1E2340;}
-.lsc-parts th{background:#E8ECF6;color:#1E2340;font:800 14px 'Inter',sans-serif;text-align:left;padding:6px 8px;border:1px solid #AEB6C6;}
+.lsc-pt-all td{border-bottom:3px solid #0F1B4D !important;}
+.lsc-parts{width:100%;border-collapse:collapse;font:700 14.5px/1.4 'Inter',Arial,sans-serif;color:#0F1B4D;}
+.lsc-parts th{background:#E8ECF6;color:#0F1B4D;font:800 14px 'Inter',sans-serif;text-align:left;padding:6px 8px;border:1px solid #AEB6C6;}
 .lsc-parts td{border:1px solid #AEB6C6;padding:6px 8px;vertical-align:top;}
 .lsc-parts-n{width:30%;} .lsc-parts-n small{display:block;font:700 13px/1.3 'Inter',sans-serif;color:#5F6368;} .lsc-parts-v{width:90px;text-align:center;white-space:nowrap;}
 .lsc-sbox{display:inline-block;min-width:44px;text-align:center;border:1px solid #DADCE0;border-radius:6px;padding:2px 6px;font:800 15px 'Inter',Arial,sans-serif;background:#F8F9FA;color:#202124;}
 .lsc-sbox.lsc-v-ok{background:#E6F4EA;border-color:#B7DFC2;color:#137333;} .lsc-sbox.lsc-v-mid{background:#FEF7E0;border-color:#F3DC8F;color:#8A5A00;} .lsc-sbox.lsc-v-bad{background:#FCE8E6;border-color:#F5C2BC;color:#B3261E;}
-.lsc-dn{padding:3px 10px;border-radius:8px;background:#1E2340;color:#fff;font:800 14px/1.3 'Inter',sans-serif;white-space:nowrap;}
+.lsc-dn{padding:3px 10px;border-radius:8px;background:#0F1B4D;color:#fff;font:800 14px/1.3 'Inter',sans-serif;white-space:nowrap;}
 .lsc-dayline{display:flex;flex-wrap:wrap;gap:6px 14px;font:800 14px/1.4 'Inter',sans-serif;color:#2B3147;}
-.lsc-dayline span{padding:3px 10px;border-radius:999px;background:#EEF0F6;}
-.lsc-dres{display:block;margin-top:6px;} .lsc-pt-line{font:700 15px/1.55 'Inter',sans-serif;color:#1E2340;margin:2px 0 4px;} .lsc-pt-line b{font-weight:800;}
+.lsc-dayline span{padding:3px 10px;border-radius:999px;background:#ECE6FF;}
+.lsc-dres{display:block;margin-top:6px;} .lsc-pt-line{font:700 15px/1.55 'Inter',sans-serif;color:#0F1B4D;margin:2px 0 4px;} .lsc-pt-line b{font-weight:800;}
 /* the results table (Foundational's "Why this score"): the full width under its day, the four notes side by side */
 .lsc-day-why > td{padding:4px 10px 12px !important;background:#FBFCFE;}
 .lsc-why-sw{overflow-x:auto;} .lsc-why-t{min-width:960px;table-layout:fixed;}
@@ -381,18 +381,18 @@ td.lsc-none{text-align:center;font-style:italic;}
 .lsc-fb-row-t .lsc-fb:not(.lsc-fb-read){flex-direction:row;flex-wrap:wrap;align-items:center;margin:4px 0;padding:6px 10px;} .lsc-fb-row-t .lsc-fb:not(.lsc-fb-read) textarea{flex:1 1 380px;min-height:40px;height:40px;} .lsc-fb-row-t .lsc-fb-row{flex:0 0 auto;}
 .lsc-parts-d{margin-top:4px;}
 /* the day's results heading: a band of its own, so each day's table stands apart from the day above it */
-.lsc-parts-d > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font:800 18px/1.3 'Poppins','Inter',sans-serif;color:#fff;background:#1E2340;border-left:6px solid #DB8437;border-radius:8px;padding:10px 14px;}
+.lsc-parts-d > summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font:800 18px/1.3 'Poppins','Inter',sans-serif;color:#fff;background:#0F1B4D;border-left:6px solid #F5B915;border-radius:8px;padding:10px 14px;}
 .lsc-parts-d > summary::-webkit-details-marker{display:none;}
 .lsc-parts-d > summary:hover{background:#2A3160;}
-.lsc-parts-d[open] > summary{color:#fff;background:#1F5FAD;border-left-color:#DB8437;border-radius:8px 8px 0 0;}
+.lsc-parts-d[open] > summary{color:#fff;background:#1F5FAD;border-left-color:#F5B915;border-radius:8px 8px 0 0;}
 .lsc-pd-arr::before{content:"▸";font-size:20px;} .lsc-parts-d[open] .lsc-pd-arr::before{content:"▾";} .lsc-parts-d > .lsc-parts{margin-top:6px;}
-.lsc-rubric .lsc-bar{display:block;height:6px;margin:6px auto 0;max-width:80px;border-radius:3px;background:#E3E6EE;overflow:hidden;} .lsc-rubric .lsc-bar i{display:block;height:100%;background:#1E2340;}
+.lsc-rubric .lsc-bar{display:block;height:6px;margin:6px auto 0;max-width:80px;border-radius:3px;background:#E3E6EE;overflow:hidden;} .lsc-rubric .lsc-bar i{display:block;height:100%;background:#0F1B4D;}
 @media (max-width:760px){ .lsc-pt-t col.lsc-c1{width:120px;} .lsc-pt-t col.lsc-c2{width:72px;} .lsc-pt-t{font-size:15px;} .lsc-pt-name{font-size:20px;}
   .lsc-parts tr{display:block;border-top:1px solid #EEF0F4;padding:4px 0;} .lsc-parts td,.lsc-parts th{display:block;width:auto !important;border:0 !important;padding:2px 6px;} }
 .lsc-fb{margin:8px 0 2px;padding:8px 10px;border-radius:10px;background:#FFF8EE;border:1px solid #F2D9B8;display:flex;flex-direction:column;gap:6px;}
-.lsc-fb b{font:800 14px/1.3 'Inter',sans-serif;color:#8E3A0B;} .lsc-fb p{margin:0;font:700 15px/1.45 'Inter',sans-serif;color:#1E2340;white-space:pre-wrap;}
+.lsc-fb b{font:800 14px/1.3 'Inter',sans-serif;color:#8E3A0B;} .lsc-fb p{margin:0;font:700 15px/1.45 'Inter',sans-serif;color:#0F1B4D;white-space:pre-wrap;}
 .lsc-fb textarea{width:100%;box-sizing:border-box;font:700 15px/1.4 'Inter',sans-serif;padding:8px 10px;border:1.5px solid #E2C9A6;border-radius:8px;resize:vertical;}
-.lsc-fb-row{display:flex;align-items:center;gap:10px;} .lsc-fb button{font:800 14px/1 'Inter',sans-serif;padding:8px 12px;border:0;border-radius:8px;background:#1E2340;color:#fff;cursor:pointer;}
+.lsc-fb-row{display:flex;align-items:center;gap:10px;} .lsc-fb button{font:800 14px/1 'Inter',sans-serif;padding:8px 12px;border:0;border-radius:8px;background:#0F1B4D;color:#fff;cursor:pointer;}
 .lsc-fb small{font:700 13px/1.3 'Inter',sans-serif;color:#5F6368;}
 .lsc-pieces{margin:0 0 4px;} .lsc-pieces td small{display:block;font:700 13px/1.3 'Inter',sans-serif;color:#5F6368;}
 .lsc-why > div{margin:2px 0 6px;} .lsc-why b{font:800 14px/1.3 'Inter',sans-serif;} .lsc-why ul{margin:2px 0 0 18px;padding:0;font:600 14px/1.4 'Inter',sans-serif;}

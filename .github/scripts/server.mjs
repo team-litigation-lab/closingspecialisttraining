@@ -27,7 +27,7 @@ const ASSETS = {
         return new Response(fs.readFileSync(f), { headers: { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' } });
     }
 };
-const env = { LSH_KV: KV, ASSETS, SESSION_SECRET: 'ci-only-secret' };
+const env = { TVC_KV: KV, ASSETS, SESSION_SECRET: 'ci-only-secret' };
 for (const k of ['MASTER_ADMIN_PASSWORD', 'PORTAL_SSO_SECRET']) if (process.env[k]) env[k] = process.env[k];
 http.createServer(async (req, res) => {
     const chunks = []; for await (const c of req) chunks.push(c);

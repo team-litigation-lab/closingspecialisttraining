@@ -1,6 +1,6 @@
-# LSH Settlement and Liens Specialist Track
+# Settlement and Liens Specialist Track
 
-The Settlement and Liens Specialist program, built the same way as the Lien Negotiator program (`LienNegotiatorTraining`, itself in the Case Management course's format): its own Cloudflare Worker, opened from the LSH Training Portal's **💰 SETTLEMENTS CLOSING** tile with single sign-on, trainee records in the shared `LSH_KV` namespace under its own **`cs:`** prefix, and the LSH standard page style.
+The Settlement and Liens Specialist program, built the same way as the Lien Negotiator program (`LienNegotiatorTraining`, itself in the Case Management course's format): its own Cloudflare Worker, opened from the Virtual Circle Training Portal's **💰 SETTLEMENTS CLOSING** tile with single sign-on, trainee records in the shared `TVC_KV` namespace under its own **`cs:`** prefix, and the Virtual Circle standard page style.
 
 Five days, from lien verification to a closed file: Lien Verification, Health Subrogation, Lien Negotiation, Settlement Negotiation, then Closing and Disbursement. The material is reused from the programs we already run.
 
@@ -25,10 +25,10 @@ The same screens as Lien Negotiator: **Day cards** on the dashboard → the day'
 | `js/cs-course.js` | **The course content.** The days, in order: title, theme, objectives, topics and modules, plus `role` and `deskDays`. |
 | `index.html` | The page (the Lien Negotiator engine): the Day cards, the Objectives page, the day's player and Admin. |
 | `js/ln-desk.js`, `js/ln-desk-cases.js` | The Lien Desk and its cases, shared with Lien Negotiator (the only change: the desk's days and signature come from the course file). |
-| `js/portal-gate.js` | The Portal sign-in screen, **the same file as in every LSH course repo**; change it in all of them. |
-| `js/lsh-session.js` | 🔓 Signed in until 8 hours with no activity: renews the session while a page is open and in view, and drops a stored sign-in that has run out. **The same file in every LSH course repo**; change it in all of them. |
+| `js/portal-gate.js` | The Portal sign-in screen, **the same file as in every Virtual Circle course repo**; change it in all of them. |
+| `js/tvc-session.js` | 🔓 Signed in until 8 hours with no activity: renews the session while a page is open and in view, and drops a stored sign-in that has run out. **The same file in every Virtual Circle course repo**; change it in all of them. |
 | `worker.js` | The Worker: sign-in (tokens, admin password, Portal tickets, Batch IDs), progress storage and the automatic Time In, under `cs:`. |
-| `wrangler.json` | The Worker's name (`closingspecialisttraining`) and its `LSH_KV` binding. |
+| `wrangler.json` | The Worker's name (`closingspecialisttraining`) and its `TVC_KV` binding. |
 | `cards/` | The **Settlement and Liens Specialist Lesson Cards** in the Foundational Training Card format, and `cards/index.html`, which shows them all (served at `/cards/`). |
 | `plan/closing-specialist-training-plan.md` | The 5-day plan: schedule, sources, graded items and sign-off. |
 
@@ -56,7 +56,7 @@ The player wears the Training Portal's elevated look (`css/ln-deck.css`, the sam
 Every graded piece of the course in one place, against a pass mark of **80** (`js/cs-scorecard.js`):
 
 - **Trainees:** **🏅 Scorecard** in the top bar: the pass mark, their Overall (the average of the day scores), the Result and the days passed, their 🏅 Scores row, then each day: **Practice** (the session's best run), **Case work** (the Lien Desk's automated grader, Days 3 and 5), **Process questions** (the answer grader, Day 4), the **Day score** (their average), the **Result** (Passed · Needs work · In progress · Not started) and a **Remark** written from the scores (what to redo, or what's left). Every day Passed reads **Ready for certification**. Under each day, the standard **why this score** table: a row per graded piece with its **Score**, **🧾 Why this score** (best of N runs, the Lien Desk's points by part, key concepts covered, against the pass mark), **⭐ What you did great**, **❌ What was wrong** and **💡 What could have been done better**, written from what the graders saved; where a detail wasn't saved (a practice run's steps), it says so rather than guessing.
-- **The pages are the standard LSH Scorecard** (`js/lsh-scorecard.js`, **the same file in every linear LSH course repo**: change it in all of them, never here alone), plugged into this course by `js/cs-scorecard-setup.js` with `CSScore`'s own computation and why-this-score rows.
+- **The pages are the standard Scorecard** (`js/tvc-scorecard.js`, **the same file in every linear Virtual Circle course repo**: change it in all of them, never here alone), plugged into this course by `js/cs-scorecard-setup.js` with `CSScore`'s own computation and why-this-score rows.
 - **Trainers:** **🏅 Scorecards** (top bar, the dashboard's 🏅 tile, each Day card): every approved trainee (not rejected, archived or merged) once, by batch (`b 11-28-26`, `B281126` and `B112826` are one batch, shown `B112826`), each day's score, the Overall and the Result, then one trainee's card. Nothing is registered by hand: a trainee the Portal signs in is on it by themselves, and while the page is open it is read again once a minute (↻ Refresh reads at once; ⬇ Download saves the batch as CSV). Admin → **👥 Trainees** keeps the trainee list with ▸ Open (the trainee's card, Lien Desk, answers, access).
 - Nothing new is saved: it reads the trainee record (`dayProgress`, with each day's done flag and the Lien Desk's `deskScore`) and the progress record (`practice`, `answerGrades` and the saved answers, the Lien Desk's `desk` grade). `.github/scripts/scorecard.cjs` checks the scoring and `.github/scripts/scorecard-new-trainees.cjs` that new trainees and new batches appear by themselves.
 
@@ -78,13 +78,13 @@ Every day has a scored practice session, played on the stage as one of the day's
 
 ## 🔐 Sign in on the Main Portal only
 
-As in every LSH program: trainees sign in once, on the LSH Training Portal, and open this program from LSH Academy Index. The Portal sends them here with a signed, short-lived ticket (`?ticket=…`); `js/portal-gate.js` posts it to `/api/auth/portal`, and the Worker signs the trainee in and approves them. Someone who opens this site's link directly gets the *Admin* sign-in (`MASTER_ADMIN_PASSWORD`); a name + batch typed here is refused.
+As in every Virtual Circle program: trainees sign in once, on the Virtual Circle Training Portal, and open this program from Virtual Circle Academy Index. The Portal sends them here with a signed, short-lived ticket (`?ticket=…`); `js/portal-gate.js` posts it to `/api/auth/portal`, and the Worker signs the trainee in and approves them. Someone who opens this site's link directly gets the *Admin* sign-in (`MASTER_ADMIN_PASSWORD`); a name + batch typed here is refused.
 
-- **🔓 Signed in until 8 hours with no activity** (the Training Portal's rule): closing the tab or the browser doesn't sign anyone out, a trainer or a trainee. A session token lasts 8 hours (`SESSION_IDLE_HOURS` in `worker.js`), and a page of the course that is open and in view renews it every 10 minutes (`/api/auth/refresh`, `js/lsh-session.js`, loaded in `<head>`; it asks nothing while the tab is in the background). 8 hours with no page of the course open, **Log out**, or access revoked on the Portal ends it; a token that has run out is never renewed (the trainee comes back in from the Portal, a trainer signs in again), and a page opens signed out instead of failing. A trainee's ticket on that device drops a trainer's token kept there. (It was 12 hours for a trainer however busy, and 30 days for a trainee, renewed for 60 days more.) `js/lsh-session.js` is the same file in every LSH course repo; change it in all of them. The Portal's ticket itself is still good for a few minutes, once. `.github/scripts/sso.cjs` checks 7 hours idle signed in and 9 hours idle signed out.
+- **🔓 Signed in until 8 hours with no activity** (the Training Portal's rule): closing the tab or the browser doesn't sign anyone out, a trainer or a trainee. A session token lasts 8 hours (`SESSION_IDLE_HOURS` in `worker.js`), and a page of the course that is open and in view renews it every 10 minutes (`/api/auth/refresh`, `js/tvc-session.js`, loaded in `<head>`; it asks nothing while the tab is in the background). 8 hours with no page of the course open, **Log out**, or access revoked on the Portal ends it; a token that has run out is never renewed (the trainee comes back in from the Portal, a trainer signs in again), and a page opens signed out instead of failing. A trainee's ticket on that device drops a trainer's token kept there. (It was 12 hours for a trainer however busy, and 30 days for a trainee, renewed for 60 days more.) `js/tvc-session.js` is the same file in every Virtual Circle course repo; change it in all of them. The Portal's ticket itself is still good for a few minutes, once. `.github/scripts/sso.cjs` checks 7 hours idle signed in and 9 hours idle signed out.
 
 ## What's saved
 
-Everything is in `LSH_KV` under the **`cs:`** prefix, so it never mixes with Lien Negotiator (`ln:`), CM (`cm:`) or any other program.
+Everything is in `TVC_KV` under the **`cs:`** prefix, so it never mixes with Lien Negotiator (`ln:`), CM (`cm:`) or any other program.
 
 - `trainee:<id>`: the trainee (name + Batch ID), `approved`, `lastActive`, and **`dayProgress`**, one entry per day, which the Portal's progress and attendance pages read.
 - `checkin:<date>:<id>`: the automatic Time In on a trainee's first visit of the day.
@@ -94,7 +94,7 @@ Everything is in `LSH_KV` under the **`cs:`** prefix, so it never mixes with Lie
 
 - **Change a deck or video:** Admin → **Course links**, paste the new address, **Save course links**. It takes effect at once, no deploy. To change it for good, edit `js/cs-course.js`.
 - **Add a module or a day:** in `js/cs-course.js`. Never reuse or renumber a module `id` or a `day`: progress is saved against them.
-- **Deck links:** the Canva **view** link. **Video links:** the Drive file link, shared with the legalsupporthelp.com Workspace.
+- **Deck links:** the Canva **view** link. **Video links:** the Drive file link, shared with the thevirtualcircle.com Workspace.
 
 ## Checks (GitHub Actions)
 
@@ -111,8 +111,8 @@ node .github/scripts/smoke.cjs http://localhost:8787/ && node .github/scripts/fi
 
 ## Deploy (Cloudflare Workers)
 
-1. Cloudflare → Workers & Pages → Create → import this repository (root directory: the repository root). The Worker is `closingspecialisttraining`, so the program is at `https://closingspecialisttraining.legalsupporthelp.workers.dev`.
-2. KV: the same `LSH_KV` namespace as the other programs (already in `wrangler.json`); every key is under `cs:`.
+1. Cloudflare → Workers & Pages → Create → import this repository (root directory: the repository root). The Worker is `closingspecialisttraining`, so the program is at `https://closingspecialisttraining.thevirtualcircle.workers.dev`.
+2. KV: the same `TVC_KV` namespace as the other programs (already in `wrangler.json`); every key is under `cs:`.
 3. Secrets (Settings → Variables and Secrets): `MASTER_ADMIN_PASSWORD` and `PORTAL_SSO_SECRET`, the same values as the Portal's.
 4. `/version` shows the deployed build and whether both secrets are set.
 

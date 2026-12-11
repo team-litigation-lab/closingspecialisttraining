@@ -16,7 +16,7 @@
    Nothing new is saved: it reads what the course already keeps. The trainee record (trainee:<id>: dayProgress, with
    each day's done flag and the Lien Desk's deskScore) and the progress record (progress:<id>: practice[<module>]
    {best, last, runs}, answerGrades[<module>] {score, covered, total, per}, answers, and desk: the Lien Desk's grade by part).
-   The pages are the standard LSH Scorecard (js/lsh-scorecard.js, plugged in by js/cs-scorecard-setup.js): trainees open
+   The pages are the standard Scorecard (js/tvc-scorecard.js, plugged in by js/cs-scorecard-setup.js): trainees open
    🏅 Scorecard in the top bar (their own card); trainers open 🏅 Scorecards (every approved trainee, by batch, read again
    by itself while the page is open), and Admin → ▸ Open shows one trainee's card in the same format.
    ============================================================ */
@@ -164,26 +164,26 @@ function rowsOf(d, rec, prog){
   });
   return out;
 }
-/* ---------- 🏅 the pages: the standard LSH Scorecard (js/lsh-scorecard.js, set up for this course in js/cs-scorecard-setup.js) ---------- */
+/* ---------- 🏅 the pages: the standard Scorecard (js/tvc-scorecard.js, set up for this course in js/cs-scorecard-setup.js) ---------- */
 // One trainee's card in the standard format (Admin → ▸ Open → 🏅 Scorecard).
 function cardHtml(rec, prog){
   const id = (rec || {}).id || "", extra = { ["trainee:" + id]: rec, ["progress:" + id]: prog || {} };
   const c = window.CSScoreSetup.compute(rec || {}, extra);
-  return LSHScorecard.cardHtml({ id, name: (rec || {}).name || id, batch: LSHScorecard.batchShow((rec || {}).batch), rec, extra, c });
+  return TVCScorecard.cardHtml({ id, name: (rec || {}).name || id, batch: TVCScorecard.batchShow((rec || {}).batch), rec, extra, c });
 }
 
 // 🏅 Scorecard, the trainee's own page. It is read again whenever their scores have changed since it was last drawn.
 let mineSig = "";
 function view(){
   const S = window.state, sig = JSON.stringify(compute(S.trainee, S.progress));
-  if(sig !== mineSig){ mineSig = sig; setTimeout(() => LSHScorecard.reloadMine(), 0); }
-  return LSHScorecard.mineHtml();
+  if(sig !== mineSig){ mineSig = sig; setTimeout(() => TVCScorecard.reloadMine(), 0); }
+  return TVCScorecard.mineHtml();
 }
 
 // 🏅 Scorecards, the trainers' page: every approved trainee, by batch, kept up to date by itself.
-function adminSection(){ return LSHScorecard.adminHtml(); }
+function adminSection(){ return TVCScorecard.adminHtml(); }
 function adminView(){ return adminSection(); }
-function show(id){ openAdmin(); setTimeout(() => LSHScorecard.pick(id), 50); }
+function show(id){ openAdmin(); setTimeout(() => TVCScorecard.pick(id), 50); }
 function openAdmin(){ window.goto("scorecards"); }
 
 window.CSScore = { PASS, compute, rowsOf, view, cardHtml, adminSection, adminView, show, openAdmin };

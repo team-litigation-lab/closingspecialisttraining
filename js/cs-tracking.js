@@ -1,5 +1,5 @@
 /* ============================================================
-   📋 Facilitator tracking (LSH Academy View 5): two more tabs in Admin → 🏅 Scorecard.
+   📋 Facilitator tracking (Virtual Circle Academy View 5): two more tabs in Admin → 🏅 Scorecard.
 
    📋 Batch Sheet                one trainee at a time, picked by Batch and Trainee:
                                    a navy header: ⬇ Download, ↻ Refresh, 🔗 Link files by name and ⚡ Update all scores
@@ -18,7 +18,7 @@
    Attendance comes from the automatic Time In (checkin:<YYYY-MM-DD>:<traineeId>, written on a trainee's first visit
    of the day). Daily compliance = the share of required items done on the days the trainee has closed (done, or a later day started): the
    Knowledge Check taken, every Skill Activity handed in, and the day's output file linked.
-   js/lsh-admin-shell.js calls CSTrack.html(sub, batch, helpers).
+   js/tvc-admin-shell.js calls CSTrack.html(sub, batch, helpers).
    ============================================================ */
 (function(){
 "use strict";
@@ -133,10 +133,10 @@ function ratingsOf(r, k, n, tr){
 const pill = (label, v, note) => `<div class="cst-pill cst-${grade(v)}"><span>${E(label)}</span><b>${fin(v) ? v + "%" : "—"}</b>${note ? `<small>${E(note)}</small>` : ""}</div>`;
 const num = (v) => `<span class="cst-num cst-${grade(v)}">${fin(v) ? v : "—"}</span>`;
 function header(title, sub, acts){
-  return `<header class="cst-head"><div class="cst-head-t"><p class="cst-k">Legal Support Help · ${E(COURSE().title)} · Facilitator Tracking</p><h2>${title}</h2>${sub ? `<p class="cst-sub">${sub}</p>` : ""}</div><div class="cst-acts">${acts}</div></header>`;
+  return `<header class="cst-head"><div class="cst-head-t"><p class="cst-k">The Virtual Circle · ${E(COURSE().title)} · Facilitator Tracking</p><h2>${title}</h2>${sub ? `<p class="cst-sub">${sub}</p>` : ""}</div><div class="cst-acts">${acts}</div></header>`;
 }
 function batchSelect(k){
-  return `<label class="cst-f">Batch <select onchange="LSHAdmin.batch(this.value)">${H.batches().map((x) => `<option value="${E(x)}" ${x === k ? "selected" : ""}>${E(x)}</option>`).join("")}</select></label>`;
+  return `<label class="cst-f">Batch <select onchange="TVCAdmin.batch(this.value)">${H.batches().map((x) => `<option value="${E(x)}" ${x === k ? "selected" : ""}>${E(x)}</option>`).join("")}</select></label>`;
 }
 const loading = (k) => `<div class="cst-wrap">${header("📋 Loading…", E(k), "")}<div class="eash-part" style="text-align:center">Loading the batch's tracking records…</div></div>`;
 
@@ -383,7 +383,7 @@ html body .cst-b2{background:#0F172A;color:#fff;font-weight:800;}
 .cst-pill b{font:800 24px 'JetBrains Mono',monospace;grid-row:span 2;text-align:right;}
 .cst-pill small{font:600 11px 'Inter',sans-serif;color:#475569;}
 .cst-pill.cst-hi{border-color:#10B981;box-shadow:inset 4px 0 0 #10B981;} .cst-pill.cst-hi b{color:#047857;}
-.cst-pill.cst-mid{border-color:#F59E0B;box-shadow:inset 4px 0 0 #F59E0B;} .cst-pill.cst-mid b{color:#B45309;}
+.cst-pill.cst-mid{border-color:#F59E0B;box-shadow:inset 4px 0 0 #F59E0B;} .cst-pill.cst-mid b{color:#5B3FC4;}
 .cst-pill.cst-lo{border-color:#EF4444;box-shadow:inset 4px 0 0 #EF4444;} .cst-pill.cst-lo b{color:#B91C1C;}
 .cst-tabs{display:flex;gap:4px;border-bottom:2px solid #CBD5E1;margin:0 0 12px;flex-wrap:wrap;}
 .cst-tab{font:800 14px 'Inter',sans-serif;padding:10px 16px;border:0;background:none;color:#334155;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;}
@@ -431,7 +431,7 @@ html body .cst-b2{background:#0F172A;color:#fff;font-weight:800;}
 .cst-comp{background:#fff;border:1px solid #CBD5E1;border-radius:12px;padding:10px;text-align:center;}
 .cst-comp span{display:block;font:800 11px 'Inter',sans-serif;color:#334155;min-height:28px;}
 .cst-comp b{font:800 24px 'JetBrains Mono',monospace;}
-.cst-comp.cst-hi b{color:#047857;} .cst-comp.cst-mid b{color:#B45309;} .cst-comp.cst-lo b{color:#B91C1C;}
+.cst-comp.cst-hi b{color:#047857;} .cst-comp.cst-mid b{color:#5B3FC4;} .cst-comp.cst-lo b{color:#B91C1C;}
 .cst-comp-o{background:#0F172A;} .cst-comp-o span{color:#FCD34D;} .cst-comp-o.cst-hi b,.cst-comp-o.cst-mid b,.cst-comp-o.cst-lo b,.cst-comp-o b{color:#fff;}
 .cst-fb{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
 .cst-fb > div{background:#fff;border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;} .cst-fb h4{margin:0 0 4px;font:800 14px 'Inter',sans-serif;} .cst-fb p{margin:0;font:600 14px 'Inter',sans-serif;color:#334155;}
