@@ -401,3 +401,9 @@ html body .topbar .nav .nav-dd-m button:hover,html body .topbar .nav .nav-dd-m a
 .lab-stage .px-kv > *{min-width:0;overflow-wrap:anywhere;}
 /* the work order keeps its full size and scrolls: the hand-in bar stays in view at the bottom */
 .lab-split .lab-job .jb-actions{position:sticky;bottom:0;z-index:2;background:#fff;padding-bottom:10px;margin-bottom:-14px;}
+/* ✍️ the AI writing review, under the attorney's review */
+.jb-v4 .jb-ai{border:1px solid #DDD6FE;background:#FAF5FF;border-radius:12px;padding:12px 16px;}
+.jb-ai h3{margin:0 0 6px;font:800 18px var(--ac-head);color:#4C1D95;} .jb-ai h3 small{font:700 14px var(--ac-head);color:#6D28D9;margin-left:6px;}
+.jb-ai-s{margin:0 0 8px;font:700 16.5px/1.45 var(--ac-head);color:#1E293B;}
+.jb-ai ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;} .jb-ai li{font:600 16px/1.45 var(--ac-head);color:#1E293B;}
+.jb-ai-n{margin:8px 0 0;font:700 15px/1.4 var(--ac-head);color:#475569;}
