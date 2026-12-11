@@ -1,5 +1,5 @@
 /* ============================================================
-   🗂 The Lien Desk's practice cases (js/ln-desk.js plays them).
+   🗂 The Lien Workbench's practice cases (js/ln-desk.js plays them).
    Every case is one settled personal injury file at Virtual Circle Law Firm, worked
    from the settlement release to the signed closing statement, the way the
    Day 3 demo does it: the release round-trip, the initial Net Sheet, updated

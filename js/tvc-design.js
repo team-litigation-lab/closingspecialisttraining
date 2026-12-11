@@ -8,10 +8,10 @@
      • Colors   Deep Midnight Navy #0F1B4D / #142469 (bars, heroes, active tabs), Slate Navy #1a2e84 / #1A2E84
                 (sub-banners, hovers), white cards, canvas #FFFCF0; Virtual Circle gold #F5B915; gold #F5B915 and the
                 gold gradient (active nav tab, Start / Next CTAs).
-     • Type     League Spartan in the lesson content (the slides, their header and dock, the Practice Lab pages);
+     • Type     League Spartan in the lesson content (the slides, their header and dock, the Case Drills pages);
                 Plus Jakarta Sans for the rest of the interface and its reading copy; Outfit 700 for the flagship headers
                 only (the module hero title, the Case / Client Profile name, a dossier section heading, the
-                Knowledge Check title, the Batch Sheet and Scorecard headers). Tabular numbers on counters.
+                Mastery Scale title, the Cohort Tracker and Scorecard headers). Tabular numbers on counters.
      • Radii    14px outer cards, 12px lesson / directory cards, 10px dossier tabs and portrait frames, 8px inner
                 bars and text boxes, full pills for tags and navigation.
      • Brand    the Virtual Circle mark top-left in the bar on every page, and at 64px in the module hero.
@@ -36,13 +36,13 @@ var SERIF = "'Outfit',Georgia,'Times New Roman',serif";
 // the flagship headers that take the serif
 var SERIF_SEL = [
   ".dash-hero h1", ".dash-hero h1 *",                         // module hero title
-  ".cf-file-who h1", ".cf-file-who h1 *",                     // Case Profile name / caption
+  ".cf-file-who h1", ".cf-file-who h1 *",                     // Case Dossier name / caption
   ".cp-hero h1", ".cp-hero h1 *", ".client-hero h1", ".profile-hero h1",
   ".cpx-col > h3", ".cpx-tab h2", ".tvcx-serif",             // dossier section headings
-  ".cf-kc-head b", ".kc-title", ".quiz-title",                 // Knowledge Check title
-  ".scx-banner h2", ".ft-banner h2", ".bs-head h2", ".bs-title", // Scorecard / Batch Sheet header
+  ".cf-kc-head b", ".kc-title", ".quiz-title",                 // Mastery Scale title
+  ".scx-banner h2", ".ft-banner h2", ".bs-head h2", ".bs-title", // Scorecard / Cohort Tracker header
   ".dash-top h1", ".dash-top h1 *", ".cp-card h2",            // the day-card courses: hero title, dossier heading
-  ".px-kc-hero h2", ".lsc-hero h2"                             // their Knowledge Check title, Scorecard header
+  ".px-kc-hero h2", ".lsc-hero h2"                             // their Mastery Scale title, Scorecard header
 ];
 // twice the weight: above the "everything in Plus Jakarta Sans" rule below, which carries X once
 function scoped(list){ return list.map(function(s){ return "html body " + s + X + X + X; }).join(",\n"); }
@@ -62,7 +62,7 @@ var css = `
 
 /* ---------- type: Plus Jakarta Sans everywhere a course had its own family; Outfit on the flagship headers */
 html body${X}, html body :not(code):not(pre):not(kbd):not(samp):not(.cert-sig):not(.wd-page):not(.wd-page *)${X}{font-family:${SANS} !important;}
-/* the lesson content keeps the course's standard lesson face, League Spartan: the slides, their header and dock, and the 🧪 Practice Lab pages they open */
+/* the lesson content keeps the course's standard lesson face, League Spartan: the slides, their header and dock, and the 🧪 Case Drills pages they open */
 html body .lesson-stage${X}${X}, html body .lesson-stage :not(code):not(pre):not(kbd):not(samp)${X}${X},
 html body main.main-player .player${X}${X}, html body main.main-player .player :not(code):not(pre):not(kbd):not(samp)${X}${X}{font-family:${LESSON} !important;}
 ${scoped(SERIF_SEL)}{font-family:${SERIF} !important;letter-spacing:0 !important;}
@@ -151,7 +151,7 @@ html body .cf-file-page .cpx-tab{margin:0 !important;}
 
 /* ---------- dossier tabs: a full-width grid, 10px tabs, the active one navy with a pin */
 html body .cf-file-tabs{display:grid !important;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:14px 0;}
-/* the Case Profile · Documents switch rides in the hero's top-right corner, out of the tab grid */
+/* the Case Dossier · Documents switch rides in the hero's top-right corner, out of the tab grid */
 html body .cf-file-page{position:relative;}
 html body .cf-file-tabs > .cf-file-switch{position:absolute !important;top:20px;right:24px;margin:0 !important;z-index:3;}
 @media(max-width:900px){ html body .cf-file-tabs > .cf-file-switch{position:static !important;grid-column:1 / -1;justify-self:end;order:-1;} }
@@ -182,7 +182,7 @@ html body .lesson-stage .slide-nav .cfx-next-up, html body .lesson-stage .slide-
 html body .lesson-stage .slide-nav [class*="next-up"] b, html body .lesson-stage .slide-nav [class*="next-up"] small{color:var(--tvcx-gold) !important;}
 
 
-/* ---------- Knowledge Check: the serif title with its writing hand */
+/* ---------- Mastery Scale: the serif title with its writing hand */
 html body .cf-kc-head b${X}{font-size:24px !important;color:var(--tvcx-navy) !important;}
 html body .cf-kc-head b::before{content:"✍️ ";}
 html body textarea{border-radius:var(--tvcx-r-bar);}
@@ -195,7 +195,7 @@ html body .rmx-head .rmx-sub{color:var(--tvcx-on-dark) !important;}
 html body .rmx-box{border-radius:var(--tvcx-r-outer) !important;overflow:hidden;}
 html body .rmx-day.here .rmx-dn{box-shadow:0 0 0 2px var(--tvcx-gold);}
 
-/* ---------- Scorecard / Batch Sheet header: navy banner, serif title, gold kicker */
+/* ---------- Scorecard / Cohort Tracker header: navy banner, serif title, gold kicker */
 html body .ft-banner.scx-banner{background:var(--tvcx-navy) !important;border-radius:var(--tvcx-r-outer) !important;}
 html body .ft-banner.scx-banner h2${X}{color:#FFFFFF !important;font-size:24px !important;font-weight:700 !important;}
 html body .ft-banner.scx-banner .ft-banner-k{color:var(--tvcx-gold) !important;letter-spacing:.08em;text-transform:uppercase;font-weight:700;}
@@ -216,15 +216,15 @@ html body main.main-player .player-bar{background:#F8FAFC !important;border:1px 
 html body main.main-player .player-side{border-radius:var(--tvcx-r-outer) !important;}
 html body .player-bar .next-btn${X}, html body .stage-bar .btn-primary${X}, html body .lab-open${X}, html body .dash-resume-btn${X}{
   background:var(--tvcx-gold-grad) !important;color:var(--tvcx-navy) !important;border-color:transparent !important;font-weight:800 !important;}
-/* the Case Profile: the hero, its twelve tabs and the open card framed in one solid panel; the active tab pinned */
+/* the Case Dossier: the hero, its twelve tabs and the open card framed in one solid panel; the active tab pinned */
 html body .cp{background:var(--tvcx-canvas);border:1px solid var(--tvcx-line);border-radius:18px;padding:8px;box-shadow:0 10px 30px rgba(15,27,77,.12);}
 html body .cp-card{background:#FFFFFF !important;}
 html body .cp-tabs button{border-radius:var(--tvcx-r-tab) !important;}
 html body .cp-tabs button.on{background:var(--tvcx-navy) !important;color:#FFFFFF !important;}
-/* the Knowledge Check: its navy head, the serif title */
+/* the Mastery Scale: its navy head, the serif title */
 html body .px-kc-hero{background:var(--tvcx-navy) !important;border-radius:var(--tvcx-r-outer) !important;}
 html body .px-kc-hero h2${X}{color:#FFFFFF !important;font-weight:700 !important;letter-spacing:0 !important;}
-/* the Practice Lab's cards and the Scorecard header */
+/* the Case Drills's cards and the Scorecard header */
 html body .lab-card{border-radius:var(--tvcx-r-card) !important;}
 html body .lsc-hero{background:radial-gradient(120% 140% at 100% 50%, rgba(245,185,21,.22) 0%, rgba(245,185,21,0) 45%), var(--tvcx-navy) !important;border-radius:var(--tvcx-r-outer) !important;}
 html body .lsc-hero h2${X}{color:#FFFFFF !important;font-weight:700 !important;}

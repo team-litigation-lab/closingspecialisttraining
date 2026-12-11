@@ -62,7 +62,7 @@ By the end of Day 2 the trainee can say whose law governs a health plan's lien a
 | 9:00–9:15 | Warm-up: Word Game 4, hidden term WAIVER | Lien Negotiator Word Games | Game |
 | 9:15–10:30 | Health Subrogation, Payer Order and the Regulatory Triple-Check | CM Run Guide Day 2 lesson | Lesson |
 | 10:30–12:00 | ERISA and Government Health Plans: statutory liens vs. ERISA subrogation rights, the collateral source rule, government plans' recovery claims | FT Day 17 discussion and homework | Lesson |
-| 1:00–2:30 | **Health Plan Subrogation: Flag, Request and Audit the Lien.** The Peach State RS90 Interim Lien Itemization is planted with $3,618.00 where it should read $1,860.00 | CM Run Guide Day 2 skill activity | Graded activity |
+| 1:00–2:30 | **Health Plan Subrogation: Flag, Request and Audit the Lien.** The Peach State RS90 Interim Lien Itemization is planted with $3,618.00 where it should read $1,860.00 | CM Run Guide Day 2 skill drill | Graded activity |
 | 2:30–3:30 | Coverage and Subrogation: the Treatment Phase Summary | CM Run Guide Day 2 lesson | Lesson |
 | 3:30–4:30 | Fill the Balances & Liens tab for Whitfield: every lien holder, its balance and its source | Whitfield Bills Itemization | Practice |
 | 4:30–5:00 | Process questions: "Statutory vs. contractual vs. medical provider liens" | FT Day 18 process questions | Check |
@@ -154,7 +154,7 @@ The demo grades the net sheet, the reduction request and the closing statement l
 
 ## Assessment and sign-off
 
-A trainee is certified as a Closing Specialist after passing all five graded items below and scoring 70% or more on each day's knowledge check. The 70% is the same threshold the CM course uses to open the next day.
+A trainee is certified as a Closing Specialist after passing all five graded items below and scoring 70% or more on each day's mastery scale. The 70% is the same threshold the CM course uses to open the next day.
 
 | Day | Graded item | Pass standard |
 | --- | --- | --- |
@@ -167,7 +167,7 @@ A trainee is certified as a Closing Specialist after passing all five graded ite
 **Sign-off checklist**
 
 - [ ] Five graded items passed
-- [ ] Daily knowledge checks at 70% or more
+- [ ] Daily mastery scales at 70% or more
 - [ ] 12 process questions submitted
 - [ ] Shadowing completed and logged
 - [ ] Discord role transfer requested

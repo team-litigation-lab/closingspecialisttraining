@@ -1,4 +1,4 @@
-// The Lien Desk, played end to end in a browser on John Doe (the demo's own case, Activity 1.2 + the closing statement activity), the way a trainee works it on
+// The Lien Workbench, played end to end in a browser on John Doe (the demo's own case, Activity 1.2 + the closing statement activity), the way a trainee works it on
 // Days 2 and 3: the release round-trip to the trainer, the initial Net Sheet, the Reduction Requests, an updated bill
 // and an updated payoff, the reduction answers (a counter-offer below the floor, a waiver), the final Net Sheet, the
 // Closing Statement, and the client's signature. It also checks the simulator's realistic refusals (no client name or
@@ -21,7 +21,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await p.waitForSelector('.day-card');
   // every trainee works the same case here: John Doe, the demo's own case (what a trainer's assignment does)
   await p.evaluate(() => { state.deskAssign = 'johndoe'; });
-  await p.click('.nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Lien Desk")');
+  await p.click('.nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Lien Workbench")');
   await p.waitForSelector('.ld-head');
   assert.match(await p.textContent('.ld-case h1'), /John Doe/);
   await p.click('button:has-text("Watch the demo recording")');
@@ -120,7 +120,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await tab('Tasks'); assert.match(await p.textContent('.ld-grade:last-child'), /94/);
   // the Final Net Sheet, embedded in Day 5's step: the same sheet, with its figures
   await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card'); await p.click('#day-5 .module-start-btn'); await p.waitForSelector('.obj-list');
-  await p.click('.stage-bar .btn-primary'); await p.click('text=Slide Map');
+  await p.click('.stage-bar .btn-primary'); await p.click('text=Lesson Map');
   await p.locator('#overlay .map-list button', { hasText: 'Final Net Sheet' }).click();
   await p.waitForSelector('.ns-embed .ld-sheet');
   assert.equal(await p.inputValue('.ns-embed .ld-in[data-k="M1red"]'), '700');
@@ -130,13 +130,13 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
 
   // the course's Day 5 step follows the desk
   await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card'); await p.click('#day-5 .module-start-btn'); await p.waitForSelector('.obj-list');
-  await p.click('.stage-bar .btn-primary'); await p.click('text=Slide Map');
+  await p.click('.stage-bar .btn-primary'); await p.click('text=Lesson Map');
   await p.locator('#overlay .map-list button', { hasText: 'Case Activity' }).click();
   assert.equal(await p.locator('.lab-tasks li.ok').count(), 6);
   await p.waitForTimeout(900);   // the save is debounced
   await p.reload(); await p.waitForSelector('.stage');   // a trainee resumes where they left off: the Day 5 step
   assert.equal(await p.evaluate(() => LNDesk.tasks('day3').every((t) => t.ok)), true, 'the desk is saved to the account');
-  // 🧰 the Practice Lab's hands-on jobs are graded from this same work, automatically, and kept on the trainee's record
+  // 🧰 the Case Drills's hands-on jobs are graded from this same work, automatically, and kept on the trainee's record
   const jobs = await p.evaluate(() => COURSE.days.flatMap((d) => d.modules).filter((m) => CSJobs.has(m)).map((m) => ({ id: m.id, sim: m.sim, score: CSJobs.score(m), rec: (state.progress.practice[m.id] || {}).best })));
   for (const j of jobs) {
     assert.ok((j.rec || 0) >= j.score, `${j.id}: the job's score is on the trainee's record (${j.rec} / ${j.score})`);
@@ -168,6 +168,6 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
 
   await browser.close();
   if (errors.length) { console.error('Page errors:\n' + errors.join('\n')); process.exit(1); }
-  console.log('OK: the Lien Desk plays a case end to end.');
+  console.log('OK: the Lien Workbench plays a case end to end.');
 })().catch((e) => { console.error(e); process.exit(1); });
 function browser0() { return chromium.launch(); }

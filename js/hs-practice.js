@@ -1,7 +1,7 @@
 /* ============================================================
-   Health Insurance Subrogation: knowledge checks and practical simulations, Days 1 to 5.
+   Health Insurance Subrogation: mastery scales and practical simulations, Days 1 to 5.
    Adds ten sims to window.CS_PRACTICE (see the header of cs-practice.js for the step kinds):
-     hs1-check … hs5-check  — Day N Knowledge Check: 20 knowledge questions + 5 process questions
+     hs1-check … hs5-check  — Day N Mastery Scale: 20 knowledge questions + 5 process questions
      hs1-sim   … hs5-sim    — Day N Practical Simulation: John Doe's file, worked step by step
    Every fact comes from that day's deck (decks/hs-dayN) and the HS guides in the course; the
    Medicare procurement-cost and common-fund figures follow the general rules in the lien law
@@ -11,7 +11,7 @@ Object.assign(window.CS_PRACTICE, {
 
   /* ---------------------------------------------------------- Day 1 */
   "hs1-check": {
-    title: "Day 1 Knowledge Check",
+    title: "Day 1 Mastery Scale",
     intro: "Twenty questions on Day 1 (the jargon, what health insurance subrogation is, when to open it, how to protect the client, the LOR and HIPAA), then five on the workflow.",
     scenarios: [
       {
@@ -256,7 +256,7 @@ Object.assign(window.CS_PRACTICE, {
 
   /* ---------------------------------------------------------- Day 2 */
   "hs2-check": {
-    title: "Day 2 Knowledge Check",
+    title: "Day 2 Mastery Scale",
     intro: "Twenty questions on Day 2 (providers, networks, the types of health insurance, the government programs and ERISA, and the subrogation companies), then five on the workflow.",
     scenarios: [
       {
@@ -488,7 +488,7 @@ Object.assign(window.CS_PRACTICE, {
 
   /* ---------------------------------------------------------- Day 3 */
   "hs3-check": {
-    title: "Day 3 Knowledge Check",
+    title: "Day 3 Mastery Scale",
     intro: "Twenty questions on Day 3 (the Notice of Lien, the HI Subro workflow steps 1 to 9, the final lien and the subrogation lien ledger), then five on the workflow.",
     scenarios: [
       {
@@ -739,7 +739,7 @@ Object.assign(window.CS_PRACTICE, {
 
   /* ---------------------------------------------------------- Day 4 */
   "hs4-check": {
-    title: "Day 4 Knowledge Check",
+    title: "Day 4 Mastery Scale",
     intro: "Twenty questions on Day 4 (the Collateral Source Rule, Medicare from the Conditional Payment Letter to the final demand, timely filing, hospital liens and Medicaid), then five on the workflow.",
     scenarios: [
       {
@@ -980,7 +980,7 @@ Object.assign(window.CS_PRACTICE, {
 
   /* ---------------------------------------------------------- Day 5 */
   "hs5-check": {
-    title: "Day 5 Knowledge Check",
+    title: "Day 5 Mastery Scale",
     intro: "Twenty questions on Day 5 (TRICARE, ERISA plans, the reduction steps and outcomes, PIP waivers, UM/UIM and how PIP and health insurance work together), then five on the workflow.",
     scenarios: [
       {

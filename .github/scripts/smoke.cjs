@@ -1,7 +1,7 @@
 // Smoke test in a browser, against .github/scripts/server.mjs started with MASTER_ADMIN_PASSWORD=ci-admin and
 // PORTAL_SSO_SECRET=ci-portal: a trainee arriving from the Portal lands on the dashboard (the banner, with its completion ribbon, over the Day cards); a day opens on its
 // Objectives page; Start plays the day's steps (Training Agenda, each module's Canva deck or Drive video, Day complete);
-// finishing the steps completes the day and is saved; the Topics pop-up and the Slide Map work;
+// finishing the steps completes the day and is saved; the Topics pop-up and the Lesson Map work;
 // a direct visit shows the admin sign-in; the admin password opens Admin with the trainee listed. Every view at desktop and
 // phone width, with no page error and no sideways scroll. The deck and video frames are stubbed (no Canva or Google in CI).
 // Usage: node .github/scripts/smoke.cjs http://localhost:8787/
@@ -14,12 +14,12 @@ const b64u = (b) => Buffer.from(b).toString('base64').replace(/\+/g, '-').replac
 const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(crypto.createHmac('sha256', 'portal-sso:ci-portal').update(p).digest())}`; };
 const DECK = /^https:\/\/www\.canva\.com\/design\/[\w-]+\/[\w-]+\/view\?embed$/, VIDEO = /^https:\/\/drive\.google\.com\/file\/d\/[\w-]+\/preview$/;
 
-// ▶ Next: a 🎯 Skill Activity's Next opens that activity in the 🧪 Practice Lab (the step moves on), and the walk-through comes back to the lesson
+// ▶ Next: a 🎯 Skill Drill's Next opens that activity in the 🧪 Case Drills (the step moves on), and the walk-through comes back to the lesson
 const nextStep = async (pg) => {
   const act = await pg.locator('.stage-activity').count(), want = act ? await pg.evaluate(() => stepsOf(dayByNum(state.dayNum))[state.step].module.id) : null;
   await pg.click('.next-btn');
-  if (act) { if (!(await pg.evaluate((w) => state.view === 'lab' && state.labId === w, want))) throw new Error('a Skill Activity\'s Next opens its own activity in the Practice Lab'); await pg.click('.lab-top .back-link'); await pg.waitForSelector('.player-bar'); }
-  if (await pg.locator('.stage-kb').count() && !/api\/launch\?tool=kb/.test(await pg.getAttribute('.kb-btn', 'href'))) throw new Error('the Knowledge Base step links the Knowledge Base');
+  if (act) { if (!(await pg.evaluate((w) => state.view === 'lab' && state.labId === w, want))) throw new Error('a Skill Drill\'s Next opens its own activity in the Case Drills'); await pg.click('.lab-top .back-link'); await pg.waitForSelector('.player-bar'); }
+  if (await pg.locator('.stage-kb').count() && !/api\/launch\?tool=kb/.test(await pg.getAttribute('.kb-btn', 'href'))) throw new Error('the Resource Library step links the Resource Library');
 };
 (async () => {
   const browser = await chromium.launch();
@@ -47,7 +47,7 @@ const nextStep = async (pg) => {
     // The Portal sign-in's "Opening your training…" cover is lifted as soon as the dashboard is drawn (not after its 10 s fallback).
     await p.waitForFunction(() => ![].some.call(document.documentElement.children, (el) => el.style && el.style.zIndex === '2147483000'), null, { timeout: 2000 });
     // The banner, as in the CM course: the completion ribbon and the title (no Roadmap button).
-    assert.match(await p.textContent('.dash-top h1'), /Settlement & Liens Specialist Certification/);
+    assert.match(await p.textContent('.dash-top h1'), /Settlement & Liens Specialist Mastery/);
     assert.match(await p.getAttribute('.completion-ribbon', 'aria-label'), /^0% /);
     assert.equal(await p.locator('.dash-roadmap-btn').count(), 0, 'the banner has no Roadmap button');
     assert.deepEqual(await p.$$eval('.day-card .mh-title', (els) => els.map((e) => e.textContent.trim().split(' · ')[0])), ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5'], 'the dashboard is Day cards');
@@ -121,26 +121,26 @@ const nextStep = async (pg) => {
         }
         await noSideScroll(p, what);
       }
-      // 🏁 no Wrap-up step: the last step's END of Module waits for the day's ✍️ Knowledge Check
-      assert.ok(await p.evaluate(() => !!kcOf(dayByNum(state.dayNum))), `day ${day}: has a Knowledge Check`);
+      // 🏁 no Wrap-up step: the last step's END of Module waits for the day's ✍️ Mastery Scale
+      assert.ok(await p.evaluate(() => !!kcOf(dayByNum(state.dayNum))), `day ${day}: has a Mastery Scale`);
       assert.equal(await p.locator('.stage-done, .done-box').count(), 0, 'no Wrap-up step');
-      assert.match(await p.textContent('.next-btn'), /END of Module|Knowledge Check first/);
+      assert.match(await p.textContent('.next-btn'), /END of Module|Mastery Scale first/);
       await nextStep(p);
-      await p.waitForSelector('.px-kcsheet');   // held: it opens the Knowledge Check instead of ending the module
+      await p.waitForSelector('.px-kcsheet');   // held: it opens the Mastery Scale instead of ending the module
       await p.evaluate(() => { const k = kcOf(dayByNum(state.dayNum)); state.progress.practice = state.progress.practice || {}; state.progress.practice[k.id] = { best: 90, last: 90, runs: 1, at: new Date().toISOString() }; });
       await p.evaluate((t) => stepTo(t - 1), total); await p.waitForSelector('.stage-module');
-      assert.match(await p.textContent('.next-btn'), /END of Module/, `day ${day}: END of Module once the Knowledge Check is done`);
-      const hasLab = day === 1 || day === 4 || day === 5;   // the days with a case-work step in the Lien Desk
+      assert.match(await p.textContent('.next-btn'), /END of Module/, `day ${day}: END of Module once the Mastery Scale is done`);
+      const hasLab = day === 1 || day === 4 || day === 5;   // the days with a case-work step in the Lien Workbench
       assert.equal(await p.locator('.trainer-notes').count(), 0, 'a trainee never sees trainer notes');
       await nextStep(p);   // END of Module → the dashboard
       await p.waitForSelector('.day-card');
       assert.equal(await p.locator(`#day-${day}.mc-done`).count(), hasLab ? 0 : 1, `day ${day} ${hasLab ? 'waits for its case activity' : 'shows as completed'}`);
     }
-    // The Slide Map jumps to a step.
+    // The Lesson Map jumps to a step.
     await p.click('#day-4 .module-start-btn'); await p.waitForSelector('.obj-list li');
     await p.click('.stage-bar .btn-primary'); await p.waitForSelector('.stage');
-    await p.click('text=Slide Map'); await p.click('#overlay .map-list li:has-text("Master Toolkit") button');
-    await p.waitForSelector('.stage-module'); assert.match(await p.textContent('.stage-title'), /Master Toolkit/, 'the Slide Map jumps to a module');
+    await p.click('text=Lesson Map'); await p.click('#overlay .map-list li:has-text("Master Toolkit") button');
+    await p.waitForSelector('.stage-module'); assert.match(await p.textContent('.stage-title'), /Master Toolkit/, 'the Lesson Map jumps to a module');
     await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card');
     await p.waitForTimeout(600);   // the save is debounced
     await p.reload();
@@ -173,7 +173,7 @@ const nextStep = async (pg) => {
   await a.click('.eash-pill:has-text("Admin Master Control")'); 
   await a.waitForFunction((n) => [...document.querySelectorAll('#ad-file-pick option')].some((o) => o.textContent.includes(n)), 'Ada Lovelace1366'); await a.selectOption('#ad-file-pick', { label: (await a.$$eval('#ad-file-pick option', (os, n) => os.map((o) => o.textContent).find((t) => t.includes(n)), 'Ada Lovelace1366')) }); await a.click('.ad-files button:has-text("Open")');
   await a.waitForSelector('#overlay .sc-card');
-  await a.click('#overlay .ad-tabs button:has-text("Lien Desk")');
+  await a.click('#overlay .ad-tabs button:has-text("Lien Workbench")');
   await a.locator('#overlay select').selectOption('miller');
   await a.waitForSelector('#toast.show:has-text("Case assigned")');
   await a.click('#overlay .ad-tabs button:has-text("Answers")');

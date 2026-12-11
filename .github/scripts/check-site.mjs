@@ -68,7 +68,7 @@ for (const d of LN_COURSE.days) {
     if (m.kind === 'deck' && /\/edit\b/.test(m.link)) fail.push(`js/cs-course.js: ${m.id} is a Canva editor link; use the /view link`);
   }
 }
-// The Lien Desk's cases (js/ln-desk-cases.js): every case is complete, and its numbers hold together.
+// The Lien Workbench's cases (js/ln-desk-cases.js): every case is complete, and its numbers hold together.
 const dctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js/ln-desk-cases.js'), 'utf8'), dctx);
 const CASES = dctx.window.LN_CASES || [];
@@ -110,4 +110,4 @@ for (const c of CASES) {
 }
 if (/answer key/i.test(JSON.stringify(LN_COURSE).replace(/answer keys are not on this page/i, ''))) fail.push('js/cs-course.js mentions an answer key: keep answer keys off this public page');
 if (fail.length) { console.error(fail.join('\n')); process.exit(1); }
-console.log(`OK: scripts parse, index.html's files exist, ${LN_COURSE.days.length} days and ${n} modules embed, ${CASES.length} Lien Desk case(s) hold together.`);
+console.log(`OK: scripts parse, index.html's files exist, ${LN_COURSE.days.length} days and ${n} modules embed, ${CASES.length} Lien Workbench case(s) hold together.`);

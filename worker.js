@@ -198,7 +198,7 @@ const OWN = (id) => [`trainee:${id}`, `progress:${id}`];
 const PROTECTED_TRAINEE_FIELDS = ["approved", "rejected", "archived", "registeredAt"];
 function canRead(tok, key) {
   if (tok.role === "a") return true;
-  // assign:<id> (the Lien Desk case a trainer assigned) and release:<id> (a fully executed release a trainer uploaded):
+  // assign:<id> (the Lien Workbench case a trainer assigned) and release:<id> (a fully executed release a trainer uploaded):
   // a trainee reads their own, and only a trainer writes them. So does scfb:<id>, a trainer's 💬 feedback on each graded
   // piece of their Scorecard (js/tvc-scorecard.js).
   return OWN(tok.id).includes(key) || key === `scfb:${tok.id}` || key === `assign:${tok.id}` || key === `release:${tok.id}` || PUBLIC_READ.some((re) => re.test(key));
@@ -219,7 +219,7 @@ async function traineeWrite(env, tok, key, value) {
     await kv.put(key, JSON.stringify(merged)); return null;
   }
   if (key === `progress:${id}`) {
-    if (String(value).length > 1000000) return "Too large";   // the answers and a whole Lien Desk case, emails included
+    if (String(value).length > 1000000) return "Too large";   // the answers and a whole Lien Workbench case, emails included
     await kv.put(key, value); return null;
   }
   return "Not allowed";

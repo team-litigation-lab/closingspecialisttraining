@@ -163,7 +163,7 @@ function dimsOf(p){
   if(C && typeof C.dimsOf === "function"){ try{ const d = C.dimsOf(p); if(Array.isArray(d)) return d; }catch(e){} }
   if(Array.isArray(p.dims)) return p.dims;
   const t = `${p.name || ""} ${p.sub || ""}`.toLowerCase();
-  if(/knowledge check|quick check|quiz|process question|test\b/.test(t)) return ["pc"];
+  if(/mastery scale|quick check|quiz|process question|test\b/.test(t)) return ["pc"];
   if(/email|letter|memo|note|message|follow.?up|outreach|response|draft|writ/.test(t)) return ["cd"];
   if(/net ?sheet|ledger|reconcil|audit|invoice|verif|lien|risk|complian/.test(t)) return ["na", "pc"];
   if(/call|roleplay|interview|negotiat|gatekeep|client/.test(t)) return ["cd", "na"];
@@ -189,7 +189,7 @@ function fbHtml(r, d, p, mine){
     <textarea rows="2" placeholder="What they did well and what to work on (the trainee sees this on their Scorecard)">${E((f && f.text) || "")}</textarea>
     <span class="lsc-fb-row"><button type="button" onclick="TVCScorecard.saveFb(this)">💾 Save feedback</button><small class="lsc-fb-st">${f && f.at ? `Saved ${E(fmtDay(f.at))}` : ""}</small></span></div>`;
 }
-/* the trainee card, in the standard format of every scorecard (Foundational's Batch Sheet card, as Case Management's
+/* the trainee card, in the standard format of every scorecard (Foundational's Cohort Tracker card, as Case Management's
    Scorecard has it): the name and the pills in a navy band, then wide tables, each row a label on the side, its score and how */
 // a day's results table is open when the day has a scored piece (as Foundational's days in detail), unless the reader closed
 // or opened it: their choice is kept through a redraw
@@ -210,7 +210,7 @@ function cardHtml(r, mine){
   const pill = (l, v, cls) => `<span class="lsc-pt-k${cls ? " " + cls : ""}">${E(l)} <b>${v}</b></span>`;
   const dayRow = d => { const x = dayOf(r, d.n), ps = x.pieces || [], done = ps.filter(p => fin(p.score)).length;
     const parts = ps.length ? whyTable(r, x.n != null ? x : d, ps, mine) : "";
-    // the day's pieces in one line (as Case Management's card: "✍️ Knowledge Check 90% · …"), the detail under ▸ What makes up this score
+    // the day's pieces in one line (as Case Management's card: "✍️ Mastery Scale 90% · …"), the detail under ▸ What makes up this score
     const line = ps.map(p => `${E(p.name)} <b class="lsc-v-${tierOf(p.score)}">${fin(p.score) ? pct(p.score) : "not done"}</b>`).join(" · ");
     return `<tr class="lsc-day"><td class="lsc-pt-m">Day ${E(d.n)}${d.title ? `: ${E(d.title)}` : ""}<span class="lsc-dres">${resPill(x.result || "Not started")}</span></td>
       <td class="lsc-pt-v lsc-v-${tierOf(x.score)}">${pct(x.score)}</td>
@@ -343,7 +343,7 @@ const st = document.createElement("style"); st.id = "tvc-scorecard"; st.textCont
 .lsc-res{display:inline-block;padding:3px 10px;border-radius:999px;font:800 13px/1.3 'Inter',sans-serif;white-space:nowrap;}
 .lsc-res.lsc-ok{background:#DCFCE7;color:#166534;} .lsc-res.lsc-bad{background:#FDECEC;color:#B42318;} .lsc-res.lsc-mid{background:#FEF3C7;color:#92400E;} .lsc-res.lsc-none{background:#ECE6FF;color:#4A5170;}
 td.lsc-none{text-align:center;font-style:italic;}
-/* the trainee card: the standard Virtual Circle card (Foundational's Batch Sheet card) — a navy band, then wide label · score · how tables */
+/* the trainee card: the standard Virtual Circle card (Foundational's Cohort Tracker card) — a navy band, then wide label · score · how tables */
 .lsc-card{border:1px solid #DDE1EC;}
 .lsc-sec > h3.lsc-pt-h{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;padding:14px 16px;background:linear-gradient(135deg,#0F1B4D,#33406B);}
 .lsc-pt-name{color:#fff;font:800 24px 'Poppins','Inter',Arial,sans-serif;margin-right:6px;} .lsc-pt-h > i{color:#FFD9A8;font:700 15px 'Inter',sans-serif;font-style:normal;}

@@ -6,17 +6,17 @@ Five days, from lien verification to a closed file: Lien Verification, Health Su
 
 ## What's in it
 
-The same screens as Lien Negotiator: **Day cards** on the dashboard → the day's **Objectives** page → the day's **steps**, played one at a time (Training Agenda → each module → Day Complete), with **☰ Topics**, the **🗺 Slide Map**, **🗂 Lien Desk** and **🛡 Admin**.
+The same screens as Lien Negotiator: **Day cards** on the dashboard → the day's **Objectives** page → the day's **steps**, played one at a time (Training Agenda → each module → Day Complete), with **☰ Topics**, the **🗺 Lesson Map**, **🗂 Lien Workbench** and **🛡 Admin**.
 
 | Day | Theme | Modules | Reused from |
 |---|---|---|---|
-| **1 · Liens & Lien Verification Certification** | Liens, Lien Holders & the LV Request | Liens deck (34 slides) · recorded session · **LV Tutorial Video** · **LV Guide** (naming, NPIM, Notes/Tasks templates, subject line, the 45-minute demo rule) · **LV Recorded Demo** | Lien Negotiator Day 1; Foundational Training Day 16 |
+| **1 · Liens & Lien Verification Mastery** | Liens, Lien Holders & the LV Request | Liens deck (34 slides) · recorded session · **LV Tutorial Video** · **LV Guide** (naming, NPIM, Notes/Tasks templates, subject line, the 45-minute demo rule) · **LV Recorded Demo** | Lien Negotiator Day 1; Foundational Training Day 16 |
 | **2 · Health Subrogation** | ERISA & Government Plan Liens | ERISA & government plan liens deck (72 slides) · recorded session · **Health Plan Guide** (fully insured vs. ERISA self-funded vs. Medicare/Medicaid/VA/TRICARE; auditing the lien) | Lien Negotiator Day 2; CM course's health subrogation rules |
-| **3 · Lien Negotiation & Reductions** | Reduction Requests & the Initial Net Sheet | Master Toolkit · **Case Activity** (Lien Desk, first round) · **Initial Net Sheet** · Reduction & Disbursement Training video | Lien Negotiator Days 2–3 |
+| **3 · Lien Negotiation & Reductions** | Reduction Requests & the Initial Net Sheet | Master Toolkit · **Case Activity** (Lien Workbench, first round) · **Initial Net Sheet** · Reduction & Disbursement Training video | Lien Negotiator Days 2–3 |
 | **4 · Settlement Negotiation** | Releases, Settlement Resistance & Process Questions | **Digital Handouts** (Required Documents, Settlement Resistance, Settlement Release, Net Sheet, Closing Statement) · the 12 **Process Questions** with the automated grader · Exercise | Lien Negotiator Day 3 (AM) |
-| **5 · Closing & Disbursement Certification** | Final Net Sheet, Closing Statement & Disbursement | Tutorial Demo Recording · **Demo Guide** · **Case Activity** (Lien Desk, second round) · **Final Net Sheet** · shadowing and reference videos | Lien Negotiator Day 3 (Live Demo, PM) |
+| **5 · Closing & Disbursement Mastery** | Final Net Sheet, Closing Statement & Disbursement | Tutorial Demo Recording · **Demo Guide** · **Case Activity** (Lien Workbench, second round) · **Final Net Sheet** · shadowing and reference videos | Lien Negotiator Day 3 (Live Demo, PM) |
 
-- **The Lien Desk** is Lien Negotiator's case activity, unchanged: 12 settled cases, each with a health subrogation lien and a pre-settlement funding lien. Its two rounds of work count on **Day 3** and **Day 5** here (`deskDays` in `js/cs-course.js`; Lien Negotiator keeps its Days 2 and 3). The letters it drafts are signed *Settlement and Liens Specialist* (`role`).
+- **The Lien Workbench** is Lien Negotiator's case activity, unchanged: 12 settled cases, each with a health subrogation lien and a pre-settlement funding lien. Its two rounds of work count on **Day 3** and **Day 5** here (`deskDays` in `js/cs-course.js`; Lien Negotiator keeps its Days 2 and 3). The letters it drafts are signed *Settlement and Liens Specialist* (`role`).
 - **Trainer notes** show in the side panel to a trainer only: the LV demo rules (Day 1), which five questions to use when time is short (Day 4), and the demo materials (Day 5). The demo answer keys are not in this repository.
 - **Process questions** are saved as `Closing_Specialist_Process_Questions_Answers (your name)`; Admin → Trainees → **✍️ Answers** shows them.
 
@@ -24,7 +24,7 @@ The same screens as Lien Negotiator: **Day cards** on the dashboard → the day'
 |---|---|
 | `js/cs-course.js` | **The course content.** The days, in order: title, theme, objectives, topics and modules, plus `role` and `deskDays`. |
 | `index.html` | The page (the Lien Negotiator engine): the Day cards, the Objectives page, the day's player and Admin. |
-| `js/ln-desk.js`, `js/ln-desk-cases.js` | The Lien Desk and its cases, shared with Lien Negotiator (the only change: the desk's days and signature come from the course file). |
+| `js/ln-desk.js`, `js/ln-desk-cases.js` | The Lien Workbench and its cases, shared with Lien Negotiator (the only change: the desk's days and signature come from the course file). |
 | `js/portal-gate.js` | The Portal sign-in screen, **the same file as in every Virtual Circle course repo**; change it in all of them. |
 | `js/tvc-session.js` | 🔓 Signed in until 8 hours with no activity: renews the session while a page is open and in view, and drops a stored sign-in that has run out. **The same file in every Virtual Circle course repo**; change it in all of them. |
 | `worker.js` | The Worker: sign-in (tokens, admin password, Portal tickets, Batch IDs), progress storage and the automatic Time In, under `cs:`. |
@@ -55,10 +55,10 @@ The player wears the Training Portal's elevated look (`css/ln-deck.css`, the sam
 
 Every graded piece of the course in one place, against a pass mark of **80** (`js/cs-scorecard.js`):
 
-- **Trainees:** **🏅 Scorecard** in the top bar: the pass mark, their Overall (the average of the day scores), the Result and the days passed, their 🏅 Scores row, then each day: **Practice** (the session's best run), **Case work** (the Lien Desk's automated grader, Days 3 and 5), **Process questions** (the answer grader, Day 4), the **Day score** (their average), the **Result** (Passed · Needs work · In progress · Not started) and a **Remark** written from the scores (what to redo, or what's left). Every day Passed reads **Ready for certification**. Under each day, the standard **why this score** table: a row per graded piece with its **Score**, **🧾 Why this score** (best of N runs, the Lien Desk's points by part, key concepts covered, against the pass mark), **⭐ What you did great**, **❌ What was wrong** and **💡 What could have been done better**, written from what the graders saved; where a detail wasn't saved (a practice run's steps), it says so rather than guessing.
+- **Trainees:** **🏅 Scorecard** in the top bar: the pass mark, their Overall (the average of the day scores), the Result and the days passed, their 🏅 Scores row, then each day: **Practice** (the session's best run), **Case work** (the Lien Workbench's automated grader, Days 3 and 5), **Process questions** (the answer grader, Day 4), the **Day score** (their average), the **Result** (Passed · Needs work · In progress · Not started) and a **Remark** written from the scores (what to redo, or what's left). Every day Passed reads **Ready for certification**. Under each day, the standard **why this score** table: a row per graded piece with its **Score**, **🧾 Why this score** (best of N runs, the Lien Workbench's points by part, key concepts covered, against the pass mark), **⭐ What you did great**, **❌ What was wrong** and **💡 What could have been done better**, written from what the graders saved; where a detail wasn't saved (a practice run's steps), it says so rather than guessing.
 - **The pages are the standard Scorecard** (`js/tvc-scorecard.js`, **the same file in every linear Virtual Circle course repo**: change it in all of them, never here alone), plugged into this course by `js/cs-scorecard-setup.js` with `CSScore`'s own computation and why-this-score rows.
-- **Trainers:** **🏅 Scorecards** (top bar, the dashboard's 🏅 tile, each Day card): every approved trainee (not rejected, archived or merged) once, by batch (`b 11-28-26`, `B281126` and `B112826` are one batch, shown `B112826`), each day's score, the Overall and the Result, then one trainee's card. Nothing is registered by hand: a trainee the Portal signs in is on it by themselves, and while the page is open it is read again once a minute (↻ Refresh reads at once; ⬇ Download saves the batch as CSV). Admin → **👥 Trainees** keeps the trainee list with ▸ Open (the trainee's card, Lien Desk, answers, access).
-- Nothing new is saved: it reads the trainee record (`dayProgress`, with each day's done flag and the Lien Desk's `deskScore`) and the progress record (`practice`, `answerGrades` and the saved answers, the Lien Desk's `desk` grade). `.github/scripts/scorecard.cjs` checks the scoring and `.github/scripts/scorecard-new-trainees.cjs` that new trainees and new batches appear by themselves.
+- **Trainers:** **🏅 Scorecards** (top bar, the dashboard's 🏅 tile, each Day card): every approved trainee (not rejected, archived or merged) once, by batch (`b 11-28-26`, `B281126` and `B112826` are one batch, shown `B112826`), each day's score, the Overall and the Result, then one trainee's card. Nothing is registered by hand: a trainee the Portal signs in is on it by themselves, and while the page is open it is read again once a minute (↻ Refresh reads at once; ⬇ Download saves the batch as CSV). Admin → **👥 Trainees** keeps the trainee list with ▸ Open (the trainee's card, Lien Workbench, answers, access).
+- Nothing new is saved: it reads the trainee record (`dayProgress`, with each day's done flag and the Lien Workbench's `deskScore`) and the progress record (`practice`, `answerGrades` and the saved answers, the Lien Workbench's `desk` grade). `.github/scripts/scorecard.cjs` checks the scoring and `.github/scripts/scorecard-new-trainees.cjs` that new trainees and new batches appear by themselves.
 
 ## 🎯 Practice sessions and simulations
 
@@ -98,7 +98,7 @@ Everything is in `TVC_KV` under the **`cs:`** prefix, so it never mixes with Lie
 
 ## Checks (GitHub Actions)
 
-`.github/workflows/checks.yml` runs the same checks as Lien Negotiator on every pull request and push to `main`: syntax and files, single sign-on and storage rules (every key under `cs:`), the Worker build (dry run), the browser smoke test (all five days, desktop and phone), every step fitting on one screen, the Lien Desk played end to end (its rounds on Days 3 and 5), and WCAG AA contrast.
+`.github/workflows/checks.yml` runs the same checks as Lien Negotiator on every pull request and push to `main`: syntax and files, single sign-on and storage rules (every key under `cs:`), the Worker build (dry run), the browser smoke test (all five days, desktop and phone), every step fitting on one screen, the Lien Workbench played end to end (its rounds on Days 3 and 5), and WCAG AA contrast.
 
 ```bash
 node .github/scripts/check-site.mjs && node .github/scripts/sso.cjs

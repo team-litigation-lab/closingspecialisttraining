@@ -35,7 +35,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   assert.match(days[4], /Not started/);
   const acts = await p.$$eval('.lsc-mine tr.lsc-day', (ds) => ds.map((d) => { const w = d.nextElementSibling, at = w && w.classList.contains('lsc-day-why') ? w : d;   // (a day's graded pieces sit in the row under it)
     return [...at.querySelectorAll('.lsc-parts tbody tr')].map((tr) => { const c = [...tr.children].map((td) => td.textContent.replace(/\s+/g, ' ').trim()); return [c[0], c[1], c.slice(2).join(' ')]; }); }));   // (the why: every column after the score)
-  assert.equal(acts[0].length, 4, 'Day 1: two practice labs, the case work and the Knowledge Check');
+  assert.equal(acts[0].length, 4, 'Day 1: two case drillss, the case work and the Mastery Scale');
   assert.match(acts[0][0][1], /92/); assert.match(acts[0][0][2], /Best of 2 runs/); assert.match(acts[0][0][2], /8 of the 100 points were lost.*wasn't recorded/, 'says honestly the run details were not saved');
   assert.match(acts[1][0][2], /below the pass mark/); assert.match(acts[1][0][2], /aim for 80/);
   assert.match(acts[3].map((r) => r[0]).join(' '), /Case work · not graded yet/, 'Day 4 has case work, not done yet');

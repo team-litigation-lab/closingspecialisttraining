@@ -25,11 +25,11 @@ html body .topbar .who{color:#434D74 !important;}
 html body header.topbar .nav-signout{border-color:var(--ac-line) !important;color:var(--ac-navy) !important;background:#fff !important;}
 
 /* banners: deep blue with a gold ring */
-html body .acad-dash .dash-top,html body .dash-top:has(> .dash-hero),html body .lab-hub > h1{background:var(--tvc-banner) !important;background-color:#182A7A !important;border-radius:22px !important;border-bottom:0 !important;box-shadow:0 14px 30px -20px rgba(37,69,211,.8);}
-html body .acad-dash .dash-top{flex:0 0 auto !important;padding:10px 22px !important;}
-html body .acad-dash .dash-top > .dash-hero{background:transparent !important;box-shadow:none !important;padding:0 0 0 92px !important;}
-html body .acad-dash .dash-hero.has-tvc-logo > .tvc-hero-logo{left:0 !important;height:60px !important;border-radius:50%;}
-html body .acad-dash .dash-sub{color:#ECE6FF !important;}
+html body .circ-dash .dash-top,html body .dash-top:has(> .dash-hero),html body .lab-hub > h1{background:var(--tvc-banner) !important;background-color:#182A7A !important;border-radius:22px !important;border-bottom:0 !important;box-shadow:0 14px 30px -20px rgba(37,69,211,.8);}
+html body .circ-dash .dash-top{flex:0 0 auto !important;padding:10px 22px !important;}
+html body .circ-dash .dash-top > .dash-hero{background:transparent !important;box-shadow:none !important;padding:0 0 0 92px !important;}
+html body .circ-dash .dash-hero.has-tvc-logo > .tvc-hero-logo{left:0 !important;height:60px !important;border-radius:50%;}
+html body .circ-dash .dash-sub{color:#ECE6FF !important;}
 
 /* the tools card and the KPI tiles: white and lilac */
 html body .util-card,html body .kpi-strip{background:#fff !important;border:1.5px solid var(--ac-line) !important;border-top:1.5px solid var(--ac-line) !important;border-radius:20px !important;box-shadow:0 10px 24px -20px rgba(15,27,77,.6);}
@@ -39,9 +39,9 @@ html body .kpi b{color:var(--ac-navy) !important;} html body .kpi span{color:var
 html body .kpi-gold{background:#FFF6CF !important;} html body button.kpi:hover{background:var(--tvc-lilac2) !important;}
 html body .kpi-bar{background:#E2DCF7 !important;} html body .kpi-bar i{background:var(--tvc-blue) !important;}
 
-/* the Day cards and the Practice Lab cards: rounded, lilac-edged, gold pill buttons */
-html body .acad-card,html body .lab-hub .lab-card{border:1.5px solid var(--ac-line) !important;border-top:1.5px solid var(--ac-line) !important;border-radius:22px !important;box-shadow:0 12px 26px -22px rgba(15,27,77,.7) !important;}
-html body .acad-card:hover,html body .lab-hub .lab-card:hover{border-color:#B8A5FF !important;}
+/* the Day cards and the Case Drills cards: rounded, lilac-edged, gold pill buttons */
+html body .circ-card,html body .lab-hub .lab-card{border:1.5px solid var(--ac-line) !important;border-top:1.5px solid var(--ac-line) !important;border-radius:22px !important;box-shadow:0 12px 26px -22px rgba(15,27,77,.7) !important;}
+html body .circ-card:hover,html body .lab-hub .lab-card:hover{border-color:#B8A5FF !important;}
 html body .ac-head,html body .lab-hub .lab-card-h{background:var(--tvc-lilac) !important;border:0 !important;border-radius:16px !important;}
 html body .ac-act{background:transparent !important;gap:8px;padding:0 10px 8px;}
 html body .ac-act > button,html body .ac-act > a{border-radius:999px !important;border:0 !important;}
@@ -54,7 +54,7 @@ html body .mc-done .ac-act{background:transparent !important;} html body .mc-don
 html body .ac-foot{background:var(--tvc-lilac) !important;border-top:0 !important;}
 html body .ac-foot .dc-foot{color:var(--ac-navy) !important;}
 html body .ac-foot button.dc-foot:hover{background:var(--tvc-lilac2) !important;}
-html body .ac-atlas-act{background:transparent !important;}
+html body .ac-compass-act{background:transparent !important;}
 html body .lab-hub .lab-open{margin:8px 0 10px !important;border-radius:999px !important;background:var(--ac-gold-g) !important;color:var(--ac-navy) !important;}
 html body .lab-hub .lab-status{background:var(--tvc-lilac) !important;}
 html body .lab-hub .lab-tool{background:var(--tvc-banner) !important;background-color:#182A7A !important;border-radius:20px !important;}
@@ -66,12 +66,12 @@ html body .footer-note.tvc-foot b{color:var(--ac-navy) !important;}
 html body .footer-note.tvc-foot .mono{color:#434D74 !important;}
 
 /* the dashboard: a compact banner; the cards fill the screen, and the page scrolls instead of clipping on short screens */
-html body .acad-dash .dash-top{padding:8px 22px !important;}
-html body .acad-dash .dash-hero h1{font-size:clamp(20px,3vh,28px) !important;}
-html body .acad-dash .dash-hero.has-tvc-logo > .tvc-hero-logo{height:52px !important;}
-html body .acad-grid{grid-template-rows:repeat(2,minmax(max-content,1fr)) !important;}
+html body .circ-dash .dash-top{padding:8px 22px !important;}
+html body .circ-dash .dash-hero h1{font-size:clamp(20px,3vh,28px) !important;}
+html body .circ-dash .dash-hero.has-tvc-logo > .tvc-hero-logo{height:52px !important;}
+html body .circ-grid{grid-template-rows:repeat(2,minmax(max-content,1fr)) !important;}
 html body .ac-act{padding:0 10px 6px !important;} html body .ac-act > button,html body .ac-act > a{padding:8px 6px !important;}
-html body:has(.acad-dash){height:auto !important;min-height:100vh;overflow:auto !important;}
+html body:has(.circ-dash){height:auto !important;min-height:100vh;overflow:auto !important;}
 
 /* the lesson screens: the deep-blue banner, soft glass panels, rounded corners */
 html body main.main-player .stage{background:var(--tvc-banner) !important;background-color:#182A7A !important;border:1.5px solid var(--ac-line) !important;border-radius:26px !important;box-shadow:0 18px 40px -26px rgba(15,27,77,.85) !important;}
@@ -102,21 +102,21 @@ html body .ac-foot .dc-foot span{color:#434D74 !important;}
 
 /* the dashboard: the banner across the top, the Day cards as the main column, a side rail with the Master Toolkit and the stats */
 @media (min-width:1000px){
-  html body .acad-dash{display:grid !important;grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"hero hero" "grid rail";gap:14px !important;align-items:start;}
-  html body .acad-dash > .dash-top{grid-area:hero;}
-  html body .acad-dash > .dash-util{grid-area:rail;display:flex !important;flex-direction:column;gap:12px;position:sticky;top:76px;}
-  html body .acad-dash > .acad-grid{grid-area:grid;grid-template-columns:repeat(3,minmax(0,1fr)) !important;grid-template-rows:none !important;grid-auto-rows:minmax(max-content,auto) !important;}
-  html body .acad-dash .util-cards{grid-auto-flow:row !important;}
-  html body .acad-dash .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr)) !important;padding:10px !important;}
-  html body .acad-dash .kpi-strip > :last-child:nth-child(odd){grid-column:1 / -1;}
-  html body .acad-grid .ac-atlas{grid-column:1 / -1 !important;}
-  html body .acad-grid .ac-atlas .ac-body{flex-direction:row !important;gap:14px;}
+  html body .circ-dash{display:grid !important;grid-template-columns:minmax(0,1fr) 320px;grid-template-areas:"hero hero" "grid rail";gap:14px !important;align-items:start;}
+  html body .circ-dash > .dash-top{grid-area:hero;}
+  html body .circ-dash > .dash-util{grid-area:rail;display:flex !important;flex-direction:column;gap:12px;position:sticky;top:76px;}
+  html body .circ-dash > .circ-grid{grid-area:grid;grid-template-columns:repeat(3,minmax(0,1fr)) !important;grid-template-rows:none !important;grid-auto-rows:minmax(max-content,auto) !important;}
+  html body .circ-dash .util-cards{grid-auto-flow:row !important;}
+  html body .circ-dash .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr)) !important;padding:10px !important;}
+  html body .circ-dash .kpi-strip > :last-child:nth-child(odd){grid-column:1 / -1;}
+  html body .circ-grid .ac-compass{grid-column:1 / -1 !important;}
+  html body .circ-grid .ac-compass .ac-body{flex-direction:row !important;gap:14px;}
 }
 /* each Day card reads as a step on a path: a numbered medallion on the left of its title */
-html body .acad-card .ac-head{text-align:left !important;}
-html body .acad-card .ac-head .mh-title{display:flex !important;align-items:center;gap:10px;}
-html body .acad-card .ac-day{flex:none;width:46px;height:46px;border-radius:50%;display:grid !important;place-items:center;background:var(--ac-navy);color:#FFD24D !important;font-size:10px !important;letter-spacing:.06em !important;line-height:1.05;text-align:center;box-shadow:0 0 0 3px #F5B915;}
-html body .acad-card .ac-head .mh-title{text-align:left;}
+html body .circ-card .ac-head{text-align:left !important;}
+html body .circ-card .ac-head .mh-title{display:flex !important;align-items:center;gap:10px;}
+html body .circ-card .ac-day{flex:none;width:46px;height:46px;border-radius:50%;display:grid !important;place-items:center;background:var(--ac-navy);color:#FFD24D !important;font-size:10px !important;letter-spacing:.06em !important;line-height:1.05;text-align:center;box-shadow:0 0 0 3px #F5B915;}
+html body .circ-card .ac-head .mh-title{text-align:left;}
 
 /* the lesson screens: the title on the left and allowed to wrap (never cut to "Day…"); Today's Focus first, the task list as a rail on the right */
 html body .stage .mod-banner{padding:12px 18px 0 !important;}
@@ -135,14 +135,14 @@ html body .mb-sub{text-align:left !important;padding-left:18px !important;}
   html body .stage .mod-banner .stage-title{font-size:22px !important;}
 }
 
-/* the Practice Lab: the work grouped by day, each day under its own heading */
+/* the Case Drills: the work grouped by day, each day under its own heading */
 html body .lab-hub .lab-dayhead{grid-column:1 / -1;display:flex;align-items:center;gap:12px;margin:8px 0 0;font:800 18px/1.2 var(--ac-head);color:var(--ac-navy);}
 html body .lab-hub .lab-dayhead span{flex:none;background:var(--ac-navy);color:#FFD24D;border-radius:999px;padding:4px 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;}
 html body .lab-hub .lab-dayhead::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,#B8A5FF,transparent);}
 html body .lab-hub .lab-card-h .mh-day{display:none !important;}
 @media (min-width:1000px){ html body .lab-hub .lab-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;} }
 
-/* the Case Profile: the sections as a rail on the left, the open section beside it */
+/* the Case Dossier: the sections as a rail on the left, the open section beside it */
 html body .cp-kicker{margin:0 0 4px;font:800 12px var(--ac-head);letter-spacing:.14em;text-transform:uppercase;color:#FFD24D;}
 @media (min-width:1000px){
   html body .cp{display:grid !important;grid-template-columns:250px minmax(0,1fr);grid-template-areas:"admin admin" "hero hero" "tabs card";gap:14px;align-items:start;}
@@ -167,9 +167,9 @@ html body .get-cert-go{flex:1;background:linear-gradient(180deg,#FFD24D,#F5B915)
 html body .get-cert-alt{background:#fff;color:#0F1B4D;}
 html body .get-cert-go:hover,html body .get-cert-alt:hover{filter:brightness(1.05);}
 @media (max-width:640px){
-  html body .acad-grid{grid-template-columns:minmax(0,1fr) !important;}
-  html body .acad-dash .dash-top > .dash-hero{padding:0 !important;}
-  html body .acad-dash .dash-hero.has-tvc-logo > .tvc-hero-logo{display:none !important;}
-  html body .acad-card .ac-act > button,html body .acad-card .ac-act > a{border-radius:999px !important;}
+  html body .circ-grid{grid-template-columns:minmax(0,1fr) !important;}
+  html body .circ-dash .dash-top > .dash-hero{padding:0 !important;}
+  html body .circ-dash .dash-hero.has-tvc-logo > .tvc-hero-logo{display:none !important;}
+  html body .circ-card .ac-act > button,html body .circ-card .ac-act > a{border-radius:999px !important;}
 }
-html body .acad-grid .ac-atlas,html body .acad-grid .ac-atlas.ac-wide{grid-column:1 / -1 !important;}
+html body .circ-grid .ac-compass,html body .circ-grid .ac-compass.ac-wide{grid-column:1 / -1 !important;}

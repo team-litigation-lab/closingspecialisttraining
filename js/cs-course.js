@@ -39,19 +39,19 @@
 window.LN_COURSE = {
   title: "Settlement and Liens Specialist Training",
   track: "Settlement and Liens Specialist Track",
-  headline: "Settlement & Liens Specialist Certification",
-  // The trainee's role, as it signs the Lien Desk's letters.
+  headline: "Settlement & Liens Specialist Mastery",
+  // The trainee's role, as it signs the Lien Workbench's letters.
   role: "Settlement and Liens Specialist",
-  // The Lien Desk's two rounds of case work count on these days: the release, initial Net Sheet and Reduction Requests
+  // The Lien Workbench's two rounds of case work count on these days: the release, initial Net Sheet and Reduction Requests
   // on Day 4 (Lien Negotiation), the updated bills, final Net Sheet and Closing Statement on Day 5 (Closing).
   deskDays: { day1: 1, day2: 4, day3: 5 },
   days: [
     {
       day: 1,
-      title: "Liens & Lien Verification Certification",
+      title: "Liens & Lien Verification Mastery",
       theme: "Liens, Lien Holders & the LV Request",
       icon: "🔎",
-      pickCaseWork: true,   // the Day card's 🧪 Practice Lab pick lists the case work too
+      pickCaseWork: true,   // the Day card's 🧪 Case Drills pick lists the case work too
       objectives: [
         "Explain what a lien is and why it is paid from the settlement before the client",
         "Name every possible lien holder and what each wants reimbursed",
@@ -111,8 +111,8 @@ window.LN_COURSE = {
             { h: "Report format, Notes tab", preLabel: "Notes tab template", pre: "Sent filename w/o va's name. Saved in Meds and Docs tab. Thank you. (va's first name)",
               p: "Highlight the filename, right-click and paste the internal link." },
             { h: "Report format, Tasks tab", preLabel: "Tasks tab template", pre: "mm/dd/yyyy Sent LV request to lien holder (medical provider). Saved in Meds and Docs tab. Thank you. (va's first name)" },
-            { h: "🧪 Your Practice Lab job", rows: [
-              ["The job", "Balance Verification (LV) Requests, on your assigned case in the 🗂 Lien Desk"],
+            { h: "🧪 Your Case Drills job", rows: [
+              ["The job", "Balance Verification (LV) Requests, on your assigned case in the 🗂 Lien Workbench"],
               ["How", "The attorney gives you the job, not the steps: use what this lesson taught you to decide what it needs"],
               ["Graded", "Automatically from your work, when you submit it. The review then shows what's done and what's still open"]
             ] }
@@ -120,16 +120,16 @@ window.LN_COURSE = {
         { id: "d1-practice", kind: "practice", sim: "lv", title: "Simulation: LV Request Drill", label: "Simulation",
           note: "Practice the LV request before your recorded demo: the file name, the subject line and the Notes and Tasks entries, checked as you go." },
         { id: "d1-lab", kind: "lab", stage: "day1", title: "Your Case: Verify Every Balance", label: "Case Activity",
-          note: "Your assigned case, in the Lien Desk: read every bill, ledger, PIP log and lien letter on file, email each provider and lienholder for a current balance or payoff, and get the updated bill wherever the file is out of date. No Net Sheet yet: that starts on Day 4." },
+          note: "Your assigned case, in the Lien Workbench: read every bill, ledger, PIP log and lien letter on file, email each provider and lienholder for a current balance or payoff, and get the updated bill wherever the file is out of date. No Net Sheet yet: that starts on Day 4." },
         { id: "d1-lv-demo", kind: "video", title: "Recorded Demo: Sending a Lien Balance Verification Request", label: "LV Recorded Demo",
           note: "Watch this while you wait for your turn to perform your own LV demo.",
           link: "https://drive.google.com/file/d/1Q55zhsC-Oi2A1kQSo-CoBr3C7DsFmFmv/view" },
-        { id: "d1-check", kind: "practice", sim: "cs1-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." },
+        { id: "d1-check", kind: "practice", sim: "cs1-check", title: "Mastery Scale", label: "Mastery Scale", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." },
       ]
     },
     {
       day: 2,
-      title: "Health Subrogation Certification",
+      title: "Health Subrogation Mastery",
       theme: "The HI Subro Workflow, PIP & UM/UIM",
       icon: "💊",
       objectives: [
@@ -181,12 +181,12 @@ window.LN_COURSE = {
           ] },
         { id: "d2-practice", kind: "practice", sim: "plans", title: "Simulation: Health Insurance Lien", label: "Simulation",
           note: "On your case: contact the health insurance's Member Services, identify the subrogation company, initiate subrogation with the Letter of Subrogation and the signed HIPAA, and get the plan's lien confirmed in writing." },
-        { id: "d2-check", kind: "practice", sim: "cs2-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." },
+        { id: "d2-check", kind: "practice", sim: "cs2-check", title: "Mastery Scale", label: "Mastery Scale", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." },
       ]
     },
     {
       day: 3,
-      title: "ERISA & Government Plans Certification",
+      title: "ERISA & Government Plans Mastery",
       theme: "ERISA, Medicare, Medicaid, VA & TRICARE Liens",
       icon: "🏛️",
       objectives: [
@@ -200,7 +200,7 @@ window.LN_COURSE = {
         { h: "Medicare: the Conditional Payment Letter, the Demand and the Fixed Percentage Option" },
         { h: "Medicaid: the State's Lien, State Rules and Medicaid vs. Medicare" },
         { h: "Veterans Affairs (VA): the Assertion of Claim to Closure" },
-        { h: "Virtual Circle portals: MediTrak™ (Medicare), PlanScope™ and SubroLink™ (the ERISA plan), StateClaim™ (Medicaid)" },
+        { h: "Virtual Circle portals: MediClear™ (Medicare), PlanLens™ and SubroPath™ (the ERISA plan), StateBridge™ (Medicaid)" },
         { h: "Health Plan Guide: Whose Law Governs the Reduction" }
       ],
       takeaways: [
@@ -211,17 +211,17 @@ window.LN_COURSE = {
         "Request the plan documents when the letter doesn't say"
       ],
       trainerNotes: {
-        "agenda": ["AM: ERISA & Government Plan Liens (the slides and the recorded session). PM: the Virtual Circle portals (PlanScope™ and SubroLink™ for the ERISA plan, MediTrak™ for Medicare, StateClaim™ for Medicaid), the Medicaid and Health Plan Guides, the VA & TRICARE simulation and the Knowledge Check."]
+        "agenda": ["AM: ERISA & Government Plan Liens (the slides and the recorded session). PM: the Virtual Circle portals (PlanLens™ and SubroPath™ for the ERISA plan, MediClear™ for Medicare, StateBridge™ for Medicaid), the Medicaid and Health Plan Guides, the VA & TRICARE simulation and the Mastery Scale."]
       },
       modules: [
         { id: "d2-deck", kind: "slides", deck: "erisa-key", slides: 23, pick: ["hs-essentials#7", "hs-essentials#10", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], title: "ERISA Plans",
           note: "ERISA plans: why they differ, self-funded vs. fully insured, spotting one, the workflow and negotiation." },
-        { id: "d3-erisa-portal", kind: "practice", sim: "portal-erisa", title: "PlanScope™ & SubroLink™: the ERISA Plan Lien", label: "Portal Activity",
-          note: "Classify John's plan on PlanScope™ (the Form 5500 filing search), then work the lien on SubroLink™ (the plan administrator's recovery portal): documents, plan documents, disputes, the reduction request and the close-out." },
+        { id: "d3-erisa-portal", kind: "practice", sim: "portal-erisa", title: "PlanLens™ & SubroPath™: the ERISA Plan Lien", label: "Portal Activity",
+          note: "Classify John's plan on PlanLens™ (the Form 5500 filing search), then work the lien on SubroPath™ (the plan administrator's recovery portal): documents, plan documents, disputes, the reduction request and the close-out." },
         { id: "d3-medicare", kind: "slides", deck: "erisa-key", slides: 12, pick: [22, "hs-essentials#8", "hs-essentials#9", "liens-key#14", "hs-essentials#34", "hs-essentials#35", "hs-essentials#36", "hs-essentials#37", "hs-essentials#38", "hs-essentials#39", 23, 24], title: "Medicare",
           note: "Medicare from intake to the final demand: the Conditional Payment Letter, why it must be paid, and the Fixed Percentage Option." },
-        { id: "d3-medicare-portal", kind: "practice", sim: "portal-medicare", title: "MediTrak™: the Medicare Lien", label: "Portal Activity",
-          note: "On MediTrak™, the Medicare recovery portal: report the case, upload the Proof of Representation, dispute unrelated claims, submit the settlement, check the Final Demand and pay it within 60 days." },
+        { id: "d3-medicare-portal", kind: "practice", sim: "portal-medicare", title: "MediClear™: the Medicare Lien", label: "Portal Activity",
+          note: "On MediClear™, the Medicare recovery portal: report the case, upload the Proof of Representation, dispute unrelated claims, submit the settlement, check the Final Demand and pay it within 60 days." },
         { id: "d3-medicaid", kind: "slides", deck: "erisa-key", slides: 18, pick: ["liens-key#15", "liens-key#16", 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, "hs-essentials#40", "hs-essentials#41", "hs-essentials#42", "hs-essentials#43", "hs-essentials#44", "hs-essentials#45"], title: "Medicaid",
           note: "Medicaid's statutory right to be repaid: identifying it, notifying the state, its lien amount and each state's rules." },
         { id: "d3-medicaid-guide", kind: "guide", title: "Medicaid Lien Guide", label: "Medicaid Lien Guide",
@@ -254,8 +254,8 @@ window.LN_COURSE = {
               ["Deadline", "Medicaid: the state's rules. Medicare: 60 days from the Final Demand"]
             ] }
           ] },
-        { id: "d3-medicaid-portal", kind: "practice", sim: "portal-medicaid", title: "StateClaim™: the Medicaid Lien", label: "Portal Activity",
-          note: "On StateClaim™, the state Medicaid recovery portal: find the case, dispute unrelated claims, report the settlement and work the state's recovery formula." },
+        { id: "d3-medicaid-portal", kind: "practice", sim: "portal-medicaid", title: "StateBridge™: the Medicaid Lien", label: "Portal Activity",
+          note: "On StateBridge™, the state Medicaid recovery portal: find the case, dispute unrelated claims, report the settlement and work the state's recovery formula." },
         { id: "d3-va", kind: "slides", deck: "erisa-key", slides: 11, pick: ["liens-key#17", 35, 36, 37, 38, 39, 40, 41, 42, 43, 44], title: "Veterans Affairs (VA)",
           note: "A VA assertion of claim: identifying VA care, itemized charges, limited negotiation and closing the lien." },
         { id: "d2-video", kind: "video", title: "Health Subrogation: ERISA & Government Plan Liens",
@@ -274,15 +274,15 @@ window.LN_COURSE = {
             ] }
           ] },
         { id: "d3-gov-lab", kind: "practice", sim: "gov-plans", title: "Simulation: VA & TRICARE Letters", label: "Simulation", note: "Act on the VA and TRICARE letters that land on the file." },
-        { id: "d3-erisa-check", kind: "practice", sim: "cs3e-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lesson, scored out of 100, with feedback on every answer." },
+        { id: "d3-erisa-check", kind: "practice", sim: "cs3e-check", title: "Mastery Scale", label: "Mastery Scale", note: "Questions on today's lesson, scored out of 100, with feedback on every answer." },
       ]
     },
     {
       day: 4,
-      title: "Settlement Negotiation & Reductions Certification",
+      title: "Settlement Negotiation & Reductions Mastery",
       theme: "Releases, Process Questions, Reduction Requests & the Initial Net Sheet",
       icon: "⚖️",
-      pickCaseWork: true,   // the Day card's 🧪 Practice Lab pick lists the case work too
+      pickCaseWork: true,   // the Day card's 🧪 Case Drills pick lists the case work too
       objectives: [
         "Explain the post-settlement process, and how you work with attorneys, clients and providers",
         "Explain a settlement release, what the client waives, and why the terms are reviewed with the client",
@@ -298,7 +298,7 @@ window.LN_COURSE = {
         { h: "Digital Handouts: Required Documents, Settlement Resistance, Settlement Release, Net Sheet, Closing Statement" },
         { h: "Answering Process Questions (individual activity)" },
         { h: "Reductions: Subrogation vs. Reduction, the Eight Steps and Medical Bill Reductions" },
-        { h: "Master Toolkit: the Lien Desk, Case File, PIP Log, Net Sheet, Email and Drafts" },
+        { h: "Master Toolkit: the Lien Workbench, Case File, PIP Log, Net Sheet, Email and Drafts" },
         { h: "Your Case: the Release, the Initial Net Sheet and the Reduction Request" },
         { h: "The Initial Net Sheet" },
         { h: "Reduction & Disbursement Training" }
@@ -328,14 +328,14 @@ window.LN_COURSE = {
         { id: "d3-tools", kind: "tools", group: "PM · Lien Negotiation & Reductions", title: "Master Toolkit", label: "Master Toolkit",
           note: "Everything you use to work a settled case, before you start yours.",
           items: [
-            { icon: "🗂", name: "Lien Desk", what: "Your assigned case, start to finish: Tasks, Case File, Email, Net Sheet and Drafts in one place.", how: "Top bar → 🗂 Lien Desk, or the Case Activity step.", go: "desk" },
+            { icon: "🗂", name: "Lien Workbench", what: "Your assigned case, start to finish: Tasks, Case File, Email, Net Sheet and Drafts in one place.", how: "Top bar → 🗂 Lien Workbench, or the Case Activity step.", go: "desk" },
             { icon: "📁", name: "Case File", what: "The release(s), the settlement letter, itemized bills and ledgers, the PIP log, lien notices and payoff letters, the cost ledger and the retainer.", how: "Check every date: a bill or payoff can be out of date." },
             { icon: "📊", name: "PIP Log", what: "What the PIP carrier paid each provider, and when. The provider's own ledger can lag behind it.", how: "Square every bill with it: charges – PIP – other payments – adjustments = balance owed." },
             { icon: "🧮", name: "Net Sheet", what: "NET SETTLEMENT CALCULATIONS: settlement, fees, expenses, medical bills, non-medical liens, total net settlement.", how: "✓ Check initial sheet (Day 4) and ✓ Check final sheet (Day 5) tell you what ties out." },
             { icon: "✉️", name: "Email", what: "Your inbox for the case: the trainer, each provider's billing office, the lienholders and the client.", how: "Subject: Type of Request | LAST NAME, FIRST NAME. Include the client's full name and DOL." },
             { icon: "✍️", name: "Drafts", what: "The BILL REDUCTION REQUEST letter and the SETTLEMENT CLOSING STATEMENT, with a live preview.", how: "MED - Provider's name - Reduction Request (your first name) · Client's Name – Closing Statement (your name)." },
             { icon: "🔎", name: "NPI Lookup", what: "Find a provider that isn't easily identifiable.", how: "npino.com, or npidb.org.", link: "https://npino.com/" },
-            { icon: "🏅", name: "Automated Grader", what: "Scores each round of case work out of 100, with what earned and missed points.", how: "Lien Desk → 📋 Tasks shows your score; it updates as you work." }
+            { icon: "🏅", name: "Automated Grader", what: "Scores each round of case work out of 100, with what earned and missed points.", how: "Lien Workbench → 📋 Tasks shows your score; it updates as you work." }
           ] },
         { id: "d2-plans-lab", kind: "practice", group: "PM · Lien Negotiation & Reductions", sim: "hs5-sim", title: "Simulation: Draft and Send the Reduction Requests", label: "Simulation", note: "Draft a Reduction Request for every bill you can reduce on your case, and send each one to billing." },
         { id: "d3-practice", kind: "practice", group: "PM · Lien Negotiation & Reductions", sim: "negotiation", title: "Simulation: Reduction Call with a Provider", label: "Simulation",
@@ -367,15 +367,15 @@ window.LN_COURSE = {
             { q: "Judge whether the net sheet should be presented before or after lien negotiations are finalized and why.", keys: [["before", "after"], ["final", "finaliz", "agreed", "approved"], ["reduc", "negotiat"], ["accurate", "exact", "change", "estimate"], ["client"]] },
             { q: "Assess whether it's appropriate for the legal team to pressure clients to accept settlements. Where is the ethical boundary?", keys: [["pressure", "coerc", "force"], ["ethic", "professional", "rule"], ["client"], ["decision", "decide", "choice", "informed", "right"], ["attorney", "advice", "advise", "recommend"]] }
           ] },
-        { id: "d3-check", kind: "practice", sim: "cs3-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." }
+        { id: "d3-check", kind: "practice", sim: "cs3-check", title: "Mastery Scale", label: "Mastery Scale", note: "Questions on today's lessons, scored out of 100, with feedback on every answer." }
       ]
     },
     {
       day: 5,
-      title: "Closing & Disbursement Certification",
+      title: "Closing & Disbursement Mastery",
       theme: "Final Net Sheet, Closing Statement & Disbursement",
       icon: "🧾",
-      pickCaseWork: true,   // the Day card's 🧪 Practice Lab pick lists the case work too
+      pickCaseWork: true,   // the Day card's 🧪 Case Drills pick lists the case work too
       objectives: [
         "Request updated bills and payoffs where the file is out of date, and get every final payoff in writing",
         "Send the Reduction Requests and finalize the Net Sheet with the agreed amounts",
@@ -455,7 +455,7 @@ window.LN_COURSE = {
             { title: "Lien Negotiator Recording", label: "Training Video", link: "https://drive.google.com/file/d/1stDohvUe3okRlq7HB8qU5uTfgD6e3I6h/view" },
             { title: "Kenneth, September 27", label: "Shadowing Video", link: "https://drive.google.com/file/d/1q0J7C0Fz1G7OsPooJLK_1bRg8VaHl-6p/view" }
           ] },
-        { id: "d5-check", kind: "practice", sim: "cs5-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's demo and the closing work, scored out of 100, with feedback on every answer." },
+        { id: "d5-check", kind: "practice", sim: "cs5-check", title: "Mastery Scale", label: "Mastery Scale", note: "Questions on today's demo and the closing work, scored out of 100, with feedback on every answer." },
         { id: "d5-reference", kind: "videos", title: "Materials for Additional Reference", label: "Reference Videos", group: "Materials for Additional Reference",
           note: "Shadowing videos for additional reference.",
           items: [

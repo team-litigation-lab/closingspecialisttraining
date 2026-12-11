@@ -1,7 +1,7 @@
 /* ============================================================
-   🧭 Virtual Circle Academy UI architecture for the Settlement and Liens Specialist Track (loaded last, after every other sheet):
+   🧭 Virtual Circle UI architecture for the Settlement and Liens Specialist Track (loaded last, after every other sheet):
    the Variant B top bar, the 4-tier Dashboard (View 1), the module banner and footer bar of the agenda and the slides
-   (Views 2 and 3) and the 25/75 Practice Lab (View 4). Visual only: every button keeps its action.
+   (Views 2 and 3) and the 25/75 Case Drills (View 4). Visual only: every button keeps its action.
    Tokens: navy #0F172A / #1E293B · amber #F59E0B / #D97706 · cards #FFF, 1px #CBD5E1, 12px corners · green #10B981 ·
    coral #EF4444 · titles League Spartan 800 · case figures and steps JetBrains Mono.
    ============================================================ */
@@ -40,22 +40,22 @@ html body .topbar .who{color:#E2E8F0 !important;background:transparent !importan
 html.tvc-trainee-view .trainer-notes{display:none !important;}
 
 /* ---------- 🧭 View 1: the Dashboard, in four tiers, on one laptop screen ---------- */
-body:has(.acad-dash){height:100vh;overflow:hidden;display:flex;flex-direction:column;}
-body:has(.acad-dash) #app{flex:1;min-height:0;display:flex;flex-direction:column;}
-main.main-dash:has(.acad-dash){flex:1;min-height:0;max-width:none !important;padding:10px 18px 8px !important;display:flex;}
-.acad-dash{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;width:100%;}
-.acad-dash ~ *,body:has(.acad-dash) .footer-note{padding:6px 18px !important;font-size:12px !important;}
-.acad-dash .dash-top{margin:0 !important;}
-.acad-dash .dash-hero{background:var(--ac-navy) !important;border-radius:14px !important;padding:10px 22px !important;min-height:0 !important;gap:18px !important;align-items:center;}
-.acad-dash .dash-hero h1{font:800 clamp(24px,3.4vh,34px)/1.1 var(--ac-head) !important;color:#fff !important;margin:0 !important;}
-.acad-dash .dash-hero .eyebrow{display:none;}
-.acad-dash .dash-sub{margin:4px 0 0;color:#E2E8F0;font:600 clamp(14px,1.9vh,17px)/1.35 var(--ac-head);}
-.acad-dash .dash-hero-ribbon{transform:scale(.8);transform-origin:left center;}
-.acad-dash .dash-hero-row{margin-top:6px !important;}
+body:has(.circ-dash){height:100vh;overflow:hidden;display:flex;flex-direction:column;}
+body:has(.circ-dash) #app{flex:1;min-height:0;display:flex;flex-direction:column;}
+main.main-dash:has(.circ-dash){flex:1;min-height:0;max-width:none !important;padding:10px 18px 8px !important;display:flex;}
+.circ-dash{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;width:100%;}
+.circ-dash ~ *,body:has(.circ-dash) .footer-note{padding:6px 18px !important;font-size:12px !important;}
+.circ-dash .dash-top{margin:0 !important;}
+.circ-dash .dash-hero{background:var(--ac-navy) !important;border-radius:14px !important;padding:10px 22px !important;min-height:0 !important;gap:18px !important;align-items:center;}
+.circ-dash .dash-hero h1{font:800 clamp(24px,3.4vh,34px)/1.1 var(--ac-head) !important;color:#fff !important;margin:0 !important;}
+.circ-dash .dash-hero .eyebrow{display:none;}
+.circ-dash .dash-sub{margin:4px 0 0;color:#E2E8F0;font:600 clamp(14px,1.9vh,17px)/1.35 var(--ac-head);}
+.circ-dash .dash-hero-ribbon{transform:scale(.8);transform-origin:left center;}
+.circ-dash .dash-hero-row{margin-top:6px !important;}
 /* tier 2: the utility cards (left half) and the five KPI tiles (right half) */
 .dash-util{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .util-cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;}
-.acad-grid .ac-atlas.ac-wide{grid-column:span 2;}
+.circ-grid .ac-compass.ac-wide{grid-column:span 2;}
 .util-card{background:var(--ac-navy2);border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;border-top:3px solid var(--ac-amber);}
 .util-pill{display:block;border:1.5px solid rgba(245,158,11,.75);border-radius:999px;color:#fff;font:800 clamp(13px,1.85vh,16px)/1.2 var(--ac-head);text-align:center;padding:7px 12px;}
 .util-go{display:block;text-align:center;border:0;border-radius:999px;background:var(--ac-gold-g);color:var(--ac-navy) !important;font:800 15px var(--ac-head);padding:8px 12px;cursor:pointer;text-decoration:none;box-shadow:0 6px 14px -6px rgba(217,119,6,.8);transition:transform .15s;}
@@ -70,11 +70,11 @@ button.kpi{cursor:pointer;} button.kpi:hover{border-color:var(--ac-amber);}
 .kpi-bar{display:block;width:80%;height:5px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:3px;}
 .kpi-bar i{display:block;height:100%;background:var(--ac-amber);}
 /* tier 3: 4 columns × 2 rows of cards */
-.acad-grid{flex:1;min-height:0;display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px !important;margin:0 !important;}
-.acad-card{background:#fff !important;border:1px solid var(--ac-line) !important;border-top:4px solid var(--ac-amber) !important;border-radius:12px !important;box-shadow:0 8px 20px -14px rgba(15,23,42,.5) !important;
+.circ-grid{flex:1;min-height:0;display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px !important;margin:0 !important;}
+.circ-card{background:#fff !important;border:1px solid var(--ac-line) !important;border-top:4px solid var(--ac-amber) !important;border-radius:12px !important;box-shadow:0 8px 20px -14px rgba(15,23,42,.5) !important;
   display:flex !important;flex-direction:column;overflow:hidden;min-height:0;padding:0 !important;animation:acIn .35s ease-out both;}
-.acad-card:nth-child(2){animation-delay:.03s} .acad-card:nth-child(3){animation-delay:.06s} .acad-card:nth-child(4){animation-delay:.09s}
-.acad-card:nth-child(5){animation-delay:.12s} .acad-card:nth-child(6){animation-delay:.15s} .acad-card:nth-child(7){animation-delay:.18s} .acad-card:nth-child(8){animation-delay:.21s}
+.circ-card:nth-child(2){animation-delay:.03s} .circ-card:nth-child(3){animation-delay:.06s} .circ-card:nth-child(4){animation-delay:.09s}
+.circ-card:nth-child(5){animation-delay:.12s} .circ-card:nth-child(6){animation-delay:.15s} .circ-card:nth-child(7){animation-delay:.18s} .circ-card:nth-child(8){animation-delay:.21s}
 @keyframes acIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
 .ac-head{position:relative;margin:8px 8px 0;border:1px solid var(--ac-line);border-radius:9px;padding:6px 10px;text-align:center;background:#F8FAFC;}
 .ac-head .mh-title{font:800 clamp(15px,2.15vh,19px)/1.15 var(--ac-head) !important;color:var(--ac-navy) !important;}
@@ -97,14 +97,14 @@ button.kpi{cursor:pointer;} button.kpi:hover{border-color:var(--ac-amber);}
 .ac-foot button.dc-foot:hover{background:#FEF3C7;}
 .ac-foot .dc-foot span{color:#64748B;}
 .mc-done .ac-act{background:#065F46;}
-.ac-atlas .ac-body{justify-content:center;}
-.atlas-pills{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;}
-.atlas-pill{font:800 12px var(--ac-head);letter-spacing:.04em;border-radius:999px;padding:4px 9px;color:#fff;}
+.ac-compass .ac-body{justify-content:center;}
+.compass-pills{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;}
+.compass-pill{font:800 12px var(--ac-head);letter-spacing:.04em;border-radius:999px;padding:4px 9px;color:#fff;}
 .ap-0{background:#5B3FC4}.ap-1{background:#0F766E}.ap-2{background:#1D4ED8}.ap-3{background:#7C3AED}.ap-4{background:#BE185D}.ap-5{background:#15803D}.ap-6{background:#334155}
-.ac-atlas-act{justify-content:center;padding:6px;background:#fff;}
-.ac-atlas-act .atlas-open{flex:none !important;background:var(--ac-navy) !important;border-radius:999px;padding:8px 26px !important;letter-spacing:.06em;}
-.ac-atlas-act .atlas-open:hover{background:var(--ac-amber) !important;color:var(--ac-navy) !important;}
-@media (max-width:900px){ body:has(.acad-dash){height:auto;overflow:auto;} .dash-util,.util-cards{grid-template-columns:1fr;} .util-cards{grid-auto-flow:row;} .acad-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-template-rows:none;} .kpi-strip{grid-template-columns:repeat(3,1fr);} }
+.ac-compass-act{justify-content:center;padding:6px;background:#fff;}
+.ac-compass-act .compass-open{flex:none !important;background:var(--ac-navy) !important;border-radius:999px;padding:8px 26px !important;letter-spacing:.06em;}
+.ac-compass-act .compass-open:hover{background:var(--ac-amber) !important;color:var(--ac-navy) !important;}
+@media (max-width:900px){ body:has(.circ-dash){height:auto;overflow:auto;} .dash-util,.util-cards{grid-template-columns:1fr;} .util-cards{grid-auto-flow:row;} .circ-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-template-rows:none;} .kpi-strip{grid-template-columns:repeat(3,1fr);} }
 
 /* ---------- 🧭 Views 2 and 3: the module banner over the stage, the footer bar under it ---------- */
 .stage .mod-banner{background:var(--ac-navy);border-radius:12px;margin:-4px -4px 8px;padding:8px 14px 0;overflow:hidden;flex:none;}
@@ -135,7 +135,7 @@ html body .stage-agenda .ag-many .ag-t,html body .stage-agenda .ag-many .ag-t.ag
 html body .stage-agenda .ag-many .ag-n{font-size:clamp(18px,2.6vh,26px) !important;}
 html body .stage-agenda .ag-many .ag-tag{font-size:11px;padding:3px 9px;}
 .stage-agenda .ag-keys li{break-inside:avoid;}
-/* the footer bar: ← Previous · 🗺 Slide Map · the progress dots on the left; NEXT UP and Next → on the right */
+/* the footer bar: ← Previous · 🗺 Lesson Map · the progress dots on the left; NEXT UP and Next → on the right */
 .player-bar{display:flex !important;align-items:center;justify-content:space-between;gap:10px;background:#fff !important;border:1px solid var(--ac-line) !important;border-radius:12px !important;padding:7px 10px !important;}
 .pb-left,.pb-right{display:flex;align-items:center;gap:8px;min-width:0;}
 .pb-right{flex:0 1 auto;justify-content:flex-end;}
@@ -154,7 +154,7 @@ html body .stage-agenda .ag-many .ag-tag{font-size:11px;padding:3px 9px;}
 @media (max-width:1280px){ .pb-next-up{max-width:220px;} .player-bar .step-count{display:none;} }
 @media (max-width:900px){ .pb-next-up,.pb-dots{display:none;} .player-bar{flex-wrap:wrap;} }
 
-/* ---------- 🧭 View 4: the Practice Lab, DAY n'S ACTIVITIES (25%) beside the activity (75%) ---------- */
+/* ---------- 🧭 View 4: the Case Drills, DAY n'S ACTIVITIES (25%) beside the activity (75%) ---------- */
 main.main-lab{max-width:none !important;padding:10px 18px 14px !important;}
 .lab-top{display:flex;align-items:center;gap:12px;margin:0 0 10px !important;}
 .lab-top .back-link{border:1.5px solid var(--ac-navy) !important;border-radius:999px !important;padding:6px 14px !important;background:#fff !important;color:var(--ac-navy) !important;font:800 14px var(--ac-head) !important;white-space:nowrap;cursor:pointer;}
@@ -238,7 +238,7 @@ main.main-lab{max-width:none !important;padding:10px 18px 14px !important;}
 .ol-day li button:hover{background:#FEF3C7;}
 .ol-day li button span{color:var(--ac-green);font-weight:800;}
 
-/* ---------- 🧭 one laptop screen: the Practice Lab activity and the Practice hub (the page holds still, the panels scroll) ---------- */
+/* ---------- 🧭 one laptop screen: the Case Drills activity and the Practice hub (the page holds still, the panels scroll) ---------- */
 body:has(.lab-split),body:has(.lab-hub){height:100vh;overflow:hidden;display:flex;flex-direction:column;}
 body:has(.lab-split) #app,body:has(.lab-hub) #app{flex:1;min-height:0;display:flex;flex-direction:column;}
 main.main-lab:has(.lab-split){flex:1;min-height:0;display:flex;flex-direction:column;}
@@ -274,13 +274,13 @@ main.main-practice:has(.lab-hub):not(.main-cp){flex:1;min-height:0;max-width:non
 /* the dashboard's action bars: flat, full width */
 .ac-act > button,.ac-act > a{border-radius:0 !important;box-shadow:none !important;border-top:0 !important;border-right:0 !important;border-bottom:0 !important;}
 .ac-act > button:first-child{border-left:0 !important;}
-.ac-atlas-act > a{border-radius:999px !important;}
+.ac-compass-act > a{border-radius:999px !important;}
 .lab-split .lab-job .jb.jb-v4,.jb.jb-v4 > *{width:auto;max-width:none !important;}
 .jb.jb-v4{width:100% !important;align-items:stretch;}
 .lab-hub .lab-meta{display:none !important;}
 .lab-hub .lab-desc{-webkit-line-clamp:2;}
 
-/* ---------- 🧭 View 5: the Scorecard and the Batch Sheet, in the Academy's tokens ---------- */
+/* ---------- 🧭 View 5: the Scorecard and the Cohort Tracker, in the Circle's tokens ---------- */
 html body .lsc-hero{background:var(--ac-navy) !important;border-bottom:3px solid var(--ac-amber);border-radius:12px !important;}
 html body .lsc-hero .lsc-k{color:#FCD34D !important;font-family:var(--ac-head) !important;}
 html body .lsc-hero h2{font-family:var(--ac-head) !important;font-weight:800 !important;}
@@ -301,8 +301,8 @@ html body .topbar .nav .nav-dd-m button,html body .topbar .nav .nav-dd-m a{backg
   padding:9px 12px !important;font:700 15px/1.2 var(--ac-head) !important;box-shadow:none !important;width:100%;justify-content:flex-start;}
 html body .topbar .nav .nav-dd-m button:hover,html body .topbar .nav .nav-dd-m a:hover{background:#FEF3C7 !important;}
 .ac-day .ac-dot{font-size:0;}
-.acad-card::before,.acad-card::after{display:none !important;content:none !important;}
-/* 🧪 a Day card's Practice Lab pick: one row per activity, each opening it */
+.circ-card::before,.circ-card::after{display:none !important;content:none !important;}
+/* 🧪 a Day card's Case Drills pick: one row per activity, each opening it */
 .lab-picks{gap:10px;min-width:min(520px,80vw);}
 .lab-picks .la-item{align-items:center;padding:14px 16px;}
 .lab-picks .la-t b{font-size:17px;}

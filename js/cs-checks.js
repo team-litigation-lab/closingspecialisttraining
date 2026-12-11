@@ -1,6 +1,6 @@
 Object.assign(window.CS_PRACTICE, {
   "cs1-check": {
-    title: "Day 1 Knowledge Check",
+    title: "Day 1 Mastery Scale",
     intro: "Check what you learned today about liens, the people who hold them, and how to verify a lien balance.",
     scenarios: [
       {
@@ -148,7 +148,7 @@ Object.assign(window.CS_PRACTICE, {
   },
 
   "cs2-check": {
-    title: "Day 2 Knowledge Check",
+    title: "Day 2 Mastery Scale",
     intro: "Check what you learned today about health insurance subrogation, the HI subro workflow and PIP.",
     scenarios: [
       {
@@ -207,7 +207,7 @@ Object.assign(window.CS_PRACTICE, {
   },
 
   "cs3-check": {
-    title: "Day 4 Knowledge Check",
+    title: "Day 4 Mastery Scale",
     intro: "Check what you learned today about settlement negotiation, the release, squaring bills and requesting reductions.",
     scenarios: [
       {
@@ -360,7 +360,7 @@ Object.assign(window.CS_PRACTICE, {
   },
 
   "cs3e-check": {
-    title: "Day 3 Knowledge Check",
+    title: "Day 3 Mastery Scale",
     intro: "Check what you learned today about ERISA plans, Medicare, Medicaid and VA liens.",
     scenarios: [
       {
@@ -475,7 +475,7 @@ Object.assign(window.CS_PRACTICE, {
   },
 
   "cs5-check": {
-    title: "Day 5 Knowledge Check",
+    title: "Day 5 Mastery Scale",
     intro: "Check what you learned today: closing and disbursement, and the live demo (the Reduction Request, the Final Net Sheet, the Closing Statement and their naming conventions).",
     scenarios: [
       {

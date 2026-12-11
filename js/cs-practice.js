@@ -505,7 +505,7 @@ window.CS_PRACTICE = {
   /* 🎯 The simulation workspace: the trainee works the file at their desk, as the Settlement and Liens Specialist.
      Left, 📂 the case file (the scenario's documents, as they arrived); right, the work in front of them: the call, the
      email or the document (who + line), the decision, the figure to work out (the math can be typed: 4200+850+6150),
-     the entry to write, or the steps to order. ✍️ A Knowledge Check is one question at a time, centered.
+     the entry to write, or the steps to order. ✍️ A Mastery Scale is one question at a time, centered.
      One screen: on a laptop or larger the step never scrolls; its type steps down (--px-k) until it fits. */
   const E = (t) => window.esc(t);
   const tidy = (t) => String(t == null ? "" : t).replace(/[‐-―−]/g, "-").replace(/\s+/g, " ").trim();
@@ -522,8 +522,8 @@ window.CS_PRACTICE = {
   function shuffled(r, n){ if(!r.perm || r.perm.length !== n){ const p = [...Array(n).keys()]; for(let i = n - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } if(p.every((x, i) => x === i) && n > 1) [p[0], p[1]] = [p[1], p[0]]; r.perm = p; } return r.perm; }
   function scoreOf(r){ const e = r.got.reduce((a, g) => a + (g ? g[0] : 0), 0), w = r.got.reduce((a, g) => a + (g ? g[1] : 0), 0); return w ? Math.round(100 * e / w) : 0; }
 
-  // ✍️ a Knowledge Check (questions on the lessons) vs 🎯 a simulation (the real work, on a real file)
-  const isCheck = (sim) => /knowledge check/i.test(sim.title || "");
+  // ✍️ a Mastery Scale (questions on the lessons) vs 🎯 a simulation (the real work, on a real file)
+  const isCheck = (sim) => /mastery scale/i.test(sim.title || "");
   const icon = (sim) => isCheck(sim) ? "✍️" : "🎯";
   const role = () => ((window.COURSE || window.LN_COURSE || {}).role) || "Specialist";
 
@@ -608,7 +608,7 @@ window.CS_PRACTICE = {
     return `<span class="px-dots" aria-hidden="true">${sim.scenarios.map((s, si) => `<span class="${si < steps(sim)[r.at].si ? "done" : si === steps(sim)[r.at].si ? "on" : ""}"></span>`).join("")}</span>`;
   }
 
-  // ✍️ The standard Virtual Circle Knowledge Check sheet: a navy header card, then a white worksheet card, centered.
+  // ✍️ The standard Virtual Circle Mastery Scale sheet: a navy header card, then a white worksheet card, centered.
   const course = () => (typeof COURSE !== "undefined" ? COURSE : window.COURSE) || {};
   const kcName = (m) => { const d = (course().days || []).find((x) => x.day === m.day || x.modules.some((y) => y.id === m.id)); return d ? `Day ${d.day} · ${d.title}` : m.title; };
   function kcSheet(m, inner){
@@ -626,12 +626,12 @@ window.CS_PRACTICE = {
     if(r.at === 0 && !r.started && kc) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">0 of ${all.length} answered</span><span class="px-pill">Not started</span></span></div>
       <div class="px-kc-intro"><p>${E(sim.intro)}</p>
       <p class="px-meta">${all.filter((x) => !x.st.proc).length} questions + ${all.filter((x) => x.st.proc).length} process questions · graded automatically, out of 100${prev ? ` · your best so far: <b>${prev.best}</b>` : ""}</p>
-      <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">Start the Knowledge Check →</button></div>`);
+      <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">Start the Mastery Scale →</button></div>`);
     if(r.at === 0 && !r.started) return `<div class="px-card px-intro"><h3>${icon(sim)} ${E(sim.title)}</h3>
       ${kc ? "" : sitesOf(sim).length ? `<p class="px-desk">🌐 You're the <b>${E(role())}</b> on the file, working on ${sitesOf(sim).map((x) => `<b>${E(x.name)}</b>`).join(" and ")}: Virtual Circle's training replicas of the real portals, with the case file beside you. Each document you request is issued into your case file as you go. Nothing you enter leaves this page.</p>` : `<p class="px-desk">🗂 You're the <b>${E(role())}</b> on the file. Each scenario lands on your desk as it would at work: read the case file, take the call or the email, run the numbers, write the entries, and decide within your authority.</p>`}
       <p>${E(sim.intro)}</p>
       <p class="px-meta">${kc ? `${all.filter((x) => !x.st.proc).length} questions + ${all.filter((x) => x.st.proc).length} process questions` : `${sim.scenarios.length} scenario${sim.scenarios.length === 1 ? "" : "s"} · ${all.length} step${all.length === 1 ? "" : "s"}`} · scored out of 100${prev ? ` · your best so far: <b>${prev.best}</b>` : ""}</p>
-      <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">${kc ? "Start the Knowledge Check" : "Start the simulation"} →</button></div>`;
+      <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">${kc ? "Start the Mastery Scale" : "Start the simulation"} →</button></div>`;
     const cur = all[r.at], sc = sim.scenarios[cur.si], st = cur.st;
     const app = kc ? null : appOf(st), site = kc ? null : sc.site || sim.site;
     const task = site ? siteHtml(m, r, site, st) : kc ? `<div class="px-card px-step">${st.who ? channelHtml(st) : ""}
@@ -912,7 +912,7 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
 `;
   if(typeof document !== "undefined" && document.getElementById && document.createElement && !document.getElementById("px-style")){ const s = document.createElement("style"); s.id = "px-style"; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
 
-  // 🎯 What a Skill Activity slide shows: the papers in its case file and the apps its tasks are done in.
+  // 🎯 What a Skill Drill slide shows: the papers in its case file and the apps its tasks are done in.
   function brief(m){ const sim = simOf(m); if(!sim) return null; const docs = [], apps = [];
     sim.scenarios.forEach((sc) => docsOf(sc).docs.forEach((d) => docs.push(KIND[d.kind][0] + " " + d.title)));
     steps(sim).forEach((x) => { const site = sim.scenarios[x.si].site || sim.site, a = site ? [0, "🌐 " + site.name] : appOf(x.st); if(!apps.includes(a[1])) apps.push(a[1]); });

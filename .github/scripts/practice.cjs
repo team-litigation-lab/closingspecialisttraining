@@ -16,18 +16,18 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await p.waitForSelector('.day-card');
   const mods = await p.evaluate(() => COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === 'practice').map((m) => ({ day: d.day, id: m.id, label: m.label }))));
   const dayNums = await p.evaluate(() => COURSE.days.map((d) => d.day));
-  for (const d of dayNums) assert.ok(mods.some((m) => m.day === d && /check/.test(m.id)), `Day ${d} ends with a Knowledge Check`);
-  const jobs = []; let qaN = 0, wrongId = null;   // the first Q&A run (a Knowledge Check) answers one question wrong on purpose
+  for (const d of dayNums) assert.ok(mods.some((m) => m.day === d && /check/.test(m.id)), `Day ${d} ends with a Mastery Scale`);
+  const jobs = []; let qaN = 0, wrongId = null;   // the first Q&A run (a Mastery Scale) answers one question wrong on purpose
   for (const [n, m] of mods.entries()) {
-    if (/check/.test(m.id)) {   // ✍️ the Knowledge Check: the day's last step
+    if (/check/.test(m.id)) {   // ✍️ the Mastery Scale: the day's last step
       await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card'); await p.click(`#day-${m.day} .module-start-btn`); await p.waitForSelector('.obj-list');
-      await p.click('.stage-bar .btn-primary'); await p.click('text=Slide Map');
+      await p.click('.stage-bar .btn-primary'); await p.click('text=Lesson Map');
       await p.evaluate((id) => { const d = dayByNum(state.dayNum); stepTo(stepsOf(d).findIndex((s) => s.type === 'module' && s.module.id === id)); }, m.id);   // straight to the module
-    } else {   // 🧪 a simulation: on the Practice Lab page, not in the day's steps
+    } else {   // 🧪 a simulation: on the Case Drills page, not in the day's steps
       assert.equal(await p.evaluate((id) => stepsOf(dayByNum(COURSE.days.find((d) => d.modules.some((x) => x.id === id)).day)).some((s) => s.type === 'module' && s.module.id === id), m.id), false, `${m.id} is not a day step`);
-      await p.click('.nav button:has-text("Practice")'); await p.waitForSelector('.lab-card');
+      await p.click('.nav button:has-text("Case Drills")'); await p.waitForSelector('.lab-card');
       await p.click(`.lab-card[onclick*="'${m.id}'"] .lab-open`);
-      // 🧰 with a Lien Desk, the Practice Lab is the job itself: a work order done in the desk's tools, graded from the work
+      // 🧰 with a Lien Workbench, the Case Drills is the job itself: a work order done in the desk's tools, graded from the work
       if (await p.evaluate((id) => !!(window.CSJobs && HAS_DESK() && CSJobs.has(moduleById(id))), m.id)) {
         await p.waitForSelector('.jb');
         assert.equal(await p.locator('.jb .px-opt, .jb input[type=radio]').count(), 0, `${m.id}: no questions, the job is done in the desk`);
@@ -88,7 +88,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   const saved = await p.evaluate(() => state.progress.practice);
   assert.equal(Object.keys(saved).length, mods.length, 'every run is saved to the account');
   for (const m of mods) if (!jobs.includes(m.id) && m.id !== wrongId) assert.equal(saved[m.id].best, 100, `${m.id}: the right answers score 100`);
-  console.log(`(${jobs.length} Practice Lab activities are hands-on jobs in the Lien Desk)`);
+  console.log(`(${jobs.length} Case Drills activities are hands-on jobs in the Lien Workbench)`);
   assert.deepEqual(errors, [], 'no page errors');
   await browser.close();
   console.log('OK: every practice session plays end to end, corrects a wrong answer and saves the best score.');

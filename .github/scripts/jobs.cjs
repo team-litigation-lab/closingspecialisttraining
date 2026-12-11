@@ -1,7 +1,7 @@
-// 🧰 The Practice Lab's hands-on jobs (js/cs-jobs.js): the autograder audited on every case a trainer can assign.
+// 🧰 The Case Drills's hands-on jobs (js/cs-jobs.js): the autograder audited on every case a trainer can assign.
 // For each case: a fresh desk scores 0 on every job; each step's credit comes from its own work and nothing else; a
 // request that bounced (no client name / DOL) earns nothing; mail that arrives later never lowers a step; each job step
-// reads the same share as the matching line of the Lien Desk's own grader (Case Activity); the score lands on the
+// reads the same share as the matching line of the Lien Workbench's own grader (Case Activity); the score lands on the
 // practice record with its steps; and the Scorecard explains a job by its steps (not as questions answered).
 // Usage: node .github/scripts/jobs.cjs http://localhost:8787/   (server.mjs with PORTAL_SSO_SECRET=ci-portal)
 const { chromium } = require('playwright');
@@ -18,7 +18,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await p.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Gia', last: 'Grader', b: 'B100926', exp: Date.now() + 600000 })));
   await p.waitForSelector('.day-card');
   const sims = await p.evaluate(() => COURSE.days.flatMap((d) => d.modules).filter((m) => CSJobs.has(m)).map((m) => m.sim));
-  assert.ok(sims.length >= 4, 'the Practice Lab is made of hands-on jobs');
+  assert.ok(sims.length >= 4, 'the Case Drills is made of hands-on jobs');
   const cases = await p.evaluate(() => LNDesk.cases.map((c) => c.id));
   assert.ok(cases.length >= 12, 'every case');
 
@@ -86,8 +86,8 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     if (r.lvAfterBounce) { assert.equal(r.lvAfterBounce[0], 0, `${id}: a bounced request is not a verified balance`); assert.ok(r.lvAfterBounce[2] < 1, `${id}: a bounce costs the routing step`); assert.equal(r.lvAfterVerified[0], 1, `${id}: every balance verified`); assert.equal(r.lvAfterCorrected[1], 1, `${id}: every out-of-date bill updated`); }
     if (r.plansAfterVerified) assert.equal(r.plansAfterVerified[3], 1, `${id}: the health plan's lien confirmed`);
     if (r.lv1AfterMail) assert.deepEqual(r.lv1AfterMail, [1, 1, 1], `${id}: mail that arrives later doesn't lower the documents step; every lien holder reached`);
-    // each job step reads the same share as the Lien Desk's own grade line
-    for (const [k, v0] of Object.entries(r.align)) { const v = v0.filter((n) => n != null); if (v.length < 2) continue; assert.ok(Math.max(...v) - Math.min(...v) < 0.01, `${id}: ${k} agrees with the Lien Desk's grader (${v.join(' / ')})`); }   // (the desk rounds points to 0.1)
+    // each job step reads the same share as the Lien Workbench's own grade line
+    for (const [k, v0] of Object.entries(r.align)) { const v = v0.filter((n) => n != null); if (v.length < 2) continue; assert.ok(Math.max(...v) - Math.min(...v) < 0.01, `${id}: ${k} agrees with the Lien Workbench's grader (${v.join(' / ')})`); }   // (the desk rounds points to 0.1)
     if (r.settle != null) assert.equal(r.settle, 100, `${id}: the release round-trip, done`);
     if (r.disbSigned) { assert.deepEqual(r.disbSigned, [1, 1], `${id}: sent and signed`); assert.equal(r.disbSent, 1); }
     if (r.rec) assert.deepEqual(r.rec, { best: 100, job: true, steps: 3, title: 'The Settlement Release Round-Trip' }, `${id}: on the practice record, with its steps`);
@@ -106,5 +106,5 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   }
   assert.deepEqual(errors, [], 'no page errors');
   await browser.close();
-  console.log(`OK: the Practice Lab's job graders agree with the Lien Desk's grader on all ${cases.length} cases, and the Scorecard explains each job by its steps.`);
+  console.log(`OK: the Case Drills's job graders agree with the Lien Workbench's grader on all ${cases.length} cases, and the Scorecard explains each job by its steps.`);
 })().catch((e) => { console.error(e); process.exit(1); });

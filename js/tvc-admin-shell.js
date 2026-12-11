@@ -8,8 +8,8 @@
                                🏆 Rankings & Progress Report  each trainee ranked in the batch: Strength, Challenges and the
                                                               General Attribute Rating (a general summary), days passed
                                👥 Trainees & Actions          every trainee: where they are now, lessons, days, Knowledge
-                                                              Checks, Practice Labs, case work, review, and every action on
-                                                              the row (View Detail, Answers, Lien Desk, Remove / Restore access)
+                                                              Checks, Case Drills, case work, review, and every action on
+                                                              the row (View Detail, Answers, Lien Workbench, Remove / Restore access)
                              the last two under a navy banner with every batch button: the batch, Include archived,
                              🔄 Refresh, ⬇ Records (CSV), ⬇ Full backup (JSON), ⬇ Progress Report (CSV), 📦 Archive This Batch.
      🛡 Admin Master Control 🗂 Trainee files · 🎬 Videos · ⚙ Course links, each under the same navy banner.
@@ -87,20 +87,20 @@ function peopleHtml(k){
       <td class="at-act"><div class="at-btns">
         <button class="btn btn-sm btn-primary" onclick="openTrainee('${id}','score')">View Detail</button>
         <button class="btn btn-sm btn-ghost" onclick="openTrainee('${id}','answers')">✍️ Answers</button>
-        ${desk ? `<button class="btn btn-sm btn-ghost" onclick="openTrainee('${id}','desk')">🗂 Lien Desk</button>` : ""}
+        ${desk ? `<button class="btn btn-sm btn-ghost" onclick="openTrainee('${id}','desk')">🗂 Lien Workbench</button>` : ""}
         ${isArch(r) ? `<button class="btn btn-sm btn-ghost" onclick="setTraineeFlag('${id}','restore')">♻ Restore</button>`
           : `<button class="btn btn-sm btn-ghost eash-rv" onclick="if(confirm('Remove ${Q(nameOf(r))}\\'s access to this course?'))setTraineeFlag('${id}','archive')">Revoke</button>`}
       </div></td></tr>`; }).join("");
   const hasWork = COURSE().days.some((d) => d.modules.some((m) => m.kind === "lab" || m.kind === "questions"));
-  return `<div class="eash-tw"><table class="eash-t eash-people"><thead><tr><th>Trainee</th><th>Now</th><th>Lessons</th><th>Days</th><th>Knowledge Checks</th><th>Practice Labs</th>${hasWork ? "<th>Case Work</th>" : ""}<th>Review</th><th>Actions</th></tr></thead>
+  return `<div class="eash-tw"><table class="eash-t eash-people"><thead><tr><th>Trainee</th><th>Now</th><th>Lessons</th><th>Days</th><th>Mastery Scales</th><th>Case Drills</th>${hasWork ? "<th>Case Work</th>" : ""}<th>Review</th><th>Actions</th></tr></thead>
     <tbody>${rows}</tbody></table></div>
-    <p class="eash-note">Lessons = steps done of every step in the course · Days = each day's result (green passed, amber in progress, red needs work) · Knowledge Checks and Practice Labs = each one's best score, in course order${hasWork ? " · Case Work = the Lien Desk grader and the process questions" : ""}. View Detail opens the trainee's 🏅 Scorecard, answers${(typeof HAS_DESK === "function" && HAS_DESK()) ? ", Lien Desk case" : ""} and access.</p>`;
+    <p class="eash-note">Lessons = steps done of every step in the course · Days = each day's result (green passed, amber in progress, red needs work) · Mastery Scales and Case Drills = each one's best score, in course order${hasWork ? " · Case Work = the Lien Workbench grader and the process questions" : ""}. View Detail opens the trainee's 🏅 Scorecard, answers${(typeof HAS_DESK === "function" && HAS_DESK()) ? ", Lien Workbench case" : ""} and access.</p>`;
 }
 
 // 🏆 the batch ranked on the overall score, with a general summary of each trainee's strengths and challenges
 const AREAS = [
-  { id: "kc", label: "Lesson knowledge", good: "understands the lessons and applies them", gap: "reviewing the lessons until each Knowledge Check is passed" },
-  { id: "pr", label: "Practical skills", good: "works the Practice Lab cases the way a specialist would on the job", gap: "practicing the lab cases until they meet the standard" },
+  { id: "kc", label: "Lesson knowledge", good: "understands the lessons and applies them", gap: "reviewing the lessons until each Mastery Scale is passed" },
+  { id: "pr", label: "Practical skills", good: "works the Case Drills cases the way a specialist would on the job", gap: "practicing the lab cases until they meet the standard" },
   { id: "cw", label: "Case work", good: "handles the case work and process questions in full", gap: "completing the case work and process questions to the standard" }];
 const ATTRS = [["Knowledge & Understanding", ["kc"]], ["Practical Execution", ["pr", "cw"]], ["Reliability & Pace", ["pace"]]];
 const stars = (v) => v == null ? "N/A (insufficient data)" : (() => { const n = Math.max(1, Math.min(5, Math.round(v / 20))); return "★".repeat(n) + "☆".repeat(5 - n); })();
@@ -145,7 +145,7 @@ const safe = (k) => String(k).replace(/[^A-Za-z0-9_-]/g, "_");
 function recordsCsv(k){
   const list = members(k, S().showArch); if(!list.length){ toast("Nothing to export yet."); return; }
   const D = COURSE().days;
-  const head = ["Trainee", "ID", "Batch", "Access", "Now", "Lessons"].concat(D.map((d) => `Day ${d.day}`), ["Knowledge Checks", "Practice Labs", "Case Work", "Overall", "Result", "Last active"]);
+  const head = ["Trainee", "ID", "Batch", "Access", "Now", "Lessons"].concat(D.map((d) => `Day ${d.day}`), ["Mastery Scales", "Case Drills", "Case Work", "Overall", "Result", "Last active"]);
   const lines = [head.map(q).join(",")].concat(list.map((r) => { const s = statsOf(r);
     return [nameOf(r), r.id, batchOf(r), isArch(r) ? "removed" : "active", s.now, `${s.stepsDone}/${s.steps}`].concat(s.c.days.map((d) => fin(d.score) ? d.score : ""),
       [s.kc, s.pr, s.cw, s.c.average, s.c.result, r.lastActive ? new Date(r.lastActive).toISOString() : ""]).map(q).join(","); }));
@@ -173,7 +173,7 @@ async function archiveBatch(k, restore){
   toast(restore ? "Batch restored." : "Batch archived."); render();
 }
 
-const SUBS = [["cards", "🏅 Scorecards"], ["ranks", "🏆 Rankings & Progress Report"], ["people", "👥 Trainees & Actions"], ["sheet", "📋 Batch Sheet"], ["weekly", "📈 Weekly Progress & Ranking"]];
+const SUBS = [["cards", "🏅 Scorecards"], ["ranks", "🏆 Rankings & Progress Report"], ["people", "👥 Trainees & Actions"], ["sheet", "📋 Cohort Tracker"], ["weekly", "📈 Weekly Progress & Ranking"]];
 const AMC = [["files", "🗂 Trainee Files"], ["videos", "🎬 Videos"], ["links", "⚙ Course Links"]];
 function pills(sec){
   return `<div class="eash-pills" role="tablist">
@@ -190,7 +190,7 @@ function scoreHtml(){
   if(S().rows == null) return `<div class="eash-page">${strip(SUBS, sub, "sub")}<div class="eash-part" style="text-align:center">Loading the trainees…</div></div>`;
   const k = pickBatch();
   if(!k) return `<div class="eash-page">${banner("🏅 Scorecard", "", "")}${strip(SUBS, sub, "sub")}<div class="empty-note">No trainees yet: a batch appears here as trainees sign in from the Training Portal.</div></div>`;
-  // 📋 Batch Sheet and 📈 Weekly Progress & Ranking (js/cs-tracking.js): their own navy header
+  // 📋 Cohort Tracker and 📈 Weekly Progress & Ranking (js/cs-tracking.js): their own navy header
   if((sub === "sheet" || sub === "weekly") && window.CSTrack)
     return `<div class="eash-page">${strip(SUBS, sub, "sub")}${window.CSTrack.html(sub, k, { members, batches, statsOf, summaryOf })}</div>`;
   const live = members(k, false), all = members(k, true), kq = Q(k);

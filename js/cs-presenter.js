@@ -71,7 +71,7 @@ function body(){
       };
     }
   }
-  const head = s.type === "agenda" ? "Training Agenda" : s.type === "done" ? "Day Complete" : s.type === "kb" ? "Knowledge Base" : s.module ? s.module.title : s.title;
+  const head = s.type === "agenda" ? "Training Agenda" : s.type === "done" ? "Day Complete" : s.type === "kb" ? "Resource Library" : s.module ? s.module.title : s.title;
   const note = s.type === "module" && s.module.note ? s.module.note : "";
   // the agenda's objectives, one per line (not run together)
   const list = s.type === "agenda" ? `<ul>${d.objectives.map((o) => `<li>${E(o)}</li>`).join("")}</ul>` : "";

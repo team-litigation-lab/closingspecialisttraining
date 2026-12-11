@@ -1,7 +1,7 @@
 // Colour contrast: every piece of visible text clears WCAG AA against what is behind it (4.5:1; 3:1 for large text,
 // 24px, or 18.66px bold). The background is worked out the way the browser paints it: each ancestor's background
 // colour composited over the next (translucent glass included), a gradient read as the average of its colours. Runs over
-// the dashboard, a day's Objectives page, every kind of step, every Lien Desk tab and Admin.
+// the dashboard, a day's Objectives page, every kind of step, every Lien Workbench tab and Admin.
 // Usage: node .github/scripts/contrast.cjs http://localhost:8787/   (server.mjs with PORTAL_SSO_SECRET=ci-portal, MASTER_ADMIN_PASSWORD=ci-admin)
 const { chromium } = require('playwright');
 const crypto = require('node:crypto');
@@ -56,12 +56,12 @@ function audit(){
   return bad;
 }
 
-// ▶ Next: a 🎯 Skill Activity's Next opens that activity in the 🧪 Practice Lab (the step moves on), and the walk-through comes back to the lesson
+// ▶ Next: a 🎯 Skill Drill's Next opens that activity in the 🧪 Case Drills (the step moves on), and the walk-through comes back to the lesson
 const nextStep = async (pg) => {
   const act = await pg.locator('.stage-activity').count(), want = act ? await pg.evaluate(() => stepsOf(dayByNum(state.dayNum))[state.step].module.id) : null;
   await pg.click('.next-btn');
-  if (act) { if (!(await pg.evaluate((w) => state.view === 'lab' && state.labId === w, want))) throw new Error('a Skill Activity\'s Next opens its own activity in the Practice Lab'); await pg.click('.lab-top .back-link'); await pg.waitForSelector('.player-bar'); }
-  if (await pg.locator('.stage-kb').count() && !/api\/launch\?tool=kb/.test(await pg.getAttribute('.kb-btn', 'href'))) throw new Error('the Knowledge Base step links the Knowledge Base');
+  if (act) { if (!(await pg.evaluate((w) => state.view === 'lab' && state.labId === w, want))) throw new Error('a Skill Drill\'s Next opens its own activity in the Case Drills'); await pg.click('.lab-top .back-link'); await pg.waitForSelector('.player-bar'); }
+  if (await pg.locator('.stage-kb').count() && !/api\/launch\?tool=kb/.test(await pg.getAttribute('.kb-btn', 'href'))) throw new Error('the Resource Library step links the Resource Library');
 };
 (async () => {
   const browser = await chromium.launch();
@@ -78,8 +78,8 @@ const nextStep = async (pg) => {
     for (let i = 1; i <= total; i++) { await check(`day ${day} step ${i}`); if (i < total) await nextStep(p); }
     await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card');
   }
-  await p.click('.nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Lien Desk")'); await p.waitForSelector('.ld-head');
-  for (const t of ['Tasks', 'Case File', 'Email', 'Net Sheet', 'Drafts']) { await p.click(`.ld-tabs button:has-text("${t}")`); await check(`Lien Desk ${t}`); }
+  await p.click('.nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Lien Workbench")'); await p.waitForSelector('.ld-head');
+  for (const t of ['Tasks', 'Case File', 'Email', 'Net Sheet', 'Drafts']) { await p.click(`.ld-tabs button:has-text("${t}")`); await check(`Lien Workbench ${t}`); }
   await browser.close();
   if (fail.length) { console.error(fail.slice(0, 60).join('\n') + (fail.length > 60 ? `\n… and ${fail.length - 60} more` : '')); process.exit(1); }
   console.log('OK: every text clears WCAG AA contrast.');

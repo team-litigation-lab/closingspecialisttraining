@@ -1,8 +1,8 @@
-/* 🧰 The Practice Lab as the job itself: every Practice Lab activity is a work order from the attorney, done hands-on in
-   the Lien Desk (Case File / CMS, Email, Drafting Tool, Net Sheet) on the trainee's assigned case, and graded automatically
+/* 🧰 The Case Drills as the job itself: every Case Drills activity is a work order from the attorney, done hands-on in
+   the Lien Workbench (Case File / CMS, Email, Drafting Tool, Net Sheet) on the trainee's assigned case, and graded automatically
    from the work: the emails sent and answered, the drafts, the sheet's checks, the signatures. No questions and answers.
-   The score lands in progress.practice[<module id>] (same record as before), so the Knowledge Check gate, the Scorecard and
-   the Practice Lab statuses keep reading it. Jobs are keyed by the module's sim name, so every track with a Lien Desk
+   The score lands in progress.practice[<module id>] (same record as before), so the Mastery Scale gate, the Scorecard and
+   the Case Drills statuses keep reading it. Jobs are keyed by the module's sim name, so every track with a Lien Workbench
    can use them. */
 (function(){
   const E = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
@@ -130,9 +130,9 @@
     const rv = p && p.submitted ? (p.review || { score: p.last, steps: p.steps || [] }) : null;
     const who = E((F.attorney || "Your attorney").split(",")[0]);
     const tools = ["file", "mail", "drafts", "sheet"].filter((k) => r.j.steps.some((t) => t.go === k));
-    // 🧭 View 4's stage: the header (title, SKILL ACTIVITY, Your Task, 💡 Tips), 📂 Your Case, WHAT TO DO, then the tools and the hand-in
+    // 🧭 View 4's stage: the header (title, SKILL DRILL, Your Task, 💡 Tips), 📂 Your Case, WHAT TO DO, then the tools and the hand-in
     return `<div class="jb jb-v4">
-      <header class="jb-head"><div class="jb-head-t"><div class="jb-head-row"><h2>${E(r.j.title)}</h2><span class="jb-badge">Skill Activity</span></div>
+      <header class="jb-head"><div class="jb-head-t"><div class="jb-head-row"><h2>${E(r.j.title)}</h2><span class="jb-badge">Skill Drill</span></div>
         <p class="jb-sub"><b>Your Task:</b> a work order from ${E(F.attorney || "your attorney")}${F.name ? ` · ${E(F.name)}` : ""} · Re ${E(name(c))} · Case <span class="mono">${E(c.caseNo)}</span></p></div>
         <button type="button" class="jb-tips-b" onclick="CSJobs.tips('${m.id}')">💡 Tips</button></header>
       <section class="jb-order"><div class="jb-mail jb-case"><span class="jb-fold" aria-hidden="true">📂</span><div><div class="jb-yc">Your Case</div><p class="jb-ask">${E(r.j.ask(c))}</p></div></div></section>
@@ -142,7 +142,7 @@
       ${rv ? `<section class="jb-steps"><h3>${who}'s review <small>of your last submission</small></h3><ol>
         ${rv.steps.map((t) => { const g = t.w ? t.got / t.w : 0; return `<li class="${g >= 1 ? "ok" : g > 0 ? "part" : ""}"><span class="jb-ic">${g >= 1 ? "✓" : g > 0 ? "◐" : "✗"}</span><span class="jb-t">${E(t.t)}</span><b>${t.got}/${t.w}</b></li>`; }).join("")}
       </ol></section>` : ""}</div>
-      <footer class="jb-actions"><p class="jb-tools"><button class="btn btn-sm jb-tool" onclick="goto('caseprofile')">📁 Case Profile</button>${tools.map((k) => `<button class="btn btn-sm jb-tool" onclick="CSJobs.open('${m.id}','${k}')">${APP[k][0]} ${APP[k][1]} ↗</button>`).join("")}</p>
+      <footer class="jb-actions"><p class="jb-tools"><button class="btn btn-sm jb-tool" onclick="goto('caseprofile')">📁 Case Dossier</button>${tools.map((k) => `<button class="btn btn-sm jb-tool" onclick="CSJobs.open('${m.id}','${k}')">${APP[k][0]} ${APP[k][1]} ↗</button>`).join("")}</p>
         <aside class="jb-score">${rv ? `<div class="jb-ring ${rv.score >= 80 ? "pass" : ""}" style="--p:${rv.score}"><span>${rv.score}<small>/100</small></span></div>
           <p>${rv.score >= 80 ? "✓ Passing." : "Passing is 80: finish the job and submit again."}${p && p.submitted ? ` <span class="jb-best">Best ${p.best}/100 · submitted ${p.runs}×</span>` : ""}</p>` : `<div class="jb-ring" style="--p:0"><span>–<small>/100</small></span></div><p>Not submitted yet. Passing is 80.</p>`}
           <button class="btn btn-primary" onclick="CSJobs.submit('${m.id}')">📤 Submit to ${who}</button></aside></footer>
@@ -154,11 +154,11 @@
     window.overlay(`<div class="mh-day">💡 Tips</div><div class="mh-title">${E(r.j.title)}</div>`,
       `<div class="jb-tips"><p>Graded automatically from your own work when you press <b>📤 Submit</b>: your ${[...new Set(r.j.steps.map((s) => ({ file: "Case File", mail: "emails", drafts: "drafts", sheet: "Net Sheet" })[s.go]))].join(", ").replace(/, ([^,]*)$/, " and $1")}. Passing is <b>80</b>, and you can submit again as often as you like.</p>
       <h4>What gets checked</h4><ol>${r.steps.filter((s) => !s.na).map((s) => `<li><span>${E(s.t)}</span><b class="mono">${s.w} pts</b></li>`).join("")}</ol>
-      <p class="jb-tips-n">Your work here is your own case: it shows in the Lien Desk too.</p></div>`);
+      <p class="jb-tips-n">Your work here is your own case: it shows in the Lien Workbench too.</p></div>`);
   }
-  // the Skill Activity slide and the Practice Lab card: the steps at a glance
+  // the Skill Drill slide and the Case Drills card: the steps at a glance
   function brief(m){ const r = result(m); return r ? { title: r.j.title, ask: r.j.ask(r.x.c), client: name(r.x.c), steps: r.steps.filter((s) => !s.na), score: r.score, apps: [...new Set(r.j.steps.map((s) => APP[s.go][0] + " " + APP[s.go][1]))] } : null; }
-  // the bar on top of the Lien Desk while a job is open
+  // the bar on top of the Lien Workbench while a job is open
   function bar(){ const S = st(), id = S.jobFrom; if(!id) return ""; const m = (course().days || []).flatMap((d) => d.modules).find((x) => x.id === id), r = result(m); if(!r) return "";
     return `<div class="jb-bar"><button class="back-link" onclick="CSJobs.back()">← Back to the work order</button><b>📨 ${E(r.j.title)}</b><span>Submit it from the work order when you're done</span></div>`; }
 

@@ -61,7 +61,7 @@ button{font-family:inherit;cursor:pointer;}
 .brand{display:flex;align-items:center;gap:18px;cursor:pointer;flex:0 1 auto;min-width:0;background:none;border:0;color:inherit;padding:0;}
 .brand-mark{height:40px;width:auto;flex:0 0 auto;object-fit:contain;display:block;}
 .brand-text b{font-family:var(--font-ui);font-size:15px;font-weight:800;letter-spacing:.075em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;}
-/* the page title in the bar: The SuiteCase's gold, the same lettering as the Virtual Circle Elev8 / Atlas / CommX / CaseWorX banners */
+/* the page title in the bar: The SuiteCase's gold, the same lettering as the other banners */
 .brand-text b{font-weight:900 !important;letter-spacing:.09em;background:linear-gradient(180deg,#ffffff 0%,#fde7b0 45%,#f7c02e 75%,#f0b20d 100%);-webkit-background-clip:text;background-clip:text;color:#f7c02e !important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(245,196,81,.30)) drop-shadow(0 2px 2px rgba(0,0,0,.45));}
 .topbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;min-width:0;}
 .nav{display:flex;gap:2px;background:rgba(255,255,255,.06);padding:4px;border-radius:10px;flex-wrap:wrap;}
@@ -157,7 +157,7 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 .mc-count{font-size:12px;font-weight:600;color:var(--ink-soft);}
 .mc-done .module-head{background:rgba(231,241,234,.5);}
 
-/* ---------- pop-ups (Topics, Slide Map) ---------- */
+/* ---------- pop-ups (Topics, Lesson Map) ---------- */
 .overlay{position:fixed;inset:0;z-index:120;background:rgba(15,19,36,.55);display:flex;align-items:center;justify-content:center;padding:16px;}
 .overlay-card{width:min(760px,100%);max-height:85vh;display:flex;flex-direction:column;background:#fff !important;overflow:hidden;}
 .overlay-card .module-head{background:var(--g-navy);border:0;}
@@ -292,7 +292,7 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 .trainer-notes a{color:var(--orange-deep);font-weight:700;}
 .ans{white-space:pre-wrap;font-weight:500;font-size:13.5px;background:#F6F3FF;border-radius:6px;padding:6px 8px;margin-top:4px;}
 
-/* ---------- the Lien Desk's step in a day, and its page ---------- */
+/* ---------- the Lien Workbench's step in a day, and its page ---------- */
 main.main-wide{max-width:1600px;}
 .lab-box{background:#FFFCF0;color:var(--ink);border-radius:12px;padding:14px 18px;max-height:max(300px, calc(100vh - 420px));overflow-y:auto;}
 .lab-case .mono{color:var(--orange-deep);font-size:12px}.lab-case h3{margin:2px 0;font-size:18px;color:var(--navy);font-family:var(--font-ui);font-weight:800}.lab-case p{margin:0 0 8px;font-size:13px;font-weight:500;color:var(--ink-soft)}
@@ -583,7 +583,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script>
 // Phones: a table wider than the screen scrolls sideways inside its own box instead of pushing the
 // page off the right edge. Only tables that overflow, with no scrolling box around them already, are
-// wrapped (in a .pn-scroll div); tables drawn later (the Lien Desk, a day's Net Sheet) are caught as they appear.
+// wrapped (in a .pn-scroll div); tables drawn later (the Lien Workbench, a day's Net Sheet) are caught as they appear.
 (function(){
   var NARROW = window.matchMedia("(max-width: 760px)");
   function scrolls(el){
@@ -634,7 +634,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/cs-course.js?v=2026.12.11b"></script>
 <script src="/js/tvc-scorecard.js?v=2026.12.03-eapa"></script>   <!-- 🏅 the standard Scorecard (the same file in every linear course) -->
 <script src="/js/tvc-admin-shell.js?v=2026.12.09v5"></script>   <!-- 🛡 Admin in the EA / PA sections -->
-<script src="/js/cs-tracking.js?v=2026.12.09v5"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
+<script src="/js/cs-tracking.js?v=2026.12.09v5"></script>   <!-- 📋 Cohort Tracker · 📈 Weekly Progress & Ranking -->
 <script src="/js/cs-scorecard-setup.js?v=2026.12.03-cmfeat"></script>
 <script src="/js/ln-desk-cases.js?v=2026.12.11c"></script>
 <style>html.tvc-booting #app{visibility:hidden;}
@@ -673,7 +673,7 @@ body:has(.stage .slide-frame) .player-bar .btn{padding-top:7px;padding-bottom:7p
 .slide-frame img{image-rendering:auto;}
 
 
-/* 🧪 the Practice Lab page and the Day card's foot row */
+/* 🧪 the Case Drills page and the Day card's foot row */
 .dc-foot-row{display:flex;gap:0;} .dc-foot-row > .dc-foot{flex:1 1 0;min-width:0;white-space:nowrap;font-size:clamp(12px, .95vw, 15px) !important;padding-left:4px !important;padding-right:4px !important;} .dc-foot-row > .dc-foot + .dc-foot{border-left:1px solid rgba(15,27,77,.12);}
 .lab-hub{max-width:1400px;margin:0 auto;padding:6px 4px 20px;}
 .lab-hub h1{color:var(--navy);font-size:clamp(26px, 2vw, 34px);font-weight:900;margin:4px 0 8px;}
@@ -764,7 +764,7 @@ main.main-lab{max-width:1600px;margin:0 auto;padding:12px 20px 10px;}
 })();
 </script>
 <style>
-/* 🧪 the Practice Lab page on one screen (desktop): four cards across, each short */
+/* 🧪 the Case Drills page on one screen (desktop): four cards across, each short */
 @media (min-width:1000px) and (min-height:480px){
   .lab-hub{padding:0 4px 6px;} .lab-hub h1{font-size:clamp(22px, 1.7vw, 30px);margin:0 0 4px;} .lab-lead{font-size:14.5px;margin:0 0 10px;}
   .lab-grid{grid-template-columns:repeat(4, minmax(0, 1fr));gap:12px;}
@@ -776,10 +776,10 @@ main.main-lab{max-width:1600px;margin:0 auto;padding:12px 20px 10px;}
 }
 </style>
 <script>
-// 📐 One screen for whole pages too (the Practice Lab, the Lien Desk): their content is drawn smaller, down to 90% (readable on a laptop), until the page stops scrolling.
+// 📐 One screen for whole pages too (the Case Drills, the Lien Workbench): their content is drawn smaller, down to 90% (readable on a laptop), until the page stops scrolling.
 (function(){
   function fitMain(){
-    var m = document.querySelector("main.main-practice:not(.main-cp)"); if(!m) return;   // (the Case Profile and the Lien Desk run full width and scroll)
+    var m = document.querySelector("main.main-practice:not(.main-cp)"); if(!m) return;   // (the Case Dossier and the Lien Workbench run full width and scroll)
     var kids = [].slice.call(m.children); kids.forEach(function(c){ c.style.zoom = ""; });
     if(innerWidth < 1000 || innerHeight < 480) return;
     var de = document.documentElement, z = 1;
@@ -792,7 +792,7 @@ main.main-lab{max-width:1600px;margin:0 auto;padding:12px 20px 10px;}
 })();
 </script>
 <style>
-/* 🎯 a Skill Activity slide */
+/* 🎯 a Skill Drill slide */
 .sa .ag-row{cursor:default;} .sa-start{margin-top:12px;align-self:stretch;width:100%;font-size:17px !important;padding:12px !important;}
 .sa-status{margin:8px 0 0;font-weight:700;color:#CBD5E1;text-align:center;}
 .sa-apps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 0;}
@@ -800,7 +800,7 @@ main.main-lab{max-width:1600px;margin:0 auto;padding:12px 20px 10px;}
 .sa-docs li{font-size:14px;}
 </style>
 <style>
-/* 🧰 the Lien Desk's simulators on the Practice Lab page */
+/* 🧰 the Lien Workbench's simulators on the Case Drills page */
 .lab-tools{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px;margin:0 0 12px;}
 .lab-tool{display:flex;align-items:center;gap:10px;background:#0F1B4D;color:#fff;border:0;border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;font:inherit;}
 .lab-tool .lt-ic{width:40px;height:40px;border-radius:10px;background:#1a2e84;display:grid;place-items:center;font-size:20px;flex:none;}
@@ -810,7 +810,7 @@ main.main-lab{max-width:1600px;margin:0 auto;padding:12px 20px 10px;}
 </style>
 <script>document.documentElement.classList.add("tvc-booting");setTimeout(function(){document.documentElement.classList.remove("tvc-booting");},4000);</script>
 <style>
-/* 💻 readable on a laptop: the Practice Lab page, the Skill Activity and Knowledge Base cards, in bigger, bolder type */
+/* 💻 readable on a laptop: the Case Drills page, the Skill Drill and Resource Library cards, in bigger, bolder type */
 .lab-lead{font-size:18px !important;font-weight:600;}
 .lab-card-h .mh-title{font-size:20px !important;font-weight:800;}
 .lab-desc{font-size:16.5px !important;font-weight:600;line-height:1.45;-webkit-line-clamp:4 !important;}
@@ -840,7 +840,7 @@ main.main-lab{max-width:1600px;margin:0 auto;padding:12px 20px 10px;}
 }
 </style>
 <style>
-/* 🖥 the Case Profile and the Lien Desk: the window's full width, and bigger, bolder type on a laptop or larger */
+/* 🖥 the Case Dossier and the Lien Workbench: the window's full width, and bigger, bolder type on a laptop or larger */
 main.main-cp, main.main-wide{max-width:none !important;padding-left:24px !important;padding-right:24px !important;}
 @media (min-width:1200px){
   main.main-cp > *{zoom:1.18;max-width:none !important;}
@@ -921,7 +921,7 @@ async function logout(){
 }
 function goto(view, arg){
   closeOverlay();
-  // 📁 the Case Profile remembers the lesson step it was opened from (its ← Back to lessons returns there)
+  // 📁 the Case Dossier remembers the lesson step it was opened from (its ← Back to lessons returns there)
   if(view === "caseprofile" && state.view !== "caseprofile") state.cpFrom = state.view === "player" ? { day: state.dayNum, step: state.step } : null;
   state.view = view;
   if(view === "day") state.dayNum = Number(arg) || state.dayNum;
@@ -958,7 +958,7 @@ async function loadTrainee(){
   state.trainee.dayProgress = state.trainee.dayProgress || {};
   state.trainee.lastActive = new Date().toISOString();
   try{ state.progress = (await kvGet("progress:" + state.traineeId)) || {}; }catch(e){ state.progress = {}; }
-  // the Lien Desk: the case a trainer assigned (assign:<id>), and a fully executed release they uploaded (release:<id>)
+  // the Lien Workbench: the case a trainer assigned (assign:<id>), and a fully executed release they uploaded (release:<id>)
   try{
     const a = (await kvGet("assign:" + state.traineeId)) || {};
     state.deskAssign = a.caseId || "";
@@ -992,7 +992,7 @@ const KIND = {
   files: { icon: "📄", label: "Handouts", chip: "📄 The Handouts" },
   questions: { icon: "✍️", label: "Process Questions", chip: "✍️ Your Answers" },
   guide: { icon: "🧭", label: "Guide", chip: "🧭 The Guide" },
-  lab: { icon: "🗂", label: "Case Activity", chip: "🗂 The Lien Desk" },
+  lab: { icon: "🗂", label: "Case Activity", chip: "🗂 The Lien Workbench" },
   videos: { icon: "🎬", label: "Videos", chip: "🎬 The Videos" },
   tools: { icon: "🧰", label: "Master Toolkit", chip: "🧰 Master Toolkit" },
   netsheet: { icon: "🧮", label: "Net Sheet", chip: "🧮 Your Net Sheet" }
@@ -1005,8 +1005,8 @@ const slidesOf = (t) => t.slides ? ` <span>slides ${esc(t.slides)}</span>` : "";
 // A day's steps, as the CM course plays a day: the Training Agenda, each module, then Day complete.
 // 🎬 a day's videos are linked on its Day card, not played as a step
 const IS_VIDEO = (m) => m.kind === "video" || m.kind === "videos";
-// 🧪 a simulation is in the Practice Lab (its own page), not a step; the Knowledge Check stays in the day
-const IS_LAB = (m) => m.kind === "practice" && !/knowledge check/i.test(m.title || "");
+// 🧪 a simulation is in the Case Drills (its own page), not a step; the Mastery Scale stays in the day
+const IS_LAB = (m) => m.kind === "practice" && !/mastery scale/i.test(m.title || "");
 function stepMods(d){ const a = d.modules.filter((m) => !IS_VIDEO(m) && !IS_LAB(m)); return a.filter((m) => !IS_CHECK(m)).concat(a.filter(IS_CHECK)); }   // the checks last
 function labMods(d){ return d.modules.filter(IS_LAB); }
 function videoMods(d){ return d.modules.filter(IS_VIDEO); }
@@ -1017,32 +1017,32 @@ function stepsOf(d){
     if(deck) return deck.slides.map((sl, k) => ({ type: "module", module: mm, n: j + 1, slide: k, last: k === deck.slides.length - 1,
       title: `Module ${j + 1} · Slide ${k + 1} of ${deck.slides.length} · ${sl.title}` }));
     return [{ type: "module", module: mm, n: j + 1, title: `Module ${j + 1} · ${modLabel(m)}` }]; };
-  // 🎯 each Skill Activity right where the day has it (after the lesson or guide it practises): its Next opens it in the 🧪 Practice Lab
+  // 🎯 each Skill Drill right where the day has it (after the lesson or guide it practises): its Next opens it in the 🧪 Case Drills
   let k = 0;
   d.modules.forEach((m) => { if(IS_VIDEO(m) || IS_CHECK(m)) return;
-    if(IS_LAB(m)){ out.push({ type: "activity", module: Object.assign({ day: d.day }, m), k, title: `Skill Activity ${++k} · ${actTitle(m)}` }); return; }
+    if(IS_LAB(m)){ out.push({ type: "activity", module: Object.assign({ day: d.day }, m), k, title: `Skill Drill ${++k} · ${actTitle(m)}` }); return; }
     out.push(...modSteps(m)); });
-  // ✍️ then the day's checks, all the questions in one place (the Knowledge Check, and the Process Questions where a day has them)
+  // ✍️ then the day's checks, all the questions in one place (the Mastery Scale, and the Process Questions where a day has them)
   mods.filter(IS_CHECK).forEach((m) => out.push(...modSteps(m)));
-  // 📚 then the Knowledge Base (its button opens it), and END of Module
-  out.push({ type: "kb", title: "Knowledge Base" });
+  // 📚 then the Resource Library (its button opens it), and END of Module
+  out.push({ type: "kb", title: "Resource Library" });
   return out;
 }
-// the day's questions (the Knowledge Check, the Process Questions): they come last, together
-const IS_CHECK = (m) => (m.kind === "practice" && /knowledge check/i.test(m.title || "")) || m.kind === "questions";
-// 📚 the Virtual Circle Knowledge Base, opened through the Training Portal's sign-in (as the Foundational Training opens it)
+// the day's questions (the Mastery Scale, the Process Questions): they come last, together
+const IS_CHECK = (m) => (m.kind === "practice" && /mastery scale/i.test(m.title || "")) || m.kind === "questions";
+// 📚 the Virtual Circle Resource Library, opened through the Training Portal's sign-in (as the Foundational Training opens it)
 const KB_URL = "https://cm-training-activity.pages.dev/api/launch?tool=kb";
-// ✍️ The day's Knowledge Check: it is linked from the last step and must be finished before the module can end.
-const IS_KC = (m) => m.kind === "practice" && /knowledge check/i.test(m.title || "");
+// ✍️ The day's Mastery Scale: it is linked from the last step and must be finished before the module can end.
+const IS_KC = (m) => m.kind === "practice" && /mastery scale/i.test(m.title || "");
 // (a day can have more than one: Day 4 has one for Settlement Negotiation and one for Reductions; every one must be done)
 const kcTaken = (m) => !!(((state.progress || {}).practice || {})[m.id]);
 function kcOf(d){ return stepMods(d).find(IS_KC); }
 function kcDone(d){ return state.isAdmin || stepMods(d).filter(IS_KC).every(kcTaken); }
 function kcStep(d){ const st = stepsOf(d), k = st.findIndex((s) => s.type === "module" && IS_KC(s.module) && !kcTaken(s.module)); return k >= 0 ? k : st.findIndex((s) => s.type === "module" && IS_KC(s.module)); }
-// 🏁 END of Module: the last step's button. It records the day once every module (the Knowledge Check included) is done.
+// 🏁 END of Module: the last step's button. It records the day once every module (the Mastery Scale included) is done.
 function endModule(){
   const d = dayByNum(state.dayNum), steps = stepsOf(d);
-  if(!kcDone(d)){ toast("Finish the Knowledge Check first."); const k = kcStep(d); if(k >= 0 && k !== state.step){ recordStep(d, state.step, k); state.step = k; } return goto("player"); }
+  if(!kcDone(d)){ toast("Finish the Mastery Scale first."); const k = kcStep(d); if(k >= 0 && k !== state.step){ recordStep(d, state.step, k); state.step = k; } return goto("player"); }
   recordStep(d, state.step, steps.length);
   const p = ((state.trainee || {}).dayProgress || {})[d.day] || {};
   if(!state.isAdmin && !p.done){ const left = stepMods(d).filter((m) => !(p.modules || {})[m.id]); if(left.length) toast(`Still to finish: ${left.map(modLabel).join(", ")}.`); }
@@ -1071,19 +1071,19 @@ function recordStep(d, from, to){
 
 /* ---------- views ---------- */
 function topbar(){
-  // 🧭 the Virtual Circle Academy top bar (Variant B): Dashboard | Case Profile | Practice | Tools ▾ | Guides ▾ | Open Lessons | Switch View | Admin | The SuiteCase
+  // 🧭 the Virtual Circle top bar (Variant B): Dashboard | Case Dossier | Practice | Tools ▾ | Guides ▾ | Open Lessons | Switch View | Admin | The SuiteCase
   const nav = [], on = (v) => (Array.isArray(v) ? v : [v]).includes(state.view) ? "active" : "";
   if(state.isAdmin || state.traineeId){
     nav.push(`<button class="${on("dashboard")}" onclick="goto('dashboard')">Dashboard</button>`);
-    if(HAS_DESK() && window.CSCaseProfile) nav.push(`<button class="${on("caseprofile")}" onclick="goto('caseprofile')">📁 Case Profile</button>`);
-    nav.push(`<button class="${on(["practice", "lab"])}" onclick="goto('practice')">🧪 Practice</button>`);
+    if(HAS_DESK() && window.CSCaseProfile) nav.push(`<button class="${on("caseprofile")}" onclick="goto('caseprofile')">📁 Case Dossier</button>`);
+    nav.push(`<button class="${on(["practice", "lab"])}" onclick="goto('practice')">🧪 Case Drills</button>`);
     const tools = [];
     if(HAS_DESK()){
-      tools.push(`<button onclick="navMenu();goto('desk')">🗂 Lien Desk</button>`);
+      tools.push(`<button onclick="navMenu();goto('desk')">🗂 Lien Workbench</button>`);
       [["file", "📁", "Case File (CMS)"], ["mail", "✉️", "Email Simulator"], ["drafts", "✍️", "Drafting Tool"], ["sheet", "📊", "Net Sheet"]].forEach(([k, ic, n]) => tools.push(`<button onclick="navMenu();goto('desk');LNDesk.tab('${k}')">${ic} ${n}</button>`));
     }
     tools.push(state.isAdmin ? `<button onclick="navMenu();CSScore.openAdmin()">🏅 Scorecards</button>` : `<button onclick="navMenu();goto('scorecard')">🏅 Scorecard</button>`);
-    tools.push(`<a href="${KB_URL}" target="_blank" rel="noopener" onclick="navMenu()">📚 Knowledge Base ↗</a>`);
+    tools.push(`<a href="${KB_URL}" target="_blank" rel="noopener" onclick="navMenu()">📚 Resource Library ↗</a>`);
     nav.push(navDrop("tools", "🧰 Tools", tools, on(["desk", "scorecard", "scorecards"])));
     const guides = COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === "guide" || m.kind === "tools").map((m) => `<button onclick="navMenu();openModule(${d.day},'${m.id}')">${m.kind === "tools" ? "🧰" : "📘"} ${esc(m.label || m.title)} <small>Day ${d.day}</small></button>`));
     nav.push(navDrop("guides", "📘 Guides", guides, ""));
@@ -1121,7 +1121,7 @@ function showLessons(){
         <ol>${items.map(({ s, i }) => `<li><button onclick="closeOverlay();state.dayNum=${d.day};state.step=${i};goto('player')">${s.type === "agenda" ? "📅 Training Agenda" : s.type === "activity" ? `🎯 ${esc(actTitle(s.module))}` : `${KIND[s.module.kind] ? KIND[s.module.kind].icon : "•"} ${esc(s.module.kind === "slides" ? s.module.title : modLabel(s.module))}`}${s.type === "module" && !state.isAdmin && moduleDone(s.module) ? " <span>✓</span>" : ""}</button></li>`).join("")}</ol></section>`; }).join("")}</div>`);
   const o = document.querySelector("#overlay .overlay-card"); if(o) o.classList.add("ol-ov");
 }
-// The Lien Desk (case work) shows only in a course that has case-work modules.
+// The Lien Workbench (case work) shows only in a course that has case-work modules.
 function HAS_DESK(){ return COURSE.days.some((d) => d.modules.some((m) => m.kind === "lab" || m.kind === "netsheet")); }
 function footer(){ return `<footer class="footer-note tvc-foot"><b>© ${new Date().getFullYear()} The Virtual Circle. All Rights Reserved.</b> · Virtual Circle ${esc(COURSE.track || "Settlement and Liens Specialist Track")} · Internal Training Portal · Progress saves to your account once you sign in · <span class="mono">build ${APP_BUILD}</span></footer>`; }
 
@@ -1169,7 +1169,7 @@ function dashBanner(){
       <div class="dash-hero-ribbon">${completionRibbonSvg(pct)}</div>
       <div class="dash-hero-text">
         <p class="eyebrow">${esc((COURSE.track || "Settlement and Liens Specialist Track").toUpperCase())}</p>
-        <h1>${SPARK(true)}${esc(COURSE.headline || "Settlement & Liens Specialist Certification")}${SPARK(false)}</h1>
+        <h1>${SPARK(true)}${esc(COURSE.headline || "Settlement & Liens Specialist Mastery")}${SPARK(false)}</h1>
         <p class="dash-sub">${esc(COURSE.subtitle || `${COURSE.days.length} days, hands-on: liens and lien verification, health subrogation, settlement negotiation, reductions and the closing.`)}</p>
       </div>
     </div>
@@ -1197,8 +1197,8 @@ function openVideos(day, id){
   const o = document.querySelector("#overlay .overlay-card"); if(o) o.classList.add("vid-ov");
   if(!state.isAdmin && state.trainee && CSVideos.unlocked(mm)){ const dp = state.trainee.dayProgress, q = Object.assign({}, dp[d.day] || {}); q.modules = Object.assign({}, q.modules || {}, { [m.id]: true }); dp[d.day] = q; saveTrainee(); }
 }
-// 🧪 a Day card's Practice Lab link opens a pick of that day's activities (on every day, even with one), each opening its own.
-// A day with pickCaseWork: true also lists its case work (the Lien Desk round and the Net Sheet), each opening its step in the day.
+// 🧪 a Day card's Case Drills link opens a pick of that day's activities (on every day, even with one), each opening its own.
+// A day with pickCaseWork: true also lists its case work (the Lien Workbench round and the Net Sheet), each opening its step in the day.
 const IS_CASEWORK = (m) => m.kind === "lab" || m.kind === "netsheet";
 function pickMods(d){ return labMods(d).concat(d.pickCaseWork ? d.modules.filter(IS_CASEWORK) : []); }
 function caseWorkStatus(m){
@@ -1210,7 +1210,7 @@ function openLabs(day){
   const d = dayByNum(day); if(!d) return; const ls = pickMods(d); if(!ls.length) return;
   const items = ls.map((x, j) => { const m = Object.assign({ day: d.day }, x), cw = IS_CASEWORK(m), s = cw ? caseWorkStatus(m) : labStatus(m), t = cw ? m.title : JOB(m) ? CSJobs.brief(m).title : labTitle(m);
     return `<li><button type="button" class="la-item lab-pick${s.cls === "st-done" ? " done" : ""}" onclick="closeOverlay();${cw ? `openModule(${d.day},'${x.id}')` : `goto('lab','${x.id}')`}"><span class="la-n">${s.cls === "st-done" ? "✓" : j + 1}</span><span class="la-t"><b>${esc(t)}</b><small>${esc(s.text)}</small></span><span class="lt-go">Open →</span></button></li>`; }).join("");
-  overlay(`<div class="mh-day">Day ${d.day} · 🧪 Practice Lab</div><div class="mh-title">Pick an activity</div>`, `<ol class="la-list lab-picks">${items}</ol>`);
+  overlay(`<div class="mh-day">Day ${d.day} · 🧪 Case Drills</div><div class="mh-title">Pick an activity</div>`, `<ol class="la-list lab-picks">${items}</ol>`);
 }
 function dayStatusLine(d, st, sc){
   if(state.isAdmin) return `<b>${stepMods(d).length}</b> modules · <b>${d.topics.length}</b> topics`;
@@ -1220,7 +1220,7 @@ function dayStatusLine(d, st, sc){
   if(st === "done") return "✓ Completed";
   return "";
 }
-// 🧭 Tier 2 of the dashboard: a dark card on the left (🧰 Master Toolkit, with Start →) and, on the right, one dark strip of five tiles (program, lessons, ranking, batch sheet, tests today).
+// 🧭 Tier 2 of the dashboard: a dark card on the left (🧰 Master Toolkit, with Start →) and, on the right, one dark strip of five tiles (program, lessons, ranking, cohort tracker, tests today).
 function utilStrip(sc){
   const kt = COURSE.days.find((x) => x.modules.some((m) => m.kind === "tools")), ktm = kt && kt.modules.find((x) => x.kind === "tools");
   const n = COURSE.days.length, mods = COURSE.days.flatMap((d) => stepMods(d).map((m) => Object.assign({ day: d.day }, m)));
@@ -1237,18 +1237,18 @@ function utilStrip(sc){
     <div class="util-cards">
       <div class="util-card"><span class="util-pill">Master Toolkit</span>${ktm ? `<button type="button" class="util-go" onclick="openModule(${kt.day},'${ktm.id}')">Start →</button>` : `<button type="button" class="util-go" onclick="goto('desk')">Start →</button>`}</div>
     </div>
-    ${state.isAdmin ? `<div class="get-cert get-cert-admin"><b>GET CERTIFIED!</b><span>Trainees see their path to the ${esc(COURSE.role || "Specialist")} Certification here.</span><button type="button" class="get-cert-go" onclick="${sheet}">📋 Batch Sheet</button></div>`
+    ${state.isAdmin ? `<div class="get-cert get-cert-admin"><b>GET CERTIFIED!</b><span>Trainees see their path to the ${esc(COURSE.role || "Specialist")} Certification here.</span><button type="button" class="get-cert-go" onclick="${sheet}">📋 Cohort Tracker</button></div>`
       : `<div class="get-cert" role="region" aria-label="Get certified"><b>GET CERTIFIED!</b><span>Finish all ${n} days and pass every graded piece (${CSScore.PASS}% or better) to earn your ${esc(COURSE.role || "Specialist")} Certification.</span>
       <i class="get-cert-bar" aria-hidden="true"><i style="width:${pct}%"></i></i><small>${pct}% of the way there</small>
       <div class="get-cert-acts"><button type="button" class="get-cert-go" onclick="${nextDay ? `openDay(${nextDay.day})` : sheet}">${nextDay ? `Continue Day ${nextDay.day} →` : "See your result →"}</button><button type="button" class="get-cert-alt" onclick="${sheet}">My Scorecard</button></div></div>`}
   </section>`;
 }
-// 🧭 Tier 3: four columns × two rows: a card per day (Start / Continue / Review, ☰ Topics; 🎬 Videos | 🧪 Practice Lab at its
-// foot), then 🗂 Your Case, and the 📚 Atlas (two columns wide) (the Knowledge Base) in the bottom-right corner.
+// 🧭 Tier 3: four columns × two rows: a card per day (Start / Continue / Review, ☰ Topics; 🎬 Videos | 🧪 Case Drills at its
+// foot), then 🗂 Your Case, and the 📚 Compass (two columns wide) (the Resource Library) in the bottom-right corner.
 function dayCardHtml(d, sc){
   const st = state.isAdmin ? "new" : dayStatus(d), line = dayStatusLine(d, st, sc), v = videoMods(d).length, l = pickMods(d).length;
-  const foot = [v ? `<button class="dc-foot" onclick="openVideos(${d.day})">📹 Video${v > 1 ? "s" : ""} <span>· ${v}</span></button>` : "", l ? `<button class="dc-foot dc-lab" onclick="openLabs(${d.day})">🧪 Practice Lab <span>· ${l}</span></button>` : ""].filter(Boolean);
-  return `<article class="module-card day-card acad-card mc-${st}" id="day-${d.day}">
+  const foot = [v ? `<button class="dc-foot" onclick="openVideos(${d.day})">📹 Video${v > 1 ? "s" : ""} <span>· ${v}</span></button>` : "", l ? `<button class="dc-foot dc-lab" onclick="openLabs(${d.day})">🧪 Case Drills <span>· ${l}</span></button>` : ""].filter(Boolean);
+  return `<article class="module-card day-card circ-card mc-${st}" id="day-${d.day}">
     <div class="ac-head"><div class="mh-title"><span class="ac-day">Day ${d.day}<i class="ac-dot"> · </i></span>${esc(d.title)}</div>${!state.isAdmin && st !== "new" ? `<span class="ac-st ac-st-${st}" title="${esc(line.replace(/<[^>]+>/g, ""))}">${st === "done" ? "✓" : `${dayCount(d)}/${stepMods(d).length}`}</span>` : ""}</div>
     <div class="ac-body"><div class="module-icon" aria-hidden="true">${d.icon}</div><p class="ac-theme">${esc(d.theme)}</p></div>
     <div class="ac-act"><button class="module-start-btn" onclick="goto('day',${d.day})">${st === "done" ? "Review" : st === "open" ? "Continue" : "Start"}</button><button class="module-topics-btn" onclick="showTopics(${d.day})">☰ Topics <span>· ${d.topics.length}</span></button></div>
@@ -1258,20 +1258,20 @@ function dayCardHtml(d, sc){
 function viewDashboard(){
   const sc = state.isAdmin ? null : CSScore.compute(state.trainee, state.progress);
   const extra = [];
-  if(HAS_DESK()) extra.push(`<article class="module-card acad-card ac-tool" id="card-desk">
-    <div class="ac-head"><div class="mh-title">Your Case · Lien Desk</div></div>
+  if(HAS_DESK()) extra.push(`<article class="module-card circ-card ac-tool" id="card-desk">
+    <div class="ac-head"><div class="mh-title">Your Case · Lien Workbench</div></div>
     <div class="ac-body"><div class="module-icon" aria-hidden="true">🗂</div><p class="ac-theme">The Case File, Email, the Drafting Tool and the Net Sheet</p></div>
     <div class="ac-act"><button class="module-start-btn" onclick="goto('desk')">Start</button></div>
-    <div class="ac-foot ac-split">${window.CSCaseProfile ? `<button class="dc-foot" onclick="goto('caseprofile')">📁 Case Profile</button>` : ""}<button class="dc-foot" onclick="goto('desk');LNDesk.tab('mail')">✉️ Email</button></div></article>`);
+    <div class="ac-foot ac-split">${window.CSCaseProfile ? `<button class="dc-foot" onclick="goto('caseprofile')">📁 Case Dossier</button>` : ""}<button class="dc-foot" onclick="goto('desk');LNDesk.tab('mail')">✉️ Email</button></div></article>`);
   const cats = ["Liens", "Lien Verification", "Health Subro", "ERISA & Gov Plans", "Settlement", "Reductions", "Disbursement"];
-  const atlas = `<article class="module-card acad-card ac-atlas${COURSE.days.length + extra.length === 6 ? " ac-wide" : ""}" id="card-atlas">
-    <div class="ac-head"><div class="mh-title">Atlas</div></div>
-    <div class="ac-body"><div class="atlas-pills">${cats.map((c, k) => `<span class="atlas-pill ap-${k}">${esc(c)}</span>`).join("")}</div></div>
-    <div class="ac-act ac-atlas-act"><a class="atlas-open" href="${KB_URL}" target="_blank" rel="noopener">Open ↗</a></div></article>`;
-  const cards = COURSE.days.map((d) => dayCardHtml(d, sc)).concat(extra).slice(0, 7).concat(atlas);
-  return `<div class="acad-dash">${dashBanner()}${utilStrip(sc || { daysDone: 0 })}<div class="module-grid day-grid acad-grid">${cards.join("")}</div></div>`;
+  const compass = `<article class="module-card circ-card ac-compass${COURSE.days.length + extra.length === 6 ? " ac-wide" : ""}" id="card-compass">
+    <div class="ac-head"><div class="mh-title">Compass</div></div>
+    <div class="ac-body"><div class="compass-pills">${cats.map((c, k) => `<span class="compass-pill ap-${k}">${esc(c)}</span>`).join("")}</div></div>
+    <div class="ac-act ac-compass-act"><a class="compass-open" href="${KB_URL}" target="_blank" rel="noopener">Open ↗</a></div></article>`;
+  const cards = COURSE.days.map((d) => dayCardHtml(d, sc)).concat(extra).slice(0, 7).concat(compass);
+  return `<div class="circ-dash">${dashBanner()}${utilStrip(sc || { daysDone: 0 })}<div class="module-grid day-grid circ-grid">${cards.join("")}</div></div>`;
 }
-/* ---------- 🧪 the Practice Lab (as in EA / PA and CM): every day's simulations, on their own page ---------- */
+/* ---------- 🧪 the Case Drills (as in EA / PA and CM): every day's simulations, on their own page ---------- */
 function labStatus(m){
   const p = ((state.progress || {}).practice || {})[m.id];
   if(state.isAdmin) return { cls: "st-notstarted", icon: "🎯", text: "Trainees work this file at their desk" };
@@ -1282,35 +1282,35 @@ function labStatus(m){
   return p.best >= 80 ? { cls: "st-done", icon: "✅", text: `Completed · best ${p.best}/100 (${p.runs} run${p.runs === 1 ? "" : "s"})` }
     : { cls: "st-inprogress", icon: "◐", text: `Best ${p.best}/100 · aim for 80 (${p.runs} run${p.runs === 1 ? "" : "s"})` };
 }
-const labTitle = (m) => String(m.title || "").replace(/^(Simulation|Practice Lab|Practice Session|Practical Simulation)\s*:\s*/i, "") || m.title;
+const labTitle = (m) => String(m.title || "").replace(/^(Simulation|Case Drills|Practice Session|Practical Simulation)\s*:\s*/i, "") || m.title;
 function viewPracticeLab(){
   if(window.CSJobs) CSJobs.sync();
   const cards = COURSE.days.flatMap((d) => labMods(d).map((m) => ({ d, m })));
-  return `<section class="lab-hub"><p class="eyebrow">Practice Lab</p><h1>${HAS_DESK() ? "Hands-On Case Work Certification" : "Real-World Simulations Certification"}</h1>
-    <p class="lab-lead">${HAS_DESK() ? `You're the ${esc(COURSE.role || "Specialist")} on your assigned case. Every activity is a work order from the attorney, done in the real tools: the Case File, Email, the Drafting Tool and the Net Sheet. Providers, lienholders, the client and your trainer answer what you send, and each job is graded automatically from your work.` : `You're the ${esc(COURSE.role || "Specialist")} on John Doe's file. Each simulation hands you the documents as they arrive, then the calls, emails, figures and entries the job asks for. Every day's Practice Lab is open: start any of them at any time, and try again as often as you like.`}</p>
+  return `<section class="lab-hub"><p class="eyebrow">Case Drills</p><h1>${HAS_DESK() ? "Hands-On Case Work Mastery" : "Real-World Simulations Mastery"}</h1>
+    <p class="lab-lead">${HAS_DESK() ? `You're the ${esc(COURSE.role || "Specialist")} on your assigned case. Every activity is a work order from the attorney, done in the real tools: the Case File, Email, the Drafting Tool and the Net Sheet. Providers, lienholders, the client and your trainer answer what you send, and each job is graded automatically from your work.` : `You're the ${esc(COURSE.role || "Specialist")} on John Doe's file. Each simulation hands you the documents as they arrive, then the calls, emails, figures and entries the job asks for. Every day's Case Drills is open: start any of them at any time, and try again as often as you like.`}</p>
     ${HAS_DESK() ? `<div class="lab-tools">${[["file", "📁", "Case File (CMS)", "Your case's release, bills, PIP log, lien letters and costs"], ["mail", "✉️", "Email Simulator", "Send and receive: providers, lienholders, the client and your trainer answer"], ["drafts", "✍️", "Drafting Tool", "Reduction requests and the Closing Statement, with a live preview"], ["sheet", "📊", "Net Sheet (Google Sheets)", "The settlement, fee, costs and every balance, checked as you go"]].map(([k, ic, t, n]) => `<button class="lab-tool" onclick="goto('desk');LNDesk.tab('${k}')"><span class="lt-ic">${ic}</span><span><b>${t}</b><small>${n}</small></span><span class="lt-go">Open ↗</span></button>`).join("")}</div>` : ""}
     <div class="lab-grid">${cards.map(({ d, m }, i) => { const s = labStatus(m), sim = (window.CS_PRACTICE || {})[m.sim] || {}, n = (sim.scenarios || []).reduce((a, x) => a + x.steps.length, 0);
       const jb = JOB(m) ? CSJobs.brief(m) : null;
       const dayHead = !i || cards[i - 1].d.day !== d.day ? `<h2 class="lab-dayhead"><span>Day ${d.day}</span>${esc(d.title)}</h2>` : "";
       return `${dayHead}<div class="card lab-card${jb ? " lab-card-job" : ""}" onclick="goto('lab','${m.id}')">
-        <div class="lab-card-h"><div class="mh-day">Day ${d.day} · Practice Lab</div><div class="mh-title">${esc(jb ? jb.title : labTitle(m))}</div></div>
+        <div class="lab-card-h"><div class="mh-day">Day ${d.day} · Case Drills</div><div class="mh-title">${esc(jb ? jb.title : labTitle(m))}</div></div>
         <div class="lab-card-b"><div class="module-icon" aria-hidden="true">${d.icon || "🎯"}</div>
           <p class="lab-desc">${esc(jb ? jb.ask : m.note || sim.intro || "")}</p>
           <p class="lab-meta">${jb ? `Hands-on job · ${esc(jb.client)}'s case · graded when you submit` : `${(sim.scenarios || []).length} scenarios · ${n} steps · John Doe's file`}</p>
           <div class="lab-status ${s.cls}"><span>${s.icon}</span> ${esc(s.text)}</div>
           <button class="btn btn-primary lab-open" onclick="event.stopPropagation(); goto('lab','${m.id}')">${jb ? (s.cls === "st-notstarted" ? "Open the work order" : "Continue the job") : s.cls === "st-notstarted" ? "Open the simulation" : "Open again"} →</button></div></div>`; }).join("") || `<div class="card empty">No simulations yet.</div>`}</div></section>`;
 }
-// 🎯 A Skill Activity slide (the CM deck's layout): the task sequence, the case documents, where the work is done, ▶ Start.
-// 🎯 A Skill Activity in the deck is a link card to the 🧪 Practice Lab tab, where the activity itself is done (as in CM)
-// a Skill Activity's name: the hands-on job's, where the activity is a job in the Lien Desk
+// 🎯 A Skill Drill slide (the CM deck's layout): the task sequence, the case documents, where the work is done, ▶ Start.
+// 🎯 A Skill Drill in the deck is a link card to the 🧪 Case Drills tab, where the activity itself is done (as in CM)
+// a Skill Drill's name: the hands-on job's, where the activity is a job in the Lien Workbench
 function actTitle(m){ return typeof JOB === "function" && JOB(m) ? CSJobs.brief(m).title : labTitle(m); }
 function activityLinkHtml(m, d){
   const jb = typeof JOB === "function" && JOB(m) ? CSJobs.brief(m) : null, st = labStatus(m);
   return `<div class="sa-link"><div class="sa-card">
-    <p class="sa-eye">🎯 Skill Activity · Day ${d.day}</p>
+    <p class="sa-eye">🎯 Skill Drill · Day ${d.day}</p>
     <h3>${esc(jb ? jb.title : labTitle(m))}</h3>
-    <p class="sa-line">${jb ? `A hands-on job on your assigned case, worked in the Lien Desk and graded when you submit it` : "A real-world simulation, graded automatically"}</p>
-    <p class="sa-hint">Press <b>🧪 Practice Lab →</b> below to start it.</p>
+    <p class="sa-line">${jb ? `A hands-on job on your assigned case, worked in the Lien Workbench and graded when you submit it` : "A real-world simulation, graded automatically"}</p>
+    <p class="sa-hint">Press <b>🧪 Case Drills →</b> below to start it.</p>
     <p class="sa-status">${st.icon} ${esc(st.text)}</p>
   </div></div>`;
 }
@@ -1325,10 +1325,10 @@ function activityHtml(m, d, i){
       <p class="sa-status">${st.icon} ${esc(st.text)}</p></section>
     <section class="ag-focus"><h3>Today's Focus</h3><p class="ag-focus-line"><span class="ag-sq"></span>${esc(m.note || b.intro)}</p>
       <h4>📎 Case documents on your desk</h4><ul class="ag-keys sa-docs">${b.docs.slice(0, 10).map((x) => `<li>${esc(x)}</li>`).join("")}${b.docs.length > 10 ? `<li>… and ${b.docs.length - 10} more</li>` : ""}</ul>
-      <h4>🛠 Where you do the work</h4><p class="sa-apps">${b.apps.map((a) => `<span class="sa-app">${esc(a)}</span>`).join("")}${HAS_DESK() ? `<button class="btn btn-sm btn-ghost" onclick="goto('desk')">🗂 Lien Desk ↗</button>` : ""}</p>
+      <h4>🛠 Where you do the work</h4><p class="sa-apps">${b.apps.map((a) => `<span class="sa-app">${esc(a)}</span>`).join("")}${HAS_DESK() ? `<button class="btn btn-sm btn-ghost" onclick="goto('desk')">🗂 Lien Workbench ↗</button>` : ""}</p>
     </section></div>`;
 }
-// 🧰 the Skill Activity slide for a hands-on job: the work order and its steps, ▶ Start the job
+// 🧰 the Skill Drill slide for a hands-on job: the work order and its steps, ▶ Start the job
 function jobActivityHtml(m, d, i){
   const b = CSJobs.brief(m), st = labStatus(m);
   return `<div class="ag sa">
@@ -1336,24 +1336,24 @@ function jobActivityHtml(m, d, i){
       <button class="btn btn-primary sa-start" onclick="startActivity('${m.id}', ${i})">▶ ${st.cls === "st-notstarted" ? "Start the job" : "Continue the job"}</button>
       <p class="sa-status">${st.icon} ${esc(st.text)}</p></section>
     <section class="ag-focus"><h3>📨 Work order · ${esc(b.title)}</h3><p class="ag-focus-line"><span class="ag-sq"></span>${esc(b.ask)}</p>
-      <h4>🛠 Where you do the work</h4><p class="sa-apps">${b.apps.map((a) => `<span class="sa-app">${esc(a)}</span>`).join("")}<button class="btn btn-sm btn-ghost" onclick="goto('caseprofile')">📁 Case Profile ↗</button></p>
+      <h4>🛠 Where you do the work</h4><p class="sa-apps">${b.apps.map((a) => `<span class="sa-app">${esc(a)}</span>`).join("")}<button class="btn btn-sm btn-ghost" onclick="goto('caseprofile')">📁 Case Dossier ↗</button></p>
       <p class="sa-note">Hands-on, on ${esc(b.client)}'s case: graded automatically from the emails, drafts and Net Sheet you complete.</p>
     </section></div>`;
 }
-// ▶ from a Skill Activity slide: the simulation opens on its own page, and ← Back returns to the slide
+// ▶ from a Skill Drill slide: the simulation opens on its own page, and ← Back returns to the slide
 function startActivity(id, step){ state.labFrom = { day: state.dayNum, step }; goto("lab", id); }
 function backToSlide(){ const f = state.labFrom; state.labFrom = null; if(f && dayByNum(f.day)){ state.dayNum = f.day; state.step = f.step; return goto("player"); } goto("practice"); }
-// 🧰 a Practice Lab activity that is the job itself, done in the Lien Desk (js/cs-jobs.js)
+// 🧰 a Case Drills activity that is the job itself, done in the Lien Workbench (js/cs-jobs.js)
 const JOB = (m) => HAS_DESK() && window.CSJobs && CSJobs.has(m);
 function viewLab(){
   if(window.CSJobs) CSJobs.sync();
   const m = moduleById(state.labId), d = dayByNum(m.day) || COURSE.days.find((x) => x.modules.some((y) => y.id === m.id)) || {};
-  // 🧭 View 4 of the Virtual Circle Academy layout: the breadcrumb bar, then DAY n'S ACTIVITIES (25%) beside the activity's stage (75%)
+  // 🧭 View 4 of the Virtual Circle layout: the breadcrumb bar, then DAY n'S ACTIVITIES (25%) beside the activity's stage (75%)
   const acts = labMods(d), k = acts.findIndex((x) => x.id === m.id), title = JOB(m) ? CSJobs.brief(m).title : labTitle(m);
   const side = acts.map((x, j) => { const s = labStatus(Object.assign({ day: d.day }, x)), done = s.cls === "st-done", on = x.id === m.id;
     return `<li><button type="button" class="la-item${on ? " on" : done ? " done" : ""}" onclick="${on ? "" : `goto('lab','${x.id}')`}"${on ? ' aria-current="step"' : ""}><span class="la-n">${done && !on ? "✓" : j + 1}</span><span class="la-t"><b>${esc(JOB(x) ? CSJobs.brief(x).title : labTitle(x))}</b><small>${esc(s.text)}</small></span></button></li>`; }).join("");
-  return `<div class="lab-top"><button class="back-link" onclick="${state.labFrom ? "backToSlide()" : "goto('practice')"}">${state.labFrom ? `← Back to Day ${d.day}` : "← Back to the Practice Lab"}</button>
-      <nav class="lab-crumb" aria-label="Breadcrumb"><span>Practice Lab</span><span>Day ${d.day}</span><span>Activity ${k + 1} of ${acts.length}</span><b>${esc(title)}</b></nav>
+  return `<div class="lab-top"><button class="back-link" onclick="${state.labFrom ? "backToSlide()" : "goto('practice')"}">${state.labFrom ? `← Back to Day ${d.day}` : "← Back to the Case Drills"}</button>
+      <nav class="lab-crumb" aria-label="Breadcrumb"><span>Case Drills</span><span>Day ${d.day}</span><span>Activity ${k + 1} of ${acts.length}</span><b>${esc(title)}</b></nav>
       <button class="btn btn-ghost btn-sm" onclick="goto('day',${d.day})">Return to Day ${d.day}</button></div>
     <div class="lab-split">
       <aside class="lab-side"><h3>Day ${d.day}'s Activities</h3><ol class="la-list">${side}</ol>
@@ -1411,7 +1411,7 @@ function stepTo(i){
 }
 function showSlideMap(){
   const d = dayByNum(state.dayNum);
-  overlay(`<div class="mh-day">Day ${d.day} · Slide Map</div><div class="mh-title">${esc(d.title)}</div>`,
+  overlay(`<div class="mh-day">Day ${d.day} · Lesson Map</div><div class="mh-title">${esc(d.title)}</div>`,
     `<ol class="topic-list map-list">${stepsOf(d).map((s, i) => s.slide > 0 ? "" : `<li><button class="${i === state.step ? "on" : ""}" onclick="closeOverlay();stepTo(${i})"><b>${esc(s.slide === 0 ? `Module ${s.n} · ${modLabel(s.module)} · ${deckOf(s.module).slides.length} slides` : s.title)}</b>${s.type === "module" && !state.isAdmin && moduleDone(s.module) ? " <span>✓ done</span>" : ""}</button></li>`).join("")}</ol>`);
 }
 function frameFull(id){ const el = document.getElementById(id), req = el && (el.requestFullscreen || el.webkitRequestFullscreen); if(req) try{ const r = req.call(el); if(r && r.catch) r.catch(() => {}); }catch(e){} }
@@ -1447,7 +1447,7 @@ function agendaHtml(d){
 }
 
 // The day's steps, one at a time, in the CM course's player: the stage across the full width, and under it one bar:
-// Previous · Objectives · Slide Map · Step n of N · Full screen · Presenter view · Next.
+// Previous · Objectives · Lesson Map · Step n of N · Full screen · Presenter view · Next.
 function viewPlayer(){
   const d = dayByNum(state.dayNum), steps = stepsOf(d);
   const i = Math.max(0, Math.min(steps.length - 1, state.step || 0)), s = steps[i];
@@ -1457,18 +1457,18 @@ function viewPlayer(){
     body = agendaHtml(d);
     chipExtra = "";
   } else if(s.type === "activity"){
-    const m = s.module; head = `Skill Activity: ${actTitle(m)}`; chip = "🎯 Skill Activity"; body = activityHtml(m, d, i);
+    const m = s.module; head = `Skill Drill: ${actTitle(m)}`; chip = "🎯 Skill Drill"; body = activityHtml(m, d, i);
   } else if(s.type === "kb"){
-    head = "Knowledge Base"; chip = "📚 Knowledge Base";
+    head = "Resource Library"; chip = "📚 Resource Library";
     body = `<div class="sa-link"><div class="sa-card kb-card">
-      <p class="sa-eye">📚 Knowledge Base · Day ${d.day}</p>
-      <h3>Look it up in the Virtual Circle Knowledge Base</h3>
-      <p class="sa-line">The day's procedures, templates and reference documents, and anything else the team knows. Press <b>📚 Knowledge Base ↗</b> below to open it in a new tab, then <b>🏁 END of Module</b>.</p>
+      <p class="sa-eye">📚 Resource Library · Day ${d.day}</p>
+      <h3>Look it up in the Virtual Circle Resource Library</h3>
+      <p class="sa-line">The day's procedures, templates and reference documents, and anything else the team knows. Press <b>📚 Resource Library ↗</b> below to open it in a new tab, then <b>🏁 END of Module</b>.</p>
     </div></div>`;
   } else if(s.type === "module"){
     const m = s.module;
     if(s.slide != null){ state.slideAt = state.slideAt || {}; state.slideAt[m.id] = s.slide; }
-    head = m.title; banner = "";   /* (the step counter and the chip already say where you are) */ chip = m.kind === "video" && m.label ? `▶ ${m.label}` : m.kind === "practice" && /knowledge check/i.test(m.title) ? "✍️ Knowledge Check" : m.kind === "practice" ? "🎯 Simulation" : KIND[m.kind].chip;
+    head = m.title; banner = "";   /* (the step counter and the chip already say where you are) */ chip = m.kind === "video" && m.label ? `▶ ${m.label}` : m.kind === "practice" && /mastery scale/i.test(m.title) ? "✍️ Mastery Scale" : m.kind === "practice" ? "🎯 Simulation" : KIND[m.kind].chip;
     body = moduleBody(m);
   } else {
     const all = stepMods(d).every((m) => moduleDone(Object.assign({ day: d.day }, m)));
@@ -1483,16 +1483,16 @@ function viewPlayer(){
       <div class="done-actions"><button class="btn btn-ghost" onclick="goto('dashboard')">Back to the Dashboard</button>${next ? `<button class="btn btn-primary" onclick="goto('day',${next.day})">Day ${next.day} →</button>` : ""}</div>
     </div>`;
   }
-  // 🧭 the Virtual Circle Academy module banner: Day n · the day's title in gold and white, a thin gold progress bar, and under it
-  // CLASSROOM ACTIVITY (the agenda), SLIDE x OF y (a deck), SKILL ACTIVITY, ASSESSMENT or the step's kind
+  // 🧭 the Virtual Circle module banner: Day n · the day's title in gold and white, a thin gold progress bar, and under it
+  // CLASSROOM ACTIVITY (the agenda), SLIDE x OF y (a deck), SKILL DRILL, ASSESSMENT or the step's kind
   const sm = s.module, deck = s.type === "module" && s.slide != null ? deckOf(sm) : null;
-  const sub = s.type === "agenda" ? "Classroom Activity" : s.type === "activity" ? "Skill Activity" : s.type === "kb" ? "Knowledge Base" : s.type === "module" ? (IS_CHECK(sm) ? "Assessment" : AGENDA_TAG[sm.kind] || modLabel(sm)) : "Wrap-up";
+  const sub = s.type === "agenda" ? "Classroom Activity" : s.type === "activity" ? "Skill Drill" : s.type === "kb" ? "Resource Library" : s.type === "module" ? (IS_CHECK(sm) ? "Assessment" : AGENDA_TAG[sm.kind] || modLabel(sm)) : "Wrap-up";
   const title = s.type === "agenda" ? d.title : s.type === "activity" ? actTitle(sm) : head;
   const badge = deck ? `Slide ${s.slide + 1} of ${deck.slides.length}` : "";
-  // the footer's progress dots: one per unit of the day (the agenda, each lesson or deck, each activity, the Knowledge Base)
+  // the footer's progress dots: one per unit of the day (the agenda, each lesson or deck, each activity, the Resource Library)
   const units = []; steps.forEach((x, k) => { const key = x.type === "module" ? "m:" + x.module.id : x.type === "activity" ? "a:" + x.module.id : x.type; if(!units.length || units[units.length - 1].key !== key) units.push({ key, at: k, title: x.type === "module" ? modLabel(x.module) : x.title }); });
   const cur = units.reduce((a, u, k) => u.at <= i ? k : a, 0);
-  const nx = steps[i + 1], nextUp = nx ? (nx.type === "module" && nx.slide > 0 ? `Slide ${nx.slide + 1} · ${deckOf(nx.module).slides[nx.slide].title}` : nx.type === "activity" ? `🧪 ${actTitle(nx.module)}` : nx.type === "module" ? (nx.module.title || modLabel(nx.module)) : nx.title) : (kcDone(d) ? "🏁 END of Module" : "✍️ Knowledge Check");
+  const nx = steps[i + 1], nextUp = nx ? (nx.type === "module" && nx.slide > 0 ? `Slide ${nx.slide + 1} · ${deckOf(nx.module).slides[nx.slide].title}` : nx.type === "activity" ? `🧪 ${actTitle(nx.module)}` : nx.type === "module" ? (nx.module.title || modLabel(nx.module)) : nx.title) : (kcDone(d) ? "🏁 END of Module" : "✍️ Mastery Scale");
   return `<div class="player">
     <div class="player-main">
       <section class="stage stage-${s.type === "activity" ? "module stage-activity" : s.type === "kb" ? "module stage-kb" : s.type}${deck ? " stage-deck" : ""}">
@@ -1508,15 +1508,15 @@ function viewPlayer(){
       <div class="player-bar">
         <div class="pb-left">
           <button class="btn btn-ghost pb-prev" ${i === 0 ? "disabled" : ""} onclick="stepTo(${i - 1})">← Previous</button>
-          <button class="btn btn-orange pb-map" onclick="showSlideMap()">🗺 Slide Map</button>
+          <button class="btn btn-orange pb-map" onclick="showSlideMap()">🗺 Lesson Map</button>
           <span class="pb-dots" aria-label="Unit ${cur + 1} of ${units.length}">${units.map((u, k) => `<button type="button" class="pb-dot${k === cur ? " on" : k < cur ? " past" : ""}" title="${esc(u.title)}" aria-label="${esc(u.title)}" onclick="stepTo(${u.at})"></button>`).join("")}</span>
           <span class="mono step-count">Step ${i + 1} of ${steps.length}</span>
           <span class="pb-tools"><button class="btn btn-ghost pb-obj" onclick="goto('day',${d.day})" title="Objectives">📋<span> Objectives</span></button><button class="btn btn-ghost pb-full" onclick="stageFullScreen()" title="Full screen">⛶<span> Full screen</span></button><button class="btn btn-ghost pb-pres" onclick="openPresenter()" title="Presenter view">🖥<span> Presenter view</span></button></span>
         </div>
         <div class="pb-right">
           <span class="pb-next-up" title="${esc(nextUp)}"><small>Next up</small><b>${esc(nextUp)}</b></span>
-          ${s.type === "kb" ? `<a class="btn btn-orange kb-btn" href="${KB_URL}" target="_blank" rel="noopener">📚 Knowledge Base ↗</a>` : ""}
-          ${s.type === "activity" && i < steps.length - 1 ? `<button class="btn btn-primary next-btn" onclick="stepTo(${i + 1});startActivity('${s.module.id}',${i + 1})">🧪 Practice Lab →</button>` : i < steps.length - 1 ? `<button class="btn btn-primary next-btn" onclick="stepTo(${i + 1})">Next →</button>` : (kcDone(d) || (s.type === "module" && IS_KC(s.module)) ? `<button class="btn btn-primary next-btn" onclick="endModule()">🏁 END of Module</button>` : `<button class="btn btn-primary next-btn" onclick="endModule()">✍️ Knowledge Check first →</button>`)}
+          ${s.type === "kb" ? `<a class="btn btn-orange kb-btn" href="${KB_URL}" target="_blank" rel="noopener">📚 Resource Library ↗</a>` : ""}
+          ${s.type === "activity" && i < steps.length - 1 ? `<button class="btn btn-primary next-btn" onclick="stepTo(${i + 1});startActivity('${s.module.id}',${i + 1})">🧪 Case Drills →</button>` : i < steps.length - 1 ? `<button class="btn btn-primary next-btn" onclick="stepTo(${i + 1})">Next →</button>` : (kcDone(d) || (s.type === "module" && IS_KC(s.module)) ? `<button class="btn btn-primary next-btn" onclick="endModule()">🏁 END of Module</button>` : `<button class="btn btn-primary next-btn" onclick="endModule()">✍️ Mastery Scale first →</button>`)}
         </div>
       </div>
     </div>
@@ -1530,7 +1530,7 @@ function moduleBody(m){
     return `<div class="lab-box"><div class="lab-case"><span class="mono">${esc(c.caseNo)}</span><h3>Your case: ${esc(c.client.first)} ${esc(c.client.last)}</h3><p>DOL ${esc(c.dol)} · ${esc(c.facts)}</p></div>
       ${m.note ? `<p class="lab-note">${esc(m.note)}</p>` : ""}
       <ol class="lab-tasks">${list.map((t) => `<li class="${t.ok ? "ok" : ""}">${t.ok ? "✅" : "⬜"} ${esc(t.t)}</li>`).join("")}</ol>
-      <div class="lab-foot"><span class="mono">${done}/${list.length} done</span><button class="btn btn-primary" onclick="goto('desk')">🗂 Open the Lien Desk →</button></div></div>
+      <div class="lab-foot"><span class="mono">${done}/${list.length} done</span><button class="btn btn-primary" onclick="goto('desk')">🗂 Open the Lien Workbench →</button></div></div>
       ${state.isAdmin ? "" : LNDesk.gradeCard(m.stage, `Day ${deskDay(m.stage)} score (automated grader)`)}`;
   }
   if((m.kind === "video" || m.kind === "videos") && !CSVideos.unlocked(m)) return CSVideos.lockedHtml(m);   // 🔒 until the trainer opens it
@@ -1609,7 +1609,7 @@ function trainerNotes(d, s){
 }
 // The trainee's answers (process questions), kept in progress:<id> as { answers: { <module id>: [answer, …] } }.
 function answersOf(id, rec){ const a = ((rec || state.progress) || {}).answers || {}; return a[id] || []; }
-// progress:<id> (the process-question answers and the Lien Desk), saved a moment after the last change.
+// progress:<id> (the process-question answers and the Lien Workbench), saved a moment after the last change.
 let progressTimer = null;
 function saveProgress(){
   if(state.isAdmin || !state.traineeId || !state.progress) return;
@@ -1712,7 +1712,7 @@ async function loadAdmin(){
       Object.entries(values).forEach(([k, v]) => { try{ prog[k.slice(9)] = JSON.parse(v); }catch(e){} });
     }
     state.admin.progress = prog;
-    // the Lien Desk assignments (assign:<id>)
+    // the Lien Workbench assignments (assign:<id>)
     const ak = rows.map((r) => "assign:" + r.id), asg = {};
     for(let i = 0; i < ak.length; i += 100){
       const {values} = await api("/api/storage/get-many", {keys: ak.slice(i, i + 100)});
@@ -1738,7 +1738,7 @@ async function assignCase(id, caseId){
   try{ await kvSet("assign:" + id, a); state.admin.assign[id] = a; toast(caseId ? "Case assigned." : "Assignment cleared: the trainee gets their own case."); }catch(e){ toast(e.message); }
   render();
 }
-// a real fully executed release from the trainer: kept in release:<id>, and it lands in the trainee's Lien Desk inbox
+// a real fully executed release from the trainer: kept in release:<id>, and it lands in the trainee's Lien Workbench inbox
 function uploadRelease(id, input){
   const f = input.files && input.files[0]; if(!f) return;
   if(f.size > 5 * 1024 * 1024){ toast("That file is over 5 MB. Upload a smaller PDF."); return; }
@@ -1749,7 +1749,7 @@ function uploadRelease(id, input){
       await kvSet("release:" + id, { name: f.name, url: rd.result, at });
       const a = Object.assign({}, (state.admin.assign || {})[id] || {}, { releaseAt: at, releaseName: f.name });
       await kvSet("assign:" + id, a); state.admin.assign[id] = a;
-      toast("Release uploaded. It's in the trainee's Lien Desk inbox the next time they open it.");
+      toast("Release uploaded. It's in the trainee's Lien Workbench inbox the next time they open it.");
     }catch(e){ toast(e.message); }
     render();
   };
@@ -1774,7 +1774,7 @@ async function saveCourseLinks(){
 }
 // Admin: the batch on one page, every trainee once. Tiles (how many are ready, need work, in progress, not started:
 // each filters the table), a search and batch filter, then one table: each day's score or status, the average, the
-// result and what to check next. ▸ Open shows everything about one trainee in one panel (Scorecard, Lien Desk case,
+// result and what to check next. ▸ Open shows everything about one trainee in one panel (Scorecard, Lien Workbench case,
 // answers, access). Course links sit folded at the bottom.
 function viewAdmin(){
   if(state.admin.rows == null && !state.admin.loading) setTimeout(loadAdmin, 0);
@@ -1785,7 +1785,7 @@ function viewAdmin(){
   // Report · Trainees & Actions, under the navy batch banner) and 🛡 Admin Master Control (Trainee files · Videos · Course links)
   return TVCAdmin.html({
     files: `<div class="ad-files" id="sc-admin">
-      <p class="sc-note">One trainee's answers${HAS_DESK() ? ", Lien Desk case" : ""} and access, in one place.</p>
+      <p class="sc-note">One trainee's answers${HAS_DESK() ? ", Lien Workbench case" : ""} and access, in one place.</p>
       <div class="ad-bar"><select id="ad-file-pick" aria-label="Trainee">${state.admin.loading && !all.length ? "<option>Loading…</option>" : !all.length ? "<option>No trainees yet</option>" : all.slice().sort((x, y) => (x.name || x.id).localeCompare(y.name || y.id)).map((r) => `<option value="${esc(r.id)}">${esc(r.name || r.id)}${r.batch ? " · " + esc(r.batch) : ""}${r.archived || r.rejected ? " · access removed" : ""}</option>`).join("")}</select>
         <button class="btn btn-primary btn-sm" ${all.length ? "" : "disabled"} onclick="openTrainee(document.getElementById('ad-file-pick').value)">▸ Open</button>
         <button class="btn btn-ghost btn-sm" onclick="loadAdmin()">↻ Refresh</button></div>
@@ -1801,20 +1801,20 @@ function viewAdmin(){
 function adminFilter(v){ state.admin.filter = state.admin.filter === v ? "" : v; render(); }
 function adminBatch(v){ state.admin.batch = v; render(); }
 function adminSearch(v){ state.admin.q = v; clearTimeout(adminSearch.t); adminSearch.t = setTimeout(() => { render(); const i = document.querySelector(".ad-q"); if(i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }, 250); }
-// One trainee, in one panel: 🏅 Scorecard · 🗂 Lien Desk · ✍️ Answers · 🔑 Access (tabs, one shown at a time).
+// One trainee, in one panel: 🏅 Scorecard · 🗂 Lien Workbench · ✍️ Answers · 🔑 Access (tabs, one shown at a time).
 function openTrainee(id, tab){
   const r = (state.admin.rows || []).find((x) => x.id === id); if(!r) return;
   const P = (state.admin.progress || {})[id], a = (state.admin.assign || {})[id] || {}, sm = LNDesk.summary(r, P);
   const t = tab || "score", tb = (k, l) => `<button type="button" class="${t === k ? "on" : ""}" onclick="openTrainee('${esc(id)}','${k}')">${l}</button>`;
   const desk = `<div class="ad-desk"><label class="field"><span>Case</span><select onchange="assignCase('${esc(id)}', this.value)"><option value="">Their own case</option>${LNDesk.cases.map((c) => `<option value="${c.id}" ${a.caseId === c.id ? "selected" : ""}>${esc(c.client.first)} ${esc(c.client.last)}</option>`).join("")}</select></label>
-      <p>${sm ? `${sm.grade ? `<b>🏅 Day ${deskDay("day2")}: ${sm.grade.day2.score} · Day ${deskDay("day3")}: ${sm.grade.day3.score}</b><br>` : ""}${esc(sm.caseId)} · ${sm.emails} emails · release ${sm.exec ? "✓" : "—"}` : "The trainee hasn't opened the Lien Desk yet."}</p>
+      <p>${sm ? `${sm.grade ? `<b>🏅 Day ${deskDay("day2")}: ${sm.grade.day2.score} · Day ${deskDay("day3")}: ${sm.grade.day3.score}</b><br>` : ""}${esc(sm.caseId)} · ${sm.emails} emails · release ${sm.exec ? "✓" : "—"}` : "The trainee hasn't opened the Lien Workbench yet."}</p>
       <label class="btn btn-ghost btn-sm" style="cursor:pointer">⬆ Upload the fully executed release<input type="file" accept="application/pdf,image/*" style="display:none" onchange="uploadRelease('${esc(id)}', this)"></label>${a.releaseName ? ` <small>${esc(a.releaseName)}</small>` : ""}
-      <p class="sc-note">Upload a fully executed release to send it to the trainee's Lien Desk inbox (the simulator sends one too).</p></div>`;
+      <p class="sc-note">Upload a fully executed release to send it to the trainee's Lien Workbench inbox (the simulator sends one too).</p></div>`;
   const access = `<p>Trainees are approved on the Virtual Circle Training Portal; removing access here stops them opening this course only.</p>
       ${r.archived || r.rejected ? `<button class="btn btn-ghost" onclick="setTraineeFlag('${esc(id)}','restore')">Restore access</button>` : `<button class="btn btn-ghost" onclick="setTraineeFlag('${esc(id)}','archive')">Remove access</button>`}`;
   const bodyOf = { score: `<div class="sc-card">${CSScore.cardHtml(r, P)}</div>`, desk, answers: answersHtml(id), access };
   overlay(`<div class="mh-day">${esc(r.batch || "")}${r.lastActive ? ` · last active ${esc(new Date(r.lastActive).toLocaleString())}` : ""}</div><div class="mh-title">${esc(r.name || id)}</div>
-    <div class="ad-tabs">${tb("score", "🏅 Scorecard")}${HAS_DESK() ? tb("desk", "🗂 Lien Desk") : ""}${tb("answers", "✍️ Answers")}${tb("access", "🔑 Access")}</div>`, bodyOf[t]);
+    <div class="ad-tabs">${tb("score", "🏅 Scorecard")}${HAS_DESK() ? tb("desk", "🗂 Lien Workbench") : ""}${tb("answers", "✍️ Answers")}${tb("access", "🔑 Access")}</div>`, bodyOf[t]);
   const o = document.querySelector("#overlay .overlay-card"); if(o) o.classList.add("ad-panel");
 }
 function viewPending(){
@@ -1843,7 +1843,7 @@ function render(){
   else { state.view = "dashboard"; main = viewDashboard(); }
   app.innerHTML = (state.view === "pendingApproval" ? "" : topbar()) + `<main class="${state.view === "desk" ? "main-wide" : state.view === "player" || state.view === "day" ? "main-player" : state.view === "lab" ? "main-lab" : state.view === "practice" ? "main-dash main-practice" : state.view === "caseprofile" ? "main-dash main-practice main-cp" : state.view === "dashboard" ? "main-dash" : ""}">${main}</main>` + footer();
   if(window.CSPresenter) CSPresenter.refresh();
-  if(document.querySelector(".ld-sheet")) LNDesk.after();   // the Lien Desk, or a Net Sheet embedded in a day's step
+  if(document.querySelector(".ld-sheet")) LNDesk.after();   // the Lien Workbench, or a Net Sheet embedded in a day's step
 }
 
 /* ---------- boot ---------- */
@@ -1880,7 +1880,7 @@ function render(){
 <script src="/js/cs-jobs.js?v=2026.12.10h"></script>
 <script src="/js/tvc-hero-logo.js?v=2"></script>
 <script src="/js/tvc-design.js"></script>
-<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.10e">
+<link rel="stylesheet" href="/css/cs-circle.css?v=2026.12.11">
 <link rel="stylesheet" href="/css/tvc-look.css?v=2026.12.11">
     <!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an Virtual Circle admin presses it in the Portal -->
     <script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>

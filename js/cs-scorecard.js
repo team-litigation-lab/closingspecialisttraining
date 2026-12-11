@@ -1,7 +1,7 @@
 /* ============================================================
    🏅 The Scorecard: every graded piece of the Settlement and Liens Specialist Track in one place, against one pass mark.
 
-   For each day: the practice session or simulation (its best score), the case work (the Lien Desk's automated
+   For each day: the practice session or simulation (its best score), the case work (the Lien Workbench's automated
    grader, Days 4 and 5) and the process questions (the answer grader, Day 4), the day's score (the average of its
    graded pieces), whether the day's steps are done, and a result:
      Passed       the day's steps are done and every graded piece is at the pass mark or above
@@ -14,8 +14,8 @@
    💡 what could have been done better, all written from what was saved (and saying so when a detail wasn't).
 
    Nothing new is saved: it reads what the course already keeps. The trainee record (trainee:<id>: dayProgress, with
-   each day's done flag and the Lien Desk's deskScore) and the progress record (progress:<id>: practice[<module>]
-   {best, last, runs}, answerGrades[<module>] {score, covered, total, per}, answers, and desk: the Lien Desk's grade by part).
+   each day's done flag and the Lien Workbench's deskScore) and the progress record (progress:<id>: practice[<module>]
+   {best, last, runs}, answerGrades[<module>] {score, covered, total, per}, answers, and desk: the Lien Workbench's grade by part).
    The pages are the standard Scorecard (js/tvc-scorecard.js, plugged in by js/cs-scorecard-setup.js): trainees open
    🏅 Scorecard in the top bar (their own card); trainers open 🏅 Scorecards (every approved trainee, by batch, read again
    by itself while the page is open), and Admin → ▸ Open shows one trainee's card in the same format.
@@ -32,7 +32,7 @@ function piecesOf(d, rec, prog){
   const out = [];
   d.modules.forEach((m) => {
     if(m.kind === "practice") out.push({ kind: "practice", label: px[m.id] && px[m.id].job ? "Hands-on job" : "Practice", title: (px[m.id] && px[m.id].title) || m.title, score: px[m.id] ? px[m.id].best : null, extra: px[m.id] ? `${px[m.id].runs} run${px[m.id].runs === 1 ? "" : "s"}, last ${px[m.id].last}` : "" });
-    if(m.kind === "lab") out.push({ kind: "case", label: "Case work", title: m.title, score: typeof dp.deskScore === "number" ? dp.deskScore : null, extra: "Lien Desk, automated grader" });
+    if(m.kind === "lab") out.push({ kind: "case", label: "Case work", title: m.title, score: typeof dp.deskScore === "number" ? dp.deskScore : null, extra: "Lien Workbench, automated grader" });
     if(m.kind === "questions") out.push({ kind: "questions", label: "Process questions", title: m.title, score: ag[m.id] ? ag[m.id].score : null, extra: ag[m.id] ? `${ag[m.id].covered} of ${ag[m.id].total} key concepts` : "" });
   });
   return { pieces: out, done: !!dp.done, started: !!(dp.done || dp.step || Object.keys(dp.modules || {}).length) };
@@ -74,7 +74,7 @@ const passLine = (v) => v >= PASS ? `${PASS} passes: this passes.` : `${PASS} pa
 
 /* ---------- 🧾 why each score: a row per graded piece, explained from what the course already saved ----------
    Practice: practice[<module>] {best, last, runs} (the run's step-by-step feedback is shown during the run, not saved).
-   Case work: the Lien Desk's grade, kept in progress.desk.cases[<case>].grade[<stage>] {score, items: label, max, got, note}.
+   Case work: the Lien Workbench's grade, kept in progress.desk.cases[<case>].grade[<stage>] {score, items: label, max, got, note}.
    Process questions: answerGrades[<module>] {score, covered, total, per: [{c, t, w}]}, and the saved answers (the
    concepts an answer missed are named only when re-checking that answer gives the count the grader saved). */
 function deskGrade(prog, stage){
@@ -94,36 +94,36 @@ function practiceRow(d, m, prog){
     wrong: b < 100 ? [`${100 - b} of the 100 points were lost. Which steps were missed wasn't recorded: the session shows each step's feedback during the run only.`] : [],
     better: b >= 100 ? [] : [b >= PASS ? "Practice again to lift the score: read each step's feedback before moving on." : `Go back over the feedback, then practice again: aim for ${PASS} or more.`] };
 }
-// 🧰 a Practice Lab job (js/cs-jobs.js): hands-on work in the Lien Desk, graded step by step from the work itself
+// 🧰 a Case Drills job (js/cs-jobs.js): hands-on work in the Lien Workbench, graded step by step from the work itself
 function jobRow(d, m, r){
   const b = isNum(r.best) ? r.best : 0, steps = Array.isArray(r.steps) ? r.steps : [];
   const done = steps.filter((s) => s.got >= s.w), part = steps.filter((s) => s.got > 0 && s.got < s.w), none = steps.filter((s) => !(s.got > 0));
-  return { name: r.title || m.title, sub: `Hands-on job · Lien Desk${r.submitted ? ` · submitted ${plural(r.runs || 1, "time")}` : ""}`, score: b,
-    why: [`Graded automatically from the work in the Lien Desk, step by step${isNum(r.last) && r.last !== b ? ` (now ${r.last}; the best is kept)` : ""}.`,
+  return { name: r.title || m.title, sub: `Hands-on job · Lien Workbench${r.submitted ? ` · submitted ${plural(r.runs || 1, "time")}` : ""}`, score: b,
+    why: [`Graded automatically from the work in the Lien Workbench, step by step${isNum(r.last) && r.last !== b ? ` (now ${r.last}; the best is kept)` : ""}.`,
       ...steps.map((s) => `${s.t}: ${s.got}/${s.w}`), passLine(b)],
     great: done.map((s) => `Done: ${s.t}.`),
     wrong: [...part.map((s) => `Part done: ${s.t} (${s.got}/${s.w}).`), ...none.map((s) => `Not done yet: ${s.t}.`)],
-    better: b >= 100 ? [] : [...part, ...none].slice(0, 3).map((s) => `Finish in the Lien Desk: ${s.t}.`) };
+    better: b >= 100 ? [] : [...part, ...none].slice(0, 3).map((s) => `Finish in the Lien Workbench: ${s.t}.`) };
 }
 function caseRow(d, m, rec, prog){
   const dp = ((rec || {}).dayProgress || {})[d.day] || ((rec || {}).dayProgress || {})[String(d.day)] || {};
   const s = isNum(dp.deskScore) ? dp.deskScore : null;
   if(s == null) return { name: m.title, sub: "Case work · not graded yet", score: null,
-    why: ["Not graded yet, so it isn't in the day's score."], great: [], wrong: [], better: ["Work the case in the Lien Desk: the automated grader scores it as you go."] };
+    why: ["Not graded yet, so it isn't in the day's score."], great: [], wrong: [], better: ["Work the case in the Lien Workbench: the automated grader scores it as you go."] };
   const g = deskGrade(prog, m.stage), items = g && g.score === s && Array.isArray(g.items) ? g.items : null;
   const pts = (i) => `${i.got}/${i.max}`;
-  if(!items) return { name: m.title, sub: "Case work · Lien Desk grader", score: s,
-    why: [`The Lien Desk's automated grader: ${s} of 100 points.`, passLine(s)],
+  if(!items) return { name: m.title, sub: "Case work · Lien Workbench grader", score: s,
+    why: [`The Lien Workbench's automated grader: ${s} of 100 points.`, passLine(s)],
     great: s >= PASS ? [`Passed at ${s}: most of the case work done right.`] : [],
     wrong: s < 100 ? [`${100 - s} of the 100 points were lost. Which parts lost them wasn't saved with this score.`] : [],
-    better: s < 100 ? ["Open the Lien Desk: its score card lists each part's points, so you can see what's left to finish."] : [] };
+    better: s < 100 ? ["Open the Lien Workbench: its score card lists each part's points, so you can see what's left to finish."] : [] };
   const full = items.filter((i) => i.got >= i.max), lost = items.filter((i) => i.got < i.max);
-  return { name: m.title, sub: "Case work · Lien Desk grader", score: s,
-    why: [`The Lien Desk's automated grader: the points of its ${items.length} parts add up to ${s} of 100.`,
+  return { name: m.title, sub: "Case work · Lien Workbench grader", score: s,
+    why: [`The Lien Workbench's automated grader: the points of its ${items.length} parts add up to ${s} of 100.`,
       `By part: ${items.map((i) => pts(i)).join(" · ")}.`, passLine(s)],
     great: full.map((i) => `${i.label}: full marks (${pts(i)}).`),
     wrong: lost.map((i) => `${i.label}: ${pts(i)}${i.note ? ` (${i.note})` : ""}.`),
-    better: lost.map((i) => `${i.label}: finish it in the Lien Desk (${Math.round((i.max - i.got) * 10) / 10} points to gain).`) };
+    better: lost.map((i) => `${i.label}: finish it in the Lien Workbench (${Math.round((i.max - i.got) * 10) / 10} points to gain).`) };
 }
 function questionsRow(d, m, prog){
   const g = ((prog || {}).answerGrades || {})[m.id];

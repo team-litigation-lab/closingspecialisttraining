@@ -1,6 +1,6 @@
 /* ============================================================
-   📁 Case Profile: the trainee's assigned case as a reference dossier (Virtual Circle Client / Case Profile view).
-   The case is the one the Lien Desk plays (LNDesk.caseOf(): assigned by the trainer in Admin → Trainees → Case,
+   📁 Case Dossier: the trainee's assigned case as a reference dossier (Virtual Circle Client / Case Dossier view).
+   The case is the one the Lien Workbench plays (LNDesk.caseOf(): assigned by the trainer in Admin → Trainees → Case,
    or the trainee's own case), so the profile, the emails, the Net Sheet and the grader never disagree.
    Twelve tabs, in two rows of six. A trainer can open any of the cases; only a trainer sees the case's
    answer key (its challenges): a trainee gets neutral cues of what to check.
@@ -50,7 +50,7 @@
   function tabBody(c, k){
     const f = F(), g = gross(c), med = c.payees.filter((p) => !isLien(p)), liens = c.payees.filter(isLien);
     switch(k){
-      case "first": return `<p>This is ${hl(name(c))}'s file, and it is ${hl("your case for the whole track")}: every email, the Net Sheet, your reduction requests and the Closing Statement are worked on it in the 🗂 Lien Desk. Keep this profile open beside your work and check every name, date and figure against it.</p>
+      case "first": return `<p>This is ${hl(name(c))}'s file, and it is ${hl("your case for the whole track")}: every email, the Net Sheet, your reduction requests and the Closing Statement are worked on it in the 🗂 Lien Workbench. Keep this profile open beside your work and check every name, date and figure against it.</p>
         ${kv([["Client", E(name(c)) + (c.client.spouse ? ` and ${E(c.client.spouse)}` : "") + (c.client.guardian ? ` (a minor), through ${E(c.client.guardian)}` : "")], ["Case No.", `<span class="mono">${E(c.caseNo)}</span>`], ["Date of loss", E(c.dol)], ["Settled for", money(g)], ["Your attorney", E(f.attorney || "")], ["Your firm", E(f.name || "")]])}
         <p class="cp-note">📌 One source of truth: if a document you receive disagrees with this profile, the document is what you check, request again or flag to your attorney.</p>`;
       case "snap": return kv([["Client", E(name(c))], ["Date of birth", E(c.client.dob)], ["Phone", E(c.client.phone)], ["Email", E(c.client.email)], ["Address", E(c.client.address)],
@@ -97,7 +97,7 @@
           liens.length ? `${hl("Lien notices and payoff letters")}: ${liens.map((p) => E(p.name)).join(", ")}.` : "",
           `${hl("Cost ledger")}: ${c.costs.length} receipted expense${c.costs.length === 1 ? "" : "s"}.`,
           `${hl("Retainer")}: the fee tier (${E(c.fee.pct)}).`,
-          `All of them are in the 🗂 Lien Desk → 📁 Case File.`]);
+          `All of them are in the 🗂 Lien Workbench → 📁 Case File.`]);
       case "dos": return `<div class="cp-2"><div><h4>✅ Do</h4>${list(["Square every balance with the PIP log and the health payments.", "Ask for an updated bill or payoff when a statement is old.", "Put a reason and the math in every reduction request.", "Match the Closing Statement to the Net Sheet exactly.", "Use the naming conventions and subject lines every time."])}</div>
           <div><h4>⛔ Don't</h4>${list(["Pay from a statement you haven't confirmed is current.", "Disburse before every lien is resolved in writing.", "Promise the client a number before the attorney approves it.", "Send a reduction request to the wrong provider or without the DOL.", "Leave a lien off the Net Sheet because it 'won't reduce'."])}</div></div>`;
     }
@@ -136,7 +136,7 @@
     const s0 = c.settlements[0] || {};
     return `<section class="cp">
       ${st().isAdmin ? `<div class="cp-admin"><label>Preview a case <select onchange="CSCaseProfile.pick(this.value)">${all.map((x) => `<option value="${E(x.id)}"${x.id === c.id ? " selected" : ""}>${E(x.client.first + " " + x.client.last)} · ${E(x.caseNo)}</option>`).join("")}</select></label>${assignBar(c)}</div>` : ""}
-      <header class="cp-hero"><div class="cp-emblem" aria-hidden="true">⚖️</div><div><p class="cp-kicker">Case Work Certification · Your Case File</p>
+      <header class="cp-hero"><div class="cp-emblem" aria-hidden="true">⚖️</div><div><p class="cp-kicker">Case Work Mastery · Your Case File</p>
         <h1>${E(name(c))} v. ${E(String(s0.insured || s0.carrier || "Defendant").replace(/\s*\(.*\)\s*$/, ""))}</h1>
         <p class="cp-sub">Personal Injury · ${E((c.facts || "").split(/[.;]/)[0])} · ${c.venue ? `${E(c.venue.county)} County, ${E(c.venue.state)}` : ""} · Case ${E(c.caseNo)}</p>
         <p class="cp-epi">"Settled for ${money(gross(c))} · ${c.payees.filter(isLien).length} lien${c.payees.filter(isLien).length === 1 ? "" : "s"} and ${c.payees.filter((p) => !isLien(p)).length} provider${c.payees.filter((p) => !isLien(p)).length === 1 ? "" : "s"} to resolve before closing"</p></div></header>

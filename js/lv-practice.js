@@ -1,16 +1,16 @@
 /* ============================================================
-   Lien Verification course: the knowledge checks and practical simulations for Days 1 to 3.
+   Lien Verification course: the mastery scales and practical simulations for Days 1 to 3.
    Same format as js/cs-practice.js (see its header comment); this file only adds sims to window.CS_PRACTICE.
    Every fact comes from the day's deck (decks/lv-day1 … lv-day3) or the LV Guide in js/cs-course.js.
    Clients are always "John Doe"; every provider, funder and agency named here is fictional.
-   Knowledge Checks: 20 knowledge questions + 5 process questions (proc: true).
+   Mastery Scales: 20 knowledge questions + 5 process questions (proc: true).
    Practical Simulations: work on John Doe's file, from the documents in each brief.
    ============================================================ */
 Object.assign(window.CS_PRACTICE, {
 
   /* ---------------- Day 1 ---------------- */
   "lv1-check": {
-    title: "Day 1 Knowledge Check",
+    title: "Day 1 Mastery Scale",
     intro: "Twenty questions on Day 1 (what a lien is, the types of liens, why we verify, the settlement math, the ROI) and five on the process, in order.",
     scenarios: [
       {
@@ -269,7 +269,7 @@ Object.assign(window.CS_PRACTICE, {
 
   /* ---------------- Day 2 ---------------- */
   "lv2-check": {
-    title: "Day 2 Knowledge Check",
+    title: "Day 2 Mastery Scale",
     intro: "Twenty questions on Day 2 (the Lien Balance Verification request, the CMS steps, the Final Lien Ledger and tracking) and five on the process, in order.",
     scenarios: [
       {
@@ -515,7 +515,7 @@ Object.assign(window.CS_PRACTICE, {
 
   /* ---------------- Day 3 ---------------- */
   "lv3-check": {
-    title: "Day 3 Knowledge Check",
+    title: "Day 3 Mastery Scale",
     intro: "Twenty questions on Day 3 (the entities that can hold a lien, funders, duplicate liens, ChartSwap and the key takeaways) and five on the process, in order.",
     scenarios: [
       {

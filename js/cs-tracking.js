@@ -1,12 +1,12 @@
 /* ============================================================
-   📋 Facilitator tracking (Virtual Circle Academy View 5): two more tabs in Admin → 🏅 Scorecard.
+   📋 Facilitator tracking (Virtual Circle View 5): two more tabs in Admin → 🏅 Scorecard.
 
-   📋 Batch Sheet                one trainee at a time, picked by Batch and Trainee:
+   📋 Cohort Tracker                one trainee at a time, picked by Batch and Trainee:
                                    a navy header: ⬇ Download, ↻ Refresh, 🔗 Link files by name and ⚡ Update all scores
                                    score pills: Overall, Assessment and Daily compliance
                                    tabs: 📅 Daily Outputs & Day Scores (a row per day, opened or closed, with a red callout
                                    for each missed item and the trainer's output score and remark), 🧪 Task Tracker
-                                   Evaluation (every Skill Activity), ✍️ Knowledge Checks and 📈 Weekly Rating
+                                   Evaluation (every Skill Drill), ✍️ Mastery Scales and 📈 Weekly Rating
    📈 Weekly Progress & Ranking  the cohort: a matrix of every trainee's competency scores for the week, the trainer's
                                    written feedback beside it, and the week's ranking as a color-graded spreadsheet
 
@@ -17,7 +17,7 @@
      bsheet-scores:<batch>         the ⚡ Update all scores snapshot { at, rows: [...] }
    Attendance comes from the automatic Time In (checkin:<YYYY-MM-DD>:<traineeId>, written on a trainee's first visit
    of the day). Daily compliance = the share of required items done on the days the trainee has closed (done, or a later day started): the
-   Knowledge Check taken, every Skill Activity handed in, and the day's output file linked.
+   Mastery Scale taken, every Skill Drill handed in, and the day's output file linked.
    js/tvc-admin-shell.js calls CSTrack.html(sub, batch, helpers).
    ============================================================ */
 (function(){
@@ -37,7 +37,7 @@ const COMP = [
   ["ts", "Timely Submissions", "Timely"], ["acc", "Accountability", "Account."], ["dig", "Digital Proficiency", "Digital"],
   ["multi", "Multitasking", "Multi."], ["tm", "Task Mastery", "Mastery"]];
 const AUTO_NOTE = { att: "Days with a Time In ÷ training days so far this week", ts: "Daily compliance", acc: "Daily compliance",
-  dig: "Practice Lab average", tm: "Overall course score" };
+  dig: "Case Drills average", tm: "Overall course score" };
 
 /* ---------- what is loaded for the batch ---------- */
 const T = () => A().track || (A().track = { batch: null, loading: false, bs: {}, wk: {}, checkins: [], snap: null, tab: "daily", who: null, week: null, open: {} });
@@ -99,7 +99,7 @@ function track(r){
     const kc = d.modules.filter(isCheck), jobs = d.modules.filter(isJob), sc = s.c.days[i] || {}, st = dayState(r, d);
     const f = files[dayKey(d.day)] || [], missed = [];
     const items = [];
-    kc.forEach((m) => items.push({ t: "Knowledge Check", ok: !!(px[m.id] && fin(px[m.id].best)), m }));
+    kc.forEach((m) => items.push({ t: "Mastery Scale", ok: !!(px[m.id] && fin(px[m.id].best)), m }));
     jobs.forEach((m) => items.push({ t: m.label && m.label !== "Simulation" ? m.title : m.title, ok: !!(px[m.id] && (px[m.id].submitted || fin(px[m.id].best))), m, job: true }));
     items.push({ t: "Daily output file linked", ok: f.length > 0, file: true });
     // a day counts once it is closed: done, or a later day has been started; the day being worked shows what is still to do
@@ -140,7 +140,7 @@ function batchSelect(k){
 }
 const loading = (k) => `<div class="cst-wrap">${header("📋 Loading…", E(k), "")}<div class="eash-part" style="text-align:center">Loading the batch's tracking records…</div></div>`;
 
-/* ---------- 📋 Batch Sheet ---------- */
+/* ---------- 📋 Cohort Tracker ---------- */
 function sheetHtml(k){
   const t = T(), list = H.members(k, false);
   if(!list.length) return `<div class="empty-note">No trainee in this batch yet.</div>`;
@@ -152,12 +152,12 @@ function sheetHtml(k){
     <button class="btn btn-sm cst-gold" onclick="CSTrack.updateAll('${Q(k)}')" title="Re-score every trainee in the batch and save the batch's score sheet">⚡ Update all scores</button>`;
   const sub = `${list.length} trainee${list.length === 1 ? "" : "s"} · Pass mark ${window.CSScore.PASS}${snap && snap.at ? ` · Scores last updated ${E(new Date(snap.at).toLocaleString())}` : ""}`;
   const who = `<label class="cst-f">Trainee <select onchange="CSTrack.who(this.value)">${list.map((x) => `<option value="${E(x.id)}" ${x.id === r.id ? "selected" : ""}>${E(nameOf(x))}</option>`).join("")}</select></label>`;
-  const tabs = [["daily", "📅 Daily Outputs & Day Scores"], ["tasks", "🧪 Task Tracker Evaluation"], ["kc", "✍️ Knowledge Checks"], ["weekly", "📈 Weekly Rating"]];
+  const tabs = [["daily", "📅 Daily Outputs & Day Scores"], ["tasks", "🧪 Task Tracker Evaluation"], ["kc", "✍️ Mastery Scales"], ["weekly", "📈 Weekly Rating"]];
   const tab = tabs.some((x) => x[0] === t.tab) ? t.tab : "daily";
   const body = tab === "tasks" ? tasksTab(tr) : tab === "kc" ? kcTab(tr) : tab === "weekly" ? myWeekTab(r, k, tr) : dailyTab(r, tr);
-  return `<div class="cst-wrap cst-sheet">${header(`📋 Batch Sheet · ${E(k)}`, sub, acts)}
+  return `<div class="cst-wrap cst-sheet">${header(`📋 Cohort Tracker · ${E(k)}`, sub, acts)}
     <div class="cst-bar">${batchSelect(k)}${who}
-      <div class="cst-pills">${pill("Overall", tr.overall, "Course score")}${pill("Assessment", tr.assess, "Knowledge Checks")}${pill("Daily compliance", tr.compliance, tr.need ? `${tr.got} of ${tr.need} items, closed days` : "No day closed yet")}</div></div>
+      <div class="cst-pills">${pill("Overall", tr.overall, "Course score")}${pill("Assessment", tr.assess, "Mastery Scales")}${pill("Daily compliance", tr.compliance, tr.need ? `${tr.got} of ${tr.need} items, closed days` : "No day closed yet")}</div></div>
     <nav class="cst-tabs" role="tablist">${tabs.map(([id, l]) => `<button type="button" role="tab" class="cst-tab ${tab === id ? "on" : ""}" onclick="CSTrack.tab('${id}')">${l}</button>`).join("")}</nav>
     <section class="cst-body">${body}</section></div>`;
 }
@@ -188,15 +188,15 @@ function dailyTab(r, tr){
   }).join("");
 }
 function tasksTab(tr){
-  if(!tr.jobs.length) return `<div class="empty-note">This course has no Skill Activity yet.</div>`;
-  return `<div class="eash-tw"><table class="cst-t"><thead><tr><th>Day</th><th>Skill Activity</th><th>Handed in</th><th>Runs</th><th>Best</th><th>Last</th><th>Step review</th></tr></thead><tbody>${tr.jobs.map(({ d, m, r }) => {
+  if(!tr.jobs.length) return `<div class="empty-note">This course has no Skill Drill yet.</div>`;
+  return `<div class="eash-tw"><table class="cst-t"><thead><tr><th>Day</th><th>Skill Drill</th><th>Handed in</th><th>Runs</th><th>Best</th><th>Last</th><th>Step review</th></tr></thead><tbody>${tr.jobs.map(({ d, m, r }) => {
     const rev = r && Array.isArray(r.review) ? r.review : [];
     const steps = rev.length ? `<div class="cst-steps">${rev.map((s) => `<span class="cst-step cst-${s.ok || s.pass ? "hi" : "lo"}" title="${E(s.label || s.t || "")}">${s.ok || s.pass ? "✓" : "✕"} ${E((s.label || s.t || "").slice(0, 34))}</span>`).join("")}</div>` : "<small>—</small>";
     return `<tr><td class="cst-c">Day ${d.day}</td><th scope="row">${E(m.title)}</th><td class="cst-c">${r && (r.submitted || fin(r.best)) ? `<span class="cst-yes">✓ ${r.at ? E(new Date(r.at).toLocaleDateString()) : "Yes"}</span>` : `<span class="cst-no">❗ Not yet</span>`}</td>
       <td class="cst-c">${r ? r.runs || 1 : 0}</td><td class="cst-c">${num(r && r.best)}</td><td class="cst-c">${num(r && r.last)}</td><td>${steps}</td></tr>`; }).join("")}</tbody></table></div>`;
 }
 function kcTab(tr){
-  return `<div class="eash-tw"><table class="cst-t"><thead><tr><th>Day</th><th>Knowledge Check</th><th>Best</th><th>Last</th><th>Runs</th><th>Taken</th><th>Result</th></tr></thead><tbody>${tr.kcs.map(({ d, m, r }) => `<tr><td class="cst-c">Day ${d.day}</td><th scope="row">${E(d.title)} · ${E(m.title)}</th>
+  return `<div class="eash-tw"><table class="cst-t"><thead><tr><th>Day</th><th>Mastery Scale</th><th>Best</th><th>Last</th><th>Runs</th><th>Taken</th><th>Result</th></tr></thead><tbody>${tr.kcs.map(({ d, m, r }) => `<tr><td class="cst-c">Day ${d.day}</td><th scope="row">${E(d.title)} · ${E(m.title)}</th>
     <td class="cst-c">${num(r && r.best)}</td><td class="cst-c">${num(r && r.last)}</td><td class="cst-c">${r ? r.runs || 1 : 0}</td><td class="cst-c">${r && r.at ? E(new Date(r.at).toLocaleDateString()) : "—"}</td>
     <td class="cst-c">${!r || !fin(r.best) ? `<span class="cst-no">❗ Not taken</span>` : r.best >= window.CSScore.PASS ? `<span class="cst-yes">✓ Passed</span>` : `<span class="cst-no">Below ${window.CSScore.PASS}</span>`}</td></tr>`).join("")}</tbody></table></div>`;
 }
@@ -226,7 +226,7 @@ function weeklyHtml(k){
   const sub = `Week ${n} · ${days.length ? `${E(days[0])} to ${E(days[days.length - 1])} · ${days.length} training day${days.length === 1 ? "" : "s"} so far` : "not started yet"}${w.at ? ` · Saved ${E(new Date(w.at).toLocaleString())}` : " · Not saved yet"}`;
   const matrix = `<div class="eash-tw cst-mx-w"><table class="cst-t cst-mx"><thead><tr><th>Trainee</th>${COMP.map(([id, l, s]) => `<th title="${E(l)}${AUTO_NOTE[id] ? " · filled from " + AUTO_NOTE[id] : " · trainer's rating"}">${E(l)}</th>`).join("")}<th>Overall</th></tr></thead>
     <tbody>${rows.map(({ r, rt, auto }) => `<tr><th scope="row">${E(nameOf(r))}</th>${COMP.map(([id, l]) => `<td class="cst-${grade(rt[id])}"><input class="cst-rate" type="number" min="0" max="100" aria-label="${E(nameOf(r))} · ${E(l)}" value="${fin(rt[id]) ? rt[id] : ""}" placeholder="${fin(auto[id]) ? auto[id] : "—"}" onchange="CSTrack.rate('${Q(r.id)}','${id}',this.value)"></td>`).join("")}<td class="cst-ov cst-${grade(rt.overall)}"><b>${fin(rt.overall) ? rt.overall : "—"}</b></td></tr>`).join("")}</tbody></table>
-    <p class="cst-note">Filled in for you: Attendance & Alert (Time In), Timely Submissions and Accountability (daily compliance), Digital Proficiency (Practice Labs), Task Mastery (course score). Type over any of them; Disposition, Professional Development and Multitasking are yours to rate. 85+ green · 70–84 amber · below 70 red.</p></div>`;
+    <p class="cst-note">Filled in for you: Attendance & Alert (Time In), Timely Submissions and Accountability (daily compliance), Digital Proficiency (Case Drills), Task Mastery (course score). Type over any of them; Disposition, Professional Development and Multitasking are yours to rate. 85+ green · 70–84 amber · below 70 red.</p></div>`;
   const notes = (w.notes || {}), dn = t.ndraft || {};
   const fb = `<aside class="cst-fbs"><h3>📝 Narrative feedback</h3>${rows.map(({ r, sm }) => { const v = Object.assign({}, notes[r.id] || {}, dn[r.id] || {});
     return `<div class="cst-fbk"><h4>${E(nameOf(r))}</h4>
@@ -299,7 +299,7 @@ window.CSTrack = {
   },
   linkFiles(k){
     const list = H.members(k, false), D = COURSE().days;
-    overlay(`<div class="mh-day">📋 Batch Sheet · ${E(k)}</div><div class="mh-title">🔗 Link files by name</div>`, `<p class="cst-note">Paste one file per line: its name, then its link (a tab, a comma or a space between them). Each file is filed under the trainee whose name is in the file name, on the day it names ("Day 2"), or on the day you pick below.</p>
+    overlay(`<div class="mh-day">📋 Cohort Tracker · ${E(k)}</div><div class="mh-title">🔗 Link files by name</div>`, `<p class="cst-note">Paste one file per line: its name, then its link (a tab, a comma or a space between them). Each file is filed under the trainee whose name is in the file name, on the day it names ("Day 2"), or on the day you pick below.</p>
       <textarea id="cst-lf" rows="8" class="cst-lf" placeholder="Ada Lovelace - Day 1 - LV emails.pdf&#9;https://drive.google.com/…&#10;Grace Hopper Day 2 Plan Notes, https://drive.google.com/…"></textarea>
       <label class="cst-in">When the name has no day <select id="cst-lfd"><option value="">Skip the file</option>${D.map((d) => `<option value="${d.day}">Day ${d.day}</option>`).join("")}</select></label>
       <div id="cst-lfo"></div><button class="btn btn-sm cst-gold" onclick="CSTrack.applyLinks('${Q(k)}')">Link the files</button>
