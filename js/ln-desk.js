@@ -227,7 +227,7 @@ function docRR(c, p, d){
   <p>Thank you in advance for your cooperation concerning this matter.</p><p>Very truly yours,<br><b>${E(d.signer || traineeName() || "[your name]")}</b><br>${E((window.LN_COURSE && window.LN_COURSE.role) || "Lien Negotiator")}, ${E(F.name)}<br>${E(F.email)} · ${E(F.phone)}</p>`);
 }
 const nonMed = (p) => !!(p.lien && /funding|child support|prior attorney/i.test(p.type));
-const clientNames = (c) => `${c.client.first} ${c.client.last}`.toUpperCase() + (c.client.spouse ? ` & ${c.client.spouse.toUpperCase()}` : "");
+const clientNames = (c) => c.client.guardian ? `${c.client.guardian.split(" (")[0].toUpperCase()}, AS PARENT AND NATURAL GUARDIAN OF ${c.client.first.toUpperCase()} ${c.client.last.toUpperCase()}` : `${c.client.first} ${c.client.last}`.toUpperCase() + (c.client.spouse ? ` & ${c.client.spouse.toUpperCase()}` : "");
 // The firm's SETTLEMENT CLOSING STATEMENT AND INSTRUCTION FOR DISTRIBUTION, built from the trainee's own figures.
 function docCS(c, d, signed){
   const w = W(), cells = w.sheet.cells, o = sheetCalc(cells);
