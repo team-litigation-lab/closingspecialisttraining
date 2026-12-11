@@ -396,7 +396,7 @@ main.main-wide{max-width:1600px;}
 .side-btn{font-size:15px;font-weight:700;}
 .footer-note{font-size:13px;}
 .done-box p{font-size:16px !important;}
-/* Know Your Tools */
+/* Master Toolkit */
 .tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;}
 .tool-card{display:flex;gap:12px;align-items:flex-start;background:#fff;color:var(--ink);border-radius:12px;padding:14px 16px;border-top:4px solid var(--orange);}
 .tool-card:nth-child(2n){border-top-color:var(--navy);}
@@ -994,7 +994,7 @@ const KIND = {
   guide: { icon: "🧭", label: "Guide", chip: "🧭 The Guide" },
   lab: { icon: "🗂", label: "Case Activity", chip: "🗂 The Lien Desk" },
   videos: { icon: "🎬", label: "Videos", chip: "🎬 The Videos" },
-  tools: { icon: "🧰", label: "Know Your Tools", chip: "🧰 Know Your Tools" },
+  tools: { icon: "🧰", label: "Master Toolkit", chip: "🧰 Master Toolkit" },
   netsheet: { icon: "🧮", label: "Net Sheet", chip: "🧮 Your Net Sheet" }
 };
 // A module's own label (Live Demo, Shadowing Video …), else its kind's.
@@ -1176,7 +1176,7 @@ function dashBanner(){
     ${r ? `<div class="dash-hero-row"><button type="button" class="dash-resume-btn" onclick="resumeDay()" title="Back to ${esc(r.label)}">▶ Continue where you left off<span>${esc(r.label)}</span></button></div>` : ""}
   </div>`;
 }
-// The dashboard, in the CM course's standard: the banner, 🧰 Know Your Tools, one framed Day card per day (Day n · title in
+// The dashboard, in the CM course's standard: the banner, 🧰 Master Toolkit, one framed Day card per day (Day n · title in
 // the head; the icon, the theme and the day's status in the middle; Start / Review over ☰ Topics and 🏅 Scorecard; the day's
 // recorded class at the foot), then the stats band (progress, scores and My Score Card) under the cards.
 function openModule(day, id){
@@ -1220,7 +1220,7 @@ function dayStatusLine(d, st, sc){
   if(st === "done") return "✓ Completed";
   return "";
 }
-// 🧭 Tier 2 of the dashboard: a dark card on the left (🧰 Know Your Tools, with Start →) and, on the right, one dark strip of five tiles (program, lessons, ranking, batch sheet, tests today).
+// 🧭 Tier 2 of the dashboard: a dark card on the left (🧰 Master Toolkit, with Start →) and, on the right, one dark strip of five tiles (program, lessons, ranking, batch sheet, tests today).
 function utilStrip(sc){
   const kt = COURSE.days.find((x) => x.modules.some((m) => m.kind === "tools")), ktm = kt && kt.modules.find((x) => x.kind === "tools");
   const n = COURSE.days.length, mods = COURSE.days.flatMap((d) => stepMods(d).map((m) => Object.assign({ day: d.day }, m)));
@@ -1234,7 +1234,7 @@ function utilStrip(sc){
   const sheet = state.isAdmin ? "CSScore.openAdmin()" : "goto('scorecard')";
   return `<section class="dash-util">
     <div class="util-cards">
-      <div class="util-card"><span class="util-pill">Know Your Tools</span>${ktm ? `<button type="button" class="util-go" onclick="openModule(${kt.day},'${ktm.id}')">Start →</button>` : `<button type="button" class="util-go" onclick="goto('desk')">Start →</button>`}</div>
+      <div class="util-card"><span class="util-pill">Master Toolkit</span>${ktm ? `<button type="button" class="util-go" onclick="openModule(${kt.day},'${ktm.id}')">Start →</button>` : `<button type="button" class="util-go" onclick="goto('desk')">Start →</button>`}</div>
     </div>
     <div class="kpi-strip" aria-label="${state.isAdmin ? "Course at a glance" : "Your progress"}">
       ${state.isAdmin ? tile(n, "Training days") : tile(pct + "%", "Program complete", `<i class="kpi-bar"><i style="width:${pct}%"></i></i>`)}

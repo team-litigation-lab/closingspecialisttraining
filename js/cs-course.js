@@ -298,7 +298,7 @@ window.LN_COURSE = {
         { h: "Digital Handouts: Required Documents, Settlement Resistance, Settlement Release, Net Sheet, Closing Statement" },
         { h: "Answering Process Questions (individual activity)" },
         { h: "Reductions: Subrogation vs. Reduction, the Eight Steps and Medical Bill Reductions" },
-        { h: "Know Your Tools: the Lien Desk, Case File, PIP Log, Net Sheet, Email and Drafts" },
+        { h: "Master Toolkit: the Lien Desk, Case File, PIP Log, Net Sheet, Email and Drafts" },
         { h: "Your Case: the Release, the Initial Net Sheet and the Reduction Request" },
         { h: "The Initial Net Sheet" },
         { h: "Reduction & Disbursement Training" }
@@ -311,7 +311,7 @@ window.LN_COURSE = {
         "Get the payoff in writing"
       ],
       trainerNotes: {
-        "agenda": ["AM: Settlement Negotiation, the Digital Handouts and Answering Process Questions, then the discussion. PM: Reductions, Know Your Tools and Your Case (the release, the initial Net Sheet and the Reduction Request)."],
+        "agenda": ["AM: Settlement Negotiation, the Digital Handouts and Answering Process Questions, then the discussion. PM: Reductions, Master Toolkit and Your Case (the release, the initial Net Sheet and the Reduction Request)."],
         "d4-questions": [
           "If time is limited, use only the five ★ Core questions.",
           "After the discussion, send these materials in the training GC: https://drive.google.com/drive/folders/16YmI2zIJYxqbAeyYIaTxzYSapTv7ukz-",
@@ -325,7 +325,7 @@ window.LN_COURSE = {
           note: "An offer comes in: prepare what the attorney needs, handle a resistant client and review the release, within your role." },
         { id: "d3-deck", kind: "slides", group: "PM · Lien Negotiation & Reductions", slides: 24, pick: ["liens-key#31", 1, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 23, 24, "hs-essentials#46", "hs-essentials#47", "hs-essentials#48", "hs-essentials#49", 26, 28, 29, 33], deck: "reductions-key", title: "Reductions",
           note: "The reduction lessons from the Lien Negotiator deck: when lien negotiation starts, subrogation vs. reduction, the eight steps from the third-party payors to close-out, and medical bill reductions." },
-        { id: "d3-tools", kind: "tools", group: "PM · Lien Negotiation & Reductions", title: "Know Your Tools", label: "Know Your Tools",
+        { id: "d3-tools", kind: "tools", group: "PM · Lien Negotiation & Reductions", title: "Master Toolkit", label: "Master Toolkit",
           note: "Everything you use to work a settled case, before you start yours.",
           items: [
             { icon: "🗂", name: "Lien Desk", what: "Your assigned case, start to finish: Tasks, Case File, Email, Net Sheet and Drafts in one place.", how: "Top bar → 🗂 Lien Desk, or the Case Activity step.", go: "desk" },

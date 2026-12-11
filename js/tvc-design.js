@@ -205,7 +205,7 @@ html body .ft-banner.scx-banner .ft-banner-k{color:var(--tvcx-gold) !important;l
 html body .dash-top:has(> .dash-hero){background:radial-gradient(120% 140% at 100% 50%, rgba(245,185,21,.28) 0%, rgba(245,185,21,0) 45%), var(--tvcx-navy) !important;
   border-radius:var(--tvcx-r-outer) !important;}
 html body .dash-top > .dash-hero{background:transparent !important;box-shadow:none !important;}
-/* the module hero's eyebrow and the Know Your Tools band: gold kicker, slate band */
+/* the module hero's eyebrow and the Master Toolkit band: gold kicker, slate band */
 html body .dash-hero .eyebrow{color:var(--tvcx-gold) !important;border-color:rgba(245,185,21,.45) !important;background:rgba(245,185,21,.10) !important;}
 html body .kt-card{background:var(--tvcx-slate) !important;border-radius:var(--tvcx-r-outer) !important;}
 html body .dash-band{background:var(--tvcx-navy) !important;border-radius:var(--tvcx-r-outer) !important;}

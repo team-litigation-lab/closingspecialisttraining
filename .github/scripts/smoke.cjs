@@ -100,7 +100,7 @@ const nextStep = async (pg) => {
           await p.click('.ho-card >> nth=0'); await p.waitForSelector('#lecture-viewer-pane.open'); await p.click('#lecture-viewer-close');
         }
         if (await p.locator('.vl-lock').count()) assert.equal(await p.locator('.frame iframe').count(), 0, what + ': a recorded video stays locked until the trainer opens it');
-        if (await p.locator('.tool-card').count()) assert.ok((await p.locator('.tool-card').count()) >= 6, what + ': Know Your Tools');
+        if (await p.locator('.tool-card').count()) assert.ok((await p.locator('.tool-card').count()) >= 6, what + ': Master Toolkit');
         if (await p.locator('.ns-embed').count()) assert.equal(await p.locator('.ns-embed .ld-sheet').count(), 1, what + ': the embedded Net Sheet');
         if (await p.locator('.vcard').count()) {
           // the Standard's video cards: a click plays it in the pop-out viewer
@@ -139,8 +139,8 @@ const nextStep = async (pg) => {
     // The Slide Map jumps to a step.
     await p.click('#day-4 .module-start-btn'); await p.waitForSelector('.obj-list li');
     await p.click('.stage-bar .btn-primary'); await p.waitForSelector('.stage');
-    await p.click('text=Slide Map'); await p.click('#overlay .map-list li:has-text("Know Your Tools") button');
-    await p.waitForSelector('.stage-module'); assert.match(await p.textContent('.stage-title'), /Know Your Tools/, 'the Slide Map jumps to a module');
+    await p.click('text=Slide Map'); await p.click('#overlay .map-list li:has-text("Master Toolkit") button');
+    await p.waitForSelector('.stage-module'); assert.match(await p.textContent('.stage-title'), /Master Toolkit/, 'the Slide Map jumps to a module');
     await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card');
     await p.waitForTimeout(600);   // the save is debounced
     await p.reload();

@@ -268,7 +268,7 @@ Object.assign(window.CS_PRACTICE, {
       },
       {
         title: "Reductions",
-        brief: ["Answer each question from the Reductions slides and Know Your Tools."],
+        brief: ["Answer each question from the Reductions slides and Master Toolkit."],
         steps: [
           { t: "choice", q: "How do you square a provider's bill with the PIP log?", options: [
             { a: "Charges + PIP payments = balance owed", fb: "PIP payments come off the charges, not on top of them." },
