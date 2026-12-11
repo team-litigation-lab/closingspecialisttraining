@@ -170,15 +170,21 @@
       ${rv ? `<section class="jb-steps"><h3>${who}'s review <small>of your last submission</small></h3><ol>
         ${rv.steps.map((t) => { const g = t.w ? t.got / t.w : 0; return `<li class="${g >= 1 ? "ok" : g > 0 ? "part" : ""}"><span class="jb-ic">${g >= 1 ? "✓" : g > 0 ? "◐" : "✗"}</span><span class="jb-t">${E(t.t)}</span><b>${t.got}/${t.w}</b></li>`; }).join("")}
       </ol></section>` : ""}</div>
-      <aside class="jb-rail" aria-label="Your tools"><h3>🧰 Your tools</h3><p class="jb-rail-n">Each opens in its own window beside this worksheet.</p>
-        <button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','profile')">📁 Case Profile</button>
-        ${tools.map((k) => `<button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','${k}')">${APP[k][0]} ${APP[k][1]}</button>`).join("")}
-        ${cwUrl(c) ? `<button type="button" class="jb-tool" onclick="CSJobs.openCw('${cwUrl(c)}')">🗂 CaseWorX</button>` : ""}</aside></div>
+      </div>
       <footer class="jb-actions">
         <aside class="jb-score">${rv ? `<div class="jb-ring ${rv.score >= 80 ? "pass" : ""}" style="--p:${rv.score}"><span>${rv.score}<small>/100</small></span></div>
           <p>${rv.score >= 80 ? "✓ Passing." : "Passing is 80: finish the job and submit again."}${p && p.submitted ? ` <span class="jb-best">Best ${p.best}/100 · submitted ${p.runs}×</span>` : ""}</p>` : `<div class="jb-ring" style="--p:0"><span>–<small>/100</small></span></div><p>Not submitted yet. Passing is 80.</p>`}
           <button class="btn ${rv ? "btn-ghost" : "btn-primary"}" onclick="CSJobs.submit('${m.id}')">📤 ${rv ? "Submit again" : `Submit to ${who}`}</button>${rv && window.continueDay ? ` <button class="btn btn-primary" onclick="continueDay('${m.id}')">Continue Day ${window.dayOfModule(m.id) || ""} →</button>` : ""}</aside></footer>
     </div>`;
+  }
+  // 🧰 the work order's tools, for the Practice Lab's left panel: each pops up in its own window beside the worksheet
+  function rail(m){
+    const r = result(m); if(!r) return ""; const c = r.x.c;
+    const tools = ["file", "mail", "drafts", "sheet"].filter((k) => r.j.steps.some((t) => t.go === k));
+    return `<div class="jb-rail" aria-label="Your tools"><h3>🧰 Your tools</h3><p class="jb-rail-n">Each opens in its own window beside the worksheet.</p>
+      <button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','profile')">📁 Case Profile</button>
+      ${tools.map((k) => `<button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','${k}')">${APP[k][0]} ${APP[k][1]}</button>`).join("")}
+      ${cwUrl(c) ? `<button type="button" class="jb-tool" onclick="CSJobs.openCw('${cwUrl(c)}')">🗂 CaseWorX</button>` : ""}</div>`;
   }
   // 💡 Tips: what the attorney checks, and how much each part is worth
   function tips(id){
@@ -249,5 +255,5 @@
 .sa-steps li{display:flex;gap:8px;align-items:flex-start;font-size:15px;} .sa-steps li i{font-style:normal;font-weight:800;color:#15803D;min-width:18px;}
 `;
   if(typeof document !== "undefined" && document.head){ const s = document.createElement("style"); s.textContent = CSS; document.head.appendChild(s); }
-  window.CSJobs = { JOBS, CMS, cwUrl, has: (m) => !!jobOf(m), result, score: (m) => { const r = result(m); return r ? r.score : 0; }, sync, html, brief, bar, open, openCw, back, submit, tips };
+  window.CSJobs = { JOBS, CMS, cwUrl, has: (m) => !!jobOf(m), result, score: (m) => { const r = result(m); return r ? r.score : 0; }, sync, html, rail, brief, bar, open, openCw, back, submit, tips };
 })();

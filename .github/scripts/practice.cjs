@@ -38,8 +38,8 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
         assert.match(await p.textContent('.jb-ask'), /\w/, `${m.id}: the attorney's ask`);
         assert.match(await p.textContent('.jb-score'), /Not submitted yet/);
         // 🧰 the tools sit on the side and pop up in their own window, beside the worksheet
-        assert.ok(await p.locator('.jb-rail .jb-tool').count() >= 2, `${m.id}: the tools on the side`);
-        const [pop] = await Promise.all([p.context().waitForEvent('page'), p.click(`.jb-rail button[onclick*="'mail'"]`)]);
+        assert.ok(await p.locator('.lab-side .jb-rail .jb-tool').count() >= 2, `${m.id}: the tools on the side`);
+        const [pop] = await Promise.all([p.context().waitForEvent('page'), p.click(`.lab-side .jb-rail button[onclick*="'mail'"]`)]);
         await pop.waitForSelector('.pop-head', { timeout: 20000 });
         assert.equal(await pop.locator('header.topbar').count(), 0, `${m.id}: the pop-up has no top bar`);
         assert.doesNotMatch(await pop.textContent('.pop-head'), /\/100|steps/, `${m.id}: no live score in the tools`);

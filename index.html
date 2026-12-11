@@ -1381,7 +1381,7 @@ function viewLab(){
       <button class="btn btn-ghost btn-sm" onclick="continueDay('${m.id}')">Return to Day ${d.day}</button></div>
     <div class="lab-split">
       <aside class="lab-side"><h3>Day ${d.day}'s Activities</h3><ol class="la-list">${side}</ol>
-        <button type="button" class="btn btn-ghost btn-sm la-all" onclick="goto('practice')">🧪 Every activity</button></aside>
+        <button type="button" class="btn btn-ghost btn-sm la-all" onclick="goto('practice')">🧪 Every activity</button>${JOB(m) && CSJobs.rail ? CSJobs.rail(m) : ""}</aside>
       ${JOB(m) ? `<div class="stage stage-module lab-stage lab-job"><h2 class="stage-title">🧰 ${esc(title)}</h2><div class="stage-body">${CSJobs.html(m)}</div></div>` : `<div class="stage stage-module lab-stage"><h2 class="stage-title">${esc(m.title)}</h2><div class="stage-body">${aiCallBar(m)}${window.CSPractice ? CSPractice.html(m) : ""}</div></div>`}
     </div>`;
 }
@@ -1922,10 +1922,10 @@ function render(){
 <script src="/js/ln-deck.js?v=2026.11.26"></script>
 <script src="/js/ln-desk.js?v=2026.12.11e"></script>
 <script src="/js/cs-case-profile.js?v=2026.12.11d"></script>
-<script src="/js/cs-jobs.js?v=2026.12.11u"></script>
+<script src="/js/cs-jobs.js?v=2026.12.11w"></script>
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js"></script>
-<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.11v">
+<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.11w">
     <!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an LSH admin presses it in the Portal -->
     <script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>
 </body>
