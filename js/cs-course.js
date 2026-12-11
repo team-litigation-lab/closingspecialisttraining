@@ -449,6 +449,8 @@ window.LN_COURSE = {
           note: "Continue your case, step by step, just like the demo: request updated bills and payoffs where the file is out of date (the provider sends the corrected bill), send your Reduction Requests, finalize the Net Sheet, draft the Closing Statement, and send it with the Settlement Release Form(s) to the client." },
         { id: "d5-netsheet", kind: "netsheet", stage: "final", title: "The Final Net Sheet", label: "Final Net Sheet", group: "Live Demo · Your Case",
           note: "Finalize your Net Sheet here: the corrected bills, the updated payoffs and each agreed reduction. Then ✓ Check final sheet. Your Closing Statement must match it exactly." },
+        { id: "d5-call", kind: "practice", sim: "closing-call", title: "Call Simulator: Walk the Client Through the Closing Statement", label: "Call Simulator", group: "Live Demo · Your Case",
+          note: "Your client calls about the Closing Statement and asks about each line before signing: the fee, the costs, each bill and lien, and the net. Answer from your own final figures, send it for e-signature on LSH SignDesk™, and close the file." },
         { id: "d5-shadowing", kind: "videos", title: "Shadowing and Training Video Viewing", label: "Training & Shadowing Videos", group: "PM · Shadowing and Training Video Viewing",
           note: "Please go over these videos for your next task.",
           items: [

@@ -729,6 +729,8 @@ window.LNDesk = {
   // 🧰 for the Practice Lab's hands-on jobs (js/cs-jobs.js): the trainee's own work on their case, read-only
   job: () => { const c = CASE(), w = W(); return { c, w, docs: docs(c, w), outdated: outdated(c), reducible: c.payees.filter(reducible), rrIssues: (p) => rrValid(c, w, p), csIssues: () => csIssues(c, w), refusal: REFUSAL }; },
   view, tasks, cases: CASES, caseOf: () => CASE(), expected: (stage) => expected(CASE(), W(), stage),
+  // 📞 the Day 5 call (js/call-practice.js): a payee's true balance (the bill squared with the PIP log and the plan's payments)
+  balanceOf: (p) => figures(p, true).balance,
   stageDone: (stage) => tasks(stage).every((t) => t.ok),
   after(){ if(document.querySelector(".ld-sheet")) bindSheet(); },
   // 📊 the sheet's tabs (Settlement & Expenses · Medical Bills · Non Medical & Net), switched without a redraw

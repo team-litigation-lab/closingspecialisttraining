@@ -623,15 +623,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/portal-gate.js?v=2026.11.27-session"></script>
 <script src="/js/lsh-session.js?v=1"></script>   <!-- 🔓 signed in until 8 hours with no activity (before the page reads its tokens) -->
 <script src="/js/cs-decks.js?v=2026.12.10e"></script>
-<script src="/js/cs-practice.js?v=2026.12.11b"></script>
+<script src="/js/cs-practice.js?v=2026.12.11e"></script>
 <script src="/js/hs-practice.js?v=2026.12.03kc"></script>
 <script src="/js/lv-practice.js?v=2026.12.03kc"></script>
 <script src="/js/portal-practice.js?v=2026.12.11b"></script>
+<script src="/js/call-practice.js?v=2026.12.11e"></script>
 <script src="/js/cs-checks.js?v=2026.12.10e"></script>
 <script src="/js/cs-presenter.js?v=2026.12.04ls"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.04g"></script>
-<script src="/js/cs-course.js?v=2026.12.11b"></script>
+<script src="/js/cs-course.js?v=2026.12.11e"></script>
 <script src="/js/lsh-scorecard.js?v=2026.12.03-eapa"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
 <script src="/js/lsh-admin-shell.js?v=2026.12.09v5"></script>   <!-- 🛡 Admin in the EA / PA sections -->
 <script src="/js/cs-tracking.js?v=2026.12.09v5"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
@@ -1080,7 +1081,7 @@ function topbar(){
     const tools = [];
     if(HAS_DESK()){
       tools.push(`<button onclick="navMenu();goto('desk')">🗂 Lien Desk</button>`);
-      [["file", "📁", "Case File (CMS)"], ["mail", "✉️", "Email Simulator"], ["drafts", "✍️", "Drafting Tool"], ["sheet", "📊", "Net Sheet"]].forEach(([k, ic, n]) => tools.push(`<button onclick="navMenu();goto('desk');LNDesk.tab('${k}')">${ic} ${n}</button>`));
+      [["file", "📁", "Case File"], ["mail", "✉️", "Email Simulator"], ["drafts", "✍️", "Drafting Tool"], ["sheet", "📊", "Net Sheet"]].forEach(([k, ic, n]) => tools.push(`<button onclick="navMenu();goto('desk');LNDesk.tab('${k}')">${ic} ${n}</button>`));
     }
     tools.push(state.isAdmin ? `<button onclick="navMenu();CSScore.openAdmin()">🏅 Scorecards</button>` : `<button onclick="navMenu();goto('scorecard')">🏅 Scorecard</button>`);
     tools.push(`<a href="${KB_URL}" target="_blank" rel="noopener" onclick="navMenu()">📚 Knowledge Base ↗</a>`);
@@ -1290,7 +1291,7 @@ function viewPracticeLab(){
   const cards = COURSE.days.flatMap((d) => labMods(d).map((m) => ({ d, m })));
   return `<section class="lab-hub"><p class="eyebrow">Practice Lab</p><h1>${HAS_DESK() ? "The Job, Hands-On: Work Your Case" : "Work the File: Real-World Simulations"}</h1>
     <p class="lab-lead">${HAS_DESK() ? `You're the ${esc(COURSE.role || "Specialist")} on your assigned case. Every activity is a work order from the attorney, done in the real tools: the Case File, Email, the Drafting Tool and the Net Sheet. Providers, lienholders, the client and your trainer answer what you send, and each job is graded automatically from your work.` : `You're the ${esc(COURSE.role || "Specialist")} on John Doe's file. Each simulation hands you the documents as they arrive, then the calls, emails, figures and entries the job asks for. Every day's Practice Lab is open: start any of them at any time, and try again as often as you like.`}</p>
-    ${HAS_DESK() ? `<div class="lab-tools">${[["file", "📁", "Case File (CMS)", "Your case's release, bills, PIP log, lien letters and costs"], ["mail", "✉️", "Email Simulator", "Send and receive: providers, lienholders, the client and your trainer answer"], ["drafts", "✍️", "Drafting Tool", "Reduction requests and the Closing Statement, with a live preview"], ["sheet", "📊", "Net Sheet (Google Sheets)", "The settlement, fee, costs and every balance, checked as you go"]].map(([k, ic, t, n]) => `<button class="lab-tool" onclick="goto('desk');LNDesk.tab('${k}')"><span class="lt-ic">${ic}</span><span><b>${t}</b><small>${n}</small></span><span class="lt-go">Open ↗</span></button>`).join("")}</div>` : ""}
+    ${HAS_DESK() ? `<div class="lab-tools">${[["file", "📁", "Case File", "Your case's release, bills, PIP log, lien letters and costs"], ["mail", "✉️", "Email Simulator", "Send and receive: providers, lienholders, the client and your trainer answer"], ["drafts", "✍️", "Drafting Tool", "Reduction requests and the Closing Statement, with a live preview"], ["sheet", "📊", "Net Sheet (Google Sheets)", "The settlement, fee, costs and every balance, checked as you go"]].map(([k, ic, t, n]) => `<button class="lab-tool" onclick="goto('desk');LNDesk.tab('${k}')"><span class="lt-ic">${ic}</span><span><b>${t}</b><small>${n}</small></span><span class="lt-go">Open ↗</span></button>`).join("")}</div>` : ""}
     <div class="lab-grid">${cards.map(({ d, m }) => { const s = labStatus(m), sim = (window.CS_PRACTICE || {})[m.sim] || {}, n = (sim.scenarios || []).reduce((a, x) => a + x.steps.length, 0);
       const jb = JOB(m) ? CSJobs.brief(m) : null;
       return `<div class="card lab-card${jb ? " lab-card-job" : ""}" onclick="goto('lab','${m.id}')">
@@ -1876,9 +1877,9 @@ function render(){
 </script>
 <script src="/js/ln-viewer.js?v=2026.11.12"></script>
 <script src="/js/ln-deck.js?v=2026.11.26"></script>
-<script src="/js/ln-desk.js?v=2026.12.11c"></script>
+<script src="/js/ln-desk.js?v=2026.12.11e"></script>
 <script src="/js/cs-case-profile.js?v=2026.12.11d"></script>
-<script src="/js/cs-jobs.js?v=2026.12.11d"></script>
+<script src="/js/cs-jobs.js?v=2026.12.11e"></script>
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js"></script>
 <link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.10e">

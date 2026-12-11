@@ -8,7 +8,7 @@
   const E = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const st = () => window.state || {};
   const course = () => (typeof COURSE !== "undefined" ? COURSE : window.COURSE) || {};
-  const APP = { file: ["📁", "Case File (CMS)"], mail: ["✉️", "Email"], drafts: ["✍️", "Drafting Tool"], sheet: ["📊", "Net Sheet"] };
+  const APP = { file: ["📁", "Case File"], mail: ["✉️", "Email"], drafts: ["✍️", "Drafting Tool"], sheet: ["📊", "Net Sheet"] };
   // a share of the items done; with nothing to do on this case, the step doesn't apply (null) and drops out of the score
   const share = (list, f) => list.length ? list.reduce((a, x) => a + (f(x) ? 1 : 0), 0) / list.length : null;
   const verified = (x, p) => !!((x.w.got.verified || {})[p.id] || x.w.got.corrected[p.id]);
