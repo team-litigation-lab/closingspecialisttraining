@@ -308,3 +308,22 @@ html body .topbar .nav .nav-dd-m button:hover,html body .topbar .nav .nav-dd-m a
 .lab-picks .la-t b{font-size:17px;}
 .lab-picks .lt-go{margin-left:auto;flex:none;font:800 14px var(--ac-head);color:var(--ac-navy);}
 .lab-picks .la-item:hover .lt-go{color:#5B3FC4;}
+
+/* ---------- 🧪 Practice hub alignment fixes ----------
+   On a laptop every card in a row is the height of its content (no clipped "Open" bar); the grid scrolls if the
+   page runs out of room. On phones and tablets the page scrolls normally, with one or two columns, no side-scroll. */
+.lab-hub .lab-grid{grid-auto-rows:minmax(max-content,auto) !important;align-content:start;}
+.lab-hub .lab-card{min-height:auto !important;}
+.lab-hub .lab-card-b{flex:1 0 auto !important;} .lab-hub .lab-desc{flex:0 0 auto !important;}
+.lab-hub .lab-tool{min-width:0;} .lab-hub .lab-tool > span:not(.lt-ic):not(.lt-go){min-width:0;}
+@media (max-width:999px), (max-height:599px){
+  body:has(.lab-hub){height:auto !important;overflow:visible !important;display:block !important;}
+  body:has(.lab-hub) #app{display:block !important;}
+  main.main-practice:has(.lab-hub):not(.main-cp){display:block !important;padding:10px 14px 8px !important;}
+  .lab-hub .lab-grid{overflow:visible !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+  .lab-hub .lab-tools{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+}
+@media (max-width:640px){
+  .lab-hub .lab-grid,.lab-hub .lab-tools{grid-template-columns:minmax(0,1fr) !important;}
+  .lab-hub > h1{font-size:22px !important;}
+}
