@@ -720,23 +720,17 @@ window.CS_PRACTICE = {
   function fit(el){
     if(!el || !el.isConnected) return;
     const cols = [...el.querySelectorAll(".px-work > *")];
-    [el, ...cols].forEach((x) => x.style.removeProperty("--px-k")); el.classList.remove("px-fitted");
+    [el, ...cols].forEach((x) => x.style.removeProperty("--px-k"));
     if(innerWidth < 1000 || innerHeight < 480) return;   // a phone or a tiny window scrolls as before
     const host = el.closest(".stage-body") || el.parentElement; if(!host) return;
     const bottom = () => host.getBoundingClientRect().bottom - 2;
     const over = () => host.scrollHeight - host.clientHeight > 1 || el.scrollHeight - el.clientHeight > 1;
     // each column (the case file, the task) steps its own type down until its bottom is on screen
     const shrink = (c, min) => { let k = parseFloat(c.style.getPropertyValue("--px-k")) || 1; c.style.setProperty("--px-k", String(k)); while(c.getBoundingClientRect().bottom > bottom() && k > min){ k = Math.round((k - 0.04) * 100) / 100; c.style.setProperty("--px-k", String(k)); } };
-    // the case file keeps readable type (never under 80%): past that it scrolls inside itself, like a real document pane
-    const isFile = (c) => c.classList.contains("px-file");
-    cols.forEach((c) => { c.classList.remove("px-pane-scroll"); c.style.maxHeight = ""; });
-    cols.forEach((c) => shrink(c, isFile(c) ? 0.8 : 0.56));
+    cols.forEach((c) => shrink(c, 0.56));
     // then, if anything is still over (the header, an intro or a result card), the whole step, and the columns again
     let k = 1;
-    const pane = () => cols.filter(isFile).forEach((c) => { if(c.getBoundingClientRect().bottom > bottom()){ c.classList.add("px-pane-scroll"); c.style.maxHeight = Math.max(160, Math.floor(bottom() - c.getBoundingClientRect().top)) + "px"; } });
-    pane();
-    while(over() && k > 0.56){ k = Math.round((k - 0.04) * 100) / 100; el.style.setProperty("--px-k", String(k)); cols.forEach((c) => shrink(c, isFile(c) ? 0.8 : 0.48)); pane(); }
-    el.classList.add("px-fitted");   // now the panes can share one top and one bottom (the row is already its final height)
+    while(over() && k > 0.56){ k = Math.round((k - 0.04) * 100) / 100; el.style.setProperty("--px-k", String(k)); cols.forEach((c) => shrink(c, 0.48)); }
   }
   const fitAll = () => document.querySelectorAll(".px-box").forEach(fit);
   let rt = 0;
@@ -814,8 +808,6 @@ window.CS_PRACTICE = {
 .px-work-kc{grid-template-columns:minmax(0, 1fr);max-width:1050px;width:100%;margin:0 auto;}
 @media (max-width:999px){ .px-work{grid-template-columns:minmax(0, 1fr);} }
 .px-file{background:#FFFDF8;border-radius:14px;border:1px solid #E7DFCF;box-shadow:0 6px 22px -12px rgba(20,24,48,.35);overflow:hidden;}
-.px-file.px-pane-scroll{display:flex;flex-direction:column;}
-.px-file.px-pane-scroll > .px-doc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;}
 .px-file-h{background:#1E2340;color:#fff;padding:${K("8px")} ${K("16px")};font-size:${K("15px")};font-weight:700;border-bottom:4px solid #B22234;}
 .px-file-h b{color:#F2A65E;}
 .px-doc{padding:${K("10px")} ${K("16px")};display:flex;flex-direction:column;gap:${K("5px")};font-size:${K("clamp(15px, calc(.45vw + 10px), 18px)")};line-height:1.35;font-weight:600;}

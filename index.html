@@ -623,7 +623,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/portal-gate.js?v=2026.11.27-session"></script>
 <script src="/js/lsh-session.js?v=1"></script>   <!-- 🔓 signed in until 8 hours with no activity (before the page reads its tokens) -->
 <script src="/js/cs-decks.js?v=2026.12.10e"></script>
-<script src="/js/cs-practice.js?v=2026.12.11c"></script>
+<script src="/js/cs-practice.js?v=2026.12.11b"></script>
 <script src="/js/hs-practice.js?v=2026.12.03kc"></script>
 <script src="/js/lv-practice.js?v=2026.12.03kc"></script>
 <script src="/js/portal-practice.js?v=2026.12.11b"></script>
@@ -1354,7 +1354,7 @@ function viewLab(){
   const side = acts.map((x, j) => { const s = labStatus(Object.assign({ day: d.day }, x)), done = s.cls === "st-done", on = x.id === m.id;
     return `<li><button type="button" class="la-item${on ? " on" : done ? " done" : ""}" onclick="${on ? "" : `goto('lab','${x.id}')`}"${on ? ' aria-current="step"' : ""}><span class="la-n">${done && !on ? "✓" : j + 1}</span><span class="la-t"><b>${esc(JOB(x) ? CSJobs.brief(x).title : labTitle(x))}</b><small>${esc(s.text)}</small></span></button></li>`; }).join("");
   return `<div class="lab-top"><button class="back-link" onclick="${state.labFrom ? "backToSlide()" : "goto('practice')"}">${state.labFrom ? `← Back to Day ${d.day}` : "← Back to the Practice Lab"}</button>
-      <nav class="lab-crumb" aria-label="Breadcrumb"><span>Practice Lab</span><span>Day ${d.day}</span><span>Activity ${k + 1} of ${acts.length}</span><b>${esc(title)}</b></nav>
+      <nav class="lab-crumb" aria-label="Breadcrumb"><span>Practice Lab</span><span>Day ${d.day}</span>${k >= 0 ? `<span>Activity ${k + 1} of ${acts.length}</span>` : ""}<b>${esc(title)}</b></nav>
       <button class="btn btn-ghost btn-sm" onclick="goto('day',${d.day})">Return to Day ${d.day}</button></div>
     <div class="lab-split">
       <aside class="lab-side"><h3>Day ${d.day}'s Activities</h3><ol class="la-list">${side}</ol>
@@ -1881,7 +1881,7 @@ function render(){
 <script src="/js/cs-jobs.js?v=2026.12.10h"></script>
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js"></script>
-<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.11d">
+<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.11e">
     <!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an LSH admin presses it in the Portal -->
     <script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>
 </body>
