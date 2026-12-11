@@ -1207,8 +1207,9 @@ function openVideos(day, id){
   const o = document.querySelector("#overlay .overlay-card"); if(o) o.classList.add("vid-ov");
   if(!state.isAdmin && state.trainee && CSVideos.unlocked(mm)){ const dp = state.trainee.dayProgress, q = Object.assign({}, dp[d.day] || {}); q.modules = Object.assign({}, q.modules || {}, { [m.id]: true }); dp[d.day] = q; saveTrainee(); }
 }
-// 🧪 a Day card's Practice Lab link opens a pick of that day's activities (on every day, even with one), each opening its own.
-// A day with pickCaseWork: true also lists its case work (the Lien Desk round and the Net Sheet), each opening its step in the day.
+// 🧪 a Day card's Practice Lab link opens the day's next activity straight away, in order (no pick list, so trainees aren't
+// unsure what comes first): the first one not done yet, or the first when all are done.
+// A day with pickCaseWork: true also counts its case work (the Lien Desk round and the Net Sheet), each opening its step in the day.
 const IS_CASEWORK = (m) => m.kind === "lab" || m.kind === "netsheet";
 function pickMods(d){ return labMods(d).concat(d.pickCaseWork ? d.modules.filter(IS_CASEWORK) : []); }
 function caseWorkStatus(m){
@@ -1218,9 +1219,9 @@ function caseWorkStatus(m){
 }
 function openLabs(day){
   const d = dayByNum(day); if(!d) return; const ls = pickMods(d); if(!ls.length) return;
-  const items = ls.map((x, j) => { const m = Object.assign({ day: d.day }, x), cw = IS_CASEWORK(m), s = cw ? caseWorkStatus(m) : labStatus(m), t = cw ? m.title : JOB(m) ? CSJobs.brief(m).title : labTitle(m);
-    return `<li><button type="button" class="la-item lab-pick${s.cls === "st-done" ? " done" : ""}" onclick="closeOverlay();${cw ? `openModule(${d.day},'${x.id}')` : `goto('lab','${x.id}')`}"><span class="la-n">${s.cls === "st-done" ? "✓" : j + 1}</span><span class="la-t"><b>${esc(t)}</b><small>${esc(s.text)}</small></span><span class="lt-go">Open →</span></button></li>`; }).join("");
-  overlay(`<div class="mh-day">Day ${d.day} · 🧪 Practice Lab</div><div class="mh-title">Pick an activity</div>`, `<ol class="la-list lab-picks">${items}</ol>`);
+  const st = (x) => { const m = Object.assign({ day: d.day }, x); return IS_CASEWORK(m) ? caseWorkStatus(m) : labStatus(m); };
+  const x = ls.find((y) => st(y).cls !== "st-done") || ls[0];
+  if(IS_CASEWORK(x)) openModule(d.day, x.id); else goto("lab", x.id);
 }
 function dayStatusLine(d, st, sc){
   if(state.isAdmin) return `<b>${stepMods(d).length}</b> modules · <b>${d.topics.length}</b> topics`;
@@ -1922,7 +1923,7 @@ function render(){
 <script src="/js/ln-deck.js?v=2026.11.26"></script>
 <script src="/js/ln-desk.js?v=2026.12.11e"></script>
 <script src="/js/cs-case-profile.js?v=2026.12.11d"></script>
-<script src="/js/cs-jobs.js?v=2026.12.11s2"></script>
+<script src="/js/cs-jobs.js?v=2026.12.11af"></script>
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js"></script>
 <link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.11ai">
