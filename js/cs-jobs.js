@@ -38,13 +38,13 @@
   // Each step: what to do, where (the desk tab), its weight, and got(x) → 0..1 from the trainee's own work.
   const JOBS = {
     "lv1-sim": { title: "Lien Verification Email Sim: Identify and E-mail the Lien Holders", when: "Day 1",
-      ask: (c) => `${name(c)}'s case has settled. Get to know the file, find everyone who holds a lien or is owed a balance on it, and reach out to each of them.`,
+      ask: (c) => `${name(c)}'s case is still open: it has not settled yet. Get to know the file, find everyone who holds a lien or is owed a balance on it, and reach out to each of them so we know what is owed before any settlement.`,
       // Day 1 is the Case File and the Email only: no Net Sheet or drafting yet
-      todo: ["Open the 📁 Case File and get to know the case: the client, the date of loss and how it settled.", "Open every Settlement Release Form (BI, UM) and note the settlement amount.", "Open and read every document on file: the itemized bills, the ledgers, the PIP log and each lien letter.", "From those documents, list every provider and every lien holder on the file: who billed, who sent a lien letter, who paid (PIP, the health plan, Medicare or Medicaid).", "In ✉️ Email, press ✉️ New email and write to each one. Subject: Client's name - Lien holder - Request for Lien Verification. Put the client's full name and date of loss in every e-mail.", "Read each reply. If one comes back unable to locate the account, add what was missing and send it again."],
-      output: "Every release and document read, and every provider and lien holder on the file reached in writing.",
+      todo: ["Open the 📁 Case File and get to know the case: the client, the date of loss, the injuries and the treatment. The case has not settled yet.", "Open the intake documents: the Contingency Fee Agreement and, if there is one, the Health Insurance Card.", "Open and read every document on file: the itemized bills, the ledgers, the PIP log and each lien letter.", "From those documents, list every provider and every lien holder on the file: who billed, who sent a lien letter, who paid (PIP, the health plan, Medicare or Medicaid).", "In ✉️ Email, press ✉️ New email and write to each one. Subject: Client's name - Lien holder - Request for Lien Verification. Put the client's full name and date of loss in every e-mail.", "Read each reply. If one comes back unable to locate the account, add what was missing and send it again."],
+      output: "Every intake document, bill, ledger and lien letter read, and every provider and lien holder on the file reached in writing.",
       steps: [
-        { go: "file", w: 30, t: "Open every Settlement Release Form in the Case File", got: (x) => share(x.c.settlements, (s) => x.w.viewed["release-" + s.type]) },
-        { go: "file", w: 30, t: "Read every bill, ledger, PIP log and lien letter on file", got: (x) => share(fileDocs(x), (d) => x.w.viewed[d.id]) },
+        { go: "file", w: 20, t: "Open the intake documents in the Case File (the fee agreement and any health insurance card)", got: (x) => share(x.docs.filter((d) => d.group === "Intake"), (d) => x.w.viewed[d.id]) },
+        { go: "file", w: 40, t: "Read every bill, ledger, PIP log and lien letter on file", got: (x) => share(fileDocs(x).filter((d) => d.group === "Bills & payments" || d.group === "Liens"), (d) => x.w.viewed[d.id]) },
         { go: "mail", w: 40, t: "Identify every lien holder and provider, and e-mail each one (the client's full name and DOL in every e-mail)", got: (x) => share(x.c.payees, (p) => verified(x, p) || (out(x).some((m) => m.to === p.email) && !(x.w.mail || []).some((m) => m.dir === "in" && m.fromEmail === p.email && x.refusal.test(m.body || "")))) }
       ] },
     "lv": { title: "Balance Verification (LV) Requests", when: "Day 1",
@@ -125,7 +125,21 @@
       else if(!p.steps || JSON.stringify(p.steps) !== JSON.stringify(stepsRec(r))){ p.steps = stepsRec(r); p.title = r.j.title; changed = true; } });
     if(changed && typeof window.saveProgress === "function") window.saveProgress();
   }
-  function open(id, go){ const S = st(); S.jobFrom = id; if(typeof window.goto === "function") window.goto("desk"); if(go) window.LNDesk.tab(go); }
+  // 🪟 a tool opens in its own window beside the worksheet (the right part of the screen), so the trainee works side by side;
+  // if the browser blocks pop-ups, it opens in this window as before
+  function popup(url, name){
+    const sw = (window.screen && screen.availWidth) || 1440, sh = (window.screen && screen.availHeight) || 900, w = Math.max(720, Math.round(sw * 0.56));
+    const win = window.open(url, name, `popup=yes,width=${w},height=${sh},left=${Math.max(0, sw - w)},top=0,resizable=yes,scrollbars=yes`);
+    if(win){ try{ win.focus(); }catch(e){} return true; } return false;
+  }
+  function open(id, go){
+    const q = go === "profile" ? `?pop=caseprofile&job=${encodeURIComponent(id)}` : `?pop=desk&tab=${encodeURIComponent(go || "")}&job=${encodeURIComponent(id)}`;
+    if(popup("/" + q, "cs-tool-" + (go || "desk"))) return;
+    const S = st(); S.jobFrom = id;
+    if(go === "profile"){ window.goto("caseprofile"); return; }
+    if(typeof window.goto === "function") window.goto("desk"); if(go) window.LNDesk.tab(go);
+  }
+  function openCw(url){ if(!popup(url, "cs-tool-caseworx")) window.open(url, "_blank", "noopener"); }
   function back(){ const S = st(), id = S.jobFrom; S.jobFrom = null; if(id) window.goto("lab", id); else window.goto("practice"); }
   function submit(id){
     const m = (course().days || []).flatMap((d) => d.modules).find((x) => x.id === id), r = result(m), S = st(); if(!r) return;
@@ -149,14 +163,18 @@
         <p class="jb-sub"><b>Your Task:</b> a work order from ${E(F.attorney || "your attorney")}${F.name ? ` · ${E(F.name)}` : ""} · Re ${E(name(c))} · Case <span class="mono">${E(c.caseNo)}</span></p></div>
         <button type="button" class="jb-tips-b" onclick="CSJobs.tips('${m.id}')">💡 Tips</button></header>
       <section class="jb-order"><div class="jb-mail jb-case"><span class="jb-fold" aria-hidden="true">📂</span><div><div class="jb-yc">Your Case</div><p class="jb-ask">${E(r.j.ask(c))}</p></div></div></section>
-      <div class="jb-mid"><section class="jb-todo"><h3>What to do</h3><ol>${(r.j.todo || r.steps.filter((t) => !t.na).map((t) => t.t)).map((t) => `<li><span>${E(t)}</span></li>`).join("")}</ol>
+      <div class="jb-body"><div class="jb-mid"><section class="jb-todo"><h3>What to do</h3><ol>${(r.j.todo || r.steps.filter((t) => !t.na).map((t) => t.t)).map((t) => `<li><span>${E(t)}</span></li>`).join("")}</ol>
         <p class="jb-where"><b>🧰 Where:</b> ${[...new Set(r.j.steps.map((t) => t.go))].map((k) => `${APP[k][0]} ${APP[k][1]}`).join(" · ")}</p>
         ${CMS[r.key] && cwUrl(c) ? `<div class="jb-cms"><h4>🗂 Then, in CaseWorX <small>file ${E(c.caseworx)}</small></h4><ol>${CMS[r.key].map((t) => `<li><span>${E(t)}</span></li>`).join("")}</ol></div>` : ""}
         ${r.j.output ? `<p class="jb-out"><b>🎯 Hand in:</b> ${E(r.j.output)}</p>` : ""}</section>
       ${rv ? `<section class="jb-steps"><h3>${who}'s review <small>of your last submission</small></h3><ol>
         ${rv.steps.map((t) => { const g = t.w ? t.got / t.w : 0; return `<li class="${g >= 1 ? "ok" : g > 0 ? "part" : ""}"><span class="jb-ic">${g >= 1 ? "✓" : g > 0 ? "◐" : "✗"}</span><span class="jb-t">${E(t.t)}</span><b>${t.got}/${t.w}</b></li>`; }).join("")}
       </ol></section>` : ""}</div>
-      <footer class="jb-actions"><p class="jb-tools"><button class="btn btn-sm jb-tool" onclick="goto('caseprofile')">📁 Case Profile</button>${cwUrl(c) ? `<a class="btn btn-sm jb-tool" href="${cwUrl(c)}" target="_blank" rel="noopener">🗂 CaseWorX ↗</a>` : ""}${tools.map((k) => `<button class="btn btn-sm jb-tool" onclick="CSJobs.open('${m.id}','${k}')">${APP[k][0]} ${APP[k][1]} ↗</button>`).join("")}</p>
+      <aside class="jb-rail" aria-label="Your tools"><h3>🧰 Your tools</h3><p class="jb-rail-n">Each opens in its own window beside this worksheet.</p>
+        <button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','profile')">📁 Case Profile</button>
+        ${tools.map((k) => `<button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','${k}')">${APP[k][0]} ${APP[k][1]}</button>`).join("")}
+        ${cwUrl(c) ? `<button type="button" class="jb-tool" onclick="CSJobs.openCw('${cwUrl(c)}')">🗂 CaseWorX</button>` : ""}</aside></div>
+      <footer class="jb-actions">
         <aside class="jb-score">${rv ? `<div class="jb-ring ${rv.score >= 80 ? "pass" : ""}" style="--p:${rv.score}"><span>${rv.score}<small>/100</small></span></div>
           <p>${rv.score >= 80 ? "✓ Passing." : "Passing is 80: finish the job and submit again."}${p && p.submitted ? ` <span class="jb-best">Best ${p.best}/100 · submitted ${p.runs}×</span>` : ""}</p>` : `<div class="jb-ring" style="--p:0"><span>–<small>/100</small></span></div><p>Not submitted yet. Passing is 80.</p>`}
           <button class="btn ${rv ? "btn-ghost" : "btn-primary"}" onclick="CSJobs.submit('${m.id}')">📤 ${rv ? "Submit again" : `Submit to ${who}`}</button>${rv && window.continueDay ? ` <button class="btn btn-primary" onclick="continueDay('${m.id}')">Continue Day ${window.dayOfModule(m.id) || ""} →</button>` : ""}</aside></footer>
@@ -231,5 +249,5 @@
 .sa-steps li{display:flex;gap:8px;align-items:flex-start;font-size:15px;} .sa-steps li i{font-style:normal;font-weight:800;color:#15803D;min-width:18px;}
 `;
   if(typeof document !== "undefined" && document.head){ const s = document.createElement("style"); s.textContent = CSS; document.head.appendChild(s); }
-  window.CSJobs = { JOBS, CMS, cwUrl, has: (m) => !!jobOf(m), result, score: (m) => { const r = result(m); return r ? r.score : 0; }, sync, html, brief, bar, open, back, submit, tips };
+  window.CSJobs = { JOBS, CMS, cwUrl, has: (m) => !!jobOf(m), result, score: (m) => { const r = result(m); return r ? r.score : 0; }, sync, html, brief, bar, open, openCw, back, submit, tips };
 })();

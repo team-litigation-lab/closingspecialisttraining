@@ -73,11 +73,14 @@ ul.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:50px;}
 .ex b{display:block;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:#E8955A;margin-bottom:10px;}
 .ex li{font-size:35px;margin-bottom:8px;}
 .big{position:absolute;right:250px;top:330px;font-weight:800;font-size:360px;line-height:1;color:#FFFFFF;opacity:.06;}
-table{border-collapse:collapse;width:100%;font-size:28px;background:#fff;}
-th{background:#F4F6F8;color:#23293A;text-align:center;padding:14px 14px;font-weight:800;border:2px solid #D2762B;}
-td{padding:13px 14px;color:#2D3340;font-weight:600;border:2px solid #D2762B;text-align:center;}
+table{border-collapse:collapse;width:100%;font-size:36px;line-height:1.22;background:#fff;}
+/* a table cell breaks only between words: "Statutory" stays whole and its column takes the room it needs */
+th,td{overflow-wrap:normal;word-break:normal;hyphens:none;}
+th{background:#F4F6F8;color:#23293A;text-align:center;padding:16px 16px;font-weight:800;border:2px solid #D2762B;}
+td{padding:15px 16px;color:#2D3340;font-weight:600;border:2px solid #D2762B;text-align:center;}
 td:first-child{font-weight:800;}
-table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
+table.wide{font-size:30px;} table.wide th,table.wide td{padding:12px 10px;}
+table.dense{font-size:26px;} table.dense th,table.dense td{padding:9px 8px;}
 .letter{background:#fff;color:#2D3340;padding:28px 40px;border-top:8px solid #D2762B;}
 .letter p{font-size:28px;line-height:1.45;font-weight:500;margin-bottom:12px;}
 .letter p:first-child{font-weight:800;}
@@ -200,7 +203,7 @@ SHOWN = set()
 
 def sentences(t):
     """A paragraph's sentences (a period, ? or ! followed by a space and a capital; not after e.g., i.e., Dr., No.)."""
-    parts = re.split(r"(?<!\be\.g)(?<!\bi\.e)(?<!\bDr)(?<!\bNo)(?<!\bvs)(?<=[.!?])\s+(?=[A-Z\"“(])", str(t).strip())
+    parts = re.split(r"(?<!\be\.g\.)(?<!\bi\.e\.)(?<!\bDr\.)(?<!\bNo\.)(?<!\bvs\.)(?<!\bv\.)(?<!\bIns\.)(?<!\bExch\.)(?<!\bCo\.)(?<!\bInc\.)(?<=[.!?])\s+(?=[A-Z\"“(])", str(t).strip())
     return [p for p in (x.strip() for x in parts) if p]
 
 
@@ -251,7 +254,10 @@ def body(s):
         out.append(f'<div class="ex"><b>{svg("bulb", 30, "#E8955A")} Example</b><ul>' + "".join(f"<li>{E(b)}</li>" for b in s["example"]) + "</ul></div>")
     if s.get("table"):
         t = s["table"]
-        wide = ' class="wide"' if len(t["head"]) >= 5 or max(len(str(c).split()) for r in t["rows"] for c in r) > 14 else ""
+        # as large as the slide allows: 36px for a short table, 30px for a fuller one, 26px for a dense one
+        words = sum(len(str(c).split()) for r in [t["head"]] + t["rows"] for c in r) + 3 * len(t["rows"]) + (8 if len(s["title"]) > 40 else 0)
+        long_cell = max(len(str(c).split()) for r in t["rows"] for c in r) > 14
+        wide = ' class="dense"' if len(t["head"]) >= 5 or words > 90 or (long_cell and words > 60) else ' class="wide"' if long_cell or words > 45 else ""
         out.append(f"<table{wide}><thead><tr>" + "".join(f"<th>{E(h)}</th>" for h in t["head"]) + "</tr></thead><tbody>"
                    + "".join("<tr>" + "".join(f"<td>{E(c)}</td>" for c in r) + "</tr>" for r in t["rows"]) + "</tbody></table>")
     if s.get("letter"):

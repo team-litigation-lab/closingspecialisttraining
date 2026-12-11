@@ -80,7 +80,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     // fresh: 0 everywhere, every step applies on this case
     for (const [sim, s, na] of r.fresh) { assert.equal(s, 0, `${id} ${sim}: a fresh desk scores 0`); assert.equal(na, 0, `${id} ${sim}: every step applies`); }
     // reading the release earns the release step only
-    if (r.lv1AfterRelease) { assert.deepEqual(r.lv1AfterRelease.map((g) => g === 1), [true, false, false], `${id}: the release step only`); assert.deepEqual(r.lv1AfterDocs, [1, 1, 0], `${id}: every document on file read`); }
+    if (r.lv1AfterRelease) { assert.deepEqual(r.lv1AfterRelease.map((g) => g === 1), [false, false, false], `${id}: Day 1 is before the settlement: opening a release earns nothing`); assert.deepEqual(r.lv1AfterDocs, [1, 1, 0], `${id}: every document on file read`); }
     if (r.settleAfterRelease != null) assert.equal(r.settleAfterRelease, 20, `${id}: the release round-trip starts at 20 with the release opened`);
     // a bounced request earns nothing for that provider, and costs the routing step
     if (r.lvAfterBounce) { assert.equal(r.lvAfterBounce[0], 0, `${id}: a bounced request is not a verified balance`); assert.ok(r.lvAfterBounce[2] < 1, `${id}: a bounce costs the routing step`); assert.equal(r.lvAfterVerified[0], 1, `${id}: every balance verified`); assert.equal(r.lvAfterCorrected[1], 1, `${id}: every out-of-date bill updated`); }
