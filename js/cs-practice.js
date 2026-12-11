@@ -205,34 +205,9 @@ window.CS_PRACTICE = {
   },
 
   "gov-plans": {
-    title: "ERISA & Government Plan Letters",
-    intro: "The ERISA and government plan letters that land on John Doe's files: a self-funded ERISA plan, Medicare's Conditional Payment Letter, a Medicaid notice, then the VA and TRICARE. Today's date in these cases is 11/26/2026.",
+    title: "VA & TRICARE Letters",
+    intro: "The VA and TRICARE letters that land on John Doe's files. (Medicare, Medicaid and the ERISA plan are worked on their mock websites.) Today's date in these cases is 11/26/2026.",
     scenarios: [
-      {
-        title: "ERISA, Medicare and Medicaid letters",
-        brief: ["Three more of John Doe's files, one letter each:",
-          "File A · EOB: \"Administered by BCBS of Georgia · Plan Sponsor: Hartwell Logistics, Inc. · Self-funded group health plan\"",
-          "File B · Settlement $60,000.00 · Fee $20,000.00 · Costs $1,500.00 · Medicare Conditional Payment Letter: $9,400.00, including $650.00 of diabetic supplies dated 11/2025, before the accident",
-          "File C · Notice of Lien: State Department of Community Health (Medicaid) · Recipient: John Doe"],
-        steps: [
-          { t: "choice", q: "The EOB shows a self-funded employer plan. What do you do before any reduction talk?", options: [
-            { a: "Request the plan documents (the SPD and the full plan document) and an itemized lien, and flag the ERISA lien to the attorney", ok: true, fb: "Right. A self-funded plan's rights come from its plan document, so get it first. Narrow unrelated charges, and negotiate only with approval." },
-            { a: "Cite the state's made-whole rule in a reduction letter", fb: "Federal ERISA can override state lien rules, and made-whole may not apply. Get the plan documents first." },
-            { a: "Tell John it's an ERISA lien so he can't reduce it", fb: "Don't promise outcomes or share ERISA opinions with the client. Gather the plan documents and escalate to the attorney." }
-          ] },
-          { t: "choice", q: "What do you do with Medicare's Conditional Payment Letter?", options: [
-            { a: "Dispute the $650.00 of unrelated supplies with records, then wait for Medicare's final demand before disbursing", ok: true, fb: "Right. Review the CPL for unrelated services, dispute them with records, and hold the amount until the final demand. An unpaid Medicare lien can cost up to three times the amount." },
-            { a: "Pay the $9,400.00 now and close Medicare out", fb: "The CPL isn't the final amount, and $650.00 of it is unrelated. Dispute it and wait for the final demand." },
-            { a: "Disburse and let Medicare bill John", fb: "Medicare's claim follows the settlement, and the firm can be liable. Resolve it before money goes out." }
-          ] },
-          { t: "number", q: "After the dispute, Medicare's related payments are $8,750.00. Its final demand takes off its share of the procurement costs (fee + costs, as a share of the settlement). Estimate the final demand.", answer: 5614.58, tol: 0.5, unit: "$", fb: "($20,000.00 + $1,500.00) ÷ $60,000.00 = 35.83%. $8,750.00 × 35.83% = $3,135.42 is Medicare's share of the costs. $8,750.00 − $3,135.42 = $5,614.58. Check it against the final demand letter when it arrives." },
-          { t: "choice", who: "State Medicaid Recovery Unit", line: "Before we can give you a final lien amount, we need the settlement details.", q: "What goes to the Medicaid Recovery Unit?", options: [
-            { a: "The settlement breakdown: the total recovery, the attorney fees and the case expenses", ok: true, fb: "Right. Medicaid uses the breakdown to set its final lien under the state's rules. After you pay it, get the lien release." },
-            { a: "Only the gross settlement amount", fb: "Medicaid needs the full breakdown (total recovery, fees and expenses) to work out the final lien." },
-            { a: "Nothing: Medicaid's notice amount is final", fb: "The notice isn't the final amount. Send the settlement details and get the final lien in writing." }
-          ] }
-        ]
-      },
       {
         title: "The VA and TRICARE letters",
         brief: ["Two more of John Doe's files:",
@@ -538,7 +513,7 @@ window.CS_PRACTICE = {
   const runs = {};   // module id -> { at, got: [[earned, worth] per step], answered, input }
   function simOf(m){ return sims()[m.sim]; }
   function steps(sim){ return sim.scenarios.flatMap((s, si) => s.steps.map((st, k) => ({ si, k, st }))); }
-  function worth(st){ return st.t === "fields" ? st.fields.length : st.t === "order" ? st.items.length : 1; }
+  function worth(st){ return st.t === "fields" ? st.fields.length : st.t === "order" || st.t === "pick" ? st.items.length : 1; }
   function run(id){ return runs[id] || (runs[id] = { at: 0, got: [], answered: false, input: null }); }
   function saved(id){ return (((window.state || {}).progress || {}).practice || {})[id] || null; }
   const money = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -640,6 +615,7 @@ window.CS_PRACTICE = {
       <h2>✍️ ${E(kcName(m))}</h2><p>Answer every question; each one is graded as you go and your score saves to your account automatically. Finish it before you end the module.</p></header>
       <div class="px-kc-card">${inner}</div></div>`;
   }
+  const sitesOf = (sim) => [sim.site, ...sim.scenarios.map((x) => x.site)].filter((x, i, a) => x && a.indexOf(x) === i);
   function html(m){
     const sim = simOf(m);
     if(!sim) return `<div class="empty">This practice session isn't set up yet.</div>`;
@@ -650,13 +626,13 @@ window.CS_PRACTICE = {
       <p class="px-meta">${all.filter((x) => !x.st.proc).length} questions + ${all.filter((x) => x.st.proc).length} process questions · graded automatically, out of 100${prev ? ` · your best so far: <b>${prev.best}</b>` : ""}</p>
       <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">Start the Knowledge Check →</button></div>`);
     if(r.at === 0 && !r.started) return `<div class="px-card px-intro"><h3>${icon(sim)} ${E(sim.title)}</h3>
-      ${kc ? "" : `<p class="px-desk">🗂 You're the <b>${E(role())}</b> on the file. Each scenario lands on your desk as it would at work: read the case file, take the call or the email, run the numbers, write the entries, and decide within your authority.</p>`}
+      ${kc ? "" : sitesOf(sim).length ? `<p class="px-desk">🌐 You're the <b>${E(role())}</b> on the file, working on ${sitesOf(sim).map((x) => `<b>${E(x.name)}</b>`).join(" and ")}: training replicas of the real websites, with the case file beside you. Nothing you enter leaves this page.</p>` : `<p class="px-desk">🗂 You're the <b>${E(role())}</b> on the file. Each scenario lands on your desk as it would at work: read the case file, take the call or the email, run the numbers, write the entries, and decide within your authority.</p>`}
       <p>${E(sim.intro)}</p>
       <p class="px-meta">${kc ? `${all.filter((x) => !x.st.proc).length} questions + ${all.filter((x) => x.st.proc).length} process questions` : `${sim.scenarios.length} scenario${sim.scenarios.length === 1 ? "" : "s"} · ${all.length} step${all.length === 1 ? "" : "s"}`} · scored out of 100${prev ? ` · your best so far: <b>${prev.best}</b>` : ""}</p>
       <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">${kc ? "Start the Knowledge Check" : "Start the simulation"} →</button></div>`;
     const cur = all[r.at], sc = sim.scenarios[cur.si], st = cur.st;
-    const app = kc ? null : appOf(st);
-    const task = kc ? `<div class="px-card px-step">${st.who ? channelHtml(st) : ""}
+    const app = kc ? null : appOf(st), site = kc ? null : sc.site || sim.site;
+    const task = site ? siteHtml(m, r, site, st) : kc ? `<div class="px-card px-step">${st.who ? channelHtml(st) : ""}
         ${st.proc ? `<div class="px-tag">🧭 Process question</div>` : ""}<p class="px-q">${E(st.q)}</p>${stepHtml(m, r, st)}</div>`
       : `<div class="px-card px-step px-app px-app-${app[0]}"><div class="px-app-bar"><span class="px-tl"><i></i><i></i><i></i></span><b>${app[1]}</b><span>${E(app[2])}</span></div><div class="px-app-body">${st.who ? channelHtml(st) : ""}
         <div class="px-move">Your move</div><p class="px-q">${E(st.q)}</p>${stepHtml(m, r, st)}</div></div>`;
@@ -664,12 +640,30 @@ window.CS_PRACTICE = {
       <div class="px-kc-task"><span class="px-sq"></span>${st.proc ? "🧭 Process question" : "Question"} ${r.at + 1} <small>of ${all.length}</small></div>
       <div class="px-work px-work-kc">${task}</div>`);
     return `<div class="px-head"><span class="mono">🎯 Scenario ${cur.si + 1} of ${sim.scenarios.length} ${dots(sim, r)} Step ${r.at + 1} of ${all.length}</span><span class="mono">Score so far: ${scoreOf(r)}</span></div>
-      <div class="px-work"><section class="px-file" aria-label="Case file"><div class="px-file-h">📂 Case file · <b>${E(sc.title)}</b></div>
+      <div class="px-work${site ? " px-work-site" : ""}"><section class="px-file" aria-label="Case file"><div class="px-file-h">📂 Case file · <b>${E(sc.title)}</b></div>
         <div class="px-doc px-brief">${trayHtml(m.id, sc, r)}</div></section>${task}</div>`;
   }
 
+  // 🌐 A mock website (a training replica of a portal the job is done on): the address bar, the training banner, the
+  // site's own header and menu (the step's page lit), what the page shows (screen), then the task on that page.
+  function siteHtml(m, r, s, st){
+    const page = st.page || s.nav[0];
+    return `<div class="px-card px-step px-site" style="--site:${E(s.color || "#1F3A5F")}">
+      <div class="px-url"><span class="px-tl"><i></i><i></i><i></i></span><span class="px-addr">🔒 ${E(s.url)}${E(st.path || "/" + page.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}</span></div>
+      <div class="px-sim-banner" role="note">🧪 ${E(s.banner || "Training simulation · Not a real government website · Nothing you enter is sent anywhere")}</div>
+      <div class="px-site-h"><span class="px-site-logo">${E(s.logo || "▣")}</span><span><b>${E(s.name)}</b><small>${E(s.tag || "")}</small></span><span class="px-site-user">👤 ${E(s.user || "LSH Law Firm · training account")}</span></div>
+      <div class="px-site-b"><nav class="px-site-nav" aria-label="${E(s.name)} menu">${s.nav.map((n) => `<span class="${n === page ? "on" : ""}">${E(n)}</span>`).join("")}</nav>
+        <div class="px-site-main"><h4>${E(page)}</h4>${(st.screen || []).length ? `<div class="px-screen">${st.screen.map(fileLine).join("")}</div>` : ""}${st.who ? channelHtml(st) : ""}
+          <div class="px-move">Your move</div><p class="px-q">${E(st.q)}</p>${stepHtml(m, r, st)}</div></div></div>`;
+  }
   function stepHtml(m, r, st){
     const id = m.id, done = r.answered;
+    if(st.t === "pick"){
+      if(done) return `<ul class="px-picks">${st.items.map((x, i) => { const ok = !!x.ok === !!r.input[i]; return `<li class="${ok ? "ok" : "bad"}">${ok ? "✅" : "✗"} ${r.input[i] ? "☑" : "☐"} ${E(x.a)}${ok ? "" : ` <span class="px-should">(${x.ok ? "should be selected" : "should be left out"})</span>`}</li>`; }).join("")}</ul>
+        <div class="px-fb ${st.items.every((x, i) => !!x.ok === !!r.input[i]) ? "ok" : "bad"}">${E(st.fb || "")}</div>${nextBtn(id)}`;
+      return `<div class="px-picks" role="group" aria-label="Select all that apply">${st.items.map((x, i) => `<label class="px-pick"><input type="checkbox" id="px-${id}-p${i}"> <span>${E(x.a)}</span></label>`).join("")}</div>
+        <button class="btn btn-primary" type="button" onclick="CSPractice.checkPick('${id}')">Check</button>`;
+    }
     if(st.t === "choice"){
       return `<div class="px-opts" role="group" aria-label="Answers">${st.options.map((o, i) => {
         const cls = !done ? "" : o.ok ? " ok" : r.input === i ? " bad" : "";
@@ -808,6 +802,7 @@ window.CS_PRACTICE = {
 .px-head .mono{color:#1E2340 !important;font-weight:800;background:rgba(255,255,255,.9);border-radius:999px;padding:3px 14px;border:1px solid #E1E4EE;display:inline-flex;align-items:center;gap:8px;}
 .px-dots{display:inline-flex;gap:5px;} .px-dots span{width:10px;height:10px;border-radius:50%;background:#D5D9E6;} .px-dots span.on{background:#B22234;} .px-dots span.done{background:#3C3B6E;}
 .px-work{display:grid;grid-template-columns:minmax(0, 1.3fr) minmax(0, 1fr);gap:${K("12px")};align-items:start;}
+.px-work-site{grid-template-columns:minmax(0, .85fr) minmax(0, 1.5fr);}
 .px-work-kc{grid-template-columns:minmax(0, 1fr);max-width:1050px;width:100%;margin:0 auto;}
 @media (max-width:999px){ .px-work{grid-template-columns:minmax(0, 1fr);} }
 .px-file{background:#FFFDF8;border-radius:14px;border:1px solid #E7DFCF;box-shadow:0 6px 22px -12px rgba(20,24,48,.35);overflow:hidden;}
@@ -882,6 +877,28 @@ window.CS_PRACTICE = {
 .px-app-sheet .px-num input{font-family:Arial, sans-serif;border-radius:0 !important;border:2px solid #1A73E8 !important;}
 .px-app-phone .px-app-bar{background:#064E3B;} .px-app-phone .px-app-bar b{color:#34D399;}
 .px-app-cms .px-app-bar{background:#253052;}
+.px-site{padding:0 !important;overflow:hidden;text-align:left;border:1px solid #C9D2E3;}
+.px-url{display:flex;align-items:center;gap:10px;background:#E8EBF2;padding:6px 10px;}
+.px-addr{flex:1;background:#fff;border-radius:999px;padding:3px 12px;font:600 ${K("13px")} ui-monospace,Menlo,monospace;color:#3C4A63;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.px-sim-banner{background:#FFF4CC;color:#6B4E00;font-weight:800;font-size:${K("13px")};padding:4px 12px;border-bottom:1px solid #E9D48A;}
+.px-site-h{display:flex;align-items:center;gap:12px;background:var(--site);color:#fff;padding:8px 14px;}
+.px-site-h b{display:block;font-size:${K("18px")};} .px-site-h small{display:block;opacity:.85;font-size:${K("12px")};}
+.px-site-logo{font-size:${K("22px")};} .px-site-user{margin-left:auto;font-size:${K("12px")};opacity:.9;}
+.px-site-b{display:flex;min-height:0;}
+.px-site-nav{display:flex;flex-direction:column;gap:2px;background:#F2F4F8;padding:8px 6px;min-width:150px;border-right:1px solid #DDE3EE;}
+.px-site-nav span{padding:5px 10px;border-radius:6px;font-size:${K("13px")};color:#3C4A63;}
+.px-site-nav span.on{background:var(--site);color:#fff;font-weight:800;}
+.px-site-main{flex:1;padding:10px 16px;min-width:0;}
+.px-site-main h4{margin:0 0 6px;color:var(--site);font-size:${K("19px")};border-bottom:2px solid var(--site);padding-bottom:4px;}
+.px-screen{background:#FAFBFD;border:1px solid #DDE3EE;border-radius:8px;padding:6px 10px;margin-bottom:8px;font-size:${K("14px")};font-weight:600;line-height:1.35;}
+.px-screen .px-dl:first-child{font-weight:800;color:var(--site);}
+.px-site-main .px-q{font-size:${K("17px")};margin:4px 0 8px;} .px-site-main .px-move{margin-top:4px;}
+.px-picks{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:6px;margin:6px 0 10px;padding:0;list-style:none;}
+@media (max-width:700px){.px-picks{grid-template-columns:minmax(0, 1fr);}}
+.px-pick{display:flex !important;gap:8px;align-items:center;background:#fff;border:1.5px solid #C9D2E3;border-radius:10px;padding:${K("6px")} ${K("10px")} !important;min-height:0 !important;height:auto !important;cursor:pointer;font-weight:700;font-size:${K("15px")};text-align:left;}
+.px-pick input{width:18px !important;height:18px !important;min-height:0 !important;margin:0 !important;padding:0 !important;flex:none;}
+ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K("15px")};} ul.px-picks li.ok{background:#E3F3EA;color:#0E5A3A;} ul.px-picks li.bad{background:#FBE4E1;color:#8A1C12;}
+@media (max-width:700px){.px-site-b{flex-direction:column;}.px-site-nav{flex-direction:row;flex-wrap:wrap;min-width:0;border-right:0;}}
 .px-desk{background:#F4F6FB;border-radius:10px;padding:8px 14px;border-left:5px solid #B22234;text-align:left;}
 .px-review{display:flex;flex-direction:column;gap:6px;max-width:720px;margin:0 auto 12px;}
 .px-rv{display:flex;justify-content:space-between;gap:12px;padding:6px 14px;border-radius:10px;font-weight:800;font-size:${K("17px")};}
@@ -892,7 +909,7 @@ window.CS_PRACTICE = {
   // 🎯 What a Skill Activity slide shows: the papers in its case file and the apps its tasks are done in.
   function brief(m){ const sim = simOf(m); if(!sim) return null; const docs = [], apps = [];
     sim.scenarios.forEach((sc) => docsOf(sc).docs.forEach((d) => docs.push(KIND[d.kind][0] + " " + d.title)));
-    steps(sim).forEach((x) => { const a = appOf(x.st); if(!apps.includes(a[1])) apps.push(a[1]); });
+    steps(sim).forEach((x) => { const site = sim.scenarios[x.si].site || sim.site, a = site ? [0, "🌐 " + site.name] : appOf(x.st); if(!apps.includes(a[1])) apps.push(a[1]); });
     return { title: sim.title, intro: sim.intro, scenarios: sim.scenarios.map((sc) => ({ title: sc.title, n: sc.steps.length })), docs, apps, best: (saved(m.id) || {}).best }; }
   window.CSPractice = {
     brief,
@@ -909,6 +926,8 @@ window.CS_PRACTICE = {
     checkNumber(id){ const st = current(id), r = run(id); if(r.answered) return; const raw = ((document.getElementById(`px-${id}-n`) || {}).value || "").trim(), v = evalNum(raw, st.unit);
       if(raw === "" || isNaN(v)){ window.toast("Enter a number, or the math (e.g. 4200 + 850)."); return; }
       r.raw = raw; r.input = v; record(id, st, Math.abs(v - st.answer) <= st.tol ? 1 : 0); redraw(id); },
+    checkPick(id){ const st = current(id), r = run(id); if(r.answered) return; const v = st.items.map((x, i) => !!(document.getElementById(`px-${id}-p${i}`) || {}).checked);
+      r.input = v; record(id, st, st.items.filter((x, i) => !!x.ok === v[i]).length); redraw(id); },
     pick(id, i){ const st = current(id), r = run(id); r.pick = (r.pick || []).concat(i);
       if(r.pick.length === st.items.length){ r.input = r.pick; record(id, st, r.pick.filter((x, j) => x === j).length); }
       redraw(id); },
