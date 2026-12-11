@@ -309,3 +309,63 @@
     ]
   };
 })();
+
+/* 👤 Each trainee's own portals: the sims above are the built-in John Doe file. On the page they're read through
+   the trainee's assigned case (LNDesk.caseOf()):
+   - the client's name, date of birth and pronouns;
+   - every date shifted so the date of injury is the case's date of loss (the whole timeline moves with it);
+   - every dollar amount scaled by the case's settlement (k = the case's gross ÷ the portal's settlement, to the cent,
+     so whole-dollar charges stay whole cents and the sums still tie). The answers, the issued documents and each box's
+     rule move with them.
+   Away from the page (the site checks), and for Medicare when the client is a minor, it's the built-in file. */
+(function () {
+  const P = window.CS_PRACTICE, BASE = {}, DOL0 = "03/14/2026";
+  const SETTLED = { "portal-medicare": 60000, "portal-erisa": 60000, "portal-medicaid": 90000 };
+  const r2 = (n) => Math.round(n * 100) / 100;
+  const money = (n) => Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const day = (s) => { const [m, d, y] = s.split("/").map(Number); return Date.UTC(y, m - 1, d); };
+  const mdY = (t) => { const x = new Date(t); return `${String(x.getUTCMonth() + 1).padStart(2, "0")}/${String(x.getUTCDate()).padStart(2, "0")}/${x.getUTCFullYear()}`; };
+  const reEsc = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const F = /^(Jane|Sarah|Elena|Gladys|Sophie|Tricia|Mia|Mary|Carla|Maria)$/;
+  function who(c){
+    const cl = c.client || {}, he = cl.he || (F.test(cl.first || "") ? "she" : "he");
+    return { first: cl.first, last: cl.last, dob: cl.dob, he, minor: !!cl.guardian };
+  }
+  function personal(id, c){
+    const b = BASE[id], p = who(c);
+    if(!p.first || (p.minor && id === "portal-medicare")) return b;
+    let dol; try{ dol = day(c.dol); }catch(e){ return b; }
+    const shift = dol - day(DOL0), months = Math.round(shift / (864e5 * 30.44));
+    const gross = (c.settlements || []).reduce((s, x) => s + x.amount, 0);
+    const k = Math.min(3, Math.max(0.5, Math.round(gross / SETTLED[id] * 100) / 100)) || 1;
+    const she = p.he === "she";
+    const text = (s) => s
+      .replace(/DOB \d{2}\/\d{2}\/\d{4}/g, "DOB ⟦DOB⟧")
+      .replace(/\b(\d{2})\/(\d{2})\/(\d{4})\b|\b(\d{2})\/(\d{4})\b/g, (all, m, d, y, mm, yy) => {
+        if(m) return mdY(day(`${m}/${d}/${y}`) + shift);
+        const t = new Date(Date.UTC(+yy, +mm - 1 + months, 1)); return `${String(t.getUTCMonth() + 1).padStart(2, "0")}/${t.getUTCFullYear()}`; })
+      .replace(/\$([\d,]+\.\d{2})/g, (all, n) => "$" + money(r2(Number(n.replace(/,/g, "")) * k)))
+      .replace(/⟦DOB⟧/g, p.dob || "")
+      .replace(/\bJohn Doe\b/g, `${p.first} ${p.last}`).replace(/\bJohn\b/g, p.first).replace(/\bDoe\b/g, p.last)
+      .replace(/\b(his|him|he|His|He|himself)\b/g, (w) => !she ? w : ({ his: "her", him: "her", he: "she", His: "Her", He: "She", himself: "herself" })[w]);
+    const walk = (o) => Array.isArray(o) ? o.map(walk) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([key, v]) => [key, key === "re" || key === "url" ? v : walk(v)])) : typeof o === "string" ? text(o) : o;
+    const out = walk(b);
+    // under 65 on Medicare: through Social Security disability
+    const age = p.dob ? (dol - day(p.dob)) / (864e5 * 365.25) : 99;
+    if(id === "portal-medicare" && age < 65) out.intro = out.intro.replace(/ is on Medicare\b/, " is on Medicare through Social Security disability (SSDI)");
+    // each box's rule, from its answer: a date, an amount or the client's last name
+    out.scenarios.forEach((sc, si) => sc.steps.forEach((st, i) => {
+      const was = b.scenarios[si].steps[i];
+      if(st.t === "number" && st.unit === "$"){ st.answer = r2(was.answer * k); st.tol = Math.max(was.tol, 0.05); }
+      if(st.t === "fields") st.fields.forEach((f, j) => { const a0 = was.fields[j].answer;
+        if(/^\d{2}\/\d{2}\/\d{4}$/.test(a0)){ const [m, d, y] = f.answer.split("/"); f.re = `^0?${+m}/0?${+d}/(20)?${y.slice(2)}$`; }
+        else if(/^\$[\d,]+\.\d{2}$/.test(a0)){ const [i2, c2] = f.answer.slice(1).split("."); f.re = `^\\$?\\s?${i2.split(",").join(",?")}${c2 === "00" ? "(\\.00)?" : "\\." + c2}$`; }
+        else if(/^doe$/i.test(a0)) f.re = `^${reEsc(p.last)}$`; });
+    }));
+    return out;
+  }
+  Object.keys(SETTLED).forEach((id) => {
+    BASE[id] = P[id]; delete P[id];
+    Object.defineProperty(P, id, { enumerable: true, configurable: true, get(){ try{ return window.LNDesk && window.LNDesk.caseOf ? personal(id, window.LNDesk.caseOf()) : BASE[id]; }catch(e){ return BASE[id]; } } });
+  });
+})();

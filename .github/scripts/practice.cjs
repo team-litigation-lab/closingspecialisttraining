@@ -17,7 +17,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   const mods = await p.evaluate(() => COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === 'practice').map((m) => ({ day: d.day, id: m.id, label: m.label }))));
   const dayNums = await p.evaluate(() => COURSE.days.map((d) => d.day));
   for (const d of dayNums) assert.ok(mods.some((m) => m.day === d && /check/.test(m.id)), `Day ${d} ends with a Knowledge Check`);
-  const jobs = []; let qaN = 0, wrongId = null;   // the first Q&A run (a Knowledge Check) answers one question wrong on purpose
+  const jobs = []; let qaN = 0, wrongId = null, backTested = false;   // the first Q&A run (a Knowledge Check) answers one question wrong on purpose
   for (const [n, m] of mods.entries()) {
     if (/check/.test(m.id)) {   // ✍️ the Knowledge Check: the day's last step
       await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card'); await p.click(`#day-${m.day} .module-start-btn`); await p.waitForSelector('.obj-list');
@@ -40,10 +40,11 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
         await p.click(`.jb-tools button[onclick*="'mail'"]`); await p.waitForSelector('.jb-bar');   // the tools open the desk
         assert.doesNotMatch(await p.textContent('.jb-bar'), /\/100|steps/, `${m.id}: no live score in the desk`);
         await p.click('.jb-bar .back-link'); await p.waitForSelector('.jb');
-        await p.click('.jb-score .btn-primary');   // 📤 Submit to the attorney: a run on the record
+        await p.click('.jb-score button[onclick^="CSJobs.submit"]');   // 📤 Submit to the attorney: a run on the record
         await p.waitForFunction((id) => (state.progress.practice[id] || {}).submitted, m.id);
         await p.waitForSelector('.jb-steps ol li');   // then the review, step by step
         assert.ok(await p.locator('.jb-steps ol li').count() >= 2, `${m.id}: the review after submitting`);
+        assert.equal(await p.locator('.jb-score button:has-text("Continue Day")').count(), 1, `${m.id}: once graded, Continue Day takes the trainee back to the day`);
         jobs.push(m.id);
         continue;
       }
@@ -78,6 +79,16 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     const score = await p.evaluate((id) => CSPractice.score(id), m.id);
     assert.equal(score, qaN === 0 ? Math.round(100 * (await p.evaluate((id) => { const sim = CS_PRACTICE[COURSE.days.flatMap((d) => d.modules).find((x) => x.id === id).sim]; const w = CSPractice.steps(sim).reduce((a, s) => a + (s.st.t === 'fields' ? s.st.fields.length : s.st.t === 'order' || s.st.t === 'pick' ? s.st.items.length : 1), 0); return (w - 1) / w; }, m.id))) : 100, `${m.id}: scored`);
     assert.match(await p.textContent(`#px-${m.id} .px-done h3`), /\/100/);
+    // ↩ graded: Continue Day goes back to the day, on the step after this activity
+    assert.equal(await p.locator(`#px-${m.id} .px-done button:has-text("Continue Day")`).count(), 1, `${m.id}: once graded, Continue Day`);
+    if (!backTested && await p.evaluate(() => state.view !== 'player')) {
+      backTested = true;
+      const at = await p.evaluate((id) => { const d = dayByNum(dayOfModule(id)); return stepsOf(d).findIndex((s) => s.module && s.module.id === id); }, m.id);
+      await p.click(`#px-${m.id} .px-done button:has-text("Continue Day")`);
+      await p.waitForFunction(() => state.view === 'player');
+      assert.equal(await p.evaluate(() => state.step), at + 1, `${m.id}: Continue Day lands on the step after the activity`);
+      await p.evaluate((id) => goto('lab', id), m.id); await p.waitForSelector(`#px-${m.id} .px-done`);
+    }
     if (qaN === 0) wrongId = m.id;
     qaN++;
     await p.click(`#px-${m.id} button:has-text("Try again")`);
