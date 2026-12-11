@@ -579,6 +579,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 .sa-line{margin:0 0 24px;font-size:20px;font-weight:600;color:#334155;}
 .sa-go{font-size:20px !important;padding:14px 30px !important;}
 .sa-card .sa-status{margin:16px 0 0;font-size:16px;font-weight:700;color:#475569;}
+.ai-call{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 12px;padding:12px 16px;border-radius:12px;background:#ecfdf5;border:1px solid #6ee7b7;color:#064e3b;font-size:16px;}
+.ai-call .btn{white-space:nowrap;}
 </style>
 <script>
 // Phones: a table wider than the screen scrolls sideways inside its own box instead of pushing the
@@ -623,16 +625,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/portal-gate.js?v=2026.11.27-session"></script>
 <script src="/js/lsh-session.js?v=1"></script>   <!-- 🔓 signed in until 8 hours with no activity (before the page reads its tokens) -->
 <script src="/js/cs-decks.js?v=2026.12.10e"></script>
-<script src="/js/cs-practice.js?v=2026.12.11e"></script>
+<script src="/js/cs-practice.js?v=2026.12.11f"></script>
 <script src="/js/hs-practice.js?v=2026.12.03kc"></script>
 <script src="/js/lv-practice.js?v=2026.12.03kc"></script>
-<script src="/js/portal-practice.js?v=2026.12.11b"></script>
+<script src="/js/portal-practice.js?v=2026.12.11f"></script>
 <script src="/js/call-practice.js?v=2026.12.11e"></script>
 <script src="/js/cs-checks.js?v=2026.12.10e"></script>
 <script src="/js/cs-presenter.js?v=2026.12.04ls"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.04g"></script>
-<script src="/js/cs-course.js?v=2026.12.11e"></script>
+<script src="/js/cs-course.js?v=2026.12.11f"></script>
 <script src="/js/lsh-scorecard.js?v=2026.12.03-eapa"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
 <script src="/js/lsh-admin-shell.js?v=2026.12.09v5"></script>   <!-- 🛡 Admin in the EA / PA sections -->
 <script src="/js/cs-tracking.js?v=2026.12.09v5"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
@@ -1007,6 +1009,13 @@ const slidesOf = (t) => t.slides ? ` <span>slides ${esc(t.slides)}</span>` : "";
 // 🎬 a day's videos are linked on its Day card, not played as a step
 const IS_VIDEO = (m) => m.kind === "video" || m.kind === "videos";
 // 🧪 a simulation is in the Practice Lab (its own page), not a step; the Knowledge Check stays in the day
+// 🎧 a module with an AI call (aiCall: the CaseWorX Call Simulator's line): the real call, with the trainee's own client
+function aiCallBar(m){
+  if(!m.aiCall || !window.LNDesk) return "";
+  const c = LNDesk.caseOf(), who = c.client.guardian ? c.client.guardian.split(" (")[0] : `${c.client.first} ${c.client.last}`;
+  const url = `https://lshcasemanagementtraining-trainingcrm.pages.dev/?calls=1&program=CS&line=${encodeURIComponent(m.aiCall)}`;
+  return `<div class="ai-call"><span>🎧 <b>Then take the live call.</b> In CaseWorX's Call Simulator, pick <b>Closing Statement Call · ${esc(c.client.first)} ${esc(c.client.last)}</b>${c.caseworx ? ` (file ${esc(c.caseworx)})` : ""}: ${esc(who)} calls you and talks back, by voice or by typing, and the call is graded.</span><a class="btn btn-primary" href="${url}" target="_blank" rel="noopener">📞 Open the live call ↗</a></div>`;
+}
 const IS_LAB = (m) => m.kind === "practice" && !/knowledge check/i.test(m.title || "");
 function stepMods(d){ const a = d.modules.filter((m) => !IS_VIDEO(m) && !IS_LAB(m)); return a.filter((m) => !IS_CHECK(m)).concat(a.filter(IS_CHECK)); }   // the checks last
 function labMods(d){ return d.modules.filter(IS_LAB); }
@@ -1344,6 +1353,19 @@ function jobActivityHtml(m, d, i){
 }
 // ▶ from a Skill Activity slide: the simulation opens on its own page, and ← Back returns to the slide
 function startActivity(id, step){ state.labFrom = { day: state.dayNum, step }; goto("lab", id); }
+// ↩ after an activity is graded: back to the trainee's day where they are, the step after this activity (or further, if
+// they'd already gone past it). A trainer lands on the step after it, and nothing is recorded.
+function continueDay(id){
+  const m = moduleById(id), d = m && (dayByNum(m.day) || COURSE.days.find((x) => x.modules.some((y) => y.id === id)));
+  if(!d) return goto("practice");
+  const steps = stepsOf(d), at = steps.findIndex((s) => s.module && s.module.id === id);
+  const p = dayProg(d), cur = !state.isAdmin && p.step ? Math.min(p.step, steps.length - 1) : 0, next = at >= 0 ? Math.min(at + 1, steps.length - 1) : cur;
+  state.labFrom = null; state.dayNum = d.day;
+  if(at >= 0 && cur <= at){ recordStep(d, Math.max(cur, at), next); state.step = next; } else state.step = cur;
+  goto("player");
+}
+window.continueDay = continueDay;
+window.dayOfModule = (id) => { const m = moduleById(id), d = m && (dayByNum(m.day) || COURSE.days.find((x) => x.modules.some((y) => y.id === id))); return d ? d.day : null; };
 function backToSlide(){ const f = state.labFrom; state.labFrom = null; if(f && dayByNum(f.day)){ state.dayNum = f.day; state.step = f.step; return goto("player"); } goto("practice"); }
 // 🧰 a Practice Lab activity that is the job itself, done in the Lien Desk (js/cs-jobs.js)
 const JOB = (m) => HAS_DESK() && window.CSJobs && CSJobs.has(m);
@@ -1356,11 +1378,11 @@ function viewLab(){
     return `<li><button type="button" class="la-item${on ? " on" : done ? " done" : ""}" onclick="${on ? "" : `goto('lab','${x.id}')`}"${on ? ' aria-current="step"' : ""}><span class="la-n">${done && !on ? "✓" : j + 1}</span><span class="la-t"><b>${esc(JOB(x) ? CSJobs.brief(x).title : labTitle(x))}</b><small>${esc(s.text)}</small></span></button></li>`; }).join("");
   return `<div class="lab-top"><button class="back-link" onclick="${state.labFrom ? "backToSlide()" : "goto('practice')"}">${state.labFrom ? `← Back to Day ${d.day}` : "← Back to the Practice Lab"}</button>
       <nav class="lab-crumb" aria-label="Breadcrumb"><span>Practice Lab</span><span>Day ${d.day}</span>${k >= 0 ? `<span>Activity ${k + 1} of ${acts.length}</span>` : ""}<b>${esc(title)}</b></nav>
-      <button class="btn btn-ghost btn-sm" onclick="goto('day',${d.day})">Return to Day ${d.day}</button></div>
+      <button class="btn btn-ghost btn-sm" onclick="continueDay('${m.id}')">Return to Day ${d.day}</button></div>
     <div class="lab-split">
       <aside class="lab-side"><h3>Day ${d.day}'s Activities</h3><ol class="la-list">${side}</ol>
         <button type="button" class="btn btn-ghost btn-sm la-all" onclick="goto('practice')">🧪 Every activity</button></aside>
-      ${JOB(m) ? `<div class="stage stage-module lab-stage lab-job"><h2 class="stage-title">🧰 ${esc(title)}</h2><div class="stage-body">${CSJobs.html(m)}</div></div>` : `<div class="stage stage-module lab-stage"><h2 class="stage-title">${esc(m.title)}</h2><div class="stage-body">${window.CSPractice ? CSPractice.html(m) : ""}</div></div>`}
+      ${JOB(m) ? `<div class="stage stage-module lab-stage lab-job"><h2 class="stage-title">🧰 ${esc(title)}</h2><div class="stage-body">${CSJobs.html(m)}</div></div>` : `<div class="stage stage-module lab-stage"><h2 class="stage-title">${esc(m.title)}</h2><div class="stage-body">${aiCallBar(m)}${window.CSPractice ? CSPractice.html(m) : ""}</div></div>`}
     </div>`;
 }
 function closeOverlay(){ const o = document.getElementById("overlay"); if(o) o.remove(); }
@@ -1536,7 +1558,7 @@ function moduleBody(m){
       ${state.isAdmin ? "" : LNDesk.gradeCard(m.stage, `Day ${deskDay(m.stage)} score (automated grader)`)}`;
   }
   if((m.kind === "video" || m.kind === "videos") && !CSVideos.unlocked(m)) return CSVideos.lockedHtml(m);   // 🔒 until the trainer opens it
-  if(m.kind === "practice") return CSPractice.html(m);
+  if(m.kind === "practice") return aiCallBar(m) + CSPractice.html(m);
   if(m.kind === "slides"){
     const deck = deckOf(m);
     if(!deck) return `<div class="empty">This deck isn't set up yet. Please tell your trainer.</div>`;
@@ -1879,7 +1901,7 @@ function render(){
 <script src="/js/ln-deck.js?v=2026.11.26"></script>
 <script src="/js/ln-desk.js?v=2026.12.11e"></script>
 <script src="/js/cs-case-profile.js?v=2026.12.11d"></script>
-<script src="/js/cs-jobs.js?v=2026.12.11e"></script>
+<script src="/js/cs-jobs.js?v=2026.12.11f"></script>
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js"></script>
 <link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.11e">

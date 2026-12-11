@@ -159,7 +159,7 @@
       <footer class="jb-actions"><p class="jb-tools"><button class="btn btn-sm jb-tool" onclick="goto('caseprofile')">📁 Case Profile</button>${cwUrl(c) ? `<a class="btn btn-sm jb-tool" href="${cwUrl(c)}" target="_blank" rel="noopener">🗂 CaseWorX ↗</a>` : ""}${tools.map((k) => `<button class="btn btn-sm jb-tool" onclick="CSJobs.open('${m.id}','${k}')">${APP[k][0]} ${APP[k][1]} ↗</button>`).join("")}</p>
         <aside class="jb-score">${rv ? `<div class="jb-ring ${rv.score >= 80 ? "pass" : ""}" style="--p:${rv.score}"><span>${rv.score}<small>/100</small></span></div>
           <p>${rv.score >= 80 ? "✓ Passing." : "Passing is 80: finish the job and submit again."}${p && p.submitted ? ` <span class="jb-best">Best ${p.best}/100 · submitted ${p.runs}×</span>` : ""}</p>` : `<div class="jb-ring" style="--p:0"><span>–<small>/100</small></span></div><p>Not submitted yet. Passing is 80.</p>`}
-          <button class="btn btn-primary" onclick="CSJobs.submit('${m.id}')">📤 Submit to ${who}</button></aside></footer>
+          <button class="btn ${rv ? "btn-ghost" : "btn-primary"}" onclick="CSJobs.submit('${m.id}')">📤 ${rv ? "Submit again" : `Submit to ${who}`}</button>${rv && window.continueDay ? ` <button class="btn btn-primary" onclick="continueDay('${m.id}')">Continue Day ${window.dayOfModule(m.id) || ""} →</button>` : ""}</aside></footer>
     </div>`;
   }
   // 💡 Tips: what the attorney checks, and how much each part is worth
