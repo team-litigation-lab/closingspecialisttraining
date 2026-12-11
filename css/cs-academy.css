@@ -308,3 +308,25 @@ html body .topbar .nav .nav-dd-m button:hover,html body .topbar .nav .nav-dd-m a
 .lab-picks .la-t b{font-size:17px;}
 .lab-picks .lt-go{margin-left:auto;flex:none;font:800 14px var(--ac-head);color:var(--ac-navy);}
 .lab-picks .la-item:hover .lt-go{color:#B45309;}
+
+/* ---------- 🧪 the Practice Lab activity, lined up (presentation only) ---------- */
+/* the day's list takes what it needs, the simulation gets the rest */
+@media (min-width:981px){ .lab-split{grid-template-columns:clamp(250px,20vw,340px) minmax(0,1fr) !important;} }
+/* ← Back and Return to Day: the same pill, the same height, on one line with the breadcrumb */
+.lab-top{align-items:center !important;}
+.lab-top > .btn{border:1.5px solid var(--ac-navy) !important;border-radius:999px !important;padding:6px 14px !important;background:#fff !important;color:var(--ac-navy) !important;font:800 14px var(--ac-head) !important;white-space:nowrap;line-height:1.2 !important;min-height:0 !important;}
+.lab-top > .btn:hover{background:var(--ac-navy) !important;color:#fff !important;}
+/* the activity's title: centred, its accent line centred under it, on a light plate so it reads over the stage's artwork */
+.lab-stage > .stage-title{display:block !important;width:fit-content;max-width:100%;margin:0 auto 6px !important;padding:4px 18px 8px !important;
+  background-color:rgba(255,255,255,.92) !important;background-position:50% calc(100% - 3px) !important;background-size:56px 3px !important;background-repeat:no-repeat !important;border-radius:10px;text-align:center !important;box-sizing:border-box;}
+/* the case file and the portal / task window: the same top and the same bottom */
+.lab-stage .px-box.px-fitted .px-work{align-items:stretch !important;}   /* set once the step is fitted (js/cs-practice.js) */
+.lab-stage .px-work > *{min-width:0;}
+/* the case file's type never smaller than a readable size */
+.lab-stage .px-file-h{font-size:max(12.5px, calc(var(--px-k, 1) * 15px)) !important;}
+.lab-stage .px-file .px-doc{font-size:max(12.5px, calc(var(--px-k, 1) * 15px));}
+.lab-stage .px-file .px-tray button{font-size:max(11.5px, calc(var(--px-k, 1) * 13px)) !important;}
+.lab-stage .px-file .pp, .lab-stage .px-file .pp *{font-size:max(11.5px, 1em);}
+/* a paper laid out in a narrow column: its label above its value, so nothing runs out of the paper */
+.lab-stage .px-spread .pp .px-kv{grid-template-columns:minmax(0,1fr) !important;gap:1px !important;}
+.lab-stage .px-kv > *{min-width:0;overflow-wrap:anywhere;}
