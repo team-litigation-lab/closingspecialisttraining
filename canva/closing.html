@@ -31,11 +31,14 @@ ul.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:50px;}
 .ex b{display:block;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:#F5C451;margin-bottom:10px;}
 .ex li{font-size:35px;margin-bottom:8px;}
 .big{position:absolute;right:250px;top:330px;font-weight:800;font-size:360px;line-height:1;color:#FFFFFF;opacity:.06;}
-table{border-collapse:collapse;width:100%;font-size:28px;background:#fff;}
-th{background:#F5F3FF;color:#0F1B4D;text-align:center;padding:14px 14px;font-weight:800;border:2px solid #E0A43A;}
-td{padding:13px 14px;color:#0F1B4D;font-weight:600;border:2px solid #E0A43A;text-align:center;}
+table{border-collapse:collapse;width:100%;font-size:36px;line-height:1.22;background:#fff;}
+/* a table cell breaks only between words: "Statutory" stays whole and its column takes the room it needs */
+th,td{overflow-wrap:normal;word-break:normal;hyphens:none;}
+th{background:#F5F3FF;color:#0F1B4D;text-align:center;padding:16px 16px;font-weight:800;border:2px solid #E0A43A;}
+td{padding:15px 16px;color:#0F1B4D;font-weight:600;border:2px solid #E0A43A;text-align:center;}
 td:first-child{font-weight:800;}
-table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
+table.wide{font-size:30px;} table.wide th,table.wide td{padding:12px 10px;}
+table.dense{font-size:26px;} table.dense th,table.dense td{padding:9px 8px;}
 .letter{background:#fff;color:#0F1B4D;padding:28px 40px;border-top:8px solid #E0A43A;}
 .letter p{font-size:28px;line-height:1.45;font-weight:500;margin-bottom:12px;}
 .letter p:first-child{font-weight:800;}
@@ -177,7 +180,7 @@ section.content .bodyc > ol{counter-reset:n;} section.content .bodyc > ol > li::
   <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />
   <path d="M14 14m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
   <path d="M17 9v-2a2 2 0 0 0 -2 -2h-10a2 2 0 0 0 -2 2v6a2 2 0 0 0 2 2h2" />
-</svg></span><div class="htext"><p class="kicker">The Final Net Sheet</p><h2 class="title">Check the Final Sheet</h2></div></div><div class="bar"></div><div class="bodyc"><table><thead><tr><th>Line</th><th>Where the Figure comes from</th></tr></thead><tbody><tr><td>Gross Settlement</td><td>The Settlement Release(s)</td></tr><tr><td>Attorney Fee</td><td>The Fee Agreement&#x27;s Percentage</td></tr><tr><td>Case Costs</td><td>The Cost Ledger, with Receipts</td></tr><tr><td>Medical Bills</td><td>Updated Bills and Agreed Reductions</td></tr><tr><td>Liens</td><td>Written Final Payoff Letters</td></tr></tbody></table></div></div></section>
+</svg></span><div class="htext"><p class="kicker">The Final Net Sheet</p><h2 class="title">Check the Final Sheet</h2></div></div><div class="bar"></div><div class="bodyc"><table class="wide"><thead><tr><th>Line</th><th>Where the Figure comes from</th></tr></thead><tbody><tr><td>Gross Settlement</td><td>The Settlement Release(s)</td></tr><tr><td>Attorney Fee</td><td>The Fee Agreement&#x27;s Percentage</td></tr><tr><td>Case Costs</td><td>The Cost Ledger, with Receipts</td></tr><tr><td>Medical Bills</td><td>Updated Bills and Agreed Reductions</td></tr><tr><td>Liens</td><td>Written Final Payoff Letters</td></tr></tbody></table></div></div></section>
 <section class="content" data-document-role="page" data-label="What the Closing Statement Is" data-speaker-notes="The net sheet is your working calculation. The closing statement is the document the client sees and signs: the written accounting of the settlement, from the gross amount down to the client&#x27;s net. It is built from the final net sheet, and nothing is disbursed until the client has reviewed and signed it."><img class="panel" src="/decks/canva/brand/topic-settlement.jpg" alt="The Virtual Circle"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#E0A43A"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#0F1B4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M7 9m0 2a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2z" />

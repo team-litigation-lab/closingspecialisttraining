@@ -634,7 +634,8 @@ window.CS_PRACTICE = {
       <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">${kc ? "Start the Mastery Scale" : "Start the simulation"} →</button></div>`;
     const cur = all[r.at], sc = sim.scenarios[cur.si], st = cur.st;
     const app = kc ? null : appOf(st), site = kc ? null : sc.site || sim.site;
-    const task = site ? siteHtml(m, r, site, st) : kc ? `<div class="px-card px-step">${st.who ? channelHtml(st) : ""}
+    const phone = kc || site ? null : sc.phone;
+    const task = site ? siteHtml(m, r, site, st) : phone ? phoneHtml(m, r, phone, st, all, cur) : kc ? `<div class="px-card px-step">${st.who ? channelHtml(st) : ""}
         ${st.proc ? `<div class="px-tag">🧭 Process question</div>` : ""}<p class="px-q">${E(st.q)}</p>${stepHtml(m, r, st)}</div>`
       : `<div class="px-card px-step px-app px-app-${app[0]}"><div class="px-app-bar"><span class="px-tl"><i></i><i></i><i></i></span><b>${app[1]}</b><span>${E(app[2])}</span></div><div class="px-app-body">${st.who ? channelHtml(st) : ""}
         <div class="px-move">Your move</div><p class="px-q">${E(st.q)}</p>${stepHtml(m, r, st)}</div></div>`;
@@ -648,6 +649,17 @@ window.CS_PRACTICE = {
 
   // 🌐 An Virtual Circle portal (a training replica of a portal the job is done on): the address bar, the training banner, the
   // site's own header and menu (the step's page lit), what the page shows (screen), then the task on that page.
+  // 📞 A call (a scenario with a phone): the caller on the line, what's been said so far, and their question now (🔊 reads it aloud)
+  function phoneHtml(m, r, ph, st, all, cur){
+    const before = all.filter((x, i) => x.si === cur.si && i < r.at && x.st.line), last = before.slice(-2);
+    const said = (x) => x.st.t === "choice" ? (x.st.options.find((o) => o.ok) || {}).a : x.st.t === "number" ? fmt(x.st, x.st.answer) : "";
+    const ini = String(ph.who || "").split(/\s+/).map((w) => w[0] || "").join("").slice(0, 2).toUpperCase();
+    return `<div class="px-card px-step px-phone"><div class="px-call-h"><span class="px-av">${E(ini)}</span><span><b>${E(ph.who)}</b><small>${E(ph.role || "Client")}${ph.number ? " · " + E(ph.number) : ""}</small></span><span class="px-live">● On call · question ${before.length + 1}</span></div>
+      <div class="px-call-b">${before.length > last.length ? `<p class="px-earlier">🗨 ${before.length - last.length} earlier question${before.length - last.length === 1 ? "" : "s"} answered</p>` : ""}
+        ${last.map((x) => `<div class="px-bub px-them">${E(x.st.line)}</div><div class="px-bub px-you"><b>You:</b> ${E(said(x))}</div>`).join("")}
+        <div class="px-bub px-them px-now">${E(st.line)} <button type="button" class="px-say-b" title="Hear it" onclick="CSPractice.say(this.parentNode.firstChild.textContent)">🔊</button></div>
+        <div class="px-move">Your move</div><p class="px-q">${E(st.q)}</p>${stepHtml(m, r, st)}</div></div>`;
+  }
   function siteHtml(m, r, s, st){
     const page = st.page || s.nav[0];
     return `<div class="px-card px-step px-site" style="--site:${E(s.color || "#1F3A5F")}">
@@ -704,16 +716,18 @@ window.CS_PRACTICE = {
     try{ const v = Function(`"use strict";return (${t});`)(); return typeof v === "number" && isFinite(v) ? Math.round(v * 10000) / 10000 : NaN; }catch(e){ return NaN; }
   }
 
+  // ↩ graded: back to the trainee's day, where they are (index.html: continueDay)
+  function dayBtn(m){ const n = window.dayOfModule ? window.dayOfModule(m.id) : null; return n && window.continueDay ? `<button class="btn btn-primary" type="button" onclick="continueDay('${m.id}')">Continue Day ${n} →</button> ` : ""; }
   function doneHtml(m, sim, r){
     const s = scoreOf(r), prev = saved(m.id), all = steps(sim);
     const per = isCheck(sim) ? "" : `<div class="px-review">${sim.scenarios.map((sc, si) => { const g = all.map((x, i) => [x, r.got[i]]).filter(([x, g]) => x.si === si && g); const e = g.reduce((a, [, x]) => a + x[0], 0), w = g.reduce((a, [, x]) => a + x[1], 0); const p = w ? Math.round(100 * e / w) : 0;
       return `<div class="px-rv ${p >= 80 ? "ok" : "bad"}"><span>${E(sc.title)}</span><b>${p}</b></div>`; }).join("")}</div>`;
     if(isCheck(sim)) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${all.length} of ${all.length} answered</span><span class="px-pill px-pill-done">Submitted</span></span></div>
       <div class="px-done"><h3>Score: ${s}/100</h3><p>${s >= 80 ? "Well done: you know today's lessons." : "Go back over the feedback, then try again: aim for 80 or more."}${prev ? ` Your best: <b>${prev.best}</b> (${prev.runs} run${prev.runs === 1 ? "" : "s"}).` : ""}</p>
-      <button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Try again</button></div>`);
+      <p class="px-done-go">${dayBtn(m)}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Try again</button></p></div>`);
     return `<div class="px-card px-done"><h3>${icon(sim)} ${E(sim.title)}: ${s}/100</h3>${per}
       <p>${s >= 80 ? (isCheck(sim) ? "Well done: you know today's lessons." : "Well done: you worked the file the way the job needs it.") : "Go back over the feedback, then try again: aim for 80 or more."}${prev ? ` Your best: <b>${prev.best}</b> (${prev.runs} run${prev.runs === 1 ? "" : "s"}).` : ""}</p>
-      <button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Try again</button></div>`;
+      <p class="px-done-go">${dayBtn(m)}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Try again</button></p></div>`;
   }
 
   // 📐 One screen: on a laptop or larger the step fits the stage without scrolling; its type steps down until it does.
@@ -804,6 +818,13 @@ window.CS_PRACTICE = {
 .px-head .mono{color:#0F1B4D !important;font-weight:800;background:rgba(255,255,255,.9);border-radius:999px;padding:3px 14px;border:1px solid #E1E4EE;display:inline-flex;align-items:center;gap:8px;}
 .px-dots{display:inline-flex;gap:5px;} .px-dots span{width:10px;height:10px;border-radius:50%;background:#D5D9E6;} .px-dots span.on{background:#B22234;} .px-dots span.done{background:#3C3B6E;}
 .px-work{display:grid;grid-template-columns:minmax(0, 1.3fr) minmax(0, 1fr);gap:${K("12px")};align-items:start;}
+.px-phone{padding:0;overflow:hidden;} .px-call-h{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#0f2a1f;color:#fff;}
+.px-call-h small{display:block;color:#a7f3d0;font-size:13px;} .px-av{width:40px;height:40px;border-radius:50%;background:#10b981;display:grid;place-items:center;font-weight:800;}
+.px-live{margin-left:auto;color:#6ee7b7;font-weight:700;font-size:13px;} .px-call-b{padding:12px 16px;}
+.px-bub{max-width:88%;padding:8px 12px;border-radius:14px;margin:6px 0;font-size:calc(15px * var(--px-k, 1));line-height:1.4;}
+.px-them{background:#ecfdf5;border:1px solid #a7f3d0;color:#064e3b;} .px-you{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;margin-left:auto;}
+.px-now{font-weight:700;font-size:calc(17px * var(--px-k, 1));} .px-earlier{margin:0;color:#475569;font-size:13px;}
+.px-say-b{border:0;background:transparent;cursor:pointer;font-size:16px;padding:0 2px;}
 .px-work-site{grid-template-columns:minmax(0, .85fr) minmax(0, 1.5fr);}
 .px-work-kc{grid-template-columns:minmax(0, 1fr);max-width:1050px;width:100%;margin:0 auto;}
 @media (max-width:999px){ .px-work{grid-template-columns:minmax(0, 1fr);} }
@@ -929,6 +950,7 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
       r.input = v; record(id, st, st.fields.filter((f, i) => fieldOk(f, v[i])).length); redraw(id); },
     preview(id){ const st = current(id), raw = (document.getElementById(`px-${id}-n`) || {}).value || "", out = document.getElementById(`px-${id}-calc`); if(!out) return;
       const v = evalNum(raw, st.unit); out.textContent = /[+\-*/×÷()%]/.test(raw.replace(/^-/, "").replace(st.unit === "%" ? /%$/ : /$^/, "")) && !isNaN(v) ? "= " + fmt(st, v) : ""; },
+    say(t){ try{ const u = new SpeechSynthesisUtterance(String(t || "").trim()); u.rate = 1; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} },
     checkNumber(id){ const st = current(id), r = run(id); if(r.answered) return; const raw = ((document.getElementById(`px-${id}-n`) || {}).value || "").trim(), v = evalNum(raw, st.unit);
       if(raw === "" || isNaN(v)){ window.toast("Enter a number, or the math (e.g. 4200 + 850)."); return; }
       r.raw = raw; r.input = v; record(id, st, Math.abs(v - st.answer) <= st.tol ? 1 : 0); redraw(id); },

@@ -47,6 +47,8 @@ Health Subrogation Essentials runs in seven sections: what health insurance subr
 
 A deck is a folder: `decks/<deck>/NN.webp` (1280×720), `text.json` (each slide's text) and `deck.json` (title, sections, each slide's source deck and slide number, its own title where needed, and the handouts). `decks/build_decks.py` builds `js/cs-decks.js` from them; a `"slides"` module (`deck: "<id>"`) shows the deck with ‹ › and the arrow keys, the section, **📄 Full deck**, **📝 Slide text** and **⛶ Full screen**. Nothing loads from Canva. The checks confirm every slide image and handout exists.
 
+**Keeping Canva in step:** every deck here also lives in Canva, imported from its source page `canva/<deck>.html` on the live site (Canva → Import design from URL). Any change to a deck (`decks/canva/build_canva.py`, `build_lesson_canva.py`, `to_lesson.py`) is re-imported once it is deployed, as a new copy named "(updated <date>)", and the new edit links go in `decks/canva/canva_ids.json` (the 13 full decks and the 11 lesson-topic decks). Earlier copies stay in Canva untouched; the user's own original decks are never edited.
+
 ## ✦ The elite look on every module
 
 The player wears the Training Portal's elevated look (`css/ln-deck.css`, with `js/ln-deck.js` drawing the progress track under Previous / Next), and `css/cs-elite.css` carries that language onto every module: the dashboard's Day cards (the navy-to-gold top rule, the dark-navy Start button with its gold keel), the lesson decks, the practice sessions, the guides, tools, handouts, process questions and the case activity: one card surface with the gold keel, one radius, pill buttons and tabs, mono tags, the orange focus ring. Design only; the checks hold every text to WCAG AA and every step to one screen.

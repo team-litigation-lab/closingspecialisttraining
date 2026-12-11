@@ -31,11 +31,14 @@ ul.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:50px;}
 .ex b{display:block;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:#F5C451;margin-bottom:10px;}
 .ex li{font-size:35px;margin-bottom:8px;}
 .big{position:absolute;right:250px;top:330px;font-weight:800;font-size:360px;line-height:1;color:#FFFFFF;opacity:.06;}
-table{border-collapse:collapse;width:100%;font-size:28px;background:#fff;}
-th{background:#F5F3FF;color:#0F1B4D;text-align:center;padding:14px 14px;font-weight:800;border:2px solid #E0A43A;}
-td{padding:13px 14px;color:#0F1B4D;font-weight:600;border:2px solid #E0A43A;text-align:center;}
+table{border-collapse:collapse;width:100%;font-size:36px;line-height:1.22;background:#fff;}
+/* a table cell breaks only between words: "Statutory" stays whole and its column takes the room it needs */
+th,td{overflow-wrap:normal;word-break:normal;hyphens:none;}
+th{background:#F5F3FF;color:#0F1B4D;text-align:center;padding:16px 16px;font-weight:800;border:2px solid #E0A43A;}
+td{padding:15px 16px;color:#0F1B4D;font-weight:600;border:2px solid #E0A43A;text-align:center;}
 td:first-child{font-weight:800;}
-table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
+table.wide{font-size:30px;} table.wide th,table.wide td{padding:12px 10px;}
+table.dense{font-size:26px;} table.dense th,table.dense td{padding:9px 8px;}
 .letter{background:#fff;color:#0F1B4D;padding:28px 40px;border-top:8px solid #E0A43A;}
 .letter p{font-size:28px;line-height:1.45;font-weight:500;margin-bottom:12px;}
 .letter p:first-child{font-weight:800;}
@@ -244,26 +247,7 @@ section.content .bodyc > ol{counter-reset:n;} section.content .bodyc > ol > li::
   <path d="M14 12l1 0" />
   <path d="M14 16l1 0" />
   <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
-</svg></span><div class="htext"><p class="kicker">Health Insurances</p><h2 class="title">Erisa</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0F1B4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  
-  <path d="M3 21l18 0" />
-  <path d="M9 8l1 0" />
-  <path d="M9 12l1 0" />
-  <path d="M9 16l1 0" />
-  <path d="M14 8l1 0" />
-  <path d="M14 12l1 0" />
-  <path d="M14 16l1 0" />
-  <path d="M5 21v-16a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v16" />
-</svg></span><p class="txt">ERISA Plans - Commonly referred to as Employee Retirement and Income Security Act Plans, these are “Employer-sponsored Health Plans.” It can be challenging to determine whether your Client is an ERISA Member, as their Health Insurance Card resembles Standard HMO Health Insurance Cards.</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0F1B4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  
-  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
-  <path d="M9 12l2 2l4 -4" />
-</svg></span><p class="txt">As highlighted in the Case of US Airways v.</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0F1B4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  
-  <path d="M15 3v4a1 1 0 0 0 1 1h4" />
-  <path d="M18 17h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h4l5 5v7a2 2 0 0 1 -2 2z" />
-  <path d="M16 17v2a2 2 0 0 1 -2 2h-7a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2h2" />
-</svg></span><p class="txt">McCutchen, it is essential to request the Plan Documents for Clarification.</p></div></div></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Health Insurances</p><h2 class="title">Erisa</h2></div></div><div class="bar"></div><div class="bodyc"><p class="lead">ERISA Plans - Commonly referred to as Employee Retirement and Income Security Act Plans, these are “Employer-sponsored Health Plans.” It can be challenging to determine whether your Client is an ERISA Member, as their Health Insurance Card resembles Standard HMO Health Insurance Cards. As highlighted in the Case of US Airways v. McCutchen, it is essential to request the Plan Documents for Clarification.</p></div></div></section>
 <section class="content" data-document-role="page" data-label="Erisa" data-speaker-notes="ERISA covers more than health insurance. There are health insurance plans with medical, dental and vision coverage from an employer; pension plans, such as 401(k) and defined benefit plans; and welfare benefit plans covering disability, life insurance and accident benefits. For our liens, the health plan is usually the one asserting reimbursement, but knowing the categories helps you understand what the client&#x27;s employer actually provides."><img class="panel" src="/decks/canva/brand/topic-erisa.jpg" alt="The Virtual Circle"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#E0A43A"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#0F1B4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M3 21l18 0" />
@@ -795,7 +779,23 @@ section.content .bodyc > ol{counter-reset:n;} section.content .bodyc > ol > li::
   
   <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" />
   <path d="M15 19l2 2l4 -4" />
-</svg></span><div class="htext"><p class="kicker">UM / UIM</p><h2 class="title">Who is not entitled to UM/UIM Subrogation?</h2></div></div><div class="bar"></div><div class="bodyc"><ul><li>Referencing the Ahlborn Case, in Farmers Ins.</li><li>Exch.</li><li>V.</li><li>Forkey, the Department of Health and Human Services (HHS) sought Full Reimbursement for Accident-related Medical Costs that were conditionally paid for by a Medicare Beneficiary.</li><li>The Proceeds from the Uninsured Motorist Clause of the Beneficiary&#x27;s Auto Insurance Policy took Priority over the Claims made by the Beneficiary&#x27;s Widow as an &quot;additional insured&quot; under Nevada&#x27;s Wrongful Death Law.</li></ul></div></div></section>
+</svg></span><div class="htext"><p class="kicker">UM / UIM</p><h2 class="title">Who is not entitled to UM/UIM Subrogation?</h2></div></div><div class="bar"></div><div class="bodyc"><div class="cards"><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0F1B4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+  <path d="M9 12l2 2l4 -4" />
+</svg></span><p class="txt">Referencing the Ahlborn Case, in Farmers Ins. Exch. V.</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0F1B4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M10 17m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
+  <path d="M7 6l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-5m0 -6h8m-6 0v-5m2 0h-4" />
+  <path d="M14 8v-2" />
+  <path d="M19 12h2" />
+  <path d="M17.5 15.5l1.5 1.5" />
+  <path d="M17.5 8.5l1.5 -1.5" />
+</svg></span><p class="txt">Forkey, the Department of Health and Human Services (HHS) sought Full Reimbursement for Accident-related Medical Costs that were conditionally paid for by a Medicare Beneficiary.</p></div><div class="card"><span class="chip"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0F1B4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  
+  <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" />
+  <path d="M15 19l2 2l4 -4" />
+</svg></span><p class="txt">The Proceeds from the Uninsured Motorist Clause of the Beneficiary&#x27;s Auto Insurance Policy took Priority over the Claims made by the Beneficiary&#x27;s Widow as an &quot;additional insured&quot; under Nevada&#x27;s Wrongful Death Law.</p></div></div></div></div></section>
 <section class="content" data-document-role="page" data-label="Who is not entitled to UM/UIM Subrogation?" data-speaker-notes="This slide gives the case background. Referencing the Ahlborn case, it describes Farmers Insurance Exchange v. Forkey, where HHS sought full reimbursement for accident-related medical costs Medicare had conditionally paid. Medicare&#x27;s claim to the uninsured motorist proceeds took priority over the widow&#x27;s claim under Nevada&#x27;s wrongful death law. The point for us: Medicare holds priority and has a stake in UM and UIM recoveries."><img class="panel" src="/decks/canva/brand/topic-subrogation.jpg" alt="The Virtual Circle"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#E0A43A"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#0F1B4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" />

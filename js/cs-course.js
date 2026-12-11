@@ -93,7 +93,7 @@ window.LN_COURSE = {
         { id: "d1-video", kind: "video", title: "Liens, Lien Holders & the LV Request", label: "Day 1 Video",
           note: "The whole day in one narrated video: what a lien is, who holds one, the case audit, and the LV request step by step, with the naming convention, the Notes and Tasks entries and what your LV demo is measured on. Take notes as you watch: they become your process guide for the demo.",
           link: "/videos/day1.mp4" },
-        { id: "d1-liens-lab", kind: "practice", sim: "lv1-sim", title: "Lien Verification Email Sim", label: "LV Email Sim", note: "Open John Doe's settled file, identify every lien holder, and e-mail each one for a lien balance verification." },
+        { id: "d1-liens-lab", kind: "practice", sim: "lv1-sim", title: "Lien Verification Email Sim", label: "LV Email Sim", note: "Open John Doe's file (not settled yet), identify every lien holder, and e-mail each one for a lien balance verification." },
         { id: "d1-lv-deck", kind: "slides", deck: "lv-essentials", slides: 34, pick: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 29, 30, 31, 32, 33, 34, 35, 36], title: "Lien Balance Verification Essentials",
           note: "The key slides of the Medical Lien Balance Verification Training (Days 2 and 3)." },
         { id: "d1-lv-guide", kind: "guide", title: "LV Guide", label: "LV Guide",
@@ -449,6 +449,8 @@ window.LN_COURSE = {
           note: "Continue your case, step by step, just like the demo: request updated bills and payoffs where the file is out of date (the provider sends the corrected bill), send your Reduction Requests, finalize the Net Sheet, draft the Closing Statement, and send it with the Settlement Release Form(s) to the client." },
         { id: "d5-netsheet", kind: "netsheet", stage: "final", title: "The Final Net Sheet", label: "Final Net Sheet", group: "Live Demo · Your Case",
           note: "Finalize your Net Sheet here: the corrected bills, the updated payoffs and each agreed reduction. Then ✓ Check final sheet. Your Closing Statement must match it exactly." },
+        { id: "d5-call", kind: "practice", sim: "closing-call", aiCall: "Closing Statement Calls", title: "Call Simulator: Walk the Client Through the Closing Statement", label: "Call Simulator", group: "Live Demo · Your Case",
+          note: "Your client calls about the Closing Statement and asks about each line before signing: the fee, the costs, each bill and lien, and the net. Answer from your own final figures, send it for e-signature on SignDesk™, and close the file." },
         { id: "d5-check", kind: "practice", sim: "cs5-check", title: "Mastery Scale", label: "Mastery Scale", note: "Questions on today's demo and the closing work, scored out of 100, with feedback on every answer." },
       ]
     }

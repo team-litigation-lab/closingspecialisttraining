@@ -31,11 +31,14 @@ ul.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:50px;}
 .ex b{display:block;font-size:22px;letter-spacing:.16em;text-transform:uppercase;color:#F5C451;margin-bottom:10px;}
 .ex li{font-size:35px;margin-bottom:8px;}
 .big{position:absolute;right:250px;top:330px;font-weight:800;font-size:360px;line-height:1;color:#FFFFFF;opacity:.06;}
-table{border-collapse:collapse;width:100%;font-size:28px;background:#fff;}
-th{background:#F5F3FF;color:#0F1B4D;text-align:center;padding:14px 14px;font-weight:800;border:2px solid #E0A43A;}
-td{padding:13px 14px;color:#0F1B4D;font-weight:600;border:2px solid #E0A43A;text-align:center;}
+table{border-collapse:collapse;width:100%;font-size:36px;line-height:1.22;background:#fff;}
+/* a table cell breaks only between words: "Statutory" stays whole and its column takes the room it needs */
+th,td{overflow-wrap:normal;word-break:normal;hyphens:none;}
+th{background:#F5F3FF;color:#0F1B4D;text-align:center;padding:16px 16px;font-weight:800;border:2px solid #E0A43A;}
+td{padding:15px 16px;color:#0F1B4D;font-weight:600;border:2px solid #E0A43A;text-align:center;}
 td:first-child{font-weight:800;}
-table.wide{font-size:22px;} table.wide th,table.wide td{padding:10px 8px;}
+table.wide{font-size:30px;} table.wide th,table.wide td{padding:12px 10px;}
+table.dense{font-size:26px;} table.dense th,table.dense td{padding:9px 8px;}
 .letter{background:#fff;color:#0F1B4D;padding:28px 40px;border-top:8px solid #E0A43A;}
 .letter p{font-size:28px;line-height:1.45;font-weight:500;margin-bottom:12px;}
 .letter p:first-child{font-weight:800;}
@@ -305,7 +308,7 @@ section.content .bodyc > ol{counter-reset:n;} section.content .bodyc > ol > li::
   <path d="M11 3v2" />
   <path d="M6 3v2" />
   <path d="M20 10m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" />
-</svg></span><div class="htext"><p class="kicker">Liens and Required Documents</p><h2 class="title">Statutory, Contractual and Medical Provider Liens</h2></div></div><div class="bar"></div><div class="bodyc"><table><thead><tr><th>Lien</th><th>Created by</th><th>Examples</th></tr></thead><tbody><tr><td>Statutory</td><td>A Law or Statute</td><td>Medicare, Medicaid, Child Support, Workers&#x27; Comp, State Hospital Liens</td></tr><tr><td>Contractual</td><td>A Policy, Plan or Agreement</td><td>Health Plan Reimbursement Clauses, ERISA Plans, Funding Agreements</td></tr><tr><td>Medical Provider</td><td>A Letter of Protection (LOP) or a State Provider-lien Statute</td><td>Doctors, Chiropractors and Hospitals treating on a Lien</td></tr></tbody></table></div></div></section>
+</svg></span><div class="htext"><p class="kicker">Liens and Required Documents</p><h2 class="title">Statutory, Contractual and Medical Provider Liens</h2></div></div><div class="bar"></div><div class="bodyc"><table class="wide"><thead><tr><th>Lien</th><th>Created by</th><th>Examples</th></tr></thead><tbody><tr><td>Statutory</td><td>A Law or Statute</td><td>Medicare, Medicaid, Child Support, Workers&#x27; Comp, State Hospital Liens</td></tr><tr><td>Contractual</td><td>A Policy, Plan or Agreement</td><td>Health Plan Reimbursement Clauses, ERISA Plans, Funding Agreements</td></tr><tr><td>Medical Provider</td><td>A Letter of Protection (LOP) or a State Provider-lien Statute</td><td>Doctors, Chiropractors and Hospitals treating on a Lien</td></tr></tbody></table></div></div></section>
 <section class="content" data-document-role="page" data-label="What Each Lien Means Legally" data-speaker-notes="Legally, the kind of lien decides who can make you pay and how much. Statutory liens follow the statute: caps, perfection rules and priority. In Texas, a release is not valid unless a perfected hospital lien is paid. Medicare and Medicare Advantage can hold a firm liable for disbursing too early. Contractual liens depend on the plan&#x27;s terms, and whether a plan is insured or self-funded under ERISA changes which state protections apply. Provider liens under an LOP are usually a contract, and the firm has a duty under ABA Model Rule 1.15 to protect funds that a known third party claims. All of this varies by state, so the attorney classifies each payor."><img class="panel" src="/decks/canva/brand/topic-lien.jpg" alt="The Virtual Circle"><svg class="deco" viewBox="0 0 1920 1080"><polygon points="1741,346 1911,1080 1741,1080" fill="#FFFFFF"/><polygon points="1661,0 1717,0 1966,1080 1911,1080" fill="#E0A43A"/></svg><div class="wrap"><div class="head"><span class="badge"><svg class="ic" xmlns="http://www.w3.org/2000/svg" width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#0F1B4D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   
   <path d="M14 3v4a1 1 0 0 0 1 1h4" />
