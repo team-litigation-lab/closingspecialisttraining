@@ -36,8 +36,8 @@ PAGE = """<!doctype html>
 # The canvas runtime does this with state; here a few lines of plain JS do it.
 DISCUSSION_JS = """<script>
 (function () {
-  var base = 'padding: 8px 15px; border-radius: 999px; border: 1px solid #434B5A; background: #333A47; color: #C3C8D2; font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em;';
-  var on = 'padding: 8px 15px; border-radius: 999px; border: 1px solid #C87D46; background: #C87D46; color: #282D37; font-size: 12.5px; font-weight: 800; letter-spacing: 0.02em;';
+  var base = 'padding: 8px 15px; border-radius: 999px; border: 1px solid #2A3B85; background: #1A2A6C; color: #C3C8D2; font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em;';
+  var on = 'padding: 8px 15px; border-radius: 999px; border: 1px solid #E0A43A; background: #E0A43A; color: #0F1B4D; font-size: 12.5px; font-weight: 800; letter-spacing: 0.02em;';
   var labels = { video: 'AI Video Mode', slides: 'Presentation Slides', split: 'Split Screen' };
   function set(mode) {
     document.getElementById('pane-video').style.display = (mode === 'video' || mode === 'split') ? 'flex' : 'none';

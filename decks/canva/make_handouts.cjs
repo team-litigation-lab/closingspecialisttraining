@@ -10,12 +10,12 @@ const ROOT = path.resolve(__dirname, '..', '..');
   const b = await chromium.launch();
   for (const key of keys) {
     const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
-    await p.route(/^https:\/\/closingspecialisttraining\.legalsupporthelp\.workers\.dev\//, (r) => {
+    await p.route(/^http:\/\/site\.local\//, (r) => {   // the page and its pictures (linked from the site root), read locally
       const local = path.join(ROOT, decodeURIComponent(new URL(r.request().url()).pathname));
       r.fulfill({ path: local }).catch(() => r.abort());
     });
-    await p.goto('file://' + path.join(ROOT, 'canva', key + '.html')); await p.waitForTimeout(2500);
-    await p.addStyleTag({ content: 'body{background:#1F2440}section{margin:0 auto!important;break-after:page}@page{size:1920px 1080px;margin:0}' });
+    await p.goto(`http://site.local/canva/${key}.html`); await p.waitForTimeout(2500);
+    await p.addStyleTag({ content: 'body{background:#0B1230}section{margin:0 auto!important;break-after:page}@page{size:1920px 1080px;margin:0}' });
     const out = path.join(ROOT, 'handouts', `std-${key}.pdf`);
     await p.pdf({ path: out, width: '1920px', height: '1080px', printBackground: true });
     console.log(`handouts/std-${key}.pdf: ${(fs.statSync(out).size / 1e6).toFixed(1)} MB`);
