@@ -200,7 +200,7 @@ window.LN_COURSE = {
         { h: "Medicare: the Conditional Payment Letter, the Demand and the Fixed Percentage Option" },
         { h: "Medicaid: the State's Lien, State Rules and Medicaid vs. Medicare" },
         { h: "Veterans Affairs (VA): the Assertion of Claim to Closure" },
-        { h: "Mock websites: the Medicare Recovery Portal, the Form 5500 search and a plan's recovery portal, and the Medicaid TPL portal" },
+        { h: "LSH portals: MediTrak™ (Medicare), PlanScope™ and SubroLink™ (the ERISA plan), StateClaim™ (Medicaid)" },
         { h: "Health Plan Guide: Whose Law Governs the Reduction" }
       ],
       takeaways: [
@@ -211,17 +211,17 @@ window.LN_COURSE = {
         "Request the plan documents when the letter doesn't say"
       ],
       trainerNotes: {
-        "agenda": ["AM: ERISA & Government Plan Liens (the slides and the recorded session). PM: the mock websites (Form 5500 search and the plan recovery portal, the Medicare Recovery Portal, the Medicaid TPL portal), the Medicaid and Health Plan Guides, the VA & TRICARE simulation and the Knowledge Check."]
+        "agenda": ["AM: ERISA & Government Plan Liens (the slides and the recorded session). PM: the LSH portals (PlanScope™ and SubroLink™ for the ERISA plan, MediTrak™ for Medicare, StateClaim™ for Medicaid), the Medicaid and Health Plan Guides, the VA & TRICARE simulation and the Knowledge Check."]
       },
       modules: [
         { id: "d2-deck", kind: "slides", deck: "erisa-key", slides: 23, pick: ["hs-essentials#7", "hs-essentials#10", 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], title: "ERISA Plans",
           note: "ERISA plans: why they differ, self-funded vs. fully insured, spotting one, the workflow and negotiation." },
-        { id: "d3-erisa-portal", kind: "practice", sim: "portal-erisa", title: "Mock Website: Form 5500 Search & the Plan's Recovery Portal", label: "Mock Website",
-          note: "Classify John's plan on a replica of the Form 5500 filing search, then work the lien on a fictional administrator's recovery portal: documents, plan documents, disputes, the reduction request and the close-out." },
+        { id: "d3-erisa-portal", kind: "practice", sim: "portal-erisa", title: "LSH PlanScope™ & SubroLink™: the ERISA Plan Lien", label: "Portal Activity",
+          note: "Classify John's plan on LSH PlanScope™ (the Form 5500 filing search), then work the lien on LSH SubroLink™ (the plan administrator's recovery portal): documents, plan documents, disputes, the reduction request and the close-out." },
         { id: "d3-medicare", kind: "slides", deck: "erisa-key", slides: 12, pick: [22, "hs-essentials#8", "hs-essentials#9", "liens-key#14", "hs-essentials#34", "hs-essentials#35", "hs-essentials#36", "hs-essentials#37", "hs-essentials#38", "hs-essentials#39", 23, 24], title: "Medicare",
           note: "Medicare from intake to the final demand: the Conditional Payment Letter, why it must be paid, and the Fixed Percentage Option." },
-        { id: "d3-medicare-portal", kind: "practice", sim: "portal-medicare", title: "Mock Website: Medicare Recovery Portal", label: "Mock Website",
-          note: "On a training replica of Medicare's recovery portal: report the case, upload the Proof of Representation, dispute unrelated claims, submit the settlement, check the Final Demand and pay it within 60 days." },
+        { id: "d3-medicare-portal", kind: "practice", sim: "portal-medicare", title: "LSH MediTrak™: the Medicare Lien", label: "Portal Activity",
+          note: "On LSH MediTrak™, the Medicare recovery portal: report the case, upload the Proof of Representation, dispute unrelated claims, submit the settlement, check the Final Demand and pay it within 60 days." },
         { id: "d3-medicaid", kind: "slides", deck: "erisa-key", slides: 18, pick: ["liens-key#15", "liens-key#16", 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, "hs-essentials#40", "hs-essentials#41", "hs-essentials#42", "hs-essentials#43", "hs-essentials#44", "hs-essentials#45"], title: "Medicaid",
           note: "Medicaid's statutory right to be repaid: identifying it, notifying the state, its lien amount and each state's rules." },
         { id: "d3-medicaid-guide", kind: "guide", title: "Medicaid Lien Guide", label: "Medicaid Lien Guide",
@@ -254,8 +254,8 @@ window.LN_COURSE = {
               ["Deadline", "Medicaid: the state's rules. Medicare: 60 days from the Final Demand"]
             ] }
           ] },
-        { id: "d3-medicaid-portal", kind: "practice", sim: "portal-medicaid", title: "Mock Website: Medicaid TPL Portal", label: "Mock Website",
-          note: "On a training replica of a state Medicaid Third Party Liability portal: find the case, dispute unrelated claims, report the settlement and work the state's recovery formula." },
+        { id: "d3-medicaid-portal", kind: "practice", sim: "portal-medicaid", title: "LSH StateClaim™: the Medicaid Lien", label: "Portal Activity",
+          note: "On LSH StateClaim™, the state Medicaid recovery portal: find the case, dispute unrelated claims, report the settlement and work the state's recovery formula." },
         { id: "d3-va", kind: "slides", deck: "erisa-key", slides: 11, pick: ["liens-key#17", 35, 36, 37, 38, 39, 40, 41, 42, 43, 44], title: "Veterans Affairs (VA)",
           note: "A VA assertion of claim: identifying VA care, itemized charges, limited negotiation and closing the lien." },
         { id: "d2-video", kind: "video", title: "Health Subrogation: ERISA & Government Plan Liens",
