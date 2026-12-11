@@ -308,3 +308,60 @@ html body .topbar .nav .nav-dd-m button:hover,html body .topbar .nav .nav-dd-m a
 .lab-picks .la-t b{font-size:17px;}
 .lab-picks .lt-go{margin-left:auto;flex:none;font:800 14px var(--ac-head);color:var(--ac-navy);}
 .lab-picks .la-item:hover .lt-go{color:#B45309;}
+
+/* ---------- 🧪 the Practice Lab simulations (portal & case-file activities): the Lien Desk job's frame ----------
+   a white stage with the amber frame and a navy title bar (the title left-aligned, no stray underline); the step fills the
+   stage; on a laptop the 📂 case file and the portal sit side by side, top-aligned, and the case file keeps its full-size
+   type and scrolls inside its own pane instead of shrinking until it is unreadable */
+.lab-split .lab-stage:not(.lab-job){background:#fff !important;background-image:none !important;border:2px solid var(--ac-amber) !important;border-radius:12px !important;padding:0 !important;box-shadow:0 14px 30px -20px rgba(15,23,42,.55) !important;display:flex !important;flex-direction:column;overflow:hidden !important;}
+.lab-split .lab-stage:not(.lab-job) .corner{display:none !important;}
+.lab-split .lab-stage:not(.lab-job) > .stage-title{margin:0 !important;padding:11px 18px !important;background:var(--ac-navy) !important;color:#fff !important;text-shadow:none !important;text-align:left !important;font:800 21px/1.2 var(--ac-head) !important;border-bottom:3px solid var(--ac-amber);}
+.lab-split .lab-stage:not(.lab-job) > .stage-title::after,.lab-split .lab-stage:not(.lab-job) > .stage-title::before{display:none !important;}
+.lab-split .lab-stage:not(.lab-job) > .stage-body{flex:1;min-height:0;padding:10px 14px 0 !important;margin-bottom:12px;display:flex;flex-direction:column;}
+.lab-split .lab-stage:not(.lab-job) .px-box{flex:1;min-height:0;max-width:none;}
+.lab-split .lab-stage:not(.lab-job) .px-head{justify-content:flex-start;gap:10px;}
+.lab-split .lab-stage:not(.lab-job) .px-head .mono{background:#F8FAFC;border-color:var(--ac-line);}
+.lab-split .lab-stage:not(.lab-job) .px-head .mono:last-child{margin-left:auto;background:#FFFBEB;border-color:var(--ac-amber);}
+.lab-split .lab-stage:not(.lab-job) .px-file,.lab-split .lab-stage:not(.lab-job) .px-card{box-shadow:none;border-color:var(--ac-line);}
+@media (min-width:1000px) and (min-height:480px){
+  .lab-split .lab-stage:not(.lab-job) .px-work{flex:1;min-height:0;grid-template-rows:minmax(0, 1fr);align-items:start;}
+  .lab-split .lab-stage:not(.lab-job) .px-work-site{grid-template-columns:minmax(0, 1fr) minmax(0, 1.6fr);}
+  .lab-split .lab-stage:not(.lab-job) .px-work > .px-file{align-self:stretch;display:flex;flex-direction:column;min-height:0;max-height:calc(100% - 4px);}
+  .lab-split .lab-stage:not(.lab-job) .px-file > .px-brief{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;}
+}
+/* the breadcrumb: Practice Lab and Day n are links */
+.lab-crumb .lab-crumb-a{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;cursor:pointer;}
+.lab-crumb .lab-crumb-a:hover,.lab-crumb .lab-crumb-a:focus-visible{color:#B45309;text-decoration:underline;outline:none;}
+@media (min-width:1000px) and (min-height:480px){
+  .lab-split .lab-stage:not(.lab-job) .px-file-h{font-size:clamp(13px, 1.8vh, 15px) !important;padding:7px 14px !important;}
+  .lab-split .lab-stage:not(.lab-job) .px-file .px-doc{font-size:clamp(13px, 1.85vh, 16px) !important;padding:8px 12px !important;}
+  .lab-split .lab-stage:not(.lab-job) .px-file .px-tray button{font-size:clamp(11.5px, 1.6vh, 13px) !important;padding:3px 8px !important;}
+}
+/* in the case file pane, a label sits above its value (the value keeps the pane's full width) */
+.lab-split .lab-stage:not(.lab-job) .px-file .px-kv{grid-template-columns:minmax(0, 1fr);gap:0;}
+.lab-split .lab-stage:not(.lab-job) .px-file .px-kv > span{font-size:.78em;letter-spacing:.06em;text-transform:uppercase;}
+/* a short laptop screen (720–800px tall): a slimmer title bar and pills, a narrower site menu, so the portal keeps its type */
+@media (min-width:1000px) and (min-height:480px) and (max-height:820px){
+  .lab-split .lab-stage:not(.lab-job) > .stage-title{padding:7px 16px !important;font-size:18px !important;}
+  .lab-split .lab-stage:not(.lab-job) > .stage-body{padding-top:8px !important;}
+  .lab-split .lab-stage:not(.lab-job) .px-head .mono{padding:1px 12px;font-size:13px !important;}
+  .lab-split .lab-stage:not(.lab-job) .px-work-site{grid-template-columns:minmax(0, 1fr) minmax(0, 1.8fr);}
+  .lab-split .lab-stage:not(.lab-job) .px-site-nav{min-width:118px;}
+  .lab-split .lab-stage:not(.lab-job) .px-url{padding:4px 10px;}
+}
+/* 📱 a phone or a small window: the one-screen lock is for laptops and larger; here the page scrolls as one column,
+   the activity first, then the day's activity list; the Practice hub's cards stack */
+@media (max-width:999px), (max-height:479px){
+  body:has(.lab-split),body:has(.lab-hub){height:auto !important;min-height:100vh;overflow:visible !important;display:block !important;}
+  body:has(.lab-split) #app,body:has(.lab-hub) #app{display:block !important;}
+  main.main-lab:has(.lab-split){display:block !important;padding:8px 10px 12px !important;}
+  .lab-top{flex-wrap:wrap;}
+  .lab-crumb{flex-basis:100%;order:3;white-space:normal;}
+  .lab-split{display:flex !important;flex-direction:column;gap:12px;}
+  .lab-split .lab-stage{order:1;overflow:visible !important;min-height:0;}
+  .lab-side{order:2;overflow:visible !important;}
+  .lab-split .lab-job > .stage-body,.lab-split .lab-stage:not(.lab-job) > .stage-body{overflow:visible !important;flex:none;}
+  main.main-practice:has(.lab-hub):not(.main-cp){display:block !important;padding:8px 10px 12px !important;}
+  .lab-hub .lab-tools{display:grid !important;grid-template-columns:minmax(0, 1fr) !important;}
+  .lab-hub .lab-grid{overflow:visible !important;grid-template-columns:repeat(auto-fill, minmax(min(100%, 250px), 1fr)) !important;grid-auto-rows:auto !important;}
+}
