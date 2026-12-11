@@ -27,11 +27,11 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
       assert.equal(await p.evaluate((id) => stepsOf(dayByNum(COURSE.days.find((d) => d.modules.some((x) => x.id === id)).day)).some((s) => s.type === 'module' && s.module.id === id), m.id), false, `${m.id} is not a day step`);
       await p.click('.nav button:has-text("Case Drills")'); await p.waitForSelector('.lab-card');
       await p.click(`.lab-card[onclick*="'${m.id}'"] .lab-open`);
-      // 🧰 with a Lien Workbench, the Case Drills is the job itself: a work order done in the desk's tools, graded from the work
+      // 🧰 with a Lien Workbench, each Case Drill is the job itself: a work order done in the desk's tools, graded from the work
       if (await p.evaluate((id) => !!(window.CSJobs && HAS_DESK() && CSJobs.has(moduleById(id))), m.id)) {
         await p.waitForSelector('.jb');
         assert.equal(await p.locator('.jb .px-opt, .jb input[type=radio]').count(), 0, `${m.id}: no questions, the job is done in the desk`);
-        // as in CM: 📂 Your Case, then ✅ What to do step by step, where, and what to hand in; no review or live score before submitting
+        // 📂 Your Case, then ✅ What to do step by step, where, and what to hand in; no review or live score before submitting
         assert.ok(await p.locator('.jb-todo ol li').count() >= 3, `${m.id}: the step-by-step instructions`);
         assert.match(await p.textContent('.jb-todo'), /Where:[\s\S]*Hand in:/, `${m.id}: where and what to hand in`);
         assert.equal(await p.locator('.jb-steps').count(), 0, `${m.id}: no review before submitting`);

@@ -138,7 +138,7 @@
       ${st().isAdmin ? `<div class="cp-admin"><label>Preview a case <select onchange="CSCaseProfile.pick(this.value)">${all.map((x) => `<option value="${E(x.id)}"${x.id === c.id ? " selected" : ""}>${E(x.client.first + " " + x.client.last)} · ${E(x.caseNo)}</option>`).join("")}</select></label>${assignBar(c)}</div>` : ""}
       <header class="cp-hero"><div class="cp-emblem" aria-hidden="true">⚖️</div><div><p class="cp-kicker">Case Work Mastery · Your Case File</p>
         <h1>${E(name(c))} v. ${E(String(s0.insured || s0.carrier || "Defendant").replace(/\s*\(.*\)\s*$/, ""))}</h1>
-        <p class="cp-sub">Personal Injury · ${E((c.facts || "").split(/[.;]/)[0])} · ${c.venue ? `${E(c.venue.county)} County, ${E(c.venue.state)}` : ""} · Case ${E(c.caseNo)}</p>
+        <p class="cp-sub">${["Personal Injury", E((c.facts || "").split(/[.;]/)[0]), c.venue ? `${E(c.venue.county)} County, ${E(c.venue.state)}` : "", `Case ${E(c.caseNo)}`].filter(Boolean).join(" · ")}</p>
         <p class="cp-epi">"Settled for ${money(gross(c))} · ${c.payees.filter(isLien).length} lien${c.payees.filter(isLien).length === 1 ? "" : "s"} and ${c.payees.filter((p) => !isLien(p)).length} provider${c.payees.filter((p) => !isLien(p)).length === 1 ? "" : "s"} to resolve before closing"</p></div></header>
       <nav class="cp-tabs" role="tablist">${TABS.map(([id, ic, label]) => `<button type="button" role="tab" aria-selected="${id === k}" class="${id === k ? "on" : ""}" onclick="CSCaseProfile.tab('${id}')">${id === k ? "📌 " : ""}${E(label)}</button>`).join("")}</nav>
       <article class="cp-card"><div class="cp-eye">${t[1]} ${E(t[2])}</div><h2>${E(t[2] === "Read This First" ? "Your Case for the Whole Track" : t[2])}</h2>${tabBody(c, k)}</article>

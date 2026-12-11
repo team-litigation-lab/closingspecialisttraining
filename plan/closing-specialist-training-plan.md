@@ -24,9 +24,9 @@ In five days, a Closing Specialist trainee learns to take a file from lien verif
 | Case Management Trainer Run Guide and LMS Revamp Blueprint, Days 2–5 | Health Subrogation lessons and lab, Lien Negotiation Calls, the net sheets, the release review, disbursement and file closing |
 | Lien Negotiator Word Games | Daily 4-minute warm-up with a hidden term (LIEN, WAIVER, REDUCE, SETTLE, BALANCE) |
 | Whitfield case workspace | Balances & Liens tab, and Keystone's post-demand letter as the settlement-response exercise |
-| EA/PA Content Audit, Day 7 | IOLTA core rules, commingling risk, trust account reconciliation |
+| Trust accounting content | IOLTA core rules, commingling risk, trust account reconciliation |
 
-The days below assume 9:00 AM–5:00 PM with a one-hour lunch. Lessons run 15–20 minutes and activities about 10, the same pacing as the CM course.
+The days below assume 9:00 AM–5:00 PM with a one-hour lunch. Lessons run 15–20 minutes and activities about 10.
 
 ## Day 1: Role foundations and Lien Verification
 
@@ -72,7 +72,7 @@ By the end of Day 2 the trainee can say whose law governs a health plan's lien a
 | Plan type | Whose law governs the reduction | Example from our material |
 | --- | --- | --- |
 | Fully insured group plan | State law | Peach State, GRP-41208 |
-| ERISA self-funded | Federal plan terms, taught as the contrast | Contrast case in the CM course |
+| ERISA self-funded | Federal plan terms, taught as the contrast | Contrast case |
 | Government plan (Medicare, Medicaid and others) | The program's own recovery rules | FT Day 17 homework |
 
 **Graded on:** the trainee catches the $3,618.00 itemization error, requests the corrected lien, and records the plan type with the reason.
@@ -131,14 +131,14 @@ Day 5 ends with the live closing demo. The trainee's closing statement matches t
 | --- | --- | --- | --- |
 | 9:00–9:15 | Warm-up: Word Game 5, hidden term BALANCE | Lien Negotiator Word Games | Game |
 | 9:15–10:00 | The Dual-Tab Net Sheet: Recovery Ledger and Lien Tracker | CM Day 4 lesson | Lesson |
-| 10:00–10:45 | IOLTA Core Rules and Commingling Risk; Trust Account Reconciliation Discipline | EA/PA Day 7 lessons | Lesson |
+| 10:00–10:45 | IOLTA Core Rules and Commingling Risk; Trust Account Reconciliation Discipline | Trust accounting lessons | Lesson |
 | 10:45–12:00 | Release Audits, Trust Accounting and Disbursement Commands, then the Disbursement Command Triggering activity: releases in, hold cleared, money out | CM Day 4 lesson and activity | Lesson and activity |
 | 1:00–1:30 | Tutorial Demo Viewing | FT Day 18 step 02 | Video |
 | 1:30–3:30 | **Live Demo: Net Sheet, Reduction Request and Closing Statement** | FT Day 18 step 03, using Excel, Word and NPI Lookup (npino.com) | Graded live demo |
 | 3:30–4:15 | Closing the File: Final Reconciliation, the Closing Memo, the Closing Letter and Retention | CM Day 4 lesson | Lesson |
 | 4:15–5:00 | 12 Lien Negotiator process questions, certification and the Discord role transfer request | FT Day 18 steps 01 and 05 | Assessment |
 
-**Reconciliation the demo must hit (CM course case)**
+**Reconciliation the demo must hit**
 
 | Track | Calculation | Client net |
 | --- | --- | --- |
@@ -154,7 +154,7 @@ The demo grades the net sheet, the reduction request and the closing statement l
 
 ## Assessment and sign-off
 
-A trainee is certified as a Closing Specialist after passing all five graded items below and scoring 70% or more on each day's mastery scale. The 70% is the same threshold the CM course uses to open the next day.
+A trainee is certified as a Closing Specialist after passing all five graded items below and scoring 70% or more on each day's mastery scale.
 
 | Day | Graded item | Pass standard |
 | --- | --- | --- |

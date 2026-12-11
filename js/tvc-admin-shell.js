@@ -1,5 +1,5 @@
 /* ============================================================
-   🛡 The Admin screen in sections, cloned from the EA / PA Training (js/eapa-admin-shell.js) for this course's engine.
+   🛡 The Admin screen in sections, for this course's engine.
 
    Two section pills: 🏅 Scorecard and 🛡 Admin Master Control.
      🏅 Scorecard            sub-tabs:
@@ -52,8 +52,8 @@ function statsOf(r){
   const P = (S().progress || {})[r.id] || {};
   const c = window.CSScore.compute(r, P), days = COURSE().days;
   const pieces = c.days.flatMap((d) => d.pieces);
-  const checks = pieces.filter((p) => p.kind === "practice" && /check/i.test(p.title));
-  const labs = pieces.filter((p) => p.kind === "practice" && !/check/i.test(p.title));
+  const checks = pieces.filter((p) => p.kind === "practice" && /check|mastery scale/i.test(p.title));
+  const labs = pieces.filter((p) => p.kind === "practice" && !/check|mastery scale/i.test(p.title));
   const work = pieces.filter((p) => p.kind === "case" || p.kind === "questions");
   let steps = 0, stepsDone = 0, now = "Not started";
   days.forEach((d) => {

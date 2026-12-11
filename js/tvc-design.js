@@ -224,7 +224,7 @@ html body .cp-tabs button.on{background:var(--tvcx-navy) !important;color:#FFFFF
 /* the Mastery Scale: its navy head, the serif title */
 html body .px-kc-hero{background:var(--tvcx-navy) !important;border-radius:var(--tvcx-r-outer) !important;}
 html body .px-kc-hero h2${X}{color:#FFFFFF !important;font-weight:700 !important;letter-spacing:0 !important;}
-/* the Case Drills's cards and the Scorecard header */
+/* the Case Drills cards and the Scorecard header */
 html body .lab-card{border-radius:var(--tvcx-r-card) !important;}
 html body .lsc-hero{background:radial-gradient(120% 140% at 100% 50%, rgba(245,185,21,.22) 0%, rgba(245,185,21,0) 45%), var(--tvcx-navy) !important;border-radius:var(--tvcx-r-outer) !important;}
 html body .lsc-hero h2${X}{color:#FFFFFF !important;font-weight:700 !important;}

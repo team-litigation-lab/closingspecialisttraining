@@ -7,3 +7,10 @@ wrangler.json
 cards/build_pages.py
 plan
 *.whl
+.dev.vars
+.wrangler
+node_modules
+__pycache__
+*.tar.gz
+.gitignore
+*.py

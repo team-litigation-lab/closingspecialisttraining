@@ -1,5 +1,5 @@
 /* ============================================================
-   🎬 Recorded videos stay locked until the trainer opens them, after the discussion (as on the CM and EA / PA courses).
+   🎬 Recorded videos stay locked until the trainer opens them, after the discussion.
 
    Every video module (kind "video" or "videos": the recorded sessions, tutorials and demos) shows a 🔒 panel to a
    trainee, and the day card's ▶ Video shows 🔒 Video, until a trainer ticks it in Admin → 🎬 Unlock videos, for every

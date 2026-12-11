@@ -9,8 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* The base tokens and building blocks are the CM course's (Case-Management-Training/index.html), so the two
-   programs look the same; the classes keep their names there (.topbar, .card, .module-card, .page-hero). */
+/* The base tokens and building blocks (.topbar, .card, .module-card, .page-hero). */
 :root{
   --navy:#182A7A;
   --navy-deep:#0B1540;
@@ -61,7 +60,7 @@ button{font-family:inherit;cursor:pointer;}
 .brand{display:flex;align-items:center;gap:18px;cursor:pointer;flex:0 1 auto;min-width:0;background:none;border:0;color:inherit;padding:0;}
 .brand-mark{height:40px;width:auto;flex:0 0 auto;object-fit:contain;display:block;}
 .brand-text b{font-family:var(--font-ui);font-size:15px;font-weight:800;letter-spacing:.075em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;}
-/* the page title in the bar: The SuiteCase's gold, the same lettering as the other banners */
+/* the page title in the bar: The SuiteCase's gold */
 .brand-text b{font-weight:900 !important;letter-spacing:.09em;background:linear-gradient(180deg,#ffffff 0%,#fde7b0 45%,#f7c02e 75%,#f0b20d 100%);-webkit-background-clip:text;background-clip:text;color:#f7c02e !important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(245,196,81,.30)) drop-shadow(0 2px 2px rgba(0,0,0,.45));}
 .topbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;min-width:0;}
 .nav{display:flex;gap:2px;background:rgba(255,255,255,.06);padding:4px;border-radius:10px;flex-wrap:wrap;}
@@ -110,7 +109,7 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 .page-hero p.lead{color:#C9BFF0;font-size:15px;line-height:1.6;max-width:72ch;margin:0;font-weight:500;}
 
 
-/* ---------- the dashboard banner (the CM course's: the completion ribbon, the eyebrow and title, Continue where you left off) ---------- */
+/* ---------- the dashboard banner (the completion ribbon, the eyebrow and title, Continue where you left off) ---------- */
 .dash-top{position:relative;overflow:hidden;border-radius:20px;padding:18px 30px 12px;margin-bottom:16px;color:#fff;
   background:radial-gradient(900px 320px at 85% -20%, rgba(245,185,21,.28), transparent 60%),
              radial-gradient(600px 300px at -5% 120%, rgba(120,132,190,.25), transparent 60%),
@@ -137,7 +136,7 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 .dash-resume-btn:hover{background:var(--btn-gold-hover);}
 @media(max-width:760px){.dash-top{padding:16px 16px 10px;border-radius:16px;} .dash-hero{grid-template-columns:1fr;gap:10px;text-align:center;} .dash-resume-btn{white-space:normal;}}
 
-/* ---------- Day cards (the CM course's dashboard cards) ---------- */
+/* ---------- Day cards ---------- */
 .module-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(250px, 300px));gap:16px;align-items:stretch;}
 .module-card{position:relative;border:1px solid rgba(255,255,255,.7);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:300px;padding:6px;}
 .module-card::before{content:"";position:absolute;left:14px;right:14px;top:0;height:4px;border-radius:0 0 4px 4px;background:var(--navy);}
@@ -173,7 +172,7 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 .map-list button.on{background:rgba(245,185,21,.16);}
 .map-list button:hover{background:rgba(15,27,77,.06);}
 
-/* ---------- a day's Objectives page (the CM course's day page) ---------- */
+/* ---------- a day's Objectives page ---------- */
 .day-headline{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:0 4px 10px;margin-bottom:12px;border-bottom:1px solid rgba(15,27,77,.15);}
 .day-headline .mono{color:var(--orange-deep);font-size:13px;font-weight:600;}
 .day-headline h1{margin:0;font-size:20px;color:var(--navy);}
@@ -195,7 +194,7 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 .btn-white{background:#fff;color:var(--navy);border-color:#fff;padding:10px 20px;font-size:15px;}
 .stage-bar .btn-primary{padding:10px 20px;font-size:15px;}
 
-/* ---------- the day's player (the CM course's lesson player) ---------- */
+/* ---------- the day's player ---------- */
 .player{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start;}
 .player-main{min-width:0;}
 @media(max-width:1000px){.player{grid-template-columns:minmax(0,1fr);} .player-side{order:-1;}}
@@ -213,7 +212,7 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 .stage-chiprow{margin:10px 0 10px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 0;}
 .stage-chip{display:inline-block;background:#ECE6FF;color:var(--navy);border-radius:8px;padding:5px 14px;font-size:16px;font-weight:800;letter-spacing:.04em;}
 .stage-body{position:relative;}
-/* A slide or the session is 16:9 and as large as the window allows, so the Previous / Next bar stays on the screen (as in the CM course). */
+/* A slide or the session is 16:9 and as large as the window allows, so the Previous / Next bar stays on the screen */
 .stage .frame{position:relative;width:min(100%, calc((100vh - 400px) * 16 / 9));min-width:min(100%, 420px);aspect-ratio:16/9;margin:0 auto;border-radius:12px;overflow:hidden;background:#0f1324;}
 .stage .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
 .stage .frame-note{font-size:12.5px;color:#C9BFF0;margin:8px 2px 0;font-weight:500;}
@@ -300,7 +299,7 @@ main.main-wide{max-width:1600px;}
 .lab-tasks{list-style:none;margin:0 0 10px;padding:0;font-size:14px}.lab-tasks li{padding:5px 0;border-bottom:1px solid var(--line)}.lab-tasks li.ok{color:var(--success)}
 .lab-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 
-/* ---------- videos, as in the Legal VA Foundational Track: cards that play in the pop-out viewer (js/ln-viewer.js),
+/* ---------- videos: cards that play in the pop-out viewer (js/ln-viewer.js),
    and the action row under a deck or video (⛶ Full screen · ⧉ Pop out · Open ↗) ---------- */
 /* 📚 a lesson deck kept on this site (kind "slides"): the slide image fills the 16:9 frame, with ‹ › to page through it */
 .slide-frame{background:#fff;}
@@ -438,7 +437,7 @@ main.main-wide{max-width:1600px;}
 @media(max-width:760px){.page-hero{padding:20px 16px;border-radius:16px;} main{padding:20px 16px 40px;}}
 /* ============================================================================
    The Virtual Circle standard page style — the see-through surfaces every Virtual Circle site shares.
-   A vendored copy of the block at the end of the CM course's <style> (itself a copy of the Training Portal's
+   The shared base block (from the Training Portal's
    theme.css). The Portal's README, under "The standard page style", is the source of truth; change it there
    first and copy the block down.
    ========================================================================= */
@@ -481,7 +480,7 @@ body::before{opacity:.40;}
 }
 
 /* ============================================================================
-   The day's pages fill the window, as in the CM course: on a laptop or desktop the
+   The day's pages fill the window: on a laptop or desktop the
    Objectives page and the player take the full width (no 1400px cap) and the full
    height, down to the Previous / Next bar. A slide deck or video is the largest
    16:9 that fits the room left (container units); a list, a document or the
@@ -632,8 +631,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.04g"></script>
 <script src="/js/cs-course.js?v=2026.12.11b"></script>
-<script src="/js/tvc-scorecard.js?v=2026.12.03-eapa"></script>   <!-- 🏅 the standard Scorecard (the same file in every linear course) -->
-<script src="/js/tvc-admin-shell.js?v=2026.12.09v5"></script>   <!-- 🛡 Admin in the EA / PA sections -->
+<script src="/js/tvc-scorecard.js?v=2026.12.11"></script>   <!-- 🏅 the Scorecard -->
+<script src="/js/tvc-admin-shell.js?v=2026.12.09v5"></script>   <!-- 🛡 Admin in sections -->
 <script src="/js/cs-tracking.js?v=2026.12.09v5"></script>   <!-- 📋 Cohort Tracker · 📈 Weekly Progress & Ranking -->
 <script src="/js/cs-scorecard-setup.js?v=2026.12.03-cmfeat"></script>
 <script src="/js/ln-desk-cases.js?v=2026.12.11c"></script>
@@ -1002,7 +1001,7 @@ function modLabel(m){ return m.label || KIND[m.kind].label; }
 // Modules with one embeddable address (a deck or a video): the ones Admin → Course links can replace.
 const LINKED = (m) => m.kind === "deck" || m.kind === "video";
 const slidesOf = (t) => t.slides ? ` <span>slides ${esc(t.slides)}</span>` : "";
-// A day's steps, as the CM course plays a day: the Training Agenda, each module, then Day complete.
+// A day's steps: the Training Agenda, each module, then Day complete.
 // 🎬 a day's videos are linked on its Day card, not played as a step
 const IS_VIDEO = (m) => m.kind === "video" || m.kind === "videos";
 // 🧪 a simulation is in the Case Drills (its own page), not a step; the Mastery Scale stays in the day
@@ -1071,7 +1070,7 @@ function recordStep(d, from, to){
 
 /* ---------- views ---------- */
 function topbar(){
-  // 🧭 the Virtual Circle top bar (Variant B): Dashboard | Case Dossier | Practice | Tools ▾ | Guides ▾ | Open Lessons | Switch View | Admin | The SuiteCase
+  // 🧭 the top bar: Dashboard | Case Dossier | Case Drills | Tools ▾ | Guides ▾ | Open Lessons | Switch View | Admin | The SuiteCase
   const nav = [], on = (v) => (Array.isArray(v) ? v : [v]).includes(state.view) ? "active" : "";
   if(state.isAdmin || state.traineeId){
     nav.push(`<button class="${on("dashboard")}" onclick="goto('dashboard')">Dashboard</button>`);
@@ -1125,7 +1124,7 @@ function showLessons(){
 function HAS_DESK(){ return COURSE.days.some((d) => d.modules.some((m) => m.kind === "lab" || m.kind === "netsheet")); }
 function footer(){ return `<footer class="footer-note tvc-foot"><b>© ${new Date().getFullYear()} The Virtual Circle. All Rights Reserved.</b> · Virtual Circle ${esc(COURSE.track || "Settlement and Liens Specialist Track")} · Internal Training Portal · Progress saves to your account once you sign in · <span class="mono">build ${APP_BUILD}</span></footer>`; }
 
-// The dashboard banner, as the CM course draws it: the completion ribbon (its completionRibbonSvg), the eyebrow and the
+// The dashboard banner: the completion ribbon (its completionRibbonSvg), the eyebrow and the
 // title between two sparks, then ▶ Continue where you left off (once a day has been started).
 function completionRibbonSvg(pct){
   const points = 14, r1 = 48, r2 = 41, cx = 60, cy = 52;
@@ -1176,7 +1175,7 @@ function dashBanner(){
     ${r ? `<div class="dash-hero-row"><button type="button" class="dash-resume-btn" onclick="resumeDay()" title="Back to ${esc(r.label)}">▶ Continue where you left off<span>${esc(r.label)}</span></button></div>` : ""}
   </div>`;
 }
-// The dashboard, in the CM course's standard: the banner, 🧰 Master Toolkit, one framed Day card per day (Day n · title in
+// The dashboard: the banner, 🧰 Master Toolkit, one framed Day card per day (Day n · title in
 // the head; the icon, the theme and the day's status in the middle; Start / Review over ☰ Topics and 🏅 Scorecard; the day's
 // recorded class at the foot), then the stats band (progress, scores and My Score Card) under the cards.
 function openModule(day, id){
@@ -1220,24 +1219,18 @@ function dayStatusLine(d, st, sc){
   if(st === "done") return "✓ Completed";
   return "";
 }
-// 🧭 Tier 2 of the dashboard: a dark card on the left (🧰 Master Toolkit, with Start →) and, on the right, one dark strip of five tiles (program, lessons, ranking, cohort tracker, tests today).
+// 🧭 The dashboard side rail: the 🧰 Master Toolkit card (Start →) and the GET CERTIFIED! banner (progress, Continue, My Scorecard).
 function utilStrip(sc){
   const kt = COURSE.days.find((x) => x.modules.some((m) => m.kind === "tools")), ktm = kt && kt.modules.find((x) => x.kind === "tools");
-  const n = COURSE.days.length, mods = COURSE.days.flatMap((d) => stepMods(d).map((m) => Object.assign({ day: d.day }, m)));
-  const graded = COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === "practice").map((m) => m.id));
-  const px = (state.progress || {}).practice || {}, today = new Date().toISOString().slice(0, 10);
-  const doneMods = state.isAdmin ? 0 : mods.filter((m) => moduleDone(m)).length;
-  const gradedDone = graded.filter((id) => px[id]).length, gradedToday = graded.filter((id) => px[id] && String(px[id].at || "").slice(0, 10) === today).length;
+  const n = COURSE.days.length;
   const pct = state.isAdmin ? 0 : Math.round(sc.daysDone / n * 100);
-  const date = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
-  const tile = (v, l, s, on, cls) => `<${on ? `button type="button" onclick="${on}"` : "div"} class="kpi${cls ? " " + cls : ""}"><b>${v}</b><span>${l}</span>${s ? `<small>${s}</small>` : ""}</${on ? "button" : "div"}>`;
   const sheet = state.isAdmin ? "CSScore.openAdmin()" : "goto('scorecard')";
   const nextDay = COURSE.days.find((d) => !dayProg(d).done);
   return `<section class="dash-util">
     <div class="util-cards">
       <div class="util-card"><span class="util-pill">Master Toolkit</span>${ktm ? `<button type="button" class="util-go" onclick="openModule(${kt.day},'${ktm.id}')">Start →</button>` : `<button type="button" class="util-go" onclick="goto('desk')">Start →</button>`}</div>
     </div>
-    ${state.isAdmin ? `<div class="get-cert get-cert-admin"><b>GET CERTIFIED!</b><span>Trainees see their path to the ${esc(COURSE.role || "Specialist")} Certification here.</span><button type="button" class="get-cert-go" onclick="${sheet}">📋 Cohort Tracker</button></div>`
+    ${state.isAdmin ? `<div class="get-cert get-cert-admin"><b>GET CERTIFIED!</b><span>Trainees see their path to the ${esc(COURSE.role || "Specialist")} Certification here.</span><button type="button" class="get-cert-go" onclick="${sheet}">🏅 Scorecards</button></div>`
       : `<div class="get-cert" role="region" aria-label="Get certified"><b>GET CERTIFIED!</b><span>Finish all ${n} days and pass every graded piece (${CSScore.PASS}% or better) to earn your ${esc(COURSE.role || "Specialist")} Certification.</span>
       <i class="get-cert-bar" aria-hidden="true"><i style="width:${pct}%"></i></i><small>${pct}% of the way there</small>
       <div class="get-cert-acts"><button type="button" class="get-cert-go" onclick="${nextDay ? `openDay(${nextDay.day})` : sheet}">${nextDay ? `Continue Day ${nextDay.day} →` : "See your result →"}</button><button type="button" class="get-cert-alt" onclick="${sheet}">My Scorecard</button></div></div>`}
@@ -1271,7 +1264,7 @@ function viewDashboard(){
   const cards = COURSE.days.map((d) => dayCardHtml(d, sc)).concat(extra).slice(0, 7).concat(compass);
   return `<div class="circ-dash">${dashBanner()}${utilStrip(sc || { daysDone: 0 })}<div class="module-grid day-grid circ-grid">${cards.join("")}</div></div>`;
 }
-/* ---------- 🧪 the Case Drills (as in EA / PA and CM): every day's simulations, on their own page ---------- */
+/* ---------- 🧪 the Case Drills: every day's simulations, on their own page ---------- */
 function labStatus(m){
   const p = ((state.progress || {}).practice || {})[m.id];
   if(state.isAdmin) return { cls: "st-notstarted", icon: "🎯", text: "Trainees work this file at their desk" };
@@ -1287,7 +1280,7 @@ function viewPracticeLab(){
   if(window.CSJobs) CSJobs.sync();
   const cards = COURSE.days.flatMap((d) => labMods(d).map((m) => ({ d, m })));
   return `<section class="lab-hub"><p class="eyebrow">Case Drills</p><h1>${HAS_DESK() ? "Hands-On Case Work Mastery" : "Real-World Simulations Mastery"}</h1>
-    <p class="lab-lead">${HAS_DESK() ? `You're the ${esc(COURSE.role || "Specialist")} on your assigned case. Every activity is a work order from the attorney, done in the real tools: the Case File, Email, the Drafting Tool and the Net Sheet. Providers, lienholders, the client and your trainer answer what you send, and each job is graded automatically from your work.` : `You're the ${esc(COURSE.role || "Specialist")} on John Doe's file. Each simulation hands you the documents as they arrive, then the calls, emails, figures and entries the job asks for. Every day's Case Drills is open: start any of them at any time, and try again as often as you like.`}</p>
+    <p class="lab-lead">${HAS_DESK() ? `You're the ${esc(COURSE.role || "Specialist")} on your assigned case. Every activity is a work order from the attorney, done in the real tools: the Case File, Email, the Drafting Tool and the Net Sheet. Providers, lienholders, the client and your trainer answer what you send, and each job is graded automatically from your work.` : `You're the ${esc(COURSE.role || "Specialist")} on John Doe's file. Each simulation hands you the documents as they arrive, then the calls, emails, figures and entries the job asks for. Every day's Case Drills are open: start any of them at any time, and try again as often as you like.`}</p>
     ${HAS_DESK() ? `<div class="lab-tools">${[["file", "📁", "Case File (CMS)", "Your case's release, bills, PIP log, lien letters and costs"], ["mail", "✉️", "Email Simulator", "Send and receive: providers, lienholders, the client and your trainer answer"], ["drafts", "✍️", "Drafting Tool", "Reduction requests and the Closing Statement, with a live preview"], ["sheet", "📊", "Net Sheet (Google Sheets)", "The settlement, fee, costs and every balance, checked as you go"]].map(([k, ic, t, n]) => `<button class="lab-tool" onclick="goto('desk');LNDesk.tab('${k}')"><span class="lt-ic">${ic}</span><span><b>${t}</b><small>${n}</small></span><span class="lt-go">Open ↗</span></button>`).join("")}</div>` : ""}
     <div class="lab-grid">${cards.map(({ d, m }, i) => { const s = labStatus(m), sim = (window.CS_PRACTICE || {})[m.sim] || {}, n = (sim.scenarios || []).reduce((a, x) => a + x.steps.length, 0);
       const jb = JOB(m) ? CSJobs.brief(m) : null;
@@ -1300,8 +1293,8 @@ function viewPracticeLab(){
           <div class="lab-status ${s.cls}"><span>${s.icon}</span> ${esc(s.text)}</div>
           <button class="btn btn-primary lab-open" onclick="event.stopPropagation(); goto('lab','${m.id}')">${jb ? (s.cls === "st-notstarted" ? "Open the work order" : "Continue the job") : s.cls === "st-notstarted" ? "Open the simulation" : "Open again"} →</button></div></div>`; }).join("") || `<div class="card empty">No simulations yet.</div>`}</div></section>`;
 }
-// 🎯 A Skill Drill slide (the CM deck's layout): the task sequence, the case documents, where the work is done, ▶ Start.
-// 🎯 A Skill Drill in the deck is a link card to the 🧪 Case Drills tab, where the activity itself is done (as in CM)
+// 🎯 A Skill Drill slide: the task sequence, the case documents, where the work is done, ▶ Start.
+// 🎯 A Skill Drill in the deck is a link card to the 🧪 Case Drills tab, where the activity itself is done
 // a Skill Drill's name: the hands-on job's, where the activity is a job in the Lien Workbench
 function actTitle(m){ return typeof JOB === "function" && JOB(m) ? CSJobs.brief(m).title : labTitle(m); }
 function activityLinkHtml(m, d){
@@ -1348,7 +1341,7 @@ const JOB = (m) => HAS_DESK() && window.CSJobs && CSJobs.has(m);
 function viewLab(){
   if(window.CSJobs) CSJobs.sync();
   const m = moduleById(state.labId), d = dayByNum(m.day) || COURSE.days.find((x) => x.modules.some((y) => y.id === m.id)) || {};
-  // 🧭 View 4 of the Virtual Circle layout: the breadcrumb bar, then DAY n'S ACTIVITIES (25%) beside the activity's stage (75%)
+  // 🧭 the breadcrumb bar, then DAY n'S ACTIVITIES (25%) beside the activity's stage (75%)
   const acts = labMods(d), k = acts.findIndex((x) => x.id === m.id), title = JOB(m) ? CSJobs.brief(m).title : labTitle(m);
   const side = acts.map((x, j) => { const s = labStatus(Object.assign({ day: d.day }, x)), done = s.cls === "st-done", on = x.id === m.id;
     return `<li><button type="button" class="la-item${on ? " on" : done ? " done" : ""}" onclick="${on ? "" : `goto('lab','${x.id}')`}"${on ? ' aria-current="step"' : ""}><span class="la-n">${done && !on ? "✓" : j + 1}</span><span class="la-t"><b>${esc(JOB(x) ? CSJobs.brief(x).title : labTitle(x))}</b><small>${esc(s.text)}</small></span></button></li>`; }).join("");
@@ -1376,7 +1369,7 @@ function showTopics(n){
     `<ol class="topic-list">${d.topics.map((t) => `<li><b>${esc(t.h)}</b>${slidesOf(t)}</li>`).join("")}</ol>`);
 }
 
-// A day's Objectives page: what the trainee will be able to do, and the day's outline (the CM course's day page).
+// A day's Objectives page: what the trainee will be able to do, and the day's outline.
 function viewDay(){
   const d = dayByNum(state.dayNum);
   const p = dayProg(d), resume = !state.isAdmin && p.step && !p.done;
@@ -1425,7 +1418,7 @@ const AGENDA_TAG = { slides: "Lesson", deck: "Lesson", video: "Watch", videos: "
 function agendaHtml(d){
   const steps = stepsOf(d);
   const first = (m) => steps.findIndex((st) => st.type === "module" && st.module.id === m.id);
-  const tag = (m) => /check/i.test(m.title) ? "Assessment" : /simulation/i.test(m.title + " " + (m.label || "")) ? "Simulation" : AGENDA_TAG[m.kind] || "Activity";
+  const tag = (m) => /check|mastery scale/i.test(m.title) ? "Assessment" : /simulation/i.test(m.title + " " + (m.label || "")) ? "Simulation" : AGENDA_TAG[m.kind] || "Activity";
   const rows = stepMods(d).map((m, k) => {
     const t = tag(m), assess = t === "Assessment";
     return `<button type="button" class="ag-row" onclick="stepTo(${first(m)})"><span class="ag-n">${String(k + 1).padStart(2, "0")}</span>
@@ -1446,7 +1439,7 @@ function agendaHtml(d){
     </section></div>`;
 }
 
-// The day's steps, one at a time, in the CM course's player: the stage across the full width, and under it one bar:
+// The day's steps, one at a time, in the player: the stage across the full width, and under it one bar:
 // Previous · Objectives · Lesson Map · Step n of N · Full screen · Presenter view · Next.
 function viewPlayer(){
   const d = dayByNum(state.dayNum), steps = stepsOf(d);
@@ -1781,7 +1774,7 @@ function viewAdmin(){
   const all = state.admin.rows || [];
   const links = COURSE.days.map((d) => { const ms = d.modules.map((m, j) => !LINKED(m) ? "" : `<label class="field"><span>Module ${j + 1} · ${esc(modLabel(m))}: ${esc(m.title)} (blank = ${esc(m.link)})</span><input id="cl-${m.id}" value="${esc(((state.courseLinks || {})[m.id] || {}).link || "")}" placeholder="${m.kind === "video" ? "https://drive.google.com/file/d/…/view" : "https://www.canva.com/design/…/view"}"></label>`).join("");
     return ms ? `<h3 style="margin:14px 0 8px;font-size:16px;color:var(--navy)">Day ${d.day}: ${esc(d.title)}</h3>${ms}` : ""; }).join("");
-  // 🛡 Admin in the EA / PA Training's sections (js/tvc-admin-shell.js): 🏅 Scorecard (Scorecards · Rankings & Progress
+  // 🛡 Admin in sections (js/tvc-admin-shell.js): 🏅 Scorecard (Scorecards · Rankings & Progress
   // Report · Trainees & Actions, under the navy batch banner) and 🛡 Admin Master Control (Trainee files · Videos · Course links)
   return TVCAdmin.html({
     files: `<div class="ad-files" id="sc-admin">

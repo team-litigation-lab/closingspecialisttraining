@@ -1,31 +1,31 @@
 # Settlement and Liens Specialist Track
 
-The Settlement and Liens Specialist program, built the same way as the Lien Negotiator program (`LienNegotiatorTraining`, itself in the Case Management course's format): its own Cloudflare Worker, opened from the Virtual Circle Training Portal's **💰 SETTLEMENTS CLOSING** tile with single sign-on, trainee records in the shared `TVC_KV` namespace under its own **`cs:`** prefix, and the Virtual Circle standard page style.
+The Settlement and Liens Specialist program: its own Cloudflare Worker, opened from the Virtual Circle Training Portal's **💰 SETTLEMENTS CLOSING** tile with single sign-on, trainee records in the shared `TVC_KV` namespace under its own **`cs:`** prefix, and the Virtual Circle standard page style.
 
 Five days, from lien verification to a closed file: Lien Verification, Health Subrogation, Lien Negotiation, Settlement Negotiation, then Closing and Disbursement. The material is reused from the programs we already run.
 
 ## What's in it
 
-The same screens as Lien Negotiator: **Day cards** on the dashboard → the day's **Objectives** page → the day's **steps**, played one at a time (Training Agenda → each module → Day Complete), with **☰ Topics**, the **🗺 Lesson Map**, **🗂 Lien Workbench** and **🛡 Admin**.
+The screens: **Day cards** on the dashboard → the day's **Objectives** page → the day's **steps**, played one at a time (Training Agenda → each module → Day Complete), with **☰ Topics**, the **🗺 Lesson Map**, **🗂 Lien Workbench** and **🛡 Admin**.
 
 | Day | Theme | Modules | Reused from |
 |---|---|---|---|
 | **1 · Liens & Lien Verification Mastery** | Liens, Lien Holders & the LV Request | Liens deck (34 slides) · recorded session · **LV Tutorial Video** · **LV Guide** (naming, NPIM, Notes/Tasks templates, subject line, the 45-minute demo rule) · **LV Recorded Demo** | Lien Negotiator Day 1; Foundational Training Day 16 |
-| **2 · Health Subrogation** | ERISA & Government Plan Liens | ERISA & government plan liens deck (72 slides) · recorded session · **Health Plan Guide** (fully insured vs. ERISA self-funded vs. Medicare/Medicaid/VA/TRICARE; auditing the lien) | Lien Negotiator Day 2; CM course's health subrogation rules |
+| **2 · Health Subrogation** | ERISA & Government Plan Liens | ERISA & government plan liens deck (72 slides) · recorded session · **Health Plan Guide** (fully insured vs. ERISA self-funded vs. Medicare/Medicaid/VA/TRICARE; auditing the lien) | Health subrogation rules |
 | **3 · Lien Negotiation & Reductions** | Reduction Requests & the Initial Net Sheet | Master Toolkit · **Case Activity** (Lien Workbench, first round) · **Initial Net Sheet** · Reduction & Disbursement Training video | Lien Negotiator Days 2–3 |
 | **4 · Settlement Negotiation** | Releases, Settlement Resistance & Process Questions | **Digital Handouts** (Required Documents, Settlement Resistance, Settlement Release, Net Sheet, Closing Statement) · the 12 **Process Questions** with the automated grader · Exercise | Lien Negotiator Day 3 (AM) |
 | **5 · Closing & Disbursement Mastery** | Final Net Sheet, Closing Statement & Disbursement | Tutorial Demo Recording · **Demo Guide** · **Case Activity** (Lien Workbench, second round) · **Final Net Sheet** · shadowing and reference videos | Lien Negotiator Day 3 (Live Demo, PM) |
 
-- **The Lien Workbench** is Lien Negotiator's case activity, unchanged: 12 settled cases, each with a health subrogation lien and a pre-settlement funding lien. Its two rounds of work count on **Day 3** and **Day 5** here (`deskDays` in `js/cs-course.js`; Lien Negotiator keeps its Days 2 and 3). The letters it drafts are signed *Settlement and Liens Specialist* (`role`).
+- **The Lien Workbench** is the case activity: 12 settled cases, each with a health subrogation lien and a pre-settlement funding lien. Its two rounds of work count on **Day 3** and **Day 5** here (`deskDays` in `js/cs-course.js`; Lien Negotiator keeps its Days 2 and 3). The letters it drafts are signed *Settlement and Liens Specialist* (`role`).
 - **Trainer notes** show in the side panel to a trainer only: the LV demo rules (Day 1), which five questions to use when time is short (Day 4), and the demo materials (Day 5). The demo answer keys are not in this repository.
 - **Process questions** are saved as `Closing_Specialist_Process_Questions_Answers (your name)`; Admin → Trainees → **✍️ Answers** shows them.
 
 | File | What it is |
 |---|---|
 | `js/cs-course.js` | **The course content.** The days, in order: title, theme, objectives, topics and modules, plus `role` and `deskDays`. |
-| `index.html` | The page (the Lien Negotiator engine): the Day cards, the Objectives page, the day's player and Admin. |
-| `js/ln-desk.js`, `js/ln-desk-cases.js` | The Lien Workbench and its cases, shared with Lien Negotiator (the only change: the desk's days and signature come from the course file). |
-| `js/portal-gate.js` | The Portal sign-in screen, **the same file as in every Virtual Circle course repo**; change it in all of them. |
+| `index.html` | The page: the Day cards, the Objectives page, the day's player and Admin. |
+| `js/ln-desk.js`, `js/ln-desk-cases.js` | The Lien Workbench and its cases (the desk's days and signature come from the course file). |
+| `js/portal-gate.js` | The Portal sign-in screen, shared sign-in code; keep it in step with the Portal. |
 | `js/tvc-session.js` | 🔓 Signed in until 8 hours with no activity: renews the session while a page is open and in view, and drops a stored sign-in that has run out. **The same file in every Virtual Circle course repo**; change it in all of them. |
 | `worker.js` | The Worker: sign-in (tokens, admin password, Portal tickets, Batch IDs), progress storage and the automatic Time In, under `cs:`. |
 | `wrangler.json` | The Worker's name (`closingspecialisttraining`) and its `TVC_KV` binding. |
@@ -49,7 +49,7 @@ A deck is a folder: `decks/<deck>/NN.webp` (1280×720), `text.json` (each slide'
 
 ## ✦ The elite look on every module
 
-The player wears the Training Portal's elevated look (`css/ln-deck.css`, the same file as the Lien Negotiator Track, with `js/ln-deck.js` drawing the progress track under Previous / Next), and `css/cs-elite.css` carries that language onto every module: the dashboard's Day cards (the navy-to-gold top rule, the dark-navy Start button with its gold keel), the lesson decks, the practice sessions, the guides, tools, handouts, process questions and the case activity: one card surface with the gold keel, one radius, pill buttons and tabs, mono tags, the orange focus ring. Design only; the checks hold every text to WCAG AA and every step to one screen.
+The player wears the Training Portal's elevated look (`css/ln-deck.css`, with `js/ln-deck.js` drawing the progress track under Previous / Next), and `css/cs-elite.css` carries that language onto every module: the dashboard's Day cards (the navy-to-gold top rule, the dark-navy Start button with its gold keel), the lesson decks, the practice sessions, the guides, tools, handouts, process questions and the case activity: one card surface with the gold keel, one radius, pill buttons and tabs, mono tags, the orange focus ring. Design only; the checks hold every text to WCAG AA and every step to one screen.
 
 ## 🏅 The Scorecard
 
@@ -78,13 +78,13 @@ Every day has a scored practice session, played on the stage as one of the day's
 
 ## 🔐 Sign in on the Main Portal only
 
-As in every Virtual Circle program: trainees sign in once, on the Virtual Circle Training Portal, and open this program from The SuiteCase. The Portal sends them here with a signed, short-lived ticket (`?ticket=…`); `js/portal-gate.js` posts it to `/api/auth/portal`, and the Worker signs the trainee in and approves them. Someone who opens this site's link directly gets the *Admin* sign-in (`MASTER_ADMIN_PASSWORD`); a name + batch typed here is refused.
+Trainees sign in once, on the Virtual Circle Training Portal, and open this program from The SuiteCase. The Portal sends them here with a signed, short-lived ticket (`?ticket=…`); `js/portal-gate.js` posts it to `/api/auth/portal`, and the Worker signs the trainee in and approves them. Someone who opens this site's link directly gets the *Admin* sign-in (`MASTER_ADMIN_PASSWORD`); a name + batch typed here is refused.
 
 - **🔓 Signed in until 8 hours with no activity** (the Training Portal's rule): closing the tab or the browser doesn't sign anyone out, a trainer or a trainee. A session token lasts 8 hours (`SESSION_IDLE_HOURS` in `worker.js`), and a page of the course that is open and in view renews it every 10 minutes (`/api/auth/refresh`, `js/tvc-session.js`, loaded in `<head>`; it asks nothing while the tab is in the background). 8 hours with no page of the course open, **Log out**, or access revoked on the Portal ends it; a token that has run out is never renewed (the trainee comes back in from the Portal, a trainer signs in again), and a page opens signed out instead of failing. A trainee's ticket on that device drops a trainer's token kept there. (It was 12 hours for a trainer however busy, and 30 days for a trainee, renewed for 60 days more.) `js/tvc-session.js` is the same file in every Virtual Circle course repo; change it in all of them. The Portal's ticket itself is still good for a few minutes, once. `.github/scripts/sso.cjs` checks 7 hours idle signed in and 9 hours idle signed out.
 
 ## What's saved
 
-Everything is in `TVC_KV` under the **`cs:`** prefix, so it never mixes with Lien Negotiator (`ln:`), CM (`cm:`) or any other program.
+Everything is in `TVC_KV` under the **`cs:`** prefix, so it never mixes with any other program.
 
 - `trainee:<id>`: the trainee (name + Batch ID), `approved`, `lastActive`, and **`dayProgress`**, one entry per day, which the Portal's progress and attendance pages read.
 - `checkin:<date>:<id>`: the automatic Time In on a trainee's first visit of the day.
@@ -98,7 +98,7 @@ Everything is in `TVC_KV` under the **`cs:`** prefix, so it never mixes with Lie
 
 ## Checks (GitHub Actions)
 
-`.github/workflows/checks.yml` runs the same checks as Lien Negotiator on every pull request and push to `main`: syntax and files, single sign-on and storage rules (every key under `cs:`), the Worker build (dry run), the browser smoke test (all five days, desktop and phone), every step fitting on one screen, the Lien Workbench played end to end (its rounds on Days 3 and 5), and WCAG AA contrast.
+`.github/workflows/checks.yml` runs these checks on every pull request and push to `main`: syntax and files, single sign-on and storage rules (every key under `cs:`), the Worker build (dry run), the browser smoke test (all five days, desktop and phone), every step fitting on one screen, the Lien Workbench played end to end (its rounds on Days 3 and 5), and WCAG AA contrast.
 
 ```bash
 node .github/scripts/check-site.mjs && node .github/scripts/sso.cjs

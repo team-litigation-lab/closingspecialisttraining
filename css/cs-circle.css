@@ -1,7 +1,7 @@
 /* ============================================================
    🧭 Virtual Circle UI architecture for the Settlement and Liens Specialist Track (loaded last, after every other sheet):
-   the Variant B top bar, the 4-tier Dashboard (View 1), the module banner and footer bar of the agenda and the slides
-   (Views 2 and 3) and the 25/75 Case Drills (View 4). Visual only: every button keeps its action.
+   the top bar, the Dashboard, the module banner and footer bar of the agenda and the slides
+   and the 25/75 Case Drills page. Visual only: every button keeps its action.
    Tokens: navy #0F172A / #1E293B · amber #F59E0B / #D97706 · cards #FFF, 1px #CBD5E1, 12px corners · green #10B981 ·
    coral #EF4444 · titles League Spartan 800 · case figures and steps JetBrains Mono.
    ============================================================ */
@@ -39,7 +39,7 @@ html body .topbar .who{color:#E2E8F0 !important;background:transparent !importan
 @media (max-width:1240px){ .nav > button,.nav > a,.nav-dd-b{padding:6px 9px !important;font-size:13px !important;} .topbar .who{display:none;} }
 html.tvc-trainee-view .trainer-notes{display:none !important;}
 
-/* ---------- 🧭 View 1: the Dashboard, in four tiers, on one laptop screen ---------- */
+/* ---------- 🧭 The Dashboard, in four tiers, on one laptop screen ---------- */
 body:has(.circ-dash){height:100vh;overflow:hidden;display:flex;flex-direction:column;}
 body:has(.circ-dash) #app{flex:1;min-height:0;display:flex;flex-direction:column;}
 main.main-dash:has(.circ-dash){flex:1;min-height:0;max-width:none !important;padding:10px 18px 8px !important;display:flex;}
@@ -60,15 +60,6 @@ main.main-dash:has(.circ-dash){flex:1;min-height:0;max-width:none !important;pad
 .util-pill{display:block;border:1.5px solid rgba(245,158,11,.75);border-radius:999px;color:#fff;font:800 clamp(13px,1.85vh,16px)/1.2 var(--ac-head);text-align:center;padding:7px 12px;}
 .util-go{display:block;text-align:center;border:0;border-radius:999px;background:var(--ac-gold-g);color:var(--ac-navy) !important;font:800 15px var(--ac-head);padding:8px 12px;cursor:pointer;text-decoration:none;box-shadow:0 6px 14px -6px rgba(217,119,6,.8);transition:transform .15s;}
 .util-go:hover{transform:translateY(-1px);}
-.kpi-strip{background:var(--ac-navy2);border-radius:12px;padding:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;}
-.kpi{background:rgba(255,255,255,.05);border:1px solid rgba(203,213,225,.18);border-radius:10px;padding:8px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;color:#fff;font-family:var(--ac-head);min-width:0;}
-button.kpi{cursor:pointer;} button.kpi:hover{border-color:var(--ac-amber);}
-.kpi b{font:800 clamp(20px,3vh,28px)/1 var(--ac-head);color:#fff;}
-.kpi span{font:800 12px/1.2 var(--ac-head);letter-spacing:.08em;text-transform:uppercase;color:#FCD34D;}
-.kpi small{font:600 11.5px/1.25 var(--ac-head);color:#CBD5E1;}
-.kpi-gold{border-color:rgba(245,158,11,.6);}
-.kpi-bar{display:block;width:80%;height:5px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:3px;}
-.kpi-bar i{display:block;height:100%;background:var(--ac-amber);}
 /* tier 3: 4 columns × 2 rows of cards */
 .circ-grid{flex:1;min-height:0;display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px !important;margin:0 !important;}
 .circ-card{background:#fff !important;border:1px solid var(--ac-line) !important;border-top:4px solid var(--ac-amber) !important;border-radius:12px !important;box-shadow:0 8px 20px -14px rgba(15,23,42,.5) !important;
@@ -104,9 +95,9 @@ button.kpi{cursor:pointer;} button.kpi:hover{border-color:var(--ac-amber);}
 .ac-compass-act{justify-content:center;padding:6px;background:#fff;}
 .ac-compass-act .compass-open{flex:none !important;background:var(--ac-navy) !important;border-radius:999px;padding:8px 26px !important;letter-spacing:.06em;}
 .ac-compass-act .compass-open:hover{background:var(--ac-amber) !important;color:var(--ac-navy) !important;}
-@media (max-width:900px){ body:has(.circ-dash){height:auto;overflow:auto;} .dash-util,.util-cards{grid-template-columns:1fr;} .util-cards{grid-auto-flow:row;} .circ-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-template-rows:none;} .kpi-strip{grid-template-columns:repeat(3,1fr);} }
+@media (max-width:900px){ body:has(.circ-dash){height:auto;overflow:auto;} .dash-util,.util-cards{grid-template-columns:1fr;} .util-cards{grid-auto-flow:row;} .circ-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-template-rows:none;} }
 
-/* ---------- 🧭 Views 2 and 3: the module banner over the stage, the footer bar under it ---------- */
+/* ---------- 🧭 The lesson screens: the module banner over the stage, the footer bar under it ---------- */
 .stage .mod-banner{background:var(--ac-navy);border-radius:12px;margin:-4px -4px 8px;padding:8px 14px 0;overflow:hidden;flex:none;}
 .mb-row{display:flex;align-items:center;gap:12px;justify-content:center;position:relative;}
 .mb-day{position:absolute;left:0;font:800 12px var(--ac-mono);letter-spacing:.14em;text-transform:uppercase;color:#FCD34D;border:1.5px solid rgba(245,158,11,.6);border-radius:999px;padding:3px 10px;}
@@ -119,7 +110,7 @@ button.kpi{cursor:pointer;} button.kpi:hover{border-color:var(--ac-amber);}
 .mb-sub{text-align:center;margin:0 -14px;padding:5px 0 6px;background:var(--ac-navy2);}
 .mb-sub span{font:800 12.5px var(--ac-head);letter-spacing:.2em;text-transform:uppercase;color:#E2E8F0;}
 .player .stage-banner,.player .stage-chiprow{display:none !important;}
-/* View 2: ACTIVITY & TASK SEQUENCE (35%) beside TODAY'S FOCUS (65%) */
+/* The Training Agenda: ACTIVITY & TASK SEQUENCE (35%) beside TODAY'S FOCUS (65%) */
 .stage-agenda .ag{grid-template-columns:minmax(0,35fr) minmax(0,65fr) !important;}
 .stage-agenda .ag-seq{background:var(--ac-navy2) !important;}
 .stage-agenda .ag-n{color:var(--ac-amber) !important;font-weight:800 !important;}
@@ -154,7 +145,7 @@ html body .stage-agenda .ag-many .ag-tag{font-size:11px;padding:3px 9px;}
 @media (max-width:1280px){ .pb-next-up{max-width:220px;} .player-bar .step-count{display:none;} }
 @media (max-width:900px){ .pb-next-up,.pb-dots{display:none;} .player-bar{flex-wrap:wrap;} }
 
-/* ---------- 🧭 View 4: the Case Drills, DAY n'S ACTIVITIES (25%) beside the activity (75%) ---------- */
+/* ---------- 🧭 The Case Drills page: DAY n'S ACTIVITIES (25%) beside the activity (75%) ---------- */
 main.main-lab{max-width:none !important;padding:10px 18px 14px !important;}
 .lab-top{display:flex;align-items:center;gap:12px;margin:0 0 10px !important;}
 .lab-top .back-link{border:1.5px solid var(--ac-navy) !important;border-radius:999px !important;padding:6px 14px !important;background:#fff !important;color:var(--ac-navy) !important;font:800 14px var(--ac-head) !important;white-space:nowrap;cursor:pointer;}
@@ -280,7 +271,7 @@ main.main-practice:has(.lab-hub):not(.main-cp){flex:1;min-height:0;max-width:non
 .lab-hub .lab-meta{display:none !important;}
 .lab-hub .lab-desc{-webkit-line-clamp:2;}
 
-/* ---------- 🧭 View 5: the Scorecard and the Cohort Tracker, in the Circle's tokens ---------- */
+/* ---------- 🧭 The Scorecard and the Cohort Tracker, in the Circle's tokens ---------- */
 html body .lsc-hero{background:var(--ac-navy) !important;border-bottom:3px solid var(--ac-amber);border-radius:12px !important;}
 html body .lsc-hero .lsc-k{color:#FCD34D !important;font-family:var(--ac-head) !important;}
 html body .lsc-hero h2{font-family:var(--ac-head) !important;font-weight:800 !important;}

@@ -529,7 +529,7 @@ function respond(c, w, out){
   }
   // a request for an updated bill or payoff
   if(/updat|itemi|current|statement|balance|payoff|ledger|bill/.test(all)){
-    w.got.verified = w.got.verified || {}; w.got.verified[p.id] = true;   // a balance verified (routed and answered): the Case Drills's LV jobs read it
+    w.got.verified = w.got.verified || {}; w.got.verified[p.id] = true;   // a balance verified (routed and answered): the Case Drills LV jobs read it
     if(p.onFile){
       w.got.corrected[p.id] = true;
       deliver(w, Object.assign({ subject: re, body: `Good day,\n\nPlease see the attached ${p.lien ? "updated payoff" : "updated itemized statement"} for ${lf} (DOL ${c.dol}). The current ${p.lien ? "payoff" : "balance"} is ${money(figures(p, true).balance)}.` + sig(p.lien ? "Payoff Department" : "Billing Department", p.name),
@@ -726,7 +726,7 @@ function bindSheet(){
   }));
 }
 window.LNDesk = {
-  // 🧰 for the Case Drills's hands-on jobs (js/cs-jobs.js): the trainee's own work on their case, read-only
+  // 🧰 for the Case Drills hands-on jobs (js/cs-jobs.js): the trainee's own work on their case, read-only
   job: () => { const c = CASE(), w = W(); return { c, w, docs: docs(c, w), outdated: outdated(c), reducible: c.payees.filter(reducible), rrIssues: (p) => rrValid(c, w, p), csIssues: () => csIssues(c, w), refusal: REFUSAL }; },
   view, tasks, cases: CASES, caseOf: () => CASE(), expected: (stage) => expected(CASE(), W(), stage),
   stageDone: (stage) => tasks(stage).every((t) => t.ok),

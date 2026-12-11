@@ -130,7 +130,7 @@
     const rv = p && p.submitted ? (p.review || { score: p.last, steps: p.steps || [] }) : null;
     const who = E((F.attorney || "Your attorney").split(",")[0]);
     const tools = ["file", "mail", "drafts", "sheet"].filter((k) => r.j.steps.some((t) => t.go === k));
-    // 🧭 View 4's stage: the header (title, SKILL DRILL, Your Task, 💡 Tips), 📂 Your Case, WHAT TO DO, then the tools and the hand-in
+    // 🧭 the Case Drill's stage: the header (title, SKILL DRILL, Your Task, 💡 Tips), 📂 Your Case, WHAT TO DO, then the tools and the hand-in
     return `<div class="jb jb-v4">
       <header class="jb-head"><div class="jb-head-t"><div class="jb-head-row"><h2>${E(r.j.title)}</h2><span class="jb-badge">Skill Drill</span></div>
         <p class="jb-sub"><b>Your Task:</b> a work order from ${E(F.attorney || "your attorney")}${F.name ? ` · ${E(F.name)}` : ""} · Re ${E(name(c))} · Case <span class="mono">${E(c.caseNo)}</span></p></div>

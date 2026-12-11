@@ -7,8 +7,8 @@
  * the automatic Time In, and admin-only lists.
  *
  * All storage lives in the shared TVC_KV namespace under an "cs:" key prefix,
- * so Settlement and Liens Specialist trainees, progress and settings never mix with the CM or
- * EA/PA records in the same namespace.
+ * so Settlement and Liens Specialist trainees, progress and settings never mix with other programs'
+ * records in the same namespace.
  *
  * Secrets (Cloudflare → this Worker → Settings → Variables and Secrets):
  *   MASTER_ADMIN_PASSWORD — admin sign-in (the Virtual Circle Training Portal's master admin password: one password on
@@ -237,7 +237,7 @@ async function listAll(env, prefix) {
 }
 
 /* ---------- 🕘 automatic Time In: a trainee's first visit today ----------
-   The same record as the CM course (checkin:<date>:<trainee>), under this course's prefix. */
+   A check-in record (checkin:<date>:<trainee>) under this course's prefix. */
 function etNow(d) {
   const p = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(d);
   const g = (t) => (p.find((x) => x.type === t) || {}).value;

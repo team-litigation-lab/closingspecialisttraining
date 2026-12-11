@@ -46,7 +46,7 @@ const nextStep = async (pg) => {
     assert.match(await p.textContent('.topbar .who'), /Ada Lovelace/);
     // The Portal sign-in's "Opening your training…" cover is lifted as soon as the dashboard is drawn (not after its 10 s fallback).
     await p.waitForFunction(() => ![].some.call(document.documentElement.children, (el) => el.style && el.style.zIndex === '2147483000'), null, { timeout: 2000 });
-    // The banner, as in the CM course: the completion ribbon and the title (no Roadmap button).
+    // The banner: the completion ribbon and the title (no Roadmap button).
     assert.match(await p.textContent('.dash-top h1'), /Settlement & Liens Specialist Mastery/);
     assert.match(await p.getAttribute('.completion-ribbon', 'aria-label'), /^0% /);
     assert.equal(await p.locator('.dash-roadmap-btn').count(), 0, 'the banner has no Roadmap button');
@@ -166,7 +166,7 @@ const nextStep = async (pg) => {
   await a.waitForSelector('.adm-sc .lsc-t td:has-text("Ada Lovelace1366")');
   assert.equal(await a.locator('.adm-sc .lsc-t tbody tr[tabindex]').count(), 2);
   await noSideScroll(a, 'admin');
-  // 🛡 the EA / PA sections: 👥 Trainees & Actions lists both, with their actions; 🛡 Admin Master Control holds the trainee files
+  // 🛡 the Admin sections: 👥 Trainees & Actions lists both, with their actions; 🛡 Admin Master Control holds the trainee files
   await a.click('.eash-sub-b:has-text("Trainees & Actions")'); await a.waitForSelector('.eash-people tbody tr');
   assert.equal(await a.locator('.eash-people tbody tr').count(), 2, 'Trainees & Actions: every trainee once');
   assert.ok(await a.locator('.eash-banner button:has-text("Records (CSV)")').count(), 'the banner has the batch buttons');

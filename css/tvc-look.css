@@ -32,12 +32,8 @@ html body .circ-dash .dash-hero.has-tvc-logo > .tvc-hero-logo{left:0 !important;
 html body .circ-dash .dash-sub{color:#ECE6FF !important;}
 
 /* the tools card and the KPI tiles: white and lilac */
-html body .util-card,html body .kpi-strip{background:#fff !important;border:1.5px solid var(--ac-line) !important;border-top:1.5px solid var(--ac-line) !important;border-radius:20px !important;box-shadow:0 10px 24px -20px rgba(15,27,77,.6);}
+html body .util-card{background:#fff !important;border:1.5px solid var(--ac-line) !important;border-top:1.5px solid var(--ac-line) !important;border-radius:20px !important;box-shadow:0 10px 24px -20px rgba(15,27,77,.6);}
 html body .util-pill{border-color:var(--ac-line) !important;background:var(--tvc-lilac) !important;color:var(--ac-navy) !important;}
-html body .kpi{background:var(--tvc-lilac) !important;border:0 !important;border-radius:16px !important;color:var(--ac-navy) !important;}
-html body .kpi b{color:var(--ac-navy) !important;} html body .kpi span{color:var(--tvc-purple) !important;} html body .kpi small{color:#434D74 !important;}
-html body .kpi-gold{background:#FFF6CF !important;} html body button.kpi:hover{background:var(--tvc-lilac2) !important;}
-html body .kpi-bar{background:#E2DCF7 !important;} html body .kpi-bar i{background:var(--tvc-blue) !important;}
 
 /* the Day cards and the Case Drills cards: rounded, lilac-edged, gold pill buttons */
 html body .circ-card,html body .lab-hub .lab-card{border:1.5px solid var(--ac-line) !important;border-top:1.5px solid var(--ac-line) !important;border-radius:22px !important;box-shadow:0 12px 26px -22px rgba(15,27,77,.7) !important;}
@@ -107,8 +103,6 @@ html body .ac-foot .dc-foot span{color:#434D74 !important;}
   html body .circ-dash > .dash-util{grid-area:rail;display:flex !important;flex-direction:column;gap:12px;position:sticky;top:76px;}
   html body .circ-dash > .circ-grid{grid-area:grid;grid-template-columns:repeat(3,minmax(0,1fr)) !important;grid-template-rows:none !important;grid-auto-rows:minmax(max-content,auto) !important;}
   html body .circ-dash .util-cards{grid-auto-flow:row !important;}
-  html body .circ-dash .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr)) !important;padding:10px !important;}
-  html body .circ-dash .kpi-strip > :last-child:nth-child(odd){grid-column:1 / -1;}
   html body .circ-grid .ac-compass{grid-column:1 / -1 !important;}
   html body .circ-grid .ac-compass .ac-body{flex-direction:row !important;gap:14px;}
 }
@@ -173,3 +167,42 @@ html body .get-cert-go:hover,html body .get-cert-alt:hover{filter:brightness(1.0
   html body .circ-card .ac-act > button,html body .circ-card .ac-act > a{border-radius:999px !important;}
 }
 html body .circ-grid .ac-compass,html body .circ-grid .ac-compass.ac-wide{grid-column:1 / -1 !important;}
+
+/* ---------- review fixes ---------- */
+/* phone: the Tools / Guides menus open over the page instead of being clipped by the swipeable menu row */
+@media (max-width:760px){
+  html body .nav-dd-m{position:fixed !important;top:96px !important;left:12px !important;right:12px !important;min-width:0 !important;max-height:70vh;overflow:auto;z-index:200 !important;}
+}
+/* phone: the day's task list at phone size, the Next button full width */
+@media (max-width:900px){
+  html body .stage-agenda .ag-row{padding:10px 12px !important;gap:10px !important;}
+  html body .stage-agenda .ag-n{font-size:20px !important;min-width:28px !important;}
+  html body .stage-agenda .ag-t,html body .stage-agenda .ag-t.ag-t-long{font-size:16px !important;line-height:1.2 !important;}
+  html body .stage-agenda .ag-tag{font-size:11px !important;padding:4px 9px !important;}
+  html body .player-bar .pb-right{flex:1 1 100%;justify-content:stretch;}
+  html body .player-bar .next-btn{flex:1;justify-content:center;min-height:44px;}
+  html body main.main-player .player-bar{border-radius:24px !important;}
+}
+/* long task titles: three lines instead of an ellipsis */
+html body .stage-agenda .ag-t,html body .stage-agenda .ag-t.ag-t-long{-webkit-line-clamp:3 !important;}
+/* Case Drills cards: no fixed header height */
+html body .lab-card-h{min-height:0 !important;display:flex;flex-direction:column;justify-content:center;}
+/* the Case Dossier card and the Scorecard in the Virtual Circle look */
+html body .cp-card{border-top:1.5px solid var(--ac-line) !important;border-radius:22px !important;}
+html body .lsc-hero{background:var(--tvc-banner) !important;background-color:#182A7A !important;border-bottom:0 !important;border-radius:22px !important;}
+html body .lsc-sec > h3{background:#1B2F8C !important;border-bottom:0 !important;border-radius:14px !important;}
+@media (max-width:640px){
+  html body table.lsc-days,html body table.lsc-days thead,html body table.lsc-days tbody{display:block !important;width:100% !important;}
+  html body table.lsc-days thead tr,html body table.lsc-days thead th{display:block;width:100%;}
+  html body table.lsc-days colgroup{display:none;}
+  html body table.lsc-days tbody tr:not(.lsc-day-why){display:grid !important;grid-template-columns:minmax(0,1fr) auto;}
+  html body table.lsc-days tbody tr:not(.lsc-day-why) > td{display:block;width:auto !important;}
+  html body table.lsc-days tbody tr:not(.lsc-day-why) > td:nth-child(3){grid-column:1 / -1;}
+  html body table.lsc-days tbody tr.lsc-day-why{display:block;} html body table.lsc-days tbody tr.lsc-day-why > td{display:block;}
+  html body .stage-agenda .ag-focus h3{font-size:22px !important;line-height:1.25 !important;}
+}
+/* the Lien Workbench: its three rounds side by side */
+@media (min-width:1000px){ html body .ld-rounds{grid-template-columns:repeat(3,minmax(0,1fr)) !important;} }
+html body .ld-round.on{border-color:#2545D3 !important;box-shadow:0 0 0 3px rgba(37,69,211,.18) !important;background:#F6F3FF !important;}
+html body .ld-round b{color:#5B3FC4 !important;}
+html body .lsc-parts-d > summary{border-left-color:#B8A5FF !important;}

@@ -1,5 +1,5 @@
 /* ============================================================
-   📚 The Settlement and Liens Specialist course, in the CM course's format:
+   📚 The Settlement and Liens Specialist course:
    the dashboard's Day cards → a day's Objectives page (what the trainee
    will be able to do, and the day's outline) → the day's steps, one at a
    time: the Training Agenda, then each module, then Day complete.

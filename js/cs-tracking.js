@@ -1,5 +1,5 @@
 /* ============================================================
-   📋 Facilitator tracking (Virtual Circle View 5): two more tabs in Admin → 🏅 Scorecard.
+   📋 Facilitator tracking: two more tabs in Admin → 🏅 Scorecard.
 
    📋 Cohort Tracker                one trainee at a time, picked by Batch and Trainee:
                                    a navy header: ⬇ Download, ↻ Refresh, 🔗 Link files by name and ⚡ Update all scores
@@ -335,7 +335,7 @@ window.CSTrack = {
     const head = ["Trainee", "ID", "Overall", "Assessment", "Daily compliance"].concat(D.flatMap((d) => [`Day ${d.day} score`, `Day ${d.day} output`, `Day ${d.day} missed`, `Day ${d.day} files`]), ["Result"]);
     const lines = [head.map(csvq).join(",")].concat(rows.map(({ r, tr }) => [nameOf(r), r.id, tr.overall, tr.assess, tr.compliance]
       .concat(tr.rows.flatMap((x) => [x.sc.score, x.mark.score, x.missed.join("; "), x.files.map((f) => f.url).join(" ")]), [tr.s.c.result]).map(csvq).join(",")));
-    save(`batch-sheet-${safe(k)}.csv`, lines.join("\r\n"));
+    save(`cohort-tracker-${safe(k)}.csv`, lines.join("\r\n"));
   },
   rate(id, c, v){
     const d = (T().draft = T().draft || {}), x = (d[id] = d[id] || {});

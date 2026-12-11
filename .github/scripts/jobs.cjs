@@ -1,4 +1,4 @@
-// 🧰 The Case Drills's hands-on jobs (js/cs-jobs.js): the autograder audited on every case a trainer can assign.
+// 🧰 The Case Drills hands-on jobs (js/cs-jobs.js): the autograder audited on every case a trainer can assign.
 // For each case: a fresh desk scores 0 on every job; each step's credit comes from its own work and nothing else; a
 // request that bounced (no client name / DOL) earns nothing; mail that arrives later never lowers a step; each job step
 // reads the same share as the matching line of the Lien Workbench's own grader (Case Activity); the score lands on the
@@ -18,7 +18,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await p.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Gia', last: 'Grader', b: 'B100926', exp: Date.now() + 600000 })));
   await p.waitForSelector('.day-card');
   const sims = await p.evaluate(() => COURSE.days.flatMap((d) => d.modules).filter((m) => CSJobs.has(m)).map((m) => m.sim));
-  assert.ok(sims.length >= 4, 'the Case Drills is made of hands-on jobs');
+  assert.ok(sims.length >= 4, 'the Case Drills are hands-on jobs');
   const cases = await p.evaluate(() => LNDesk.cases.map((c) => c.id));
   assert.ok(cases.length >= 12, 'every case');
 
@@ -106,5 +106,5 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   }
   assert.deepEqual(errors, [], 'no page errors');
   await browser.close();
-  console.log(`OK: the Case Drills's job graders agree with the Lien Workbench's grader on all ${cases.length} cases, and the Scorecard explains each job by its steps.`);
+  console.log(`OK: the Case Drills job graders agree with the Lien Workbench's grader on all ${cases.length} cases, and the Scorecard explains each job by its steps.`);
 })().catch((e) => { console.error(e); process.exit(1); });

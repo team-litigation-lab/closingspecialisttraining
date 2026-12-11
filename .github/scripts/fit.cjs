@@ -1,4 +1,4 @@
-// Every step fits on one screen and fills it, as in the CM course (the stage takes the window's width and height): at 1366×768, 1920×1080 and 1280×720, each day's Objectives page
+// Every step fits on one screen and fills it (the stage takes the window's width and height): at 1366×768, 1920×1080 and 1280×720, each day's Objectives page
 // ends with its Start bar inside the window, and every step of the day (the Training Agenda, each module, Day complete)
 // ends with its Previous / Next bar inside the window. The deck and video frames are stubbed.
 // Usage: node .github/scripts/fit.cjs http://localhost:8787/   (server.mjs with PORTAL_SSO_SECRET=ci-portal)

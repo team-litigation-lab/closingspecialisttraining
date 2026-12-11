@@ -163,7 +163,7 @@ function dimsOf(p){
   if(C && typeof C.dimsOf === "function"){ try{ const d = C.dimsOf(p); if(Array.isArray(d)) return d; }catch(e){} }
   if(Array.isArray(p.dims)) return p.dims;
   const t = `${p.name || ""} ${p.sub || ""}`.toLowerCase();
-  if(/mastery scale|quick check|quiz|process question|test\b/.test(t)) return ["pc"];
+  if(/mastery scale|knowledge check|quick check|quiz|process question|test\b/.test(t)) return ["pc"];
   if(/email|letter|memo|note|message|follow.?up|outreach|response|draft|writ/.test(t)) return ["cd"];
   if(/net ?sheet|ledger|reconcil|audit|invoice|verif|lien|risk|complian/.test(t)) return ["na", "pc"];
   if(/call|roleplay|interview|negotiat|gatekeep|client/.test(t)) return ["cd", "na"];
