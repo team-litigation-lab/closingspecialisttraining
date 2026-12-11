@@ -369,3 +369,8 @@ html body .topbar .nav .nav-dd-m button:hover,html body .topbar .nav .nav-dd-m a
   .lab-split .lab-stage .px-site-user{white-space:normal;margin-left:0;}
   .lab-split .lab-stage .px-file .px-kv{grid-template-columns:minmax(0,1fr);gap:2px;}
 }
+/* ---------- 🧪 the Practice Lab activity: the day's list takes a fixed share, so the work gets the room; narrow papers
+   stack label over value, so nothing runs out of the paper (presentation only) ---------- */
+@media (min-width:981px){ .lab-split{grid-template-columns:clamp(250px,20vw,340px) minmax(0,1fr) !important;} }
+.lab-stage .px-spread .pp .px-kv{grid-template-columns:minmax(0,1fr) !important;gap:1px !important;}
+.lab-stage .px-kv > *{min-width:0;overflow-wrap:anywhere;}
