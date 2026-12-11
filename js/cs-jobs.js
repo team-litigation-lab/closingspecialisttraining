@@ -26,8 +26,12 @@
   // Each activity ends by updating that file. CaseWorX runs on its own site, so this part is the trainer's to check, not auto-graded.
   const CW = "https://lshcasemanagementtraining-trainingcrm.pages.dev/";
   const cwUrl = (c) => c && c.caseworx ? `${CW}?mock=${encodeURIComponent(c.caseworx)}&program=cs&from=cs` : "";
+  // a job with cwSearch: the client's file is already in CaseWorX, so the trainee searches for it there (no direct link),
+  // reads it there, and the course's own Case Profile and Case File stay out of the tools
+  const cwHome = `${CW}?program=cs&from=cs`;
+  const cwFor = (j, c) => (j.cwSearch ? (c && c.caseworx ? cwHome : "") : cwUrl(c));
   const CMS = {
-    "lv1-sim": ["Open the client's file in 🗂 CaseWorX. It is already set up, with its documents and the lien holders on the Liens tab: there is nothing to upload.", "Verify each lien on the Liens tab with the lien holder, by e-mail or by phone call.", "Add a Case Note listing who you contacted for lien verification today, and how (e-mail or call)."],
+    "lv1-sim": ["Add a Case Note listing who you contacted for lien verification today, and how (e-mail or call)."],
     lv: ["In 🗂 CaseWorX, open the Liens tab and update each lien's amount to the confirmed balance, with its status (Confirmed or Final lien received).", "Add a Case Note with each confirmed balance and the date it was confirmed."],
     plans: ["In 🗂 CaseWorX, open the health plan's lien on the Liens tab: enter the subrogation company, its file number and the lien amount, and set it to Confirmed (lien letter received).", "Add a Case Note naming the subrogation company and the date you sent the Letter of Subrogation and HIPAA authorization."],
     "hs5-sim": ["In 🗂 CaseWorX, set each lien or bill you asked to reduce to Reduction requested on the Liens tab.", "Save each Reduction Request in the Doc Hub, and add a Case Note with the date each one was sent."],
@@ -37,15 +41,14 @@
   };
   // Each step: what to do, where (the desk tab), its weight, and got(x) → 0..1 from the trainee's own work.
   const JOBS = {
-    "lv1-sim": { title: "Lien Verification Email Sim: Identify and E-mail the Lien Holders", when: "Day 1",
+    "lv1-sim": { title: "Lien Verification Email Sim: Identify and E-mail the Lien Holders", when: "Day 1", cwSearch: true,
       ask: (c) => `${name(c)}'s case is still open: it has not settled yet. Get to know the file, find everyone who holds a lien or is owed a balance on it, and reach out to each of them so we know what is owed before any settlement.`,
-      // Day 1 is the Case File and the Email only: no Net Sheet or drafting yet
-      todo: ["Open the 📁 Case File and get to know the case: the client, the date of loss, the injuries and the treatment. The case has not settled yet.", "Open the intake documents: the Contingency Fee Agreement and, if there is one, the Health Insurance Card.", "Open and read every document on file: the itemized bills, the ledgers, the PIP log and each lien letter.", "From those documents, list every provider and every lien holder on the file: who billed, who sent a lien letter, who paid (PIP, the health plan, Medicare or Medicaid).", "In ✉️ Email, press ✉️ New email and write to each one. Subject: Client's name - Lien holder - Request for Lien Verification. Put the client's full name and date of loss in every e-mail.", "Read each reply. If one comes back unable to locate the account, add what was missing and send it again."],
-      output: "Every intake document, bill, ledger and lien letter read, and every provider and lien holder on the file reached in writing.",
+      // Day 1: the file is already in CaseWorX. The trainee searches for it there, reads it, and verifies each lien by e-mail (or a call)
+      todo: ["In 🗂 CaseWorX, search for the client by name and open their file. It is already set up: there is nothing to upload. The case has not settled yet.", "Get to know the case: the client, the date of loss, the injuries and the treatment.", "In the Doc Hub, read every document on file: the retainer, the itemized bills and each lien letter. Check the Liens tab.", "From those documents, list every provider and every lien holder on the file: who billed, who sent a lien letter, who paid (PIP, the health plan, Medicare or Medicaid).", "Verify each one. In ✉️ Email, press ✉️ New email and write to each one (or call them). Subject: Client's name - Lien holder - Request for Lien Verification. Put the client's full name and date of loss in every e-mail.", "Read each reply. If one comes back unable to locate the account, add what was missing and send it again."],
+      output: "Every provider and lien holder on the file found in CaseWorX and contacted to verify what is owed.",
       steps: [
-        { go: "file", w: 20, t: "Open the intake documents in the Case File (the fee agreement and any health insurance card)", got: (x) => share(x.docs.filter((d) => d.group === "Intake"), (d) => x.w.viewed[d.id]) },
-        { go: "file", w: 40, t: "Read every bill, ledger, PIP log and lien letter on file", got: (x) => share(fileDocs(x).filter((d) => d.group === "Bills & payments" || d.group === "Liens"), (d) => x.w.viewed[d.id]) },
-        { go: "mail", w: 40, t: "Identify every lien holder and provider, and e-mail each one (the client's full name and DOL in every e-mail)", got: (x) => share(x.c.payees, (p) => verified(x, p) || (out(x).some((m) => m.to === p.email) && !(x.w.mail || []).some((m) => m.dir === "in" && m.fromEmail === p.email && x.refusal.test(m.body || "")))) }
+        { go: "mail", w: 70, t: "Identify every lien holder and provider, and e-mail each one (the client's full name and DOL in every e-mail)", got: (x) => share(x.c.payees, (p) => verified(x, p) || (out(x).some((m) => m.to === p.email) && !(x.w.mail || []).some((m) => m.dir === "in" && m.fromEmail === p.email && x.refusal.test(m.body || "")))) },
+        { go: "mail", w: 30, t: "Every e-mail routes the first time (subject line, client's full name and DOL)", got: (x) => { const n = out(x).length, r = (x.w.mail || []).filter((m) => m.dir === "in" && x.refusal.test(m.body || "")).length; return n ? Math.max(0, 1 - r / 5) : 0; } }
       ] },
     "lv": { title: "Balance Verification (LV) Requests", when: "Day 1",
       ask: (c) => `Before we can close ${name(c)}'s file I need to know exactly what is owed. Verify every balance on the file.`,
@@ -204,7 +207,7 @@
         <button type="button" class="jb-tips-b" onclick="CSJobs.tips('${m.id}')">💡 Tips</button></header>
       <section class="jb-order"><div class="jb-mail jb-case"><span class="jb-fold" aria-hidden="true">📂</span><div><div class="jb-yc">Your Case</div><p class="jb-ask">${E(r.j.ask(c))}</p></div></div></section>
       <div class="jb-body"><div class="jb-mid"><section class="jb-todo"><h3>What to do</h3><ol>${(r.j.todo || r.steps.filter((t) => !t.na).map((t) => t.t)).map((t) => `<li><span>${E(t)}</span></li>`).join("")}</ol>
-        <p class="jb-where"><b>🧰 Where:</b> ${[...new Set(r.j.steps.map((t) => t.go))].map((k) => `${APP[k][0]} ${APP[k][1]}`).join(" · ")}</p>
+        <p class="jb-where"><b>🧰 Where:</b> ${(r.j.cwSearch ? ["🗂 CaseWorX"] : []).concat([...new Set(r.j.steps.map((t) => t.go))].map((k) => `${APP[k][0]} ${APP[k][1]}`)).join(" · ")}</p>
         ${CMS[r.key] && cwUrl(c) ? `<div class="jb-cms"><h4>🗂 Then, in CaseWorX <small>file ${E(c.caseworx)}</small></h4><ol>${CMS[r.key].map((t) => `<li><span>${E(t)}</span></li>`).join("")}</ol></div>` : ""}
         ${r.j.output ? `<p class="jb-out"><b>🎯 Hand in:</b> ${E(r.j.output)}</p>` : ""}</section>
       ${rv ? `<section class="jb-steps"><h3>${who}'s review <small>of your last submission</small></h3><ol>
@@ -221,10 +224,12 @@
   function rail(m){
     const r = result(m); if(!r) return ""; const c = r.x.c;
     const tools = ["file", "mail", "drafts", "sheet"].filter((k) => r.j.steps.some((t) => t.go === k));
+    // a cwSearch job starts in CaseWorX, so its button comes first
+    const cw = cwFor(r.j, c), cwB = cw ? `<button type="button" class="jb-tool" onclick="CSJobs.openCw('${cw}')">🗂 CaseWorX${r.j.cwSearch ? " <small>search the client</small>" : ""}</button>` : "";
     return `<div class="jb-rail" aria-label="Your tools"><h3>🧰 Your tools</h3><p class="jb-rail-n">Each opens in its own window beside the worksheet.</p>
-      <button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','profile')">📁 Case Profile</button>
-      ${tools.map((k) => `<button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','${k}')">${APP[k][0]} ${APP[k][1]}</button>`).join("")}
-      ${cwUrl(c) ? `<button type="button" class="jb-tool" onclick="CSJobs.openCw('${cwUrl(c)}')">🗂 CaseWorX</button>` : ""}</div>`;
+      ${r.j.cwSearch ? "" : `<button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','profile')">📁 Case Profile</button>`}
+      ${r.j.cwSearch ? cwB : ""}${tools.map((k) => `<button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','${k}')">${APP[k][0]} ${APP[k][1]}</button>`).join("")}
+      ${r.j.cwSearch ? "" : cwB}</div>`;
   }
   // 💡 Tips: what the attorney checks, and how much each part is worth
   function tips(id){
