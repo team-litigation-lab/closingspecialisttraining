@@ -27,7 +27,7 @@
   const CW = "https://lshcasemanagementtraining-trainingcrm.pages.dev/";
   const cwUrl = (c) => c && c.caseworx ? `${CW}?mock=${encodeURIComponent(c.caseworx)}&program=cs&from=cs` : "";
   const CMS = {
-    "lv1-sim": ["Open the client's file in 🗂 CaseWorX and check the Liens tab against the lien holders you found: add any that are missing.", "Add a Case Note listing who you e-mailed for lien verification today."],
+    "lv1-sim": ["Open the client's file in 🗂 CaseWorX. It is already set up, with its documents and the lien holders on the Liens tab: there is nothing to upload.", "Verify each lien on the Liens tab with the lien holder, by e-mail or by phone call.", "Add a Case Note listing who you contacted for lien verification today, and how (e-mail or call)."],
     lv: ["In 🗂 CaseWorX, open the Liens tab and update each lien's amount to the confirmed balance, with its status (Confirmed or Final lien received).", "Add a Case Note with each confirmed balance and the date it was confirmed."],
     plans: ["In 🗂 CaseWorX, open the health plan's lien on the Liens tab: enter the subrogation company, its file number and the lien amount, and set it to Confirmed (lien letter received).", "Add a Case Note naming the subrogation company and the date you sent the Letter of Subrogation and HIPAA authorization."],
     "hs5-sim": ["In 🗂 CaseWorX, set each lien or bill you asked to reduce to Reduction requested on the Liens tab.", "Save each Reduction Request in the Doc Hub, and add a Case Note with the date each one was sent."],
