@@ -821,5 +821,241 @@ window.LN_CASES = [
       "Velocity made two advances; its payoff on file expired 08/30/2026: updated payoff $10,080.00."
     ]
 
+  },
+  {
+    id: "ortiz",
+    client: { first: "Mia", last: "Ortiz", guardian: "Carla Ortiz (mother and natural guardian)", dob: "09/14/2017", phone: "(407) 555-0172", email: "carla.ortiz@mail.example", address: "1180 Lake Underhill Road, Apt 4B, Orlando, FL 32803" },
+    venue: { state: "Florida", county: "Orange" },
+    dol: "05/09/2026", caseNo: "LSH-2026-PED-509210",
+    facts: "Mia (8) was hit by a car in a school crosswalk. Her mother, Carla Ortiz, signs for her as parent and natural guardian. The household owns no car, so there is no PIP. Mia is on Medicaid.",
+    injury: "Fractured left tibia (cast, no surgery), concussion; physical therapy.",
+    settlements: [
+      { type: "BI", carrier: "Seminole Mutual Insurance", insured: "Dale Pruitt", claimNo: "SMI-26-BI-40918", amount: 50000, date: "10/02/2026", adjuster: "Monica Reyes", note: "A minor's settlement: the court approved it on 10/28/2026 (Order Approving Minor's Settlement, Case No. 2026-CP-1187). The order says Mia's net goes into a restricted depository account until she turns 18." }
+    ],
+    fee: { pct: "33⅓%", why: "Settled before suit: the pre-suit tier, as approved by the court." },
+    costs: [
+      { label: "Crash report", amount: 10 },
+      { label: "Medical records & billing requests", amount: 340 },
+      { label: "Guardian ad litem fee (court-ordered)", amount: 750 },
+      { label: "Petition to approve the minor's settlement: filing fee", amount: 401 }
+    ],
+    pip: null,
+    payees: [
+      { id: "orlando", type: "Hospital (Medicaid)", name: "Orlando Children's Hospital", email: "billing@orlandochildrens.example",
+        address: "92 W. Miller Street, Orlando, FL 32806", dos: "05/09/2026 – 05/11/2026",
+        lines: [
+          { date: "05/09/2026", code: "99285", desc: "Emergency department visit, high severity", amount: 4800 },
+          { date: "05/09/2026", code: "70450", desc: "CT head without contrast", amount: 2400 },
+          { date: "05/09/2026 – 05/11/2026", code: "G0378", desc: "Observation stay, casting", amount: 6200 }
+        ],
+        onFile: { asOf: "06/20/2026", extraLines: [{ date: "05/09/2026", code: "99283", desc: "Emergency visit: Lucas Ortiz (DOB 03/02/2019), billed on Mia's account", amount: 950 }] },
+        pip: 0, health: 3900, adj: 9500, reduce: { floor: null, policy: "zero" } },
+      { id: "lakeside", type: "Physical therapy (LOP)", name: "Lakeside Pediatric Therapy", email: "accounts@lakesidepeds.example",
+        address: "2501 N. Orange Avenue, Suite 310, Orlando, FL 32804", dos: "06/02/2026 – 09/15/2026",
+        lines: [
+          { date: "06/02/2026", code: "97163", desc: "Physical therapy evaluation", amount: 250 },
+          { date: "06/04/2026 – 09/15/2026", code: "97110 ×24", desc: "Therapeutic exercise (24 visits × $150)", amount: 3600 }
+        ],
+        pip: 0, health: 0, adj: 0, reduce: { floor: 2600 } },
+      { id: "bayside", type: "Imaging (Medicaid)", name: "Bayside Imaging", email: "billing@baysideimaging.example",
+        address: "7400 Conroy Windermere Road, Orlando, FL 32835", dos: "07/14/2026",
+        lines: [{ date: "07/14/2026", code: "73721", desc: "MRI left knee and tibia without contrast", amount: 1800 }],
+        pip: 0, health: 620, adj: 1180, reduce: { floor: null, policy: "zero" } },
+      { id: "sunstate", type: "Health subrogation lien (Medicaid)", lien: true, name: "Sunstate Medicaid — Third Party Liability Unit", email: "tpl@sunstatemedicaid.example",
+        address: "PO Box 12188, Tallahassee, FL 32317", amount: 4520,
+        plan: "Florida Medicaid. Its recovery follows the state statute's formula (fees deemed 25%, then half of what remains after fees and taxable costs, capped at what Medicaid paid), not a common-fund negotiation.",
+        notice: "Florida Medicaid paid $4,520.00 for Mia Ortiz's care after the 05/09/2026 accident and has a statutory lien on her recovery for that amount.",
+        reduce: { floor: null, policy: "statute" } },
+      { id: "evergreen", type: "Pre-settlement funding", lien: true, name: "Evergreen Legal Funding", email: "payoffs@evergreenlegalfunding.example",
+        address: "301 E. Pine Street, Suite 900, Orlando, FL 32801", amount: 2190,
+        onFile: { asOf: "09/15/2026", amount: 2050 },
+        notice: "Evergreen Legal Funding advanced $1,500.00 to Carla Ortiz, as Mia's guardian, on 06/30/2026. The payoff grows monthly and is good only through the date stated on it.",
+        reduce: { floor: null, policy: "contract" } }
+    ],
+    challenges: [
+      "A minor's settlement: everything waits for the court's approval (10/28/2026). The closing statement is made out to CARLA ORTIZ, AS PARENT AND NATURAL GUARDIAN OF MIA ORTIZ, and Mia's net goes to the restricted depository account the order names, not to Carla.",
+      "Orlando Children's statement on file has a $950.00 ER visit for Mia's brother Lucas (another DOB) on her account: request a corrected bill. Medicaid paid the rest and the hospital took Medicaid as payment in full: its balance is $0.00 and it can't bill the family.",
+      "Medicaid's $4,520.00 lien is statutory. Florida's formula ($50,000.00 − 25% deemed fee − $1,501.00 costs, then half) caps it at $17,999.50, which is more than Medicaid paid: it's paid in full. Don't take a one-third reduction.",
+      "The guardian ad litem fee and the petition filing fee are case costs the court approved: they belong on the closing statement.",
+      "Evergreen's payoff on file expired 09/15/2026: updated payoff $2,190.00. Lakeside (LOP) reduces to $2,600.00."
+    ]
+  },
+  {
+    id: "hassan",
+    client: { first: "Omar", last: "Hassan", dob: "06/14/1979", phone: "(404) 555-0181", email: "omar.hassan@mail.example", address: "2275 Peachtree Road NE, Apt 1402, Atlanta, GA 30309" },
+    venue: { state: "Georgia", county: "Fulton" },
+    dol: "01/18/2026", caseNo: "LSH-2026-MVA-118337",
+    facts: "T-boned at an intersection by a driver who ran a red light. Omar's employer health plan paid most of the hospital stay; the hospital also filed a hospital lien in the county.",
+    injury: "Fractured pelvis and two ribs; four-day hospital stay, then physical therapy.",
+    settlements: [
+      { type: "BI", carrier: "Peachtree Indemnity Company", insured: "Kyle Bannister", claimNo: "PIC-26-0331875", amount: 120000, date: "09/22/2026", adjuster: "Dana Whitlock" }
+    ],
+    fee: { pct: "33⅓%", why: "Settled before suit: the pre-suit tier." },
+    costs: [
+      { label: "Crash report", amount: 15 },
+      { label: "Medical records & billing requests", amount: 520 },
+      { label: "Accident reconstruction report", amount: 1650 },
+      { label: "Postage & certified mail", amount: 115 }
+    ],
+    pip: null,
+    payees: [
+      { id: "fulton", type: "Hospital (hospital lien filed)", name: "Fulton Regional Medical Center", email: "liens@fultonregional.example",
+        address: "1968 Peachtree Road NW, Atlanta, GA 30309", dos: "01/18/2026 – 01/22/2026",
+        lines: [
+          { date: "01/18/2026", code: "99285", desc: "Emergency department, trauma activation", amount: 9400 },
+          { date: "01/18/2026", code: "72193/71250", desc: "CT pelvis and chest", amount: 5600 },
+          { date: "01/18/2026 – 01/22/2026", code: "0110", desc: "Inpatient stay, 4 days", amount: 37400 }
+        ],
+        onFile: { asOf: "03/10/2026", health: 0, adj: 0 },
+        pip: 0, health: 18000, adj: 30000, reduce: { floor: 3300 } },
+      { id: "midtown", type: "Physical therapy (health insurance)", name: "Midtown Physical Therapy", email: "billing@midtownpt.example",
+        address: "999 Peachtree Street NE, Suite 120, Atlanta, GA 30309", dos: "02/09/2026 – 07/30/2026",
+        lines: [
+          { date: "02/09/2026", code: "97163", desc: "Physical therapy evaluation", amount: 250 },
+          { date: "02/11/2026 – 07/30/2026", code: "97110 ×30", desc: "Therapeutic exercise (30 visits × $160)", amount: 4800 }
+        ],
+        onFile: { asOf: "09/01/2026", extraLines: [{ date: "08/31/2026 – 09/04/2026", code: "97110 ×3", desc: "Therapy, right ankle sprain (a soccer injury on 08/30/2026)", amount: 480 }] },
+        pip: 0, health: 1400, adj: 2100, reduce: { floor: 1100 } },
+      { id: "cobalt", type: "Health subrogation lien", lien: true, name: "Cobalt Freight Employee Benefit Plan — Recovery", email: "recovery@cobaltfreightplan.example",
+        address: "PO Box 105544, Atlanta, GA 30348", amount: 19400,
+        plan: "Self-funded ERISA plan (Omar's employer, Cobalt Freight). The plan document gives it first-dollar reimbursement and says the made-whole and common-fund rules don't apply: Georgia's anti-subrogation law doesn't reach it.",
+        notice: "The Cobalt Freight Employee Benefit Plan paid $19,400.00 for care related to the 01/18/2026 accident and asserts first-dollar reimbursement under Section 11.2 of the plan document.",
+        reduce: { floor: 17460, why: "A self-funded plan whose document excludes the common fund: only a 10% hardship reduction, through the attorney." } },
+      { id: "gateway", type: "Pre-settlement funding", lien: true, name: "Gateway Lawsuit Funding", email: "payoffs@gatewaylawsuitfunding.example",
+        address: "3344 Peachtree Road NE, Suite 800, Atlanta, GA 30326", amount: 9650,
+        onFile: { asOf: "08/31/2026", amount: 9120 },
+        notice: "Gateway Lawsuit Funding advanced $6,000.00 to Omar Hassan in two advances (03/20/2026 and 05/15/2026). The payoff grows monthly and is good only through the date stated on it.",
+        reduce: { floor: null, policy: "contract" } }
+    ],
+    challenges: [
+      "Fulton Regional's statement on file (03/10/2026) shows full charges of $52,400.00 with no plan payment. The plan paid $18,000.00 and the contract wrote off $30,000.00: the real balance is $4,400.00 (reduced to $3,300.00). The hospital lien is for what's owed, not the full charges.",
+      "Midtown PT's statement on file has three visits for an ankle sprain from a soccer game on 08/30/2026, a new injury after the accident: request a corrected bill without the $480.00.",
+      "Cobalt is a self-funded ERISA plan with first-dollar language that excludes the common fund: no one-third reduction, and Georgia's anti-subrogation law doesn't apply. It takes only a 10% hardship reduction ($17,460.00), through the attorney.",
+      "The plan's lien is what it paid on BOTH bills ($18,000.00 + $1,400.00 = $19,400.00): don't count the hospital's or Midtown's paid portions as balances owed.",
+      "Gateway made two advances; its payoff on file expired 08/31/2026: updated payoff $9,650.00."
+    ]
+  },
+  {
+    id: "brooks",
+    client: { first: "Andre", last: "Brooks", dob: "12/02/1990", phone: "(702) 555-0193", email: "andre.brooks@mail.example", address: "6120 W. Tropicana Avenue, Unit 218, Las Vegas, NV 89103" },
+    venue: { state: "Nevada", county: "Clark" },
+    dol: "03/03/2026", caseNo: "LSH-2026-MVA-303481",
+    facts: "Rear-ended while making a delivery in his employer's van. Workers' comp paid his medical care and lost wages; it denied chiropractic, which his own health plan then paid.",
+    injury: "Lumbar strain with radiculopathy; nerve testing, chiropractic.",
+    settlements: [
+      { type: "BI", carrier: "Silver State Casualty", insured: "Tamsin Rourke", claimNo: "SSC-26-118204", amount: 75000, date: "09/18/2026", adjuster: "Victor Lam" }
+    ],
+    fee: { pct: "33⅓%", why: "Settled before suit: the pre-suit tier." },
+    costs: [
+      { label: "Crash report", amount: 12 },
+      { label: "Medical records & billing requests", amount: 388 },
+      { label: "Event data recorder download (the van)", amount: 460 },
+      { label: "Postage & certified mail", amount: 40 }
+    ],
+    pip: null,
+    payees: [
+      { id: "desert", type: "Chiropractic (health insurance)", name: "Desert Sky Chiropractic", email: "billing@desertskychiro.example",
+        address: "4760 S. Pecos Road, Suite 103, Las Vegas, NV 89121", dos: "04/06/2026 – 07/24/2026",
+        lines: [
+          { date: "04/06/2026", code: "99203", desc: "New patient exam", amount: 200 },
+          { date: "04/08/2026 – 07/24/2026", code: "98941 ×20", desc: "Chiropractic manipulation (20 visits × $140)", amount: 2800 }
+        ],
+        onFile: { asOf: "07/01/2026", health: 0, adj: 0 },
+        pip: 0, health: 980, adj: 1320, reduce: { floor: 500 } },
+      { id: "valley", type: "Neurology (LOP)", name: "Valley Neuro Associates", email: "accounts@valleyneuro.example",
+        address: "3150 N. Tenaya Way, Suite 400, Las Vegas, NV 89128", dos: "05/12/2026 – 08/18/2026",
+        lines: [
+          { date: "05/12/2026", code: "99244", desc: "Neurology consultation", amount: 450 },
+          { date: "05/26/2026", code: "95886/95913", desc: "EMG and nerve conduction study", amount: 1200 },
+          { date: "06/23/2026 – 08/18/2026", code: "99214 ×3", desc: "Follow-up visits (3 × $300)", amount: 900 }
+        ],
+        pip: 0, health: 0, adj: 0, reduce: { floor: 1900 } },
+      { id: "nevadacare", type: "Health subrogation lien", lien: true, name: "NevadaCare Health — Subrogation", email: "subro@nevadacarehealth.example",
+        address: "PO Box 98113, Las Vegas, NV 89193", amount: 980,
+        plan: "Fully insured individual plan, issued in Nevada: state law, so the common-fund (procurement cost) reduction applies.",
+        notice: "NevadaCare Health paid $980.00 to Desert Sky Chiropractic for care related to the 03/03/2026 accident and asserts its right of reimbursement.",
+        reduce: { floor: 653.33, why: "Pro-rata procurement costs: one-third off $980.00." } },
+      { id: "comstock", type: "Workers' compensation lien", lien: true, name: "Comstock Workers' Comp Insurance — Lien Unit", email: "liens@comstockwc.example",
+        address: "PO Box 30417, Reno, NV 89520", amount: 14600,
+        notice: "Comstock Workers' Comp Insurance paid $9,800.00 in medical benefits and $4,800.00 in wage benefits on Andre Brooks's claim (WC-26-0918) and asserts its statutory lien on his third-party recovery. Under the statute, its lien is reduced by its share of the attorney fees and costs, and it takes a credit against future benefits.",
+        reduce: { floor: 9558.13, why: "Statutory: the lien bears its pro-rata share of the fees and costs ($25,900.00 ÷ $75,000.00 = 34.53%)." } },
+      { id: "ridgeline", type: "Pre-settlement funding", lien: true, name: "Ridgeline Legal Funding", email: "payoffs@ridgelinefunding.example",
+        address: "10845 Griffith Peak Drive, Suite 200, Las Vegas, NV 89135", amount: 4260,
+        onFile: { asOf: "08/31/2026", amount: 3980 },
+        notice: "Ridgeline Legal Funding advanced $3,000.00 to Andre Brooks on 04/15/2026. The payoff grows monthly and is good only through the date stated on it.",
+        reduce: { floor: null, policy: "contract" } }
+    ],
+    challenges: [
+      "He was on the job: workers' comp paid $9,800.00 of medical care and $4,800.00 of wages, and its lien covers both. The WC-paid bills aren't on the provider ledger: don't look for them there, and don't add them twice.",
+      "The WC lien is reduced by statute, not negotiated: its share of the fees and costs, 34.53% off, $9,558.13. Tell the attorney that the carrier also takes a credit against Andre's future WC benefits, so he must hear that before he signs.",
+      "Desert Sky's statement on file (07/01/2026) predates NevadaCare's $980.00 payment and the $1,320.00 adjustment: request an updated bill ($700.00, reduced to $500.00).",
+      "Two different liens for two different payers: NevadaCare paid the chiropractic that WC denied. Its $980.00 is reduced by one-third to $653.33 (fully insured, Nevada law).",
+      "Ridgeline's payoff on file expired 08/31/2026: updated payoff $4,260.00."
+    ]
+  },
+  {
+    id: "nguyen",
+    client: { first: "Tricia", last: "Nguyen", dob: "04/30/1995", phone: "(253) 555-0127", email: "tricia.nguyen@mail.example", address: "3714 N. Proctor Street, Tacoma, WA 98407" },
+    venue: { state: "Washington", county: "Pierce" },
+    dol: "02/27/2026", caseNo: "LSH-2026-MVA-227905",
+    facts: "Hit head-on by a driver who crossed the center line. The at-fault driver had only the $25,000 minimum limits, and Tricia has no UIM coverage. Her own PIP paid first, then her health plan.",
+    injury: "Fractured right wrist (surgery recommended but not yet done), cervical strain.",
+    settlements: [
+      { type: "BI", carrier: "Cascade Mutual Insurance", insured: "Brent Holloway", claimNo: "CMI-26-77412", amount: 25000, date: "08/26/2026", adjuster: "Lena Ostrowski", note: "Tender of the $25,000 per-person policy limit. The attorney's memo values the claim well above the limits." }
+    ],
+    fee: { pct: "33⅓%", why: "Settled before suit: the pre-suit tier." },
+    costs: [
+      { label: "Collision report", amount: 10.5 },
+      { label: "Medical records & billing requests", amount: 412 },
+      { label: "Postage & certified mail", amount: 97.5 }
+    ],
+    pip: { carrier: "Puget Sound Auto Insurance (PIP)", limit: 10000, payments: [
+      { to: "Rainier Valley Medical Center", date: "04/14/2026", amount: 4100 },
+      { to: "Puyallup Imaging Center", date: "04/30/2026", amount: 2300 },
+      { to: "Narrows Physical Therapy", date: "05/29/2026", amount: 1900 },
+      { to: "Narrows Physical Therapy", date: "06/26/2026", amount: 1700 }
+    ] },
+    payees: [
+      { id: "rainier", type: "Hospital ER", name: "Rainier Valley Medical Center", email: "billing@rainiervalleymed.example",
+        address: "1700 S. 19th Street, Tacoma, WA 98405", dos: "02/27/2026",
+        lines: [
+          { date: "02/27/2026", code: "99284", desc: "Emergency department visit", amount: 3900 },
+          { date: "02/27/2026", code: "73110/72040", desc: "X-rays wrist and cervical spine; splinting", amount: 1650 }
+        ],
+        onFile: { asOf: "04/02/2026", pip: 0 },
+        pip: 4100, health: 0, adj: 0, reduce: { floor: 1000 } },
+      { id: "narrows", type: "Physical therapy", name: "Narrows Physical Therapy", email: "billing@narrowspt.example",
+        address: "6720 6th Avenue, Suite B, Tacoma, WA 98406", dos: "03/16/2026 – 07/28/2026",
+        lines: [
+          { date: "03/16/2026", code: "97163", desc: "Physical therapy evaluation", amount: 260 },
+          { date: "03/18/2026 – 07/28/2026", code: "97110 ×26", desc: "Therapeutic exercise (26 visits × $165)", amount: 4290 }
+        ],
+        pip: 3600, health: 400, adj: 300, reduce: { floor: 0 } },
+      { id: "puyallup", type: "MRI", name: "Puyallup Imaging Center", email: "billing@puyallupimaging.example",
+        address: "400 15th Avenue SE, Puyallup, WA 98372", dos: "03/30/2026",
+        lines: [
+          { date: "03/30/2026", code: "73221", desc: "MRI right wrist without contrast", amount: 1800 },
+          { date: "03/30/2026", code: "72141", desc: "MRI cervical spine without contrast", amount: 1800 }
+        ],
+        pip: 2300, health: 620, adj: 680, reduce: { floor: null, policy: "zero" } },
+      { id: "olympic", type: "Health subrogation lien", lien: true, name: "Olympic Health Cooperative — Recovery", email: "recovery@olympichealthcoop.example",
+        address: "PO Box 34590, Seattle, WA 98124", amount: 1020,
+        plan: "Fully insured group plan (Tricia's employer), issued in Washington: state law applies, including Washington's made-whole rule (the plan recovers only after the insured is fully compensated).",
+        notice: "Olympic Health Cooperative paid $1,020.00 for care related to the 02/27/2026 accident after PIP was exhausted, and asserts its right of reimbursement.",
+        reduce: { floor: 0, why: "Washington's made-whole rule: a $25,000.00 limits tender against a claim worth far more didn't make Tricia whole, so the plan takes nothing." } },
+      { id: "sound", type: "Pre-settlement funding", lien: true, name: "Sound Capital Plaintiff Funding", email: "payoffs@soundcapitalfunding.example",
+        address: "1201 Pacific Avenue, Suite 600, Tacoma, WA 98402", amount: 1640,
+        onFile: { asOf: "07/31/2026", amount: 1530 },
+        notice: "Sound Capital Plaintiff Funding advanced $1,200.00 to Tricia Nguyen on 05/05/2026. The payoff grows monthly and is good only through the date stated on it.",
+        reduce: { floor: null, policy: "contract" } }
+    ],
+    challenges: [
+      "PIP paid first and is exhausted at its $10,000.00 limit (Rainier $4,100.00, Puyallup $2,300.00, Narrows $3,600.00); the health plan paid only after. Rainier's statement on file (04/02/2026) predates the PIP payment: its balance is $1,450.00, not $5,550.00 (reduced to $1,000.00).",
+      "Washington's made-whole rule: Olympic is a fully insured Washington plan, and a $25,000.00 limits tender didn't make Tricia whole (the attorney's memo values the claim far higher, and her wrist surgery is still to come). The plan's lien is waived to $0.00, with the attorney's made-whole letter. A one-third reduction would leave money on the table.",
+      "Narrows' last $250.00 is waived ($0.00), and Puyallup's balance is $0.00 (PIP and the plan paid it, the rest written off).",
+      "The surgery still to come: tell the attorney before closing. Future care isn't paid from this settlement unless the client is told and decides.",
+      "Sound Capital's payoff on file expired 07/31/2026: updated payoff $1,640.00."
+    ]
+
   }
 ];

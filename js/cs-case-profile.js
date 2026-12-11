@@ -51,7 +51,7 @@
     const f = F(), g = gross(c), med = c.payees.filter((p) => !isLien(p)), liens = c.payees.filter(isLien);
     switch(k){
       case "first": return `<p>This is ${hl(name(c))}'s file, and it is ${hl("your case for the whole track")}: every email, the Net Sheet, your reduction requests and the Closing Statement are worked on it in the 🗂 Lien Desk. Keep this profile open beside your work and check every name, date and figure against it.</p>
-        ${kv([["Client", E(name(c)) + (c.client.spouse ? ` and ${E(c.client.spouse)}` : "")], ["Case No.", `<span class="mono">${E(c.caseNo)}</span>`], ["Date of loss", E(c.dol)], ["Settled for", money(g)], ["Your attorney", E(f.attorney || "")], ["Your firm", E(f.name || "")]])}
+        ${kv([["Client", E(name(c)) + (c.client.spouse ? ` and ${E(c.client.spouse)}` : "") + (c.client.guardian ? ` (a minor), through ${E(c.client.guardian)}` : "")], ["Case No.", `<span class="mono">${E(c.caseNo)}</span>`], ["Date of loss", E(c.dol)], ["Settled for", money(g)], ["Your attorney", E(f.attorney || "")], ["Your firm", E(f.name || "")]])}
         <p class="cp-note">📌 One source of truth: if a document you receive disagrees with this profile, the document is what you check, request again or flag to your attorney.</p>`;
       case "snap": return kv([["Client", E(name(c))], ["Date of birth", E(c.client.dob)], ["Phone", E(c.client.phone)], ["Email", E(c.client.email)], ["Address", E(c.client.address)],
           ["Venue", c.venue ? `${E(c.venue.county)} County, ${E(c.venue.state)}` : ""], ["Date of loss", E(c.dol)], ["What happened", E(c.facts)], ["Injuries", E(c.injury)],
@@ -67,6 +67,7 @@
       case "why": return `${list(cues(c))}${st().isAdmin && (c.challenges || []).length ? `<div class="cp-key"><b>🔒 Trainer key (trainees don't see this)</b>${list(c.challenges.map(E))}</div>` : ""}`;
       case "parties": return `<table class="cp-t"><tr><th>Role</th><th>Name</th><th>Contact</th></tr>
           <tr><td>Client</td><td>${E(name(c))}</td><td>${E(c.client.email)} · ${E(c.client.phone)}</td></tr>
+          ${c.client.guardian ? `<tr><td>Parent / guardian (signs for the minor)</td><td>${E(c.client.guardian)}</td><td>${E(c.client.email)}</td></tr>` : ""}
           ${c.client.spouse ? `<tr><td>Spouse (joins the release)</td><td>${E(c.client.spouse)}</td><td>through the client</td></tr>` : ""}
           <tr><td>Attorney</td><td>${E(f.attorney)}</td><td>${E(f.name)} · ${E(f.phone)}</td></tr>
           <tr><td>Your trainer</td><td>${E((f.trainer || {}).name)}</td><td>${E((f.trainer || {}).email)}</td></tr>
