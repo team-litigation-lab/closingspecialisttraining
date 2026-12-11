@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply the LSH Canva SOP's text-density rules to the standard decks (decks/canva/<key>.json), in place.
+"""Apply the Canva SOP's text-density rules to the standard decks (decks/canva/<key>.json), in place.
 
 "Keep slides visually uncluttered with light text blocks (sticking to 3 quick takeaways)"; "If a slide or page feels
 packed, split it into two instead of shrinking the font." So, with every word kept:

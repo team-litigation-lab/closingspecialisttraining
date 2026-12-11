@@ -8,11 +8,11 @@ const ROOT = path.resolve(__dirname, '..', '..');
 (async () => {
   const [id, out] = process.argv.slice(2);
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
-  await p.route(/^https:\/\/closingspecialisttraining\.legalsupporthelp\.workers\.dev\//, (r) => {
+  await p.route(/^http:\/\/site\.local\//, (r) => {   // the page and its pictures (linked from the site root), read locally
     const local = path.join(ROOT, decodeURIComponent(new URL(r.request().url()).pathname));
     r.fulfill({ path: local }).catch(() => r.abort());
   });
-  await p.goto('file://' + path.join(ROOT, 'canva', id + '.html')); await p.waitForTimeout(2500);
+  await p.goto(`http://site.local/canva/${id}.html`); await p.waitForTimeout(2500);
   const bad = await p.$$eval('section', (ss) => ss.map((s, i) => {
     const w = s.querySelector('.wrap'); if (!w || s.classList.contains('cover') || s.classList.contains('section')) return null;
     const sb = s.getBoundingClientRect(), wb = w.getBoundingClientRect();

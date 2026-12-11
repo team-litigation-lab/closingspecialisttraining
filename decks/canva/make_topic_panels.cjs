@@ -1,6 +1,6 @@
 // Draws the topic panels (decks/canva/brand/topic-<topic>.jpg, 546×1080): the left panel of a content slide, in place of
 // a stock photo. Each one shows the document the topic is about, as a sample (placeholder names only), with the topic's
-// icon and a one-line caption, under the LSH logo bar of the standard panel. build_canva.py uses topic-<topic>.jpg for a
+// icon and a one-line caption, under The Virtual Circle logo bar of the standard panel. build_canva.py uses topic-<topic>.jpg for a
 // slide whose topic (concepts.py topic_of) has one.
 // Usage: node decks/canva/make_topic_panels.cjs            (needs Playwright)
 const { chromium } = require('playwright');
@@ -31,36 +31,36 @@ const foot = (f) => f.kind === 'total' ? `<div class="f total">${f.text}</div>`
   : f.kind === 'check' ? `<div class="f check">${icon('circle-check', 34, '#1E8A4C')}<b>${f.text}</b></div>`
   : `<div class="f stamp">${f.text}</div>`;
 const page = (k, [ic, cap, title, rows, f]) => `<!doctype html><html><head><meta charset="utf-8"><style>
-@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800&family=Montserrat:wght@500;600;700;800&family=Caveat:wght@700&display=swap');
-*{box-sizing:border-box;margin:0;padding:0;} body{width:546px;height:1080px;overflow:hidden;font-family:Montserrat,Arial,sans-serif;
- background:radial-gradient(circle at 30% 45%,#3A4260 0%,#2A3048 45%,#1C2133 100%);position:relative;}
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Caveat:wght@700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;} body{width:546px;height:1080px;overflow:hidden;font-family:'Plus Jakarta Sans',Arial,sans-serif;
+ background:radial-gradient(circle at 30% 45%,#2A3B85 0%,#172867 45%,#0B1438 100%);position:relative;}
 .logo{position:absolute;left:0;top:0;width:546px;height:170px;background:url(logo.png) 0 0/546px 170px no-repeat;}
 .grid{position:absolute;inset:170px 0 0 0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:42px 42px;}
-.ring{position:absolute;left:50%;top:232px;transform:translateX(-50%);width:150px;height:150px;border-radius:50%;background:#D2762B;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(210,118,43,.22),0 18px 40px rgba(0,0,0,.35);z-index:3;}
+.ring{position:absolute;left:50%;top:232px;transform:translateX(-50%);width:150px;height:150px;border-radius:50%;background:#E0A43A;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(224,164,58,.25),0 18px 40px rgba(0,0,0,.35);z-index:3;}
 .paper{position:absolute;left:52px;top:330px;width:442px;background:#fff;border-radius:6px;padding:92px 30px 28px;transform:rotate(-2.5deg);box-shadow:0 26px 60px rgba(0,0,0,.45);}
-.paper::after{content:"";position:absolute;right:0;top:0;border-width:0 46px 46px 0;border-style:solid;border-color:#1C2133 #1C2133 #E6E9F0 #E6E9F0;}
-.sheet2{position:absolute;left:70px;top:350px;width:442px;height:520px;background:#E6E9F0;border-radius:6px;transform:rotate(3deg);opacity:.55;}
-h3{font-family:'League Spartan';font-weight:800;font-size:31px;color:#23293A;text-transform:uppercase;line-height:1.05;border-bottom:5px solid #D2762B;padding-bottom:12px;margin-bottom:16px;}
+.paper::after{content:"";position:absolute;right:0;top:0;border-width:0 46px 46px 0;border-style:solid;border-color:#0B1438 #0B1438 #DDD6FE #DDD6FE;}
+.sheet2{position:absolute;left:70px;top:350px;width:442px;height:520px;background:#DDD6FE;border-radius:6px;transform:rotate(3deg);opacity:.55;}
+h3{font-family:'Outfit';font-weight:800;font-size:31px;color:#0F1B4D;text-transform:uppercase;line-height:1.05;border-bottom:5px solid #E0A43A;padding-bottom:12px;margin-bottom:16px;}
 .row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:2px dashed #D9DDE6;font-size:19px;}
-.row b{color:#5A6078;font-weight:700;} .row span{color:#23293A;font-weight:800;text-align:right;}
-.lines i{display:block;height:9px;background:#E6E9F0;border-radius:5px;margin-top:12px;} .lines i:nth-child(2){width:82%;} .lines i:nth-child(3){width:64%;}
-.f{margin-top:20px;} .total{background:#23293A;color:#fff;font-weight:800;font-size:18px;text-align:center;padding:12px;border-radius:6px;}
-.sign{display:flex;flex-direction:column;border-top:2px solid #23293A;padding-top:4px;font-size:15px;color:#5A6078;font-weight:700;margin-top:44px;}
+.row b{color:#4A5584;font-weight:700;} .row span{color:#0F1B4D;font-weight:800;text-align:right;}
+.lines i{display:block;height:9px;background:#EDE9FE;border-radius:5px;margin-top:12px;} .lines i:nth-child(2){width:82%;} .lines i:nth-child(3){width:64%;}
+.f{margin-top:20px;} .total{background:#0F1B4D;color:#fff;font-weight:800;font-size:18px;text-align:center;padding:12px;border-radius:6px;}
+.sign{display:flex;flex-direction:column;border-top:2px solid #0F1B4D;padding-top:4px;font-size:15px;color:#4A5584;font-weight:700;margin-top:44px;}
 .sign .scrawl{font-family:Caveat,cursive;font-size:40px;color:#1F3A8A;margin-top:-50px;}
 .check{display:flex;align-items:center;gap:10px;font-size:18px;color:#1E8A4C;}
 .stamp{display:inline-block;border:4px solid #C0392B;color:#C0392B;font-weight:800;font-size:19px;letter-spacing:.08em;padding:8px 14px;transform:rotate(-6deg);border-radius:6px;}
-.cap{position:absolute;left:34px;right:34px;bottom:40px;text-align:center;font-family:'League Spartan';font-weight:800;font-size:30px;line-height:1.12;color:#fff;text-transform:uppercase;}
-.cap::before{content:"";display:block;width:90px;height:8px;background:#D2762B;margin:0 auto 18px;}
-.tag{position:absolute;left:34px;right:34px;bottom:160px;text-align:center;font-size:15px;font-weight:800;letter-spacing:.2em;color:#E8955A;}
+.cap{position:absolute;left:34px;right:34px;bottom:40px;text-align:center;font-family:'Outfit';font-weight:800;font-size:30px;line-height:1.12;color:#fff;text-transform:uppercase;}
+.cap::before{content:"";display:block;width:90px;height:8px;background:#E0A43A;margin:0 auto 18px;}
+.tag{position:absolute;left:34px;right:34px;bottom:160px;text-align:center;font-size:15px;font-weight:800;letter-spacing:.2em;color:#F5C451;}
 </style></head><body><div class="logo"></div><div class="grid"></div><div class="sheet2"></div>
-<div class="ring">${icon(ic, 84)}</div>
+<div class="ring">${icon(ic, 84, '#0F1B4D')}</div>
 <div class="paper"><h3>${title}</h3>${rows.map(([a, b]) => `<div class="row"><b>${a}</b><span>${b}</span></div>`).join('')}<div class="lines"><i></i><i></i><i></i></div>${foot(f)}</div>
 <div class="tag">SAMPLE · PLACEHOLDER DETAILS</div><div class="cap">${cap}</div></body></html>`;
 
 (async () => {
-  // the LSH logo bar of the standard panel, so every panel starts the same way
+  // The Virtual Circle logo bar of the standard panel, so every panel starts the same way
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 546, height: 1080 } });
-  const tmp = path.join(require('os').tmpdir(), 'lsh-topic-panels'); fs.mkdirSync(tmp, { recursive: true });
+  const tmp = path.join(require('os').tmpdir(), 'tvc-topic-panels'); fs.mkdirSync(tmp, { recursive: true });
   await p.setContent(`<body style="margin:0"><canvas id=c width=546 height=170></canvas><img id=i src="data:image/jpeg;base64,${fs.readFileSync(path.join(BRAND, 'panel.jpg')).toString('base64')}"></body>`);
   await p.waitForFunction(() => document.getElementById('i').complete);
   const logo = await p.evaluate(() => { const c = document.getElementById('c'); c.getContext('2d').drawImage(document.getElementById('i'), 0, 0); return c.toDataURL('image/png').split(',')[1]; });
