@@ -24,9 +24,10 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await p.click('.nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Lien Workbench")');
   await p.waitForSelector('.ld-head');
   assert.match(await p.textContent('.ld-case h1'), /John Doe/);
-  await p.click('button:has-text("Watch the demo recording")');
+  await p.click('button:has-text("Watch the Day 5 video")');
   await p.waitForSelector('#lecture-viewer-pane.open');
-  assert.match(await p.getAttribute('#lecture-viewer-body iframe', 'src'), /drive\.google\.com\/file\/d\/1EcVjtKuR-cYQ-K3QomaADzBiJ05Apu6X\/preview/);
+  assert.equal(await p.getAttribute('#lecture-viewer-body video', 'src'), '/videos/day5.mp4');
+  assert.equal(await p.getAttribute('#lecture-viewer-body video track', 'src'), '/videos/day5.vtt');
   await p.click('#lecture-viewer-close');
 
   const W = 'state.progress.desk.cases.johndoe';

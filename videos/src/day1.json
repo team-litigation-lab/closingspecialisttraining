@@ -1,0 +1,66 @@
+{
+  "day": 1,
+  "title": "Liens, Lien Holders & the LV Request",
+  "dayTitle": "Liens & Lien Verification Mastery",
+  "about": "What a lien is, who can hold one, how to find them at intake, and how to verify every balance in writing with a Lien Balance Verification request.",
+  "intro": "Welcome to Day 1 of the Settlement and Liens Specialist Track, from The Virtual Circle. Today is about liens: what they are, who can hold one, and how to verify every balance in writing with a Lien Balance Verification request, the {LV|L.V.} request. Keep a notebook open. What you write down today becomes your own process guide for your {LV|L.V.} demo.",
+  "scenes": [
+    { "img": "decks/liens-key/01.webp",
+      "say": "In a personal injury case, a lien is a legal claim on part of the client's settlement by someone who is owed money. That gives us the rule for the whole track: a lien is paid from the settlement before the client is paid. If a lien is missed, the client can be chased for it after the case closes, and the firm can be held responsible for it." },
+    { "img": "decks/liens-key/03.webp",
+      "say": "You will hear two words together: subrogation and lien. Subrogation is a payer's right to be repaid for the injury bills it covered. A health plan, Medicare, Medicaid or workers' comp can all have that right. The lien is how the right shows up on your file. A reduction is something else again: an agreed decrease in what a lienholder will accept. Subrogation comes back on Day 2, and reductions on Day 4." },
+    { "img": "decks/liens-key/05.webp",
+      "say": "So who can hold a lien? A health insurance company, for the medical bills it covered. Medical providers who treated on a lien basis, with no payment up front. Medicare and Medicaid, for what the government paid. Workers' compensation, for the benefits paid to an injured worker. And the {VA|V.A.}, for accident related care at a {VA|V.A.} facility." },
+    { "img": "decks/liens-key/06.webp",
+      "say": "The list goes on. A child support agency can claim past due support from any legal settlement. Pre-settlement funding companies want back the cash they advanced. Third party funders may have bought a provider's bills. And a prior attorney who worked on the case before it came to us can claim a fee." },
+    { "img": "decks/liens-key/08.webp",
+      "say": "You find these liens with a case audit, starting at intake. Ask the same questions on every file. Does the client have private health insurance? Medicare or Medicaid? Care at a {VA|V.A.} facility? Did any provider treat on a lien? Is there pre-settlement funding, a workers' comp claim, child support owed, or a prior attorney? Every yes is a lien holder you must contact." },
+    { "img": "decks/liens-key/20.webp",
+      "say": "Two of these deserve a closer look. Child support is a statutory lien: the government can collect unpaid support from a settlement, and a notice can arrive late in the case. Workers' compensation lets the employer's carrier recover the medical bills and disability payments it paid. For both, ask the client at intake, and check the records and the carrier." },
+    { "img": "decks/lv-essentials/02.webp",
+      "say": "Now, the second half of the day: Lien Balance Verification. Verifying a balance protects the client and the firm. An unverified lien can quietly cut into what the client takes home, or lead to an overpayment the firm has to recover. So we never rely on an old figure. We ask each lien holder for the current balance, and we get it in writing." },
+    { "img": "decks/lv-essentials/04.webp",
+      "say": "Step one is to gather what the lien holder needs. The client's full name, date of birth, claim number and case number. The lien holder's name and contact details. And the dates of service you are asking about. With that in hand, step two is drafting the request: formal, short, and complete enough that the lien holder can answer without calling you back." },
+    { "img": "decks/lv-essentials/13.webp",
+      "say": "In the case management system, open the Meds tab and find the provider. Go to the Medical {LOR|L.O.R.} and Lien Balance Verification section, and choose the Lien {BV|B.V.} template for a provider and lien holder. The system fills in the client and provider details. Check every field before you generate the letter." },
+    { "img": "decks/lv-essentials/08.webp",
+      "say": "Step three: send the request by e-mail, e-filing, fax or certified mail, whichever the lien holder prefers, and keep a record that it went out. Step four: when the answer comes back, check the balance against your own records. If a balance is given to you by phone, it does not count yet. Send a short confirmation e-mail or letter so the figure is in writing." },
+    { "card": { "kicker": "LV Guide", "h": "Name it, then send it",
+        "rows": [
+          ["File name", "MED – Lien Holder (Provider) – Lien Balance Verification mm.dd.yyyy (your first name)"],
+          ["Example", "MED - RDG (NPIM Dr. Lee) - Lien Balance Verification 08.17.2022 (jane)"],
+          ["Subject line", "Name of the client - Name of the lien holder (medical provider) - Request for Lien Verification"],
+          ["How", "E-mail or e-filing"]
+        ] },
+      "say": "Every {LV|L.V.} file follows one naming convention. Start with {MED|med}, then the lien holder, with the provider in brackets, then Lien Balance Verification, the date, and your first name in brackets. When the provider is a doctor's practice, put the doctor's name after the provider's name. The e-mail subject line is the client's name, then the lien holder's name, then Request for Lien Verification." },
+    { "card": { "kicker": "LV Guide", "h": "Log it in Notes and Tasks",
+        "rows": [
+          ["Notes tab", "Sent filename w/o va's name. Saved in Meds and Docs tab. Thank you. (va's first name)"],
+          ["Link it", "Highlight the file name, right-click and paste the internal link"],
+          ["Tasks tab", "mm/dd/yyyy Sent LV request to lien holder (medical provider). Saved in Meds and Docs tab. Thank you. (va's first name)"]
+        ] },
+      "say": "Then log what you did. In the Notes tab, write the file name you sent, without your own name, and that it is saved in the Meds and Docs tab, then sign with your first name. Highlight the file name and paste the internal link to it. In the Tasks tab, write the date, sent {LV|L.V.} request to the lien holder, where it is saved, and your first name." },
+    { "img": "decks/lv-essentials/16.webp",
+      "say": "Lien holders often answer with a Final Lien Ledger. It lists every charge, payment, credit and adjustment on the account. Check the client's name, the provider, the last day of treatment, the final balance and the date it was signed. The ledger has to be free of discrepancies, because it becomes part of how the case is closed." },
+    { "img": "decks/lv-essentials/29.webp",
+      "say": "Watch for duplicate liens. A provider can sell its bills to a funder, and sometimes the same bill is sold more than once. If two parties claim the same services, ask each for the lien agreement and the proof of assignment, and call the original provider to confirm who really holds the debt. Only one lien holder can be paid for the same set of services." },
+    { "img": "decks/lv-essentials/23.webp",
+      "say": "Finally, keep the balance verification tracker current. Every client, every provider, every request sent, and every balance received, with notes precise enough that anyone on the team could pick up the file. Save every confirmation you receive, whether it came by e-mail, fax or mail." },
+    { "card": { "kicker": "Your LV demo", "h": "What you will be measured on",
+        "rows": [
+          ["Time", "45 minutes or less: going over it is a significant deduction"],
+          ["The request", "The right template, every field checked, the correct file name and subject line"],
+          ["The record", "The Notes and Tasks entries, and the tracker updated"],
+          ["Be ready", "A missed demo due to unpreparedness counts as a missed performance"]
+        ] },
+      "say": "This afternoon you perform your own recorded {LV|L.V.} demo. The target is forty five minutes or less, and going over it is a significant deduction. You will be checked on the right template, the file name and subject line, and the Notes and Tasks entries. Practice first with the {LV|L.V.} drill and the e-mail simulation, and come to your demo fully prepared." }
+  ],
+  "outro": "That's Day 1. A lien is paid from the settlement before the client. Find every lien holder at intake, verify every balance in writing, and keep the tracker current. Tomorrow, on Day 2, we follow one lien holder in depth: the health insurance company.",
+  "takeaways": [
+    "A lien is paid from the settlement before the client is",
+    "Identify every lien holder from the intake",
+    "Verify every balance in writing with an LV request",
+    "Spot duplicate liens and keep the tracker current"
+  ],
+  "next": "Day 2 · Health Subrogation Mastery"
+}

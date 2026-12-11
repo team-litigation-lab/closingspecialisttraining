@@ -61,7 +61,12 @@ for (const d of LN_COURSE.days) {
     if (m.kind === 'questions' && m.questions && m.questions.some((q) => !Array.isArray(q.keys) || q.keys.length < 3 || q.keys.some((g) => !Array.isArray(g) || !g.length))) fail.push(`js/cs-course.js: ${m.id}: every question needs at least 3 key-concept groups for the automated grader`);
     if (m.kind === 'videos' && (!Array.isArray(m.items) || !m.items.length || m.items.some((x) => !x.title || !lnEmbed.video(x.link)))) fail.push(`js/cs-course.js: ${m.id} needs items, each a title and a drive.google.com/file/d/… link`);
     if (m.kind === 'lab' && !['day1', 'day2', 'day3'].includes(m.stage)) fail.push(`js/cs-course.js: ${m.id} (lab) needs stage "day1", "day2" or "day3"`);
-    else if ((m.kind === 'deck' || m.kind === 'video') && !lnEmbed.embed(m.kind, m.link)) fail.push(`js/cs-course.js: ${m.id} is not a ${m.kind === 'video' ? 'drive.google.com/file/d/…' : 'canva.com/design/…'} link: ${m.link}`);
+    else if ((m.kind === 'deck' || m.kind === 'video') && !lnEmbed.embed(m.kind, m.link)) fail.push(`js/cs-course.js: ${m.id} is not a ${m.kind === 'video' ? '/videos/….mp4 or drive.google.com/file/d/…' : 'canva.com/design/…'} link: ${m.link}`);
+    // a video kept on this site: the MP4, its captions and its poster are all there, and the MP4 fits a static asset (25 MiB)
+    if (m.kind === 'video' && lnEmbed.local(m.link)) for (const f of ['.mp4', '.vtt', '.jpg'].map((x) => m.link.slice(1).replace(/\.mp4$/, x))) {
+      if (!fs.existsSync(path.join(ROOT, f))) fail.push(`js/cs-course.js: ${m.id} plays ${m.link}, but ${f} doesn't exist`);
+      else if (f.endsWith('.mp4') && fs.statSync(path.join(ROOT, f)).size >= 20 * 1048576) fail.push(`${f} is 20 MB or more: rebuild it smaller (static assets stop at 25 MiB)`);
+    }
     if (m.kind === 'files' && (!Array.isArray(m.items) || !m.items.length || m.items.some((x) => !x.title || !(lnEmbed.video(x.link) || (/^\/[a-z0-9/_.-]+\.pdf$/i.test(x.link || '') && fs.existsSync(path.join(ROOT, x.link.slice(1)))))))) fail.push(`js/cs-course.js: ${m.id} needs items, each a title and a drive.google.com/file/d/… link or a PDF kept on this site that exists`);
     if (m.kind === 'questions' && (!Array.isArray(m.questions) || !m.questions.length || m.questions.some((q) => !q.q))) fail.push(`js/cs-course.js: ${m.id} needs questions`);
     if (m.kind === 'guide' && (!Array.isArray(m.sections) || !m.sections.length)) fail.push(`js/cs-course.js: ${m.id} needs sections`);

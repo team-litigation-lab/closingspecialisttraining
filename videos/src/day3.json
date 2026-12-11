@@ -1,0 +1,47 @@
+{
+  "day": 3,
+  "title": "ERISA & Government Plan Liens",
+  "dayTitle": "ERISA & Government Plans Mastery",
+  "about": "Self-funded ERISA plans versus fully insured plans, and the Medicare, Medicaid and VA liens, each with its own rules.",
+  "intro": "Welcome to Day 3. Yesterday's health plan followed the usual rules. Today's plans do not. We cover {ERISA|Erissa} plans, then the government programs: Medicare, Medicaid and the {VA|V.A.}. The one habit to build today: check the plan type before you ask for a reduction, because the plan type decides which rules you can lean on.",
+  "scenes": [
+    { "img": "decks/erisa-key/01.webp",
+      "say": "{ERISA|Erissa} is the federal law behind many employer health plans. A self-funded {ERISA|Erissa} plan often has an absolute right to be reimbursed, and federal law can override the state rules that usually reduce a lien. Common defenses like the Made Whole doctrine and the Common Fund doctrine may not apply. So {ERISA|Erissa} liens are harder to reduce, and riskier if they are mishandled." },
+    { "img": "decks/erisa-key/04.webp",
+      "say": "The key question is who pays the claims. In a self-funded plan, the employer pays directly, federal {ERISA|Erissa} law governs, and the lien is the hardest to move. In a fully insured plan, an insurance carrier pays, state law governs the reduction, and you have more room. Note that a big insurer's logo on the card does not mean the plan is fully insured." },
+    { "img": "decks/erisa-key/05.webp",
+      "say": "Here is how to spot a self-funded plan. The employer's name or logo is on the plan documents. The employer is listed as the plan sponsor. There is a Summary Plan Description. The plan says it is not subject to state insurance law. Or payments come from an employer benefit fund. When the letter does not say, request the plan documents." },
+    { "img": "decks/erisa-key/11.webp",
+      "say": "Avoid the common traps. A well known insurer acting as an administrator for the employer can still mean {ERISA|Erissa}. No mention of {ERISA|Erissa} does not mean it is not {ERISA|Erissa}. And a recovery vendor sending the demand does not control the lien. The rights come from the plan documents, so get them." },
+    { "img": "decks/erisa-key/17.webp",
+      "say": "The do's and don'ts. Do identify {ERISA|Erissa} early, gather the plan documents, and escalate to the attorney. Do not promise the client a reduction, do not argue state law against a self-funded plan, and do not negotiate on your own. Reductions are limited but possible: challenge unrelated charges, and use a proportional allocation, always through the attorney." },
+    { "img": "decks/erisa-key/23.webp",
+      "say": "Now Medicare. First, identify Medicare involvement: clients over sixty five, or on disability, end stage renal disease or {ALS|A.L.S.}. Report the claim to Medicare's recovery contractor with the accident and client details, whether or not the client went to the emergency room. Medicare then sends a Conditional Payment Letter listing what it paid." },
+    { "img": "decks/hs-essentials/37.webp",
+      "say": "Why does that letter matter so much? Under the Medicare Secondary Payer statute, Medicare's payments are conditional, and they must be repaid from the settlement. If Medicare is not repaid, it can claim up to three times the lien amount from anyone responsible, including the insurers and the law firm. This lien is never optional." },
+    { "img": "decks/erisa-key/24.webp",
+      "say": "Review the conditional payments and dispute anything unrelated to the accident, with records or a physician letter. After settlement, Medicare issues a Final Demand with the amount owed, and it must be paid within sixty days. Then get proof of satisfaction and save it to the case file. For a small settlement of five thousand dollars or less, Medicare may accept a fixed twenty five percent instead." },
+    { "img": "decks/liens-key/15.webp",
+      "say": "Medicaid is the state's health program for clients with limited income, and it is the payer of last resort. When it pays for accident related care, the state has a statutory right to be repaid, limited to the medical part of the settlement. Ask about Medicaid at intake, check the bills for Medicaid payments, and notify the state's recovery unit early." },
+    { "img": "decks/erisa-key/29.webp",
+      "say": "Medicaid rules vary by state. Some states reduce the lien in proportion to fees and costs, some apply a formula, and some allow hardship reductions. Not every state allows negotiation, so check the state's statute and forms. Pay from the trust account, and the case is not closed until the lien release is confirmed." },
+    { "img": "decks/erisa-key/37.webp",
+      "say": "Finally, the {VA|V.A.}. If the client was treated at a {VA|V.A.} hospital or clinic, the {VA|V.A.} asserts a claim for the accident related care. Notify the {VA|V.A.} of the injury claim promptly, with the accident, attorney and insurance details. Request the itemized charges and check every date of service. Negotiation with the {VA|V.A.} is very limited, and most reductions need the attorney's review." },
+    { "card": { "kicker": "Health Plan Guide", "h": "Whose law governs the reduction",
+        "rows": [
+          ["Fully insured group plan", "State law governs the reduction"],
+          ["ERISA self-funded plan", "Federal law and the plan's own terms: Made Whole and Common Fund may not apply"],
+          ["Medicare, Medicaid, VA & TRICARE", "Each program's own recovery rules and process"],
+          ["Every plan", "Audit the itemization against the bills, and request the corrected or final lien in writing"]
+        ] },
+      "say": "Here is the whole day on one page. A fully insured plan: state law governs. A self-funded {ERISA|Erissa} plan: federal law and the plan's own terms. Medicare, Medicaid, the {VA|V.A.} and {TRICARE|Tri-care}: each program's own rules. For every plan, audit the itemization against the bills, and request the corrected or final lien in writing. This afternoon you will practice each one on The Virtual Circle's training portals." }
+  ],
+  "outro": "That's Day 3. Check the plan type before you ask for a reduction. Self-funded {ERISA|Erissa} follows federal law and the plan's terms, a fully insured plan follows state law, and the government programs each follow their own recovery rules. And never promise a client an {ERISA|Erissa} reduction. Tomorrow, on Day 4, the case settles, and the negotiation starts.",
+  "takeaways": [
+    "Check the plan type before asking for a reduction",
+    "Self-funded ERISA: federal law and the plan's own terms govern",
+    "Medicare: report early, dispute unrelated charges, pay within 60 days of the Final Demand",
+    "Medicaid and the VA: each follows its own recovery rules"
+  ],
+  "next": "Day 4 · Settlement Negotiation & Reductions Mastery"
+}

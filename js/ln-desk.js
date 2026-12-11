@@ -585,7 +585,7 @@ function vTasks(c, w){
       <p class="ld-next">${next < 0 ? "✅ Every step of this round is done." : `Next: <b>${E(list[next].t)}</b>, in ${GO[list[next].go]}.`}</p>
       <ol class="ld-tasks ld-steps">${list.map(step).join("")}</ol></div>
       <div>${gradeCard(g, `Day ${deskDay(stage)} score`)}</div></div>
-    <div class="ld-card"><div class="ld-row"><h2 style="flex:1;margin:0">How the demo does it</h2><button class="btn btn-sm btn-primary" onclick="LNDesk.demo()">▶ Watch the demo recording</button></div><ol class="ld-how">
+    <div class="ld-card"><div class="ld-row"><h2 style="flex:1;margin:0">How the demo does it</h2><button class="btn btn-sm btn-primary" onclick="LNDesk.demo()">▶ Watch the Day 5 video</button></div><ol class="ld-how">
       <li><b>Case File:</b> open the Settlement Release Form(s), the bills, the PIP log, the lien notices and payoff letters, and the cost ledger. Note the dates: a statement or payoff can be out of date.</li>
       <li><b>Email:</b> send the release(s) to your trainer; the fully executed release comes back.</li>
       <li><b>Net Sheet:</b> the gross, the fee from the retainer, the costs, and every provider and lien as on file. Check it.</li>
@@ -763,11 +763,11 @@ window.LNDesk = {
   att(id, j){ const c = CASE(), w = W(), m = w.mail.find((x) => x.id === id), a = m && m.att[j]; const d = a && attDoc(c, w, a); if(!d) return;
     window.overlay(`<div class="mh-day">Attachment</div><div class="mh-title">${E(a.name)}</div>`, `<div class="ld-ov">${viewer(Object.assign({ title: a.name }, d))}</div>`); },
   draft(k){ UI.draft = k; window.render(); },
-  // the reference video: the Day 3 Tutorial Demo Recording (its address can be replaced in Admin → Course links)
+  // the reference video: the Day 5 video, which walks through the demo (its address can be replaced in Admin → Course links)
   demo(){
     const m = (window.ALL_MODULES || []).find((x) => x.id === "d3-demo"); if(!m) return;
     // the Standard's pop-out viewer (js/ln-viewer.js): it stays open beside the desk while the trainee works
-    window.lvOpen({ title: "Tutorial Demo: " + m.title, url: window.linkOf ? window.linkOf(m) : m.link });
+    window.lvOpen({ title: "Day 5 Video: " + m.title, url: window.linkOf ? window.linkOf(m) : m.link });
   },
   field(e, k){
     const w = W(), el = e.target, d = k === "cs" ? (w.drafts.cs = w.drafts.cs || {}) : (w.drafts.rr[k.slice(3)] = w.drafts.rr[k.slice(3)] || {});

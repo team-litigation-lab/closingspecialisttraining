@@ -10,11 +10,11 @@ The screens: **Day cards** on the dashboard → the day's **Objectives** page �
 
 | Day | Theme | Modules | Reused from |
 |---|---|---|---|
-| **1 · Liens & Lien Verification Mastery** | Liens, Lien Holders & the LV Request | Liens deck (34 slides) · recorded session · **LV Tutorial Video** · **LV Guide** (naming, NPIM, Notes/Tasks templates, subject line, the 45-minute demo rule) · **LV Recorded Demo** | Lien Negotiator Day 1; Foundational Training Day 16 |
-| **2 · Health Subrogation** | ERISA & Government Plan Liens | ERISA & government plan liens deck (72 slides) · recorded session · **Health Plan Guide** (fully insured vs. ERISA self-funded vs. Medicare/Medicaid/VA/TRICARE; auditing the lien) | Health subrogation rules |
-| **3 · Lien Negotiation & Reductions** | Reduction Requests & the Initial Net Sheet | Master Toolkit · **Case Activity** (Lien Workbench, first round) · **Initial Net Sheet** · Reduction & Disbursement Training video | Lien Negotiator Days 2–3 |
-| **4 · Settlement Negotiation** | Releases, Settlement Resistance & Process Questions | **Digital Handouts** (Required Documents, Settlement Resistance, Settlement Release, Net Sheet, Closing Statement) · the 12 **Process Questions** with the automated grader · Exercise | Lien Negotiator Day 3 (AM) |
-| **5 · Closing & Disbursement Mastery** | Final Net Sheet, Closing Statement & Disbursement | Tutorial Demo Recording · **Demo Guide** · **Case Activity** (Lien Workbench, second round) · **Final Net Sheet** · shadowing and reference videos | Lien Negotiator Day 3 (Live Demo, PM) |
+| **1 · Liens & Lien Verification Mastery** | Liens, Lien Holders & the LV Request | Liens deck (34 slides) · **LV Guide** (naming, NPIM, Notes/Tasks templates, subject line, the 45-minute demo rule) · the Day 1 video | Lien Negotiator Day 1; Foundational Training Day 16 |
+| **2 · Health Subrogation Mastery** | ERISA & Government Plan Liens | ERISA & government plan liens deck (72 slides) · the Day 3 video · **Health Plan Guide** (fully insured vs. ERISA self-funded vs. Medicare/Medicaid/VA/TRICARE; auditing the lien) | Lien Negotiator Day 2; CM course's health subrogation rules |
+| **3 · ERISA & Government Plans Mastery** | Reduction Requests & the Initial Net Sheet | Master Toolkit · **Case Activity** (Lien Workbench, first round) · **Initial Net Sheet** · the Day 4 video | Lien Negotiator Days 2–3 |
+| **4 · Settlement Negotiation & Reductions Mastery** | Releases, Settlement Resistance & Process Questions | **Digital Handouts** (Required Documents, Settlement Resistance, Settlement Release, Net Sheet, Closing Statement) · the 12 **Process Questions** with the automated grader · Exercise | Lien Negotiator Day 3 (AM) |
+| **5 · Closing & Disbursement Mastery** | Final Net Sheet, Closing Statement & Disbursement | the Day 5 video · **Demo Guide** · **Case Activity** (Lien Workbench, second round) · **Final Net Sheet** · shadowing | Lien Negotiator Day 3 (Live Demo, PM) |
 
 - **The Lien Workbench** is the case activity: 12 settled cases, each with a health subrogation lien and a pre-settlement funding lien. Its two rounds of work count on **Day 3** and **Day 5** here (`deskDays` in `js/cs-course.js`; Lien Negotiator keeps its Days 2 and 3). The letters it drafts are signed *Settlement and Liens Specialist* (`role`).
 - **Trainer notes** show in the side panel to a trainer only: the LV demo rules (Day 1), which five questions to use when time is short (Day 4), and the demo materials (Day 5). The demo answer keys are not in this repository.
@@ -94,7 +94,8 @@ Everything is in `TVC_KV` under the **`cs:`** prefix, so it never mixes with any
 
 - **Change a deck or video:** Admin → **Course links**, paste the new address, **Save course links**. It takes effect at once, no deploy. To change it for good, edit `js/cs-course.js`.
 - **Add a module or a day:** in `js/cs-course.js`. Never reuse or renumber a module `id` or a `day`: progress is saved against them.
-- **Deck links:** the Canva **view** link. **Video links:** the Drive file link, shared with the thevirtualcircle.com Workspace.
+- **Deck links:** the Canva **view** link.
+- **Videos:** one per day, made by The Virtual Circle and kept on this site: `videos/day<N>.mp4`, with its captions (`.vtt`) and poster (`.jpg`), on the Day card's 📹 Video. Each is a narrated slide video built from the script in `videos/src/day<N>.json`: edit the script, then rebuild with `NODE_PATH=$(npm root -g) node videos/build_videos.mjs <N>` (needs ffmpeg and `pico2wave`, from `apt-get install -y libttspico-utils`). Keep each file under 20 MB. A Drive file link still works in Admin → Course links.
 
 ## Checks (GitHub Actions)
 
