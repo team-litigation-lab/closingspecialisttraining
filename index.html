@@ -61,7 +61,7 @@ button{font-family:inherit;cursor:pointer;}
 .brand{display:flex;align-items:center;gap:18px;cursor:pointer;flex:0 1 auto;min-width:0;background:none;border:0;color:inherit;padding:0;}
 .brand-mark{height:40px;width:auto;flex:0 0 auto;object-fit:contain;display:block;}
 .brand-text b{font-family:var(--font-ui);font-size:15px;font-weight:800;letter-spacing:.075em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;}
-/* the page title in the bar: the Academy Index's gold, the same lettering as the Virtual Circle Elev8 / Atlas / CommX / CaseWorX banners */
+/* the page title in the bar: The SuiteCase's gold, the same lettering as the Virtual Circle Elev8 / Atlas / CommX / CaseWorX banners */
 .brand-text b{font-weight:900 !important;letter-spacing:.09em;background:linear-gradient(180deg,#ffffff 0%,#fde7b0 45%,#f7c02e 75%,#f0b20d 100%);-webkit-background-clip:text;background-clip:text;color:#f7c02e !important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(245,196,81,.30)) drop-shadow(0 2px 2px rgba(0,0,0,.45));}
 .topbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;min-width:0;}
 .nav{display:flex;gap:2px;background:rgba(255,255,255,.06);padding:4px;border-radius:10px;flex-wrap:wrap;}
@@ -1071,7 +1071,7 @@ function recordStep(d, from, to){
 
 /* ---------- views ---------- */
 function topbar(){
-  // 🧭 the Virtual Circle Academy top bar (Variant B): Dashboard | Case Profile | Practice | Tools ▾ | Guides ▾ | Open Lessons | Switch View | Admin | Virtual Circle Academy Index
+  // 🧭 the Virtual Circle Academy top bar (Variant B): Dashboard | Case Profile | Practice | Tools ▾ | Guides ▾ | Open Lessons | Switch View | Admin | The SuiteCase
   const nav = [], on = (v) => (Array.isArray(v) ? v : [v]).includes(state.view) ? "active" : "";
   if(state.isAdmin || state.traineeId){
     nav.push(`<button class="${on("dashboard")}" onclick="goto('dashboard')">Dashboard</button>`);
@@ -1090,11 +1090,11 @@ function topbar(){
     nav.push(`<button class="${on(["day", "player"])}" onclick="showLessons()">📚 Open Lessons</button>`);
     if(state.isAdmin) nav.push(`<button class="nav-viewswitch${state.traineeView ? " on" : ""}" onclick="switchView()" title="${state.traineeView ? "Back to the trainer view" : "See the lessons as trainees see them: no trainer notes or trainer-only items"}">👁 Switch View</button>`);
     if(state.isAdmin && !state.traineeView) nav.push(`<button class="${on("admin")}" onclick="goto('admin')">🛡 Admin</button>`);
-    nav.push(`<a class="nav-out" href="${PORTAL_HOME}">🎓 Virtual Circle Academy Index</a>`);
+    nav.push(`<a class="nav-out" href="${PORTAL_HOME}">🧳 The SuiteCase</a>`);
   }
   const who = state.isAdmin ? (state.traineeView ? "Trainer · trainee view" : "Trainer") : (state.trainee && state.trainee.name) || "";
   return `<header class="topbar"><div class="topbar-inner">
-    <button class="brand" onclick="goto('dashboard')" aria-label="Dashboard"><img class="brand-mark" src="/img/brand/tvc-logo.png" alt="The Virtual Circle"><span class="brand-text"><b>${esc(COURSE.track || "Settlement and Liens Specialist Track")}</b></span></button>
+    <button class="brand" onclick="goto('dashboard')" aria-label="Dashboard"><img class="brand-mark" src="/img/brand/tvc-mark.png" alt="The Virtual Circle"><span class="brand-text"><b>${esc(COURSE.track || "Settlement and Liens Specialist Track")}</b></span></button>
     <div class="topbar-right">${nav.length ? `<nav class="nav">${nav.join("")}</nav>` : ""}${who ? `<span class="who" title="${esc(who)}">${esc(who)}</span><button class="nav-signout" onclick="logout()" title="Sign out" aria-label="Sign out">⎋</button>` : ""}</div>
   </div></header>`;
 }
@@ -1882,6 +1882,7 @@ function render(){
 <script src="/js/tvc-hero-logo.js?v=2"></script>
 <script src="/js/tvc-design.js"></script>
 <link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.10e">
+<link rel="stylesheet" href="/css/tvc-look.css?v=2026.12.11">
     <!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an Virtual Circle admin presses it in the Portal -->
     <script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>
 </body>

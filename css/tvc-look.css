@@ -1,0 +1,88 @@
+/* ============================================================
+   ⭕ The Virtual Circle look (loaded last). Visual only: every button keeps its action.
+   A light top bar with the round globe mark, deep-blue banners with a gold ring, soft lilac cards with
+   rounded corners, and gold pill buttons in place of the flat dark bars.
+   ============================================================ */
+:root{--ac-navy:#0F1B4D;--ac-navy2:#182A7A;--ac-amber:#F5B915;--ac-amber2:#F0B20D;--ac-line:#E2DCF7;
+  --ac-gold-g:linear-gradient(180deg,#FFD24D 0%,#F5B915 100%);--ac-head:'Outfit','Plus Jakarta Sans',system-ui,sans-serif;
+  --tvc-blue:#2545D3;--tvc-lilac:#F6F3FF;--tvc-lilac2:#ECE6FF;--tvc-purple:#5B3FC4;--tvc-cream:#FFFCF0;
+  --tvc-banner:radial-gradient(circle at 96% -30%, rgba(245,185,21,.0) 0 58px, rgba(245,185,21,.5) 59px 62px, transparent 63px),
+               radial-gradient(circle at 88% 140%, rgba(184,165,255,.35) 0 70px, transparent 71px),
+               linear-gradient(120deg,#2545D3 0%,#182A7A 48%,#0F1B4D 100%);}
+html body{background:linear-gradient(180deg,#FFFCF0 0%,#F6F3FF 100%) fixed !important;}
+
+/* the top bar: light, with the round mark */
+html body .topbar{background:#FFFCF0 !important;background-image:none !important;border-bottom:1.5px solid var(--ac-line) !important;box-shadow:0 6px 18px -14px rgba(15,27,77,.45) !important;color:var(--ac-navy) !important;}
+html body .topbar .brand-mark{height:42px !important;width:42px !important;border-radius:50%;box-shadow:0 0 0 2px #F5B915;}
+html body .topbar .brand-text b{color:var(--ac-navy) !important;}
+html body header.topbar .nav > button,html body header.topbar .nav > a,html body header.topbar .nav-dd-b{border:1.5px solid transparent !important;color:var(--ac-navy) !important;background:transparent !important;}
+html body header.topbar .nav > button:not(.active):hover,html body header.topbar .nav > a:hover,html body header.topbar .nav-dd-b:hover{background:var(--tvc-lilac2) !important;border-color:var(--tvc-lilac2) !important;color:var(--ac-navy) !important;}
+html body header.topbar .nav > button.active,html body header.topbar .nav .tvc-grp.active > button,html body header.topbar .nav-dd-b.active{background:var(--ac-navy) !important;border-color:var(--ac-navy) !important;color:#FFD24D !important;}
+html body header.topbar .nav a.nav-out{border-color:var(--ac-amber) !important;background:#FFF6CF !important;color:var(--ac-navy) !important;}
+html body header.topbar .nav a.nav-out:hover{background:#FFE08A !important;}
+html body header.topbar .nav .nav-viewswitch{border-color:var(--tvc-purple) !important;color:var(--tvc-purple) !important;}
+html body .topbar .who{color:#434D74 !important;}
+html body header.topbar .nav-signout{border-color:var(--ac-line) !important;color:var(--ac-navy) !important;background:#fff !important;}
+
+/* banners: deep blue with a gold ring */
+html body .acad-dash .dash-top,html body .dash-top:has(> .dash-hero),html body .lab-hub > h1{background:var(--tvc-banner) !important;background-color:#182A7A !important;border-radius:22px !important;border-bottom:0 !important;box-shadow:0 14px 30px -20px rgba(37,69,211,.8);}
+html body .acad-dash .dash-top{flex:0 0 auto !important;padding:10px 22px !important;}
+html body .acad-dash .dash-top > .dash-hero{background:transparent !important;box-shadow:none !important;padding:0 0 0 92px !important;}
+html body .acad-dash .dash-hero.has-tvc-logo > .tvc-hero-logo{left:0 !important;height:60px !important;border-radius:50%;}
+html body .acad-dash .dash-sub{color:#ECE6FF !important;}
+
+/* the tools card and the KPI tiles: white and lilac */
+html body .util-card,html body .kpi-strip{background:#fff !important;border:1.5px solid var(--ac-line) !important;border-top:1.5px solid var(--ac-line) !important;border-radius:20px !important;box-shadow:0 10px 24px -20px rgba(15,27,77,.6);}
+html body .util-pill{border-color:var(--ac-line) !important;background:var(--tvc-lilac) !important;color:var(--ac-navy) !important;}
+html body .kpi{background:var(--tvc-lilac) !important;border:0 !important;border-radius:16px !important;color:var(--ac-navy) !important;}
+html body .kpi b{color:var(--ac-navy) !important;} html body .kpi span{color:var(--tvc-purple) !important;} html body .kpi small{color:#434D74 !important;}
+html body .kpi-gold{background:#FFF6CF !important;} html body button.kpi:hover{background:var(--tvc-lilac2) !important;}
+html body .kpi-bar{background:#E2DCF7 !important;} html body .kpi-bar i{background:var(--tvc-blue) !important;}
+
+/* the Day cards and the Practice Lab cards: rounded, lilac-edged, gold pill buttons */
+html body .acad-card,html body .lab-hub .lab-card{border:1.5px solid var(--ac-line) !important;border-top:1.5px solid var(--ac-line) !important;border-radius:22px !important;box-shadow:0 12px 26px -22px rgba(15,27,77,.7) !important;}
+html body .acad-card:hover,html body .lab-hub .lab-card:hover{border-color:#B8A5FF !important;}
+html body .ac-head,html body .lab-hub .lab-card-h{background:var(--tvc-lilac) !important;border:0 !important;border-radius:16px !important;}
+html body .ac-act{background:transparent !important;gap:8px;padding:0 10px 8px;}
+html body .ac-act > button,html body .ac-act > a{border-radius:999px !important;border:0 !important;}
+html body .ac-act > * + *{border-left:0 !important;}
+html body .ac-act .module-start-btn{background:var(--ac-gold-g) !important;color:var(--ac-navy) !important;}
+html body .ac-act .module-topics-btn{background:var(--ac-navy) !important;color:#fff !important;}
+html body .ac-act .module-topics-btn span{color:#FFD24D !important;}
+html body .ac-act > button:hover,html body .ac-act > a:hover{filter:brightness(1.06);}
+html body .mc-done .ac-act{background:transparent !important;} html body .mc-done .ac-act .module-start-btn{background:#0E5A3A !important;color:#fff !important;}
+html body .ac-foot{background:var(--tvc-lilac) !important;border-top:0 !important;}
+html body .ac-foot .dc-foot{color:var(--ac-navy) !important;}
+html body .ac-foot button.dc-foot:hover{background:var(--tvc-lilac2) !important;}
+html body .ac-atlas-act{background:transparent !important;}
+html body .lab-hub .lab-open{margin:8px 0 10px !important;border-radius:999px !important;background:var(--ac-gold-g) !important;color:var(--ac-navy) !important;}
+html body .lab-hub .lab-status{background:var(--tvc-lilac) !important;}
+html body .lab-hub .lab-tool{background:var(--tvc-banner) !important;background-color:#182A7A !important;border-radius:20px !important;}
+html body .lab-hub .lab-tool .lt-ic{background:rgba(255,255,255,.14) !important;border-radius:50% !important;}
+
+/* the footer: light */
+html body .footer-note.tvc-foot{background:var(--tvc-lilac) !important;border-top:1.5px solid var(--ac-line) !important;color:#434D74 !important;}
+html body .footer-note.tvc-foot b{color:var(--ac-navy) !important;}
+html body .footer-note.tvc-foot .mono{color:#434D74 !important;}
+
+/* the dashboard: a compact banner; the cards fill the screen, and the page scrolls instead of clipping on short screens */
+html body .acad-dash .dash-top{padding:8px 22px !important;}
+html body .acad-dash .dash-hero h1{font-size:clamp(20px,3vh,28px) !important;}
+html body .acad-dash .dash-hero.has-tvc-logo > .tvc-hero-logo{height:52px !important;}
+html body .acad-grid{grid-template-rows:repeat(2,minmax(max-content,1fr)) !important;}
+html body .ac-act{padding:0 10px 6px !important;} html body .ac-act > button,html body .ac-act > a{padding:8px 6px !important;}
+html body:has(.acad-dash){height:auto !important;min-height:100vh;overflow:auto !important;}
+
+/* the lesson screens: the deep-blue banner, soft glass panels, rounded corners */
+html body main.main-player .stage{background:var(--tvc-banner) !important;background-color:#182A7A !important;border:1.5px solid var(--ac-line) !important;border-radius:26px !important;box-shadow:0 18px 40px -26px rgba(15,27,77,.85) !important;}
+html body .stage .mod-banner{background:#1B2F8C !important;border-radius:18px !important;}
+html body .mb-sub{background:#22379A !important;}
+html body .mb-prog i{background:linear-gradient(90deg,#FFD24D,#F5B915) !important;}
+html body .stage-agenda .ag-seq{background:#1B2F8C !important;border:1px solid rgba(236,230,255,.25) !important;border-radius:20px !important;}
+html body .stage-agenda .ag-focus{border-radius:20px !important;border-color:var(--ac-line) !important;}
+html body .stage-agenda .ag-row{border-radius:14px !important;}
+html body main.main-player .player-bar{border:1.5px solid var(--ac-line) !important;border-radius:999px !important;background:#fff !important;}
+html body .stage::before,html body .stage-shell::before,html body .player-bar::before,html body .player-side::before,html body .overlay-card::before{background:linear-gradient(135deg,#B8A5FF 0%,#2545D3 55%,#B8A5FF 100%) !important;}
+html body .player-bar::after{background:linear-gradient(90deg,#2545D3 0%,#B8A5FF 100%) !important;}
+html body .cp-hero{background:var(--tvc-banner) !important;background-color:#182A7A !important;border-radius:22px !important;}
+html body .ac-foot .dc-foot span{color:#434D74 !important;}
