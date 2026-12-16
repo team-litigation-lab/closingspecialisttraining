@@ -8,7 +8,7 @@
   const E = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const st = () => window.state || {};
   const course = () => (typeof COURSE !== "undefined" ? COURSE : window.COURSE) || {};
-  const APP = { file: ["📁", "Case File"], mail: ["✉️", "Email"], drafts: ["✍️", "Drafting Tool"], sheet: ["📊", "Net Sheet"] };
+  const APP = { file: ["📁", "Case File"], mail: ["✉️", "Email"], drafts: ["✉️", "Email › ✍️ Drafts"], sheet: ["📊", "Net Sheet"] };
   // a share of the items done; with nothing to do on this case, the step doesn't apply (null) and drops out of the score
   const share = (list, f) => list.length ? list.reduce((a, x) => a + (f(x) ? 1 : 0), 0) / list.length : null;
   const verified = (x, p) => !!((x.w.got.verified || {})[p.id] || x.w.got.corrected[p.id]);
@@ -207,7 +207,7 @@
         <button type="button" class="jb-tips-b" onclick="CSJobs.tips('${m.id}')">💡 Tips</button></header>
       <section class="jb-order"><div class="jb-mail jb-case"><span class="jb-fold" aria-hidden="true">📂</span><div><div class="jb-yc">Your Case</div><p class="jb-ask">${E(r.j.ask(c))}</p></div></div></section>
       <div class="jb-body"><div class="jb-mid"><section class="jb-todo"><h3>What to do</h3><ol>${(r.j.todo || r.steps.filter((t) => !t.na).map((t) => t.t)).map((t) => `<li><span>${E(typeof t === "function" ? t(c) : t)}</span></li>`).join("")}</ol>
-        <p class="jb-where"><b>🧰 Where:</b> ${(r.j.cwSearch ? ["🗂 CaseWorX"] : []).concat([...new Set(r.j.steps.map((t) => t.go))].map((k) => `${APP[k][0]} ${APP[k][1]}`)).join(" · ")}</p>
+        <p class="jb-where"><b>🧰 Where:</b> ${(r.j.cwSearch ? ["🗂 CaseWorX"] : []).concat([...new Set(r.j.steps.map((t) => t.go === "drafts" ? "mail" : t.go))].map((k) => `${APP[k][0]} ${APP[k][1]}`)).join(" · ")}</p>
         ${CMS[r.key] && cwUrl(c) ? `<div class="jb-cms"><h4>🗂 Then, in CaseWorX <small>file ${E(c.caseworx)}</small></h4><ol>${CMS[r.key].map((t) => `<li><span>${E(t)}</span></li>`).join("")}</ol></div>` : ""}
         ${r.j.output ? `<p class="jb-out"><b>🎯 Hand in:</b> ${E(r.j.output)}</p>` : ""}</section>
       ${rv ? `<section class="jb-steps"><h3>${who}'s review <small>of your last submission</small></h3><ol>
@@ -223,12 +223,14 @@
   // 🧰 the work order's tools, for the Practice Lab's left panel: each pops up in its own window beside the worksheet
   function rail(m){
     const r = result(m); if(!r) return ""; const c = r.x.c;
-    const tools = ["file", "mail", "drafts", "sheet"].filter((k) => r.j.steps.some((t) => t.go === k));
+    // ✍️ Drafts are inside ✉️ Email: one Email button (it opens on Drafts when the job writes letters but sends no e-mail itself)
+    const uses = (k) => r.j.steps.some((t) => t.go === k);
+    const tools = ["file", uses("mail") ? "mail" : uses("drafts") ? "drafts" : "", "sheet"].filter((k) => k && (k === "drafts" || uses(k)));
     // a cwSearch job starts in CaseWorX, so its button comes first
     const cw = cwFor(r.j, c), cwB = cw ? `<button type="button" class="jb-tool" onclick="CSJobs.openCw('${cw}')">🗂 CaseWorX${r.j.cwSearch ? " <small>search the client</small>" : ""}</button>` : "";
     return `<div class="jb-rail" aria-label="Your tools"><h3>🧰 Your tools</h3><p class="jb-rail-n">Each opens in its own window beside the worksheet.</p>
       ${r.j.cwSearch ? "" : `<button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','profile')">📁 Case Profile</button>`}
-      ${r.j.cwSearch ? cwB : ""}${tools.map((k) => `<button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','${k}')">${APP[k][0]} ${APP[k][1]}</button>`).join("")}
+      ${r.j.cwSearch ? cwB : ""}${tools.map((k) => `<button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','${k}')">${k === "drafts" ? "✉️ Email" : `${APP[k][0]} ${APP[k][1]}`}</button>`).join("")}
       ${r.j.cwSearch ? "" : cwB}</div>`;
   }
   // 💡 Tips: what the attorney checks, and how much each part is worth
