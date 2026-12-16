@@ -298,7 +298,7 @@ window.LN_COURSE = {
         { h: "Digital Handouts: Required Documents, Settlement Resistance, Settlement Release, Net Sheet, Closing Statement" },
         { h: "Answering Process Questions (individual activity)" },
         { h: "Reductions: Subrogation vs. Reduction, the Eight Steps and Medical Bill Reductions" },
-        { h: "Know Your Tools: the Lien Desk, Case File, PIP Log, Net Sheet, Email and Drafts" },
+        { h: "Know Your Tools: the Lien Desk, Case File, PIP Log, Net Sheet, and Email with its Drafts" },
         { h: "Your Case: the Release, the Initial Net Sheet and the Reduction Request" },
         { h: "The Initial Net Sheet" },
         { h: "Reduction & Disbursement Training" }
@@ -328,12 +328,12 @@ window.LN_COURSE = {
         { id: "d3-tools", kind: "tools", group: "PM · Lien Negotiation & Reductions", title: "Know Your Tools", label: "Know Your Tools",
           note: "Everything you use to work a settled case, before you start yours.",
           items: [
-            { icon: "🗂", name: "Lien Desk", what: "Your assigned case, start to finish: Tasks, Case File, Email, Net Sheet and Drafts in one place.", how: "Top bar → 🗂 Lien Desk, or the Case Activity step.", go: "desk" },
+            { icon: "🗂", name: "Lien Desk", what: "Your assigned case, start to finish: Tasks, Case File, Email (with its Drafts) and the Net Sheet in one place.", how: "Top bar → 🗂 Lien Desk, or the Case Activity step.", go: "desk" },
             { icon: "📁", name: "Case File", what: "The release(s), the settlement letter, itemized bills and ledgers, the PIP log, lien notices and payoff letters, the cost ledger and the retainer.", how: "Check every date: a bill or payoff can be out of date." },
             { icon: "📊", name: "PIP Log", what: "What the PIP carrier paid each provider, and when. The provider's own ledger can lag behind it.", how: "Square every bill with it: charges – PIP – other payments – adjustments = balance owed." },
             { icon: "🧮", name: "Net Sheet", what: "NET SETTLEMENT CALCULATIONS: settlement, fees, expenses, medical bills, non-medical liens, total net settlement.", how: "✓ Check initial sheet (Day 4) and ✓ Check final sheet (Day 5) tell you what ties out." },
             { icon: "✉️", name: "Email", what: "Your inbox for the case: the trainer, each provider's billing office, the lienholders and the client.", how: "Subject: Type of Request | LAST NAME, FIRST NAME. Include the client's full name and DOL." },
-            { icon: "✍️", name: "Drafts", what: "The BILL REDUCTION REQUEST letter and the SETTLEMENT CLOSING STATEMENT, with a live preview.", how: "MED - Provider's name - Reduction Request (your first name) · Client's Name – Closing Statement (your name)." },
+            { icon: "✍️", name: "Email › Drafts", what: "Inside Email: write the BILL REDUCTION REQUEST letter and the SETTLEMENT CLOSING STATEMENT, with a live preview, then attach them to your e-mail.", how: "✉️ Email → ✍️ Drafts. Name them: MED - Provider's name - Reduction Request (your first name) · Client's Name – Closing Statement (your name)." },
             { icon: "🔎", name: "NPI Lookup", what: "Find a provider that isn't easily identifiable.", how: "npino.com, or npidb.org.", link: "https://npino.com/" },
             { icon: "🏅", name: "Automated Grader", what: "Scores each round of case work out of 100, with what earned and missed points.", how: "Lien Desk → 📋 Tasks shows your score; it updates as you work." }
           ] },
