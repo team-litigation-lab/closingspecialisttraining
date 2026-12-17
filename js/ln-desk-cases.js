@@ -53,7 +53,9 @@ window.LN_FIRM = {
   phone: "(972) 555-0140",
   email: "lienteam@lshlawfirm.example",
   attorney: "Elijah Thorne, Esq.",
-  trainer: { name: "Training Desk (your trainer)", email: "training@lshlawfirm.example" }
+  trainer: { name: "Training Desk (your trainer)", email: "training@lshlawfirm.example" },
+  // the firm's Accounting Department: it cuts the checks from the trust account and reconciles the ledger before a file closes
+  accounting: { name: "Accounting Department (trust account)", email: "accounting@lshlawfirm.example" }
 };
 
 window.LN_CASES = [

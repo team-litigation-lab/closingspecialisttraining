@@ -67,7 +67,10 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
       w.got.clientSent = true;
       out.disbSent = at('disbursement', 2); { const d = steps('disbursement'); out.align.client = [d ? (d[2] + d[3]) / 2 : null, item(LNDesk.grade('day3').items, /Sent to the client/)]; }   // the desk: 5 sent, 10 signed; the job: sent 20 + signed 20
       w.got.signed = true;
-      out.disbSigned = steps('disbursement') && steps('disbursement').slice(2);
+      out.disbSigned = steps('disbursement') && steps('disbursement').slice(2, 4);
+      // 🧾 Accounting, before the file closes: nothing yet, half once the request is sent, all once Accounting confirms
+      out.acct = [at('disbursement', 4)]; w.got.acctSent = true; out.acct.push(at('disbursement', 4)); w.got.acctDone = true; out.acct.push(at('disbursement', 4));
+      out.align.acct = [at('disbursement', 4), item(LNDesk.grade('day3').items, /Accounting/)];
       // ⚙️ the autograder keeps it on the practice record, with its steps
       CSJobs.sync();
       const rec = by('settlement') && state.progress.practice[by('settlement').id];
@@ -90,6 +93,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     for (const [k, v0] of Object.entries(r.align)) { const v = v0.filter((n) => n != null); if (v.length < 2) continue; assert.ok(Math.max(...v) - Math.min(...v) < 0.01, `${id}: ${k} agrees with the Lien Desk's grader (${v.join(' / ')})`); }   // (the desk rounds points to 0.1)
     if (r.settle != null) assert.equal(r.settle, 100, `${id}: the release round-trip, done`);
     if (r.disbSigned) { assert.deepEqual(r.disbSigned, [1, 1], `${id}: sent and signed`); assert.equal(r.disbSent, 1); }
+    if (r.acct) assert.deepEqual(r.acct, [0, 0.5, 1], `${id}: the disbursement worked with Accounting before the file closes`);
     if (r.rec) assert.deepEqual(r.rec, { best: 100, job: true, steps: 3, title: 'The Settlement Release Round-Trip' }, `${id}: on the practice record, with its steps`);
     assert.ok(r.anyRec.job && r.anyRec.steps && r.anyRec.best >= r.anyRec.score, `${id}: the autograder keeps each job on the practice record, with its steps`);
   }
