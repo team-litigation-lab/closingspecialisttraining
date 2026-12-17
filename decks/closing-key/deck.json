@@ -13,7 +13,7 @@
   ],
   [
    10,
-   21,
+   22,
    "Disbursement & the Trust Account"
   ]
  ],
@@ -80,6 +80,10 @@
   },
   {
    "src": "closing",
+   "n": 14
+  },
+  {
+   "src": "closing",
    "n": 15
   },
   {
@@ -117,6 +121,7 @@
   "The Trust Account",
   "Good Funds: Wait for the Check to Clear",
   "Disputed Funds Stay in Trust",
+  "The Disbursement Order",
   "The Disbursement Order",
   "The Disbursement Order",
   "Close Every Lien in Writing",
