@@ -158,6 +158,8 @@ html body .stage-agenda .ag-many .ag-tag{font-size:11px;padding:3px 9px;}
 main.main-lab{max-width:none !important;padding:10px 18px 14px !important;}
 .lab-top{display:flex;align-items:center;gap:12px;margin:0 0 10px !important;}
 .lab-top .back-link{border:1.5px solid var(--ac-navy) !important;border-radius:999px !important;padding:6px 14px !important;background:#fff !important;color:var(--ac-navy) !important;font:800 14px var(--ac-head) !important;white-space:nowrap;cursor:pointer;}
+.lab-backbar .back-link{border:1.5px solid var(--ac-navy) !important;border-radius:999px !important;padding:6px 16px !important;background:#fff !important;color:var(--ac-navy) !important;font:800 14px var(--ac-head) !important;white-space:nowrap;cursor:pointer;}
+.lab-backbar .back-link:hover{background:var(--ac-navy) !important;color:#fff !important;}
 .lab-top .back-link:hover{background:var(--ac-navy) !important;color:#fff !important;}
 .lab-crumb{flex:1;min-width:0;display:flex;align-items:center;gap:0;font:800 12px var(--ac-head);letter-spacing:.1em;text-transform:uppercase;color:#64748B;white-space:nowrap;overflow:hidden;}
 .lab-crumb > *{overflow:hidden;text-overflow:ellipsis;}
