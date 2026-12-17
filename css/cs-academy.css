@@ -412,3 +412,12 @@ html body .topbar .nav .nav-dd-m button:hover,html body .topbar .nav .nav-dd-m a
 /* the lab breadcrumb: Practice Lab and Day N are links (presentation only; they call the existing goto routes) */
 .lab-crumb .lab-crumb-a{flex:none;border:0;background:none;padding:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ac-navy);border-bottom:2px solid var(--ac-amber);line-height:1.3;}
 .lab-crumb .lab-crumb-a:hover,.lab-crumb .lab-crumb-a:focus-visible{color:#B45309;outline:none;}
+/* 🔠 the Training Agenda's Activity & Task Sequence: every row's title one size, big and bold, set by js/lsh-fit-text.js
+   (--ag-t: the largest size, up to 32px, at which no title is cut off or runs out of its row). Presentation only. */
+@media (min-width:901px){
+  html body .stage-agenda .ag-list[style*="--ag-t"] .ag-t,
+  html body .stage-agenda .ag-list[style*="--ag-t"] .ag-t.ag-t-long,
+  html body .stage-agenda .ag-many[style*="--ag-t"] .ag-t{font-size:var(--ag-t) !important;font-weight:800;line-height:1.12;-webkit-line-clamp:3;overflow-wrap:normal;}
+}
+/* rows share the height by content, so one long title takes an extra line instead of shrinking every row */
+@media (min-width:901px){ html body .stage-agenda .ag-list[style*="--ag-t"] .ag-row{flex:1 1 auto;min-height:0;} html body .stage-agenda .ag-list[style*="--ag-t"] .ag-n{min-width:1.6em;} }
