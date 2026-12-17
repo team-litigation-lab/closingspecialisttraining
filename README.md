@@ -78,6 +78,15 @@ Every day has a scored practice session, played on the stage as one of the day's
 - The best score, the last score and the number of runs are saved to the trainee's account (`progress:<id>` → `practice`). Admin → Trainees shows the best per day (🎯 D1 90 · D3 100), and **✍️ Answers** lists them.
 - Step kinds: `choice` (with a line someone says to you, for the calls), `fields` (typed answers checked by a rule), `number` (a figure to work out) and `order` (steps to put in order). The checks refuse a sim with a question without exactly one right answer or feedback on every option, and `.github/scripts/practice.cjs` plays every sim end to end.
 
+## 🧾 Accounting before the file closes
+
+When the closing job is done (the client has signed the Closing Statement), the file doesn't close yet: the disbursement goes through the firm's **Accounting Department** first. In the Lien Desk's ✉️ Email, Accounting (`accounting@lshlawfirm.example`, `LN_FIRM.accounting` in `js/ln-desk-cases.js`) takes a **Disbursement Request | LAST NAME, FIRST NAME** with the client's signed Closing Statement and the fully executed release(s) attached. It refuses a wrong subject line or a missing attachment (that costs email-convention points, as any bounced email does); otherwise it confirms the checks went out as the statement shows them and the client's trust ledger is at $0.00, with a **Disbursement Ledger** for the file. Only then is the file ready to close.
+
+- The Day 5 Case Activity has it as its last task, and its grade a line of its own (5 points: half when sent, all once Accounting confirms; the final Net Sheet line went from 30 to 25).
+- The Practice Lab's **Closing and Disbursement** job has it as its last step (20%), with a CaseWorX step: file the Disbursement Ledger and add a Case Note before closing the file.
+- The Day 5 simulation's closing order includes the hand-off to Accounting and its confirmation.
+- `.github/scripts/desk.cjs` plays it end to end; `.github/scripts/jobs.cjs` checks the job step against the desk's grade line.
+
 ## 🔐 Sign in on the Main Portal only
 
 As in every LSH program: trainees sign in once, on the LSH Training Portal, and open this program from LSH Academy Index. The Portal sends them here with a signed, short-lived ticket (`?ticket=…`); `js/portal-gate.js` posts it to `/api/auth/portal`, and the Worker signs the trainee in and approves them. Someone who opens this site's link directly gets the *Admin* sign-in (`MASTER_ADMIN_PASSWORD`); a name + batch typed here is refused.

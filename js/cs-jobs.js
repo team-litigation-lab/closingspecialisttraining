@@ -37,7 +37,7 @@
     "hs5-sim": ["In 🗂 CaseWorX, set each lien or bill you asked to reduce to Reduction requested on the Liens tab.", "Save each Reduction Request in the Doc Hub, and add a Case Note with the date each one was sent."],
     settlement: ["In 🗂 CaseWorX, file each fully executed Settlement Release in the Doc Hub.", "Add a Case Note that the releases are executed, and update the Settlement tab with each settlement amount."],
     negotiation: ["In 🗂 CaseWorX, set each lien or bill to Negotiated (or Waived) on the Liens tab, with the final agreed amount.", "Add a Case Note with each provider's answer and the agreed figure."],
-    disbursement: ["In 🗂 CaseWorX, check the Settlement tab against your final Net Sheet: the gross, the fee, the costs, each payoff and the client's net.", "File the Closing Statement in the Doc Hub, and add a Case Note that it was sent to the client for signature."]
+    disbursement: ["In 🗂 CaseWorX, check the Settlement tab against your final Net Sheet: the gross, the fee, the costs, each payoff and the client's net.", "File the Closing Statement in the Doc Hub, and add a Case Note that it was sent to the client for signature.", "Once Accounting confirms the disbursement, file its Disbursement Ledger in the Doc Hub and add a Case Note that the checks are out and the trust ledger is at $0.00. Then close the file."]
   };
   // Each step: what to do, where (the desk tab), its weight, and got(x) → 0..1 from the trainee's own work.
   const JOBS = {
@@ -96,13 +96,14 @@
       ] },
     "disbursement": { title: "Closing and Disbursement", when: "Day 5",
       ask: (c) => `Close ${name(c)}'s file so we can disburse.`,
-      todo: ["In the 📊 Net Sheet, finalize every figure (the corrected bills, the payoffs, the agreed reductions) and press ✓ Check final sheet.", "Open the ✍️ Drafting Tool and build the Closing Statement from the final Net Sheet: it must match to the cent. File name: Client's Name - Closing Statement (your name).", "In ✉️ Email, send it to the client. Subject: LAST NAME, FIRST NAME - Closing Statement and Settlement Release Form/s. Attach the Closing Statement and the release form(s).", "Wait for the client's signed Closing Statement to come back, and keep it on file."],
-      output: "A final Net Sheet, a Closing Statement that matches it, sent to the client and signed back.",
+      todo: ["In the 📊 Net Sheet, finalize every figure (the corrected bills, the payoffs, the agreed reductions) and press ✓ Check final sheet.", "Open the ✍️ Drafting Tool and build the Closing Statement from the final Net Sheet: it must match to the cent. File name: Client's Name - Closing Statement (your name).", "In ✉️ Email, send it to the client. Subject: LAST NAME, FIRST NAME - Closing Statement and Settlement Release Form/s. Attach the Closing Statement and the release form(s).", "Wait for the client's signed Closing Statement to come back, and keep it on file.", "Before you close the file, work the disbursement with the Accounting Department: in ✉️ Email, send it a Disbursement Request. Subject: Disbursement Request | LAST NAME, FIRST NAME. Attach the client's signed Closing Statement and the fully executed release(s).", "Wait for Accounting's confirmation that the checks are out and the client's trust ledger is at $0.00, with its Disbursement Ledger. Only then is the file ready to close."],
+      output: "A final Net Sheet, a Closing Statement that matches it, sent to the client and signed back, and the disbursement confirmed by Accounting (trust ledger at $0.00) before the file closes.",
       steps: [
-        { go: "sheet", w: 30, t: "Finalize the Net Sheet", got: (x) => ck(x, "final") },
-        { go: "drafts", w: 30, t: "Draft the Closing Statement: it matches the Net Sheet", got: (x) => x.w.drafts.cs && x.w.drafts.cs.file ? Math.max(0, 1 - x.csIssues().length / 5) : 0 },
-        { go: "mail", w: 20, t: "Send the Closing Statement and release form(s) to the client", got: (x) => x.w.got.clientSent || x.w.got.signed ? 1 : 0 },
-        { go: "mail", w: 20, t: "Receive the client's signed Closing Statement", got: (x) => x.w.got.signed ? 1 : 0 }
+        { go: "sheet", w: 25, t: "Finalize the Net Sheet", got: (x) => ck(x, "final") },
+        { go: "drafts", w: 25, t: "Draft the Closing Statement: it matches the Net Sheet", got: (x) => x.w.drafts.cs && x.w.drafts.cs.file ? Math.max(0, 1 - x.csIssues().length / 5) : 0 },
+        { go: "mail", w: 15, t: "Send the Closing Statement and release form(s) to the client", got: (x) => x.w.got.clientSent || x.w.got.signed ? 1 : 0 },
+        { go: "mail", w: 15, t: "Receive the client's signed Closing Statement", got: (x) => x.w.got.signed ? 1 : 0 },
+        { go: "mail", w: 20, t: "Before closing the file: the disbursement worked with Accounting (signed Closing Statement and executed release sent; checks out, trust ledger at $0.00)", got: (x) => x.w.got.acctDone ? 1 : x.w.got.acctSent ? 0.5 : 0 }
       ] }
   };
 

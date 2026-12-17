@@ -479,9 +479,10 @@ window.CS_PRACTICE = {
             "Draft the Closing Statement to match the Net Sheet exactly",
             "The client signs the Closing Statement and the Settlement Release Form(s)",
             "The settlement funds clear in the trust account",
-            "Pay the liens and providers from their payoff letters",
-            "Disburse the client's net",
-            "Reconcile the trust ledger to $0.00",
+            "Send Accounting the Disbursement Request with the signed Closing Statement and executed release(s)",
+            "Accounting pays the liens and providers from their payoff letters",
+            "Accounting disburses the client's net",
+            "Accounting confirms the trust ledger is reconciled to $0.00",
             "Send the closing letter and close the file"
           ] },
           { t: "choice", q: "Everything is ready except Metro Imaging's final payoff letter. What happens to its amount?", options: [
@@ -491,7 +492,7 @@ window.CS_PRACTICE = {
           ] },
           { t: "number", q: "You pay the fee, the costs, Global Health, Riverton and John's net. What does the trust ledger show for John's case?", answer: 1480, tol: 0.01, unit: "$", fb: "$40,000.00 − $13,333.33 − $486.75 − $1,240.00 − $3,100.00 − $20,359.92 = $1,480.00: Metro Imaging's amount, held until its payoff letter arrives." },
           { t: "choice", q: "Metro's payoff letter arrives at $1,480.00 and you pay it. The ledger is at $0.00. What's left before the file closes?", options: [
-            { a: "Get receipts or acknowledgments of satisfaction, and save the final disbursement sheet, payoff letters and receipts in the case file", ok: true, fb: "Right. Confirm every lien is resolved, and keep the paper trail for audit, then send the closing letter." },
+            { a: "Get receipts or acknowledgments of satisfaction, and save Accounting's disbursement ledger, the payoff letters and receipts in the case file", ok: true, fb: "Right. Confirm with Accounting and every lienholder that it's resolved, keep the paper trail for audit, then send the closing letter." },
             { a: "Nothing: the ledger is at $0.00", fb: "A $0.00 ledger isn't the end. Get proof each lien is satisfied and save the documents." },
             { a: "Delete the payoff letters: they're paid", fb: "Keep them. The final disbursement sheet, payoff letters and receipts stay in the case file." }
           ] }

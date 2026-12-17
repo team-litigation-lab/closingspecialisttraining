@@ -113,7 +113,13 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     'Good day!\n\nCongratulations on your case settlement! Please find attached your closing statement and settlement release for your review and signature.',
     [['John Doe – Closing Statement'], ['Settlement Release Form · BI', 'John Doe – Settlement Release Form BI']]);
   assert.match(r.body, /signed them/); await tab('Email');
-  assert.deepEqual(await tasksOk('day3'), [true, true, true, true, true, true], 'Day 3 is done');
+  // 🧾 before the file closes, the disbursement goes through Accounting: the signed Closing Statement and the executed release
+  assert.deepEqual((await tasksOk('day3')).slice(-1), [false], 'the file is not ready to close before Accounting confirms');
+  r = await send('accounting@lshlawfirm.example', 'Disbursement Request | DOE, JOHN', 'Good day! Please disburse John Doe, DOL 07/01/2025, per the signed Closing Statement.',
+    [['Closing Statement (signed)'], ['Fully Executed Release']]);
+  assert.match(r.body, /trust ledger for this client is now at \$0\.00/, 'Accounting confirms the disbursement'); assert.ok(r.att.some((n) => /Disbursement Ledger/.test(n)), 'with its Disbursement Ledger');
+  await tab('Email');
+  assert.deepEqual(await tasksOk('day3'), [true, true, true, true, true, true, true], 'Day 3 is done');
   // the grader: three replies asked for a fix (the release not attached, no client name / DOL, a wrong subject line):
   // email conventions 4/10, so 94
   const g3 = await p.evaluate(() => LNDesk.grade('day3'));
@@ -133,7 +139,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await p.click('.nav button:has-text("Dashboard")'); await p.waitForSelector('.day-card'); await p.click('#day-5 .module-start-btn'); await p.waitForSelector('.obj-list');
   await p.click('.stage-bar .btn-primary'); await p.click('text=Slide Map');
   await p.locator('#overlay .map-list button', { hasText: 'Case Activity' }).click();
-  assert.equal(await p.locator('.lab-tasks li.ok').count(), 6);
+  assert.equal(await p.locator('.lab-tasks li.ok').count(), 7);
   await p.waitForTimeout(900);   // the save is debounced
   await p.reload(); await p.waitForSelector('.stage');   // a trainee resumes where they left off: the Day 5 step
   assert.equal(await p.evaluate(() => LNDesk.tasks('day3').every((t) => t.ok)), true, 'the desk is saved to the account');

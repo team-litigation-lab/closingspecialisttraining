@@ -26,6 +26,7 @@ function deskDay(stage){ var m = Object.assign({ day1: 1, day2: 2, day3: 3 }, (w
 (function(){
 "use strict";
 const F = window.LN_FIRM, CASES = window.LN_CASES;
+const ACCT = (F && F.accounting) || { name: "Accounting Department (trust account)", email: "accounting@lshlawfirm.example" };
 const $ = (s) => document.querySelector(s);
 const r2 = (n) => Math.round(n * 100) / 100;
 const num = (v) => { if(typeof v === "number") return v; const s = String(v == null ? "" : v).replace(/[$,\s]/g, ""); if(!s) return 0; const n = Number(s.replace(/[()]/g, "")); return isNaN(n) ? 0 : (/^\(.*\)$/.test(s) ? -n : n); };
@@ -327,7 +328,7 @@ function checkSheet(stage){
    Requests sent and answered (20) · email conventions (10: each reply that couldn't route or find the account costs 2) ·
    the final Net Sheet (30) · the Closing Statement (15) · sent to the client and signed (10). Kept in the desk
    (grade), so a trainer sees it, and written to the day's score on the trainee's record. */
-const REFUSAL = /unable to locate this account|routes reduction requests by subject|don't see the settlement release|addressed to another provider|isn't in this case's contacts|statement is out of date|Please correct the letter/i;
+const REFUSAL = /unable to locate this account|routes reduction requests by subject|routes disbursement requests by subject|can't disburse yet|don't see the settlement release|addressed to another provider|isn't in this case's contacts|statement is out of date|Please correct the letter/i;
 // the documents on file (not the ones that came by email)
 function fileDocIds(c, w){ return docs(c, w).filter((d) => d.group !== "Received by email").map((d) => d.id); }
 function grade(stage, c, w){
@@ -352,9 +353,10 @@ function grade(stage, c, w){
     add("Updated bills and payoffs requested", 15, share(out, 15, (p) => w.got.corrected[p.id] ? 1 : 0));
     add("Reduction Requests sent and answered", 20, share(red, 20, (p) => w.got.approved[p.id] != null ? 1 : 0));
     add("Email conventions, every email in the case (attachments, subject line, client's full name and DOL)", 10, sent ? 10 - 2 * refusals : 0, refusals ? `${refusals} repl${refusals === 1 ? "y" : "ies"} asked you to fix and resend` : sent ? "every email routed first time" : "no emails yet");
-    add("The final Net Sheet ties out", 30, 30 * ck("final"), w.checks.final ? `${w.checks.final.passed}/${w.checks.final.total} lines at the last check` : "not checked yet");
+    add("The final Net Sheet ties out", 25, 25 * ck("final"), w.checks.final ? `${w.checks.final.passed}/${w.checks.final.total} lines at the last check` : "not checked yet");
     add("The Closing Statement matches", 15, w.drafts.cs && w.drafts.cs.file ? 15 * Math.max(0, 1 - csIssues(c, w).length / 5) : 0);
     add("Sent to the client and signed", 10, w.got.signed ? 10 : w.got.clientSent ? 5 : 0);
+    add("Disbursement worked with Accounting before the file closes", 5, w.got.acctDone ? 5 : w.got.acctSent ? 2.5 : 0);
   }
   const score = Math.round(items.reduce((s, i) => s + i.got, 0));
   return { stage, score, pass: score >= 80, items };
@@ -422,14 +424,15 @@ function tasks(stage){
     { go: "sheet", t: "Finalize the Net Sheet", ok: !!(w.checks.final && w.checks.final.ok) },
     { go: "drafts", t: "Draft the Closing Statement (it matches the Net Sheet)", ok: !!(w.drafts.cs && w.drafts.cs.file) && csIssues(c, w).length === 0 },
     { go: "mail", t: "Send the Closing Statement and Settlement Release Form(s) to the client", ok: !!w.got.clientSent },
-    { go: "mail", t: "Receive the client's signed Closing Statement", ok: !!w.got.signed }
+    { go: "mail", t: "Receive the client's signed Closing Statement", ok: !!w.got.signed },
+    { go: "mail", t: "Before you close the file: send the Disbursement Request to Accounting (the signed Closing Statement and the fully executed release attached) and get its confirmation that the checks are out and the trust ledger is at $0.00", ok: !!w.got.acctDone }
   ];
 }
 
 /* ---------- the email simulator ---------- */
 function book(c){
   const h = hiOf(c);
-  return [{ who: "trainer", name: F.trainer.name, email: F.trainer.email }, { who: "client", name: `${c.client.first} ${c.client.last} (client)`, email: c.client.email }]
+  return [{ who: "trainer", name: F.trainer.name, email: F.trainer.email }, { who: "client", name: `${c.client.first} ${c.client.last} (client)`, email: c.client.email }, { who: "accounting", name: ACCT.name, email: ACCT.email }]
     .concat(h ? [{ who: "hi", name: `${h.insurer} · Member Services`, email: h.email }] : [])
     .concat(c.payees.map((p) => ({ who: "payee", id: p.id, name: `${p.name} (${p.lien ? "lienholder" : "billing"})`, email: p.email })));
 }
@@ -438,6 +441,7 @@ function attachables(c, w){
   if(w.got.exec) c.settlements.forEach((s) => out.push({ kind: "doc", ref: "exec-" + s.type, name: `Fully Executed Release · ${s.type}` }));
   c.payees.filter((p) => w.drafts.rr[p.id] && w.drafts.rr[p.id].file).forEach((p) => out.push({ kind: "rr", ref: p.id, name: w.drafts.rr[p.id].file }));
   if(w.drafts.cs && w.drafts.cs.file) out.push({ kind: "cs", ref: "cs", name: w.drafts.cs.file });
+  if(w.got.signed) out.push({ kind: "cs", ref: "cs", name: `${c.client.first} ${c.client.last} – Closing Statement (signed)`, signed: true });
   if(hiOf(c)) [["los", "Letter of Subrogation"], ["hipaa", "HIPAA Authorization (signed)"], ["hicard", "Health Insurance Card"]].forEach(([ref, name]) => out.push({ kind: "doc", ref, name }));
   out.push({ kind: "doc", ref: "costs", name: "Case Cost Ledger" });
   return out;
@@ -462,6 +466,27 @@ function respond(c, w, out){
     w.got.releaseSent = true; w.got.execOn = todayStr();
     deliver(w, { from: F.trainer.name, fromEmail: F.trainer.email, subject: `Fully Executed Release${c.settlements.length > 1 ? "s" : ""} | ${lf}`, body: `Hi,\n\nAttached is the fully executed release${c.settlements.length > 1 ? "s" : ""} for ${lf} (DOL ${c.dol}): signed by the client, countersigned by the carrier, and notarized. The settlement funds will issue against ${c.settlements.length > 1 ? "them" : "it"}.\n\nYou can now draft the initial Net Sheet.` + sig("Training Desk"),
       att: c.settlements.map((s) => ({ kind: "doc", ref: "exec-" + s.type, name: `${c.client.first} ${c.client.last} – Fully Executed Release ${s.type}` })), onArrive: "exec" }, 2200);
+    return;
+  }
+  // 🧾 Accounting: when the job is done, before the file closes, the disbursement goes through the firm's Accounting
+  // Department. It needs the client's signed Closing Statement and the fully executed release(s); it cuts the checks
+  // from the trust account as the statement shows them and confirms the client's trust ledger is back to $0.00.
+  if(to.who === "accounting"){
+    const ac = { from: ACCT.name, fromEmail: ACCT.email };
+    const subjOk = new RegExp(`disbursement\\s+request\\s*\\|\\s*${c.client.last}\\s*,\\s*${c.client.first}`, "i").test(subj);
+    if(!subjOk){ deliver(w, Object.assign({ subject: re, body: `Hi,\n\nAccounting routes disbursement requests by subject line. Please resend with the subject:\n\nDisbursement Request | ${lf}\n\nThank you.` + sig("Accounting Department", F.name) }, ac)); return; }
+    const signedA = (out.att || []).some((a) => a.kind === "cs" && a.signed), execA = (out.att || []).filter((a) => a.kind === "doc" && /^exec-/.test(a.ref)).map((a) => a.ref.slice(5));
+    const missing = [];
+    if(!w.got.signed || !signedA) missing.push(w.got.signed ? "the client's signed Closing Statement (attach the signed copy the client sent back)" : "the client's signed Closing Statement: the client hasn't signed yet");
+    if(!w.got.exec || c.settlements.some((s) => !execA.includes(s.type))) missing.push(`the fully executed release${c.settlements.length > 1 ? "s" : ""}${c.settlements.length > 1 ? ` (${c.settlements.map((s) => s.type).join(" and ")})` : ""}`);
+    if(missing.length){ deliver(w, Object.assign({ subject: re, body: `Hi,\n\nWe can't disburse yet: we still need ${missing.join(" and ")}. Nothing goes out of trust without them.\n\nPlease attach and resend.` + sig("Accounting Department", F.name) }, ac)); return; }
+    w.got.acctSent = true;
+    const x = expected(c, w, "final"), rows = [["Attorney fees", x.fee], ["Costs and expenses (reimbursed to the firm)", x.costs]].concat(x.rows.filter((y) => y.want > 0).map((y) => [y.p.name, y.want])).concat([[`${c.client.first} ${c.client.last} (client's net)`, x.net]]);
+    const ledger = wrap("Trust disbursement", `${letterhead()}<h1>Trust Account · Disbursement Ledger</h1><table class="meta"><tr><td><b>Client:</b> ${E(lf)}</td><td><b>Date of loss:</b> ${E(c.dol)}</td><td><b>Date:</b> ${E(todayStr())}</td></tr></table>
+      <table><tr><th>Paid to</th><th class="m">Amount</th></tr><tr><td>Settlement funds received (cleared)</td><td class="m">${money(x.gross)}</td></tr>${rows.map(([n, v]) => `<tr><td>Check · ${E(n)}</td><td class="m">−${money(v)}</td></tr>`).join("")}<tr class="tot"><td>TRUST LEDGER BALANCE</td><td class="m">${money(r2(x.gross - rows.reduce((t, [, v]) => t + v, 0)))}</td></tr></table>
+      <p>Disbursed as shown on the client's signed Closing Statement. Every check is out and the client's trust ledger is reconciled.</p>`);
+    deliver(w, Object.assign({ subject: re, body: `Hi,\n\nThanks: we have the signed Closing Statement and the fully executed release${c.settlements.length > 1 ? "s" : ""} for ${lf} (DOL ${c.dol}). The settlement funds have cleared in trust, and the checks went out exactly as the statement shows them: the fee, the costs, each provider and lienholder, and the client's net of ${money(x.net)}.\n\nThe trust ledger for this client is now at $0.00. The disbursement ledger is attached for the file. You're clear to send the closing letter and close the file.` + sig("Accounting Department", F.name),
+      att: [{ kind: "reply", ref: "acct-ledger", name: `Disbursement Ledger · ${lf}`, html: ledger }], onArrive: "acct" }, ac), 2400);
     return;
   }
   if(to.who === "hi"){
@@ -542,7 +567,7 @@ function respond(c, w, out){
   }
   deliver(w, Object.assign({ subject: re, body: `Good day,\n\nThank you for your email. How can we help with ${lf}'s account? If you need an updated statement or payoff, or are requesting a reduction, please say so and attach your letter.` + sig("Billing Department", p.name) }, from));
 }
-function arrived(w){ (w.mail || []).forEach((m) => { if(m.dir !== "in" || m.done) return; if(m.onArrive === "exec") w.got.exec = true; if(m.onArrive === "signed") w.got.signed = true; m.done = true; }); }
+function arrived(w){ (w.mail || []).forEach((m) => { if(m.dir !== "in" || m.done) return; if(m.onArrive === "exec") w.got.exec = true; if(m.onArrive === "signed") w.got.signed = true; if(m.onArrive === "acct") w.got.acctDone = true; m.done = true; }); }
 
 /* ---------- the trainer's real release (Admin upload) ---------- */
 function mergeUpload(){
