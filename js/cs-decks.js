@@ -187,11 +187,11 @@ window.CS_DECKS = {
     "section": "Disbursement & the Trust Account",
     "text": [
      "The Funds clear and the Client's signed Closing Statement is on File",
-     "Each Lien and Provider is paid at its Final Figure, by its own Check"
+     "Send Accounting the Disbursement Request, with the signed Closing Statement and the executed Release(s)"
     ],
     "from": "Closing & Disbursement, slide 14",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "The order matters. First, the funds have cleared and the signed closing statement is on file. Then every lien and provider is paid at its final figure, each by its own check or payment, matching the closing statement line for line."
+    "notes": "The order matters, and you don't cut the checks yourself: the Accounting Department does. First, the funds have cleared and the client's signed closing statement is on file. Then send Accounting the Disbursement Request, subject line Disbursement Request, the client's last name and first name, with the signed closing statement and every executed release attached. Accounting won't disburse without them."
    },
    {
     "n": 15,
@@ -199,16 +199,29 @@ window.CS_DECKS = {
     "title": "The Disbursement Order",
     "section": "Disbursement & the Trust Account",
     "text": [
-     "The Attorney Fee and Costs move to the Firm, as on the Closing Statement",
-     "The Client's Net is disbursed, and the Ledger reconciles to $0.00"
+     "Accounting pays each Lien and Provider at its Final Figure, by its own Check",
+     "Accounting moves the Attorney Fee and Costs to the Firm, as on the Closing Statement"
     ],
     "from": "Closing & Disbursement, slide 14",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "The attorney fee and reimbursed costs move to the firm exactly as the closing statement shows them, and the client's net goes to the client. When every payment is out, the client's trust ledger must reconcile to zero. A ledger that doesn't come to zero means something was missed."
+    "notes": "Accounting pays every lien and provider at its final figure, each by its own check or payment, matching the closing statement line for line. The attorney fee and reimbursed costs move to the firm exactly as the closing statement shows them."
    },
    {
     "n": 16,
     "img": "/decks/closing-key/16.webp",
+    "title": "The Disbursement Order",
+    "section": "Disbursement & the Trust Account",
+    "text": [
+     "Accounting disburses the Client's Net and sends back its Disbursement Ledger",
+     "The Ledger reconciles to $0.00, then send the Closing Letter and close the File"
+    ],
+    "from": "Closing & Disbursement, slide 14",
+    "handout": "/handouts/std-closing.pdf",
+    "notes": "Accounting disburses the client's net and sends you its disbursement ledger. When every payment is out, the client's trust ledger must reconcile to zero. A ledger that doesn't come to zero means something was missed. Only once Accounting confirms it is at zero do you send the closing letter and close the file."
+   },
+   {
+    "n": 17,
+    "img": "/decks/closing-key/17.webp",
     "title": "Close Every Lien in Writing",
     "section": "Disbursement & the Trust Account",
     "text": [
@@ -220,8 +233,8 @@ window.CS_DECKS = {
     "notes": "A lien isn't closed when the check goes out. It is closed when the lienholder confirms in writing that it has been satisfied: a lien release, a satisfaction letter or a zero-balance statement. Save it to the case file and close it in the lien tracker. Without that proof, the client can be billed again years later."
    },
    {
-    "n": 17,
-    "img": "/decks/closing-key/17.webp",
+    "n": 18,
+    "img": "/decks/closing-key/18.webp",
     "title": "The W-9 and the 1099",
     "section": "Disbursement & the Trust Account",
     "text": [
@@ -233,8 +246,8 @@ window.CS_DECKS = {
     "notes": "Insurers report payments made to an attorney on Form 1099, which is why the carrier asks for the firm's W-9 before it issues the settlement check. If a client asks whether the settlement is taxable, don't answer it: that is a question for their tax adviser."
    },
    {
-    "n": 18,
-    "img": "/decks/closing-key/18.webp",
+    "n": 19,
+    "img": "/decks/closing-key/19.webp",
     "title": "Minors and Wrongful-Death Settlements",
     "section": "Disbursement & the Trust Account",
     "text": [
@@ -247,8 +260,8 @@ window.CS_DECKS = {
     "notes": "When a claimant is a minor, many states require court approval of the settlement before any money goes out, and the minor's share often goes into a blocked account. Nevada requires district-court approval and a blocked account, with small net amounts exempt. California uses a petition on form MC-350. Texas courts may appoint a guardian ad litem. Wrongful-death settlements can need approval too. Thresholds vary by state, so flag every minor or death claim to the attorney."
    },
    {
-    "n": 19,
-    "img": "/decks/closing-key/19.webp",
+    "n": 20,
+    "img": "/decks/closing-key/20.webp",
     "title": "Last-Minute Liens",
     "section": "Disbursement & the Trust Account",
     "text": [
@@ -260,8 +273,8 @@ window.CS_DECKS = {
     "notes": "Some liens arrive at the last minute. A child support agency can learn of the settlement through the insurer and assert its lien days before disbursement. When that happens, hold the amount, get the agency's written payoff, and update the net sheet and the closing statement. The client signs the corrected statement before anything goes out."
    },
    {
-    "n": 20,
-    "img": "/decks/closing-key/20.webp",
+    "n": 21,
+    "img": "/decks/closing-key/21.webp",
     "title": "Mistakes That Stop a Disbursement",
     "section": "Disbursement & the Trust Account",
     "text": [
@@ -273,8 +286,8 @@ window.CS_DECKS = {
     "notes": "These are the mistakes that create real liability for the firm and the client. Paying before the funds clear. Paying on a verbal figure instead of a written final payoff. Disbursing without the client's signed closing statement. Each of them can leave a lien unpaid or the trust account short."
    },
    {
-    "n": 21,
-    "img": "/decks/closing-key/21.webp",
+    "n": 22,
+    "img": "/decks/closing-key/22.webp",
     "title": "Escalate to the Attorney",
     "section": "Disbursement & the Trust Account",
     "text": [
@@ -3013,7 +3026,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 7",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Steps five to eight finish the file. The settlement check is deposited the same day and must clear in the trust account before anything goes out. You pull a fresh, written final balance for every lien, finalize the net sheet, and draft a closing statement that matches it exactly. The attorney reviews it, then the client reviews it line by line and signs. Only then are liens and providers paid from their payoff letters, the client's net disbursed, and the trust ledger reconciled to zero dollars. Then the closing letter goes out. Ask: what happens if one payoff letter is still missing at step eight?"
+    "notes": "Steps five to eight finish the file. The settlement check is deposited the same day and must clear in the trust account before anything goes out. You pull a fresh, written final balance for every lien, finalize the net sheet, and draft a closing statement that matches it exactly. The attorney reviews it, then the client reviews it line by line and signs. Only then do you send the Accounting Department the disbursement request: Accounting pays liens and providers from their payoff letters, disburses the client's net, and reconciles the trust ledger to zero dollars. Then the closing letter goes out. Ask: what happens if one payoff letter is still missing at step eight?"
    },
    {
     "n": 10,
@@ -3022,11 +3035,11 @@ window.CS_DECKS = {
     "section": "The Post-Settlement Process",
     "text": [
      "The Client reviews and signs the Closing Statement",
-     "Liens and Providers are paid, the Client's Net is disbursed and the Ledger reconciles to $0.00"
+     "Accounting pays the Liens and Providers, disburses the Client's Net, and the Ledger reconciles to $0.00"
     ],
     "from": "settlement, slide 7",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Steps five to eight finish the file. The settlement check is deposited the same day and must clear in the trust account before anything goes out. You pull a fresh, written final balance for every lien, finalize the net sheet, and draft a closing statement that matches it exactly. The attorney reviews it, then the client reviews it line by line and signs. Only then are liens and providers paid from their payoff letters, the client's net disbursed, and the trust ledger reconciled to zero dollars. Then the closing letter goes out. Ask: what happens if one payoff letter is still missing at step eight?"
+    "notes": "Steps five to eight finish the file. The settlement check is deposited the same day and must clear in the trust account before anything goes out. You pull a fresh, written final balance for every lien, finalize the net sheet, and draft a closing statement that matches it exactly. The attorney reviews it, then the client reviews it line by line and signs. Only then do you send the Accounting Department the disbursement request: Accounting pays liens and providers from their payoff letters, disburses the client's net, and reconciles the trust ledger to zero dollars. Then the closing letter goes out. Ask: what happens if one payoff letter is still missing at step eight?"
    },
    {
     "n": 11,

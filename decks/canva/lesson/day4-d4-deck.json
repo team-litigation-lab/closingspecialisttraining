@@ -92,7 +92,7 @@
    "kicker": "The Post-Settlement Process",
    "title": "From Settled to Disbursed",
    "numbered": true,
-   "notes": "Steps five to eight finish the file. The settlement check is deposited the same day and must clear in the trust account before anything goes out. You pull a fresh, written final balance for every lien, finalize the net sheet, and draft a closing statement that matches it exactly. The attorney reviews it, then the client reviews it line by line and signs. Only then are liens and providers paid from their payoff letters, the client's net disbursed, and the trust ledger reconciled to zero dollars. Then the closing letter goes out. Ask: what happens if one payoff letter is still missing at step eight?",
+   "notes": "Steps five to eight finish the file. The settlement check is deposited the same day and must clear in the trust account before anything goes out. You pull a fresh, written final balance for every lien, finalize the net sheet, and draft a closing statement that matches it exactly. The attorney reviews it, then the client reviews it line by line and signs. Only then do you send the Accounting Department the disbursement request: Accounting pays liens and providers from their payoff letters, disburses the client's net, and reconciles the trust ledger to zero dollars. Then the closing letter goes out. Ask: what happens if one payoff letter is still missing at step eight?",
    "src": [
     "settlement",
     7

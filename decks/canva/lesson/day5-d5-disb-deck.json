@@ -47,14 +47,14 @@
    "kicker": "The Post-Settlement Process",
    "title": "From Settled to Disbursed",
    "numbered": true,
-   "notes": "Steps five to eight finish the file. The settlement check is deposited the same day and must clear in the trust account before anything goes out. You pull a fresh, written final balance for every lien, finalize the net sheet, and draft a closing statement that matches it exactly. The attorney reviews it, then the client reviews it line by line and signs. Only then are liens and providers paid from their payoff letters, the client's net disbursed, and the trust ledger reconciled to zero dollars. Then the closing letter goes out. Ask: what happens if one payoff letter is still missing at step eight?",
+   "notes": "Steps five to eight finish the file. The settlement check is deposited the same day and must clear in the trust account before anything goes out. You pull a fresh, written final balance for every lien, finalize the net sheet, and draft a closing statement that matches it exactly. The attorney reviews it, then the client reviews it line by line and signs. Only then do you send the Accounting Department the disbursement request: Accounting pays liens and providers from their payoff letters, disburses the client's net, and reconciles the trust ledger to zero dollars. Then the closing letter goes out. Ask: what happens if one payoff letter is still missing at step eight?",
    "src": [
     "settlement",
     7
    ],
    "bullets": [
     "The Client reviews and signs the Closing Statement",
-    "Liens and Providers are paid, the Client's Net is disbursed and the Ledger reconciles to $0.00"
+    "Accounting pays the Liens and Providers, disburses the Client's Net, and the Ledger reconciles to $0.00"
    ],
    "start": 3
   },
@@ -108,9 +108,9 @@
    "numbered": true,
    "bullets": [
     "The Funds clear and the Client's signed Closing Statement is on File",
-    "Each Lien and Provider is paid at its Final Figure, by its own Check"
+    "Send Accounting the Disbursement Request, with the signed Closing Statement and the executed Release(s)"
    ],
-   "notes": "The order matters. First, the funds have cleared and the signed closing statement is on file. Then every lien and provider is paid at its final figure, each by its own check or payment, matching the closing statement line for line.",
+   "notes": "The order matters, and you don't cut the checks yourself: the Accounting Department does. First, the funds have cleared and the client's signed closing statement is on file. Then send Accounting the Disbursement Request, subject line Disbursement Request, the client's last name and first name, with the signed closing statement and every executed release attached. Accounting won't disburse without them.",
    "src": [
     "closing",
     14
@@ -123,10 +123,26 @@
    "numbered": true,
    "start": 3,
    "bullets": [
-    "The Attorney Fee and Costs move to the Firm, as on the Closing Statement",
-    "The Client's Net is disbursed, and the Ledger reconciles to $0.00"
+    "Accounting pays each Lien and Provider at its Final Figure, by its own Check",
+    "Accounting moves the Attorney Fee and Costs to the Firm, as on the Closing Statement"
    ],
-   "notes": "The attorney fee and reimbursed costs move to the firm exactly as the closing statement shows them, and the client's net goes to the client. When every payment is out, the client's trust ledger must reconcile to zero. A ledger that doesn't come to zero means something was missed.",
+   "notes": "Accounting pays every lien and provider at its final figure, each by its own check or payment, matching the closing statement line for line. The attorney fee and reimbursed costs move to the firm exactly as the closing statement shows them.",
+   "src": [
+    "closing",
+    14
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Disbursement & the Trust Account",
+   "title": "The Disbursement Order",
+   "numbered": true,
+   "start": 5,
+   "bullets": [
+    "Accounting disburses the Client's Net and sends back its Disbursement Ledger",
+    "The Ledger reconciles to $0.00, then send the Closing Letter and close the File"
+   ],
+   "notes": "Accounting disburses the client's net and sends you its disbursement ledger. When every payment is out, the client's trust ledger must reconcile to zero. A ledger that doesn't come to zero means something was missed. Only once Accounting confirms it is at zero do you send the closing letter and close the file.",
    "src": [
     "closing",
     14
