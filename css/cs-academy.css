@@ -445,3 +445,8 @@ html body .topbar .nav .nav-dd-m button:hover,html body .topbar .nav .nav-dd-m a
 .lab-split .lab-stage .px-kcsheet:has(.px-kc-intro) .px-kc-intro .px-meta{font-size:calc(var(--px-k, 1) * 19px);font-weight:800;}
 .lab-split .lab-stage .px-kcsheet:has(.px-kc-intro) .btn-primary{font-size:calc(var(--px-k, 1) * 20px);padding:calc(var(--px-k, 1) * 14px) calc(var(--px-k, 1) * 34px);border-radius:999px;}
 .lab-split .lab-stage .px-box:has(> .px-kcsheet .px-kc-intro),.lab-split .lab-stage .stage-body:has(.px-kc-intro){justify-content:center;} .lab-split .lab-stage .px-kcsheet:has(.px-kc-intro){margin:auto;}
+/* a simulation's start card in the Practice Lab: wider, so the brief takes fewer lines, and the title never shrinks
+   below 22px on a laptop (presentation only) */
+.lab-split .lab-stage .px-card.px-intro{width:min(100%,1240px);}
+.lab-split .lab-stage .px-card.px-intro p{max-width:none;}
+.lab-split .lab-stage .px-card.px-intro h3{font-size:max(22px, calc(var(--px-k, 1) * clamp(26px, 2.6vw, 38px))) !important;line-height:1.2;}
