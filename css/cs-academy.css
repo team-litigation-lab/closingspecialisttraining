@@ -421,6 +421,30 @@ html body .topbar .nav .nav-dd-m button:hover,html body .topbar .nav .nav-dd-m a
 }
 /* rows share the height by content, so one long title takes an extra line instead of shrinking every row */
 @media (min-width:901px){ html body .stage-agenda .ag-list[style*="--ag-t"] .ag-row{flex:1 1 auto;min-height:0;} html body .stage-agenda .ag-list[style*="--ag-t"] .ag-n{min-width:1.6em;} }
+/* 🔠 the Practice Lab, bigger and bolder for laptops (presentation only) */
+/* the day's activity list */
+.lab-side h3{font-size:clamp(13px, min(0.85vw, 1.8vh), 16px) !important;}
+.lab-side .la-item{padding:clamp(8px,1.2vh,12px) 12px;gap:12px;}
+.lab-side .la-t b{font:800 clamp(15px, min(1.05vw, 2.25vh), 19px)/1.25 var(--ac-head);}
+.lab-side .la-t small{font:700 clamp(12.5px, min(0.8vw, 1.7vh), 14.5px)/1.25 var(--ac-head);color:#475569;}
+.lab-side .la-item.on small{color:#E2E8F0;}
+.lab-side .la-n{width:1.9em;height:1.9em;font-size:clamp(13px, min(0.85vw, 1.8vh), 15px);}
+.lab-side .la-all{font-size:clamp(14px, min(0.9vw, 1.9vh), 16px) !important;}
+/* a simulation's start card: the small print stays readable */
+.lab-split .lab-stage .px-card.px-intro .px-meta{font-size:max(15px, calc(var(--px-k, 1) * 17px)) !important;font-weight:800;}
+/* the Knowledge Check's start card: wider, with big, bold type (it still scales with the lab's fitter, --px-k) */
+.lab-split .lab-stage .px-kcsheet:has(.px-kc-intro){max-width:1240px;gap:calc(var(--px-k, 1) * 16px);}
+.lab-split .lab-stage .px-kcsheet:has(.px-kc-intro) .px-kc-hero{padding:calc(var(--px-k, 1) * 20px) calc(var(--px-k, 1) * 30px);}
+.lab-split .lab-stage .px-kcsheet:has(.px-kc-intro) .px-kc-eye{font-size:calc(var(--px-k, 1) * 13.5px);padding:3px 14px;}
+.lab-split .lab-stage .px-kcsheet:has(.px-kc-intro) .px-kc-hero h2{font-size:calc(var(--px-k, 1) * 36px);margin:calc(var(--px-k, 1) * 10px) 0 calc(var(--px-k, 1) * 8px);}
+.lab-split .lab-stage .px-kcsheet:has(.px-kc-intro) .px-kc-hero p{font-size:calc(var(--px-k, 1) * 19px);font-weight:700;color:#E2E8F0;line-height:1.45;}
+.lab-split .lab-stage .px-kcsheet:has(.px-kc-intro) .px-kc-card{padding:calc(var(--px-k, 1) * 20px) calc(var(--px-k, 1) * 30px) calc(var(--px-k, 1) * 24px);gap:calc(var(--px-k, 1) * 14px);}
+.lab-split .lab-stage .px-kcsheet:has(.px-kc-intro) .px-kc-row{font-size:calc(var(--px-k, 1) * 19px);font-weight:800;}
+.lab-split .lab-stage .px-kcsheet:has(.px-kc-intro) .px-pill{font-size:calc(var(--px-k, 1) * 13.5px);padding:4px 12px;}
+.lab-split .lab-stage .px-kcsheet:has(.px-kc-intro) .px-kc-intro p{font-size:calc(var(--px-k, 1) * 23px);font-weight:700;line-height:1.4;margin-bottom:calc(var(--px-k, 1) * 12px);}
+.lab-split .lab-stage .px-kcsheet:has(.px-kc-intro) .px-kc-intro .px-meta{font-size:calc(var(--px-k, 1) * 19px);font-weight:800;}
+.lab-split .lab-stage .px-kcsheet:has(.px-kc-intro) .btn-primary{font-size:calc(var(--px-k, 1) * 20px);padding:calc(var(--px-k, 1) * 14px) calc(var(--px-k, 1) * 34px);border-radius:999px;}
+.lab-split .lab-stage .px-box:has(> .px-kcsheet .px-kc-intro),.lab-split .lab-stage .stage-body:has(.px-kc-intro){justify-content:center;} .lab-split .lab-stage .px-kcsheet:has(.px-kc-intro){margin:auto;}
 /* 🗂 Your CaseWorX case (js/cs-jobs.js): the Practice Lab page names the trainee's file (its case number), and the
    activity's 🧰 Your tools card names it with today's change to it */
 .lab-hub{position:relative;}
