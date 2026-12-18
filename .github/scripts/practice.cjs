@@ -1,5 +1,6 @@
 // 🎯 The practice sessions and simulations (js/cs-practice.js): every sim plays end to end in the day's step with the
 // right answers and scores 100, a wrong answer shows its correction, and the best score is saved to the trainee's account.
+// The trainee's CaseWorX file is named by its case number on the Practice Lab page and in each job's 🧰 Your tools.
 // Usage: node .github/scripts/practice.cjs http://localhost:8787/   (the site served by .github/scripts/server.mjs)
 const { chromium } = require('playwright');
 const crypto = require('node:crypto');
@@ -26,6 +27,10 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     } else {   // 🧪 a simulation: on the Practice Lab page, not in the day's steps
       assert.equal(await p.evaluate((id) => stepsOf(dayByNum(COURSE.days.find((d) => d.modules.some((x) => x.id === id)).day)).some((s) => s.type === 'module' && s.module.id === id), m.id), false, `${m.id} is not a day step`);
       await p.click('.nav button:has-text("Practice")'); await p.waitForSelector('.lab-card');
+      // 🗂 the Practice Lab page names the trainee's CaseWorX file (case number, not the MC id) with Open my case
+      const chip = await p.evaluate(() => { const el = document.querySelector('.lab-hub > .cw-chip'); return el ? { txt: el.textContent, no: LNDesk.caseOf().caseNo } : null; });
+      if (chip) { assert.ok(chip.txt.includes(chip.no), 'the Practice Lab page names the CaseWorX file'); assert.doesNotMatch(chip.txt, /MC-\d/, 'no MC id for a trainee'); }
+      else assert.ok(!(await p.evaluate(() => HAS_DESK() && !!LNDesk.caseOf().caseworx)), 'the Practice Lab page names the CaseWorX file');
       await p.click(`.lab-card[onclick*="'${m.id}'"] .lab-open`);
       // 🧰 with a Lien Desk, the Practice Lab is the job itself: a work order done in the desk's tools, graded from the work
       if (await p.evaluate((id) => !!(window.CSJobs && HAS_DESK() && CSJobs.has(moduleById(id))), m.id)) {
@@ -39,6 +44,11 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
         assert.match(await p.textContent('.jb-score'), /Not submitted yet/);
         // 🧰 the tools sit on the side and pop up in their own window, beside the worksheet
         assert.ok(await p.locator('.lab-side .jb-rail .jb-tool').count() >= 2, `${m.id}: the tools on the side`);
+        // 🗂 the trainee's CaseWorX file on the side: its case number (never the MC id), and today's change to it
+        const cw = await p.evaluate(() => { const c = LNDesk.caseOf(), el = document.querySelector('.lab-side .jb-cw'); return { no: c.caseNo, txt: el ? el.textContent : '' }; });
+        assert.ok(cw.txt.includes(cw.no), `${m.id}: the CaseWorX card names the file by its case number`);
+        assert.doesNotMatch(cw.txt, /MC-\d/, `${m.id}: a trainee doesn't see the Training Library id`);
+        assert.match(cw.txt, /Today: \w/, `${m.id}: the CaseWorX card says what changes on the file today`);
         const [pop] = await Promise.all([p.context().waitForEvent('page'), p.click(`.lab-side .jb-rail button[onclick*="'mail'"], .lab-side .jb-rail button[onclick*="'drafts'"]`)]);
         await pop.waitForSelector('.pop-head', { timeout: 20000 });
         assert.equal(await pop.locator('header.topbar').count(), 0, `${m.id}: the pop-up has no top bar`);

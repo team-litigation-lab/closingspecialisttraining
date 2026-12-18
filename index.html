@@ -1015,7 +1015,7 @@ function aiCallBar(m){
   if(!m.aiCall || !window.LNDesk) return "";
   const c = LNDesk.caseOf(), who = c.client.guardian ? c.client.guardian.split(" (")[0] : `${c.client.first} ${c.client.last}`;
   const url = `https://lshcasemanagementtraining-trainingcrm.pages.dev/?calls=1&program=CS&line=${encodeURIComponent(m.aiCall)}`;
-  return `<div class="ai-call"><span>🎧 <b>Then take the live call.</b> In CaseWorX's Call Simulator, pick <b>Closing Statement Call · ${esc(c.client.first)} ${esc(c.client.last)}</b>${c.caseworx ? ` (file ${esc(c.caseworx)})` : ""}: ${esc(who)} calls you and talks back, by voice or by typing, and the call is graded.</span><a class="btn btn-primary" href="${url}" target="_blank" rel="noopener">📞 Open the live call ↗</a></div>`;
+  return `<div class="ai-call"><span>🎧 <b>Then take the live call.</b> In CaseWorX's Call Simulator, pick <b>Closing Statement Call · ${esc(c.client.first)} ${esc(c.client.last)}</b>${c.caseworx ? ` (case ${esc(c.caseNo)})` : ""}: ${esc(who)} calls you and talks back, by voice or by typing, and the call is graded.</span><a class="btn btn-primary" href="${url}" target="_blank" rel="noopener">📞 Open the live call ↗</a></div>`;
 }
 const IS_LAB = (m) => m.kind === "practice" && !/knowledge check/i.test(m.title || "");
 function stepMods(d){ const a = d.modules.filter((m) => !IS_VIDEO(m) && !IS_LAB(m)); return a.filter((m) => !IS_CHECK(m)).concat(a.filter(IS_CHECK)); }   // the checks last
@@ -1300,7 +1300,7 @@ const labTitle = (m) => String(m.title || "").replace(/^(Simulation|Practice Lab
 function viewPracticeLab(){
   if(window.CSJobs) CSJobs.sync();
   const cards = COURSE.days.flatMap((d) => labMods(d).map((m) => ({ d, m })));
-  return `<section class="lab-hub"><p class="eyebrow">Practice Lab</p><h1>${HAS_DESK() ? "The Job, Hands-On: Work Your Case" : "Work the File: Real-World Simulations"}</h1>
+  return `<section class="lab-hub"><p class="eyebrow">Practice Lab</p><h1>${HAS_DESK() ? "The Job, Hands-On: Work Your Case" : "Work the File: Real-World Simulations"}</h1>${HAS_DESK() && window.CSJobs && CSJobs.cwChip ? CSJobs.cwChip() : ""}
     <p class="lab-lead">${HAS_DESK() ? `You're the ${esc(COURSE.role || "Specialist")} on your assigned case. Every activity is a work order from the attorney, done in the real tools: the Case File, Email, the Drafting Tool and the Net Sheet. Providers, lienholders, the client and your trainer answer what you send, and each job is graded automatically from your work.` : `You're the ${esc(COURSE.role || "Specialist")} on John Doe's file. Each simulation hands you the documents as they arrive, then the calls, emails, figures and entries the job asks for. Every day's Practice Lab is open: start any of them at any time, and try again as often as you like.`}</p>
     ${HAS_DESK() ? `<div class="lab-tools">${[["file", "📁", "Case File", "Your case's release, bills, PIP log, lien letters and costs"], ["mail", "✉️", "Email Simulator", "Send and receive: providers, lienholders, the client and your trainer answer"], ["drafts", "✍️", "Drafting Tool", "Reduction requests and the Closing Statement, with a live preview"], ["sheet", "📊", "Net Sheet (Google Sheets)", "The settlement, fee, costs and every balance, checked as you go"]].map(([k, ic, t, n]) => `<button class="lab-tool" onclick="goto('desk');LNDesk.tab('${k}')"><span class="lt-ic">${ic}</span><span><b>${t}</b><small>${n}</small></span><span class="lt-go">Open ↗</span></button>`).join("")}</div>` : ""}
     <div class="lab-grid">${cards.map(({ d, m }) => { const s = labStatus(m), sim = (window.CS_PRACTICE || {})[m.sim] || {}, n = (sim.scenarios || []).reduce((a, x) => a + x.steps.length, 0);
@@ -1939,11 +1939,11 @@ function render(){
 <script src="/js/ln-viewer.js?v=2026.11.12"></script>
 <script src="/js/ln-deck.js?v=2026.11.26"></script>
 <script src="/js/ln-desk.js?v=2026.12.17ac"></script>
-<script src="/js/cs-case-profile.js?v=2026.12.11d"></script>
-<script src="/js/cs-jobs.js?v=2026.12.17ac"></script>
+<script src="/js/cs-case-profile.js?v=2026.12.17cw"></script>
+<script src="/js/cs-jobs.js?v=2026.12.17cw"></script>
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js"></script>
-<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.17big">
+<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.17cw">
 <script src="/js/lsh-fit-text.js?v=2026.12.17"></script>
     <!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an LSH admin presses it in the Portal -->
     <script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>

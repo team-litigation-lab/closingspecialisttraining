@@ -421,3 +421,19 @@ html body .topbar .nav .nav-dd-m button:hover,html body .topbar .nav .nav-dd-m a
 }
 /* rows share the height by content, so one long title takes an extra line instead of shrinking every row */
 @media (min-width:901px){ html body .stage-agenda .ag-list[style*="--ag-t"] .ag-row{flex:1 1 auto;min-height:0;} html body .stage-agenda .ag-list[style*="--ag-t"] .ag-n{min-width:1.6em;} }
+/* 🗂 Your CaseWorX case (js/cs-jobs.js): the Practice Lab page names the trainee's file (its case number), and the
+   activity's 🧰 Your tools card names it with today's change to it */
+.lab-hub{position:relative;}
+.lab-hub > .cw-chip{position:absolute;top:7px;right:8px;display:flex;align-items:center;gap:10px;padding:4px 4px 4px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(232,184,75,.6);color:#fff;max-width:calc(100% - 520px);min-width:0;}
+.lab-hub > .cw-chip .cw-k{flex:none;font:800 11px var(--ac-mono);letter-spacing:.1em;text-transform:uppercase;color:#F2A65E;}
+.lab-hub > .cw-chip b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 14.5px/1.2 var(--ac-head);color:#fff;}
+.lab-hub > .cw-chip button{flex:none;border:0;border-radius:999px;padding:6px 14px;background:linear-gradient(135deg,#E8B84B,#D49A2A);color:var(--ac-navy);font:800 13.5px var(--ac-head);cursor:pointer;white-space:nowrap;}
+.lab-hub > .cw-chip button:hover{filter:brightness(1.06);}
+@media (max-width:1100px){ .lab-hub > .cw-chip{position:static;max-width:none;align-self:flex-start;background:var(--ac-navy);} }
+.jb-rail .jb-tool.jb-cw{flex-wrap:wrap;row-gap:1px;}
+.jb-rail .jb-cw .jb-cw-h{flex:1 1 auto;min-width:0;}
+.jb-rail .jb-cw::after{order:1;}
+.jb-rail .jb-cw small.jb-cw-f, .jb-rail .jb-cw small.jb-cw-t{order:2;flex:1 1 100%;min-width:0;font:700 12.5px/1.3 var(--ac-head);color:#475569;white-space:normal;overflow-wrap:anywhere;}
+/* a laptop screen: the rail's note gives the CaseWorX card its room */
+@media (max-height:900px){ .jb-rail .jb-rail-n{display:none;} .jb-rail{gap:8px;padding:12px;} }
+.jb-rail .jb-cw small.jb-cw-t{color:#1F5FAD;}
