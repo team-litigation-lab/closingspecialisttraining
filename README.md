@@ -144,6 +144,15 @@ Each trainee's assigned case is set in 🛡 Admin → Trainees → Case, or with
 
 Day 1's lien-verification jobs read Day 1's e-mails only: the requests to a provider or lien holder (or to an address not in the contacts). A later day's refusal (Accounting turning away a disbursement request, billing turning away a Reduction Request) never lowers Day 1's "every e-mail routes the first time" step or its saved score (`js/cs-jobs.js` lvOut / lvRefused). `.github/scripts/job-scope.cjs` checks it.
 
+## 🎖 VA and TRICARE letters on the trainee's own case
+
+Day 3's **VA & TRICARE Letters** activity is a hands-on job in the Lien Desk (`gov-plans` in `js/cs-jobs.js`), not questions. From Day 3 on, the Case File has a **Government benefits** group: the VA's Notice of Third-Party Claim, TRICARE's Request for Injury Information and a blank **DD Form 2527**. Email has two more contacts: the VA Revenue Office (Third-Party Liability Unit) and TRICARE's Third Party Liability contractor.
+
+- **VA:** a request with the client's full name and DOL brings the itemized charges (one visit, an annual physical 12 days after the DOL). A reply that disputes it, naming the visit, brings the VA's **No Claim letter**. A dispute that doesn't name the visit is asked to.
+- **TRICARE:** the blank DD Form 2527 is refused. Sent to the client, it comes back signed. The signed form sent to TRICARE brings its **determination** ($0.00).
+- Both end at $0.00 in writing, so the Net Sheet, the Case Activity rounds and the documents the other jobs count are unchanged. A bounced email still costs email-convention points, as any bounce does.
+- Graded: the letters read (10), the VA's itemization (20), its No Claim letter (25), the DD 2527 signed by the client (20: half when sent), TRICARE's determination (25). `.github/scripts/desk.cjs` plays it end to end.
+
 ## 🧾 Accounting before the file closes
 
 When the closing job is done (the client has signed the Closing Statement), the file doesn't close yet: the disbursement goes through the firm's **Accounting Department** first. In the Lien Desk's ✉️ Email, Accounting (`accounting@lshlawfirm.example`, `LN_FIRM.accounting` in `js/ln-desk-cases.js`) takes a **Disbursement Request | LAST NAME, FIRST NAME** with the client's signed Closing Statement and the fully executed release(s) attached. It refuses a wrong subject line or a missing attachment (that costs email-convention points, as any bounced email does); otherwise it confirms the checks went out as the statement shows them and the client's trust ledger is at $0.00, with a **Disbursement Ledger** for the file. Only then is the file ready to close.

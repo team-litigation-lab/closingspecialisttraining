@@ -144,6 +144,24 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await p.waitForTimeout(900);   // the save is debounced
   await p.reload(); await p.waitForSelector('.stage');   // a trainee resumes where they left off: the Day 5 step
   assert.equal(await p.evaluate(() => LNDesk.tasks('day3').every((t) => t.ok)), true, 'the desk is saved to the account');
+  // 🎖 VA and TRICARE (Day 3's job): the letters are in the Case File; the VA's itemized charges, then its No Claim letter
+  // once the unrelated visit is named; a blank DD Form 2527 is refused, the client signs it, and TRICARE's determination comes back
+  await p.evaluate(() => goto('desk')); await p.waitForSelector('.ld-head');
+  await tab('Case File');
+  for (const t of ['VA Notice of Third-Party Claim', 'TRICARE Request for Injury Information']) await p.click(`.ld-list button:has-text("${t}")`);
+  assert.match(await p.locator('.ld-doc').getAttribute('srcdoc'), /DD Form 2527/);
+  r = await send('tpl.revenue@va-medcenter.example', 'VA claim', 'Is there a claim?', []); assert.match(r.body, /unable to locate this account/, 'the VA needs the name and the date of injury');
+  r = await send('tpl.revenue@va-medcenter.example', 'John Doe - VA Third-Party Claim', 'John Doe, DOL 07/01/2025: please confirm the claim and send the itemized charges.', []);
+  assert.match(r.body, /\$412\.00 for one visit on 07\/13\/2025/); assert.deepEqual(r.att, ['VA Itemized Charges · DOE, JOHN']);
+  r = await send('tpl.revenue@va-medcenter.example', 'RE: John Doe', 'John Doe, DOL 07/01/2025: we dispute this charge.', []); assert.match(r.body, /identify it/, 'a dispute names the visit');
+  r = await send('tpl.revenue@va-medcenter.example', 'RE: John Doe', 'John Doe, DOL 07/01/2025: the 07/13/2025 annual physical is unrelated to the accident.', []);
+  assert.match(r.body, /withdrawn the claim/); assert.deepEqual(r.att, ['VA No Claim Letter · DOE, JOHN']);
+  r = await send('tpl@tricare-east.example', 'John Doe - DD Form 2527', 'John Doe, DOL 07/01/2025.', [['DD Form 2527 (blank)']]); assert.match(r.body, /is blank/, 'TRICARE refuses an unsigned form');
+  r = await send('john.doe@mail.example', 'TRICARE form', 'Hi John, please complete and sign the attached DD Form 2527.', [['DD Form 2527 (blank)']]); assert.deepEqual(r.att, ['DD Form 2527 · John Doe (signed)']);
+  r = await send('tpl@tricare-east.example', 'John Doe - DD Form 2527', 'Attached is the signed DD Form 2527 for John Doe, DOL 07/01/2025.', [['DD Form 2527 · John Doe']]);
+  assert.match(r.body, /TRICARE paid \$0\.00/); assert.deepEqual(r.att, ['TRICARE Determination · DOE, JOHN']);
+  assert.equal(await p.evaluate(() => LNDesk.tasks('day3').every((t) => t.ok)), true, 'the government letters leave the case work as it was');
+
   // 🧰 the Practice Lab's hands-on jobs are graded from this same work, automatically, and kept on the trainee's record
   const jobs = await p.evaluate(() => COURSE.days.flatMap((d) => d.modules).filter((m) => CSJobs.has(m)).map((m) => ({ id: m.id, sim: m.sim, score: CSJobs.score(m), rec: (state.progress.practice[m.id] || {}).best })));
   for (const j of jobs) {
