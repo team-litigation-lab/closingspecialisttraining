@@ -29,6 +29,15 @@
   // a job with cwSearch: the client's file is already in CaseWorX, so the trainee searches for it there (no direct link),
   // reads it there, and the course's own Case Profile and Case File stay out of the tools
   const cwHome = `${CW}?program=cs&from=cs`;
+  // A trainee knows a CaseWorX file by its case number (the Lien Desk's own, the same in CaseWorX); admins also see its MC id.
+  const cwRef = (c) => c.caseNo + (st().isAdmin && c.caseworx ? ` · ${c.caseworx}` : "");
+  // what each job changes on the file in CaseWorX, in a few words (the rail's 🗂 CaseWorX card)
+  const CW_TODAY = { "lv1-sim": "Search the client and open the file", lv: "Update each lien's confirmed balance", plans: "Enter the health plan's lien", "hs5-sim": "Mark each reduction requested", settlement: "File the executed releases", negotiation: "Record each negotiated amount", disbursement: "Check the Settlement tab, file the Closing Statement" };
+  // 🧪 the Practice Lab page: the trainee's file in CaseWorX, by its case number, with Open my case
+  function cwChip(){
+    const c = window.LNDesk && window.LNDesk.caseOf ? window.LNDesk.caseOf() : null; if(!c || !c.caseworx) return "";
+    return `<div class="cw-chip"><span class="cw-k">🗂 Your CaseWorX case</span><b>${E(cwRef(c))} · ${E(name(c))}</b><button type="button" onclick="CSJobs.openCw('${cwUrl(c)}')">Open my case</button></div>`;
+  }
   const cwFor = (j, c) => (j.cwSearch ? (c && c.caseworx ? cwHome : "") : cwUrl(c));
   const CMS = {
     "lv1-sim": ["Add a Case Note listing who you contacted for lien verification today, and how (e-mail or call)."],
@@ -44,7 +53,7 @@
     "lv1-sim": { title: "Lien Verification Email Sim: Identify and E-mail the Lien Holders", when: "Day 1", cwSearch: true,
       ask: (c) => `${name(c)}'s case is still open: it has not settled yet. Get to know the file, find everyone who holds a lien or is owed a balance on it, and reach out to each of them so we know what is owed before any settlement.`,
       // Day 1: the file is already in CaseWorX. The trainee searches for it there, reads it, and verifies each lien by e-mail (or a call)
-      todo: [(c) => `In 🗂 CaseWorX, search for your assigned file: ${name(c)}${c.caseworx ? ` (file ${c.caseworx})` : ""}, and open it. It is already set up: there is nothing to upload. The case has not settled yet.`, "Get to know the case: the client, the date of loss, the injuries and the treatment.", "In the Doc Hub, read every document on file: the retainer, the itemized bills and each lien letter. Check the Liens tab.", "From those documents, list every provider and every lien holder on the file: who billed, who sent a lien letter, who paid (PIP, the health plan, Medicare or Medicaid).", "Verify each one. In ✉️ Email, press ✉️ New email and write to each one (or call them). Subject: Client's name - Lien holder - Request for Lien Verification. Put the client's full name and date of loss in every e-mail.", "Read each reply. If one comes back unable to locate the account, add what was missing and send it again."],
+      todo: [(c) => `In 🗂 CaseWorX, search for your assigned file: ${name(c)}${c.caseworx ? ` (case ${c.caseNo})` : ""}, and open it. It is already set up: there is nothing to upload. The case has not settled yet.`, "Get to know the case: the client, the date of loss, the injuries and the treatment.", "In the Doc Hub, read every document on file: the retainer, the itemized bills and each lien letter. Check the Liens tab.", "From those documents, list every provider and every lien holder on the file: who billed, who sent a lien letter, who paid (PIP, the health plan, Medicare or Medicaid).", "Verify each one. In ✉️ Email, press ✉️ New email and write to each one (or call them). Subject: Client's name - Lien holder - Request for Lien Verification. Put the client's full name and date of loss in every e-mail.", "Read each reply. If one comes back unable to locate the account, add what was missing and send it again."],
       output: "Every provider and lien holder on the file found in CaseWorX and contacted to verify what is owed.",
       steps: [
         { go: "mail", w: 70, t: "Identify every lien holder and provider, and e-mail each one (the client's full name and DOL in every e-mail)", got: (x) => share(x.c.payees, (p) => verified(x, p) || (out(x).some((m) => m.to === p.email) && !(x.w.mail || []).some((m) => m.dir === "in" && m.fromEmail === p.email && x.refusal.test(m.body || "")))) },
@@ -209,7 +218,7 @@
       <section class="jb-order"><div class="jb-mail jb-case"><span class="jb-fold" aria-hidden="true">📂</span><div><div class="jb-yc">Your Case</div><p class="jb-ask">${E(r.j.ask(c))}</p></div></div></section>
       <div class="jb-body"><div class="jb-mid"><section class="jb-todo"><h3>What to do</h3><ol>${(r.j.todo || r.steps.filter((t) => !t.na).map((t) => t.t)).map((t) => `<li><span>${E(typeof t === "function" ? t(c) : t)}</span></li>`).join("")}</ol>
         <p class="jb-where"><b>🧰 Where:</b> ${(r.j.cwSearch ? ["🗂 CaseWorX"] : []).concat([...new Set(r.j.steps.map((t) => t.go === "drafts" ? "mail" : t.go))].map((k) => `${APP[k][0]} ${APP[k][1]}`)).join(" · ")}</p>
-        ${CMS[r.key] && cwUrl(c) ? `<div class="jb-cms"><h4>🗂 Then, in CaseWorX <small>file ${E(c.caseworx)}</small></h4><ol>${CMS[r.key].map((t) => `<li><span>${E(t)}</span></li>`).join("")}</ol></div>` : ""}
+        ${CMS[r.key] && cwUrl(c) ? `<div class="jb-cms"><h4>🗂 Then, in CaseWorX <small>case ${E(cwRef(c))}</small></h4><ol>${CMS[r.key].map((t) => `<li><span>${E(t)}</span></li>`).join("")}</ol></div>` : ""}
         ${r.j.output ? `<p class="jb-out"><b>🎯 Hand in:</b> ${E(r.j.output)}</p>` : ""}</section>
       ${rv ? `<section class="jb-steps"><h3>${who}'s review <small>of your last submission</small></h3><ol>
         ${rv.steps.map((t) => { const g = t.w ? t.got / t.w : 0; return `<li class="${g >= 1 ? "ok" : g > 0 ? "part" : ""}"><span class="jb-ic">${g >= 1 ? "✓" : g > 0 ? "◐" : "✗"}</span><span class="jb-t">${E(t.t)}</span><b>${t.got}/${t.w}</b></li>`; }).join("")}
@@ -228,7 +237,9 @@
     const uses = (k) => r.j.steps.some((t) => t.go === k);
     const tools = ["file", uses("mail") ? "mail" : uses("drafts") ? "drafts" : "", "sheet"].filter((k) => k && (k === "drafts" || uses(k)));
     // a cwSearch job starts in CaseWorX, so its button comes first
-    const cw = cwFor(r.j, c), cwB = cw ? `<button type="button" class="jb-tool" onclick="CSJobs.openCw('${cw}')">🗂 CaseWorX${r.j.cwSearch ? " <small>search the client</small>" : ""}</button>` : "";
+    // (the CaseWorX card names the file, by its case number, and today's change to it)
+    const cw = cwFor(r.j, c), today = CW_TODAY[r.key] || "";
+    const cwB = cw ? `<button type="button" class="jb-tool jb-cw" onclick="CSJobs.openCw('${cw}')"><span class="jb-cw-h">🗂 CaseWorX${r.j.cwSearch ? " <small>search the client</small>" : ""}</span><small class="jb-cw-f">${E(cwRef(c))} · ${E(name(c))}</small>${today ? `<small class="jb-cw-t">Today: ${E(today)}</small>` : ""}</button>` : "";
     return `<div class="jb-rail" aria-label="Your tools"><h3>🧰 Your tools</h3><p class="jb-rail-n">Each opens in its own window beside the worksheet.</p>
       ${r.j.cwSearch ? "" : `<button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','profile')">📁 Case Profile</button>`}
       ${r.j.cwSearch ? cwB : ""}${tools.map((k) => `<button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','${k}')">${k === "drafts" ? "✉️ Email" : `${APP[k][0]} ${APP[k][1]}`}</button>`).join("")}
@@ -303,5 +314,5 @@
 .sa-steps li{display:flex;gap:8px;align-items:flex-start;font-size:15px;} .sa-steps li i{font-style:normal;font-weight:800;color:#15803D;min-width:18px;}
 `;
   if(typeof document !== "undefined" && document.head){ const s = document.createElement("style"); s.textContent = CSS; document.head.appendChild(s); }
-  window.CSJobs = { JOBS, CMS, cwUrl, has: (m) => !!jobOf(m), result, score: (m) => { const r = result(m); return r ? r.score : 0; }, sync, html, rail, brief, bar, open, openCw, back, submit, tips };
+  window.CSJobs = { JOBS, CMS, cwUrl, cwRef, cwChip, CW_TODAY, has: (m) => !!jobOf(m), result, score: (m) => { const r = result(m); return r ? r.score : 0; }, sync, html, rail, brief, bar, open, openCw, back, submit, tips };
 })();

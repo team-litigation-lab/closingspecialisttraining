@@ -78,6 +78,20 @@ Every day has a scored practice session, played on the stage as one of the day's
 - The best score, the last score and the number of runs are saved to the trainee's account (`progress:<id>` → `practice`). Admin → Trainees shows the best per day (🎯 D1 90 · D3 100), and **✍️ Answers** lists them.
 - Step kinds: `choice` (with a line someone says to you, for the calls), `fields` (typed answers checked by a rule), `number` (a figure to work out) and `order` (steps to put in order). The checks refuse a sim with a question without exactly one right answer or feedback on every option, and `.github/scripts/practice.cjs` plays every sim end to end.
 
+## 🗂 Your CaseWorX case
+
+Each trainee's assigned case is set in 🛡 Admin → Trainees → Case, or with 🎯 Assign on the Case Profile. A trainee with no assigned case gets a fixed pick from their ID. Every case also has a file in the **CaseWorX Training Library**, MC-61 to MC-76 (`caseworx` in `js/ln-desk-cases.js`), under the same case number. The Practice Lab names that file the way the PD track does (`js/cs-jobs.js`):
+
+- **🧪 Practice page:** the title bar shows "🗂 Your CaseWorX case" with the case number and client, and **Open my case**. That opens CaseWorX on the file (`?mock=<MC id>&program=cs`).
+- **Each job's 🧰 Your tools:** the 🗂 CaseWorX card names the file and what changes on it today:
+  - Day 1: search the client and open the file.
+  - Then: update each lien's confirmed balance, enter the health plan's lien, mark each reduction requested, file the executed releases, record each negotiated amount, and check the Settlement tab and file the Closing Statement.
+
+  The work order's "🗂 Then, in CaseWorX" box gives the full steps.
+- **Trainees see the case number, never the MC id**, which is CaseWorX's own rule. Admins see both. The Case Profile's CaseWorX link reads "Open in CaseWorX" for trainees.
+
+`.github/scripts/practice.cjs` checks that the page and every job's card name the file by its case number, never the MC id, and that each card says what changes today.
+
 ## 🧾 Accounting before the file closes
 
 When the closing job is done (the client has signed the Closing Statement), the file doesn't close yet: the disbursement goes through the firm's **Accounting Department** first. In the Lien Desk's ✉️ Email, Accounting (`accounting@lshlawfirm.example`, `LN_FIRM.accounting` in `js/ln-desk-cases.js`) takes a **Disbursement Request | LAST NAME, FIRST NAME** with the client's signed Closing Statement and the fully executed release(s) attached. It refuses a wrong subject line or a missing attachment (that costs email-convention points, as any bounced email does); otherwise it confirms the checks went out as the statement shows them and the client's trust ledger is at $0.00, with a **Disbursement Ledger** for the file. Only then is the file ready to close.
