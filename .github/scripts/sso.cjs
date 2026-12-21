@@ -132,5 +132,40 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
     if (typeof interval !== 'function') f('the renewal should run on a timer');
   }
 
+  // 🔑 Training tools open signed in, as in the CM course: /api/auth/tool-ticket signs a 5-minute Portal-style ticket that
+  // CaseWorX takes (the same secret); a trainee's names only themselves, a trainer's is the Portal's {r: "a"}, and a
+  // tool's ticket (p "tool") never signs anyone in to this program.
+  {
+    const read = (t) => { const [p, sig] = t.split('.'); assert.equal(sig, b64u(crypto.createHmac('sha256', 'portal-sso:' + SECRET).update(p).digest()), 'the tool ticket is signed with the Portal secret'); return JSON.parse(Buffer.from(p.replace(/-/g, '+').replace(/_/g, '/'), 'base64').toString()); };
+    let q = await call(base, '/api/auth/portal', { ticket: ticket({ first: 'Tia', last: 'Tool', b: 'B100926', exp: exp() }) });
+    const tt = q.j.token;
+    q = await call(base, '/api/auth/tool-ticket', {}, tt);
+    assert.equal(q.status, 200, JSON.stringify(q.j));
+    const tp = read(q.j.ticket);
+    assert.deepEqual([tp.first, tp.last, tp.b, tp.p], ['Tia', 'Tool', 'B100926', 'tool']);
+    assert.ok(tp.exp > Date.now() && tp.exp - Date.now() <= 5 * 60 * 1000 + 1000, 'good for 5 minutes');
+    q = await call(base, '/api/auth/portal', { ticket: q.j.ticket });
+    assert.equal(q.status, 401, 'a tool\'s ticket never signs anyone in to this program');
+    const ad = await call(base, '/api/auth/admin', { passphrase: 'admin-pass' });
+    q = await call(base, '/api/auth/tool-ticket', {}, ad.j.token);
+    assert.equal(q.status, 200); assert.equal(read(q.j.ticket).r, 'a', 'a trainer gets the Portal\'s administrator ticket');
+    q = await call(base, '/api/auth/tool-ticket', {});
+    assert.equal(q.status, 401, 'no ticket without a sign-in');
+    const recT = JSON.parse(store.get('cs:trainee:tia-tool--b100926')); recT.archived = true; store.set('cs:trainee:tia-tool--b100926', JSON.stringify(recT));
+    q = await call(base, '/api/auth/tool-ticket', {}, tt);
+    assert.notEqual(q.status, 200, 'an archived trainee gets no tool ticket');
+    q = await call(Object.assign({}, base, { PORTAL_SSO_SECRET: '' }), '/api/auth/tool-ticket', {}, ad.j.token);
+    assert.equal(q.status, 501, 'without the Portal secret there is no tool ticket (the link opens at CaseWorX\'s own sign-in)');
+    // js/lsh-tool-links.js: CaseWorX addresses are tools (the Training Library file, the Call Simulator); the course itself isn't
+    const vm = require('node:vm'), fs = require('node:fs');
+    const sb = { location: { href: 'https://closingspecialisttraining.legalsupporthelp.workers.dev/' }, document: { addEventListener() {} }, URL };
+    sb.window = sb; sb.window.open = () => null; vm.createContext(sb);
+    vm.runInContext(fs.readFileSync(path.join(process.cwd(), 'js/lsh-tool-links.js'), 'utf8'), sb);
+    assert.ok(sb.LSHToolLinks.isTool('https://lshcasemanagementtraining-trainingcrm.pages.dev/?mock=CW-1&program=cs&from=cs'));
+    assert.ok(sb.LSHToolLinks.isTool('https://lshcasemanagementtraining-trainingcrm.pages.dev/?calls=1&program=CS&line=x'));
+    assert.ok(!sb.LSHToolLinks.isTool('https://drive.google.com/file/d/x/view'));
+    assert.ok(!sb.LSHToolLinks.isTool('/handouts/std-closing.pdf'));
+  }
+
   console.log('OK: single sign-on and storage rules hold.');
 })().catch((e) => { console.error(e); process.exit(1); });
