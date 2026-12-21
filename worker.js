@@ -139,6 +139,7 @@ async function readPortalTicket(env, ticket, why = {}) {
   let t; try { t = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(parts[0].replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)))); } catch (e) { why.r = "format"; return null; }
   const exp = Number(t && t.exp);
   if (!exp || Date.now() > exp || exp - Date.now() > PORTAL_TICKET_MAX_MS) { why.r = "expired"; return null; }
+  if (t.p === "tool") { why.r = "format"; return null; }   // a training tool's ticket (/api/auth/tool-ticket): it opens a tool, never a program
   if (t.r === "s") return { system: true };   // the Portal's own server-side tools (sign-in check, registration import): never given to a person
   if (t.r === "a") return { admin: true, name: String(t.n || "").trim().slice(0, 60) };   // an administrator signed in on the Portal (their own admin account)
   const first = String(t.first || "").trim(), last = String(t.last || "").trim(), batch = String(t.b || "").trim();
@@ -374,6 +375,29 @@ export default {
       if (path === "/api/auth/refresh") {
         if (!secure) return json({ token: "" });
         return json({ token: await makeToken(env, tok.role, tok.id, SESSION_IDLE_HOURS) });
+      }
+
+      /* ---------- training tools open signed in (js/lsh-tool-links.js), as in the CM course ----------
+         A fresh Portal-style ticket for the person signed in here, so CaseWorX (which takes the Portal's ticket, signed
+         with the same PORTAL_SSO_SECRET) opens without its log-in page: a trainee as themselves, a trainer as a trainer
+         ({r: "a"}, a fresh one for every tool opened: CaseWorX takes an administrator's ticket once). Good for 5 minutes;
+         p "tool" marks it as a tool's ticket, which no training program takes. */
+      if (path === "/api/auth/tool-ticket") {
+        if (!portalSecret(env)) return json({ error: "not-available" }, 501);
+        const sign = async (t) => { t.j = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(6)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+          const payload = btoa(String.fromCharCode(...enc.encode(JSON.stringify(t)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+          return `${payload}.${await hmac("portal-sso:" + portalSecret(env), payload)}`; };
+        if (tok.role === "a") return json({ ticket: await sign({ r: "a", n: "", p: "tool", exp: Date.now() + 5 * 60 * 1000 }), admin: true });
+        if (tok.role !== "t") return json({ error: "not-available" }, 403);
+        const rec = JSON.parse((await kv.get(`trainee:${tok.id}`)) || "null");
+        if (!rec || rec.approved !== true || rec.archived || rec.rejected) return json({ error: "not-approved" }, 403);
+        const words = String(rec.name || "").trim().split(/\s+/).filter(Boolean);
+        const first = String(rec.firstName || words[0] || "").trim(), last = String(rec.lastName || words.slice(1).join(" ") || "").trim();
+        if (!first || !last) return json({ error: "no-name" }, 400);
+        // The ticket names only the trainee this session belongs to: the name and batch must lead back to the token's own id.
+        const ids = candidateIds(`${first} ${last}`, rec.batch);
+        if (![ids.newId, ids.rawId, ids.legacyId].includes(tok.id)) return json({ error: "identity-mismatch" }, 403);
+        return json({ ticket: await sign({ first, last, b: String(rec.batch || ""), p: "tool", exp: Date.now() + 5 * 60 * 1000 }) });
       }
 
       /* ---------- ✍️ the AI writing review of a submitted work order (js/cs-jobs.js) ----------
