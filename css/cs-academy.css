@@ -466,3 +466,10 @@ html body .topbar .nav .nav-dd-m button:hover,html body .topbar .nav .nav-dd-m a
 /* a laptop screen: the rail's note gives the CaseWorX card its room */
 @media (max-height:900px){ .jb-rail .jb-rail-n{display:none;} .jb-rail{gap:8px;padding:12px;} }
 .jb-rail .jb-cw small.jb-cw-t{color:#1F5FAD;}
+/* a short laptop screen: the start card's padding and gaps tighten so the card fits at (nearly) full size */
+@media (min-width:1000px) and (max-height:820px){
+  .lab-split .lab-stage .px-card.px-intro{padding:clamp(10px,1.8vh,18px) clamp(18px,2.4vw,36px) !important;gap:clamp(6px,1.2vh,12px) !important;}
+  .lab-split .lab-stage .px-card.px-intro .px-desk{padding:8px 14px !important;margin:0 !important;}
+  .lab-split .lab-stage .px-card.px-intro .btn-primary{padding:10px 30px !important;}
+  .lab-split .lab-stage:has(.px-intro) .ai-call,.lab-split .lab-stage:has(.px-intro) [class*="call-bar"]{padding-top:8px !important;padding-bottom:8px !important;}
+}
