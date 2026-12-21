@@ -631,8 +631,9 @@ Object.assign(window.CS_PRACTICE, {
             "Pull every final balance again, in writing",
             "Prepare the itemized Closing Statement for attorney review",
             "Go through it with John Doe line by line and get his signature",
-            "Disburse, holding back any disputed sum",
-            "Collect zero-balance letters and reconcile the ledger to $0.00"
+            "Send Accounting the Disbursement Request with the signed Closing Statement and executed release(s)",
+            "Accounting disburses, holding back any disputed sum, and the ledger reconciles to $0.00",
+            "Collect zero-balance letters and close the file"
           ] },
           { t: "choice", proc: true, q: "Medview Inc. emails a signed letter agreeing to reduce John Doe's bill. What do you do next?", options: [
             { a: "Email John Doe the good news and close the file", fb: "Not yet. The agreed figure goes on the Final Net Sheet first, then the Closing Statement." },
@@ -642,12 +643,12 @@ Object.assign(window.CS_PRACTICE, {
           { t: "choice", proc: true, q: "✓ Check final sheet ties out on John Doe's case. What do you do next?", options: [
             { a: "Draft the Closing Statement to match it exactly, named John Doe – Closing Statement (your name)", ok: true, fb: "Right. Then send it with the Settlement Release Form(s) to the client for review and signature." },
             { a: "Send the Reduction Requests", fb: "Those went out before the sheet was finalized. Next is the Closing Statement." },
-            { a: "Disburse the client's net", fb: "Nothing goes out before the client signs the Closing Statement and the funds clear." }
+            { a: "Send Accounting the Disbursement Request", fb: "Not yet. Accounting disburses only after the client signs the Closing Statement and the funds clear." }
           ] },
-          { t: "choice", proc: true, q: "Every lien, provider and the client's net have been paid. What closes the file?", options: [
+          { t: "choice", proc: true, q: "Accounting has paid every lien, provider and the client's net. What closes the file?", options: [
             { a: "Shredding the paperwork", fb: "Keep it. Save the final disbursement sheet, payoff letters and receipts for audit or future reference." },
-            { a: "Confirm every lien is resolved, reconcile the ledger to $0.00, and save the final disbursement sheet, payoff letters and receipts", ok: true, fb: "Right. Close-out means everything is resolved and documented." },
-            { a: "Telling the providers the case is over", fb: "Close-out is your own check: every lien resolved, the ledger at $0.00, and the documents saved." }
+            { a: "Confirm every lien is resolved and Accounting's ledger is at $0.00, and save the Disbursement Ledger, payoff letters and receipts", ok: true, fb: "Right. Close-out means everything is resolved and documented." },
+            { a: "Telling the providers the case is over", fb: "Close-out is your own check: every lien resolved, Accounting's ledger at $0.00, and the documents saved." }
           ] }
         ]
       }
