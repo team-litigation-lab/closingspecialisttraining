@@ -255,6 +255,29 @@ async function checkIn(kv, id, training) {
   return { ok: true, date: et.date, timeIn: v.timeIn };
 }
 
+/* ---------- Claude (ANTHROPIC_API_KEY on this Worker): the AI writing review's first choice ----------
+   The same call as CaseWorX's (functions/_ai.js callClaude) and the Portal's gateway: CLAUDE_GRADING_MODEL, else
+   claude-sonnet-5-5, with Anthropic's server-side fallback model when a request is declined. 45 seconds at most. */
+async function callClaude(env, system, user) {
+  const model = String(env.CLAUDE_GRADING_MODEL || "").trim() || "claude-sonnet-5-5";
+  const body = { model, max_tokens: 8192, system: system + "\n\nReply with only the JSON object: no code fences and no text before or after it.",
+    messages: [{ role: "user", content: user }], output_config: { effort: "medium" } };
+  const headers = { "Content-Type": "application/json", "x-api-key": String(env.ANTHROPIC_API_KEY).trim(), "anthropic-version": "2026-10-21" };
+  if (/^claude-(sonnet|opus)-5-[56]$|^claude-fable-5-[12]$/.test(model)) { headers["anthropic-beta"] = "server-side-fallback-2026-07-01"; body.fallbacks = "default"; }
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 45000);
+  try {
+    const res = await fetch(String(env.ANTHROPIC_URL || "https://api.anthropic.com").replace(/\/+$/, "") + "/v1/messages", { method: "POST", signal: ctl.signal, headers, body: JSON.stringify(body) });
+    const d = await res.json().catch(() => ({}));
+    if (!res.ok) return { ok: false, status: res.status, error: String((d.error && d.error.message) || `Claude error ${res.status}`) };
+    if (d.stop_reason === "refusal") return { ok: false, status: 502, error: "Claude declined this request." };
+    const text = (d.content || []).filter((b) => b && b.type === "text").map((b) => b.text || "").join("").trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
+    if (!text) return { ok: false, status: 502, error: `Claude returned no text (${d.stop_reason || "empty"}).` };
+    return { ok: true, text, model: d.model || model };
+  } catch (e) {
+    return { ok: false, status: 502, error: ctl.signal.aborted ? "Claude took too long to answer." : "Claude unreachable: " + (e && e.message || e) };
+  } finally { clearTimeout(timer); }
+}
+
 export default {
   async fetch(request, env) {
     const kv = kvOf(env);
@@ -405,7 +428,8 @@ export default {
          and budget as the CMS and the other programs). Needs AI_GATEWAY_SECRET on this Worker, the same value as the Portal's;
          without it the answer is 501 and the work order keeps its rule-based grade alone. */
       if (path === "/api/ai-review") {
-        if (!String(env.AI_GATEWAY_SECRET || "").trim()) return json({ error: "AI review is not switched on for this program yet.", code: "ai-off" }, 501);
+        const claudeKey = String(env.ANTHROPIC_API_KEY || "").trim(), gwKey = String(env.AI_GATEWAY_SECRET || "").trim();
+        if (!claudeKey && !gwKey) return json({ error: "AI review is not switched on for this program yet.", code: "ai-off" }, 501);
         const b = await request.json().catch(() => ({}));
         const cut = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, "").slice(0, n);
         const pieces = (Array.isArray(b.pieces) ? b.pieces : []).slice(0, 8).map((x, i) => ({ label: cut(x && x.label, 120) || "E-mail " + (i + 1), text: cut(x && x.text, 2500) })).filter((x) => x.text.trim());
@@ -420,15 +444,24 @@ export default {
         ].join(" ");
         const user = `Task: ${cut(b.title, 200)}\nWhat the attorney asked: ${cut(b.ask, 600)}\nCase facts: ${cut(b.facts, 800)}\n\n` +
           pieces.map((x) => `### ${x.label}\n${x.text}`).join("\n\n");
-        let r, data = null;
-        try {
-          r = await fetch(String(env.PORTAL_URL || "https://cm-training-activity.pages.dev").replace(/\/+$/, "") + "/api/ai-gateway", {
-            method: "POST", headers: { "Content-Type": "application/json", "X-Gateway-Key": String(env.AI_GATEWAY_SECRET).trim() },
-            body: JSON.stringify({ module: "cs", user: String(tok.id || "cs").slice(0, 80), system, messages: [{ role: "user", text: user }], json: true, maxTokens: 1500 })
-          });
-          data = await r.json().catch(() => null);
-        } catch (e) { return json({ error: "The shared AI gateway is unreachable." }, 502); }
-        if (!data || !data.success) return json({ error: (data && data.error) || "AI review failed (" + (r && r.status) + ")" }, r && r.status === 429 ? 429 : 502);
+        // Claude first (ANTHROPIC_API_KEY on this Worker); the Portal's shared gateway answers when Claude can't, or when there is no key.
+        let data = null, status = 0, why = "";
+        if (claudeKey) {
+          const c = await callClaude(env, system, user);
+          if (c.ok) data = { success: true, text: c.text, model: c.model }; else { why = c.error; status = c.status; console.error("ai-review: Claude failed:", c.status, c.error); }
+        }
+        if (!data && gwKey) {
+          try {
+            const r = await fetch(String(env.PORTAL_URL || "https://cm-training-activity.pages.dev").replace(/\/+$/, "") + "/api/ai-gateway", {
+              method: "POST", headers: { "Content-Type": "application/json", "X-Gateway-Key": gwKey },
+              body: JSON.stringify({ module: "cs", user: String(tok.id || "cs").slice(0, 80), system, messages: [{ role: "user", text: user }], json: true, maxTokens: 1500 })
+            });
+            status = r.status;
+            const g = await r.json().catch(() => null);
+            if (g && g.success) data = g; else why = (g && g.error) || "AI review failed (" + r.status + ")";
+          } catch (e) { why = "The shared AI gateway is unreachable."; status = 502; }
+        }
+        if (!data) return json({ error: why || "AI review failed" }, status === 429 ? 429 : 502);
         let out = null;
         try { const t = String(data.text || ""); out = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); } catch (e) {}
         const n = (v) => Math.max(0, Math.min(100, Math.round(Number(v) || 0)));

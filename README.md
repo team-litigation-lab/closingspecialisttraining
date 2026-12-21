@@ -147,6 +147,7 @@ node .github/scripts/links.cjs http://localhost:8787/ --external
 2. KV: the same `LSH_KV` namespace as the other programs (already in `wrangler.json`); every key is under `cs:`.
 3. Secrets (Settings → Variables and Secrets): `MASTER_ADMIN_PASSWORD` and `PORTAL_SSO_SECRET`, the same values as the Portal's.
 4. `/version` shows the deployed build and whether both secrets are set.
+5. ✍️ The AI writing review of the Lien Desk work orders (every 🧪 Practice Lab job: 20% of the job's grade): `ANTHROPIC_API_KEY` grades with Claude first (`claude-sonnet-5-5`, or `CLAUDE_GRADING_MODEL`; the same call as CaseWorX's), and `AI_GATEWAY_SECRET` (the Portal's shared AI gateway) answers when Claude can't or there is no key. With neither, a job keeps its rule-based grade alone. `.github/scripts/ai-review.cjs` checks all three ways.
 
 `.assetsignore` keeps `worker.js`, `wrangler.json`, the Markdown files, `.github/`, `plan/` and `cards/build_pages.py` out of the published site.
 
