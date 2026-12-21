@@ -71,6 +71,36 @@ button.kpi{cursor:pointer;} button.kpi:hover{border-color:var(--ac-amber);}
 .kpi-bar i{display:block;height:100%;background:var(--ac-amber);}
 /* tier 3: 4 columns × 2 rows of cards */
 .acad-grid{flex:1;min-height:0;display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;grid-template-rows:repeat(2,minmax(0,1fr));gap:10px !important;margin:0 !important;}
+@media (min-width:901px){   /* one screen: the banner and Know Your Tools keep their height; the day cards give way */
+  .acad-dash > .dash-top,.acad-dash > .dash-util{flex:none !important;}
+  .acad-dash > .acad-grid{flex:1 1 0 !important;min-height:0 !important;}
+}
+/* Know Your Tools as CM's: the title, then its one line beside Start → */
+@media (max-width:900px){ .util-card:has(.util-line){display:flex !important;} .util-line{text-align:center;} }
+.util-card:has(.util-line){display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;align-items:center;column-gap:14px;row-gap:8px;padding:10px 12px;}
+.util-card:has(.util-line) .util-pill{grid-column:1 / -1;}
+.util-card:has(.util-line) .util-go{padding:8px 26px;}
+.util-line{margin:0;color:#CBD5E1;font:600 clamp(13px,1.75vh,15px)/1.35 var(--ac-head);}
+.pxd-next-row{flex:none;display:flex;justify-content:center;gap:10px;min-width:0;}
+.pxd-next-row > *{min-width:0;}
+.pxd-next-row .pxd-resume{display:none;}
+@media (min-width:901px){ .acad-dash .dash-top .dash-hero-row{display:none !important;} .pxd-next-row .pxd-resume{display:flex;} }
+.pxd-next{display:inline-flex;align-items:center;gap:8px;max-width:100%;border:0;border-radius:999px;padding:7px 20px;background:linear-gradient(135deg,#F6CF6B,#E2A93B);color:var(--ac-navy);font:600 14px var(--ac-head);cursor:pointer;box-shadow:0 3px 10px rgba(15,23,42,.18);}
+.pxd-next b{font-weight:800;white-space:nowrap;}
+.pxd-next span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pxd-next:hover{filter:brightness(1.05);}
+/* a laptop screen: the dashboard keeps every card's icon and theme with the 🧪 Next activity pill under the cards */
+@media (min-width:901px) and (max-height:860px){
+  .acad-dash{gap:8px;}
+  html body .acad-dash .dash-hero.has-lsh-logo{min-height:72px;padding-top:4px !important;padding-bottom:4px !important;}
+  .acad-dash .ac-head{padding:4px 10px;margin:6px 6px 0;}
+  .acad-dash .ac-body .module-icon{font-size:26px !important;}
+  .acad-dash .day-card .ac-body{flex-direction:row;gap:10px;}   /* the icon beside the theme, so a two-line title keeps its theme */
+  .acad-dash .day-card .ac-theme{text-align:left;}
+  .acad-dash .ac-act > button,.acad-dash .ac-act > a{padding:5px 6px !important;min-height:0 !important;}
+  .acad-dash .ac-foot .dc-foot{padding:5px 4px;}
+  .pxd-next{padding:5px 18px;}
+}
 .acad-card{background:#fff !important;border:1px solid var(--ac-line) !important;border-top:4px solid var(--ac-amber) !important;border-radius:12px !important;box-shadow:0 8px 20px -14px rgba(15,23,42,.5) !important;
   display:flex !important;flex-direction:column;overflow:hidden;min-height:0;padding:0 !important;animation:acIn .35s ease-out both;}
 .acad-card:nth-child(2){animation-delay:.03s} .acad-card:nth-child(3){animation-delay:.06s} .acad-card:nth-child(4){animation-delay:.09s}
@@ -459,6 +489,44 @@ html body .topbar .nav .nav-dd-m button:hover,html body .topbar .nav .nav-dd-m a
 .lab-hub > .cw-chip button{flex:none;border:0;border-radius:999px;padding:6px 14px;background:linear-gradient(135deg,#E8B84B,#D49A2A);color:var(--ac-navy);font:800 13.5px var(--ac-head);cursor:pointer;white-space:nowrap;}
 .lab-hub > .cw-chip button:hover{filter:brightness(1.06);}
 @media (max-width:1100px){ .lab-hub > .cw-chip{position:static;max-width:none;align-self:flex-start;background:var(--ac-navy);} }
+/* 🧪 The Practice page, as CM's (js/cs-practice-days.js): Any day row → Day tabs → the day's Tools row and its activity cards */
+.pxd > .lab-lead{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.pxd-any,.pxd-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.pxd-k{font:800 12px var(--ac-mono);letter-spacing:.12em;text-transform:uppercase;color:#B45309;margin-right:4px;}
+.pxd-tools .pxd-k{color:#F2A65E;}
+.pxd-chip{border:1px solid var(--ac-line);background:#fff;color:var(--ac-navy);border-radius:999px;padding:7px 14px;font:800 14px var(--ac-head);cursor:pointer;}
+.pxd-chip:hover{border-color:var(--ac-amber);background:#FFF7ED;}
+.pxd-chip span{color:#D97706;}
+.pxd-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;}
+.pxd-tab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;min-width:0;border:1px solid var(--ac-line);background:#fff;border-radius:10px;padding:7px 12px;cursor:pointer;color:var(--ac-navy);}
+.pxd-tab b{font:800 16px var(--ac-head);}
+.pxd-tab small{font:600 13px/1.3 var(--ac-head);color:#475569;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pxd-tab i{font:700 11.5px var(--ac-mono);font-style:normal;color:#B45309;}
+.pxd-tab.on{background:var(--ac-navy);border-color:var(--ac-navy);color:#fff;box-shadow:0 3px 0 var(--ac-amber);}
+.pxd-tab.on small{color:#CBD5E1;}
+.pxd-tab.on i{color:#F2A65E;}
+.pxd-day{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--ac-line);border-radius:14px;padding:12px 14px;}
+.pxd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.pxd-head h2{margin:0;font:800 clamp(18px,2.6vh,24px)/1.2 var(--ac-head);color:var(--ac-navy);}
+.pxd-n{font:800 12.5px var(--ac-mono);color:#64748B;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;}
+.pxd-tools{background:var(--ac-navy);border-radius:10px;padding:7px 12px;}
+.pxd-tool{border:0;border-radius:999px;padding:5px 12px;background:#FFF7ED;color:var(--ac-navy);font:800 13px var(--ac-head);cursor:pointer;}
+.pxd-tool:hover{background:#FDE68A;}
+.lab-hub.pxd .pxd-grid{flex:1;min-height:0;grid-template-columns:repeat(var(--pxd-cols,4),minmax(0,1fr)) !important;grid-auto-rows:minmax(0,1fr);overflow:visible;}
+.lab-hub.pxd .lab-card{min-height:0;}
+.lab-hub.pxd .lab-card-b{min-height:0;}
+.lab-hub.pxd .lab-desc{-webkit-line-clamp:4;}
+.lab-hub.pxd .lab-open{flex:none;margin-top:8px !important;}
+.lab-hub.pxd .lab-desc{flex:0 0 auto !important;}
+.lab-hub.pxd .lab-card-b > *:not(.pxd-steps){flex-shrink:0;}
+.pxd-steps{flex:0 1 auto;min-height:0;overflow:hidden;margin:6px 0 0;padding:0;list-style:none;counter-reset:pxs;display:flex;flex-direction:column;gap:4px;font:600 13.5px/1.35 var(--ac-head);color:var(--ac-navy);}
+.pxd-steps li{counter-increment:pxs;position:relative;flex:none;padding-left:24px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pxd-steps li::before{content:counter(pxs);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:var(--ac-navy);color:#fff;font:800 10.5px/17px var(--ac-mono);text-align:center;}
+.pxd-steps .pxd-more{padding-left:24px;color:#64748B;}
+.pxd-steps .pxd-more::before{content:none;}
+.pxd-meta{margin:auto 0 4px !important;font:700 12px/1.3 var(--ac-mono);color:#64748B;letter-spacing:.02em;}
+.lab-hub.pxd .lab-status{margin:0 !important;}
+@media (max-width:1100px){ .pxd-tabs{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));} .lab-hub.pxd .pxd-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-auto-rows:auto;} }
 .jb-rail .jb-tool.jb-cw{flex-wrap:wrap;row-gap:1px;}
 .jb-rail .jb-cw .jb-cw-h{flex:1 1 auto;min-width:0;}
 .jb-rail .jb-cw::after{order:1;}

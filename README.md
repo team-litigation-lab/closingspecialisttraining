@@ -78,6 +78,21 @@ Every day has a scored practice session, played on the stage as one of the day's
 - The best score, the last score and the number of runs are saved to the trainee's account (`progress:<id>` → `practice`). Admin → Trainees shows the best per day (🎯 D1 90 · D3 100), and **✍️ Answers** lists them.
 - Step kinds: `choice` (with a line someone says to you, for the calls), `fields` (typed answers checked by a rule), `number` (a figure to work out) and `order` (steps to put in order). The checks refuse a sim with a question without exactly one right answer or feedback on every option, and `.github/scripts/practice.cjs` plays every sim end to end.
 
+## 🧪 The Practice page, as in Case Management
+
+The 🧪 **Practice** page is laid out as the Case Management course's (`js/cs-practice-days.js`, styles under "The Practice page, as CM's" in `css/cs-academy.css`):
+
+- the title bar with your 🗂 CaseWorX case and **Open my case**, then an **Any day** row: 📁 Case File, ✉️ Email, ✍️ Drafting Tool, 📊 Net Sheet and 📇 Case Profile;
+- **Day 1–5 tabs** (each says how many of the day's activities are done); the page shows one day at a time, starting on the trainee's current day (the first day not finished), and remembers the day picked in this browser;
+- for the picked day, **one 🛠 Tools for this session row**: each tool the day's activities are worked in, once, opening on the first of the day's activities worked in it (a job's Lien Desk tab, or a simulation's portal);
+- the day's activity cards, each with what you'll do (the job's steps, or the simulation's scenarios), its status, and its own **Open** button, every one on screen at 1366×768.
+
+The dashboard follows CM's too: the banner on one row, 🧰 **Know Your Tools** with its one line beside **Start →**, the day cards, and under them **🧪 Next activity** (the first Practice Lab activity not done yet) beside **▶ Continue where you left off**.
+
+## 🔗 Every link and button works
+
+`.github/scripts/links.cjs` (CI) reads every link and button, as CM's `links.cjs` does, on the dashboard, the Scorecard, every 📁 Case Profile tab, every 🗂 Lien Desk tab, the Practice page (each Day tab), every day's Objectives and every step of its deck, and every Practice Lab activity. An in-page `#id` must be on the page, a same-site address (a link, a deck picture, a document in a frame) must answer 200, an external one must be a well-formed address, every function an `onclick` calls must exist, `goto('view')` must be a page the app draws, `goto('lab', id)` an activity and `goto('day', n)` a day, and no `href="#"` is a dead end.
+
 ## 🗂 Your CaseWorX case
 
 Each trainee's assigned case is set in 🛡 Admin → Trainees → Case, or with 🎯 Assign on the Case Profile. A trainee with no assigned case gets a fixed pick from their ID. Every case also has a file in the **CaseWorX Training Library**, MC-61 to MC-76 (`caseworx` in `js/ln-desk-cases.js`), under the same case number. The Practice Lab names that file the way the PD track does (`js/cs-jobs.js`):
@@ -123,7 +138,7 @@ Everything is in `LSH_KV` under the **`cs:`** prefix, so it never mixes with Lie
 
 ## Checks (GitHub Actions)
 
-`.github/workflows/checks.yml` runs the same checks as Lien Negotiator on every pull request and push to `main`: syntax and files, single sign-on and storage rules (every key under `cs:`), the Worker build (dry run), the browser smoke test (all five days, desktop and phone), every step fitting on one screen, the Lien Desk played end to end (its rounds on Days 3 and 5), and WCAG AA contrast.
+`.github/workflows/checks.yml` runs the same checks as Lien Negotiator on every pull request and push to `main`: syntax and files, single sign-on and storage rules (every key under `cs:`), the Worker build (dry run), the browser smoke test (all five days, desktop and phone), every step fitting on one screen, every link and button resolving (`links.cjs`), the Lien Desk played end to end (its rounds on Days 3 and 5), and WCAG AA contrast.
 
 ```bash
 node .github/scripts/check-site.mjs && node .github/scripts/sso.cjs
@@ -131,7 +146,7 @@ node .github/scripts/check-site.mjs && node .github/scripts/sso.cjs
 
 ```bash
 MASTER_ADMIN_PASSWORD=ci-admin PORTAL_SSO_SECRET=ci-portal node .github/scripts/server.mjs 8787 &
-node .github/scripts/smoke.cjs http://localhost:8787/ && node .github/scripts/fit.cjs http://localhost:8787/ && node .github/scripts/desk.cjs http://localhost:8787/
+node .github/scripts/smoke.cjs http://localhost:8787/ && node .github/scripts/fit.cjs http://localhost:8787/ && node .github/scripts/links.cjs http://localhost:8787/ && node .github/scripts/desk.cjs http://localhost:8787/
 ```
 
 ## Deploy (Cloudflare Workers)
