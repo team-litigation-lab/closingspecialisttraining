@@ -91,7 +91,7 @@ The dashboard follows CM's too: the banner on one row, 🧰 **Know Your Tools** 
 
 ## 🔗 Every link and button works
 
-`.github/scripts/links.cjs` (CI) reads every link and button, as CM's `links.cjs` does, on the dashboard, the Scorecard, every 📁 Case Profile tab, every 🗂 Lien Desk tab, the Practice page (each Day tab), every day's Objectives and every step of its deck, and every Practice Lab activity. An in-page `#id` must be on the page, a same-site address (a link, a deck picture, a document in a frame) must answer 200, an external one must be a well-formed address, every function an `onclick` calls must exist, `goto('view')` must be a page the app draws, `goto('lab', id)` an activity and `goto('day', n)` a day, and no `href="#"` is a dead end.
+`.github/scripts/links-pages.cjs` (CI, beside `links.cjs`) reads every link and button, as CM's `links.cjs` does, on the dashboard, the Scorecard, every 📁 Case Profile tab, every 🗂 Lien Desk tab, the Practice page (each Day tab), every day's Objectives and every step of its deck, and every Practice Lab activity. An in-page `#id` must be on the page, a same-site address (a link, a deck picture, a document in a frame) must answer 200, an external one must be a well-formed address, every function an `onclick` calls must exist, `goto('view')` must be a page the app draws, `goto('lab', id)` an activity and `goto('day', n)` a day, and no `href="#"` is a dead end.
 
 ## 🗂 Your CaseWorX case
 
@@ -121,6 +121,7 @@ When the closing job is done (the client has signed the Closing Statement), the 
 As in every LSH program: trainees sign in once, on the LSH Training Portal, and open this program from LSH Academy Index. The Portal sends them here with a signed, short-lived ticket (`?ticket=…`); `js/portal-gate.js` posts it to `/api/auth/portal`, and the Worker signs the trainee in and approves them. Someone who opens this site's link directly gets the *Admin* sign-in (`MASTER_ADMIN_PASSWORD`); a name + batch typed here is refused.
 
 - **🔓 Signed in until 8 hours with no activity** (the Training Portal's rule): closing the tab or the browser doesn't sign anyone out, a trainer or a trainee. A session token lasts 8 hours (`SESSION_IDLE_HOURS` in `worker.js`), and a page of the course that is open and in view renews it every 10 minutes (`/api/auth/refresh`, `js/lsh-session.js`, loaded in `<head>`; it asks nothing while the tab is in the background). 8 hours with no page of the course open, **Log out**, or access revoked on the Portal ends it; a token that has run out is never renewed (the trainee comes back in from the Portal, a trainer signs in again), and a page opens signed out instead of failing. A trainee's ticket on that device drops a trainer's token kept there. (It was 12 hours for a trainer however busy, and 30 days for a trainee, renewed for 60 days more.) `js/lsh-session.js` is the same file in every LSH course repo; change it in all of them. The Portal's ticket itself is still good for a few minutes, once. `.github/scripts/sso.cjs` checks 7 hours idle signed in and 9 hours idle signed out.
+- **🔑 CaseWorX opens signed in**, as in the CM course: every link to CaseWorX (the trainee's Training Library file, the 📞 Call Simulator) carries a fresh, 5-minute Portal-style ticket, so CaseWorX opens on the trainee's own account (a trainer's on their trainer account), never its log-in page. `js/lsh-tool-links.js` (the same file as the CM course's) adds it on the way out; `/api/auth/tool-ticket` in `worker.js` signs it with `PORTAL_SSO_SECRET`. A tool's ticket (`p: "tool"`) never signs anyone in to this program. Without the secret the link opens as it is, at CaseWorX's own sign-in.
 
 ## What's saved
 
@@ -138,7 +139,7 @@ Everything is in `LSH_KV` under the **`cs:`** prefix, so it never mixes with Lie
 
 ## Checks (GitHub Actions)
 
-`.github/workflows/checks.yml` runs the same checks as Lien Negotiator on every pull request and push to `main`: syntax and files, single sign-on and storage rules (every key under `cs:`), the Worker build (dry run), the browser smoke test (all five days, desktop and phone), every step fitting on one screen, every link and button resolving (`links.cjs`), the Lien Desk played end to end (its rounds on Days 3 and 5), and WCAG AA contrast.
+`.github/workflows/checks.yml` runs the same checks as Lien Negotiator on every pull request and push to `main`: syntax and files, single sign-on and storage rules (every key under `cs:`), the Worker build (dry run), the browser smoke test (all five days, desktop and phone), every step fitting on one screen, every link and button resolving (`links.cjs`, as in the CM course: same-site files answer 200, every onclick names a function that exists, external links are well-formed and open in a new tab, no dead `#`, and a CaseWorX link gets its ticket; `links-pages.cjs` walks every page again, each 🧪 Practice day tab included, and checks every goto() names a page, day or activity that exists), the Lien Desk played end to end (its rounds on Days 3 and 5), and WCAG AA contrast.
 
 ```bash
 node .github/scripts/check-site.mjs && node .github/scripts/sso.cjs
@@ -147,6 +148,12 @@ node .github/scripts/check-site.mjs && node .github/scripts/sso.cjs
 ```bash
 MASTER_ADMIN_PASSWORD=ci-admin PORTAL_SSO_SECRET=ci-portal node .github/scripts/server.mjs 8787 &
 node .github/scripts/smoke.cjs http://localhost:8787/ && node .github/scripts/fit.cjs http://localhost:8787/ && node .github/scripts/links.cjs http://localhost:8787/ && node .github/scripts/desk.cjs http://localhost:8787/
+```
+
+To debug links, add `--external`: every outside address (the Portal, NPI lookups, CMS, …) is fetched too and must answer.
+
+```bash
+node .github/scripts/links.cjs http://localhost:8787/ --external
 ```
 
 ## Deploy (Cloudflare Workers)

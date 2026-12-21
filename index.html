@@ -624,17 +624,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <link rel="stylesheet" href="/css/lsh-nexus.css?v=2026.12.04b">
 <script src="/js/portal-gate.js?v=2026.11.27-session"></script>
 <script src="/js/lsh-session.js?v=1"></script>   <!-- 🔓 signed in until 8 hours with no activity (before the page reads its tokens) -->
+<script src="/js/lsh-tool-links.js?v=1"></script>   <!-- 🔑 CaseWorX opens signed in: every link to it carries a fresh ticket, as in the CM course -->
 <script src="/js/cs-decks.js?v=2026.12.17ac"></script>
 <script src="/js/cs-practice.js?v=2026.12.17ac"></script>
 <script src="/js/hs-practice.js?v=2026.12.03kc"></script>
 <script src="/js/lv-practice.js?v=2026.12.03kc"></script>
 <script src="/js/portal-practice.js?v=2026.12.11f"></script>
 <script src="/js/call-practice.js?v=2026.12.11e"></script>
-<script src="/js/cs-checks.js?v=2026.12.10e"></script>
+<script src="/js/cs-checks.js?v=2026.12.21ac"></script>
 <script src="/js/cs-presenter.js?v=2026.12.04ls"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.04g"></script>
-<script src="/js/cs-course.js?v=2026.12.17ac"></script>
+<script src="/js/cs-course.js?v=2026.12.21ac"></script>
 <script src="/js/lsh-scorecard.js?v=2026.12.03-eapa"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
 <script src="/js/lsh-admin-shell.js?v=2026.12.09v5"></script>   <!-- 🛡 Admin in the EA / PA sections -->
 <script src="/js/cs-tracking.js?v=2026.12.09v5"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
@@ -894,10 +895,15 @@ function toast(msg){
 }
 
 /* ---------- the Worker ---------- */
-async function api(path, body){
+// The signed-in person's headers (js/lsh-tool-links.js asks the Worker for a tool's ticket with them).
+function authHeaders(){
   const h = {"Content-Type":"application/json"};
   const tok = state.adminToken || state.authToken;
   if(tok) h.Authorization = "Bearer " + tok;
+  return h;
+}
+async function api(path, body){
+  const h = authHeaders();
   const r = await fetch(path, {method:"POST", headers:h, body:JSON.stringify(body || {})});
   const j = await r.json().catch(() => ({}));
   if(r.status === 401 && path.startsWith("/api/storage")){ await logout(); throw new Error("Sign-in required"); }
@@ -1944,7 +1950,7 @@ function render(){
 <script src="/js/cs-practice-days.js?v=2026.12.21"></script>
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js"></script>
-<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.21pxd">
+<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.21pxdcw">
 <script src="/js/lsh-fit-text.js?v=2026.12.17"></script>
     <!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an LSH admin presses it in the Portal -->
     <script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>
