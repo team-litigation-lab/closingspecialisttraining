@@ -3,7 +3,8 @@
 // stand-in Claude API and a stand-in Portal gateway, three ways:
 //   1. ANTHROPIC_API_KEY set: the review goes straight to the Claude API (key, version, model, JSON schema, fallbacks sent);
 //   2. only AI_GATEWAY_SECRET set: the review goes through the Portal's shared gateway, as before;
-//   3. both set and the Claude API fails: the gateway answers instead.
+//   3. both set and the Claude API fails: the gateway answers instead;
+//   4. both set and Claude answers with no score (twice): never a 0/100, the gateway answers instead.
 // Each time the grade blends 80/20 and the review shows on the work order.
 // Usage: node .github/scripts/ai-review.cjs   (needs Playwright)
 const { chromium } = require('playwright');
@@ -13,7 +14,7 @@ const b64u = (b) => Buffer.from(b).toString('base64').replace(/\+/g, '-').replac
 const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(crypto.createHmac('sha256', 'portal-sso:ci-portal').update(p).digest())}`; };
 const GW = 8941;
 const REVIEW = { score: 70, summary: 'Clear requests; add a sign-off.', items: [{ label: 'E-mail 1', score: 70, good: 'Names the client and DOL.', fix: 'Close with your name and the firm.' }] };
-let claudeFails = false;
+let claudeFails = false, claudeEmpty = false;
 const seen = [];
 const stub = http.createServer((req, res) => { let b = ''; req.on('data', (c) => (b += c)); req.on('end', () => {
   const body = JSON.parse(b || '{}'); seen.push({ path: req.url, headers: req.headers, body });
@@ -21,6 +22,7 @@ const stub = http.createServer((req, res) => { let b = ''; req.on('data', (c) =>
   if (req.url === '/v1/messages') {
     if (claudeFails) { res.writeHead(529); return res.end(JSON.stringify({ type: 'error', error: { type: 'overloaded_error', message: 'Overloaded' } })); }
     res.writeHead(200);
+    if (claudeEmpty) return res.end(JSON.stringify({ id: 'msg_0', type: 'message', role: 'assistant', model: body.model, stop_reason: 'end_turn', content: [{ type: 'text', text: '{}' }] }));
     return res.end(JSON.stringify({ id: 'msg_1', type: 'message', role: 'assistant', model: body.model, stop_reason: 'end_turn',
       content: [{ type: 'thinking', thinking: '', signature: 'x' }, { type: 'text', text: JSON.stringify(REVIEW) }] }));
   }
@@ -75,6 +77,10 @@ async function run(label, port, extraEnv) {
     claudeFails = true;
     r = await run('fallback', 8944, { ANTHROPIC_API_KEY: 'sk-test', AI_GATEWAY_SECRET: 'gw-test' });
     assert.deepEqual(r.calls.map((x) => x.path), ['/v1/messages', '/api/ai-gateway'], 'the Claude API first, then the gateway');
-    console.log(`OK: the AI writing review reads the trainee's e-mails with Claude (straight from the Claude API, through the Portal's gateway, and the gateway when the API fails) and counts 20% (work ${r.rules}, writing 70, grade ${r.want}).`);
+    // 4. a grade with no score is never counted as 0/100: asked again once, then the gateway answers
+    claudeFails = false; claudeEmpty = true;
+    r = await run('no score', 8945, { ANTHROPIC_API_KEY: 'sk-test', AI_GATEWAY_SECRET: 'gw-test' });
+    assert.deepEqual(r.calls.map((x) => x.path), ['/v1/messages', '/v1/messages', '/api/ai-gateway'], 'a scoreless answer is retried once, then the gateway');
+    console.log(`OK: the AI writing review reads the trainee's e-mails with Claude (straight from the Claude API, through the Portal's gateway, the gateway when the API fails or gives no score) and counts 20% (work ${r.rules}, writing 70, grade ${r.want}).`);
   } finally { stub.close(); }
 })().catch((e) => { console.error(e); process.exit(1); });

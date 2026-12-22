@@ -90,6 +90,7 @@ async function makeToken(env, role, subject, hours = SESSION_IDLE_HOURS) {
    re-run on Anthropic's recommended fallback model (fallbacks: "default"). Returns {out, model} or {error, status}.
    ANTHROPIC_BASE_URL (optional) points the call elsewhere, for the local check (.github/scripts/ai-review.cjs). */
 const CLAUDE_MODEL = "claude-opus-5-6";
+const CLAUDE_TIMEOUT_MS = 90000;   // a hung call ends with an answer the page can show, not an open request
 const REVIEW_ITEM = { type: "object", additionalProperties: false, required: ["label", "score", "good", "fix"],
   properties: { label: { type: "string" }, score: { type: "integer" }, good: { type: "string" }, fix: { type: "string" } } };
 const REVIEW_SCHEMA = { type: "object", additionalProperties: false, required: ["score", "summary", "items"],
@@ -102,21 +103,26 @@ async function claudeReview(env, system, user) {
     "anthropic-version": "2026-10-21", "anthropic-beta": "server-side-fallback-2026-07-01" };
   for (let attempt = 0; attempt < 2; attempt++) {
     let r, m = null;
-    try { r = await fetch(url, { method: "POST", headers, body }); m = await r.json().catch(() => null); }
-    catch (e) { return { error: "The Claude API is unreachable.", status: 502 }; }
+    try { r = await fetch(url, { method: "POST", headers, body, signal: AbortSignal.timeout(CLAUDE_TIMEOUT_MS) }); m = await r.json().catch(() => null); }
+    catch (e) { return { error: e && e.name === "TimeoutError" ? "The AI took too long to answer. Submit again to retry." : "The Claude API is unreachable.", status: 502 }; }
     if (!r.ok || !m) {
-      const why = (m && m.error && m.error.message) || "";
-      if (r.status === 401 || r.status === 403) return { error: "The Claude API key on this program was refused. " + why, status: 502 };
+      // Anthropic's own message goes to the Worker's log (Cloudflare → Workers → Logs), not to the trainee.
+      console.log("claudeReview", r.status, (m && m.error && m.error.message) || "");
+      if (r.status === 401 || r.status === 403) return { error: "The Claude API key on this program was refused. Tell your trainer.", status: 502 };
       if (r.status === 429 || r.status === 529) return { error: "The AI is busy right now. Submit again in a minute.", status: 429 };
-      return { error: ("AI review failed (" + r.status + ") " + why).trim(), status: 502 };
+      return { error: "AI review failed (" + r.status + "). Submit again to retry.", status: 502 };
     }
     // Read stop_reason before the text: a refusal or a schema miss carries no usable grade (a schema miss can pass on a retry).
     if (m.stop_reason === "schema_enforcement_failed" && attempt === 0) continue;
     if (m.stop_reason === "refusal") return { error: "The AI declined to review this writing.", status: 502 };
     if (m.stop_reason !== "end_turn") return { error: "The AI review came back incomplete (" + m.stop_reason + "). Submit again to retry.", status: 502 };
     const texts = (m.content || []).filter((b) => b.type === "text");
-    try { return { out: JSON.parse(texts[texts.length - 1].text), model: m.model }; }
-    catch (e) { return { error: "The AI review came back unreadable. Submit again to retry.", status: 502 }; }
+    let out = null;
+    try { out = JSON.parse(texts[texts.length - 1].text); } catch (e) {}
+    // A grade without a score is no grade: never let it count as 0/100.
+    if (out && typeof out === "object" && Number.isFinite(Number(out.score)) && typeof out.score !== "boolean") return { out, model: m.model };
+    if (attempt === 0) continue;
+    return { error: "The AI review came back unreadable. Submit again to retry.", status: 502 };
   }
   return { error: "The AI review came back unreadable. Submit again to retry.", status: 502 };
 }
@@ -444,6 +450,11 @@ export default {
       if (path === "/api/ai-review") {
         const hasClaude = !!String(env.ANTHROPIC_API_KEY || "").trim(), hasGateway = !!String(env.AI_GATEWAY_SECRET || "").trim();
         if (!hasClaude && !hasGateway) return json({ error: "AI review is not switched on for this program yet.", code: "ai-off" }, 501);
+        // Billed per call: only a trainer or a trainee still on the program (not archived, rejected or unapproved).
+        if (tok.role === "t") {
+          const me = JSON.parse((await kv.get(`trainee:${tok.id}`)) || "null");
+          if (!me || me.approved !== true || me.archived || me.rejected) return json({ error: "AI review is for trainees on the program." }, 403);
+        }
         const b = await request.json().catch(() => ({}));
         const cut = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, "").slice(0, n);
         const pieces = (Array.isArray(b.pieces) ? b.pieces : []).slice(0, 8).map((x, i) => ({ label: cut(x && x.label, 120) || "E-mail " + (i + 1), text: cut(x && x.text, 2500) })).filter((x) => x.text.trim());
@@ -470,7 +481,7 @@ export default {
         let r, data = null;
         try {
           r = await fetch(String(env.PORTAL_URL || "https://cm-training-activity.pages.dev").replace(/\/+$/, "") + "/api/ai-gateway", {
-            method: "POST", headers: { "Content-Type": "application/json", "X-Gateway-Key": String(env.AI_GATEWAY_SECRET).trim() },
+            method: "POST", signal: AbortSignal.timeout(CLAUDE_TIMEOUT_MS), headers: { "Content-Type": "application/json", "X-Gateway-Key": String(env.AI_GATEWAY_SECRET).trim() },
             body: JSON.stringify({ module: "cs", user: String(tok.id || "cs").slice(0, 80), system, messages: [{ role: "user", text: user }], json: true, maxTokens: 1500 })
           });
           data = await r.json().catch(() => null);

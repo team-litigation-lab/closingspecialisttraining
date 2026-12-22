@@ -181,7 +181,7 @@
     const S = st(), id = m.id, ps = pieces(r), rec = () => (S.progress.practice || {})[id];
     if(!ps.length || typeof window.api !== "function") return;
     const c = r.x.c;
-    rec().review.ai = { pending: true }; if(window.render) window.render();
+    rec().review.ai = { pending: true, at: new Date().toISOString() }; if(window.render) window.render();
     let ai = null, err = "";
     try{ ai = await window.api("/api/ai-review", { sim: m.sim, title: r.j.title, ask: r.j.ask(c), pieces: ps,
       facts: `Client ${name(c)}, date of loss ${c.dol}, case ${c.caseNo}. Lien holders and providers: ${c.payees.map((p) => p.name).join("; ")}.` }); }
@@ -197,6 +197,8 @@
   }
   function aiHtml(rv){
     const a = rv && rv.ai; if(!a) return "";
+    // A review still "pending" after 3 minutes never finished (the page was closed or reloaded meanwhile): say so.
+    if(a.pending && Date.now() - Date.parse(a.at || 0) > 180000) return `<section class="jb-ai"><h3>✍️ Writing review <small>AI</small></h3><p class="jb-ai-n">The AI review didn't finish (the page was closed or reloaded while it read). Your grade is the work alone: submit again to have your writing reviewed.</p></section>`;
     if(a.pending) return `<section class="jb-ai"><h3>✍️ Writing review <small>AI</small></h3><p class="jb-ai-n">Reading your e-mails…</p></section>`;
     if(a.error) return a.error === "off" ? "" : `<section class="jb-ai"><h3>✍️ Writing review <small>AI</small></h3><p class="jb-ai-n">The AI review couldn't run this time (${E(a.error)}). Your grade is the work alone; submit again to retry.</p></section>`;
     return `<section class="jb-ai"><h3>✍️ Writing review <small>AI · ${a.score}/100 · counts ${Math.round(AI_W * 100)}% of the grade</small></h3>
