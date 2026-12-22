@@ -504,6 +504,16 @@ export default {
         }
         return json({ error: BLOCK_MSG, code: "access-offboarded" }, 403);
       }
+      // ⏸ a trainee a trainer here removed (archived) or rejected: the same, at once rather than when the session runs out.
+      // Their own record still reads (it says archived or rejected, so the page shows "Access paused"); nothing else does,
+      // and the session isn't renewed. Restore access lets them straight back in. Not-yet-approved trainees are unaffected.
+      if (secure && tok.role === "t") {
+        const ownRecord = path === "/api/storage/get" && (await bodyOf(request.clone())).key === `trainee:${tok.id}`;
+        if (!ownRecord) {
+          let me = null; try { me = JSON.parse((await kv.get(`trainee:${tok.id}`)) || "null"); } catch (e) { me = null; }
+          if (me && (me.archived || me.rejected)) return json({ error: PAUSE_MSG, code: "access-paused" }, 403);
+        }
+      }
 
       /* ---------- 🔓 a session in use is renewed (js/lsh-session.js): 8 hours from now (SESSION_IDLE_HOURS) ----------
          A page of the course that is open and in view asks every 10 minutes, so a trainer's tab left open through a long

@@ -230,6 +230,18 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
       assert.equal(q.status, 403, `${k}: a trainee whose access was removed saves nothing`); assert.equal(q.j.code, 'access-paused');
     }
     assert.equal(cur().lastActive, 'now');
+    // ⏸ and reads nothing but their own record (which says archived, so the page shows "Access paused"); the session
+    // isn't renewed; Restore access lets them straight back in
+    q = await call(base, '/api/storage/get', { key }, pTok); assert.equal(q.status, 200); assert.equal(JSON.parse(q.j.value).archived, true);
+    for (const [p, b] of [['/api/storage/get', { key: 'progress:pia-protect--b100926' }], ['/api/storage/get-many', { keys: [key] }], ['/api/storage/get', { key: 'settings:course' }], ['/api/auth/refresh', {}], ['/api/checkin', {}]]) {
+      q = await call(base, p, b, pTok); assert.equal(q.status, 403, `${p} ${JSON.stringify(b)}: a removed trainee is refused`); assert.equal(q.j.code, 'access-paused');
+    }
+    store.set('cs:' + key, JSON.stringify(Object.assign(cur(), { archived: false, rejected: true })));
+    q = await call(base, '/api/auth/refresh', {}, pTok); assert.equal(q.status, 403, 'a rejected trainee\'s session isn\'t renewed');
+    const back = cur(); delete back.archived; delete back.rejected; store.set('cs:' + key, JSON.stringify(back));
+    q = await call(base, '/api/storage/get', { key: 'progress:pia-protect--b100926' }, pTok); assert.equal(q.status, 200, 'Restore access lets them back in');
+    q = await call(base, '/api/auth/refresh', {}, pTok); assert.equal(q.status, 200);
+    store.set('cs:' + key, JSON.stringify(Object.assign(cur(), { archived: true })));
     for (const p of ['/api/auth/portal', '/api/auth/admin', '/api/auth/trainee', '/api/checkin', '/api/storage/get', '/api/storage/set', '/api/ai-review']) {
       for (const raw of ['null', '7', '"x"', '[]', '{']) {
         const r2 = await worker.fetch(new Request('http://x' + p, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tTok }, body: raw }), base);

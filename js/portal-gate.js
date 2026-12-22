@@ -65,6 +65,9 @@ var pending = null;     // the trainee the Portal vouched for, until their regis
 var notice = "";
 var secretMissing = false;   // single sign-on is on but this Worker has no PORTAL_SSO_SECRET: nobody can be signed in
 
+// The sign-in screen is drawn before the Portal's answer comes back: draw it again so a refusal (access revoked, an
+// expired link…) is shown, rather than a sign-in screen with no word of why.
+function showNotice(){ try{ if(typeof state !== "undefined" && !state.isAdmin && !state.traineeId && typeof render === "function") render(); }catch(e){} }
 function esc(t){ return String(t==null?"":t).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
 
 window.portalGate = {
@@ -105,14 +108,14 @@ window.portalGate = {
       // shared computer) is signed out first, or it would open the trainee's dashboard instead of the admin screen.
       if((j.code === "admin-password" || j.admin) && state.traineeId){ try{ await logout(); }catch(e){} }
       if(j.code === "admin-password"){ wantAdmin = true; uncover(0); return; }   // administrators always type the admin password: straight to that prompt
-      if(!r.ok || !j.token){ notice = j.error || "We couldn't sign you in from the LSH Training Portal. Open the program from the Portal again."; uncover(0); return; }
+      if(!r.ok || !j.token){ notice = j.error || "We couldn't sign you in from the LSH Training Portal. Open the program from the Portal again."; showNotice(); uncover(0); return; }
       if(j.admin){ setAdminToken(j.token); uncover(250); return; }                                        // an admin signed in on the Portal: no password here (boot picks up the token)
       if(state.adminToken) setAdminToken("");   // a trainee's ticket: no trainer stays signed in on this device (a trainer's sign-in outlasts the tab: js/lsh-session.js)
       if(state.traineeId && state.traineeId === j.id){ setTraineeToken(j.token); uncover(250); return; }   // already signed in as them
       if(state.traineeId){ try{ await logout(); }catch(e){} }                               // someone else was signed in on this device
       setTraineeToken(j.token);
       pending = j;
-    }catch(e){ notice = "We couldn't reach the server to sign you in. Check your connection and open the program from the LSH Training Portal again."; uncover(0); }
+    }catch(e){ notice = "We couldn't reach the server to sign you in. Check your connection and open the program from the LSH Training Portal again."; showNotice(); uncover(0); }
   },
   // The sign-in screen's tabs (Trainee Portal / Admin Portal) switch in place: the page isn't re-rendered.
   tab: function(t){
@@ -125,6 +128,7 @@ window.portalGate = {
   // The admin password, checked by the Worker (/api/auth/admin) exactly as the engine's own Admin prompt does.
   admin: async function(){
     var i = document.getElementById("gate-apass"), e = document.getElementById("gate-aerr"); if(!i) return;
+    notice = "";
     var say = function(t){ if(e){ e.textContent = t; e.style.display = t ? "block" : "none"; } };
     say("");
     if(!i.value){ say("Enter the admin password."); return; }
@@ -158,7 +162,7 @@ window.portalGate = {
         + '</div></div>';
     }
     wantAdmin = false;   // /?admin=1 (and the Portal's admin launch) is handled above; the gate itself always opens on its own tabs
-    var msg = notice; notice = "";
+    var msg = notice;   // kept through the boot's redraws; cleared once someone signs in here
     var program = esc(String(document.title||"Training Program").replace(/^LSH\s+/,""));
     return '<style>'
       + '#gate-box{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto;color:#fff;font-family:"IBM Plex Sans",Arial,Helvetica,sans-serif;'
