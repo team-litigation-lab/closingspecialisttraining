@@ -137,7 +137,8 @@
       const ai = p && p.review && p.review.ai && Number.isFinite(p.review.ai.score) ? p.review.ai.score : null;
       const r = ai == null ? r0 : Object.assign({}, r0, { score: Math.round(r0.score * (1 - AI_W) + ai * AI_W) });
       if(!p && r.score === 0) return;
-      if(!p || p.last !== r.score || (p.best || 0) < r.score){ S.progress.practice[m.id] = Object.assign({}, p || {}, { best: Math.max((p && p.best) || 0, r.score), last: r.score, runs: (p && p.runs) || 1, at: new Date().toISOString(), sim: m.sim, job: true, title: r.j.title, steps: stepsRec(r) }); changed = true; }
+      // (runs counts the submissions: none until the first 📤 Submit)
+      if(!p || p.last !== r.score || (p.best || 0) < r.score){ S.progress.practice[m.id] = Object.assign({}, p || {}, { best: Math.max((p && p.best) || 0, r.score), last: r.score, runs: p && p.submitted ? p.runs || 1 : 0, at: new Date().toISOString(), sim: m.sim, job: true, title: r.j.title, steps: stepsRec(r) }); changed = true; }
       else if(!p.steps || JSON.stringify(p.steps) !== JSON.stringify(stepsRec(r))){ p.steps = stepsRec(r); p.title = r.j.title; changed = true; } });
     if(changed && typeof window.saveProgress === "function") window.saveProgress();
   }
@@ -157,14 +158,19 @@
   }
   function openCw(url){ if(!popup(url, "cs-tool-caseworx")) window.open(url, "_blank", "noopener"); }
   function back(){ const S = st(), id = S.jobFrom; S.jobFrom = null; if(id) window.goto("lab", id); else window.goto("practice"); }
+  // 📤 one submission at a time: the button is off until the review is back, and for a second at least (a double click
+  // submits once, and is reviewed once)
+  const sending = {};
   function submit(id){
     const m = (course().days || []).flatMap((d) => d.modules).find((x) => x.id === id), r = result(m), S = st(); if(!r) return;
     if(S.isAdmin){ window.toast("Trainees submit their own work."); return; }
+    if(sending[id]) return;
     S.progress.practice = S.progress.practice || {};
     const p = S.progress.practice[id] || {};
-    S.progress.practice[id] = { best: Math.max(p.best || 0, r.score), last: r.score, runs: (p.runs || 0) + 1, at: new Date().toISOString(), sim: m.sim, job: true, submitted: true, title: r.j.title, steps: stepsRec(r), review: { score: r.score, steps: stepsRec(r), at: new Date().toISOString() } };
+    S.progress.practice[id] = { best: Math.max(p.best || 0, r.score), last: r.score, runs: (p.submitted ? p.runs || 0 : 0) + 1, at: new Date().toISOString(), sim: m.sim, job: true, submitted: true, title: r.j.title, steps: stepsRec(r), review: { score: r.score, steps: stepsRec(r), at: new Date().toISOString() } };
     if(typeof window.saveProgress === "function") window.saveProgress();
-    aiReview(m, r, p.best || 0);
+    const t0 = sending[id] = Date.now();
+    aiReview(m, r, p.best || 0).catch(() => {}).then(() => setTimeout(() => { delete sending[id]; if(window.render) window.render(); }, Math.max(0, 1000 - (Date.now() - t0))));
     window.toast(r.score >= 80 ? `✅ Submitted to ${(window.LN_FIRM || {}).attorney || "your attorney"}: ${r.score}/100.` : `Submitted: ${r.score}/100. Passing is 80: read the review, finish the job and submit again.`);
     if(window.render) window.render();
   }
@@ -229,7 +235,7 @@
       <footer class="jb-actions">
         <aside class="jb-score">${rv ? `<div class="jb-ring ${rv.score >= 80 ? "pass" : ""}" style="--p:${rv.score}"><span>${rv.score}<small>/100</small></span></div>
           <p>${rv.score >= 80 ? "✓ Passing." : "Passing is 80: finish the job and submit again."}${p && p.submitted ? ` <span class="jb-best">Best ${p.best}/100 · submitted ${p.runs}×</span>` : ""}</p>` : `<div class="jb-ring" style="--p:0"><span>–<small>/100</small></span></div><p>Not submitted yet. Passing is 80.</p>`}
-          <button class="btn ${rv ? "btn-ghost" : "btn-primary"}" onclick="CSJobs.submit('${m.id}')">📤 ${rv ? "Submit again" : `Submit to ${who}`}</button>${rv && window.continueDay ? ` <button class="btn btn-primary" onclick="continueDay('${m.id}')">Continue Day ${window.dayOfModule(m.id) || ""} →</button>` : ""}</aside></footer>
+          <button class="btn ${rv ? "btn-ghost" : "btn-primary"}" onclick="CSJobs.submit('${m.id}')"${sending[m.id] ? " disabled" : ""}>📤 ${sending[m.id] ? "Submitting…" : rv ? "Submit again" : `Submit to ${who}`}</button>${rv && window.continueDay ? ` <button class="btn btn-primary" onclick="continueDay('${m.id}')">Continue Day ${window.dayOfModule(m.id) || ""} →</button>` : ""}</aside></footer>
     </div>`;
   }
   // 🧰 the work order's tools, for the Practice Lab's left panel: each pops up in its own window beside the worksheet

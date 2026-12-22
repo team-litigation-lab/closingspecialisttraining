@@ -15,7 +15,8 @@
 
    Nothing new is saved: it reads what the course already keeps. The trainee record (trainee:<id>: dayProgress, with
    each day's done flag and the Lien Desk's deskScore) and the progress record (progress:<id>: practice[<module>]
-   {best, last, runs}, answerGrades[<module>] {score, covered, total, per}, answers, and desk: the Lien Desk's grade by part).
+   {best, last, runs}, a hands-on job only once submitted: its review {score, steps}, answerGrades[<module>]
+   {score, covered, total, per}, answers, and desk: the Lien Desk's grade by part).
    The pages are the standard LSH Scorecard (js/lsh-scorecard.js, plugged in by js/cs-scorecard-setup.js): trainees open
    🏅 Scorecard in the top bar (their own card); trainers open 🏅 Scorecards (every approved trainee, by batch, read again
    by itself while the page is open), and Admin → ▸ Open shows one trainee's card in the same format.
@@ -25,17 +26,32 @@
 const PASS = 80;
 const COURSE = () => window.LN_COURSE;
 
+const isNum = (v) => typeof v === "number" && isFinite(v);
+// 🧰 A Practice Lab job (js/cs-jobs.js) is named as the Practice Lab names it, and counts once it is submitted: the score
+// of its last submission (its review), never the live grade of work still in progress.
+const jobOf = (m) => (window.CSJobs && window.CSJobs.JOBS && window.CSJobs.JOBS[m.sim]) || null;
+function jobScore(m, x){
+  if(!x || !x.submitted) return null;
+  const s = x.review && isNum(x.review.score) ? x.review.score : x.last;
+  return isNum(s) ? s : null;
+}
+// a day's case work is graded once the day is started (an older record can carry a score from before)
+const startedDay = (dp) => !!(dp.done || dp.step || Object.keys(dp.modules || {}).length);
+const deskOf = (dp) => startedDay(dp) && isNum(dp.deskScore) ? dp.deskScore : null;
+
 // The graded pieces of a day, in the order the trainee meets them.
 function piecesOf(d, rec, prog){
   const dp = ((rec || {}).dayProgress || {})[d.day] || ((rec || {}).dayProgress || {})[String(d.day)] || {};
   const px = (prog || {}).practice || {}, ag = (prog || {}).answerGrades || {};
   const out = [];
   d.modules.forEach((m) => {
-    if(m.kind === "practice") out.push({ kind: "practice", label: px[m.id] && px[m.id].job ? "Hands-on job" : "Practice", title: (px[m.id] && px[m.id].title) || m.title, score: px[m.id] ? px[m.id].best : null, extra: px[m.id] ? `${px[m.id].runs} run${px[m.id].runs === 1 ? "" : "s"}, last ${px[m.id].last}` : "" });
-    if(m.kind === "lab") out.push({ kind: "case", label: "Case work", title: m.title, score: typeof dp.deskScore === "number" ? dp.deskScore : null, extra: "Lien Desk, automated grader" });
+    const x = px[m.id], j = m.kind === "practice" && jobOf(m);
+    if(j) out.push({ kind: "practice", label: "Hands-on job", title: j.title, score: jobScore(m, x), extra: x && x.submitted ? `submitted ${x.runs || 1}×` : "not submitted" });
+    else if(m.kind === "practice") out.push({ kind: "practice", label: "Practice", title: (x && x.title) || m.title, score: x ? x.best : null, extra: x ? `${x.runs} run${x.runs === 1 ? "" : "s"}, last ${x.last}` : "" });
+    if(m.kind === "lab") out.push({ kind: "case", label: "Case work", title: m.title, score: deskOf(dp), extra: "Lien Desk, automated grader" });
     if(m.kind === "questions") out.push({ kind: "questions", label: "Process questions", title: m.title, score: ag[m.id] ? ag[m.id].score : null, extra: ag[m.id] ? `${ag[m.id].covered} of ${ag[m.id].total} key concepts` : "" });
   });
-  return { pieces: out, done: !!dp.done, started: !!(dp.done || dp.step || Object.keys(dp.modules || {}).length) };
+  return { pieces: out, done: !!dp.done, started: startedDay(dp) };
 }
 
 function dayCard(d, rec, prog){
@@ -68,7 +84,6 @@ function compute(rec, prog){
   };
 }
 
-const isNum = (v) => typeof v === "number" && isFinite(v);
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const passLine = (v) => v >= PASS ? `${PASS} passes: this passes.` : `${PASS} passes: this is below the pass mark.`;
 
@@ -83,7 +98,7 @@ function deskGrade(prog, stage){
 }
 function practiceRow(d, m, prog){
   const r = ((prog || {}).practice || {})[m.id];
-  if(r && r.job) return jobRow(d, m, r);
+  if(jobOf(m)) return jobRow(d, m, r);
   if(!r || !isNum(r.best)) return { name: m.title, sub: "Practice · not run yet", score: null,
     why: ["Not run yet, so it isn't in the day's score."], great: [], wrong: [], better: [`Open ${m.title} in Day ${d.day}'s steps and play it through (${PASS} passes).`] };
   const runs = r.runs || 1, b = r.best;
@@ -94,20 +109,25 @@ function practiceRow(d, m, prog){
     wrong: b < 100 ? [`${100 - b} of the 100 points were lost. Which steps were missed wasn't recorded: the session shows each step's feedback during the run only.`] : [],
     better: b >= 100 ? [] : [b >= PASS ? "Practice again to lift the score: read each step's feedback before moving on." : `Go back over the feedback, then practice again: aim for ${PASS} or more.`] };
 }
-// 🧰 a Practice Lab job (js/cs-jobs.js): hands-on work in the Lien Desk, graded step by step from the work itself
+// 🧰 a Practice Lab job (js/cs-jobs.js): hands-on work in the Lien Desk, graded step by step from the work itself when it
+// is submitted (the steps of that submission: review.steps)
 function jobRow(d, m, r){
-  const b = isNum(r.best) ? r.best : 0, steps = Array.isArray(r.steps) ? r.steps : [];
+  const name = (jobOf(m) || {}).title || m.title, b = jobScore(m, r);
+  if(b == null) return { name, sub: "Hands-on job · not submitted", score: null,
+    why: ["Not submitted yet, so it isn't in the day's score."], great: [], wrong: [],
+    better: [`Finish the job in Day ${d.day}'s Practice Lab, then press 📤 Submit (${PASS} passes).`] };
+  const rv = r.review || {}, steps = Array.isArray(rv.steps) ? rv.steps : Array.isArray(r.steps) ? r.steps : [];
   const done = steps.filter((s) => s.got >= s.w), part = steps.filter((s) => s.got > 0 && s.got < s.w), none = steps.filter((s) => !(s.got > 0));
-  return { name: r.title || m.title, sub: `Hands-on job · Lien Desk${r.submitted ? ` · submitted ${plural(r.runs || 1, "time")}` : ""}`, score: b,
-    why: [`Graded automatically from the work in the Lien Desk, step by step${isNum(r.last) && r.last !== b ? ` (now ${r.last}; the best is kept)` : ""}.`,
+  return { name, sub: `Hands-on job · Lien Desk · submitted ${plural(r.runs || 1, "time")}`, score: b,
+    why: [`Graded automatically from the work in the Lien Desk, step by step, when it was submitted${isNum(rv.work) && rv.work !== b ? ` (the work ${rv.work}, with the writing review)` : ""}.`,
       ...steps.map((s) => `${s.t}: ${s.got}/${s.w}`), passLine(b)],
     great: done.map((s) => `Done: ${s.t}.`),
     wrong: [...part.map((s) => `Part done: ${s.t} (${s.got}/${s.w}).`), ...none.map((s) => `Not done yet: ${s.t}.`)],
-    better: b >= 100 ? [] : [...part, ...none].slice(0, 3).map((s) => `Finish in the Lien Desk: ${s.t}.`) };
+    better: b >= 100 ? [] : [...part, ...none].slice(0, 3).map((s) => `Finish in the Lien Desk: ${s.t}.`).concat(["Then submit it again."]) };
 }
 function caseRow(d, m, rec, prog){
   const dp = ((rec || {}).dayProgress || {})[d.day] || ((rec || {}).dayProgress || {})[String(d.day)] || {};
-  const s = isNum(dp.deskScore) ? dp.deskScore : null;
+  const s = deskOf(dp);
   if(s == null) return { name: m.title, sub: "Case work · not graded yet", score: null,
     why: ["Not graded yet, so it isn't in the day's score."], great: [], wrong: [], better: ["Work the case in the Lien Desk: the automated grader scores it as you go."] };
   const g = deskGrade(prog, m.stage), items = g && g.score === s && Array.isArray(g.items) ? g.items : null;

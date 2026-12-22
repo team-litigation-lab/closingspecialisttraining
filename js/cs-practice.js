@@ -521,6 +521,9 @@ window.CS_PRACTICE = {
   const fmt = (st, v) => st.unit === "$" ? money(v) : st.unit === "%" ? Number(v).toFixed(2) + "%" : String(v);
   // The shuffled order of an order step's items, kept for the run (indices into items).
   function shuffled(r, n){ if(!r.perm || r.perm.length !== n){ const p = [...Array(n).keys()]; for(let i = n - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } if(p.every((x, i) => x === i) && n > 1) [p[0], p[1]] = [p[1], p[0]]; r.perm = p; } return r.perm; }
+  // The order a choice step shows its options in, kept for the step (indices into options): any order, so the right one
+  // can be anywhere (an option keeps its own number: data-i, and what choose() records).
+  function mixed(r, n){ if(!r.mix || r.mix.length !== n){ const p = [...Array(n).keys()]; for(let i = n - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } r.mix = p; } return r.mix; }
   function scoreOf(r){ const e = r.got.reduce((a, g) => a + (g ? g[0] : 0), 0), w = r.got.reduce((a, g) => a + (g ? g[1] : 0), 0); return w ? Math.round(100 * e / w) : 0; }
 
   // ✍️ a Knowledge Check (questions on the lessons) vs 🎯 a simulation (the real work, on a real file)
@@ -680,9 +683,9 @@ window.CS_PRACTICE = {
         <button class="btn btn-primary" type="button" onclick="CSPractice.checkPick('${id}')">Check</button>`;
     }
     if(st.t === "choice"){
-      return `<div class="px-opts" role="group" aria-label="Answers">${st.options.map((o, i) => {
+      return `<div class="px-opts" role="group" aria-label="Answers">${mixed(r, st.options.length).map((i) => { const o = st.options[i];
         const cls = !done ? "" : o.ok ? " ok" : r.input === i ? " bad" : "";
-        return `<button class="px-opt${cls}" type="button" ${done ? "disabled" : `onclick="CSPractice.choose('${id}', ${i})"`}>${E(o.a)}</button>`; }).join("")}</div>
+        return `<button class="px-opt${cls}" type="button" data-i="${i}" ${done ? "disabled" : `onclick="CSPractice.choose('${id}', ${i})"`}>${E(o.a)}</button>`; }).join("")}</div>
         ${done ? `<div class="px-fb ${st.options[r.input].ok ? "ok" : "bad"}">${st.options[r.input].ok ? "✅ " : "✗ "}${E(st.options[r.input].fb)}</div>${nextBtn(id)}` : ""}`;
     }
     if(st.t === "fields"){
@@ -976,7 +979,7 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
       redraw(id); },
     unpick(id){ const r = run(id); r.pick = (r.pick || []).slice(0, -1); redraw(id); },
     next(id){ const r = run(id), m = window.moduleById(id), n = steps(simOf(m)).length;
-      r.at++; r.answered = false; r.input = null; r.raw = null; r.pick = null; r.perm = null;
+      r.at++; r.answered = false; r.input = null; r.raw = null; r.pick = null; r.perm = null; r.mix = null;
       if(r.at >= n) finish(id); redraw(id); },
     reset(id){ runs[id] = { at: 0, got: [], answered: false, input: null, started: true }; redraw(id); },
     score: (id) => scoreOf(run(id)),

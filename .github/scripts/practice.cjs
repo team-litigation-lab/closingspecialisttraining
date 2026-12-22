@@ -91,7 +91,8 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
       if (st.t === 'choice') {
         // On the first sim, answer one question wrong on purpose: its correction shows, and the score drops below 100.
         const right = st.options.findIndex((o) => o.ok), pick = qaN === 0 && !wrongShown && st.options.length > 1 ? (right + 1) % st.options.length : right;
-        await p.locator(`${box} .px-opt`).nth(pick).click();
+        // (the options are shown in an order of their own each run: each keeps its number in data-i)
+        await p.locator(`${box} .px-opt[data-i="${pick}"]`).click();
         if (pick !== right) { wrongShown = true; assert.match(await p.textContent(`${box} .px-fb.bad`), /✗/, 'a wrong answer shows its correction'); }
       } else if (st.t === 'fields') {
         for (const [i, f] of st.fields.entries()) await p.fill(`#px-${m.id}-f${i}`, f.answer.replace(/\(your first name\)/, '(Pat)'));

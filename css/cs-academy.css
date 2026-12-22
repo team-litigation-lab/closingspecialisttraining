@@ -148,6 +148,14 @@ button.kpi{cursor:pointer;} button.kpi:hover{border-color:var(--ac-amber);}
 .mb-prog i{display:block;height:100%;background:var(--ac-gold-g);transition:width .3s ease;}
 .mb-sub{text-align:center;margin:0 -14px;padding:5px 0 6px;background:var(--ac-navy2);}
 .mb-sub span{font:800 12.5px var(--ac-head);letter-spacing:.2em;text-transform:uppercase;color:#E2E8F0;}
+/* a tablet: a long step title wraps (two lines) instead of being cut off; a phone: it wraps over the full width, the Day
+   badge (and the step's badge) on their own line above it */
+@media (max-width:900px){ .stage .mod-banner .stage-title{white-space:normal;text-overflow:clip;} }
+@media (max-width:600px){
+  .mb-row{flex-wrap:wrap;row-gap:6px;}
+  .mb-day,.mb-badge{position:static;}
+  .stage .mod-banner .stage-title{order:1;flex:1 1 100%;padding:0 !important;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;}
+}
 .player .stage-banner,.player .stage-chiprow{display:none !important;}
 /* View 2: ACTIVITY & TASK SEQUENCE (35%) beside TODAY'S FOCUS (65%) */
 .stage-agenda .ag{grid-template-columns:minmax(0,35fr) minmax(0,65fr) !important;}
@@ -527,6 +535,22 @@ html body .topbar .nav .nav-dd-m button:hover,html body .topbar .nav .nav-dd-m a
 .pxd-meta{margin:auto 0 4px !important;font:700 12px/1.3 var(--ac-mono);color:#64748B;letter-spacing:.02em;}
 .lab-hub.pxd .lab-status{margin:0 !important;}
 @media (max-width:1100px){ .pxd-tabs{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));} .lab-hub.pxd .pxd-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-auto-rows:auto;} }
+/* a narrow window, a tablet or a phone: the Practice page scrolls as one page, every card at its full height with its Open
+   button (the one-screen lock is for laptops), and the CaseWorX chip wraps inside the page */
+@media (max-width:1100px){
+  body:has(.lab-hub){height:auto !important;overflow:visible !important;display:block !important;}
+  body:has(.lab-hub) #app,main.main-practice:has(.lab-hub):not(.main-cp){display:block !important;}
+  .lab-hub,.lab-hub.pxd .pxd-day,.lab-hub .lab-grid,.lab-hub.pxd .pxd-grid{flex:none !important;min-height:auto !important;overflow:visible !important;}
+  .lab-hub .lab-grid,.lab-hub.pxd .pxd-grid{grid-auto-rows:auto !important;}
+  .lab-hub .lab-card,.lab-hub .lab-card-b,.lab-hub.pxd .lab-card,.lab-hub.pxd .lab-card-b{min-height:auto !important;}
+  .lab-hub > .cw-chip{max-width:100%;flex-wrap:wrap;}
+  .lab-hub > .cw-chip b{white-space:normal;overflow-wrap:anywhere;}
+}
+@media (max-width:600px){
+  .lab-hub .lab-grid,.lab-hub.pxd .pxd-grid{grid-template-columns:minmax(0,1fr) !important;}
+  .pxd-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .pxd-head{flex-wrap:wrap;}
+}
 .jb-rail .jb-tool.jb-cw{flex-wrap:wrap;row-gap:1px;}
 .jb-rail .jb-cw .jb-cw-h{flex:1 1 auto;min-width:0;}
 .jb-rail .jb-cw::after{order:1;}

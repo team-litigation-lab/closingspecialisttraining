@@ -23,7 +23,8 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
     const r = await worker.fetch(new Request('http://x' + p, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, tok ? { Authorization: 'Bearer ' + tok } : {}), body: JSON.stringify(body || {}) }), env);
     return { status: r.status, j: await r.json() };
   };
-  const exp = () => Date.now() + 5 * 60 * 1000;
+  // (every ticket built here is a new one, even two built in the same millisecond: a ticket works once)
+  let seq = 0; const exp = () => Date.now() + 5 * 60 * 1000 + seq++;
 
   let r = await call(base, '/api/auth/status');
   assert.deepEqual(r.j, { secure: true, portalOnly: true, portalSecret: true });

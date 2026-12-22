@@ -364,13 +364,21 @@ function grade(stage, c, w){
 // the grade is kept in the desk (the trainer reads it) and as the day's score on the trainee's record (the Portal reads it)
 // a round counts on a day only where the course has its case-work step
 function deskOn(stage){ return ((window.LN_COURSE || {}).days || []).some((d) => d.modules.some((m) => m.kind === "lab" && m.stage === stage)); }
-function keepGrade(){
+// The day's score goes on the trainee record only for a day they have started (a day not started reads "Not started" on
+// the Scorecard, never "Needs work"), with the time it was graded (deskAt): an older window never puts back an older score.
+// (soft: a day just started gets a score only if its work was already begun: never a 0 the moment it starts)
+function keepGrade(soft){
   const w = W(), S = window.state;
   try{ w.grade = { day1: grade("day1"), day2: grade("day2"), day3: grade("day3"), at: new Date().toISOString() }; }catch(e){ return; }
   const t = S.trainee; if(!t || S.isAdmin) return;
   t.dayProgress = t.dayProgress || {};
-  ["day1", "day2", "day3"].filter((k) => deskOn(k)).map((k) => [k, deskDay(k)]).forEach(([k, n]) => { const p = t.dayProgress[n] = Object.assign({}, t.dayProgress[n] || {}); if(p.deskScore !== w.grade[k].score){ p.deskScore = w.grade[k].score; p.score = w.grade[k].score; } });
-  if(typeof window.saveTrainee === "function") window.saveTrainee();
+  let changed = false;
+  ["day1", "day2", "day3"].filter((k) => deskOn(k)).map((k) => [k, deskDay(k)]).forEach(([k, n]) => {
+    const p = t.dayProgress[n] || {};
+    if(!(p.done || p.step || Object.keys(p.modules || {}).length) || p.deskScore === w.grade[k].score || (soft && !w.grade[k].score)) return;
+    t.dayProgress[n] = Object.assign({}, p, { deskScore: w.grade[k].score, score: w.grade[k].score, deskAt: new Date().toISOString() }); changed = true;
+  });
+  if(changed && typeof window.saveTrainee === "function") window.saveTrainee();
 }
 function gradeCard(g, title){
   return `<div class="ld-card ld-grade"><div class="ld-row"><h2 style="flex:1;margin:0">🏅 ${E(title)}</h2><span class="ld-score ${g.pass ? "pass" : ""}">${g.score}<small>/100</small></span></div>
@@ -448,8 +456,35 @@ function attachables(c, w){
 }
 let mailSeq = 0;
 const mid = () => Date.now().toString(36) + (mailSeq++).toString(36);
+// 📨 A reply lands a moment after the trainee sends. Until then it waits on the case (w.pending, with the time it is due),
+// so it is saved with their work: closing or reloading the window doesn't lose it, and it is delivered on the next load,
+// or by whichever window of the course is open (each one keeps a timer for the next one due).
 function deliver(w, m, delay){
-  setTimeout(() => { w.mail.push(Object.assign({ id: mid(), dir: "in", at: new Date().toISOString(), unread: true }, m)); save(); if(window.state.view === "desk") window.render(); window.toast(`📨 New email: ${m.subject}`); }, delay || 1400);
+  (w.pending = w.pending || []).push({ due: Date.now() + (delay || 1400), m: Object.assign({ id: mid(), dir: "in", unread: true }, m) });
+  save(); schedule();
+}
+// the case's work as saved, without starting one
+function curW(){ const d = ((window.state || {}).progress || {}).desk; return d && d.cases ? d.cases[caseId()] || null : null; }
+// moves every reply that is due into the inbox (once each), and marks what it brings (the executed release, the signed statement…)
+function takeDue(w){
+  const now = Date.now(), due = ((w && w.pending) || []).filter((x) => x && x.m && x.due <= now);
+  if(!due.length) return [];
+  w.pending = w.pending.filter((x) => !due.includes(x));
+  w.mail = w.mail || [];
+  due.forEach((x) => { if(!w.mail.some((y) => y.id === x.m.id)) w.mail.push(Object.assign({}, x.m, { at: new Date(x.due).toISOString() })); });
+  arrived(w);
+  return due;
+}
+let dueTimer = null;
+function schedule(){
+  clearTimeout(dueTimer); dueTimer = null;
+  const w = curW(), next = Math.min(...((w && w.pending) || []).map((x) => Number(x.due) || 0));
+  if(isFinite(next)) dueTimer = setTimeout(deliverDue, Math.max(0, next - Date.now()));
+}
+function deliverDue(){
+  const got = takeDue(curW());
+  if(got.length){ save(); if(window.state.view === "desk") window.render(); got.forEach((x) => window.toast(`📨 New email: ${x.m.subject}`)); }
+  schedule();
 }
 const sig = (name, extra) => `\n\nBest regards,\n${name}${extra ? "\n" + extra : ""}`;
 function respond(c, w, out){
@@ -592,7 +627,7 @@ function head(c, w){
   const mailOn = UI.tab === "mail" || UI.tab === "drafts";
   return `<div class="ld-head">
     <div class="ld-case"><span class="mono">${E(c.caseNo)}</span><h1>${E(c.client.first)} ${E(c.client.last)}</h1>
-      <p>DOL ${E(c.dol)} · ${E(c.facts)} · ${c.settlements.map((s) => `${E(s.type)} ${money(s.amount)} (${E(s.carrier)})`).join(" + ")} · Attorney ${E(F.attorney)}</p></div>
+      <p>DOL ${E(c.dol)} · ${E(factsNow(c))} · ${settled() ? c.settlements.map((s) => `${E(s.type)} ${money(s.amount)} (${E(s.carrier)})`).join(" + ") : `${c.settlements.map((s) => `${E(s.type)} (${E(s.carrier)})`).join(" + ")} · not settled yet`} · Attorney ${E(F.attorney)}</p></div>
     <div class="ld-tabs">${tab("tasks", "📋 Tasks")}${tab("file", "📁 Case File")}<button class="${mailOn ? "on" : ""}" onclick="LNDesk.tab('mail')">✉️ Email${unread ? ` <b class="ld-badge">${unread}</b>` : ""}</button>${sheetOn() ? tab("sheet", "🧮 Net Sheet") : ""}</div>
   </div>`;
 }
@@ -601,6 +636,14 @@ function head(c, w){
 const GO = { file: "📁 Case File", mail: "✉️ Email", sheet: "🧮 Net Sheet", drafts: "✉️ Email › ✍️ Drafts" };
 // 🧮 the Net Sheet is hidden before the day the course first uses it (deskDays.day2: Day 4 in the Closing Specialist course).
 // The day is the activity's when the desk opens from one, else the trainee's furthest day (index.html: csDeskDay). Trainers see it always.
+// 🤝 whether the case has settled where the trainee is (index.html: csSettled): before the settlement round it is still open,
+// and what happened is told without the sentences about the settlement (two of the cases tell it in their facts)
+function settled(){ return typeof window.csSettled === "function" ? window.csSettled() : true; }
+function factsNow(c){
+  const f = String(c.facts || ""); if(settled()) return f;
+  const kept = f.split(/\.\s+/).filter((x) => !/settl/i.test(x)).join(". ");
+  return kept ? kept.replace(/([^.])$/, "$1.") : f.split(/[.;]/)[0] + ".";
+}
 function sheetOn(){
   if(window.state && window.state.isAdmin) return true;
   const n = typeof window.csDeskDay === "function" ? window.csDeskDay() : null;
@@ -748,7 +791,7 @@ function vDrafts(c, w){
       <div class="ld-prev">${viewer(preview)}</div></div></div>`;
 }
 function view(){
-  const c = CASE(), w = W(); mergeUpload(); arrived(w);
+  const c = CASE(), w = W(); mergeUpload(); if(takeDue(w).length) save(); arrived(w);
   if(UI.tab === "sheet" && !sheetOn()) UI.tab = "tasks";
   const body = UI.tab === "file" ? vFile(c, w) : UI.tab === "mail" ? mailBox() + vMail(c, w) : UI.tab === "sheet" ? vSheet(c, w) : UI.tab === "drafts" ? mailBox() + vDrafts(c, w) : vTasks(c, w);
   return `<div class="ld">${head(c, w)}${body}</div>`;
@@ -771,6 +814,12 @@ window.LNDesk = {
   // 📞 the Day 5 call (js/call-practice.js): a payee's true balance (the bill squared with the PIP log and the plan's payments)
   balanceOf: (p) => figures(p, true).balance,
   stageDone: (stage) => tasks(stage).every((t) => t.ok),
+  // 📨 a timer for the next reply due (index.html: after the trainee's work loads, or another window saves it)
+  schedule,
+  // what happened on the case, as told where the trainee is (js/cs-case-profile.js)
+  facts: (c) => factsNow(c || CASE()),
+  // a day just started: its score so far, if the desk has been opened (index.html recordStep)
+  regrade(){ if(curW() && !window.state.isAdmin) keepGrade(true); },
   after(){ if(document.querySelector(".ld-sheet")) bindSheet(); },
   // 📊 the sheet's tabs (Settlement & Expenses · Medical Bills · Non Medical & Net), switched without a redraw
   sheetTab(k){ UI.sheetTab = k; document.querySelectorAll(".gs-pane").forEach((x) => { x.hidden = x.dataset.tab !== k; }); document.querySelectorAll(".gs-tab").forEach((x) => x.classList.toggle("on", x.dataset.tab === k)); },
