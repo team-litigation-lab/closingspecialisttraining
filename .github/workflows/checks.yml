@@ -50,4 +50,5 @@ jobs:
           node .github/scripts/contrast.cjs http://localhost:8787/
           node .github/scripts/nav.cjs http://localhost:8787/
           node .github/scripts/switch-view.cjs http://localhost:8787/
+          node .github/scripts/case-names.cjs http://localhost:8787/
           node .github/scripts/ai-review.cjs

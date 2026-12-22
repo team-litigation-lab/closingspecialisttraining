@@ -134,6 +134,10 @@ As in every LSH program: trainees sign in once, on the LSH Training Portal, and 
 
 The Case Profile, the Lien Desk, the Scorecard and Admin hold still between the top bar and the footer on a laptop or larger, as the Practice page and a Practice Lab activity do, and their panel scrolls (`css/cs-fit.css`; `render()` marks them `main-fit`): the Case Profile's tab card (its hero and twelve tabs smaller on a 768 px screen), the Lien Desk's lists, document viewer, draft form, Net Sheet grid and task list (its case header stays), and the Scorecard and Admin under their header (Admin's section pills and sub-tabs stay in view). A panel's scrollbar is always shown on a laptop or larger (a laptop's overlay scrollbars hide it until it is scrolled). Below 1100 px every page scrolls as one page, as before. A Guide box taller than a column even at the smallest type (the Demo Guide's letter template and its Example) keeps its place and its letters scroll inside it (`fitGuide` in `index.html`); the ⧉ Copy button still copies the whole letter.
 
+## 📁 The case named right
+
+The 📁 Case Profile's title is the client against the at-fault party; a UM / UIM-only case (James Taylor's phantom vehicle, Jane Doe's) names the client's own carrier and the claim ("James Taylor v. Lonestar Family Insurance (UM claim)"), never the client against themselves. `.github/scripts/case-names.cjs` opens every case.
+
 ## 👁 Switch View
 
 A trainer's 👁 Switch View shows exactly what a trainee sees (`trainerUI()` in `index.html`: a trainer, not in Switch View): a new trainee's Dashboard tiles, 🧰 Tools ▾ → 🏅 Scorecard (a new trainee's My Scorecard, not the batch's 🏅 Scorecards), the Practice page's day tabs, and the 📁 Case Profile without the 🔒 Trainer key, the "Preview a case" picker and the "🎯 Assign this case" bar. Nothing is saved for the trainer either way. `.github/scripts/switch-view.cjs` compares it with a trainee's pages.

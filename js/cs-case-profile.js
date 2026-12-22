@@ -136,15 +136,23 @@
     const b = backTo();
     return `<div class="cp-foot"><button type="button" class="btn btn-primary cp-back" onclick="CSCaseProfile.back()">← Back to lessons</button><span>${b ? `Returns to ${E(b.label)}` : "Returns to your Dashboard"}</span></div>`;
   }
+  // the other side in the title: the at-fault party (the BI insured); a UM / UIM-only case is a claim against the client's
+  // own carrier, so it names that carrier ("James Taylor v. Lonestar Family Insurance (UM claim)"), never the client twice
+  function versus(c){
+    const plain = (t) => String(t || "").replace(/\s*\(.*\)\s*$/, "").trim();
+    const bi = c.settlements.find((s) => !/^U(M|IM)/i.test(s.type || ""));
+    if(bi) return plain(bi.insured || bi.carrier) || "Defendant";
+    const s = c.settlements[0] || {};
+    return `${plain(s.carrier) || "the insurer"} (${s.type || "UM"} claim)`;
+  }
   function html(){
     const c = theCase(); if(!c) return `<div class="card empty">No case yet.</div>`;
     const k = TABS.some((t) => t[0] === UI.tab) ? UI.tab : "first", t = TABS.find((x) => x[0] === k);
     const all = (window.LNDesk && LNDesk.cases) || [];
-    const s0 = c.settlements[0] || {};
     return `<section class="cp">
       ${trainer() ? `<div class="cp-admin"><label>Preview a case <select onchange="CSCaseProfile.pick(this.value)">${all.map((x) => `<option value="${E(x.id)}"${x.id === c.id ? " selected" : ""}>${E(x.client.first + " " + x.client.last)} · ${E(x.caseNo)}</option>`).join("")}</select></label>${assignBar(c)}</div>` : ""}
       <header class="cp-hero"><div class="cp-emblem" aria-hidden="true">⚖️</div><div>
-        <h1>${E(name(c))} v. ${E(String(s0.insured || s0.carrier || "Defendant").replace(/\s*\(.*\)\s*$/, ""))}</h1>
+        <h1>${E(name(c))} v. ${E(versus(c))}</h1>
         <p class="cp-sub">Personal Injury · ${E((c.facts || "").split(/[.;]/)[0])} · ${c.venue ? `${E(c.venue.county)} County, ${E(c.venue.state)}` : ""} · Case ${E(c.caseNo)}</p>
         <p class="cp-epi">"${settled() ? `Settled for ${money(gross(c))}` : `Open · ${NOT_YET.toLowerCase()}`} · ${c.payees.filter(isLien).length} lien${c.payees.filter(isLien).length === 1 ? "" : "s"} and ${c.payees.filter((p) => !isLien(p)).length} provider${c.payees.filter((p) => !isLien(p)).length === 1 ? "" : "s"} to resolve before closing"</p></div></header>
       <nav class="cp-tabs" role="tablist">${TABS.map(([id, ic, label]) => `<button type="button" role="tab" aria-selected="${id === k}" class="${id === k ? "on" : ""}" onclick="CSCaseProfile.tab('${id}')">${id === k ? "📌 " : ""}${E(label)}</button>`).join("")}</nav>
