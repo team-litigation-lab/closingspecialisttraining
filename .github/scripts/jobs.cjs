@@ -99,10 +99,14 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   }
 
   if (await p.evaluate(() => !!window.CSScore)) {
-    // 🏅 the Scorecard explains a job by its steps
-    const row = await p.evaluate(() => { const m = COURSE.days.flatMap((d) => d.modules).find((x) => x.sim === 'lv'); const d = COURSE.days.find((x) => x.modules.includes(m));
-      state.progress.practice[m.id] = { best: 60, last: 60, runs: 1, job: true, title: 'Balance Verification (LV) Requests', steps: [{ t: 'A', w: 40, got: 40 }, { t: 'B', w: 40, got: 20 }, { t: 'C', w: 20, got: 0 }] };
-      return CSScore.rowsOf(d, state.trainee, state.progress).find((x) => x.name === 'Balance Verification (LV) Requests'); });
+    // 🏅 the Scorecard explains a job by its steps, once it is submitted (the work in progress isn't a score yet)
+    const { before, row } = await p.evaluate(() => { const m = COURSE.days.flatMap((d) => d.modules).find((x) => x.sim === 'lv'); const d = COURSE.days.find((x) => x.modules.includes(m));
+      const steps = [{ t: 'A', w: 40, got: 40 }, { t: 'B', w: 40, got: 20 }, { t: 'C', w: 20, got: 0 }], find = () => CSScore.rowsOf(d, state.trainee, state.progress).find((x) => x.name === 'Balance Verification (LV) Requests');
+      state.progress.practice[m.id] = { best: 60, last: 60, runs: 0, job: true, title: 'Balance Verification (LV) Requests', steps };
+      const before = find();
+      state.progress.practice[m.id] = Object.assign({}, state.progress.practice[m.id], { runs: 1, submitted: true, review: { score: 60, steps } });
+      return { before, row: find() }; });
+    assert.equal(before.score, null, 'a job not submitted yet has no score'); assert.match(before.sub, /not submitted/);
     assert.match(row.sub, /Hands-on job/); assert.equal(row.score, 60);
     assert.deepEqual(row.great, ['Done: A.']); assert.deepEqual(row.wrong, ['Part done: B (20/40).', 'Not done yet: C.']);
     assert.ok(!JSON.stringify(row).includes('answered'), 'no Q&A wording for a job');

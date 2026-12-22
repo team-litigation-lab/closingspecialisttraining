@@ -31,6 +31,10 @@
   const kv = (rows) => `<dl class="cp-kv">${rows.filter((r) => r && r[1] != null && r[1] !== "").map(([k, v]) => `<dt>${E(k)}</dt><dd>${v}</dd>`).join("")}</dl>`;
   const list = (items) => `<ul class="cp-list">${items.filter(Boolean).map((x) => `<li>${x}</li>`).join("")}</ul>`;
   const gross = (c) => c.settlements.reduce((a, s) => a + (Number(s.amount) || 0), 0);
+  // 🤝 before the course's settlement round the case is still open (index.html csSettled): no settlement figures yet
+  const settled = () => typeof window.csSettled === "function" ? window.csSettled() : true;
+  const NOT_YET = "Not settled yet";
+  const factsOf = (c) => window.LNDesk && LNDesk.facts ? LNDesk.facts(c) : c.facts;
 
   // What makes the file harder than it looks, without giving the answer away (the trainer sees the key below it).
   function cues(c){
@@ -51,11 +55,11 @@
     const f = F(), g = gross(c), med = c.payees.filter((p) => !isLien(p)), liens = c.payees.filter(isLien);
     switch(k){
       case "first": return `<p>This is ${hl(name(c))}'s file, and it is ${hl("your case for the whole track")}: every email, the Net Sheet, your reduction requests and the Closing Statement are worked on it in the 🗂 Lien Desk. Keep this profile open beside your work and check every name, date and figure against it.</p>
-        ${kv([["Client", E(name(c)) + (c.client.spouse ? ` and ${E(c.client.spouse)}` : "") + (c.client.guardian ? ` (a minor), through ${E(c.client.guardian)}` : "")], ["Case No.", `<span class="mono">${E(c.caseNo)}</span>`], ...(c.caseworx ? [["CaseWorX file", `<a class="mono" href="https://lshcasemanagementtraining-trainingcrm.pages.dev/?mock=${encodeURIComponent(c.caseworx)}&program=cs&from=cs" target="_blank" rel="noopener">🗂 ${st().isAdmin ? E(c.caseworx) : "Open in CaseWorX"} ↗</a>`]] : []), ["Date of loss", E(c.dol)], ["Settled for", money(g)], ["Your attorney", E(f.attorney || "")], ["Your firm", E(f.name || "")]])}
+        ${kv([["Client", E(name(c)) + (c.client.spouse ? ` and ${E(c.client.spouse)}` : "") + (c.client.guardian ? ` (a minor), through ${E(c.client.guardian)}` : "")], ["Case No.", `<span class="mono">${E(c.caseNo)}</span>`], ...(c.caseworx ? [["CaseWorX file", `<a class="mono" href="https://lshcasemanagementtraining-trainingcrm.pages.dev/?mock=${encodeURIComponent(c.caseworx)}&program=cs&from=cs" target="_blank" rel="noopener">🗂 ${st().isAdmin ? E(c.caseworx) : "Open in CaseWorX"} ↗</a>`]] : []), ["Date of loss", E(c.dol)], settled() ? ["Settled for", money(g)] : ["Settlement", NOT_YET], ["Your attorney", E(f.attorney || "")], ["Your firm", E(f.name || "")]])}
         <p class="cp-note">📌 One source of truth: if a document you receive disagrees with this profile, the document is what you check, request again or flag to your attorney.</p>`;
       case "snap": return kv([["Client", E(name(c))], ["Date of birth", E(c.client.dob)], ["Phone", E(c.client.phone)], ["Email", E(c.client.email)], ["Address", E(c.client.address)],
-          ["Venue", c.venue ? `${E(c.venue.county)} County, ${E(c.venue.state)}` : ""], ["Date of loss", E(c.dol)], ["What happened", E(c.facts)], ["Injuries", E(c.injury)],
-          ["Settlement", c.settlements.map((s) => `${E(s.type)} · ${E(s.carrier)} · ${money(s.amount)}`).join("<br>")], ["Attorney's fee", `${E(c.fee.pct)} <small>(${E(c.fee.why || "")})</small>`],
+          ["Venue", c.venue ? `${E(c.venue.county)} County, ${E(c.venue.state)}` : ""], ["Date of loss", E(c.dol)], ["What happened", E(factsOf(c))], ["Injuries", E(c.injury)],
+          ["Settlement", c.settlements.map((s) => `${E(s.type)} · ${E(s.carrier)} · ${settled() ? money(s.amount) : NOT_YET.toLowerCase()}`).join("<br>")], ["Attorney's fee", `${E(c.fee.pct)} <small>(${E(c.fee.why || "")})</small>`],
           ["Providers", `${med.length} treating · ${liens.length} lienholder${liens.length === 1 ? "" : "s"}`]]);
       case "musts": return list([
           `${hl("No disbursement")} until every lien and balance on this file is resolved in writing (a reduction letter, a final payoff or a $0.00 bill).`,
@@ -81,11 +85,11 @@
           `To the client: <span class="mono">${E(c.client.last.toUpperCase())}, ${E(c.client.first.toUpperCase())} - Closing Statement and Settlement Release Form/s</span>.`,
           `Every request carries the client's full name and date of loss (${E(c.dol)}).`,
           `Log every request and reply in Notes the same day.`]);
-      case "facts": return `${kv([["Date of loss", E(c.dol)], ["Venue", c.venue ? `${E(c.venue.county)} County, ${E(c.venue.state)}` : ""], ["What happened", E(c.facts)]])}
-          <h4>Settlement</h4>${c.settlements.map((s) => kv([["Type", E(s.type)], ["Carrier", E(s.carrier)], ["Insured", E(s.insured)], ["Claim No.", `<span class="mono">${E(s.claimNo)}</span>`], ["Amount", money(s.amount)], ["Settled", E(s.date)], ["Adjuster", E(s.adjuster)], ["Note", E(s.note || "")]])).join("")}`;
+      case "facts": return `${kv([["Date of loss", E(c.dol)], ["Venue", c.venue ? `${E(c.venue.county)} County, ${E(c.venue.state)}` : ""], ["What happened", E(factsOf(c))]])}
+          <h4>Settlement</h4>${c.settlements.map((s) => kv([["Type", E(s.type)], ["Carrier", E(s.carrier)], ["Insured", E(s.insured)], ["Claim No.", `<span class="mono">${E(s.claimNo)}</span>`], ...(settled() ? [["Amount", money(s.amount)], ["Settled", E(s.date)]] : [["Status", NOT_YET]]), ["Adjuster", E(s.adjuster)], ["Note", settled() ? E(s.note || "") : ""]])).join("")}`;
       case "tx": return `<p>${hl("Injuries:")} ${E(c.injury)}</p><table class="cp-t"><tr><th>Provider</th><th>Type</th><th>Dates of service</th><th class="m">Billed</th></tr>
           ${med.map((p) => `<tr><td>${E(p.name)}</td><td>${E(p.type)}</td><td>${E(p.dos || "")}</td><td class="m">${money(billed(p))}</td></tr>`).join("")}</table>`;
-      case "ins": return `${c.settlements.map((s) => kv([[`${s.type} coverage`, `${E(s.carrier)} · settled for ${money(s.amount)}`]])).join("")}
+      case "ins": return `${c.settlements.map((s) => kv([[`${s.type} coverage`, `${E(s.carrier)} · ${settled() ? `settled for ${money(s.amount)}` : NOT_YET.toLowerCase()}`]])).join("")}
           ${kv([["PIP", c.pip ? `${E(c.pip.carrier)} · limit ${money(c.pip.limit)} · ${c.pip.payments.length} payments on the PIP log` : "No PIP on this file"],
             ["Health plan", liens.filter((p) => p.plan).map((p) => `${E(p.name)}: ${E(p.plan)}`).join("<br>") || "No health plan lien on file"]])}`;
       case "liens": return `<table class="cp-t"><tr><th>Payee</th><th>Type</th><th>What's on file</th></tr>
@@ -140,7 +144,7 @@
       <header class="cp-hero"><div class="cp-emblem" aria-hidden="true">⚖️</div><div>
         <h1>${E(name(c))} v. ${E(String(s0.insured || s0.carrier || "Defendant").replace(/\s*\(.*\)\s*$/, ""))}</h1>
         <p class="cp-sub">Personal Injury · ${E((c.facts || "").split(/[.;]/)[0])} · ${c.venue ? `${E(c.venue.county)} County, ${E(c.venue.state)}` : ""} · Case ${E(c.caseNo)}</p>
-        <p class="cp-epi">"Settled for ${money(gross(c))} · ${c.payees.filter(isLien).length} lien${c.payees.filter(isLien).length === 1 ? "" : "s"} and ${c.payees.filter((p) => !isLien(p)).length} provider${c.payees.filter((p) => !isLien(p)).length === 1 ? "" : "s"} to resolve before closing"</p></div></header>
+        <p class="cp-epi">"${settled() ? `Settled for ${money(gross(c))}` : `Open · ${NOT_YET.toLowerCase()}`} · ${c.payees.filter(isLien).length} lien${c.payees.filter(isLien).length === 1 ? "" : "s"} and ${c.payees.filter((p) => !isLien(p)).length} provider${c.payees.filter((p) => !isLien(p)).length === 1 ? "" : "s"} to resolve before closing"</p></div></header>
       <nav class="cp-tabs" role="tablist">${TABS.map(([id, ic, label]) => `<button type="button" role="tab" aria-selected="${id === k}" class="${id === k ? "on" : ""}" onclick="CSCaseProfile.tab('${id}')">${id === k ? "📌 " : ""}${E(label)}</button>`).join("")}</nav>
       <article class="cp-card"><div class="cp-eye">${t[1]} ${E(t[2])}</div><h2>${E(t[2] === "Read This First" ? "Your Case for the Whole Track" : t[2])}</h2>${tabBody(c, k)}</article>
       ${backBar()}

@@ -45,7 +45,8 @@ const T = (id, name, batch, extra) => Object.assign({ id, name, firstName: name.
   ];
   await a.evaluate(async ({ seed, prac }) => {
     for (const r of seed) await kvSet('trainee:' + r.id, r);
-    await kvSet('progress:ana-old--b092526', { practice: { [prac.id]: { best: 95, last: 95, runs: 1 } } });
+    // (a hands-on job counts once it is submitted: its review's score)
+    await kvSet('progress:ana-old--b092526', { practice: { [prac.id]: { best: 95, last: 95, runs: 1, job: true, submitted: true, review: { score: 95 } } } });
   }, { seed, prac });
   const shown = () => a.evaluate(() => LSHScorecard.rows().map((r) => ({ id: r.id, name: r.name, batch: r.batch })));
   const want = (s, name, batch, L) => { const m = s.filter((r) => r.name === name);
@@ -73,7 +74,7 @@ const T = (id, name, batch, extra) => Object.assign({ id, name, firstName: name.
   await a.evaluate(() => LSHScorecard.reload());
   s = await shown(); want(s, 'Hal Late', SHOW, 'a trainee who signed in with the page open');
   if (!(await a.locator('#lsc-scores td.lsc-name', { hasText: 'Hal Late' }).count())) fail('Hal Late should be drawn on 🏅 Scores with no ↻ Refresh');
-  await t.evaluate(async (prac) => { state.progress.practice = Object.assign({}, state.progress.practice, { [prac.id]: { best: 88, last: 88, runs: 1 } }); await kvSet('progress:' + state.traineeId, state.progress); }, prac);
+  await t.evaluate(async (prac) => { state.progress.practice = Object.assign({}, state.progress.practice, { [prac.id]: { best: 88, last: 88, runs: 1, job: true, submitted: true, review: { score: 88 } } }); await kvSet('progress:' + state.traineeId, state.progress); }, prac);
   await a.evaluate(() => LSHScorecard.reload());
   const cell = await a.evaluate((n) => { const hs = [...document.querySelectorAll('#lsc-scores thead tr.lsc-head th')].map((x) => x.textContent.trim()), i = hs.indexOf(`Day ${n} %`);
     const tr = [...document.querySelectorAll('#lsc-scores tbody tr')].find((x) => /Hal Late/.test(x.cells[0].textContent)); return tr && i >= 0 ? tr.cells[i].textContent.trim() : null; }, prac.day);

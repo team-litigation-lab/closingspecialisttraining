@@ -626,7 +626,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/lsh-session.js?v=1"></script>   <!-- 🔓 signed in until 8 hours with no activity (before the page reads its tokens) -->
 <script src="/js/lsh-tool-links.js?v=1"></script>   <!-- 🔑 CaseWorX opens signed in: every link to it carries a fresh ticket, as in the CM course -->
 <script src="/js/cs-decks.js?v=2026.12.22ct"></script>
-<script src="/js/cs-practice.js?v=2026.12.22ct"></script>
+<script src="/js/cs-practice.js?v=2026.12.22tr"></script>
 <script src="/js/hs-practice.js?v=2026.12.22ct"></script>
 <script src="/js/lv-practice.js?v=2026.12.03kc"></script>
 <script src="/js/portal-practice.js?v=2026.12.11f"></script>
@@ -634,7 +634,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/cs-checks.js?v=2026.12.22ct"></script>
 <script src="/js/cs-presenter.js?v=2026.12.04ls"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
-<script src="/js/cs-scorecard.js?v=2026.12.04g"></script>
+<script src="/js/cs-scorecard.js?v=2026.12.22tr"></script>
 <script src="/js/cs-course.js?v=2026.12.22ct"></script>
 <script src="/js/lsh-scorecard.js?v=2026.12.03-eapa"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
 <script src="/js/lsh-admin-shell.js?v=2026.12.22a"></script>   <!-- 🛡 Admin in the EA / PA sections -->
@@ -866,7 +866,7 @@ main.main-cp, main.main-wide{max-width:none !important;padding-left:24px !import
    repo) expects of an engine: state, render(), goto(), authStatus(), logout(), setAdminToken(),
    setTraineeToken(), submitLogin() and resumeWhereLeftOff().
    ============================================================ */
-const APP_BUILD = "2026.12.22-2";
+const APP_BUILD = "2026.12.22-3";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/js/lsh-logo-dark.png";
 const COURSE = window.LN_COURSE;
@@ -998,15 +998,63 @@ async function loadTrainee(){
     if(a.releaseAt && !have) state.deskRelease = await kvGet("release:" + state.traineeId);
   }catch(e){}
   saveTrainee();
+  if(window.LNDesk && LNDesk.schedule) LNDesk.schedule();   // (a reply that came due while the page was closed lands now)
   api("/api/checkin", {training: COURSE.title}).catch(() => {});
 }
 // (nothing is saved while the trainee's own records couldn't be read, or once their access is closed)
 function savesOff(){ return !!(state.loadFailed || traineeBlocked()); }
-let saveTimer = null;
+// 🪟 Several windows can hold the record at once (the worksheet and the tools it pops up, two tabs): none may put an older
+// copy of a day over a newer one. Day by day, the modules done and the day's done add up, the step is the one moved last
+// (stepAt) and the Lien Desk's score the one graded last (deskAt); with no time to tell them apart, `keep`'s copy stays.
+// (The Worker merges each save the same way: worker.js mergeDays.)
+function mergeDays(keep, other){
+  const obj = (v) => v && typeof v === "object" && !Array.isArray(v) ? v : {};
+  const out = Object.assign({}, obj(other), obj(keep));
+  Object.keys(obj(other)).forEach((k) => {
+    const a = obj(keep)[k], b = other[k];
+    if(!a || typeof a !== "object" || !b || typeof b !== "object") return;
+    const d = Object.assign({}, b, a); d.modules = Object.assign({}, obj(b.modules), obj(a.modules));
+    if(a.done || b.done){ d.done = true; d.doneAt = [a.doneAt, b.doneAt].filter(Boolean).sort()[0]; }
+    if(String(b.stepAt || "") > String(a.stepAt || "")){ d.step = b.step; d.stepAt = b.stepAt; }
+    if(String(b.deskAt || "") > String(a.deskAt || "")){ d.deskScore = b.deskScore; d.score = b.score; d.deskAt = b.deskAt; }
+    out[k] = d;
+  });
+  return out;
+}
+// the record as another window or the Worker has it, taken into this window's
+function takeTrainee(rec){
+  const t = state.trainee; if(!t || !rec || typeof rec !== "object" || (rec.id && t.id && rec.id !== t.id)) return;
+  t.dayProgress = mergeDays(t.dayProgress, rec.dayProgress);
+  if(String(rec.lastActive || "") > String(t.lastActive || "")) t.lastActive = rec.lastActive;
+}
+// A change goes to the other windows at once and to the Worker a moment later, which sends back the record as saved.
+// traineeRev / traineeSaved: what is still to save when the page closes (flushSaves).
+let saveTimer = null, traineeRev = 0, traineeSaved = 0, keepSent = 0;
 function saveTrainee(){
   if(!state.traineeId || !state.trainee || savesOff()) return;
+  traineeRev++;
+  try{ if(PROGRESS_CH) PROGRESS_CH.postMessage({ id: state.traineeId, trainee: state.trainee }); }catch(e){}
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => { kvSet("trainee:" + state.traineeId, state.trainee).catch(() => toast("Couldn't save your progress. Check your connection.")); }, 300);
+  saveTimer = setTimeout(() => writeTrainee(), 300);
+}
+function writeTrainee(keep){
+  clearTimeout(saveTimer); saveTimer = null;
+  if(!state.traineeId || !state.trainee || savesOff()) return Promise.resolve();
+  const rev = traineeRev, key = "trainee:" + state.traineeId;
+  const ok = (j) => { traineeSaved = Math.max(traineeSaved, rev); try{ if(j && j.value) takeTrainee(JSON.parse(j.value)); }catch(e){} };
+  if(keep && keepalive(key, state.trainee, ok)) return Promise.resolve();
+  return kvSet(key, state.trainee).then(ok, () => toast("Couldn't save your progress. Check your connection."));
+}
+// 🚪 What is still to save as the page closes goes on a request that outlives the page (fetch keepalive, with the
+// sign-in; the browser takes at most 64 KB of those at a time): false when it is too big for that.
+function keepalive(key, value, ok){
+  const body = JSON.stringify({ key, value: JSON.stringify(value) });
+  let size = Infinity; try{ size = new TextEncoder().encode(body).length; }catch(e){}
+  if(size >= 60000 - keepSent) return false;
+  keepSent += size;
+  fetch("/api/storage/set", { method: "POST", headers: authHeaders(), body, keepalive: true })
+    .then((r) => r.ok ? r.json().catch(() => ({})).then(ok) : null, () => {}).finally(() => { keepSent = Math.max(0, keepSent - size); });
+  return true;
 }
 function traineeBlocked(){ const t = state.trainee; return !!(t && (t.rejected || t.archived || t.approved === false)); }
 async function loadCourseLinks(){ try{ state.courseLinks = (await kvGet("settings:course")) || {}; }catch(e){ state.courseLinks = {}; } }
@@ -1100,12 +1148,14 @@ function recordStep(d, from, to){
   const steps = stepsOf(d), dp = state.trainee.dayProgress;
   const p = Object.assign({}, dp[d.day] || {}); p.modules = Object.assign({}, p.modules || {});
   if(to > from && steps[from] && steps[from].type === "module" && (steps[from].slide == null || steps[from].last)){ const m = steps[from].module; if((m.kind !== "lab" || LNDesk.stageDone(m.stage)) && (m.kind !== "netsheet" || LNDesk.sheetOk(m.stage)) && (!IS_KC(m) || kcDone(d))) p.modules[m.id] = true; }
-  p.step = to;
+  p.step = to; p.stepAt = new Date().toISOString();
   const was = !!p.done;
   if(to >= steps.length && stepMods(d).every((m) => p.modules[m.id])) p.done = true;
   if(p.done && !was){ p.doneAt = new Date().toISOString(); toast(`Day ${d.day} completed. Nice work!`); }
   dp[d.day] = p;
   state.trainee.lastActive = new Date().toISOString();
+  // a day with case work, just started: the Lien Desk's score so far goes on it (js/ln-desk.js keepGrade)
+  if(typeof p.deskScore !== "number" && d.modules.some((m) => m.kind === "lab") && window.LNDesk && LNDesk.regrade) LNDesk.regrade();
   saveTrainee();
 }
 
@@ -1268,7 +1318,9 @@ function utilStrip(sc){
   const graded = COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === "practice").map((m) => m.id));
   const px = (state.progress || {}).practice || {}, today = new Date().toISOString().slice(0, 10);
   const doneMods = state.isAdmin ? 0 : mods.filter((m) => moduleDone(m)).length;
-  const gradedDone = graded.filter((id) => px[id]).length, gradedToday = graded.filter((id) => px[id] && String(px[id].at || "").slice(0, 10) === today).length;
+  // (a hands-on job counts once it is submitted, as on the Scorecard)
+  const ran = (id) => px[id] && (!JOB(moduleById(id)) || px[id].submitted);
+  const gradedDone = graded.filter(ran).length, gradedToday = graded.filter((id) => ran(id) && String(px[id].at || "").slice(0, 10) === today).length;
   const pct = state.isAdmin ? 0 : Math.round(sc.daysDone / n * 100);
   const date = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
   const tile = (v, l, s, on, cls) => `<${on ? `button type="button" onclick="${on}"` : "div"} class="kpi${cls ? " " + cls : ""}"><b>${v}</b><span>${l}</span>${s ? `<small>${s}</small>` : ""}</${on ? "button" : "div"}>`;
@@ -1289,7 +1341,7 @@ function utilStrip(sc){
 // 🧭 Tier 3: four columns × two rows: a card per day (Start / Continue / Review, ☰ Topics; 🎬 Videos | 🧪 Practice Lab at its
 // foot), then 🗂 Your Case, and the 📚 LSH Atlas (two columns wide) (the Knowledge Base) in the bottom-right corner.
 function dayCardHtml(d, sc){
-  const st = state.isAdmin ? "new" : dayStatus(d), line = dayStatusLine(d, st, sc), v = videoMods(d).length, l = pickMods(d).length;
+  const st = state.isAdmin ? "new" : dayStatus(d), line = dayStatusLine(d, st, sc), v = videoMods(d).length, l = labMods(d).length;   // (the Practice page's count: its activities)
   const foot = [v ? `<button class="dc-foot" onclick="openVideos(${d.day})">📹 Video${v > 1 ? "s" : ""} <span>· ${v}</span></button>` : "", l ? `<button class="dc-foot dc-lab" onclick="openLabs(${d.day})">🧪 Practice Lab <span>· ${l}</span></button>` : ""].filter(Boolean);
   return `<article class="module-card day-card acad-card mc-${st}" id="day-${d.day}">
     <div class="ac-head"><div class="mh-title"><span class="ac-day">Day ${d.day}<i class="ac-dot"> · </i></span>${esc(d.title)}</div>${!state.isAdmin && st !== "new" ? `<span class="ac-st ac-st-${st}" title="${esc(line.replace(/<[^>]+>/g, ""))}">${st === "done" ? "✓" : `${dayCount(d)}/${stepMods(d).length}`}</span>` : ""}</div>
@@ -1400,6 +1452,14 @@ window.dayOfModule = (id) => { const m = moduleById(id), d = m && (dayByNum(m.da
 // 🧮 the day the Lien Desk is working in, for what it shows (js/ln-desk.js hides the Net Sheet before the course first uses it):
 // the activity it was opened from, or the day being played. The Lien Desk opened on its own (Tools) is every day: null.
 window.csDeskDay = () => { const id = (POP && POP.job) || state.jobFrom; if(id) return window.dayOfModule(id); return (state.view === "day" || state.view === "player") && state.dayNum ? state.dayNum : null; };
+// 🤝 The case settles in the course's settlement round (the release round-trip, deskDays.day2: Day 4 here, the day the Net
+// Sheet opens): before it, the 📁 Case Profile and the Lien Desk show it open, not settled yet. The day is the one the tool
+// was opened from (a job, a lesson step), else the furthest day the trainee has started. Trainers always see the settlement.
+window.csSettled = () => {
+  if(state.isAdmin) return true;
+  const at = deskDay("day2"), n = window.csDeskDay() || (state.view === "caseprofile" && state.cpFrom ? Number(state.cpFrom.day) : null);
+  return n ? n >= at : COURSE.days.some((d) => d.day >= at && dayStatus(d) !== "new");
+};
 // ← Back to Progress (the bar under a Practice Lab activity): one way back to the trainee's place in the day. A finished
 // activity moves the day on past it (continueDay); otherwise back to the slide it was opened from, or the day where they are.
 function labBack(id){
@@ -1598,7 +1658,7 @@ function frameNote(text, page){ return `<p class="frame-note">${esc(text)} ${pag
 function moduleBody(m){
   if(m.kind === "lab"){
     const c = LNDesk.caseOf(), list = LNDesk.tasks(m.stage), done = list.filter((t) => t.ok).length;
-    return `<div class="lab-box"><div class="lab-case"><span class="mono">${esc(c.caseNo)}</span><h3>Your case: ${esc(c.client.first)} ${esc(c.client.last)}</h3><p>DOL ${esc(c.dol)} · ${esc(c.facts)}</p></div>
+    return `<div class="lab-box"><div class="lab-case"><span class="mono">${esc(c.caseNo)}</span><h3>Your case: ${esc(c.client.first)} ${esc(c.client.last)}</h3><p>DOL ${esc(c.dol)} · ${esc(LNDesk.facts(c))}</p></div>
       ${m.note ? `<p class="lab-note">${esc(m.note)}</p>` : ""}
       <ol class="lab-tasks">${list.map((t) => `<li class="${t.ok ? "ok" : ""}">${t.ok ? "✅" : "⬜"} ${esc(t.t)}</li>`).join("")}</ol>
       <div class="lab-foot"><span class="mono">${done}/${list.length} done</span><span>${c.caseworx && window.CSJobs ? `<a class="btn" href="${window.CSJobs.cwUrl(c)}" target="_blank" rel="noopener">🗂 Your file in CaseWorX ↗</a> ` : ""}<button class="btn btn-primary" onclick="goto('desk')">🗂 Open the Lien Desk →</button></span></div></div>
@@ -1681,19 +1741,45 @@ function trainerNotes(d, s){
 // The trainee's answers (process questions), kept in progress:<id> as { answers: { <module id>: [answer, …] } }.
 function answersOf(id, rec){ const a = ((rec || state.progress) || {}).answers || {}; return a[id] || []; }
 // progress:<id> (the process-question answers and the Lien Desk), saved a moment after the last change.
-let progressTimer = null;
+let progressTimer = null, progressRev = 0, progressSaved = 0;
 function saveProgress(){
   if(state.isAdmin || !state.traineeId || !state.progress || savesOff()) return;
+  progressRev++;
   clearTimeout(progressTimer);
-  progressTimer = setTimeout(() => { kvSet("progress:" + state.traineeId, state.progress).catch(() => toast("Couldn't save your work. Check your connection.")); }, 600);
+  progressTimer = setTimeout(() => writeProgress(), 600);
   try{ if(PROGRESS_CH) PROGRESS_CH.postMessage({ id: state.traineeId, progress: state.progress }); }catch(e){}
+}
+function writeProgress(keep){
+  clearTimeout(progressTimer); progressTimer = null;
+  if(state.isAdmin || !state.traineeId || !state.progress || savesOff()) return Promise.resolve();
+  const rev = progressRev, key = "progress:" + state.traineeId, ok = () => { progressSaved = Math.max(progressSaved, rev); };
+  if(keep && keepalive(key, state.progress, ok)) return Promise.resolve();
+  // (too big to go with a closing page: it is handed to another open window of the course to save as well)
+  if(keep){ try{ if(PROGRESS_CH) PROGRESS_CH.postMessage({ id: state.traineeId, progress: state.progress, flush: true }); }catch(e){} }
+  return kvSet(key, state.progress).then(ok, () => toast("Couldn't save your work. Check your connection."));
+}
+// 🚪 the page is closing, reloading or hidden: what is still waiting to be saved goes now
+function flushSaves(){
+  if(state.isAdmin || !state.traineeId || savesOff()) return;
+  if(traineeSaved < traineeRev) writeTrainee(true);
+  if(progressSaved < progressRev) writeProgress(true);
+}
+addEventListener("pagehide", flushSaves);
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "hidden") flushSaves(); });
+// ✕ Close on a pop-up: what is still to save is saved first (at most a few seconds), then the window closes
+function closePop(){
+  const w = [];
+  if(!state.isAdmin && state.traineeId && !savesOff()){ if(traineeSaved < traineeRev) w.push(writeTrainee()); if(progressSaved < progressRev) w.push(writeProgress()); }
+  Promise.race([Promise.all(w), new Promise((ok) => setTimeout(ok, 4000))]).then(() => window.close(), () => window.close());
 }
 // 🪟 the worksheet and the tools it pops up (?pop=desk|caseprofile) share the trainee's work: each window tells the
 // others when it saves, so the worksheet's grade sees the e-mails sent in the pop-up, and nothing older overwrites it.
+// The trainee record is merged day by day (takeTrainee); a reply still on its way is timed here too (LNDesk.schedule).
 const PROGRESS_CH = (typeof BroadcastChannel === "function") ? new BroadcastChannel("cs-progress") : null;
 if(PROGRESS_CH) PROGRESS_CH.onmessage = (e) => {
-  const d = e.data || {}; if(!d.progress || d.id !== state.traineeId) return;
-  state.progress = d.progress;
+  const d = e.data || {}; if(d.id !== state.traineeId || state.isAdmin || !(d.progress || d.trainee)) return;
+  if(d.trainee) takeTrainee(d.trainee);
+  if(d.progress){ state.progress = d.progress; if(d.flush) saveProgress(); if(window.LNDesk && LNDesk.schedule) LNDesk.schedule(); }
   const typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
   if(!typing && ["lab", "practice", "dashboard", "scorecard", "caseprofile"].includes(state.view)) render();
 };
@@ -1702,7 +1788,7 @@ const POP = (() => { try{ const q = new URLSearchParams(location.search), v = q.
 if(POP) document.documentElement.classList.add("cs-pop");
 function popHead(){
   const m = POP && POP.job && moduleById(POP.job);
-  return `<div class="pop-head"><b>🧰 ${state.view === "caseprofile" ? "📁 Case Profile" : "Your tools"}</b>${m ? `<span>for <i>${esc(m.title)}</i></span>` : ""}<span class="pop-hint">Work here beside your worksheet: it updates as you go.</span><button class="btn btn-sm" onclick="window.close()">✕ Close</button></div>`;
+  return `<div class="pop-head"><b>🧰 ${state.view === "caseprofile" ? "📁 Case Profile" : "Your tools"}</b>${m ? `<span>for <i>${esc(m.title)}</i></span>` : ""}<span class="pop-hint">Work here beside your worksheet: it updates as you go.</span><button class="btn btn-sm" onclick="closePop()">✕ Close</button></div>`;
 }
 // 📄 Process questions, a page at a time (QA_PER to a page), so the step fits one screen.
 const QA_PER = 3;
@@ -1987,13 +2073,13 @@ function render(){
 </script>
 <script src="/js/ln-viewer.js?v=2026.11.12"></script>
 <script src="/js/ln-deck.js?v=2026.11.26"></script>
-<script src="/js/ln-desk.js?v=2026.12.22ct"></script>
-<script src="/js/cs-case-profile.js?v=2026.12.22ct"></script>
-<script src="/js/cs-jobs.js?v=2026.12.22ai"></script>
+<script src="/js/ln-desk.js?v=2026.12.22tr"></script>
+<script src="/js/cs-case-profile.js?v=2026.12.22tr"></script>
+<script src="/js/cs-jobs.js?v=2026.12.22tr"></script>
 <script src="/js/cs-practice-days.js?v=2026.12.21"></script>
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js"></script>
-<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.21pxdcw">
+<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.22tr">
 <script src="/js/lsh-fit-text.js?v=2026.12.17"></script>
     <!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an LSH admin presses it in the Portal -->
     <script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>

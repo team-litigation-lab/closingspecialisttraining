@@ -269,7 +269,26 @@ function canRead(tok, key) {
   return OWN(tok.id).includes(key) || key === `scfb:${tok.id}` || key === `assign:${tok.id}` || key === `release:${tok.id}` || PUBLIC_READ.some((re) => re.test(key));
 }
 const PAUSED = "paused";   // (traineeWrite's answer for a trainee who is no longer on the program)
-async function traineeWrite(env, tok, key, value) {
+// 🪟 A trainee can have the course open in several windows (the worksheet and the tools it pops up, two tabs or two
+// computers), each with its own copy of their record: none may put an older copy of a day over a newer one. Day by day,
+// the modules done and the day's done add up, the step is the one moved last (stepAt) and the Lien Desk's score the one
+// graded last (deskAt); with no time to tell them apart, `keep`'s copy stays. (The same as mergeDays in index.html.)
+function mergeDays(keep, other) {
+  const obj = (v) => (v && typeof v === "object" && !Array.isArray(v) ? v : {});
+  const out = Object.assign({}, obj(other), obj(keep));
+  Object.keys(obj(other)).forEach((k) => {
+    const a = obj(keep)[k], b = other[k];
+    if (!a || typeof a !== "object" || !b || typeof b !== "object") return;
+    const d = Object.assign({}, b, a);
+    d.modules = Object.assign({}, obj(b.modules), obj(a.modules));
+    if (a.done || b.done) { d.done = true; d.doneAt = [a.doneAt, b.doneAt].filter(Boolean).sort()[0]; }
+    if (String(b.stepAt || "") > String(a.stepAt || "")) { d.step = b.step; d.stepAt = b.stepAt; }
+    if (String(b.deskAt || "") > String(a.deskAt || "")) { d.deskScore = b.deskScore; d.score = b.score; d.deskAt = b.deskAt; }
+    out[k] = d;
+  });
+  return out;
+}
+async function traineeWrite(env, tok, key, value, res) {
   const kv = kvOf(env);
   const id = tok.id;
   let incoming; try { incoming = JSON.parse(value); } catch (e) { return "Invalid JSON"; }
@@ -284,8 +303,10 @@ async function traineeWrite(env, tok, key, value) {
     // (a brand-new record's own name and batch are taken from its first write; after that they are the Worker's)
     PROTECTED_TRAINEE_FIELDS.forEach((f) => { if (existing && f in existing) merged[f] = existing[f]; else if (existing || !FIRST_WRITE_FIELDS.includes(f)) delete merged[f]; });
     if (!existing) { merged.approved = false; merged.registeredAt = new Date().toISOString(); }
+    if (existing && existing.dayProgress) merged.dayProgress = mergeDays(incoming.dayProgress, existing.dayProgress);
     merged.id = id;
-    await kv.put(key, JSON.stringify(merged)); return null;
+    const out = JSON.stringify(merged);
+    await kv.put(key, out); if (res) res.value = out; return null;
   }
   if (key === `progress:${id}`) {
     if (String(value).length > 1000000) return "Too large";   // the answers and a whole Lien Desk case, emails included
@@ -601,9 +622,10 @@ export default {
         if (!key) return json({ error: "Missing key" }, 400);
         if (typeof body.value !== "string") return json({ error: "value must be a string" }, 400);
         if (tok.role === "a") { await kv.put(key, body.value); return json({ ok: true }); }
-        const err = await traineeWrite(env, tok, key, body.value);
+        const res = {}, err = await traineeWrite(env, tok, key, body.value, res);
         if (err === PAUSED) return json({ error: PAUSE_MSG, code: "access-paused" }, 403);
-        return err ? json({ error: err }, 403) : json({ ok: true });
+        // (their own record comes back as it was saved, the other windows' days merged in)
+        return err ? json({ error: err }, 403) : json(Object.assign({ ok: true }, res));
       }
       if (path === "/api/storage/list") {
         if (tok.role !== "a") return json({ keys: [] });
