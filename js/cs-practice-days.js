@@ -40,8 +40,8 @@
     const steps = jb ? (jb.steps || []).map((x) => x.t) : (sim.scenarios || []).map((x) => x.title);
     return `<div class="card lab-card${jb ? " lab-card-job" : ""}" onclick="goto('lab','${m.id}')">
       <div class="lab-card-h"><div class="mh-day">${jb ? "🧰 Work order" : "🎯 Simulation"}</div><div class="mh-title">${esc(jb ? jb.title : labTitle(m))}</div></div>
-      <div class="lab-card-b"><p class="lab-desc">${esc(desc)}</p>
-        ${steps.length ? `<ol class="pxd-steps">${steps.slice(0, 4).map((t) => `<li>${esc(t)}</li>`).join("")}${steps.length > 4 ? `<li class="pxd-more">+ ${steps.length - 4} more</li>` : ""}</ol>` : ""}
+      <div class="lab-card-b"><div class="pxd-scroll"><p class="lab-desc">${esc(desc)}</p>
+        ${steps.length ? `<ol class="pxd-steps">${steps.slice(0, 4).map((t) => `<li>${esc(t)}</li>`).join("")}${steps.length > 4 ? `<li class="pxd-more">+ ${steps.length - 4} more</li>` : ""}</ol>` : ""}</div>
         <p class="pxd-meta">${jb ? `Hands-on job · ${esc(jb.client)}'s case · graded when you submit` : `${(sim.scenarios || []).length} scenario${(sim.scenarios || []).length === 1 ? "" : "s"} · graded automatically`}</p>
         <div class="lab-status ${s.cls}"><span>${s.icon}</span> ${esc(s.text)}</div>
         <button class="btn btn-primary lab-open" onclick="event.stopPropagation(); goto('lab','${m.id}')">${jb ? (s.cls === "st-notstarted" ? "Open the work order" : "Continue the job") : s.cls === "st-notstarted" ? "Open the simulation" : "Open again"} →</button></div></div>`;

@@ -68,3 +68,14 @@
   main.main-wide .ld-case h1{font-size:22px !important;margin:0 !important;}
   main.main-wide .ld-case p{font-size:13px !important;line-height:1.4 !important;margin:2px 0 6px !important;}
 }
+
+/* ✂ nothing cut with "…" (QA crawl): the Practice page's cards give their whole description and every work-order step line
+   (they wrap; the card's text scrolls when a laptop screen is short, its scrollbar shown, while its status and Open button
+   stay), the Dashboard's Day card theme takes a third line, and Weekly Progress & Ranking's names wrap */
+.lab-hub.pxd .lab-card-b > .pxd-scroll{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:4px;}
+.lab-hub.pxd .pxd-scroll .lab-desc{display:block !important;-webkit-line-clamp:none !important;overflow:visible !important;}
+.lab-hub.pxd .pxd-steps{flex:none;overflow:visible;}
+.lab-hub.pxd .pxd-steps li{white-space:normal;overflow:visible;text-overflow:clip;}
+@media (min-width:1101px){ .lab-hub.pxd .lab-card-b > .pxd-scroll{overflow-y:auto;scrollbar-gutter:stable;margin-right:-6px;} }
+.acad-dash .day-card .ac-theme{-webkit-line-clamp:3;}
+.cst-mx th[scope=row]{white-space:normal !important;text-overflow:clip !important;overflow-wrap:anywhere;}

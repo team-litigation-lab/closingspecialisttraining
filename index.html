@@ -1430,7 +1430,7 @@ function dayCardHtml(d, sc){
   const foot = [v ? `<button class="dc-foot" onclick="openVideos(${d.day})">📹 Video${v > 1 ? "s" : ""} <span>· ${v}</span></button>` : "", l ? `<button class="dc-foot dc-lab" onclick="openLabs(${d.day})">🧪 Practice Lab <span>· ${l}</span></button>` : ""].filter(Boolean);
   return `<article class="module-card day-card acad-card mc-${st}" id="day-${d.day}">
     <div class="ac-head"><div class="mh-title"><span class="ac-day">Day ${d.day}<i class="ac-dot"> · </i></span>${esc(d.title)}</div>${!trainerUI() && st !== "new" ? `<span class="ac-st ac-st-${st}" title="${esc(line.replace(/<[^>]+>/g, ""))}">${st === "done" ? "✓" : `${dayCount(d)}/${stepMods(d).length}`}</span>` : ""}</div>
-    <div class="ac-body"><div class="module-icon" aria-hidden="true">${d.icon}</div><p class="ac-theme">${esc(d.theme)}</p></div>
+    <div class="ac-body"><div class="module-icon" aria-hidden="true">${d.icon}</div><p class="ac-theme" title="${esc(d.theme)}">${esc(d.theme)}</p></div>
     <div class="ac-act"><button class="module-start-btn" onclick="goto('day',${d.day})">${st === "done" ? "Review" : st === "open" ? "Continue" : "Start"}</button><button class="module-topics-btn" onclick="showTopics(${d.day})">☰ Topics <span>· ${d.topics.length}</span></button></div>
     <div class="ac-foot${foot.length > 1 ? " ac-split" : ""}">${foot.join("") || `<span class="dc-foot">📅 ${stepMods(d).length} lessons</span>`}</div>
   </article>`;

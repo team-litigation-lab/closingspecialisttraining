@@ -1,13 +1,15 @@
 // One screen for every page, as fit.cjs checks every lesson step: at 1366×768 and 1920×1080, for a trainee and for the
 // trainer, the window itself never scrolls, nothing is cut off where it can't be reached, and a panel that scrolls shows it.
 //   · every 📘 Guide and 🧰 tool step (Guides ▾), every 📁 Case Profile tab, every 🗂 Lien Desk tab, the 🏅 Scorecard
-//     (the trainer's 🏅 Scorecards), every 🛡 Admin section and sub-tab;
-//   · "cut off": text past the edge of a box that hides its overflow (no scroll in between), or below the window's bottom;
+//     (the trainer's 🏅 Scorecards), every 🛡 Admin section and sub-tab, the Dashboard, every Practice day tab and every
+//     Practice Lab activity;
+//   · "cut off": text past the edge of a box that hides its overflow (no scroll in between), text cut with "…" or a line
+//     clamp with no title to give it in full, or text below the window's bottom;
 //   · a panel that scrolls keeps room for its scrollbar (scrollbar-gutter: stable, with the site's always-visible bar), so it
-//     shows there is more.
+//     shows there is more; scrolled to its end, its last line is clear of its sticky bar (a Practice Lab's Submit bar).
 // Phones and narrow windows (< 1100 px) scroll as one page and are not checked here (smoke.cjs checks 390 px).
 // Usage: node .github/scripts/fit-pages.cjs http://localhost:8787/   (server.mjs with MASTER_ADMIN_PASSWORD=ci-admin PORTAL_SSO_SECRET=ci-portal)
-//        add a group name to check only that group: guides, caseprofile, desk, scorecard, admin
+//        add a group name to check only that group: guides, caseprofile, desk, scorecard, admin, dashboard, practice, labs
 const { chromium } = require('playwright');
 const crypto = require('node:crypto');
 
@@ -32,6 +34,9 @@ const AUDIT = () => {
     if (/auto|scroll/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 4 && el.clientHeight > 40 && cs.scrollbarGutter !== 'stable' && !el.matches('textarea,select'))
       out.push(`${name(el)} scrolls (${el.scrollHeight}px in ${el.clientHeight}px) with no room kept for its scrollbar`);
     if (!text) continue;
+    // cut with "…" or a line clamp, and no title to give it in full
+    const clamp = (cs.webkitLineClamp && cs.webkitLineClamp !== 'none') || cs.textOverflow === 'ellipsis';
+    if (clamp && (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2) && !el.closest('[title]')) out.push(`${name(el)} is cut with "…"`);
     // past the edge of a box that hides its overflow, with nothing that scrolls in between
     const r = el.getBoundingClientRect();
     let a = el.parentElement, reach = false;
@@ -41,6 +46,15 @@ const AUDIT = () => {
       if (/hidden|clip/.test(ac.overflowY + ac.overflowX)) { const ar = a.getBoundingClientRect(); if (r.bottom > ar.bottom + 3) { out.push(`${name(el)} is cut off by ${a.tagName.toLowerCase()}.${[...a.classList][0] || ''}`); reach = true; break; } }
     }
     if (!reach && r.bottom > H + 2 && se.scrollHeight <= H + 1) out.push(`${name(el)} is below the window`);
+  }
+  // scrolled to its end, a panel's last line is above its sticky bar (a Practice Lab activity's Submit bar)
+  for (const bar of document.querySelectorAll('#app *')) {
+    const bs = getComputedStyle(bar); if (bs.position !== 'sticky' || bs.bottom === 'auto' || !vis(bar)) continue;   // a bar stuck to the bottom
+    let sc = bar.parentElement; while (sc && !/auto|scroll/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement;
+    if (!sc || sc.scrollTop + sc.clientHeight < sc.scrollHeight - 1) continue;
+    const b = bar.getBoundingClientRect();
+    const hid = [...sc.querySelectorAll('*')].find((x) => !bar.contains(x) && !x.contains(bar) && vis(x) && [...x.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 1) && (() => { const r = x.getBoundingClientRect(); return b.top >= r.top && r.bottom > b.top + 2 && r.top < b.bottom; })());
+    if (hid) out.push(`${name(hid)} stays under ${name(bar)} even scrolled to the end`);
   }
   const f = document.querySelector('.footer-note'); if (f && f.getBoundingClientRect().bottom > H + 1) out.push('the footer is below the window');
   return [...new Set(out)].slice(0, 6);
@@ -64,7 +78,10 @@ const GROUPS = (role) => ({
   caseprofile: `CSCaseProfile.tabs.map((t) => ['Case Profile › ' + t[2], "goto('caseprofile');CSCaseProfile.tab('" + t[0] + "')"])`,
   desk: `[['tasks','Tasks'],['file','Case File'],['mail','Email'],['drafts','Drafts'],['sheet','Net Sheet']].map(([k, n]) => ['Lien Desk › ' + n, "goto('desk');LNDesk.tab('" + k + "')"])`,
   scorecard: role === 'trainer' ? `[['🏅 Scorecards', "goto('scorecards')"]]` : `[['🏅 Scorecard', "goto('scorecard')"]]`,
-  admin: role === 'trainer' ? `['cards','ranks','people','sheet','weekly'].map((k) => ['Admin › Scorecard › ' + k, "goto('admin');LSHAdmin.sub('" + k + "')"]).concat(['files','videos','links'].map((k) => ['Admin › Master Control › ' + k, "goto('admin');LSHAdmin.amc('" + k + "')"]))` : `[]`
+  admin: role === 'trainer' ? `['cards','ranks','people','sheet','weekly'].map((k) => ['Admin › Scorecard › ' + k, "goto('admin');LSHAdmin.sub('" + k + "')"]).concat(['files','videos','links'].map((k) => ['Admin › Master Control › ' + k, "goto('admin');LSHAdmin.amc('" + k + "')"]))` : `[]`,
+  dashboard: `[['Dashboard', "goto('dashboard')"]]`,
+  practice: `COURSE.days.filter((d) => labMods(d).length).map((d) => ['Practice › Day ' + d.day, "goto('practice');CSLabDay.pick(" + d.day + ")"])`,
+  labs: role === 'trainee' ? `COURSE.days.flatMap((d) => labMods(d).map((m) => ['Practice Lab › ' + m.id, "goto('lab','" + m.id + "')"]).concat(labMods(d).map((m) => ['Practice Lab › ' + m.id + ' scrolled to the end', "goto('lab','" + m.id + "');setTimeout(() => document.querySelectorAll('.lab-split .stage-body').forEach((b) => { b.scrollTop = b.scrollHeight; }), 150)"])))` : `[]`
 });
 
 (async () => {
