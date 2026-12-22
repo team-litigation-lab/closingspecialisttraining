@@ -712,8 +712,12 @@ function vFile(c, w){
   return `<div class="ld-split"><nav class="ld-list">${groups.map((g) => `<h3>${E(g)}</h3>${all.filter((d) => d.group === g).map((d) => `<button class="${cur && d.id === cur.id ? "on" : ""}" onclick="LNDesk.doc('${E(d.id)}')">${w.viewed[d.id] ? "" : "<i></i>"}${E(d.title)}</button>`).join("")}`).join("")}</nav>
     <div class="ld-view"><div class="ld-view-bar"><b>${E(cur ? cur.title : "")}</b><button class="btn btn-sm btn-ghost" onclick="LNDesk.print()">⬇ Download / Print (Save as PDF)</button></div>${viewer(cur)}</div></div>`;
 }
+// ✉️ an e-mail being written is kept on the case as it is typed (w.compose: to, subject, body, attachments), so a reload,
+// a closed window or a re-render never loses it; it opens again where it was, and goes once it's sent or discarded
+let composeFor = null;
 function vMail(c, w){
   arrived(w);
+  if(composeFor !== caseId()){ composeFor = caseId(); if(!UI.compose && w.compose) UI.compose = JSON.parse(JSON.stringify(w.compose)); }
   const list = (w.mail || []).slice().reverse();
   const cur = UI.compose ? null : list.find((m) => m.id === UI.mail) || list[0];
   if(cur && cur.unread){ cur.unread = false; save(); }
@@ -721,7 +725,7 @@ function vMail(c, w){
   let pane;
   if(UI.compose){
     const k = UI.compose, opts = attachables(c, w);
-    pane = `<div class="ld-compose"><h2>New email</h2>
+    pane = `<div class="ld-compose" oninput="LNDesk.composeField()" onchange="LNDesk.composeField()"><h2>New email</h2>
       <label>To<select id="ldTo"><option value="">Choose a contact…</option>${book(c).map((b) => `<option value="${E(b.email)}" ${k.to === b.email ? "selected" : ""}>${E(b.name)} &lt;${E(b.email)}&gt;</option>`).join("")}</select></label>
       <label>Subject<input id="ldSubj" value="${E(k.subject || "")}" placeholder="e.g. Billing Reduction Request | ${E(clientLF(c))}"></label>
       <label>Message<textarea id="ldBody" rows="9" placeholder="Good day! …">${E(k.body || "")}</textarea></label>
@@ -862,9 +866,17 @@ window.LNDesk = {
   doc(id){ UI.doc = id; window.render(); },
   print(){ const f = document.querySelector(".ld-doc"); try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){ window.toast("Open the document in a new tab to print it."); } },
   open(id){ UI.mail = id; UI.compose = null; window.render(); },
-  compose(pre){ UI.compose = Object.assign({ to: "", subject: "", body: "", att: [] }, pre || {}); window.render(); },
+  // (✉️ New email picks up the draft kept on the case, if there is one; a reply starts a new one)
+  compose(pre){ const w = W(); UI.compose = !pre && w.compose ? JSON.parse(JSON.stringify(w.compose)) : Object.assign({ to: "", subject: "", body: "", att: [] }, pre || {}); window.render(); },
   reply(id){ const m = W().mail.find((x) => x.id === id); if(m) this.compose({ to: m.fromEmail, subject: /^re:/i.test(m.subject) ? m.subject : "RE: " + m.subject }); },
-  cancel(){ UI.compose = null; window.render(); },
+  cancel(){ const w = W(); UI.compose = null; if(w.compose){ delete w.compose; save(); } window.render(); },
+  // what's typed in the e-mail, kept as it's typed
+  composeField(){
+    if(!UI.compose) return; const c = CASE(), w = W(), opts = attachables(c, w), to = $("#ldTo"), sj = $("#ldSubj"), bd = $("#ldBody");
+    const att = [...document.querySelectorAll(".ld-att input[type=checkbox]:checked")].map((el) => { const a = opts[+el.dataset.i], nm = document.querySelector(`.ld-att-name[data-i="${el.dataset.i}"]`); return a ? { kind: a.kind, ref: a.ref, name: (nm && nm.value.trim()) || a.name } : null; }).filter(Boolean);
+    UI.compose = { to: to ? to.value : UI.compose.to, subject: sj ? sj.value : UI.compose.subject, body: bd ? bd.value : UI.compose.body, att };
+    w.compose = JSON.parse(JSON.stringify(UI.compose)); save();
+  },
   send(){
     const c = CASE(), w = W(), opts = attachables(c, w);
     const att = [...document.querySelectorAll(".ld-att input[type=checkbox]:checked")].map((el) => { const a = opts[+el.dataset.i], nm = document.querySelector(`.ld-att-name[data-i="${el.dataset.i}"]`); return Object.assign({}, a, { name: (nm && nm.value.trim()) || a.name }); });
@@ -876,7 +888,7 @@ window.LNDesk = {
       const bad = att.filter((a) => a.kind === "doc" && /^(release|exec)-/.test(a.ref) && !new RegExp(`${c.client.first}\\s+${c.client.last}\\s*[–-]\\s*Settlement Release Form\\s+${a.ref.split("-")[1]}`, "i").test(a.name));
       if(bad.length){ window.toast(`Name the release attachment: ${c.client.first} ${c.client.last} – Settlement Release Form ${bad[0].ref.split("-")[1]}`); return; }
     }
-    w.mail.push(m); UI.compose = null; UI.mail = m.id; save(); window.render(); window.toast("Sent.");
+    w.mail.push(m); UI.compose = null; delete w.compose; UI.mail = m.id; save(); window.render(); window.toast("Sent.");
     respond(c, w, m);
   },
   att(id, j){ const c = CASE(), w = W(), m = w.mail.find((x) => x.id === id), a = m && m.att[j]; const d = a && attDoc(c, w, a); if(!d) return;
