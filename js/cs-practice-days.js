@@ -37,13 +37,13 @@
   }
   function card(d, m){
     const s = labStatus(m), jb = JOB(m) ? CSJobs.brief(m) : null, sim = (window.CS_PRACTICE || {})[m.sim] || {};
-    const desc = jb ? jb.ask : m.note || sim.intro || "";
+    const desc = jb ? jb.ask : (m.note ? forCase(m.note, sim) : sim.intro || "");
     // what the trainee will do: the job's steps, or the simulation's scenarios
     const steps = jb ? (jb.steps || []).map((x) => x.t) : (sim.scenarios || []).map((x) => x.title);
     return `<div class="card lab-card${jb ? " lab-card-job" : ""}" onclick="goto('lab','${m.id}')">
       <div class="lab-card-h"><div class="mh-day">${jb ? "🧰 Work order" : "🎯 Simulation"}</div><div class="mh-title">${esc(jb ? jb.title : labTitle(m))}</div></div>
-      <div class="lab-card-b"><p class="lab-desc">${esc(desc)}</p>
-        ${steps.length ? `<ol class="pxd-steps">${steps.slice(0, 4).map((t) => `<li>${esc(t)}</li>`).join("")}${steps.length > 4 ? `<li class="pxd-more">+ ${steps.length - 4} more</li>` : ""}</ol>` : ""}
+      <div class="lab-card-b"><div class="pxd-scroll"><p class="lab-desc">${esc(desc)}</p>
+        ${steps.length ? `<ol class="pxd-steps">${steps.slice(0, 4).map((t) => `<li>${esc(t)}</li>`).join("")}${steps.length > 4 ? `<li class="pxd-more">+ ${steps.length - 4} more</li>` : ""}</ol>` : ""}</div>
         <p class="pxd-meta">${jb ? `Hands-on job · ${esc(jb.client)}'s case · graded when you submit` : `${(sim.scenarios || []).length} scenario${(sim.scenarios || []).length === 1 ? "" : "s"} · graded automatically`}</p>
         <div class="lab-status ${s.cls}"><span>${s.icon}</span> ${esc(s.text)}</div>
         <button class="btn btn-primary lab-open" onclick="event.stopPropagation(); goto('lab','${m.id}')">${jb ? (s.cls === "st-notstarted" ? "Open the work order" : "Continue the job") : s.cls === "st-notstarted" ? "Open the simulation" : "Open again"} →</button></div></div>`;
@@ -54,7 +54,7 @@
     const anyDay = desk ? [["📁", "Case File", "goto('desk');LNDesk.tab('file')"], ["✉️", "Email", "goto('desk');LNDesk.tab('mail')"], ["✍️", "Drafting Tool", "goto('desk');LNDesk.tab('drafts')"], ["📊", "Net Sheet", "goto('desk');LNDesk.tab('sheet')"]]
       .concat(window.CSCaseProfile ? [["📇", "Case Profile", "goto('caseprofile')"]] : []) : [];
     const tabs = ds.map((x) => { const ms = labMods(x), done = ms.filter((m) => labStatus(m).cls === "st-done").length;
-      return `<button type="button" class="pxd-tab${x.day === n ? " on" : ""}${locked(x) ? " pxd-locked" : ""}" role="tab" aria-selected="${x.day === n}" onclick="CSLabDay.pick(${x.day})"><b>${locked(x) ? "🔒 " : ""}Day ${x.day}</b><small>${esc(x.title)}</small><i>${state.isAdmin ? `${ms.length} activit${ms.length === 1 ? "y" : "ies"}` : `${done} / ${ms.length} done`}</i></button>`; }).join("");
+      return `<button type="button" class="pxd-tab${x.day === n ? " on" : ""}${locked(x) ? " pxd-locked" : ""}" role="tab" aria-selected="${x.day === n}" onclick="CSLabDay.pick(${x.day})"><b>${locked(x) ? "🔒 " : ""}Day ${x.day}</b><small>${esc(x.title)}</small><i>${state.isAdmin && !state.traineeView ? `${ms.length} activit${ms.length === 1 ? "y" : "ies"}` : `${done} / ${ms.length} done`}</i></button>`; }).join("");
     const mods = d ? labMods(d) : [], tools = d && !locked(d) ? toolsOf(d) : [];
     return `<section class="lab-hub pxd"><p class="eyebrow">Practice Lab</p><h1>🧪 ${desk ? "Practice · Work Your Case" : "Practice · Real-World Simulations"}</h1>${desk && window.CSJobs && CSJobs.cwChip ? CSJobs.cwChip() : ""}
       <p class="lab-lead">${desk ? `You're the ${esc(COURSE.role || "Specialist")} on your assigned case. Every activity is a work order from the attorney, done in the real tools and graded automatically from your work.` : `You're the ${esc(COURSE.role || "Specialist")}. Every activity is a real-world simulation on John Doe's file, graded automatically.`}</p>
@@ -78,4 +78,25 @@
     return resume || next ? `<div class="pxd-next-row">${resume}${next}</div>` : "";
   }
   window.CSLabDay = { pick, current, toolsOf, nextPill };
+
+  /* 👤 the practice files named for the trainee's own client. The LSH portal activities (js/portal-practice.js) are already
+     worked on the trainee's case; the VA & TRICARE letters (gov-plans) now are too (name and pronouns; an 8-year-old client
+     keeps the sample file, whose letters are about an adult). A card's note follows its activity: "Classify Mia's plan …"
+     when the activity is Mia's, "John's plan" when it still works John Doe's sample file. */
+  const SHE = /^(Jane|Sarah|Elena|Gladys|Sophie|Tricia|Mia|Mary|Carla|Maria)$/;
+  function client(){ try{ const c = window.LNDesk && LNDesk.caseOf && LNDesk.caseOf(); return c && c.client && c.client.first ? c.client : null; }catch(e){ return null; } }
+  function rename(t, cl){
+    const she = (cl.he || (SHE.test(cl.first) ? "she" : "he")) === "she";
+    return String(t).replace(/\bJohn Doe\b/g, `${cl.first} ${cl.last}`).replace(/\bJohn\b/g, cl.first).replace(/\bDoe\b/g, cl.last)
+      .replace(/\b(his|him|he|His|He|himself)\b/g, (w) => !she ? w : ({ his: "her", him: "her", he: "she", His: "Her", He: "She", himself: "herself" })[w]);
+  }
+  // a note, for the trainee's client when its activity is (the activity's intro no longer names John Doe)
+  function forCase(t, sim){ const cl = client(); return cl && sim && sim.intro && !/\bJohn Doe\b/.test(sim.intro) ? rename(t, cl) : t; }
+  window.csForCase = forCase;
+  const P = window.CS_PRACTICE, GOV = P && P["gov-plans"];
+  if(GOV){
+    const walk = (o, cl) => Array.isArray(o) ? o.map((x) => walk(x, cl)) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k === "re" || k === "url" ? v : walk(v, cl)])) : typeof o === "string" ? rename(o, cl) : o;
+    delete P["gov-plans"];
+    Object.defineProperty(P, "gov-plans", { enumerable: true, configurable: true, get(){ const cl = client(); return cl && !cl.guardian ? walk(GOV, cl) : GOV; } });
+  }
 })();

@@ -643,10 +643,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/cs-scorecard.js?v=2026.12.22pg2"></script>
 <script src="/js/cs-course.js?v=2026.12.22ct"></script>
 <script src="/js/lsh-scorecard.js?v=2026.12.03-eapa"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
-<script src="/js/lsh-admin-shell.js?v=2026.12.22pg"></script>   <!-- 🛡 Admin in the EA / PA sections -->
-<script src="/js/cs-tracking.js?v=2026.12.22pg"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
-<script src="/js/cs-scorecard-setup.js?v=2026.12.03-cmfeat"></script>
-<script src="/js/ln-desk-cases.js?v=2026.12.22sim"></script>
+<script src="/js/lsh-admin-shell.js?v=2026.12.22qa"></script>   <!-- 🛡 Admin in the EA / PA sections -->
+<script src="/js/cs-tracking.js?v=2026.12.22qa"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
+<script src="/js/cs-scorecard-setup.js?v=2026.12.22qa"></script>
+<script src="/js/ln-desk-cases.js?v=2026.12.22qa"></script>
 <style>html.lsh-booting #app{visibility:hidden;}
 /* 🎯 the day's Objectives (the standard in every LSH linear course): the card fills the page, everything centered,
    bigger and bolder type */
@@ -723,18 +723,40 @@ main.main-lab{max-width:1600px;margin:0 auto;padding:12px 20px 10px;}
   .guide-rows td{padding:3px 6px !important;}
   .guide-pre{margin:4px 0 !important;} .guide-pre pre{padding:6px 10px !important;}
   .guide-pre-h{padding:3px 8px !important;font-size:calc(var(--gk) * 12.5px) !important;}
+  .guide-pre pre.guide-pre-scroll{overflow-y:auto;scrollbar-gutter:stable;}
+  .guide.guide-scroll{overflow-y:auto !important;}
 }
 </style>
 <script>
 // 📘 One screen: the Guide's type steps down until every box fits its stage (desktop only).
 (function(){
   // 🔠 the Guide as big as the screen allows (up to 1.6×, down to 0.62× when it's long), then centred in the space left
+  // A box taller than a column even at the smallest type (the Demo Guide's letter template with its Example) keeps its
+  // place: its letters get a scroll of their own (the box's height shared between them, the scrollbar shown), at full-size
+  // type; and if even that doesn't fit, the Guide scrolls (guide-scroll). Nothing is ever cut off out of reach.
   function fitGuide(g){
-    g.style.setProperty("--gk", "1"); g.style.removeProperty("padding-top");
+    g.style.setProperty("--gk", "1"); g.style.removeProperty("padding-top"); g.classList.remove("guide-scroll");
+    [].forEach.call(g.querySelectorAll(".guide-pre pre"), function(x){ x.style.removeProperty("max-height"); x.classList.remove("guide-pre-scroll"); });
     if(innerWidth < 1000 || innerHeight < 480) return;
-    var k = 1.6, over = function(){ return g.scrollHeight > g.clientHeight + 1 || g.scrollWidth > g.clientWidth + 1; };
-    g.style.setProperty("--gk", String(k));
-    while(over() && k > 0.62){ k = Math.round((k - 0.04) * 100) / 100; g.style.setProperty("--gk", String(k)); }
+    var k, over = function(){
+      if(g.scrollHeight > g.clientHeight + 1 || g.scrollWidth > g.clientWidth + 1) return true;
+      var gb = g.getBoundingClientRect().bottom;
+      return [].some.call(g.querySelectorAll(".guide-sec"), function(x){ return x.getBoundingClientRect().bottom > gb + 1; });
+    };
+    var shrink = function(){ k = 1.6; g.style.setProperty("--gk", String(k)); while(over() && k > 0.62){ k = Math.round((k - 0.04) * 100) / 100; g.style.setProperty("--gk", String(k)); } };
+    shrink();
+    var sizePres = function(){
+      [].forEach.call(g.querySelectorAll(".guide-sec"), function(sec){
+        var pres = sec.querySelectorAll(".guide-pre pre"), room = g.clientHeight - 14;
+        [].forEach.call(pres, function(x){ x.style.removeProperty("max-height"); x.classList.remove("guide-pre-scroll"); });
+        if(!pres.length || sec.offsetHeight <= room) return;
+        var rest = sec.offsetHeight - [].reduce.call(pres, function(a, x){ return a + x.offsetHeight; }, 0);
+        var each = Math.max(72, Math.floor((room - rest) / pres.length));
+        [].forEach.call(pres, function(x){ if(x.offsetHeight > each){ x.style.setProperty("max-height", each + "px"); x.classList.add("guide-pre-scroll"); } });
+      });
+    };
+    if(over()) for(k = 1; k >= 0.62; k = Math.round((k - 0.04) * 100) / 100){ g.style.setProperty("--gk", String(k)); sizePres(); if(!over()) break; }
+    if(over()){ g.classList.add("guide-scroll"); return; }
     var r = g.getBoundingClientRect(), b = r.top;
     [].forEach.call(g.querySelectorAll(".guide-sec"), function(x){ b = Math.max(b, x.getBoundingClientRect().bottom); });
     var free = r.bottom - b - 12;
@@ -872,7 +894,7 @@ main.main-cp, main.main-wide{max-width:none !important;padding-left:24px !import
    repo) expects of an engine: state, render(), goto(), authStatus(), logout(), setAdminToken(),
    setTraineeToken(), submitLogin() and resumeWhereLeftOff().
    ============================================================ */
-const APP_BUILD = "2026.12.22-4";
+const APP_BUILD = "2026.12.22-5";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/js/lsh-logo-dark.png";
 const COURSE = window.LN_COURSE;
@@ -969,12 +991,69 @@ function goto(view, arg){
   if(view === "lab"){ state.labId = arg || state.labId; if(!moduleById(state.labId)) state.view = "practice"; } else if(view !== "player") state.labFrom = null;
   if(view !== "desk" && view !== "lab") state.jobFrom = null;
   if((view === "day" || view === "player") && !dayByNum(state.dayNum)) state.view = "dashboard";
-  if(state.traineeId && !POP) store(TOKEN_KEYS.last, JSON.stringify({view: state.view, dayNum: state.dayNum, step: state.step}));
   if(state.view === "day" || state.view === "player") state.openAt = { dayNum: state.dayNum, step: state.step };
   markOpened(dayOfView(state.view));
   render();
+  navMark(true);
   window.scrollTo(0, 0);
 }
+/* 🧭 the browser's ← Back and Forward: every page the person opens is an entry in the tab's history ({ lsh: where }), and a
+   tab picked on a page (the Lien Desk's, the Case Profile's, the Practice day, Admin's sections) updates that page's entry.
+   Back and Forward put the page and its tab back. A step of a day's lesson updates the day's entry (its ← Previous is the
+   way back a step). The address stays as it is. */
+let navLock = false;
+// the page's own key: a new page is a new history entry; the same page with another tab or step replaces its entry
+const navPage = (s) => s.view + (s.view === "day" || s.view === "player" ? ":" + s.dayNum : s.view === "lab" ? ":" + s.labId : "");
+function navSnap(){
+  const s = { who: navWho(), view: state.view, dayNum: state.dayNum, step: state.step };
+  if(state.view === "lab") s.labId = state.labId;
+  if(state.view === "desk") s.tab = state.deskTab || "tasks";
+  if(state.view === "caseprofile") s.tab = state.cpTab || "first";
+  if(state.view === "practice" && state.labDay) s.labDay = state.labDay;
+  if(state.view === "admin"){ const a = state.admin || {}; s.sec = a.sec || ""; s.scSub = a.scSub || ""; s.amc = a.amc || ""; }
+  return s;
+}
+function navMark(push){
+  navHooks();
+  if(POP || navLock || !(state.isAdmin || state.traineeId) || /^(boot|login|pendingApproval)$/.test(state.view)) return;
+  const s = navSnap(), cur = history.state && history.state.lsh, e = Object.assign({}, history.state || {}, { lsh: s });
+  try{
+    if(push && cur && navPage(cur) !== navPage(s)) history.pushState({ lsh: s }, "");
+    else if(!cur || JSON.stringify(cur) !== JSON.stringify(s)) history.replaceState(e, "");
+  }catch(err){}
+  // ⟳ a reload (or the next visit) opens the same page and tab: resumeWhereLeftOff()
+  store(TOKEN_KEYS.last, JSON.stringify(s));   // a trainee's, or the trainer's (who says which)
+}
+const navWho = () => state.isAdmin ? "trainer" : state.traineeId;
+// a tab picked on a page: its module's own switch, then the page's history entry (installed once the modules are loaded)
+function navHooks(){
+  const wrap = (o, k, before) => { if(!o || typeof o[k] !== "function" || o[k].lshNav) return; const f = o[k]; o[k] = function(){ before.apply(null, arguments); const r = f.apply(this, arguments); navMark(false); return r; }; o[k].lshNav = true; };
+  wrap(window.LNDesk, "tab", (k) => { state.deskTab = k; });
+  wrap(window.CSCaseProfile, "tab", (k) => { state.cpTab = k; });
+  wrap(window.CSLabDay, "pick", () => {});
+  if(window.LSHAdmin) ["go", "sub", "amc"].forEach((k) => wrap(window.LSHAdmin, k, () => {}));
+}
+// open a page and its tab, as navSnap() wrote it down
+function navApply(s){
+  navHooks();
+  const v = s && s.view, d = s && dayByNum(Number(s.dayNum));
+  if((v === "player" || v === "day") && d){ state.dayNum = d.day; state.step = Math.max(0, Math.min(stepsOf(d).length - 1, Number(s.step) || 0)); goto(v, d.day); }
+  else if(v === "lab" && s.labId && moduleById(s.labId)) goto("lab", s.labId);
+  else if(v === "practice"){ if(s.labDay) state.labDay = Number(s.labDay); goto("practice"); }
+  else if(v === "desk" && HAS_DESK()){ goto("desk"); const t = s.tab || "tasks"; if(window.LNDesk && t !== (state.deskTab || "tasks")) LNDesk.tab(t); }
+  else if(v === "caseprofile" && window.CSCaseProfile){ goto("caseprofile"); const t = s.tab || "first"; if(t !== (state.cpTab || "first")) CSCaseProfile.tab(t); }
+  else if(v === "admin" && state.isAdmin && !state.traineeView){ Object.assign(state.admin, { sec: s.sec || "", scSub: s.scSub || "", amc: s.amc || "" }); goto("admin"); }
+  else if(v === "scorecards" && state.isAdmin && !state.traineeView) goto("scorecards");
+  else if(v === "scorecard" && !trainerUI()) goto("scorecard");
+  else goto("dashboard");
+}
+window.addEventListener("popstate", (e) => {
+  const s = e.state && e.state.lsh;
+  if(!s || POP || !(state.isAdmin || state.traineeId) || /^(boot|login|pendingApproval)$/.test(state.view)) return;
+  navLock = true;
+  try{ navApply(s); }finally{ navLock = false; }
+  navMark(false);
+});
 // The Portal's ticket has already been checked and the Worker has written the trainee's record (approved);
 // this reads it in and opens the dashboard.
 async function submitLogin(){
@@ -983,12 +1062,15 @@ async function submitLogin(){
   state.view = traineeBlocked() ? "pendingApproval" : "dashboard";
   render();
 }
+// ⟳ a reload: the page and tab this browser tab was on (its history entry), else the last one saved on this device
+// (ln.last, by navMark), for the same person: the Lien Desk or the Case Profile on its tab, the Practice day, an activity,
+// the Scorecard, a day's lesson step or its Objectives
 function resumeWhereLeftOff(){
   state.resumePending = false;
-  let last = null; try{ last = JSON.parse(stored(TOKEN_KEYS.last) || "null"); }catch(e){}
-  if(last && last.view === "player" && dayByNum(last.dayNum)){ state.dayNum = last.dayNum; state.step = Math.max(0, Math.min(stepsOf(dayByNum(last.dayNum)).length - 1, Number(last.step) || 0)); goto("player"); }
-  else if(last && last.view === "day" && dayByNum(last.dayNum)) goto("day", last.dayNum);
-  else goto("dashboard");
+  let last = history.state && history.state.lsh && history.state.lsh.who === navWho() ? history.state.lsh : null;
+  if(!last){ try{ last = JSON.parse(stored(TOKEN_KEYS.last) || "null"); }catch(e){} }
+  if(last && (last.who || (state.isAdmin ? "" : state.traineeId)) !== navWho()) last = null;   // (one saved before who was recorded is a trainee's)
+  if(last && last.view && last.view !== "dashboard") navApply(last); else goto("dashboard");
 }
 
 /* ---------- the trainee's record ----------
@@ -1260,7 +1342,7 @@ function topbar(){
       tools.push(`<button onclick="navMenu();goto('desk')">🗂 Lien Desk</button>`);
       [["file", "📁", "Case File"], ["mail", "✉️", "Email Simulator"], ["drafts", "✍️", "Drafting Tool"], ["sheet", "📊", "Net Sheet"]].forEach(([k, ic, n]) => tools.push(`<button onclick="navMenu();goto('desk');LNDesk.tab('${k}')">${ic} ${n}</button>`));
     }
-    tools.push(state.isAdmin ? `<button onclick="navMenu();CSScore.openAdmin()">🏅 Scorecards</button>` : `<button onclick="navMenu();goto('scorecard')">🏅 Scorecard</button>`);
+    tools.push(trainerUI() ? `<button onclick="navMenu();CSScore.openAdmin()">🏅 Scorecards</button>` : `<button onclick="navMenu();goto('scorecard')">🏅 Scorecard</button>`);
     tools.push(`<a href="${KB_URL}" target="_blank" rel="noopener" onclick="navMenu()">📚 Knowledge Base ↗</a>`);
     nav.push(navDrop("tools", "🧰 Tools", tools, on(["desk", "scorecard", "scorecards"])));
     const guides = COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === "guide" || m.kind === "tools").map((m) => `<button onclick="navMenu();openModule(${d.day},'${m.id}')">${m.kind === "tools" ? "🧰" : "📘"} ${esc(m.label || m.title)} <small>Day ${d.day}</small></button>`));
@@ -1288,8 +1370,11 @@ function navMenu(id, ev){
 }
 document.addEventListener("click", (e) => { if(state.navOpen && !e.target.closest(".nav-dd")) navMenu(); });
 document.addEventListener("keydown", (e) => { if(e.key === "Escape" && state.navOpen) navMenu(); });
-// 👁 Switch View (trainer): the lessons without the trainer-only items (trainer notes, 🛡 Admin), and back
-function switchView(){ state.traineeView = !state.traineeView; document.documentElement.classList.toggle("lsh-trainee-view", state.traineeView); try{ sessionStorage.setItem("cs:traineeView", state.traineeView ? "1" : ""); }catch(e){} if(state.traineeView && state.view === "admin") state.view = "dashboard"; render(); toast(state.traineeView ? "👁 Trainee view: trainer notes and trainer-only items are hidden." : "Back to the trainer view."); }
+// 👁 Switch View (trainer): the pages as a trainee sees them (a new trainee's Dashboard, Practice page and 🏅 Scorecard; the
+// Case Profile without its trainer key, case picker and assign bar), without the trainer-only items (trainer notes, 🛡 Admin,
+// 🏅 Scorecards), and back. trainerUI() is what the trainer sees: a trainer, not in Switch View. (A trainer still saves nothing.)
+function trainerUI(){ return !!state.isAdmin && !state.traineeView; }
+function switchView(){ state.traineeView = !state.traineeView; document.documentElement.classList.toggle("lsh-trainee-view", state.traineeView); try{ sessionStorage.setItem("cs:traineeView", state.traineeView ? "1" : ""); }catch(e){} if(state.traineeView && (state.view === "admin" || state.view === "scorecards")) state.view = "dashboard"; if(!state.traineeView && state.view === "scorecard") state.view = "scorecards"; render(); navMark(false); toast(state.traineeView ? "👁 Trainee view: trainer notes and trainer-only items are hidden." : "Back to the trainer view."); }
 // 📚 Open Lessons: every day and its lessons, to open any of them
 function showLessons(){
   overlay(`<div class="mh-day">📚 Open Lessons</div><div class="mh-title">${esc(COURSE.track || "Settlement and Liens Specialist Track")}</div>`,
@@ -1332,7 +1417,7 @@ function completionRibbonSvg(pct){
 const SPARK = (lead) => `<svg class="hero-spark${lead ? " hero-spark-lead" : ""}" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L24.5 15.5 L38 20 L24.5 24.5 L20 38 L15.5 24.5 L2 20 L15.5 15.5 Z" fill="#F0C08A"/><path d="M33 3 L34.6 7.4 L39 9 L34.6 10.6 L33 15 L31.4 10.6 L27 9 L31.4 7.4 Z" fill="#fff"/><circle cx="6" cy="33" r="2.4" fill="#B5651F"/></svg>`;
 // Where the trainee left off: the first day that isn't done and has been started, at its saved step.
 function resumeTarget(){
-  if(state.isAdmin) return null;
+  if(trainerUI()) return null;
   const d = COURSE.days.find((x) => { const p = dayProg(x); return !dayDone(x) && (p.step || dayCount(x)); });
   if(!d) return null;
   const steps = stepsOf(d), i = Math.max(0, Math.min(steps.length - 1, dayProg(d).step || 0));
@@ -1340,7 +1425,7 @@ function resumeTarget(){
 }
 function resumeDay(){ const r = resumeTarget(); if(r){ state.dayNum = r.day; state.step = r.step; goto("player"); } }
 function dashBanner(){
-  const done = state.isAdmin ? 0 : COURSE.days.filter((d) => dayDone(d)).length;
+  const done = trainerUI() ? 0 : COURSE.days.filter((d) => dayDone(d)).length;
   const pct = Math.round(done / COURSE.days.length * 100), r = resumeTarget();
   return `<div class="dash-top">
     <div class="dash-hero">
@@ -1383,7 +1468,7 @@ function openVideos(day, id){
 const IS_CASEWORK = (m) => m.kind === "lab" || m.kind === "netsheet";
 function pickMods(d){ return labMods(d).concat(d.pickCaseWork ? d.modules.filter(IS_CASEWORK) : []); }
 function caseWorkStatus(m){
-  if(state.isAdmin) return { cls: "st-notstarted", text: "Case work · trainees do this at their desk" };
+  if(trainerUI()) return { cls: "st-notstarted", text: "Case work · trainees do this at their desk" };
   let ok = false; try{ ok = m.kind === "lab" ? LNDesk.stageDone(m.stage) : LNDesk.sheetOk(m.stage); }catch(e){}
   return ok ? { cls: "st-done", text: "Case work · done" } : { cls: "st-notstarted", text: "Case work · in the day's steps" };
 }
@@ -1394,7 +1479,7 @@ function openLabs(day){
   if(IS_CASEWORK(x)) openModule(d.day, x.id); else goto("lab", x.id);
 }
 function dayStatusLine(d, st, sc){
-  if(state.isAdmin) return `<b>${stepMods(d).length}</b> modules · <b>${d.topics.length}</b> topics`;
+  if(trainerUI()) return `<b>${stepMods(d).length}</b> modules · <b>${d.topics.length}</b> topics`;
   const x = sc && sc.days.find((y) => y.day === d.day);
   if(x && typeof x.score === "number") return `Day score <b>${x.score}%</b> · ${x.result === "Passed" ? "✓ passed" : x.result === "Needs work" ? `${CSScore.PASS}% to pass` : "in progress"}`;
   if(st === "open") return `<b>${dayCount(d)}/${stepMods(d).length}</b> modules done`;
@@ -1407,42 +1492,42 @@ function utilStrip(sc){
   const n = COURSE.days.length, mods = COURSE.days.flatMap((d) => stepMods(d).map((m) => Object.assign({ day: d.day }, m)));
   const graded = COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === "practice").map((m) => m.id));
   const px = (state.progress || {}).practice || {}, today = new Date().toISOString().slice(0, 10);
-  const doneMods = state.isAdmin ? 0 : mods.filter((m) => moduleDone(m)).length;
+  const doneMods = trainerUI() ? 0 : mods.filter((m) => moduleDone(m)).length;
   // (a hands-on job counts once it is submitted, as on the Scorecard)
   const ran = (id) => px[id] && (!JOB(moduleById(id)) || px[id].submitted);
   const gradedDone = graded.filter(ran).length, gradedToday = graded.filter((id) => ran(id) && String(px[id].at || "").slice(0, 10) === today).length;
-  const pct = state.isAdmin ? 0 : Math.round(sc.daysDone / n * 100);
+  const pct = trainerUI() ? 0 : Math.round(sc.daysDone / n * 100);
   const date = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
   const tile = (v, l, s, on, cls) => `<${on ? `button type="button" onclick="${on}"` : "div"} class="kpi${cls ? " " + cls : ""}"><b>${v}</b><span>${l}</span>${s ? `<small>${s}</small>` : ""}</${on ? "button" : "div"}>`;
-  const sheet = state.isAdmin ? "CSScore.openAdmin()" : "goto('scorecard')";
+  const sheet = trainerUI() ? "CSScore.openAdmin()" : "goto('scorecard')";
   return `<section class="dash-util">
     <div class="util-cards">
       <div class="util-card"><span class="util-pill">Know Your Tools</span><p class="util-line">Every tool the course uses, and the ones to open every time you log in.</p>${ktm ? `<button type="button" class="util-go" onclick="openModule(${kt.day},'${ktm.id}')">Start →</button>` : `<button type="button" class="util-go" onclick="goto('desk')">Start →</button>`}</div>
     </div>
-    <div class="kpi-strip" aria-label="${state.isAdmin ? "Course at a glance" : "Your progress"}">
-      ${state.isAdmin ? tile(n, "Training days") : tile(pct + "%", "Program complete", `<i class="kpi-bar"><i style="width:${pct}%"></i></i>`)}
-      ${state.isAdmin ? tile(mods.length, "Lessons") : tile(`${doneMods}/${mods.length}`, "Lessons finished")}
-      ${tile("🏆", "Ranking", state.isAdmin ? "The batch, ranked" : "Weekly, from your trainer", sheet, "kpi-icon")}
+    <div class="kpi-strip" aria-label="${trainerUI() ? "Course at a glance" : "Your progress"}">
+      ${trainerUI() ? tile(n, "Training days") : tile(pct + "%", "Program complete", `<i class="kpi-bar"><i style="width:${pct}%"></i></i>`)}
+      ${trainerUI() ? tile(mods.length, "Lessons") : tile(`${doneMods}/${mods.length}`, "Lessons finished")}
+      ${tile("🏆", "Ranking", trainerUI() ? "The batch, ranked" : "Weekly, from your trainer", sheet, "kpi-icon")}
       ${tile("📋", "Batch Sheet", "Progress, scores, daily outputs, rank", sheet, "kpi-icon kpi-gold")}
-      ${state.isAdmin ? tile(`${CSScore.PASS}%`, "Pass mark", "On every graded piece") : tile(`${gradedToday}/${graded.length}`, `Tests today · ${esc(date)}`, `${gradedDone} of ${graded.length} done${gradedDone === graded.length ? " · all done ✓" : ""}`)}
+      ${trainerUI() ? tile(`${CSScore.PASS}%`, "Pass mark", "On every graded piece") : tile(`${gradedToday}/${graded.length}`, `Tests today · ${esc(date)}`, `${gradedDone} of ${graded.length} done${gradedDone === graded.length ? " · all done ✓" : ""}`)}
     </div>
   </section>`;
 }
 // 🧭 Tier 3: four columns × two rows: a card per day (Start / Continue / Review, ☰ Topics; 🎬 Videos | 🧪 Practice Lab at its
 // foot), then 🗂 Your Case, and the 📚 LSH Atlas (two columns wide) (the Knowledge Base) in the bottom-right corner.
 function dayCardHtml(d, sc){
-  const st = state.isAdmin ? "new" : dayStatus(d), line = dayStatusLine(d, st, sc), v = videoMods(d).length, l = labMods(d).length;   // (the Practice page's count: its activities)
+  const st = trainerUI() ? "new" : dayStatus(d), line = dayStatusLine(d, st, sc), v = videoMods(d).length, l = labMods(d).length;   // (the Practice page's count: its activities)
   const lk = dayLocked(d), why = lk ? lockMsg(d) : "";
   const foot = [v ? `<button class="dc-foot" onclick="openVideos(${d.day})">📹 Video${v > 1 ? "s" : ""} <span>· ${v}</span></button>` : "", l ? `<button class="dc-foot dc-lab" onclick="openLabs(${d.day})">🧪 Practice Lab <span>· ${l}</span></button>` : ""].filter(Boolean);
   return `<article class="module-card day-card acad-card mc-${st}${lk ? " mc-locked" : ""}" id="day-${d.day}">
-    <div class="ac-head"><div class="mh-title"><span class="ac-day">Day ${d.day}<i class="ac-dot"> · </i></span>${esc(d.title)}</div>${lk ? `<span class="ac-st ac-st-locked" title="${esc(why)}" aria-label="Locked">🔒</span>` : !state.isAdmin && st !== "new" ? `<span class="ac-st ac-st-${st}" title="${esc(line.replace(/<[^>]+>/g, ""))}">${st === "done" ? "✓" : `${dayCount(d)}/${stepMods(d).length}`}</span>` : ""}</div>
-    <div class="ac-body"><div class="module-icon" aria-hidden="true">${d.icon}</div><p class="ac-theme">${esc(d.theme)}</p></div>
+    <div class="ac-head"><div class="mh-title"><span class="ac-day">Day ${d.day}<i class="ac-dot"> · </i></span>${esc(d.title)}</div>${lk ? `<span class="ac-st ac-st-locked" title="${esc(why)}" aria-label="Locked">🔒</span>` : !trainerUI() && st !== "new" ? `<span class="ac-st ac-st-${st}" title="${esc(line.replace(/<[^>]+>/g, ""))}">${st === "done" ? "✓" : `${dayCount(d)}/${stepMods(d).length}`}</span>` : ""}</div>
+    <div class="ac-body"><div class="module-icon" aria-hidden="true">${d.icon}</div><p class="ac-theme" title="${esc(d.theme)}">${esc(d.theme)}</p></div>
     <div class="ac-act"><button class="module-start-btn" onclick="goto('day',${d.day})"${lk ? ` title="${esc(why)}"` : ""}>${lk ? "🔒 Locked" : st === "done" ? "Review" : st === "open" ? "Continue" : "Start"}</button><button class="module-topics-btn" onclick="showTopics(${d.day})">☰ Topics <span>· ${d.topics.length}</span></button></div>
     <div class="ac-foot${foot.length > 1 ? " ac-split" : ""}">${foot.join("") || `<span class="dc-foot">📅 ${stepMods(d).length} lessons</span>`}</div>
   </article>`;
 }
 function viewDashboard(){
-  const sc = state.isAdmin ? null : CSScore.compute(state.trainee, state.progress);
+  const sc = trainerUI() ? null : CSScore.compute(state.trainee, state.progress);
   const extra = [];
   if(HAS_DESK()) extra.push(`<article class="module-card acad-card ac-tool" id="card-desk">
     <div class="ac-head"><div class="mh-title">Your Case · Lien Desk</div></div>
@@ -1460,7 +1545,7 @@ function viewDashboard(){
 /* ---------- 🧪 the Practice Lab (as in EA / PA and CM): every day's simulations, on their own page ---------- */
 function labStatus(m){
   const p = ((state.progress || {}).practice || {})[m.id];
-  if(state.isAdmin) return { cls: "st-notstarted", icon: "🎯", text: "Trainees work this file at their desk" };
+  if(trainerUI()) return { cls: "st-notstarted", icon: "🎯", text: "Trainees work this file at their desk" };
   if(!p) return { cls: "st-notstarted", icon: "◻", text: "Not started" };
   // 🧰 a hands-on job is graded when it's submitted: no live score on the card before then
   if(typeof JOB === "function" && JOB(m)){ if(!p.submitted) return { cls: "st-inprogress", icon: "◐", text: "In progress · not submitted yet" };
@@ -1480,7 +1565,7 @@ function viewPracticeLab(){
       return `<div class="card lab-card${jb ? " lab-card-job" : ""}" onclick="goto('lab','${m.id}')">
         <div class="lab-card-h"><div class="mh-day">Day ${d.day} · Practice Lab</div><div class="mh-title">${esc(jb ? jb.title : labTitle(m))}</div></div>
         <div class="lab-card-b"><div class="module-icon" aria-hidden="true">${d.icon || "🎯"}</div>
-          <p class="lab-desc">${esc(jb ? jb.ask : m.note || sim.intro || "")}</p>
+          <p class="lab-desc">${esc(jb ? jb.ask : m.note ? (window.csForCase ? csForCase(m.note, sim) : m.note) : sim.intro || "")}</p>
           <p class="lab-meta">${jb ? `Hands-on job · ${esc(jb.client)}'s case · graded when you submit` : `${(sim.scenarios || []).length} scenarios · ${n} steps · John Doe's file`}</p>
           <div class="lab-status ${s.cls}"><span>${s.icon}</span> ${esc(s.text)}</div>
           <button class="btn btn-primary lab-open" onclick="event.stopPropagation(); goto('lab','${m.id}')">${jb ? (s.cls === "st-notstarted" ? "Open the work order" : "Continue the job") : s.cls === "st-notstarted" ? "Open the simulation" : "Open again"} →</button></div></div>`; }).join("") || `<div class="card empty">No simulations yet.</div>`}</div></section>`;
@@ -2131,9 +2216,9 @@ function render(){
   else if(state.view === "practice") main = viewPracticeLab();
   else if(state.view === "caseprofile" && window.CSCaseProfile) main = (POP ? popHead() : "") + CSCaseProfile.html();
   else if(state.view === "lab" && moduleById(state.labId)) main = viewLab();
-  else if(state.view === "scorecard" && !state.isAdmin) main = CSScore.view();
+  else if(state.view === "scorecard" && !trainerUI()) main = CSScore.view();
   else { state.view = "dashboard"; main = viewDashboard(); }
-  app.innerHTML = (state.view === "pendingApproval" || (POP && state.view !== "login") ? "" : topbar()) + `<main class="${state.view === "desk" ? "main-wide" : state.view === "player" || state.view === "day" ? "main-player" : state.view === "lab" ? "main-lab" : state.view === "practice" ? "main-dash main-practice" : state.view === "caseprofile" ? "main-dash main-practice main-cp" : state.view === "dashboard" ? "main-dash" : ""}">${main}</main>` + footer();
+  app.innerHTML = (state.view === "pendingApproval" || (POP && state.view !== "login") ? "" : topbar()) + `<main class="${state.view === "desk" ? "main-wide" : state.view === "player" || state.view === "day" ? "main-player" : state.view === "lab" ? "main-lab" : state.view === "practice" ? "main-dash main-practice" : state.view === "caseprofile" ? "main-dash main-practice main-cp" : state.view === "dashboard" ? "main-dash" : ""}${/^(caseprofile|desk|scorecard|scorecards|admin)$/.test(state.view) && !POP ? " main-fit" : ""}${/^(scorecard|scorecards|admin)$/.test(state.view) ? " main-scroll" : ""}">${main}</main>` + footer();
   if(window.CSPresenter) CSPresenter.refresh();
   if(document.querySelector(".ld-sheet")) LNDesk.after();   // the Lien Desk, or a Net Sheet embedded in a day's step
 }
@@ -2157,11 +2242,12 @@ function render(){
     if(POP.view === "desk" && POP.tab && window.LNDesk){ render(); LNDesk.tab(POP.tab); }
   }
   if(state.view === "boot"){
-    if(state.isAdmin) state.view = "dashboard";
+    if(state.isAdmin){ state.view = "dashboard"; if(state.resumePending && typeof window.resumeWhereLeftOff === "function") window.resumeWhereLeftOff(); }   // the trainer too (👁 Switch View included)
     else if(state.traineeId){ state.view = "dashboard"; if(state.resumePending && typeof window.resumeWhereLeftOff === "function"){ window.resumeWhereLeftOff(); } }
     else state.view = "login";
   }
   render();
+  navMark(false);   // the first page's history entry
   document.documentElement.classList.remove("lsh-booting");
   // js/portal-gate.js covers the page while a Portal sign-in settles and lifts the cover from the engine's sign-in
   // card. This page goes straight to the dashboard instead, so it lifts the cover itself once the page is drawn.
@@ -2171,13 +2257,14 @@ function render(){
 </script>
 <script src="/js/ln-viewer.js?v=2026.11.12"></script>
 <script src="/js/ln-deck.js?v=2026.11.26"></script>
-<script src="/js/ln-desk.js?v=2026.12.22sim"></script>
-<script src="/js/cs-case-profile.js?v=2026.12.22tr"></script>
+<script src="/js/ln-desk.js?v=2026.12.22qa"></script>
+<script src="/js/cs-case-profile.js?v=2026.12.22qa"></script>
 <script src="/js/cs-jobs.js?v=2026.12.22qa"></script>
-<script src="/js/cs-practice-days.js?v=2026.12.22pg"></script>
+<script src="/js/cs-practice-days.js?v=2026.12.22qa"></script>
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js"></script>
 <link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.22tr">
+<link rel="stylesheet" href="/css/cs-fit.css?v=2026.12.22nav">
 <script src="/js/lsh-fit-text.js?v=2026.12.17"></script>
     <!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an LSH admin presses it in the Portal -->
     <script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>

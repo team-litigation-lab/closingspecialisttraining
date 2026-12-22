@@ -1,0 +1,81 @@
+/* 📐 One screen for the pages beside the lessons (desktop, 1101 px and wider): the 📁 Case Profile, the 🗂 Lien Desk, the
+   🏅 Scorecard (the trainer's 🏅 Scorecards) and 🛡 Admin. As the Practice page and a Practice Lab activity do, the page holds
+   still between the top bar and the footer and its panel scrolls: the Case Profile's tab card, the Lien Desk's lists, viewer,
+   form or task list, the Net Sheet's grid; the Scorecard and Admin scroll under their own header (Admin's section pills and
+   sub-tabs stay in view). A phone or a narrow window scrolls as one page, as before. index.html's render() marks the page
+   (main.main-fit, and main.main-scroll for the Scorecard and Admin). .github/scripts/fit-pages.cjs checks every page. */
+
+/* 🖱 a panel that scrolls shows its scrollbar, always (a laptop's overlay scrollbars hide it until it is scrolled), and keeps
+   its room (scrollbar-gutter), so a trainee sees there is more below */
+@media (min-width:1101px){
+  ::-webkit-scrollbar{width:11px;height:11px;}
+  ::-webkit-scrollbar-track{background:rgba(148,163,184,.16);border-radius:8px;}
+  ::-webkit-scrollbar-thumb{background:#94A3B8;border-radius:8px;border:2px solid transparent;background-clip:padding-box;}
+  ::-webkit-scrollbar-thumb:hover{background-color:#64748B;}
+  main.main-scroll,
+  .cp-card,
+  .ld, .ld-list, .ld-view, .ld-form, .gs-panes,
+  .lab-side, .lab-split .lab-job > .stage-body, .lab-split .lab-stage:not(.lab-job),
+  .lab-split .lab-stage .px-file > .px-doc, .lab-split .lab-stage .px-site-nav, .lab-split .lab-stage .px-site-main,
+  .lab-hub .lab-grid, .lab-hub.pxd .pxd-grid, .guide.guide-scroll, .cst-fbs{scrollbar-gutter:stable;}
+}
+
+@media (min-width:1101px) and (min-height:480px){
+  body:has(main.main-fit){height:100vh;overflow:hidden;display:flex;flex-direction:column;}
+  body:has(main.main-fit) #app{flex:1;min-height:0;display:flex;flex-direction:column;}
+  main.main-fit{flex:1;min-height:0;width:100%;box-sizing:border-box;display:flex;flex-direction:column;padding-top:10px !important;padding-bottom:8px !important;margin:0 auto;}
+  body:has(main.main-fit) .footer-note{margin-top:0 !important;padding:6px 18px !important;font-size:12px !important;}
+  body:has(main.main-fit) .footer-note b{font-size:12.5px !important;}
+
+  /* 🏅 the Scorecard, 🏅 Scorecards and 🛡 Admin: the page scrolls inside the window */
+  main.main-fit.main-scroll{display:block;overflow-y:auto;overscroll-behavior:contain;}
+  main.main-scroll .eash-pills{position:sticky;top:-10px;z-index:5;background:var(--ac-bg, #F4F6F9);padding:8px 0;margin:-10px 0 6px !important;}
+  main.main-scroll .eash-subs{position:sticky;top:44px;z-index:4;}
+
+  /* 📁 the Case Profile: the hero, the twelve tabs and ← Back to lessons stay; the tab's card scrolls */
+  main.main-fit.main-cp > .cp{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;width:100%;}
+  main.main-cp .cp > *{flex:none;}
+  main.main-cp .cp > .cp-card{flex:1 1 auto;min-height:0;overflow-y:auto;}
+  main.main-cp .cp-foot{padding:0;}
+
+  /* 🗂 the Lien Desk: the case header stays; the lists, the viewer and the form fill the rest and scroll by themselves */
+  main.main-fit.main-wide > .ld{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;}
+  main.main-wide > .ld > *{flex:none;}
+  main.main-wide > .ld > .ld-head{position:sticky;top:0;z-index:3;}
+  main.main-wide > .ld:has(> .ld-split), main.main-wide > .ld:has(> .ld-sheet){overflow:hidden;}
+  main.main-wide > .ld > .ld-split{flex:1 1 auto;min-height:0;height:auto !important;max-height:none !important;}
+  main.main-wide > .ld > .ld-split > *{min-height:0;max-height:none !important;height:auto !important;overflow-y:auto;}
+  main.main-wide > .ld > .ld-split .ld-doc{height:100% !important;min-height:0 !important;}
+  main.main-wide > .ld > .ld-sheet{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;}
+  main.main-wide > .ld > .ld-sheet > *{flex:none;}
+  main.main-wide > .ld > .ld-sheet > .gs-panes{flex:1 1 auto;min-height:0;overflow:auto;}
+}
+
+/* a laptop screen (768 px or so): the Case Profile's and the Lien Desk's headers draw smaller, to leave the panel its room */
+@media (min-width:1101px) and (min-height:480px) and (max-height:900px){
+  main.main-cp .cp-hero{padding:10px 18px;gap:14px;}
+  main.main-cp .cp-emblem{width:56px;height:56px;font-size:28px;}
+  main.main-cp .cp-hero h1{font-size:22px;margin:0 0 2px;}
+  main.main-cp .cp-sub{font-size:13px;margin:0 0 2px;}
+  main.main-cp .cp-epi{font-size:12.5px;}
+  main.main-cp .cp-tabs{gap:6px;}
+  main.main-cp .cp-tabs button{height:34px;}
+  main.main-cp .cp-card{padding:12px 22px;}
+  main.main-cp .cp-card h2{margin:2px 0 8px;font-size:19px;}
+  main.main-cp .cp-admin{padding:5px 12px;}
+  main.main-cp .cp-foot .btn{padding-top:7px !important;padding-bottom:7px !important;}
+  main.main-wide .ld-head{padding-top:10px !important;padding-bottom:10px !important;}
+  main.main-wide .ld-case h1{font-size:22px !important;margin:0 !important;}
+  main.main-wide .ld-case p{font-size:13px !important;line-height:1.4 !important;margin:2px 0 6px !important;}
+}
+
+/* ✂ nothing cut with "…" (QA crawl): the Practice page's cards give their whole description and every work-order step line
+   (they wrap; the card's text scrolls when a laptop screen is short, its scrollbar shown, while its status and Open button
+   stay), the Dashboard's Day card theme takes a third line, and Weekly Progress & Ranking's names wrap */
+.lab-hub.pxd .lab-card-b > .pxd-scroll{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:4px;}
+.lab-hub.pxd .pxd-scroll .lab-desc{display:block !important;-webkit-line-clamp:none !important;overflow:visible !important;}
+.lab-hub.pxd .pxd-steps{flex:none;overflow:visible;}
+.lab-hub.pxd .pxd-steps li{white-space:normal;overflow:visible;text-overflow:clip;}
+@media (min-width:1101px){ .lab-hub.pxd .lab-card-b > .pxd-scroll{overflow-y:auto;scrollbar-gutter:stable;margin-right:-6px;} }
+.acad-dash .day-card .ac-theme{-webkit-line-clamp:3;}
+.cst-mx th[scope=row]{white-space:normal !important;text-overflow:clip !important;overflow-wrap:anywhere;}

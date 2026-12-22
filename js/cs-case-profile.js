@@ -12,6 +12,8 @@
   const F = () => window.LN_FIRM || {};
   const UI = { tab: "first", pick: "" };
   const st = () => window.state || {};
+  // the trainer's own view: a trainer, not in 👁 Switch View (there the page is the trainee's: no key, no case picker, no assign bar)
+  const trainer = () => !!st().isAdmin && !st().traineeView;
   const billed = (p) => (p.lines || []).reduce((a, l) => a + (Number(l.amount) || 0), 0);
   const isLien = (p) => !!p.lien;
 
@@ -23,7 +25,7 @@
   ];
   function theCase(){
     const all = (window.LNDesk && LNDesk.cases) || window.LN_CASES || [];
-    if(st().isAdmin && UI.pick) return all.find((c) => c.id === UI.pick) || all[0];
+    if(trainer() && UI.pick) return all.find((c) => c.id === UI.pick) || all[0];
     return (window.LNDesk && LNDesk.caseOf()) || all[0];
   }
   const name = (c) => `${c.client.first} ${c.client.last}`;
@@ -55,7 +57,7 @@
     const f = F(), g = gross(c), med = c.payees.filter((p) => !isLien(p)), liens = c.payees.filter(isLien);
     switch(k){
       case "first": return `<p>This is ${hl(name(c))}'s file, and it is ${hl("your case for the whole track")}: every email, the Net Sheet, your reduction requests and the Closing Statement are worked on it in the 🗂 Lien Desk. Keep this profile open beside your work and check every name, date and figure against it.</p>
-        ${kv([["Client", E(name(c)) + (c.client.spouse ? ` and ${E(c.client.spouse)}` : "") + (c.client.guardian ? ` (a minor), through ${E(c.client.guardian)}` : "")], ["Case No.", `<span class="mono">${E(c.caseNo)}</span>`], ...(c.caseworx ? [["CaseWorX file", `<a class="mono" href="https://lshcasemanagementtraining-trainingcrm.pages.dev/?mock=${encodeURIComponent(c.caseworx)}&program=cs&from=cs" target="_blank" rel="noopener">🗂 ${st().isAdmin ? E(c.caseworx) : "Open in CaseWorX"} ↗</a>`]] : []), ["Date of loss", E(c.dol)], settled() ? ["Settled for", money(g)] : ["Settlement", NOT_YET], ["Your attorney", E(f.attorney || "")], ["Your firm", E(f.name || "")]])}
+        ${kv([["Client", E(name(c)) + (c.client.spouse ? ` and ${E(c.client.spouse)}` : "") + (c.client.guardian ? ` (a minor), through ${E(c.client.guardian)}` : "")], ["Case No.", `<span class="mono">${E(c.caseNo)}</span>`], ...(c.caseworx ? [["CaseWorX file", `<a class="mono" href="https://lshcasemanagementtraining-trainingcrm.pages.dev/?mock=${encodeURIComponent(c.caseworx)}&program=cs&from=cs" target="_blank" rel="noopener">🗂 ${trainer() ? E(c.caseworx) : "Open in CaseWorX"} ↗</a>`]] : []), ["Date of loss", E(c.dol)], settled() ? ["Settled for", money(g)] : ["Settlement", NOT_YET], ["Your attorney", E(f.attorney || "")], ["Your firm", E(f.name || "")]])}
         <p class="cp-note">📌 One source of truth: if a document you receive disagrees with this profile, the document is what you check, request again or flag to your attorney.</p>`;
       case "snap": return kv([["Client", E(name(c))], ["Date of birth", E(c.client.dob)], ["Phone", E(c.client.phone)], ["Email", E(c.client.email)], ["Address", E(c.client.address)],
           ["Venue", c.venue ? `${E(c.venue.county)} County, ${E(c.venue.state)}` : ""], ["Date of loss", E(c.dol)], ["What happened", E(factsOf(c))], ["Injuries", E(c.injury)],
@@ -69,7 +71,7 @@
           `Every provider gets a ${hl("current")} bill or payoff: an out-of-date statement is never paid from.`,
           `You draft and calculate; ${hl("the attorney approves")} every reduction and the closing.`,
           `Day 4: the release round-trip, the initial Net Sheet and the reduction requests. Day 5: updated bills, an answer on every reduction request, the final Net Sheet, the Closing Statement sent to the client, and the Disbursement Request to Accounting.`]);
-      case "why": return `${list(cues(c))}${st().isAdmin && (c.challenges || []).length ? `<div class="cp-key"><b>🔒 Trainer key (trainees don't see this)</b>${list(c.challenges.map(E))}</div>` : ""}`;
+      case "why": return `${list(cues(c))}${trainer() && (c.challenges || []).length ? `<div class="cp-key"><b>🔒 Trainer key (trainees don't see this)</b>${list(c.challenges.map(E))}</div>` : ""}`;
       case "parties": return `<table class="cp-t"><tr><th>Role</th><th>Name</th><th>Contact</th></tr>
           <tr><td>Client</td><td>${E(name(c))}</td><td>${E(c.client.email)} · ${E(c.client.phone)}</td></tr>
           ${c.client.guardian ? `<tr><td>Parent / guardian (signs for the minor)</td><td>${E(c.client.guardian)}</td><td>${E(c.client.email)}</td></tr>` : ""}
@@ -134,15 +136,23 @@
     const b = backTo();
     return `<div class="cp-foot"><button type="button" class="btn btn-primary cp-back" onclick="CSCaseProfile.back()">← Back to lessons</button><span>${b ? `Returns to ${E(b.label)}` : "Returns to your Dashboard"}</span></div>`;
   }
+  // the other side in the title: the at-fault party (the BI insured); a UM / UIM-only case is a claim against the client's
+  // own carrier, so it names that carrier ("James Taylor v. Lonestar Family Insurance (UM claim)"), never the client twice
+  function versus(c){
+    const plain = (t) => String(t || "").replace(/\s*\(.*\)\s*$/, "").trim();
+    const bi = c.settlements.find((s) => !/^U(M|IM)/i.test(s.type || ""));
+    if(bi) return plain(bi.insured || bi.carrier) || "Defendant";
+    const s = c.settlements[0] || {};
+    return `${plain(s.carrier) || "the insurer"} (${s.type || "UM"} claim)`;
+  }
   function html(){
     const c = theCase(); if(!c) return `<div class="card empty">No case yet.</div>`;
     const k = TABS.some((t) => t[0] === UI.tab) ? UI.tab : "first", t = TABS.find((x) => x[0] === k);
     const all = (window.LNDesk && LNDesk.cases) || [];
-    const s0 = c.settlements[0] || {};
     return `<section class="cp">
-      ${st().isAdmin ? `<div class="cp-admin"><label>Preview a case <select onchange="CSCaseProfile.pick(this.value)">${all.map((x) => `<option value="${E(x.id)}"${x.id === c.id ? " selected" : ""}>${E(x.client.first + " " + x.client.last)} · ${E(x.caseNo)}</option>`).join("")}</select></label>${assignBar(c)}</div>` : ""}
+      ${trainer() ? `<div class="cp-admin"><label>Preview a case <select onchange="CSCaseProfile.pick(this.value)">${all.map((x) => `<option value="${E(x.id)}"${x.id === c.id ? " selected" : ""}>${E(x.client.first + " " + x.client.last)} · ${E(x.caseNo)}</option>`).join("")}</select></label>${assignBar(c)}</div>` : ""}
       <header class="cp-hero"><div class="cp-emblem" aria-hidden="true">⚖️</div><div>
-        <h1>${E(name(c))} v. ${E(String(s0.insured || s0.carrier || "Defendant").replace(/\s*\(.*\)\s*$/, ""))}</h1>
+        <h1>${E(name(c))} v. ${E(versus(c))}</h1>
         <p class="cp-sub">Personal Injury · ${E((c.facts || "").split(/[.;]/)[0])} · ${c.venue ? `${E(c.venue.county)} County, ${E(c.venue.state)}` : ""} · Case ${E(c.caseNo)}</p>
         <p class="cp-epi">"${settled() ? `Settled for ${money(gross(c))}` : `Open · ${NOT_YET.toLowerCase()}`} · ${c.payees.filter(isLien).length} lien${c.payees.filter(isLien).length === 1 ? "" : "s"} and ${c.payees.filter((p) => !isLien(p)).length} provider${c.payees.filter((p) => !isLien(p)).length === 1 ? "" : "s"} to resolve before closing"</p></div></header>
       <nav class="cp-tabs" role="tablist">${TABS.map(([id, ic, label]) => `<button type="button" role="tab" aria-selected="${id === k}" class="${id === k ? "on" : ""}" onclick="CSCaseProfile.tab('${id}')">${id === k ? "📌 " : ""}${E(label)}</button>`).join("")}</nav>

@@ -19,7 +19,7 @@ jobs:
   checks:
     name: Syntax, files and build
     runs-on: ubuntu-24.04   # Playwright cannot install Chromium on ubuntu-latest (now 26.04)
-    timeout-minutes: 20   # two link walks (links.cjs, links-pages.cjs) and every browser check: about 11 minutes
+    timeout-minutes: 20   # two link walks (links.cjs, links-pages.cjs) and every browser check: about 13 minutes
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -41,6 +41,7 @@ jobs:
           for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:8787/ && break; sleep 1; done
           node .github/scripts/smoke.cjs http://localhost:8787/
           node .github/scripts/fit.cjs http://localhost:8787/
+          node .github/scripts/fit-pages.cjs http://localhost:8787/
           node .github/scripts/links.cjs http://localhost:8787/
           node .github/scripts/links-pages.cjs http://localhost:8787/
           node .github/scripts/desk.cjs http://localhost:8787/
@@ -57,4 +58,7 @@ jobs:
           node .github/scripts/batch-sheet.cjs http://localhost:8787/
           node .github/scripts/scorecard-key.cjs http://localhost:8787/
           node .github/scripts/job-scope.cjs http://localhost:8787/
+          node .github/scripts/nav.cjs http://localhost:8787/
+          node .github/scripts/switch-view.cjs http://localhost:8787/
+          node .github/scripts/case-names.cjs http://localhost:8787/
           node .github/scripts/ai-review.cjs
