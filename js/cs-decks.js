@@ -786,7 +786,7 @@ window.CS_DECKS = {
    {
     "n": 35,
     "img": "/decks/erisa-key/35.webp",
-    "title": "Identify Medicaid Coverage",
+    "title": "Identify VA Care",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
      "Determine if the Client received Care at:",
@@ -795,12 +795,12 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Now the VA workflow. The first step is labeled identify Medicaid coverage, but here it is about identifying VA care. Determine whether the client received care at a VA hospital or VA clinic. Only accident-related care is subject to the lien. Check EOBs, VA medical records or provider letters to find out where the client was treated."
+    "notes": "Now the VA workflow. The first step is to identify VA care: determine whether the client received care at a VA hospital or VA clinic. Only accident-related care is subject to the lien. Check EOBs, VA medical records or provider letters to find out where the client was treated."
    },
    {
     "n": 36,
     "img": "/decks/erisa-key/36.webp",
-    "title": "Identify Medicaid Coverage",
+    "title": "Identify VA Care",
     "section": "VA Health Care Lien Workflow – Step By Step",
     "text": [
      "📌 Only Accident-related Care is subject to Lien",
@@ -808,7 +808,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Now the VA workflow. The first step is labeled identify Medicaid coverage, but here it is about identifying VA care. Determine whether the client received care at a VA hospital or VA clinic. Only accident-related care is subject to the lien. Check EOBs, VA medical records or provider letters to find out where the client was treated."
+    "notes": "Now the VA workflow. The first step is to identify VA care: determine whether the client received care at a VA hospital or VA clinic. Only accident-related care is subject to the lien. Check EOBs, VA medical records or provider letters to find out where the client was treated."
    },
    {
     "n": 37,
@@ -1041,10 +1041,10 @@ window.CS_DECKS = {
    {
     "n": 10,
     "img": "/decks/hs-essentials/10.webp",
-    "title": "Erisa",
+    "title": "ERISA",
     "section": "Health Insurances",
     "text": [
-     "ERISA Plans - Commonly referred to as Employee Retirement and Income Security Act Plans, these are “Employer-sponsored Health Plans.” It can be challenging to determine whether your Client is an ERISA Member, as their Health Insurance Card resembles Standard HMO Health Insurance Cards. As highlighted in the Case of US Airways v. McCutchen, it is essential to request the Plan Documents for Clarification."
+     "ERISA Plans - Commonly referred to as Employee Retirement Income Security Act Plans, these are “Employer-sponsored Health Plans.” It can be challenging to determine whether your Client is an ERISA Member, as their Health Insurance Card resembles Standard HMO Health Insurance Cards. As highlighted in the Case of US Airways v. McCutchen, it is essential to request the Plan Documents for Clarification."
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 9",
     "handout": "/handouts/std-hs5.pdf",
@@ -1340,11 +1340,11 @@ window.CS_DECKS = {
     "title": "Opening Medicare Subrogation",
     "section": "Medicare",
     "text": [
-     "To open Subrogation, you will need to send a Letter of Representation and HIPAA to the Coordination of Benefits and Recovery Center of Medicare or open a Claim in the Medicare Portal."
+     "To open Subrogation, you will need to send a Letter of Representation and HIPAA to Medicare's Benefits Coordination & Recovery Center (BCRC) or open a Claim in the Medicare Portal."
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 12",
     "handout": "/handouts/std-hs4.pdf",
-    "notes": "To open Medicare subrogation, you send a letter of representation and a HIPAA authorization to Medicare's Coordination of Benefits and Recovery Center, or you open a claim in the Medicare portal. The sample card is shown again because you will need the client's Medicare information to do either. A common mistake is waiting to open the claim. Ask the group: where on the card do you find the Medicare number?"
+    "notes": "To open Medicare subrogation, you send a letter of representation and a HIPAA authorization to Medicare's Benefits Coordination & Recovery Center (the BCRC), or you open a claim in the Medicare portal. The sample card is shown again because you will need the client's Medicare information to do either. A common mistake is waiting to open the claim. Ask the group: where on the card do you find the Medicare number?"
    },
    {
     "n": 35,
@@ -1366,7 +1366,7 @@ window.CS_DECKS = {
     "text": [
      "MEDICARE SECONDARY PAYER (MSP) STATUTE",
      "42 U.S.C. 1395y(b)(2)",
-     "Medicare “may not” pay if Medical Expenses can be reasonably expected to be paid under WC, Auto, Liability or No Fault Insurance (including Selfinsurance)."
+     "Medicare “may not” pay if Medical Expenses can be reasonably expected to be paid under WC, Auto, Liability or No Fault Insurance (including Self-insurance)."
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 17",
     "handout": "/handouts/std-hs4.pdf",
@@ -1375,15 +1375,15 @@ window.CS_DECKS = {
    {
     "n": 37,
     "img": "/decks/hs-essentials/37.webp",
-    "title": "Why Medicaire Lien Letters are Crucial",
+    "title": "Why Medicare Lien Letters are Crucial",
     "section": "Medicare",
     "text": [
-     "Treble Damages",
-     "If Medicare’s Lien is not paid, they can claim up to three (3) times the Lien Amount from any Responsible Party, which includes the Defendant’s Insurer, the Client’s Insurer, or the Law Firm."
+     "Double Damages",
+     "If Medicare’s Lien is not paid, they can claim up to Double the Lien Amount from any Responsible Party, which includes the Defendant’s Insurer, the Client’s Insurer, or the Law Firm."
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 20",
     "handout": "/handouts/std-hs4.pdf",
-    "notes": "Treble damages means up to three times the lien amount. If Medicare's lien is not paid, Medicare can claim that from any responsible party, and the list includes the defendant's insurer, the client's insurer, or the law firm. So an unpaid Medicare lien is a risk to the firm, not just to the client. Ask the group: who can Medicare pursue if the lien goes unpaid?"
+    "notes": "Double damages means up to twice the lien amount (the Medicare Secondary Payer Act). If Medicare's lien is not paid, Medicare can claim that from any responsible party, and the list includes the defendant's insurer, the client's insurer, or the law firm. So an unpaid Medicare lien is a risk to the firm, not just to the client. Ask the group: who can Medicare pursue if the lien goes unpaid?"
    },
    {
     "n": 38,
@@ -1403,12 +1403,12 @@ window.CS_DECKS = {
     "title": "Fixed % Option for Medicare Members",
     "section": "Medicare",
     "text": [
-     "If the Case results in a Settlement of $5,000 or less, Medicare will agree to accept 25% of the Settlement Amount, regardless of the Size of any Lien they may have.",
+     "If the Case results in a Settlement of $10,000 or less, Medicare will agree to accept 25% of the Settlement Amount, regardless of the Size of any Lien they may have.",
      "* This Situation is quite uncommon."
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 32",
     "handout": "/handouts/std-hs4.pdf",
-    "notes": "This is Medicare's fixed percentage option. If the case settles for five thousand dollars or less, Medicare will agree to accept twenty-five percent of the settlement amount, regardless of how large its lien is. As the slide says, this situation is quite uncommon, but know it exists and raise it with your attorney when a small Medicare case comes across your desk."
+    "notes": "This is Medicare's fixed percentage option. If the case settles for ten thousand dollars or less (the ceiling since October 2, 2023; it was five thousand before), Medicare will agree to accept twenty-five percent of the settlement amount, regardless of how large its lien is. As the slide says, this situation is quite uncommon, but know it exists and raise it with your attorney when a small Medicare case comes across your desk."
    },
    {
     "n": 40,
@@ -1683,7 +1683,7 @@ window.CS_DECKS = {
     "text": [
      "Lienholder | What They Want Reimbursed",
      "Child Support Agency | Past-due Child Support (can attach to any Legal Settlement)",
-     "Pre- Settlement Funding Companies | Advances to Personal Injury Plaintiffs while their Case is pending.",
+     "Pre-Settlement Funding Companies | Advances to Personal Injury Plaintiffs while their Case is pending.",
      "Third Party Funding Companies | What they paid a Certain Provider Upfront (will then hold the Lien instead of the Medical Provider)",
      "Prior Attorneys | Costs for Legal Work performed before Withdrawal or Substitution."
     ],
@@ -1900,7 +1900,7 @@ window.CS_DECKS = {
    {
     "n": 22,
     "img": "/decks/liens-key/22.webp",
-    "title": "Pre- Settlement Funding Companies",
+    "title": "Pre-Settlement Funding Companies",
     "section": "How to Identify Liens",
     "text": [
      "Pre - Settlement Funding is a Non-recourse Cash Advance based on the Expected Value of a Pending Claim.",
@@ -1915,7 +1915,7 @@ window.CS_DECKS = {
    {
     "n": 23,
     "img": "/decks/liens-key/23.webp",
-    "title": "Pre- Settlement Funding Companies",
+    "title": "Pre-Settlement Funding Companies",
     "section": "How to Identify Liens",
     "text": [
      "Rent, Utilities, or Living Costs",
@@ -1928,7 +1928,7 @@ window.CS_DECKS = {
    {
     "n": 24,
     "img": "/decks/liens-key/24.webp",
-    "title": "Pre- Settlement Funding Companies: How to Identify",
+    "title": "Pre-Settlement Funding Companies: How to Identify",
     "section": "How to Identify Liens",
     "text": [
      "🔒 Because it's non-recourse, the Client owes nothing if they lose the Case — but Repayment is required if Funds are recovered.",
@@ -2418,7 +2418,7 @@ window.CS_DECKS = {
     "n": 32,
     "img": "/decks/lv-essentials/32.webp",
     "title": "What Is ChartSwap?",
-    "section": "Chartswap",
+    "section": "ChartSwap",
     "text": [
      "ChartSwap is a Secure, HIPAA-compliant Platform designed to facilitate the Exchange of Medical Records, Bills, and Other Related Documents between requesting Parties and Healthcare Providers. It streamlines the Process of Fulfilling Medical Records Requests, especially in the Context of Insurance Claims, Personal Injury Cases, and Legal Proceedings."
     ],
@@ -2430,7 +2430,7 @@ window.CS_DECKS = {
     "n": 33,
     "img": "/decks/lv-essentials/33.webp",
     "title": "ChartSwap for Lien Documents",
-    "section": "Chartswap",
+    "section": "ChartSwap",
     "text": [
      "In Cases where Medical Providers have placed Liens on Settlements or Judgments (common in Personal Injury Claims), ChartSwap facilitates the Exchange of Lien-related Documents. Providers can upload Bills or Lien Information, and Lienholders or Law Firms can access and download them for Verification."
     ],
@@ -2441,7 +2441,7 @@ window.CS_DECKS = {
    {
     "n": 34,
     "img": "/decks/lv-essentials/34.webp",
-    "title": "Key Take Aways",
+    "title": "Key Takeaways",
     "section": "Summary",
     "text": [
      "Accuracy is Key: Keeping Accurate Records and verifying Liens ensures that Settlements are processed smoothly, reducing the Risk of Disputes or Overpayments."
@@ -2453,7 +2453,7 @@ window.CS_DECKS = {
    {
     "n": 35,
     "img": "/decks/lv-essentials/35.webp",
-    "title": "Key Take Aways",
+    "title": "Key Takeaways",
     "section": "Summary",
     "text": [
      "Communication Matters: Regular and Clear Communication with Lienholders, Healthcare Providers, and Third-party Handlers is essential to the Lien Verification Process."
@@ -2465,7 +2465,7 @@ window.CS_DECKS = {
    {
     "n": 36,
     "img": "/decks/lv-essentials/36.webp",
-    "title": "Key Take Aways",
+    "title": "Key Takeaways",
     "section": "Summary",
     "text": [
      "Preparedness: Having a Separate Tracker and Documentation for each Case ensures that you are always ready to resolve Discrepancies if something goes wrong during the Process."
@@ -3377,7 +3377,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 25",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "The net sheet is your working calculation, the NET SETTLEMENT CALCULATIONS sheet you will work on Day 4. It starts from the gross settlement, subtracts the attorney's fee and the case expenses, then the medical bills and non-medical liens, and arrives at the total net to the client. Its function is to show, before any money moves, exactly what the client will receive after deductions. It supports the attorney's settlement discussion, it sets your max offers in reductions, and its final version becomes the closing statement. Next slide: a worked example."
+    "notes": "The net sheet is your working calculation, the NET SETTLEMENT CALCULATIONS sheet you work on in the Lien Desk. It starts from the gross settlement, subtracts the attorney's fee and the case expenses, then the medical bills and non-medical liens, and arrives at the total net to the client. Its function is to show, before any money moves, exactly what the client will receive after deductions. It supports the attorney's settlement discussion, it sets your max offers in reductions, and its final version becomes the closing statement. Next slide: a worked example."
    },
    {
     "n": 36,
@@ -3390,7 +3390,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 25",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "The net sheet is your working calculation, the NET SETTLEMENT CALCULATIONS sheet you will work on Day 4. It starts from the gross settlement, subtracts the attorney's fee and the case expenses, then the medical bills and non-medical liens, and arrives at the total net to the client. Its function is to show, before any money moves, exactly what the client will receive after deductions. It supports the attorney's settlement discussion, it sets your max offers in reductions, and its final version becomes the closing statement. Next slide: a worked example."
+    "notes": "The net sheet is your working calculation, the NET SETTLEMENT CALCULATIONS sheet you work on in the Lien Desk. It starts from the gross settlement, subtracts the attorney's fee and the case expenses, then the medical bills and non-medical liens, and arrives at the total net to the client. Its function is to show, before any money moves, exactly what the client will receive after deductions. It supports the attorney's settlement discussion, it sets your max offers in reductions, and its final version becomes the closing statement. Next slide: a worked example."
    },
    {
     "n": 37,

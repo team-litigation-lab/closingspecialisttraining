@@ -216,6 +216,92 @@
    "start": 2
   },
   {
+   "type": "content",
+   "kicker": "Settlement Resistance & Reductions",
+   "title": "What Providers Weigh in a Reduction",
+   "notes": "When a provider decides whether to reduce, these are the factors they weigh. First, how big the settlement is, and whether a policy limit capped it. Second, how much is owed to everyone else, because a limited settlement shared among many liens means each must give a little. Third, what has already been paid by PIP or insurance on the account. Fourth, the client's hardship, and the offer of prompt payment in one lump sum, which saves the provider collection time. Comparative fault and litigation risk can also matter. There is no reliable published average reduction, so never quote a percentage as a rule.",
+   "src": [
+    "settlement",
+    16
+   ],
+   "bullets": [
+    "The Settlement Amount and any Policy Limit",
+    "The Total of all Liens and Bills against that Settlement"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Settlement Resistance & Reductions",
+   "title": "What Providers Weigh in a Reduction",
+   "notes": "When a provider decides whether to reduce, these are the factors they weigh. First, how big the settlement is, and whether a policy limit capped it. Second, how much is owed to everyone else, because a limited settlement shared among many liens means each must give a little. Third, what has already been paid by PIP or insurance on the account. Fourth, the client's hardship, and the offer of prompt payment in one lump sum, which saves the provider collection time. Comparative fault and litigation risk can also matter. There is no reliable published average reduction, so never quote a percentage as a rule.",
+   "src": [
+    "settlement",
+    16
+   ],
+   "bullets": [
+    "What has already been paid by PIP or Insurance",
+    "Client Hardship and a Prompt, Lump-sum Payment"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Settlement Resistance & Reductions",
+   "title": "Persuasive Documentation",
+   "notes": "Documentation is what turns a request into a yes. A provider who sees the settlement amount and the policy limit knows the money is truly limited. A lien summary shows every claim and the provider's fair share. A flagged ledger removes charges that should never have been there. A hardship letter shows why the client needs the reduction, but it is sent only with the client's consent and uses the minimum necessary health information. Requests that show the reason and the math are far more likely to be approved than a vague request to lower the bill.",
+   "src": [
+    "settlement",
+    17
+   ],
+   "bullets": [
+    "Proof of the Settlement Amount and any Policy Limit",
+    "A Lien Summary with the Pro-rata Math"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Settlement Resistance & Reductions",
+   "title": "Persuasive Documentation",
+   "notes": "Documentation is what turns a request into a yes. A provider who sees the settlement amount and the policy limit knows the money is truly limited. A lien summary shows every claim and the provider's fair share. A flagged ledger removes charges that should never have been there. A hardship letter shows why the client needs the reduction, but it is sent only with the client's consent and uses the minimum necessary health information. Requests that show the reason and the math are far more likely to be approved than a vague request to lower the bill.",
+   "src": [
+    "settlement",
+    17
+   ],
+   "bullets": [
+    "A Ledger flagged for Unrelated, Duplicate or already-paid Charges",
+    "A Hardship Letter, sent with the Client's Consent"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Settlement Resistance & Reductions",
+   "title": "Show the Math: A Pro-Rata Reduction",
+   "example": [
+    "Gross Settlement $25,000.00; Fee $8,333.33 + Costs $650.00 = 35.93%",
+    "Provider Balance $6,400.00 × $16,016.67 ÷ $25,000.00",
+    "The Ask: $4,100.27, with the Math in writing"
+   ],
+   "notes": "Here is the pro-rata math you will practice in tomorrow's reduction call simulation. The fee and costs together are eight thousand nine hundred eighty-three dollars and thirty-three cents, or thirty-five point nine three percent of the twenty-five thousand dollar gross. A pro-rata reduction asks the provider to share those procurement costs, so the provider receives the same share the client keeps: sixteen thousand sixteen dollars and sixty-seven cents out of twenty-five thousand. Applied to a six thousand four hundred dollar balance, the ask is four thousand one hundred dollars and twenty-seven cents. Show this math in the written request every time.",
+   "src": [
+    "settlement",
+    18
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Settlement Resistance & Reductions",
+   "title": "Get Every Reduction in Writing",
+   "bullets": [
+    "Counter within your Max Offer, restating the Reason and the Math",
+    "Escalate to the Attorney if the Provider won't move",
+    "No Written Payoff, no Reduction: the Statement uses the Figure in the Letter"
+   ],
+   "notes": "When a provider counters above your max offer, you do not accept. You counter within your authority, restate the reason and the math, and escalate if they will not move. When you agree, ask for a written payoff letter that names the account, states the agreed amount as payment in full with no balance billing, and gives remittance details. A verbal figure is not a payoff, and a client's promise to pay later is never a substitute. Your net sheet and closing statement use the figure in the letter, nothing else.",
+   "src": [
+    "settlement",
+    19
+   ]
+  },
+  {
    "kicker": "Reduction",
    "title": "Steps to Request a Reduction",
    "lead": "To request a Reduction on Subrogation Liens, you generally need to follow these Steps:",

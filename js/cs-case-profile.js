@@ -61,9 +61,10 @@
           `${hl("No disbursement")} until every lien and balance on this file is resolved in writing (a reduction letter, a final payoff or a $0.00 bill).`,
           `The ${hl("fully executed release")} is back before anything is paid.`,
           `The ${hl("Closing Statement matches the final Net Sheet")} to the cent, and the client signs it before funds go out.`,
+          `${hl("Accounting disburses")}: before the file closes, send it the Disbursement Request with the signed Closing Statement and the executed release(s), and get its confirmation that the trust ledger is at $0.00.`,
           `Every provider gets a ${hl("current")} bill or payoff: an out-of-date statement is never paid from.`,
           `You draft and calculate; ${hl("the attorney approves")} every reduction and the closing.`,
-          `Day 4: the release round-trip, the initial Net Sheet and the reduction requests. Day 5: updated bills, the final Net Sheet and the Closing Statement sent to the client.`]);
+          `Day 4: the release round-trip, the initial Net Sheet and the reduction requests. Day 5: updated bills, an answer on every reduction request, the final Net Sheet, the Closing Statement sent to the client, and the Disbursement Request to Accounting.`]);
       case "why": return `${list(cues(c))}${st().isAdmin && (c.challenges || []).length ? `<div class="cp-key"><b>🔒 Trainer key (trainees don't see this)</b>${list(c.challenges.map(E))}</div>` : ""}`;
       case "parties": return `<table class="cp-t"><tr><th>Role</th><th>Name</th><th>Contact</th></tr>
           <tr><td>Client</td><td>${E(name(c))}</td><td>${E(c.client.email)} · ${E(c.client.phone)}</td></tr>

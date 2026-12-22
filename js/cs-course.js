@@ -88,7 +88,7 @@ window.LN_COURSE = {
       },
       modules: [
         { id: "d1-deck", kind: "slides", deck: "liens-key", slides: 31, pick: [1, 2, "settlement-key#12", "settlement-key#13", 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 19, 20, 21, "settlement-key#19", 22, 23, 24, 25, 26, 27, "lv-essentials#27", "lv-essentials#28", 28, 29, 30], title: "Liens & Lien Holders",
-          note: "What a lien is, who holds one and how to identify them. Subrogation is taught on Day 2, ERISA and government plans on Day 3, and reductions on Day 4." },
+          note: "What a lien is, who holds one and how to identify them. The health insurance subrogation workflow is taught on Day 2, ERISA and government plans on Day 3, and reductions on Day 4." },
         { id: "d1-video", kind: "video", title: "Liens, Lien Holders & Reductions",
           link: "https://drive.google.com/file/d/1rmdqifC5m_3c9FYDZkrzsUampVKmUMaY/view" },
         { id: "d1-liens-lab", kind: "practice", sim: "lv1-sim", title: "Lien Verification Email Sim", label: "LV Email Sim", note: "Search for John Doe's file in CaseWorX (not settled yet), identify every lien holder, and e-mail each one for a lien balance verification." },
@@ -319,11 +319,11 @@ window.LN_COURSE = {
         ]
       },
       modules: [
-        { id: "d4-deck", kind: "slides", deck: "settlement-key", slides: 24, pick: [1, 2, 4, 6, 7, 9, 15, 17, 20, 21, 28, 29, 31, 32, 34, 35, 37, 38, 39, 40, 44, 45, 46, 47], title: "Settlement Negotiation", group: "AM · Settlement Negotiation & Process Questions",
+        { id: "d4-deck", kind: "slides", deck: "settlement-key", slides: 32, pick: [1, 2, 3, 4, 5, 6, 7, 8, 9, 15, 16, 17, 18, 20, 21, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 44, 45, 46, 47, 48], title: "Settlement Negotiation", group: "AM · Settlement Negotiation & Process Questions",
           note: "Releases, settlement resistance, the net sheet and the closing statement." },
         { id: "d4-practice", kind: "practice", sim: "settlement", title: "Simulation: Settlement Negotiation", label: "Simulation", group: "AM · Settlement Negotiation & Process Questions",
           note: "An offer comes in: prepare what the attorney needs, handle a resistant client and review the release, within your role." },
-        { id: "d3-deck", kind: "slides", group: "PM · Lien Negotiation & Reductions", slides: 24, pick: ["liens-key#31", 1, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 23, 24, "hs-essentials#46", "hs-essentials#47", "hs-essentials#48", "hs-essentials#49", 26, 28, 29, 33], deck: "reductions-key", title: "Reductions",
+        { id: "d3-deck", kind: "slides", group: "PM · Lien Negotiation & Reductions", slides: 30, pick: ["liens-key#31", 1, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 23, 24, "settlement-key#22", "settlement-key#23", "settlement-key#24", "settlement-key#25", "settlement-key#26", "settlement-key#27", "hs-essentials#46", "hs-essentials#47", "hs-essentials#48", "hs-essentials#49", 26, 28, 29, 33], deck: "reductions-key", title: "Reductions",
           note: "The reduction lessons from the Lien Negotiator deck: when lien negotiation starts, subrogation vs. reduction, the eight steps from the third-party payors to close-out, and medical bill reductions." },
         { id: "d3-tools", kind: "tools", group: "PM · Lien Negotiation & Reductions", title: "Know Your Tools", label: "Know Your Tools",
           note: "Everything you use to work a settled case, before you start yours.",
@@ -378,7 +378,7 @@ window.LN_COURSE = {
       pickCaseWork: true,   // the Day card's 🧪 Practice Lab pick lists the case work too
       objectives: [
         "Request updated bills and payoffs where the file is out of date, and get every final payoff in writing",
-        "Send the Reduction Requests and finalize the Net Sheet with the agreed amounts",
+        "Get an answer on every Reduction Request and finalize the Net Sheet with the agreed amounts",
         "Draft the Closing Statement and make it match the Net Sheet exactly",
         "Send the Closing Statement with the Settlement Release Form(s) to the client, under the firm's naming conventions",
         "Disburse from the trust account in the right order, once the funds clear, and close every lien in writing",
@@ -441,12 +441,20 @@ window.LN_COURSE = {
               ["Two types of settlement", "Name each Settlement Release Form by its type: Client's Name – Settlement Release Form BI · Client's Name – Settlement Release Form UM"],
               ["Subject line", "LAST NAME, FIRST NAME of the client - Closing Statement and Settlement Release Form/s"],
               ["Example", "DOE, JOHN TEST - Closing Statement and Settlement Release Form/s"]
-            ], pre: "Good day!\n\nCongratulations on your case settlement! I hope this message finds you well. Please find attached your closing statement and settlement release for your review and signature. Kindly review the documents, sign them, and return them to me once completed.\n\nIf you have any questions, please feel free to reach out.\n\nThank you for your prompt attention.\n\nBest regards," }
+            ], pre: "Good day!\n\nCongratulations on your case settlement! I hope this message finds you well. Please find attached your closing statement and settlement release for your review and signature. Kindly review the documents, sign them, and return them to me once completed.\n\nIf you have any questions, please feel free to reach out.\n\nThank you for your prompt attention.\n\nBest regards," },
+            { h: "Before you close the file: the Disbursement Request to Accounting", rows: [
+              ["When", "Once the client's signed Closing Statement is back"],
+              ["Send to", "The Accounting Department (it cuts the checks from the trust account)"],
+              ["Attach", "The client's signed Closing Statement and the fully executed Settlement Release(s)"],
+              ["Subject line", "Disbursement Request | LAST NAME, FIRST NAME of the client"],
+              ["Example", "Disbursement Request | DOE, JOHN TEST"],
+              ["Before the file closes", "Accounting confirms every check is out and the client's trust ledger is at $0.00; save its Disbursement Ledger to the case file"]
+            ] }
           ] },
         { id: "d5-practice", kind: "practice", sim: "disbursement", title: "Simulation: Closing & Disbursement", label: "Simulation", group: "Live Demo · Your Case",
           note: "Before your own case: the order of closing work, the disbursement through Accounting, the trust ledger to $0.00, and the mistakes that stop a disbursement." },
         { id: "d5-lab", kind: "lab", stage: "day3", title: "Your Case: Updated Bills, Reductions and the Closing Statement", label: "Case Activity", group: "Live Demo · Your Case",
-          note: "Continue your case, step by step, just like the demo: request updated bills and payoffs where the file is out of date (the provider sends the corrected bill), send your Reduction Requests, finalize the Net Sheet, draft the Closing Statement, send it with the Settlement Release Form(s) to the client, and once it is signed, send Accounting the Disbursement Request before the file closes." },
+          note: "Continue your case, step by step, just like the demo: request updated bills and payoffs where the file is out of date (the provider sends the corrected bill), get an answer on every Reduction Request (send any you haven't yet), finalize the Net Sheet, draft the Closing Statement, send it with the Settlement Release Form(s) to the client, and once it is signed, send Accounting the Disbursement Request before the file closes." },
         { id: "d5-netsheet", kind: "netsheet", stage: "final", title: "The Final Net Sheet", label: "Final Net Sheet", group: "Live Demo · Your Case",
           note: "Finalize your Net Sheet here: the corrected bills, the updated payoffs and each agreed reduction. Then ✓ Check final sheet. Your Closing Statement must match it exactly." },
         { id: "d5-call", kind: "practice", sim: "closing-call", aiCall: "Closing Statement Calls", title: "Call Simulator: Walk the Client Through the Closing Statement", label: "Call Simulator", group: "Live Demo · Your Case",

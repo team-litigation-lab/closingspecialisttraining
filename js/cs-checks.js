@@ -300,7 +300,7 @@ Object.assign(window.CS_PRACTICE, {
             { a: "Yes: it's still wise to negotiate them lower and settle them from the total settlement", ok: true, fb: "Right. The goal is a higher net for the client, and no debt collector calls after the case closes." },
             { a: "Only if the bills are higher than the settlement", fb: "Negotiate them whatever their size: every reduction increases the client's net." }
           ] },
-          { t: "choice", q: "A provider agrees on the phone to reduce John Doe's bill. When can you pay the reduced amount?", options: [
+          { t: "choice", q: "A provider agrees on the phone to reduce John Doe's bill. When can the reduced amount be paid?", options: [
             { a: "Right away: a phone agreement is binding", fb: "No payment is made until the provider issues written confirmation of the new, reduced amount." },
             { a: "Once the client approves the figure", fb: "The trigger is the provider's written confirmation, reviewed for accuracy and saved to the case file." },
             { a: "Only after the provider issues written confirmation of the new amount, and you've reviewed it and saved it to the case file", ok: true, fb: "Right. No written payoff, no reduction." }
@@ -409,14 +409,14 @@ Object.assign(window.CS_PRACTICE, {
         brief: ["Answer each question from the Medicare, Medicaid and VA slides."],
         steps: [
           { t: "choice", q: "Why is Medicare's lien letter so important to resolve before disbursing?", options: [
-            { a: "If Medicare's lien isn't paid, it can recover a multiple of the lien amount from any responsible party, including the law firm", ok: true, fb: "Right. The defendant's insurer, the client's insurer or the law firm can be held responsible. The slide calls it treble damages; the federal statute itself provides double damages." },
-            { a: "Medicare charges a late fee of 10% a month", fb: "The risk is multiple damages (the slide says up to three times, the statute double) claimed from any responsible party." },
-            { a: "Medicare will cancel the client's coverage", fb: "The risk is multiple damages, claimed from any responsible party, the law firm included." }
+            { a: "If Medicare's lien isn't paid, it can recover double the lien amount from any responsible party, including the law firm", ok: true, fb: "Right. The defendant's insurer, the client's insurer or the law firm can be held responsible: the Medicare Secondary Payer Act provides double damages." },
+            { a: "Medicare charges a late fee of 10% a month", fb: "The risk is double damages, claimed from any responsible party." },
+            { a: "Medicare will cancel the client's coverage", fb: "The main risk is double damages, claimed from any responsible party, the law firm included." }
           ] },
           { t: "choice", q: "John Doe's case settles for $5,000.00, and he's a Medicare member. What option might apply?", options: [
             { a: "Medicare waives its lien entirely", fb: "Medicare doesn't waive it. Under the Fixed Percentage Option it accepts 25% of the settlement." },
             { a: "Medicare takes 50% of the lien amount", fb: "The fixed option is 25% of the settlement amount, not a share of the lien." },
-            { a: "Medicare accepts 25% of the settlement, whatever the size of its lien", ok: true, fb: "Right. It's the Fixed Percentage Option for small physical-trauma settlements: the slide says $5,000.00 or less, and since 10/02/2023 the ceiling is $10,000.00. It's quite uncommon." }
+            { a: "Medicare accepts 25% of the settlement, whatever the size of its lien", ok: true, fb: "Right. It's the Fixed Percentage Option for physical-trauma settlements of $10,000.00 or less (the ceiling since 10/02/2023). It's quite uncommon." }
           ] },
           { t: "choice", q: "Medicaid has paid for John Doe's accident care and the case is settling. What should you keep in mind?", options: [
             { a: "Medicaid's lien covers medical and lost wages", fb: "Medicaid liens are limited to medical expenses only." },
@@ -557,12 +557,12 @@ Object.assign(window.CS_PRACTICE, {
             { a: "A small cushion for late bills", fb: "Nothing is left over. An unresolved amount stays in trust only until it's resolved, then the ledger ends at $0.00." },
             { a: "$0.00", ok: true, fb: "Right. Deposited funds minus every payment, the client's net included, leaves $0.00." }
           ] },
-          { t: "choice", q: "What should a provider's final payoff letter say before you pay from it?", options: [
+          { t: "choice", q: "What should a provider's final payoff letter say before Accounting pays from it?", options: [
             { a: "The lienholder and account, the agreed amount as payment in full with no balance billing, remittance details and an expiry date", ok: true, fb: "Right. After payment, follow it with a zero-balance letter. A client's promise to pay is never a substitute." },
             { a: "Just the amount owed", fb: "It should name the account, state the amount as payment in full with no balance billing, and give remittance details and an expiry date." },
             { a: "A thank-you to the client", fb: "It must be a usable payoff: account, amount in full, no balance billing, remittance details and an expiry date." }
           ] },
-          { t: "choice", q: "You've paid each lienholder from its payoff letter. What do you get back?", options: [
+          { t: "choice", q: "Accounting has paid each lienholder from its payoff letter. What do you get back?", options: [
             { a: "Nothing: the cleared check is proof enough", fb: "Get a receipt or acknowledgment of satisfaction (a zero-balance letter) from each one." },
             { a: "A receipt or acknowledgment of satisfaction, such as a zero-balance letter, from each one", ok: true, fb: "Right. Save them with the final disbursement sheet and payoff letters in the case file." },
             { a: "A new itemized bill", fb: "The bill is settled. What you need is proof it's satisfied: a receipt or zero-balance letter." }
@@ -621,7 +621,7 @@ Object.assign(window.CS_PRACTICE, {
         steps: [
           { t: "order", proc: true, q: "Put your Day 5 case work in order.", items: [
             "Request updated bills and payoffs where the file is out of date",
-            "Send the Reduction Requests",
+            "Get an answer on every Reduction Request (send any not yet sent)",
             "Finalize the Net Sheet with the agreed amounts and run ✓ Check final sheet",
             "Draft the Closing Statement to match the final Net Sheet",
             "Email the Closing Statement and Settlement Release Form(s) to John Doe"
@@ -642,7 +642,7 @@ Object.assign(window.CS_PRACTICE, {
           ] },
           { t: "choice", proc: true, q: "✓ Check final sheet ties out on John Doe's case. What do you do next?", options: [
             { a: "Draft the Closing Statement to match it exactly, named John Doe – Closing Statement (your name)", ok: true, fb: "Right. Then send it with the Settlement Release Form(s) to the client for review and signature." },
-            { a: "Send the Reduction Requests", fb: "Those went out before the sheet was finalized. Next is the Closing Statement." },
+            { a: "Send the Reduction Requests", fb: "Those went out, and were answered, before the sheet was finalized. Next is the Closing Statement." },
             { a: "Send Accounting the Disbursement Request", fb: "Not yet. Accounting disburses only after the client signs the Closing Statement and the funds clear." }
           ] },
           { t: "choice", proc: true, q: "Accounting has paid every lien, provider and the client's net. What closes the file?", options: [

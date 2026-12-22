@@ -145,9 +145,9 @@
   {
    "kicker": "Medicare",
    "title": "Opening Medicare Subrogation",
-   "lead": "To open Subrogation, you will need to send a Letter of Representation and HIPAA to the Coordination of Benefits and Recovery Center of Medicare or open a Claim in the Medicare Portal.",
+   "lead": "To open Subrogation, you will need to send a Letter of Representation and HIPAA to Medicare's Benefits Coordination & Recovery Center (BCRC) or open a Claim in the Medicare Portal.",
    "image": "/decks/canva/img/hs4/p12.png",
-   "notes": "To open Medicare subrogation, you send a letter of representation and a HIPAA authorization to Medicare's Coordination of Benefits and Recovery Center, or you open a claim in the Medicare portal. The sample card is shown again because you will need the client's Medicare information to do either. A common mistake is waiting to open the claim. Ask the group: where on the card do you find the Medicare number?",
+   "notes": "To open Medicare subrogation, you send a letter of representation and a HIPAA authorization to Medicare's Benefits Coordination & Recovery Center (the BCRC), or you open a claim in the Medicare portal. The sample card is shown again because you will need the client's Medicare information to do either. A common mistake is waiting to open the claim. Ask the group: where on the card do you find the Medicare number?",
    "type": "content",
    "src": [
     "hs4",
@@ -204,7 +204,7 @@
    "lead": "MEDICARE SECONDARY PAYER (MSP) STATUTE",
    "bullets": [
     "42 U.S.C. 1395y(b)(2)",
-    "Medicare “may not” pay if Medical Expenses can be reasonably expected to be paid under WC, Auto, Liability or No Fault Insurance (including Selfinsurance)."
+    "Medicare “may not” pay if Medical Expenses can be reasonably expected to be paid under WC, Auto, Liability or No Fault Insurance (including Self-insurance)."
    ],
    "notes": "This is the law behind it, the Medicare Secondary Payer statute, at 42 U.S.C. 1395y(b)(2). Medicare may not pay if medical expenses can reasonably be expected to be paid under workers' compensation, auto, liability or no-fault insurance, including self-insurance. That is why Medicare is treated as secondary on injury cases. Ask the group: name the types of coverage listed here that put Medicare in the secondary position.",
    "type": "content",
@@ -226,9 +226,9 @@
   },
   {
    "kicker": "Medicare",
-   "title": "Why Medicaire Lien Letters are Crucial",
-   "lead": "The Adjuster requires a Letter before settling to prevent Medicare from seeking Treble Damages from any Party failing to pay Medicare its Lien Amount, potentially resulting in Medicare Cancellation for the Client.",
-   "notes": "This is why the letter matters to the other side. The adjuster requires a Medicare letter before settling, because Medicare can seek treble damages from any party that fails to pay Medicare its lien amount. The slide also warns that it can potentially result in Medicare cancellation for the client. So a missing Medicare letter can hold up the settlement itself.",
+   "title": "Why Medicare Lien Letters are Crucial",
+   "lead": "The Adjuster requires a Letter before settling to prevent Medicare from seeking Double Damages from any Party failing to pay Medicare its Lien Amount, potentially resulting in Medicare Cancellation for the Client.",
+   "notes": "This is why the letter matters to the other side. The adjuster requires a Medicare letter before settling, because Medicare can seek double damages from any party that fails to pay Medicare its lien amount. The slide also warns that it can potentially result in Medicare cancellation for the client. So a missing Medicare letter can hold up the settlement itself.",
    "type": "content",
    "src": [
     "hs4",
@@ -237,12 +237,12 @@
   },
   {
    "kicker": "Medicare",
-   "title": "Why Medicaire Lien Letters are Crucial",
-   "lead": "Treble Damages",
+   "title": "Why Medicare Lien Letters are Crucial",
+   "lead": "Double Damages",
    "bullets": [
-    "If Medicare’s Lien is not paid, they can claim up to three (3) times the Lien Amount from any Responsible Party, which includes the Defendant’s Insurer, the Client’s Insurer, or the Law Firm."
+    "If Medicare’s Lien is not paid, they can claim up to Double the Lien Amount from any Responsible Party, which includes the Defendant’s Insurer, the Client’s Insurer, or the Law Firm."
    ],
-   "notes": "Treble damages means up to three times the lien amount. If Medicare's lien is not paid, Medicare can claim that from any responsible party, and the list includes the defendant's insurer, the client's insurer, or the law firm. So an unpaid Medicare lien is a risk to the firm, not just to the client. Ask the group: who can Medicare pursue if the lien goes unpaid?",
+   "notes": "Double damages means up to twice the lien amount (the Medicare Secondary Payer Act). If Medicare's lien is not paid, Medicare can claim that from any responsible party, and the list includes the defendant's insurer, the client's insurer, or the law firm. So an unpaid Medicare lien is a risk to the firm, not just to the client. Ask the group: who can Medicare pursue if the lien goes unpaid?",
    "type": "content",
    "src": [
     "hs4",
@@ -251,7 +251,7 @@
   },
   {
    "kicker": "Medicare",
-   "title": "Why Medicaire Lien Letters are Crucial",
+   "title": "Why Medicare Lien Letters are Crucial",
    "lead": "Medicare shall acquire Pertinent Information from the Law Firm prior to providing a Conditional Payment Letter.",
    "notes": "Medicare does not produce the conditional payment letter on its own. It needs pertinent information from the law firm first, which is why we send the letter of representation and HIPAA, or open the claim in the portal. If the information we give is incomplete, the letter is delayed. Make sure the client details and accident information are accurate the first time.",
    "type": "content",
@@ -374,11 +374,11 @@
   {
    "kicker": "Medicare",
    "title": "Fixed % Option for Medicare Members",
-   "lead": "If the Case results in a Settlement of $5,000 or less, Medicare will agree to accept 25% of the Settlement Amount, regardless of the Size of any Lien they may have.",
+   "lead": "If the Case results in a Settlement of $10,000 or less, Medicare will agree to accept 25% of the Settlement Amount, regardless of the Size of any Lien they may have.",
    "bullets": [
     "* This Situation is quite uncommon."
    ],
-   "notes": "This is Medicare's fixed percentage option. If the case settles for five thousand dollars or less, Medicare will agree to accept twenty-five percent of the settlement amount, regardless of how large its lien is. As the slide says, this situation is quite uncommon, but know it exists and raise it with your attorney when a small Medicare case comes across your desk.",
+   "notes": "This is Medicare's fixed percentage option. If the case settles for ten thousand dollars or less (the ceiling since October 2, 2023; it was five thousand before), Medicare will agree to accept twenty-five percent of the settlement amount, regardless of how large its lien is. As the slide says, this situation is quite uncommon, but know it exists and raise it with your attorney when a small Medicare case comes across your desk.",
    "type": "content",
    "src": [
     "hs4",
@@ -952,7 +952,7 @@
   {
    "kicker": "Medicaid vs Medicare",
    "title": "Medicaid vs Medicare",
-   "notes": "Medicare's subrogation rights come through the Medicare Secondary Payer program. It can recover from third-party insurers when it paid for treatment that another party should cover. Medicare liens must be settled when beneficiaries receive settlements for injuries where Medicare covered treatment. Remember the treble damages risk from earlier: this lien must be resolved before disbursement.",
+   "notes": "Medicare's subrogation rights come through the Medicare Secondary Payer program. It can recover from third-party insurers when it paid for treatment that another party should cover. Medicare liens must be settled when beneficiaries receive settlements for injuries where Medicare covered treatment. Remember the double damages risk from earlier: this lien must be resolved before disbursement.",
    "type": "content",
    "src": [
     "hs4",
@@ -966,7 +966,7 @@
   {
    "kicker": "Medicaid vs Medicare",
    "title": "Medicaid vs Medicare",
-   "notes": "Medicare's subrogation rights come through the Medicare Secondary Payer program. It can recover from third-party insurers when it paid for treatment that another party should cover. Medicare liens must be settled when beneficiaries receive settlements for injuries where Medicare covered treatment. Remember the treble damages risk from earlier: this lien must be resolved before disbursement.",
+   "notes": "Medicare's subrogation rights come through the Medicare Secondary Payer program. It can recover from third-party insurers when it paid for treatment that another party should cover. Medicare liens must be settled when beneficiaries receive settlements for injuries where Medicare covered treatment. Remember the double damages risk from earlier: this lien must be resolved before disbursement.",
    "type": "content",
    "src": [
     "hs4",

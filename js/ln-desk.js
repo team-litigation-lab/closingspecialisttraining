@@ -610,7 +610,7 @@ function sheetOn(){
 function mailBox(){ const d = UI.tab === "drafts";
   return `<div class="ld-box"><button class="${d ? "" : "on"}" onclick="LNDesk.tab('mail')">📥 Inbox</button><button class="${d ? "on" : ""}" onclick="LNDesk.tab('drafts')">✍️ Drafts <small>letters to attach</small></button></div>`; }
 function vTasks(c, w){
-  const rounds = [["day1", "Every balance verified, updated bills and payoffs"], ["day2", "The release, the initial Net Sheet, the Reduction Requests"], ["day3", "Updated bills, reductions, the Closing Statement"]].filter(([k]) => deskOn(k));
+  const rounds = [["day1", "Every balance verified, updated bills and payoffs"], ["day2", "The release, the initial Net Sheet, the Reduction Requests"], ["day3", "Updated bills, reductions, the Closing Statement, Accounting"]].filter(([k]) => deskOn(k));
   const stage = UI.stage || (tasks("day2").every((t) => t.ok) ? "day3" : "day2");
   const list = tasks(stage), next = list.findIndex((t) => !t.ok), g = grade(stage);
   const pill = ([k, h]) => { const l = tasks(k), d = l.filter((t) => t.ok).length;
@@ -631,6 +631,7 @@ function vTasks(c, w){
       <li><b>Net Sheet:</b> the approved amounts and updated payoffs, then check the final sheet.</li>
       <li><b>Drafts:</b> the Closing Statement, <span class="mono">${E(c.client.first)} ${E(c.client.last)} – Closing Statement (your name)</span>, matching the Net Sheet exactly.</li>
       <li><b>Email:</b> send it with the Settlement Release Form(s) (named <span class="mono">${E(c.client.first)} ${E(c.client.last)} – Settlement Release Form BI</span>) to the client: <span class="mono">${E(clientLF(c))} - Closing Statement and Settlement Release Form/s</span>.</li>
+      <li><b>Email:</b> once the client's signed Closing Statement is back, and before the file closes, send Accounting the Disbursement Request with the signed Closing Statement and the fully executed release(s) attached: <span class="mono">Disbursement Request | ${E(clientLF(c))}</span>. Accounting confirms the checks are out and the trust ledger is at $0.00.</li>
     </ol></div>`;
 }
 function vFile(c, w){

@@ -426,7 +426,7 @@ window.CS_PRACTICE = {
         brief: ["Client: John Doe · BI settlement: $40,000.00 · Fee (33⅓%): $13,333.33",
           "Cost ledger: medical records $311.75 · police report $25.00 · filing fee $150.00",
           "Final lien letter, Global Health Blue-Shield: $1,240.00",
-          "Payoff letters: Riverton Spine & Rehab $3,100.00 · Metro Imaging $1,480.00"],
+          "Payoff letter: Riverton Spine & Rehab $3,100.00 · Reduction agreed in writing: Metro Imaging $1,480.00"],
         steps: [
           { t: "number", q: "What are the case costs for the Net Sheet?", answer: 486.75, tol: 0.01, unit: "$", fb: "$311.75 + $25.00 + $150.00 = $486.75. Itemize each cost on the Closing Statement too." },
           { t: "number", q: "What do the medical bills and liens come to, at the agreed amounts?", answer: 5820, tol: 0.01, unit: "$", fb: "$1,240.00 + $3,100.00 + $1,480.00 = $5,820.00." },
@@ -446,10 +446,10 @@ window.CS_PRACTICE = {
           "Client net $19,999.92",
           "Riverton's payoff letter is dated 11/02/2026 and is good for 30 days."],
         steps: [
-          { t: "choice", q: "Check the draft against the payoff letters. What's wrong?", options: [
-            { a: "Metro Imaging is $1,840.00, but its payoff letter agrees $1,480.00: correct it to the letter before John signs", ok: true, fb: "Right. The Closing Statement must match the Net Sheet and the written payoffs exactly. Fix any mismatch before the client signs." },
+          { t: "choice", q: "Check the draft against the letters on file. What's wrong?", options: [
+            { a: "Metro Imaging is $1,840.00, but its written reduction agreement says $1,480.00: correct it to the agreement before John signs", ok: true, fb: "Right. The Closing Statement must match the Net Sheet and the written agreements and payoffs exactly. Fix any mismatch before the client signs." },
             { a: "The fee is wrong: it should be on the net, not the gross", fb: "The fee is 33⅓% of the gross under the fee agreement: $13,333.33 is right. Check each payoff line against its letter." },
-            { a: "Nothing: the figures add up", fb: "They add up, but one line doesn't match its payoff letter. Check every line against the letters." }
+            { a: "Nothing: the figures add up", fb: "They add up, but one line doesn't match its letter. Check every line against the letters." }
           ] },
           { t: "number", q: "How much would the draft have shorted John?", answer: 360, tol: 0.01, unit: "$", fb: "$1,840.00 − $1,480.00 = $360.00. The draft shows $19,999.92; the right net is $20,359.92." },
           { t: "choice", q: "It's 12/04/2026 and the funds haven't cleared. What about Riverton's payoff letter?", options: [
@@ -472,13 +472,13 @@ window.CS_PRACTICE = {
       {
         title: "Disburse and close",
         brief: ["John has signed the corrected Closing Statement. The funds have cleared in trust: $40,000.00.",
-          "Riverton's updated payoff letter confirms $3,100.00. Metro Imaging's final payoff letter hasn't arrived yet."],
+          "Riverton's updated payoff letter confirms $3,100.00. Metro Imaging agreed $1,480.00 in writing, but its final payoff letter hasn't arrived yet."],
         steps: [
           { t: "order", q: "Put the closing steps in order.", items: [
+            "The settlement funds clear in the trust account",
             "Finalize the Net Sheet with the agreed payoffs",
             "Draft the Closing Statement to match the Net Sheet exactly",
             "The client signs the Closing Statement and the Settlement Release Form(s)",
-            "The settlement funds clear in the trust account",
             "Send Accounting the Disbursement Request with the signed Closing Statement and executed release(s)",
             "Accounting pays the liens and providers from their payoff letters",
             "Accounting disburses the client's net",
@@ -490,8 +490,8 @@ window.CS_PRACTICE = {
             { a: "Release it to John to save time", fb: "If Metro later claims it, John and the firm are exposed. Hold it in trust." },
             { a: "Pay Metro the original balance", fb: "Wait for the written payoff. Paying the original balance gives up the reduction." }
           ] },
-          { t: "number", q: "You pay the fee, the costs, Global Health, Riverton and John's net. What does the trust ledger show for John's case?", answer: 1480, tol: 0.01, unit: "$", fb: "$40,000.00 − $13,333.33 − $486.75 − $1,240.00 − $3,100.00 − $20,359.92 = $1,480.00: Metro Imaging's amount, held until its payoff letter arrives." },
-          { t: "choice", q: "Metro's payoff letter arrives at $1,480.00 and you pay it. The ledger is at $0.00. What's left before the file closes?", options: [
+          { t: "number", q: "Accounting pays the fee, the costs, Global Health, Riverton and John's net. What does the trust ledger show for John's case?", answer: 1480, tol: 0.01, unit: "$", fb: "$40,000.00 − $13,333.33 − $486.75 − $1,240.00 − $3,100.00 − $20,359.92 = $1,480.00: Metro Imaging's amount, held until its payoff letter arrives." },
+          { t: "choice", q: "Metro's payoff letter arrives at $1,480.00 and Accounting pays it. The ledger is at $0.00. What's left before the file closes?", options: [
             { a: "Get receipts or acknowledgments of satisfaction, and save Accounting's disbursement ledger, the payoff letters and receipts in the case file", ok: true, fb: "Right. Confirm with Accounting and every lienholder that it's resolved, keep the paper trail for audit, then send the closing letter." },
             { a: "Nothing: the ledger is at $0.00", fb: "A $0.00 ledger isn't the end. Get proof each lien is satisfied and save the documents." },
             { a: "Delete the payoff letters: they're paid", fb: "Keep them. The final disbursement sheet, payoff letters and receipts stay in the case file." }
