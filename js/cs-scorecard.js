@@ -207,16 +207,24 @@ function cardHtml(rec, prog){
   return LSHScorecard.cardHtml({ id, name: (rec || {}).name || id, batch: LSHScorecard.batchShow((rec || {}).batch), rec, extra, c });
 }
 
+// 📐 The standard page's key (js/lsh-scorecard.js, the same file in every course, says "every activity of the day, one
+// not done counts as 0" and "Overall = the average of the days"), said as this course works them out (dayCard, compute):
+// a day's score is the average of its graded pieces, a piece not graded yet left out, and Overall the average of the days
+// that have a score.
+const KEY = [["the day's score, every activity of the day (one not done counts as 0)", "the day's score, the average of its graded pieces (a piece not graded yet is left out, not counted as 0)"],
+  ["Overall = the average of the days;", "Overall = the average of the days that have a score;"]];
+const keyed = (html) => KEY.reduce((h, [a, b]) => h.split(a).join(b), String(html || ""));
+
 // 🏅 Scorecard, the trainee's own page. It is read again whenever their scores have changed since it was last drawn.
 let mineSig = "";
 function view(){
   const S = window.state, sig = JSON.stringify(compute(S.trainee, S.progress));
   if(sig !== mineSig){ mineSig = sig; setTimeout(() => LSHScorecard.reloadMine(), 0); }
-  return LSHScorecard.mineHtml();
+  return keyed(LSHScorecard.mineHtml());
 }
 
 // 🏅 Scorecards, the trainers' page: every approved trainee, by batch, kept up to date by itself.
-function adminSection(){ return LSHScorecard.adminHtml(); }
+function adminSection(){ return keyed(LSHScorecard.adminHtml()); }
 function adminView(){ return adminSection(); }
 function show(id){ openAdmin(); setTimeout(() => LSHScorecard.pick(id), 50); }
 function openAdmin(){ window.goto("scorecards"); }

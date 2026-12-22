@@ -52,4 +52,5 @@ jobs:
           node .github/scripts/kc-resume.cjs http://localhost:8787/
           node .github/scripts/kc-save.cjs http://localhost:8787/
           node .github/scripts/batch-sheet.cjs http://localhost:8787/
+          node .github/scripts/scorecard-key.cjs http://localhost:8787/
           node .github/scripts/ai-review.cjs
