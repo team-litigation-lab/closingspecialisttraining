@@ -140,7 +140,8 @@ function save(name, type, text){
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
-const q = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+// (a cell that starts with = + - @ or a tab is kept as text: a spreadsheet would run it as a formula)
+const q = (v) => { const t = String(v == null ? "" : v); return `"${(/^[=+\-@\t\r]/.test(t) ? "'" + t : t).replace(/"/g, '""')}"`; };
 const safe = (k) => String(k).replace(/[^A-Za-z0-9_-]/g, "_");
 function recordsCsv(k){
   const list = members(k, S().showArch); if(!list.length){ toast("Nothing to export yet."); return; }
@@ -166,11 +167,13 @@ function progressCsv(k){
 async function archiveBatch(k, restore){
   const list = members(k, true).filter((r) => restore ? isArch(r) : !isArch(r)); if(!list.length) return;
   if(!confirm(restore ? `Restore access for the ${list.length} trainee(s) in ${k}?` : `Remove access for every trainee in ${k} (${list.length})? You can restore it later.`)) return;
+  // each record as it is stored now, its access flags only (index.html writeAccess); a row changes once it is saved
+  let done = 0, err = "";
   for(const r of list){
-    if(restore){ delete r.archived; delete r.rejected; r.approved = true; } else r.archived = true;
-    try{ await kvSet("trainee:" + r.id, r); }catch(e){ toast(e.message); break; }
+    try{ await window.writeAccess(r.id, !!restore); done++; }catch(e){ err = e.message || "Couldn't save."; }
   }
-  toast(restore ? "Batch restored." : "Batch archived."); render();
+  const what = restore ? "restored" : "archived";
+  toast(done === list.length ? (restore ? "Batch restored." : "Batch archived.") : `${done} of ${list.length} ${what}. ${err} Refresh and try again for the rest.`); render();
 }
 
 const SUBS = [["cards", "🏅 Scorecards"], ["ranks", "🏆 Rankings & Progress Report"], ["people", "👥 Trainees & Actions"], ["sheet", "📋 Batch Sheet"], ["weekly", "📈 Weekly Progress & Ranking"]];
