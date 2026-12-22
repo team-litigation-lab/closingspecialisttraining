@@ -151,7 +151,24 @@ function docSettlement(c, s){
 /* 🏥 the client's health insurance: its Member Services (the number on the back of the card) and the plan's subrogation
    company (the lienholder that holds the plan's health subrogation lien). Day 2: ask Member Services who handles subrogation,
    then open the subrogation file with the Letter of Subrogation and the signed HIPAA. */
-function hiPlan(c){ return c.payees.find((p) => p.lien && /health/i.test(p.type || "")) || null; }
+function hiPlan(c){ return c.payees.find((p) => p.lien && /health/i.test(p.type || "") && !govLien(p)) || null; }
+/* 🏛 Medicare and Medicaid are government payers, not a private health plan: no Member Services, no subrogation company,
+   no Letter of Subrogation or HIPAA. As on Day 3 (MediTrak™, StateClaim™), the firm sends the signed Proof of
+   Representation (Medicare) or Letter of Representation (Medicaid), and the payer answers with what it claims: Medicare's
+   Conditional Payment Letter, Medicaid's Notice of Lien. */
+function govLien(p){ return !!(p && p.lien && /medicare|medicaid/i.test(p.type || "")); }
+function gvOf(c){
+  const p = c.payees.find(govLien); if(!p) return null;
+  const mc = /medicare/i.test(p.type);
+  return { p, medicare: mc, payer: mc ? "Medicare" : "Medicaid", rep: mc ? "Proof of Representation" : "Letter of Representation", claim: mc ? "Conditional Payment Letter" : "Notice of Lien" };
+}
+function docPor(c){
+  const g = gvOf(c);
+  return wrap(g.rep, `${letterhead()}<h1>${E(g.rep)} (signed)</h1>
+  <table class="meta"><tr><td><b>Beneficiary:</b> ${E(c.client.first)} ${E(c.client.last)}</td><td><b>Date of birth:</b> ${E(c.client.dob || "")}</td></tr><tr><td><b>Date of injury:</b> ${E(c.dol)}</td><td><b>To:</b> ${E(g.p.name)}</td></tr></table>
+  <p>I, <b>${E(c.client.first)} ${E(c.client.last)}</b>, authorize ${E(F.name)} and ${E(F.attorney)} to represent me in my claim for the injuries of ${E(c.dol)}, and to receive from ${E(g.payer)} the payments it made for related care and act for me on its recovery claim.</p>
+  <div class="box">Signed: ${E(c.client.first)} ${E(c.client.last)} · on file with the retainer</div>`);
+}
 function hiOf(c){
   const p = hiPlan(c); if(!p) return null;
   const insurer = String(p.name).split(/\s+[—–-]\s+/)[0], dom = String(p.email || "").split("@")[1] || "healthplan.example";
@@ -182,6 +199,7 @@ function docs(c, w){
     out.push({ id: "los", group: "Intake", title: "Letter of Subrogation (ready to send)", html: () => docLos(c) });
     out.push({ id: "hipaa", group: "Intake", title: "HIPAA Authorization (signed)", html: () => docHipaa(c) });
   }
+  if(gvOf(c)) out.push({ id: "por", group: "Intake", title: `${gvOf(c).rep} (signed)`, html: () => docPor(c) });
   c.settlements.forEach((s) => {
     out.push({ id: "settle-" + s.type, group: "Settlement", title: `Settlement Confirmation · ${s.type} · ${s.carrier}`, html: () => docSettlement(c, s) });
     out.push({ id: "release-" + s.type, group: "Settlement", title: `Settlement Release Form · ${s.type}`, release: s.type, html: () => docRelease(c, s, false) });
@@ -451,6 +469,7 @@ function attachables(c, w){
   if(w.drafts.cs && w.drafts.cs.file) out.push({ kind: "cs", ref: "cs", name: w.drafts.cs.file });
   if(w.got.signed) out.push({ kind: "cs", ref: "cs", name: `${c.client.first} ${c.client.last} – Closing Statement (signed)`, signed: true });
   if(hiOf(c)) [["los", "Letter of Subrogation"], ["hipaa", "HIPAA Authorization (signed)"], ["hicard", "Health Insurance Card"]].forEach(([ref, name]) => out.push({ kind: "doc", ref, name }));
+  if(gvOf(c)) out.push({ kind: "doc", ref: "por", name: `${gvOf(c).rep} (signed)` });
   out.push({ kind: "doc", ref: "costs", name: "Case Cost Ledger" });
   return out;
 }
@@ -577,8 +596,17 @@ function respond(c, w, out){
       att: [{ kind: "reply", ref: "approval-" + p.id, name: `${ask >= floor ? "Reduction Approval" : "Counter-Offer"} · ${p.name}`, html: letter }] }, from), 2600);
     return;
   }
+  const att = (out.att || []).map((a) => a.ref), hp = hiPlan(c), gv = gvOf(c);
+  // 🏛 Medicare / Medicaid: the signed Proof (Letter) of Representation lets the firm act for the client; the payer answers
+  // with what it claims so far (Medicare's Conditional Payment Letter: the Final Demand comes once the settlement is reported)
+  if(gv && p.id === gv.p.id && att.includes("por")){
+    w.got.porSent = w.got.porSent || {}; w.got.porSent[p.id] = true;
+    w.got.verified = w.got.verified || {}; w.got.verified[p.id] = true;
+    deliver(w, Object.assign({ subject: re, body: `Good day,\n\nWe received the signed ${gv.rep} for ${lf} (DOL ${c.dol}): ${F.name} is now authorized to act for the ${gv.medicare ? "beneficiary" : "recipient"} on this recovery claim. Our ${gv.claim} is attached: ${gv.payer}'s claim for related care so far is ${money(figures(p, false).balance)}. Review each claim against the date of injury and dispute anything unrelated.${gv.medicare ? " Report the settlement when the case resolves: the Final Demand is issued then, and that is the amount paid." : " Report the settlement when the case resolves so the state can work out its recovery."}` + sig("Recovery Department", p.name),
+      att: [{ kind: "doc", ref: "bill-" + p.id, name: `${gv.claim} · ${p.name}` }] }, from));
+    return;
+  }
   // 🏥 the plan's subrogation company: the Letter of Subrogation and the signed HIPAA open the subrogation file
-  const att = (out.att || []).map((a) => a.ref), hp = hiPlan(c);
   if(hp && p.id === hp.id && (att.includes("los") || att.includes("hipaa"))){
     if(!att.includes("los") || !att.includes("hipaa")){ deliver(w, Object.assign({ subject: re, body: `Good day,\n\nTo open a subrogation file we need both the Letter of Subrogation and the member's signed HIPAA authorization. Please send the ${att.includes("los") ? "HIPAA authorization" : "Letter of Subrogation"} as well.` + sig("Recovery Department", p.name) }, from)); return; }
     w.got.subroOpened = w.got.subroOpened || {}; w.got.subroOpened[p.id] = true;
@@ -811,7 +839,7 @@ window.LNDesk = {
   // 🧰 for the Practice Lab's hands-on jobs (js/cs-jobs.js): the trainee's own work on their case, read-only
   // (a reply that came in before its flags were kept, in an older record, still counts: arrived() is idempotent)
   job: () => { const c = CASE(), w = W(); arrived(w); return { c, w, docs: docs(c, w), outdated: outdated(c), reducible: c.payees.filter(reducible), rrIssues: (p) => rrValid(c, w, p), csIssues: () => csIssues(c, w), refusal: REFUSAL }; },
-  view, tasks, cases: CASES, caseOf: () => CASE(), expected: (stage) => expected(CASE(), W(), stage),
+  view, tasks, cases: CASES, caseOf: () => CASE(), gov: (c) => gvOf(c || CASE()), hiOf: (c) => hiOf(c || CASE()), expected: (stage) => expected(CASE(), W(), stage),
   // 📞 the Day 5 call (js/call-practice.js): a payee's true balance (the bill squared with the PIP log and the plan's payments)
   balanceOf: (p) => figures(p, true).balance,
   stageDone: (stage) => tasks(stage).every((t) => t.ok),

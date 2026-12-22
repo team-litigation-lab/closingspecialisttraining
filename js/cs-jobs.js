@@ -18,7 +18,9 @@
   const name = (c) => `${c.client.first} ${c.client.last}`;
   const lienP = (x) => x.c.payees.filter((p) => p.lien);
   const provP = (x) => x.c.payees.filter((p) => !p.lien);
-  const healthP = (x) => lienP(x).filter((p) => /health/i.test(p.type || ""));
+  // (a private health plan's subrogation lien: Medicare and Medicaid are government payers, worked their own way: GOV_PLANS)
+  const govP = (p) => !!(p.lien && /medicare|medicaid/i.test(p.type || ""));
+  const healthP = (x) => lienP(x).filter((p) => /health/i.test(p.type || "") && !govP(p));
   // the health plan's lien notice, and the bill of every provider it paid
   const healthDocs = (x) => (x.docs.some((d) => d.id === "hicard") ? ["hicard"] : []).concat(provP(x).filter((p) => p.health).map((p) => "bill-" + p.id));
 
@@ -116,15 +118,36 @@
       ] }
   };
 
+  /* 🏛 Day 2's health insurance lien on a case where the payer is Medicare or Medicaid (and no private plan): not played as
+     a private plan (Member Services, Letter of Subrogation, HIPAA) but as Day 3's MediTrak™ / StateClaim™ teach it: the
+     signed Proof (Letter) of Representation to the payer, and its Conditional Payment Letter (Notice of Lien) back. */
+  const gv = (c) => (window.LNDesk && window.LNDesk.gov ? window.LNDesk.gov(c) : null);
+  const GOV_PLANS = {
+    title: JOBS.plans.title, when: "Day 2", key: "plans-gov",
+    ask: (c) => { const g = gv(c); return `${name(c)}'s accident care was paid by ${g.payer}, a government payer, not a private health plan: there is no Member Services to call and no subrogation company to find. Get ${g.payer} what it needs to deal with us, and confirm in writing what it claims.`; },
+    todo: [(c) => `In the 📁 Case File, open ${gv(c).payer}'s lien letter, the bills it paid (the ones that show a health insurance payment) and the signed ${gv(c).rep}.`,
+      (c) => `${gv(c).payer} is not worked like a health plan: no Letter of Subrogation and no HIPAA. As on Day 3 (${gv(c).medicare ? "MediTrak™" : "StateClaim™"}), the firm first shows it represents the client.`,
+      (c) => `In ✉️ Email, write to ${gv(c).p.name}: the client's full name and the date of loss, with the signed ${gv(c).rep} attached.`,
+      (c) => `Read the reply: ${gv(c).medicare ? "the Conditional Payment Letter lists what Medicare has paid so far (the Final Demand comes only after the settlement is reported)" : "the Notice of Lien lists what Medicaid paid"}. Check each claim against the date of loss: only accident-related care belongs on it.`],
+    output: "The payer authorized to deal with the firm (the signed Proof or Letter of Representation) and its claim confirmed in writing.",
+    steps: [
+      { go: "file", w: 10, t: "Open the payer's lien letter, the bills it paid and the signed Proof (Letter) of Representation in the Case File", got: (x) => { const g = gv(x.c); return share(["bill-" + g.p.id, "por"].concat(provP(x).filter((p) => p.health).map((p) => "bill-" + p.id)), (id) => x.w.viewed[id]); } },
+      { go: "mail", w: 45, t: "Send the payer the signed Proof (Letter) of Representation, with the client's full name and DOL", got: (x) => (x.w.got.porSent || {})[gv(x.c).p.id] ? 1 : 0 },
+      { go: "mail", w: 45, t: "The payer confirms its claim in writing (Conditional Payment Letter / Notice of Lien: your request routed and answered)", got: (x) => verified(x, gv(x.c).p) ? 1 : 0 }
+    ] };
+  CMS["plans-gov"] = ["In 🗂 CaseWorX, open the government payer's lien on the Liens tab: enter the payer (Medicare or Medicaid), its case or claim number if it gave one, and the amount it claims, and set it to Confirmed (lien letter received).", "Add a Case Note with the date you sent the Proof (Letter) of Representation and the amount on the payer's letter."];
+  CW_TODAY["plans-gov"] = "Enter the government payer's lien";
+  const jobFor = (j, c) => (j === JOBS.plans && c && !(window.LNDesk.hiOf && window.LNDesk.hiOf(c)) && gv(c) ? GOV_PLANS : j);
   const jobOf = (m) => m && window.LNDesk && JOBS[m.sim] ? JOBS[m.sim] : null;
   const mods = () => (course().days || []).flatMap((d) => d.modules.filter((m) => m.kind === "practice" && JOBS[m.sim]));
   function result(m){
-    const j = jobOf(m); if(!j) return null;
+    let j = jobOf(m); if(!j) return null;
     let x; try{ x = window.LNDesk.job(); }catch(e){ return null; }
+    j = jobFor(j, x.c);
     const steps = j.steps.map((s) => { let v = 0; try{ v = s.got(x); }catch(e){} const na = v === null, g = na ? 1 : Math.max(0, Math.min(1, Number(v) || 0)); return Object.assign({}, s, { g, na, pts: na ? 0 : Math.round(s.w * g) }); });
     const live = steps.filter((s) => !s.na), tot = live.reduce((a, s) => a + s.w, 0);
     const score = tot ? Math.round(live.reduce((a, s) => a + s.w * s.g, 0) * 100 / tot) : 0;
-    return { j, x, steps, score, key: m.sim };
+    return { j, x, steps, score, key: j.key || m.sim };
   }
   const stepsRec = (r) => r.steps.filter((s) => !s.na).map((s) => ({ t: s.t, w: s.w, got: Math.round(s.w * s.g * 10) / 10 }));
   // ⚙️ the autograder: each job's score, kept as the trainee's practice record (best and latest) whenever the work changes
