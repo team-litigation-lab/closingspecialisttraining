@@ -31,6 +31,7 @@ async function trainee(last, review) {
   if (review) await p.route('**/api/ai-review', review);
   await p.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Sim', last: last + RUN + (n++), b: 'B100926', exp: Date.now() + 600000 })));
   await p.waitForSelector('.day-card');
+  await p.evaluate(() => { COURSE.days.forEach((d) => { state.trainee.dayProgress[d.day] = Object.assign({}, state.trainee.dayProgress[d.day], { opened: true }); }); saveTrainee(); render(); });   // (every day open: these jobs run on Days 2–5; the day locks have their own check, locks.cjs)
   return { ctx, p, errors };
 }
 async function section(name, fn) {
