@@ -973,7 +973,7 @@ function navMark(push){
     else if(!cur || JSON.stringify(cur) !== JSON.stringify(s)) history.replaceState(e, "");
   }catch(err){}
   // ⟳ a reload (or the next visit) opens the same page and tab: resumeWhereLeftOff()
-  if(state.traineeId && !state.isAdmin) store(TOKEN_KEYS.last, JSON.stringify(s));
+  store(TOKEN_KEYS.last, JSON.stringify(s));   // a trainee's, or the trainer's (who says which)
 }
 const navWho = () => state.isAdmin ? "trainer" : state.traineeId;
 // a tab picked on a page: its module's own switch, then the page's history entry (installed once the modules are loaded)
@@ -2119,7 +2119,7 @@ function render(){
     if(POP.view === "desk" && POP.tab && window.LNDesk){ render(); LNDesk.tab(POP.tab); }
   }
   if(state.view === "boot"){
-    if(state.isAdmin) state.view = "dashboard";
+    if(state.isAdmin){ state.view = "dashboard"; if(state.resumePending && typeof window.resumeWhereLeftOff === "function") window.resumeWhereLeftOff(); }   // the trainer too (👁 Switch View included)
     else if(state.traineeId){ state.view = "dashboard"; if(state.resumePending && typeof window.resumeWhereLeftOff === "function"){ window.resumeWhereLeftOff(); } }
     else state.view = "login";
   }

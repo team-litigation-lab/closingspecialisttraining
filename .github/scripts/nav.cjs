@@ -2,7 +2,8 @@
 //   · Back walks back through the pages opened (Dashboard → 📁 Case Profile on a tab → 🧪 Practice → 🗂 Lien Desk on a tab),
 //     each with the tab it had, and Forward walks forward again: never out of the course, never a reload of the Dashboard.
 //   · ⟳ a reload opens the same page and tab: the Lien Desk (and its tab), the Case Profile (and its tab), Practice (and its
-//     day tab), a Practice Lab activity, the Scorecard, a day's Objectives and a lesson step.
+//     day tab), a Practice Lab activity, the Scorecard, a day's Objectives and a lesson step; for the trainer too (and its
+//     🛡 Admin sections and 🏅 Scorecards), and for the trainer in 👁 Switch View.
 // Signed in as a trainee (a Portal ticket) and as the trainer (the admin password), at 1366×768. Pages are opened with the
 // top bar's own buttons and the pages' own tabs.
 // Usage: node .github/scripts/nav.cjs http://localhost:8787/   (server.mjs with MASTER_ADMIN_PASSWORD=ci-admin PORTAL_SSO_SECRET=ci-portal)
@@ -43,8 +44,18 @@ async function signIn(browser, role) {
 const settle = (p) => p.waitForFunction(() => window.state && state.view !== 'boot', null, { timeout: 10000 }).then(() => p.waitForTimeout(400));
 const where = (p) => p.evaluate(WHERE).catch(() => 'out of the course');
 
-// each action opens a page (or a tab), then the page is reloaded: it opens on the same page and tab
-async function reloads(p, role, list) {
+const PAGES = (p) => [
+  ['the Lien Desk on Email', async () => { await p.click('.nav .nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Email Simulator")'); }],
+  ['the Lien Desk on the Case File', async () => { await p.click('.nav .nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Lien Desk")'); await p.click('.ld-tabs button:has-text("Case File")'); }],
+  ['the Case Profile on a tab', async () => { await p.click('.nav button:has-text("Case Profile")'); await p.click('.cp-tabs button:has-text("Insurance")'); }],
+  ['Practice on Day 3', async () => { await p.click('.nav button:has-text("Practice")'); await p.click('.pxd-tab:has-text("Day 3")'); }],
+  ['a Practice Lab activity', async () => { await p.click('.nav button:has-text("Practice")'); await p.click('.pxd-tab:has-text("Day 2")'); await p.click('.lab-open >> nth=0'); }],
+  ['the Scorecard', async () => { await p.click('.nav .nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Scorecard")'); }],
+  ['a day\'s Objectives', async () => { await p.click('.nav button:has-text("Dashboard")'); await p.click('#day-2 .module-start-btn'); }],
+  ['a lesson step', async () => { await p.click('.nav button:has-text("Dashboard")'); await p.click('#day-2 .module-start-btn'); await p.click('.stage-bar .btn-primary'); await p.click('.next-btn'); await p.click('.next-btn'); }]
+];
+// each action opens a page (or a tab), then the page is reloaded: it opens on the same page and tab (and keep() still holds)
+async function reloads(p, role, list, keep) {
   for (const [what, act] of list) {
     try { await act(); } catch (e) { fail.push(`${role}: couldn't open ${what}: ${e.message.split('\n')[0]}`); continue; }
     await p.waitForTimeout(400);
@@ -52,6 +63,7 @@ async function reloads(p, role, list) {
     await p.reload(); await settle(p).catch(() => {});
     const now = await where(p);
     if (now !== was) fail.push(`${role}: a reload on ${what} ("${was}") opens "${now}"`);
+    if (keep && !(await keep())) fail.push(`${role}: a reload on ${what} turns 👁 Switch View off`);
   }
 }
 (async () => {
@@ -71,17 +83,16 @@ async function reloads(p, role, list) {
       await p.goForward().catch(() => {}); await settle(p).catch(() => {});
       const w = await where(p); if (w !== seen[i]) { fail.push(`${role}: Forward from "${seen[i - 1]}" shows "${w}" (expected "${seen[i]}")`); break; }
     }
-    // ⟳ reload
-    if (role === 'trainee') await reloads(p, role, [
-      ['the Lien Desk on Email', async () => { await p.click('.nav .nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Email Simulator")'); }],
-      ['the Lien Desk on the Case File', async () => { await p.click('.nav .nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Lien Desk")'); await p.click('.ld-tabs button:has-text("Case File")'); }],
-      ['the Case Profile on a tab', async () => { await p.click('.nav button:has-text("Case Profile")'); await p.click('.cp-tabs button:has-text("Insurance")'); }],
-      ['Practice on Day 3', async () => { await p.click('.nav button:has-text("Practice")'); await p.click('.pxd-tab:has-text("Day 3")'); }],
-      ['a Practice Lab activity', async () => { await p.click('.nav button:has-text("Practice")'); await p.click('.pxd-tab:has-text("Day 2")'); await p.click('.lab-open >> nth=0'); }],
-      ['the Scorecard', async () => { await p.click('.nav .nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Scorecard")'); }],
-      ['a day\'s Objectives', async () => { await p.click('.nav button:has-text("Dashboard")'); await p.click('#day-2 .module-start-btn'); }],
-      ['a lesson step', async () => { await p.click('.nav button:has-text("Dashboard")'); await p.click('#day-2 .module-start-btn'); await p.click('.stage-bar .btn-primary'); await p.click('.next-btn'); await p.click('.next-btn'); }]
-    ]);
+    // ⟳ reload: the trainee, the trainer, and the trainer in 👁 Switch View (it stays on, on the same page)
+    await reloads(p, role, PAGES(p));
+    if (role === 'trainer') {
+      await reloads(p, role, [
+        ['Admin on a sub-tab', async () => { await p.click('.nav button:has-text("Admin")'); await p.click('.eash-sub-b >> nth=1'); }],
+        ['Admin Master Control on a tab', async () => { await p.click('.eash-pill:has-text("Master Control")'); await p.click('.eash-sub-b >> nth=2'); }]
+      ]);
+      await p.click('.nav-viewswitch');
+      await reloads(p, 'trainer in 👁 Switch View', PAGES(p).slice(0, 3).concat(PAGES(p).slice(6)), () => p.evaluate(() => !!state.traineeView));
+    }
     await p.context().close();
   }
   await browser.close();
