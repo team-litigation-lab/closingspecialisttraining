@@ -47,3 +47,4 @@ jobs:
           node .github/scripts/scorecard-new-trainees.cjs http://localhost:8787/
           node .github/scripts/contrast.cjs http://localhost:8787/
           node .github/scripts/ai-review.cjs
+          CLAUDE=1 node .github/scripts/ai-review.cjs

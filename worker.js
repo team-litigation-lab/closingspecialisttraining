@@ -14,6 +14,8 @@
  *   MASTER_ADMIN_PASSWORD — admin sign-in (the LSH Training Portal's master admin password: one password on
  *                        every platform). Setting it switches on SECURE MODE: every storage request must carry
  *                        a signed session token.
+ *   ANTHROPIC_API_KEY  — Claude reviews the writing of a submitted work order (/api/ai-review); the Portal's AI gateway
+ *                        (AI_GATEWAY_SECRET) is the backup, or the reviewer when this isn't set. ANTHROPIC_MODEL to change it.
  *   PORTAL_SSO_SECRET  — the Portal sign-in secret (the same value as the Portal's). Trainees are signed in
  *                        with the Portal's ticket; until it is set no trainee can be signed in.
  *   SESSION_SECRET     — optional; signs session tokens (defaults to MASTER_ADMIN_PASSWORD).
@@ -268,7 +270,7 @@ export default {
         const html = await page.text();
         const m = html.match(/APP_BUILD = "([^"]+)"/);
         const deployment = (env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id) || "unknown";
-        return new Response(`Build deployed: ${m ? m[1] : "unknown"}\nDeployment: ${deployment}\nWorker: secure-mode worker.js\nSecure mode: ${secure ? "ON" : "OFF"}\nAdmin password: ${adminPassStatus(env)}\nPortal sign-in secret: ${portalSecret(env) ? "set" : "not set"}\n`, { headers: { "Content-Type": "text/plain", "Cache-Control": "no-store" } });
+        return new Response(`Build deployed: ${m ? m[1] : "unknown"}\nDeployment: ${deployment}\nWorker: secure-mode worker.js\nSecure mode: ${secure ? "ON" : "OFF"}\nAdmin password: ${adminPassStatus(env)}\nPortal sign-in secret: ${portalSecret(env) ? "set" : "not set"}\nAI review: ${String(env.ANTHROPIC_API_KEY || "").trim() ? "ANTHROPIC_API_KEY · Claude (" + String(env.ANTHROPIC_MODEL || "claude-opus-5-6").trim() + ")" + (String(env.AI_GATEWAY_SECRET || "").trim() ? " · backup: the Portal AI gateway" : "") : String(env.AI_GATEWAY_SECRET || "").trim() ? "the Portal AI gateway" : "off"}\n`, { headers: { "Content-Type": "text/plain", "Cache-Control": "no-store" } });
       }
       if (!path.startsWith("/api/")) {
         const res = await env.ASSETS.fetch(request);
@@ -405,7 +407,8 @@ export default {
          and budget as the CMS and the other programs). Needs AI_GATEWAY_SECRET on this Worker, the same value as the Portal's;
          without it the answer is 501 and the work order keeps its rule-based grade alone. */
       if (path === "/api/ai-review") {
-        if (!String(env.AI_GATEWAY_SECRET || "").trim()) return json({ error: "AI review is not switched on for this program yet.", code: "ai-off" }, 501);
+        const claudeKey = String(env.ANTHROPIC_API_KEY || "").trim();
+        if (!claudeKey && !String(env.AI_GATEWAY_SECRET || "").trim()) return json({ error: "AI review is not switched on for this program yet.", code: "ai-off" }, 501);
         const b = await request.json().catch(() => ({}));
         const cut = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, "").slice(0, n);
         const pieces = (Array.isArray(b.pieces) ? b.pieces : []).slice(0, 8).map((x, i) => ({ label: cut(x && x.label, 120) || "E-mail " + (i + 1), text: cut(x && x.text, 2500) })).filter((x) => x.text.trim());
@@ -421,7 +424,23 @@ export default {
         const user = `Task: ${cut(b.title, 200)}\nWhat the attorney asked: ${cut(b.ask, 600)}\nCase facts: ${cut(b.facts, 800)}\n\n` +
           pieces.map((x) => `### ${x.label}\n${x.text}`).join("\n\n");
         let r, data = null;
-        try {
+        // Claude (ANTHROPIC_API_KEY on this Worker) reviews the writing; without it, or if Claude is unavailable, the
+        // Portal's shared AI gateway does (AI_GATEWAY_SECRET), as before. ANTHROPIC_MODEL picks another model.
+        if (claudeKey) {
+          try {
+            const cr = await fetch(String(env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/+$/, "") + "/v1/messages", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "x-api-key": claudeKey, "anthropic-version": "2026-10-21", "anthropic-beta": "server-side-fallback-2026-07-01" },
+              body: JSON.stringify({ model: String(env.ANTHROPIC_MODEL || "claude-opus-5-6").trim(), max_tokens: 4000, output_config: { effort: String(env.ANTHROPIC_EFFORT || "low") },
+                fallbacks: "default", system, messages: [{ role: "user", content: user }] })
+            });
+            const cd = await cr.json().catch(() => null);
+            const text = cd && cd.stop_reason !== "refusal" ? (cd.content || []).filter((b) => b && b.type === "text").map((b) => b.text || "").join("") : "";
+            if (cr.ok && text) { r = cr; data = { success: true, text, model: cd.model }; }
+            else if (!String(env.AI_GATEWAY_SECRET || "").trim()) return json({ error: (cd && cd.error && cd.error.message) || "AI review failed (" + cr.status + ")" }, cr.status === 429 ? 429 : 502);
+          } catch (e) { if (!String(env.AI_GATEWAY_SECRET || "").trim()) return json({ error: "Claude is unreachable." }, 502); }
+        }
+        if (!data) try {
           r = await fetch(String(env.PORTAL_URL || "https://cm-training-activity.pages.dev").replace(/\/+$/, "") + "/api/ai-gateway", {
             method: "POST", headers: { "Content-Type": "application/json", "X-Gateway-Key": String(env.AI_GATEWAY_SECRET).trim() },
             body: JSON.stringify({ module: "cs", user: String(tok.id || "cs").slice(0, 80), system, messages: [{ role: "user", text: user }], json: true, maxTokens: 1500 })
