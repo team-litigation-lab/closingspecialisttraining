@@ -39,6 +39,21 @@ function jobScore(m, x){
 const startedDay = (dp) => !!(dp.done || dp.step || Object.keys(dp.modules || {}).length);
 const deskOf = (dp) => startedDay(dp) && isNum(dp.deskScore) ? dp.deskScore : null;
 
+/* ✅ When a day is complete (the dashboard's ✓ Completed, the Scorecard's days done, the next day's lock): its lessons
+   done (dayProgress[day].done, recorded at END of Module), every Knowledge Check PASSED (its best at the pass mark or
+   above) and every Practice Lab activity handed in (a hands-on job submitted, a simulation played through). A record marked
+   done before this rule, over a failed check or a job never submitted, isn't complete either. */
+const IS_KC = (m) => m.kind === "practice" && /knowledge check/i.test(m.title || "");
+const IS_LAB = (m) => m.kind === "practice" && !IS_KC(m);
+const dpOf = (d, rec) => ((rec || {}).dayProgress || {})[d.day] || ((rec || {}).dayProgress || {})[String(d.day)] || {};
+function kcPassed(m, prog){ const x = ((prog || {}).practice || {})[m.id]; return !!x && isNum(x.best) && x.best >= PASS; }
+function labIn(m, prog){ const x = ((prog || {}).practice || {})[m.id]; if(!x) return false; return jobOf(m) || x.job ? !!x.submitted : (x.runs || 0) >= 1 || isNum(x.best); }
+// what is still to do before the day is complete: the Knowledge Checks not passed and the Practice Lab activities not handed in
+function leftOf(d, rec, prog){
+  return { lessons: !dpOf(d, rec).done, kcs: d.modules.filter((m) => IS_KC(m) && !kcPassed(m, prog)), labs: d.modules.filter((m) => IS_LAB(m) && !labIn(m, prog)) };
+}
+function dayDone(d, rec, prog){ const l = leftOf(d, rec, prog); return !l.lessons && !l.kcs.length && !l.labs.length; }
+
 // The graded pieces of a day, in the order the trainee meets them.
 function piecesOf(d, rec, prog){
   const dp = ((rec || {}).dayProgress || {})[d.day] || ((rec || {}).dayProgress || {})[String(d.day)] || {};
@@ -51,7 +66,7 @@ function piecesOf(d, rec, prog){
     if(m.kind === "lab") out.push({ kind: "case", label: "Case work", title: m.title, score: deskOf(dp), extra: "Lien Desk, automated grader" });
     if(m.kind === "questions") out.push({ kind: "questions", label: "Process questions", title: m.title, score: ag[m.id] ? ag[m.id].score : null, extra: ag[m.id] ? `${ag[m.id].covered} of ${ag[m.id].total} key concepts` : "" });
   });
-  return { pieces: out, done: !!dp.done, started: startedDay(dp) };
+  return { pieces: out, done: dayDone(d, rec, prog), started: startedDay(dp) };
 }
 
 function dayCard(d, rec, prog){
@@ -192,19 +207,27 @@ function cardHtml(rec, prog){
   return LSHScorecard.cardHtml({ id, name: (rec || {}).name || id, batch: LSHScorecard.batchShow((rec || {}).batch), rec, extra, c });
 }
 
+// 📐 The standard page's key (js/lsh-scorecard.js, the same file in every course, says "every activity of the day, one
+// not done counts as 0" and "Overall = the average of the days"), said as this course works them out (dayCard, compute):
+// a day's score is the average of its graded pieces, a piece not graded yet left out, and Overall the average of the days
+// that have a score.
+const KEY = [["the day's score, every activity of the day (one not done counts as 0)", "the day's score, the average of its graded pieces (a piece not graded yet is left out, not counted as 0)"],
+  ["Overall = the average of the days;", "Overall = the average of the days that have a score;"]];
+const keyed = (html) => KEY.reduce((h, [a, b]) => h.split(a).join(b), String(html || ""));
+
 // 🏅 Scorecard, the trainee's own page. It is read again whenever their scores have changed since it was last drawn.
 let mineSig = "";
 function view(){
   const S = window.state, sig = JSON.stringify(compute(S.trainee, S.progress));
   if(sig !== mineSig){ mineSig = sig; setTimeout(() => LSHScorecard.reloadMine(), 0); }
-  return LSHScorecard.mineHtml();
+  return keyed(LSHScorecard.mineHtml());
 }
 
 // 🏅 Scorecards, the trainers' page: every approved trainee, by batch, kept up to date by itself.
-function adminSection(){ return LSHScorecard.adminHtml(); }
+function adminSection(){ return keyed(LSHScorecard.adminHtml()); }
 function adminView(){ return adminSection(); }
 function show(id){ openAdmin(); setTimeout(() => LSHScorecard.pick(id), 50); }
 function openAdmin(){ window.goto("scorecards"); }
 
-window.CSScore = { PASS, compute, rowsOf, view, cardHtml, adminSection, adminView, show, openAdmin };
+window.CSScore = { PASS, compute, rowsOf, view, cardHtml, adminSection, adminView, show, openAdmin, kcPassed, labIn, leftOf, dayDone, jobScore };
 })();

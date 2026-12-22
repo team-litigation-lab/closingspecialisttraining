@@ -61,7 +61,7 @@ function statsOf(r){
     const ms = d.modules.filter((m) => m.kind !== "video" && m.kind !== "videos");
     steps += ms.length; stepsDone += dp.done ? ms.length : ms.filter((m) => dp.modules && dp.modules[m.id]).length;
   });
-  const open = days.find((d) => { const dp = (r.dayProgress || {})[d.day] || (r.dayProgress || {})[String(d.day)] || {}; return !dp.done; });
+  const open = days.find((d) => !window.CSScore.dayDone(d, r, P));   // (complete: the lessons, the Knowledge Check passed, the Practice Lab handed in)
   if(!open) now = "✓ All days done";
   else { const dp = (r.dayProgress || {})[open.day] || (r.dayProgress || {})[String(open.day)] || {}; if(stepsDone || dp.step) now = `Day ${open.day}${dp.step ? ` · step ${dp.step + 1}` : ""}`; }
   return { c, checks, labs, work, kc: avg(checks.map((p) => p.score)), pr: avg(labs.map((p) => p.score)), cw: avg(work.map((p) => p.score)),

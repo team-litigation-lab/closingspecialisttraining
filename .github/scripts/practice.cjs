@@ -15,6 +15,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   const errors = []; p.on('pageerror', (e) => errors.push(e.message));
   await p.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Pat', last: 'Practice', b: 'B100926', exp: Date.now() + 300000 })));
   await p.waitForSelector('.day-card');
+  await p.evaluate(() => { COURSE.days.forEach((d) => { state.trainee.dayProgress[d.day] = Object.assign({}, state.trainee.dayProgress[d.day], { opened: true }); }); saveTrainee(); render(); });   // (every day open: this walks each day as a trainee who has reached it; the day locks have their own check, locks.cjs)
   // 🧪 the Practice page, as CM's: Day tabs, and for the picked day ONE 🛠 Tools row (each tool once, each opening on the
   // day's first activity worked in it) above the day's activity cards, every card's Open button on screen
   await p.click('.nav button:has-text("Practice")'); await p.waitForSelector('.pxd-tabs');

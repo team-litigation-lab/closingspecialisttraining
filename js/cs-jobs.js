@@ -14,11 +14,23 @@
   const verified = (x, p) => !!((x.w.got.verified || {})[p.id] || x.w.got.corrected[p.id]);
   const fileDocs = (x) => x.docs.filter((d) => d.group !== "Received by email");
   const out = (x) => (x.w.mail || []).filter((m) => m.dir === "out");
+  /* 📨 Day 1's e-mails (the lien-verification jobs): the requests to a provider or lien holder (or to an address that isn't
+     in the case's contacts), never a later day's: a Reduction Request (Day 4), the release to the trainer, the Closing
+     Statement to the client or the disbursement request to Accounting (Day 5). Only a refusal answering one of these costs
+     Day 1's routing step, so a later day's work never changes an earlier day's job. */
+  const low = (v) => String(v || "").trim().toLowerCase();
+  const firm = (x) => { const F = window.LN_FIRM || {}; return [F.trainer && F.trainer.email, F.accounting && F.accounting.email, "accounting@lshlawfirm.example", x.c.client && x.c.client.email].filter(Boolean).map(low); };
+  const lvOut = (x) => { const f = firm(x); return out(x).filter((m) => !f.includes(low(m.to)) && !(m.att || []).some((a) => a.kind === "rr" || a.kind === "cs")); };
+  const lvRefused = (x) => { const sent = lvOut(x);
+    return (x.w.mail || []).filter((m) => m.dir === "in" && x.refusal.test(m.body || "") && sent.some((o) => low(m.subject) === low("RE: " + (o.subject || "")) && low(m.fromEmail) === low(o.to) || low(m.subject) === low("Undeliverable: " + (o.subject || "")) && /mailer-daemon/i.test(m.fromEmail || ""))); };
+  const lvRouting = (x) => { const n = lvOut(x).length, r = lvRefused(x).length; return n ? Math.max(0, 1 - r / 5) : 0; };
   const ck = (x, s) => { const k = x.w.checks[s]; return k && k.total ? k.passed / k.total : 0; };
   const name = (c) => `${c.client.first} ${c.client.last}`;
   const lienP = (x) => x.c.payees.filter((p) => p.lien);
   const provP = (x) => x.c.payees.filter((p) => !p.lien);
-  const healthP = (x) => lienP(x).filter((p) => /health/i.test(p.type || ""));
+  // (a private health plan's subrogation lien: Medicare and Medicaid are government payers, worked their own way: GOV_PLANS)
+  const govP = (p) => !!(p.lien && /medicare|medicaid/i.test(p.type || ""));
+  const healthP = (x) => lienP(x).filter((p) => /health/i.test(p.type || "") && !govP(p));
   // the health plan's lien notice, and the bill of every provider it paid
   const healthDocs = (x) => (x.docs.some((d) => d.id === "hicard") ? ["hicard"] : []).concat(provP(x).filter((p) => p.health).map((p) => "bill-" + p.id));
 
@@ -56,8 +68,8 @@
       todo: [(c) => `In 🗂 CaseWorX, search for your assigned file: ${name(c)}${c.caseworx ? ` (case ${c.caseNo})` : ""}, and open it. It is already set up: there is nothing to upload. The case has not settled yet.`, "Get to know the case: the client, the date of loss, the injuries and the treatment.", "In the Doc Hub, read every document on file: the retainer, the itemized bills and each lien letter. Check the Liens tab.", "From those documents, list every provider and every lien holder on the file: who billed, who sent a lien letter, who paid (PIP, the health plan, Medicare or Medicaid).", "Verify each one. In ✉️ Email, press ✉️ New email and write to each one (or call them). Subject: Client's name - Lien holder - Request for Lien Verification. Put the client's full name and date of loss in every e-mail.", "Read each reply. If one comes back unable to locate the account, add what was missing and send it again."],
       output: "Every provider and lien holder on the file found in CaseWorX and contacted to verify what is owed.",
       steps: [
-        { go: "mail", w: 70, t: "Identify every lien holder and provider, and e-mail each one (the client's full name and DOL in every e-mail)", got: (x) => share(x.c.payees, (p) => verified(x, p) || (out(x).some((m) => m.to === p.email) && !(x.w.mail || []).some((m) => m.dir === "in" && m.fromEmail === p.email && x.refusal.test(m.body || "")))) },
-        { go: "mail", w: 30, t: "Every e-mail routes the first time (subject line, client's full name and DOL)", got: (x) => { const n = out(x).length, r = (x.w.mail || []).filter((m) => m.dir === "in" && x.refusal.test(m.body || "")).length; return n ? Math.max(0, 1 - r / 5) : 0; } }
+        { go: "mail", w: 70, t: "Identify every lien holder and provider, and e-mail each one (the client's full name and DOL in every e-mail)", got: (x) => share(x.c.payees, (p) => verified(x, p) || (lvOut(x).some((m) => low(m.to) === low(p.email)) && !lvRefused(x).some((m) => low(m.fromEmail) === low(p.email)))) },
+        { go: "mail", w: 30, t: "Every e-mail routes the first time (subject line, client's full name and DOL)", got: lvRouting }
       ] },
     "lv": { title: "Balance Verification (LV) Requests", when: "Day 1",
       ask: (c) => `Before we can close ${name(c)}'s file I need to know exactly what is owed. Verify every balance on the file.`,
@@ -66,7 +78,7 @@
       steps: [
         { go: "mail", w: 40, t: "Every provider and lienholder confirms a current balance or payoff (your request routed and answered)", got: (x) => share(x.c.payees, (p) => verified(x, p)) },
         { go: "mail", w: 40, t: "Get the updated bill or payoff wherever the file is out of date", got: (x) => share(x.outdated, (p) => x.w.got.corrected[p.id]) },
-        { go: "mail", w: 20, t: "Every email routes the first time (subject line, client's full name and DOL, attachments)", got: (x) => { const n = out(x).length, r = (x.w.mail || []).filter((m) => m.dir === "in" && x.refusal.test(m.body || "")).length; return n ? Math.max(0, 1 - r / 5) : 0; } }
+        { go: "mail", w: 20, t: "Every email routes the first time (subject line, client's full name and DOL, attachments)", got: lvRouting }
       ] },
     "plans": { title: "Work the Health Insurance Lien", when: "Day 2",
       ask: (c) => `${name(c)}'s health insurance paid for some of the care. Find out who handles its subrogation, open the subrogation file, and confirm what the plan claims.`,
@@ -116,15 +128,36 @@
       ] }
   };
 
+  /* 🏛 Day 2's health insurance lien on a case where the payer is Medicare or Medicaid (and no private plan): not played as
+     a private plan (Member Services, Letter of Subrogation, HIPAA) but as Day 3's MediTrak™ / StateClaim™ teach it: the
+     signed Proof (Letter) of Representation to the payer, and its Conditional Payment Letter (Notice of Lien) back. */
+  const gv = (c) => (window.LNDesk && window.LNDesk.gov ? window.LNDesk.gov(c) : null);
+  const GOV_PLANS = {
+    title: JOBS.plans.title, when: "Day 2", key: "plans-gov",
+    ask: (c) => { const g = gv(c); return `${name(c)}'s accident care was paid by ${g.payer}, a government payer, not a private health plan: there is no Member Services to call and no subrogation company to find. Get ${g.payer} what it needs to deal with us, and confirm in writing what it claims.`; },
+    todo: [(c) => `In the 📁 Case File, open ${gv(c).payer}'s lien letter, the bills it paid (the ones that show a health insurance payment) and the signed ${gv(c).rep}.`,
+      (c) => `${gv(c).payer} is not worked like a health plan: no Letter of Subrogation and no HIPAA. As on Day 3 (${gv(c).medicare ? "MediTrak™" : "StateClaim™"}), the firm first shows it represents the client.`,
+      (c) => `In ✉️ Email, write to ${gv(c).p.name}: the client's full name and the date of loss, with the signed ${gv(c).rep} attached.`,
+      (c) => `Read the reply: ${gv(c).medicare ? "the Conditional Payment Letter lists what Medicare has paid so far (the Final Demand comes only after the settlement is reported)" : "the Notice of Lien lists what Medicaid paid"}. Check each claim against the date of loss: only accident-related care belongs on it.`],
+    output: "The payer authorized to deal with the firm (the signed Proof or Letter of Representation) and its claim confirmed in writing.",
+    steps: [
+      { go: "file", w: 10, t: "Open the payer's lien letter, the bills it paid and the signed Proof (Letter) of Representation in the Case File", got: (x) => { const g = gv(x.c); return share(["bill-" + g.p.id, "por"].concat(provP(x).filter((p) => p.health).map((p) => "bill-" + p.id)), (id) => x.w.viewed[id]); } },
+      { go: "mail", w: 45, t: "Send the payer the signed Proof (Letter) of Representation, with the client's full name and DOL", got: (x) => (x.w.got.porSent || {})[gv(x.c).p.id] ? 1 : 0 },
+      { go: "mail", w: 45, t: "The payer confirms its claim in writing (Conditional Payment Letter / Notice of Lien: your request routed and answered)", got: (x) => verified(x, gv(x.c).p) ? 1 : 0 }
+    ] };
+  CMS["plans-gov"] = ["In 🗂 CaseWorX, open the government payer's lien on the Liens tab: enter the payer (Medicare or Medicaid), its case or claim number if it gave one, and the amount it claims, and set it to Confirmed (lien letter received).", "Add a Case Note with the date you sent the Proof (Letter) of Representation and the amount on the payer's letter."];
+  CW_TODAY["plans-gov"] = "Enter the government payer's lien";
+  const jobFor = (j, c) => (j === JOBS.plans && c && !(window.LNDesk.hiOf && window.LNDesk.hiOf(c)) && gv(c) ? GOV_PLANS : j);
   const jobOf = (m) => m && window.LNDesk && JOBS[m.sim] ? JOBS[m.sim] : null;
   const mods = () => (course().days || []).flatMap((d) => d.modules.filter((m) => m.kind === "practice" && JOBS[m.sim]));
   function result(m){
-    const j = jobOf(m); if(!j) return null;
+    let j = jobOf(m); if(!j) return null;
     let x; try{ x = window.LNDesk.job(); }catch(e){ return null; }
+    j = jobFor(j, x.c);
     const steps = j.steps.map((s) => { let v = 0; try{ v = s.got(x); }catch(e){} const na = v === null, g = na ? 1 : Math.max(0, Math.min(1, Number(v) || 0)); return Object.assign({}, s, { g, na, pts: na ? 0 : Math.round(s.w * g) }); });
     const live = steps.filter((s) => !s.na), tot = live.reduce((a, s) => a + s.w, 0);
     const score = tot ? Math.round(live.reduce((a, s) => a + s.w * s.g, 0) * 100 / tot) : 0;
-    return { j, x, steps, score, key: m.sim };
+    return { j, x, steps, score, key: j.key || m.sim };
   }
   const stepsRec = (r) => r.steps.filter((s) => !s.na).map((s) => ({ t: s.t, w: s.w, got: Math.round(s.w * s.g * 10) / 10 }));
   // ⚙️ the autograder: each job's score, kept as the trainee's practice record (best and latest) whenever the work changes
@@ -132,13 +165,13 @@
     const S = st(); if(!S.progress || S.isAdmin || !window.LNDesk) return;
     S.progress.practice = S.progress.practice || {};
     let changed = false;
-    mods().forEach((m) => { const r0 = result(m); if(!r0) return; const p = S.progress.practice[m.id];
-      // once the AI has reviewed the writing, the grade is 80% the work (live) and 20% that writing score
-      const ai = p && p.review && p.review.ai && Number.isFinite(p.review.ai.score) ? p.review.ai.score : null;
-      const r = ai == null ? r0 : Object.assign({}, r0, { score: Math.round(r0.score * (1 - AI_W) + ai * AI_W) });
+    mods().forEach((m) => { const r = result(m); if(!r) return; const p = S.progress.practice[m.id];
+      // once submitted, best and last are the grades of the submissions (the work, blended with the writing review when
+      // there is one): work done since then counts at the next 📤 Submit, never on its own
+      if(p && p.submitted) return;
       if(!p && r.score === 0) return;
       // (runs counts the submissions: none until the first 📤 Submit)
-      if(!p || p.last !== r.score || (p.best || 0) < r.score){ S.progress.practice[m.id] = Object.assign({}, p || {}, { best: Math.max((p && p.best) || 0, r.score), last: r.score, runs: p && p.submitted ? p.runs || 1 : 0, at: new Date().toISOString(), sim: m.sim, job: true, title: r.j.title, steps: stepsRec(r) }); changed = true; }
+      if(!p || p.last !== r.score || (p.best || 0) < r.score){ S.progress.practice[m.id] = Object.assign({}, p || {}, { best: Math.max((p && p.best) || 0, r.score), last: r.score, runs: 0, at: new Date().toISOString(), sim: m.sim, job: true, title: r.j.title, steps: stepsRec(r) }); changed = true; }
       else if(!p.steps || JSON.stringify(p.steps) !== JSON.stringify(stepsRec(r))){ p.steps = stepsRec(r); p.title = r.j.title; changed = true; } });
     if(changed && typeof window.saveProgress === "function") window.saveProgress();
   }
@@ -167,10 +200,15 @@
     if(sending[id]) return;
     S.progress.practice = S.progress.practice || {};
     const p = S.progress.practice[id] || {};
-    S.progress.practice[id] = { best: Math.max(p.best || 0, r.score), last: r.score, runs: (p.submitted ? p.runs || 0 : 0) + 1, at: new Date().toISOString(), sim: m.sim, job: true, submitted: true, title: r.j.title, steps: stepsRec(r), review: { score: r.score, steps: stepsRec(r), at: new Date().toISOString() } };
+    // the best of the earlier submissions (an unsubmitted record's best is only the live work, never a grade)
+    const prevBest = p.submitted ? p.best || 0 : 0;
+    // 🏷 each submission is tagged, so a review that comes back late, for an older one, is ignored
+    const sub = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    // until the writing review is back the grade is the work alone (as it stays if the AI is off or fails)
+    S.progress.practice[id] = { best: Math.max(prevBest, r.score), last: r.score, runs: (p.submitted ? p.runs || 0 : 0) + 1, at: new Date().toISOString(), sim: m.sim, job: true, submitted: true, title: r.j.title, steps: stepsRec(r), review: { score: r.score, steps: stepsRec(r), at: new Date().toISOString(), sub } };
     if(typeof window.saveProgress === "function") window.saveProgress();
     const t0 = sending[id] = Date.now();
-    aiReview(m, r, p.best || 0).catch(() => {}).then(() => setTimeout(() => { delete sending[id]; if(window.render) window.render(); }, Math.max(0, 1000 - (Date.now() - t0))));
+    aiReview(m, r, prevBest, sub).catch(() => {}).then(() => setTimeout(() => { delete sending[id]; if(window.render) window.render(); }, Math.max(0, 1000 - (Date.now() - t0))));
     window.toast(r.score >= 80 ? `✅ Submitted to ${(window.LN_FIRM || {}).attorney || "your attorney"}: ${r.score}/100.` : `Submitted: ${r.score}/100. Passing is 80: read the review, finish the job and submit again.`);
     if(window.render) window.render();
   }
@@ -183,34 +221,51 @@
     return out.map((x, i) => ({ label: `E-mail ${i + 1} · to ${x.to || "?"} · ${x.subject || "(no subject)"}`,
       text: `To: ${x.to || ""}\nSubject: ${x.subject || ""}\n${(x.att || []).length ? "Attached: " + x.att.map((a) => a.name).join(", ") + "\n" : ""}\n${x.body || ""}` }));
   }
-  async function aiReview(m, r, prevBest){
+  // the reply as the page keeps it: scores 0–100, items a list of {label, score, good, fix}; anything else is no review
+  const clamp = (v) => { const n = typeof v === "string" && v.trim() !== "" ? Number(v) : v; return typeof n === "number" && Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : null; };
+  const txt = (v) => (v == null || typeof v === "object" ? "" : String(v));
+  function cleanAi(ai){
+    if(!ai || typeof ai !== "object") return null;
+    const score = clamp(ai.score); if(score == null) return null;
+    const items = (Array.isArray(ai.items) ? ai.items : []).filter((x) => x && typeof x === "object")
+      .map((x) => ({ label: txt(x.label), score: clamp(x.score), good: txt(x.good), fix: txt(x.fix) }));
+    return { score, summary: txt(ai.summary), items };
+  }
+  async function aiReview(m, r, prevBest, sub){
     const S = st(), id = m.id, ps = pieces(r), rec = () => (S.progress.practice || {})[id];
+    // (the record now in the page may be a newer submission, from this window or another one: then this one is stale)
+    const mine = () => { const p = rec(); return p && p.review && p.review.sub === sub ? p : null; };
     if(!ps.length || typeof window.api !== "function") return;
     const c = r.x.c;
-    rec().review.ai = { pending: true, at: new Date().toISOString() }; if(window.render) window.render();
+    if(!mine()) return;
+    mine().review.ai = { pending: true, at: new Date().toISOString() }; if(window.render) window.render();
     let ai = null, err = "";
     try{ ai = await window.api("/api/ai-review", { sim: m.sim, title: r.j.title, ask: r.j.ask(c), pieces: ps,
       facts: `Client ${name(c)}, date of loss ${c.dol}, case ${c.caseNo}. Lien holders and providers: ${c.payees.map((p) => p.name).join("; ")}.` }); }
     catch(e){ err = /not switched on/i.test(e.message) ? "off" : (e.message || "unavailable"); }
-    const p = rec(); if(!p || !p.review) return;
-    if(ai && Number.isFinite(ai.score)){
-      const total = Math.round(r.score * (1 - AI_W) + ai.score * AI_W);
-      p.review.ai = { score: ai.score, summary: ai.summary || "", items: ai.items || [], at: new Date().toISOString() };
+    const p = mine(); if(!p) return;
+    const got = cleanAi(ai);
+    if(ai && !got && !err) err = "the review came back unreadable";
+    if(got){
+      const total = Math.round(r.score * (1 - AI_W) + got.score * AI_W);
+      p.review.ai = Object.assign(got, { at: new Date().toISOString() });
       p.review.work = r.score; p.review.score = total; p.last = total; p.best = Math.max(prevBest, total);
     } else p.review.ai = { error: err || "unavailable" };
     if(typeof window.saveProgress === "function") window.saveProgress();
     if(window.render) window.render();
   }
   function aiHtml(rv){
-    const a = rv && rv.ai; if(!a) return "";
+    const a = rv && rv.ai; if(!a || typeof a !== "object") return "";
     // A review still "pending" after 3 minutes never finished (the page was closed or reloaded meanwhile): say so.
     if(a.pending && Date.now() - Date.parse(a.at || 0) > 180000) return `<section class="jb-ai"><h3>✍️ Writing review <small>AI</small></h3><p class="jb-ai-n">The AI review didn't finish (the page was closed or reloaded while it read). Your grade is the work alone: submit again to have your writing reviewed.</p></section>`;
     if(a.pending) return `<section class="jb-ai"><h3>✍️ Writing review <small>AI</small></h3><p class="jb-ai-n">Reading your e-mails…</p></section>`;
     if(a.error) return a.error === "off" ? "" : `<section class="jb-ai"><h3>✍️ Writing review <small>AI</small></h3><p class="jb-ai-n">The AI review couldn't run this time (${E(a.error)}). Your grade is the work alone; submit again to retry.</p></section>`;
-    return `<section class="jb-ai"><h3>✍️ Writing review <small>AI · ${a.score}/100 · counts ${Math.round(AI_W * 100)}% of the grade</small></h3>
-      ${a.summary ? `<p class="jb-ai-s">${E(a.summary)}</p>` : ""}
-      <ol>${(a.items || []).map((x) => `<li><b>${E(x.label)}</b> <span class="mono">${x.score}/100</span>${x.good ? `<br>✓ ${E(x.good)}` : ""}${x.fix ? `<br>✎ ${E(x.fix)}` : ""}</li>`).join("")}</ol>
-      ${rv.work != null ? `<p class="jb-ai-n">Your grade: the work ${rv.work}/100 (80%) + the writing ${a.score}/100 (20%) = <b>${rv.score}/100</b>.</p>` : ""}</section>`;
+    // (a review saved before replies were checked can hold anything: shown as far as it reads, never an error)
+    const v = cleanAi(a); if(!v) return "";
+    return `<section class="jb-ai"><h3>✍️ Writing review <small>AI · ${v.score}/100 · counts ${Math.round(AI_W * 100)}% of the grade</small></h3>
+      ${v.summary ? `<p class="jb-ai-s">${E(v.summary)}</p>` : ""}
+      <ol>${v.items.map((x) => `<li><b>${E(x.label)}</b>${x.score != null ? ` <span class="mono">${x.score}/100</span>` : ""}${x.good ? `<br>✓ ${E(x.good)}` : ""}${x.fix ? `<br>✎ ${E(x.fix)}` : ""}</li>`).join("")}</ol>
+      ${rv.work != null ? `<p class="jb-ai-n">Your grade: the work ${E(rv.work)}/100 (80%) + the writing ${v.score}/100 (20%) = <b>${E(rv.score)}/100</b>.</p>` : ""}</section>`;
   }
   function html(m){
     const r = result(m); if(!r) return "";

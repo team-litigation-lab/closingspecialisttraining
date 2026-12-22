@@ -515,7 +515,24 @@ window.CS_PRACTICE = {
   function simOf(m){ return sims()[m.sim]; }
   function steps(sim){ return sim.scenarios.flatMap((s, si) => s.steps.map((st, k) => ({ si, k, st }))); }
   function worth(st){ return st.t === "fields" ? st.fields.length : st.t === "order" || st.t === "pick" ? st.items.length : 1; }
-  function run(id){ return runs[id] || (runs[id] = { at: 0, got: [], answered: false, input: null }); }
+  /* 💾 A run in progress (a Knowledge Check part-way through, a simulation's steps so far) is kept on the trainee's
+     account, progress:<id> inProgress[<module id>], each time an answer is given or the run moves on: a reload, another
+     window or another day comes back on the same question with the answers and the score so far. It goes once the run
+     is graded (practice[<module id>] then holds the result). */
+  const KEEP = ["at", "got", "answered", "input", "raw", "started", "pick", "perm", "mix"];
+  function keep(id){
+    const st = window.state, m = window.moduleById && window.moduleById(id); if(!st || st.isAdmin || !st.progress || !m) return;
+    const r = runs[id], o = { sim: m.sim, saved: new Date().toISOString() }; KEEP.forEach((k) => { if(r[k] != null) o[k] = r[k]; });
+    st.progress.inProgress = Object.assign({}, st.progress.inProgress || {}, { [id]: o });
+    if(typeof window.saveProgress === "function") window.saveProgress();
+  }
+  function kept(id){
+    const st = window.state, m = window.moduleById && window.moduleById(id), o = st && !st.isAdmin && st.progress && (st.progress.inProgress || {})[id];
+    if(!o || !m || o.sim !== m.sim || !simOf(m) || !(o.at >= 0 && o.at < steps(simOf(m)).length)) return null;
+    const r = { at: 0, got: [], answered: false, input: null }; KEEP.forEach((k) => { if(o[k] != null) r[k] = o[k]; });
+    r.got = Array.isArray(r.got) ? r.got : []; return r;
+  }
+  function run(id){ return runs[id] || (runs[id] = kept(id) || { at: 0, got: [], answered: false, input: null }); }
   function saved(id){ return (((window.state || {}).progress || {}).practice || {})[id] || null; }
   const money = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const fmt = (st, v) => st.unit === "$" ? money(v) : st.unit === "%" ? Number(v).toFixed(2) + "%" : String(v);
@@ -618,7 +635,7 @@ window.CS_PRACTICE = {
   function kcSheet(m, inner){
     const track = course().track || course().title || "Training";
     return `<div class="px-kcsheet"><header class="px-kc-hero"><span class="px-kc-eye">LSH NEXUS · ${E(String(track).toUpperCase())}</span>
-      <h2>✍️ ${E(kcName(m))}</h2><p>Answer every question; each one is graded as you go and your score saves to your account automatically. Finish it before you end the module.</p></header>
+      <h2>✍️ ${E(kcName(m))}</h2><p>Answer every question; each one is graded as you go and your score saves to your account automatically. Finish it with ${E(String((window.CSScore || {}).PASS || 80))} or more before you end the module.</p></header>
       <div class="px-kc-card">${inner}</div></div>`;
   }
   const sitesOf = (sim) => [sim.site, ...sim.scenarios.map((x) => x.site)].filter((x, i, a) => x && a.indexOf(x) === i);
@@ -776,7 +793,7 @@ window.CS_PRACTICE = {
     if(f) f.focus({ preventScroll: true });
     if(innerWidth < 1000 || innerHeight < 480){ const after = el.querySelector(".px-next, .px-done") || el.querySelector(".px-step"); if(after && after.scrollIntoView) after.scrollIntoView({ block: "nearest" }); }
   }
-  function record(id, st, earned){ const r = run(id); r.got[r.at] = [earned, worth(st)]; r.answered = true; if(st.issues){ r.newDoc = true; if(window.toast) window.toast("📄 New document in your case file: " + st.issues.title); } }
+  function record(id, st, earned){ const r = run(id); r.got[r.at] = [earned, worth(st)]; r.answered = true; if(st.issues){ r.newDoc = true; if(window.toast) window.toast("📄 New document in your case file: " + st.issues.title); } keep(id); }
   function current(id){ const m = window.moduleById(id), sim = simOf(m); return steps(sim)[run(id).at].st; }
   function finish(id){
     const m = window.moduleById(id), r = run(id), s = scoreOf(r), st = window.state;
@@ -784,7 +801,8 @@ window.CS_PRACTICE = {
     st.progress.practice = st.progress.practice || {};
     const p = st.progress.practice[id] || { best: 0, runs: 0 };
     st.progress.practice[id] = { best: Math.max(p.best || 0, s), last: s, runs: (p.runs || 0) + 1, at: new Date().toISOString(), sim: m.sim };
-    window.saveProgress();
+    if(st.progress.inProgress && st.progress.inProgress[id]){ st.progress.inProgress = Object.assign({}, st.progress.inProgress); delete st.progress.inProgress[id]; }   // (graded: no run in progress)
+    window.saveProgress(true);   // (a result is saved at once, not a moment later: a reload or Sign out right after keeps it)
   }
 
   // 🇺🇸 The module's background: light, over the American flag.
@@ -961,7 +979,7 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
     doc(id, i){ const r = run(id); r.doc = i; const el = document.getElementById("px-" + id); if(!el) return; el.querySelectorAll(".px-paper").forEach((x) => { x.hidden = i >= 0 && Number(x.dataset.i) !== i; }); const pp = el.querySelector(".px-papers"); if(pp) pp.classList.toggle("px-spread", i < 0); el.querySelectorAll(".px-tray button").forEach((b, j) => { b.classList.toggle("on", j === i + 1); b.setAttribute("aria-selected", String(j === i + 1)); }); fit(el); },
     sims: () => sims(), steps: (sim) => steps(sim), fieldOk, evalNum, fit,
     html: (m) => { setTimeout(() => fit(document.getElementById("px-" + m.id)), 0); return `<div class="px-box" id="px-${m.id}">${html(m)}</div>`; },
-    start(id){ const r = run(id); r.started = true; redraw(id); },
+    start(id){ const r = run(id); r.started = true; keep(id); redraw(id); },
     choose(id, i){ const st = current(id), r = run(id); if(r.answered) return; r.input = i; record(id, st, st.options[i].ok ? 1 : 0); redraw(id); },
     checkFields(id){ const st = current(id), r = run(id); const v = st.fields.map((f, i) => (document.getElementById(`px-${id}-f${i}`) || {}).value || "");
       if(v.some((x) => !x.trim())){ window.toast("Fill in every box first."); return; }
@@ -980,8 +998,8 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
     unpick(id){ const r = run(id); r.pick = (r.pick || []).slice(0, -1); redraw(id); },
     next(id){ const r = run(id), m = window.moduleById(id), n = steps(simOf(m)).length;
       r.at++; r.answered = false; r.input = null; r.raw = null; r.pick = null; r.perm = null; r.mix = null;
-      if(r.at >= n) finish(id); redraw(id); },
-    reset(id){ runs[id] = { at: 0, got: [], answered: false, input: null, started: true }; redraw(id); },
+      if(r.at >= n) finish(id); else keep(id); redraw(id); },
+    reset(id){ runs[id] = { at: 0, got: [], answered: false, input: null, started: true }; keep(id); redraw(id); },
     score: (id) => scoreOf(run(id)),
     // Where a run is: the step index, how many steps, and the step itself (the checks play every sim with it).
     where(id){ const m = window.moduleById(id), all = steps(simOf(m)), r = run(id); return { at: r.at, n: all.length, started: !!r.started, step: all[r.at] ? all[r.at].st : null }; }
