@@ -14,6 +14,16 @@
   const verified = (x, p) => !!((x.w.got.verified || {})[p.id] || x.w.got.corrected[p.id]);
   const fileDocs = (x) => x.docs.filter((d) => d.group !== "Received by email");
   const out = (x) => (x.w.mail || []).filter((m) => m.dir === "out");
+  /* 📨 Day 1's e-mails (the lien-verification jobs): the requests to a provider or lien holder (or to an address that isn't
+     in the case's contacts), never a later day's: a Reduction Request (Day 4), the release to the trainer, the Closing
+     Statement to the client or the disbursement request to Accounting (Day 5). Only a refusal answering one of these costs
+     Day 1's routing step, so a later day's work never changes an earlier day's job. */
+  const low = (v) => String(v || "").trim().toLowerCase();
+  const firm = (x) => { const F = window.LN_FIRM || {}; return [F.trainer && F.trainer.email, F.accounting && F.accounting.email, "accounting@lshlawfirm.example", x.c.client && x.c.client.email].filter(Boolean).map(low); };
+  const lvOut = (x) => { const f = firm(x); return out(x).filter((m) => !f.includes(low(m.to)) && !(m.att || []).some((a) => a.kind === "rr" || a.kind === "cs")); };
+  const lvRefused = (x) => { const sent = lvOut(x);
+    return (x.w.mail || []).filter((m) => m.dir === "in" && x.refusal.test(m.body || "") && sent.some((o) => low(m.subject) === low("RE: " + (o.subject || "")) && low(m.fromEmail) === low(o.to) || low(m.subject) === low("Undeliverable: " + (o.subject || "")) && /mailer-daemon/i.test(m.fromEmail || ""))); };
+  const lvRouting = (x) => { const n = lvOut(x).length, r = lvRefused(x).length; return n ? Math.max(0, 1 - r / 5) : 0; };
   const ck = (x, s) => { const k = x.w.checks[s]; return k && k.total ? k.passed / k.total : 0; };
   const name = (c) => `${c.client.first} ${c.client.last}`;
   const lienP = (x) => x.c.payees.filter((p) => p.lien);
@@ -56,8 +66,8 @@
       todo: [(c) => `In 🗂 CaseWorX, search for your assigned file: ${name(c)}${c.caseworx ? ` (case ${c.caseNo})` : ""}, and open it. It is already set up: there is nothing to upload. The case has not settled yet.`, "Get to know the case: the client, the date of loss, the injuries and the treatment.", "In the Doc Hub, read every document on file: the retainer, the itemized bills and each lien letter. Check the Liens tab.", "From those documents, list every provider and every lien holder on the file: who billed, who sent a lien letter, who paid (PIP, the health plan, Medicare or Medicaid).", "Verify each one. In ✉️ Email, press ✉️ New email and write to each one (or call them). Subject: Client's name - Lien holder - Request for Lien Verification. Put the client's full name and date of loss in every e-mail.", "Read each reply. If one comes back unable to locate the account, add what was missing and send it again."],
       output: "Every provider and lien holder on the file found in CaseWorX and contacted to verify what is owed.",
       steps: [
-        { go: "mail", w: 70, t: "Identify every lien holder and provider, and e-mail each one (the client's full name and DOL in every e-mail)", got: (x) => share(x.c.payees, (p) => verified(x, p) || (out(x).some((m) => m.to === p.email) && !(x.w.mail || []).some((m) => m.dir === "in" && m.fromEmail === p.email && x.refusal.test(m.body || "")))) },
-        { go: "mail", w: 30, t: "Every e-mail routes the first time (subject line, client's full name and DOL)", got: (x) => { const n = out(x).length, r = (x.w.mail || []).filter((m) => m.dir === "in" && x.refusal.test(m.body || "")).length; return n ? Math.max(0, 1 - r / 5) : 0; } }
+        { go: "mail", w: 70, t: "Identify every lien holder and provider, and e-mail each one (the client's full name and DOL in every e-mail)", got: (x) => share(x.c.payees, (p) => verified(x, p) || (lvOut(x).some((m) => low(m.to) === low(p.email)) && !lvRefused(x).some((m) => low(m.fromEmail) === low(p.email)))) },
+        { go: "mail", w: 30, t: "Every e-mail routes the first time (subject line, client's full name and DOL)", got: lvRouting }
       ] },
     "lv": { title: "Balance Verification (LV) Requests", when: "Day 1",
       ask: (c) => `Before we can close ${name(c)}'s file I need to know exactly what is owed. Verify every balance on the file.`,
@@ -66,7 +76,7 @@
       steps: [
         { go: "mail", w: 40, t: "Every provider and lienholder confirms a current balance or payoff (your request routed and answered)", got: (x) => share(x.c.payees, (p) => verified(x, p)) },
         { go: "mail", w: 40, t: "Get the updated bill or payoff wherever the file is out of date", got: (x) => share(x.outdated, (p) => x.w.got.corrected[p.id]) },
-        { go: "mail", w: 20, t: "Every email routes the first time (subject line, client's full name and DOL, attachments)", got: (x) => { const n = out(x).length, r = (x.w.mail || []).filter((m) => m.dir === "in" && x.refusal.test(m.body || "")).length; return n ? Math.max(0, 1 - r / 5) : 0; } }
+        { go: "mail", w: 20, t: "Every email routes the first time (subject line, client's full name and DOL, attachments)", got: lvRouting }
       ] },
     "plans": { title: "Work the Health Insurance Lien", when: "Day 2",
       ask: (c) => `${name(c)}'s health insurance paid for some of the care. Find out who handles its subrogation, open the subrogation file, and confirm what the plan claims.`,

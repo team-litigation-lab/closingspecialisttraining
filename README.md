@@ -114,6 +114,10 @@ Each trainee's assigned case is set in 🛡 Admin → Trainees → Case, or with
 
 `.github/scripts/practice.cjs` checks that the page and every job's card name the file by its case number, never the MC id, and that each card says what changes today.
 
+## 📅 Each job on its own day's e-mails
+
+Day 1's lien-verification jobs read Day 1's e-mails only: the requests to a provider or lien holder (or to an address not in the contacts). A later day's refusal (Accounting turning away a disbursement request, billing turning away a Reduction Request) never lowers Day 1's "every e-mail routes the first time" step or its saved score (`js/cs-jobs.js` lvOut / lvRefused). `.github/scripts/job-scope.cjs` checks it.
+
 ## 🧾 Accounting before the file closes
 
 When the closing job is done (the client has signed the Closing Statement), the file doesn't close yet: the disbursement goes through the firm's **Accounting Department** first. In the Lien Desk's ✉️ Email, Accounting (`accounting@lshlawfirm.example`, `LN_FIRM.accounting` in `js/ln-desk-cases.js`) takes a **Disbursement Request | LAST NAME, FIRST NAME** with the client's signed Closing Statement and the fully executed release(s) attached. It refuses a wrong subject line or a missing attachment (that costs email-convention points, as any bounced email does); otherwise it confirms the checks went out as the statement shows them and the client's trust ledger is at $0.00, with a **Disbursement Ledger** for the file. Only then is the file ready to close.

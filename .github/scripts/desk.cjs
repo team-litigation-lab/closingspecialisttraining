@@ -150,10 +150,11 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     assert.ok((j.rec || 0) >= j.score, `${j.id}: the job's score is on the trainee's record (${j.rec} / ${j.score})`);
     // the release round-trip, the reduction requests, the negotiation and the closing are all done here: 100 each.
     // The LV job counts a confirmed balance from every provider and lienholder: this run asked only the two out of date
-    // (2 of 6: 13), updated both (40) and three replies asked for a fix (routing 8/20): 61. The first-numbers job counts
+    // (2 of 6: 13), updated both (40) and one of its own requests came back for a fix (routing 16/20): 69 (the release sent
+    // without its attachment and the Reduction Request with the wrong subject are later days' work: they don't cost it). The first-numbers job counts
     // every document on file read; this run opened only some of them.
     // The health insurance lien job: this run never writes to Member Services or the subrogation company: 0.
-    const want = { lv: 61, plans: 0 }[j.sim];
+    const want = { lv: 69, plans: 0 }[j.sim];
     if (want != null) assert.equal(j.score, want, `${j.id} (${j.sim}): ${j.score}`);
     else if (j.sim === 'lv1-sim') assert.ok(j.score >= 20 && j.score < 60, `${j.id} (${j.sim}): ${j.score}`);   // Day 1 is before the settlement: this run e-mailed every lien holder but opened only the release and a few documents
     else assert.equal(j.score, 100, `${j.id} (${j.sim}): ${j.score}`);
