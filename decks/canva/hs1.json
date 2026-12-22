@@ -95,7 +95,7 @@
    "kicker": "Introduction",
    "title": "Health Insurance Subrogation",
    "lead": "The Procedure by which a Health Insurance Company requests Reimbursement from a Third Party (or their Insurance) for Medical Expenses incurred on Behalf of their insured, when another Party is legally accountable for the Injury or Illness.",
-   "notes": "We start with the definition, because everything else builds on it. Subrogation is the health insurer asking to be paid back by the responsible party, or that party's insurance, for medical bills it paid for our client. The key words are legally accountable: someone else caused the injury, so the plan wants its money back out of the recovery. For a Settlement and Liens Specialist, every health insurance payment on an injury case is a potential lien to resolve before the client is paid.",
+   "notes": "Today is all about health insurance subrogation, and we'll start with the definition, because everything else builds on it. Subrogation is the health insurer asking to be paid back for the medical bills it paid for our client. It asks the responsible party, or that party's insurance. The words to hold on to are 'legally accountable.' Someone else caused the injury, so the plan wants its money back out of the recovery. For you, as a Settlement and Liens Specialist, that means every health insurance payment on an injury case is a potential lien, and it has to be resolved before the client is paid.",
    "type": "content",
    "src": [
     "hs1",
@@ -106,7 +106,7 @@
    "kicker": "Introduction",
    "title": "Health Insurance Subrogation",
    "lead": "If the Health Insurer covers Medical Costs resulting from an Accident or Incident caused by someone else, they have the Right to recover those Costs from the at-fault Party.",
-   "notes": "This slide states the basis of the right. When a health insurer pays for treatment caused by someone else, it has a right to recover those costs from the at-fault party. In practice, that right usually reaches us as a claim against the settlement. A common mistake is assuming that because the client paid premiums, the plan has no claim. The premiums bought coverage, not a free pass on reimbursement. So where does the plan expect to be repaid from? The injury recovery.",
+   "notes": "The plan's right to be paid back rests on one simple idea. When a health insurer covers medical costs from an accident someone else caused, it has the right to recover those costs from the at-fault party. In practice, that right usually reaches us as a claim against the settlement. A lot of people trip up here. They assume that because the client paid their premiums, the plan has no claim. It doesn't work that way. The premiums bought coverage, not a free pass on reimbursement. So where does the plan expect to be repaid from? The injury recovery.",
    "type": "content",
    "src": [
     "hs1",
@@ -117,7 +117,7 @@
    "kicker": "Introduction",
    "title": "Health Insurance Subrogation",
    "lead": "Remember: What Health Insurance pays is usually a Discounted Amount compared to what your Client would have had to pay for the Hospital and Medical Bills had the Client not had Health Insurance.",
-   "notes": "Keep this in perspective. What the health plan pays is usually a discounted, contracted amount, not the full amount the hospital billed. So the amount the plan asks back is often much smaller than the gross bills on the file. That is good news for the client, and it is why we want bills run through health insurance. When you explain this to a client, frame it as a benefit: having coverage usually shrinks what has to be paid back.",
+   "notes": "Keep this in perspective, though. What the health plan pays is usually a discounted, contracted amount, not the full amount the hospital billed. Say John Doe's hospital bills look big on paper. What his plan asks back is often much smaller than those gross bills, because it paid the discounted rate. That's good news for him, and it's exactly why we want bills run through health insurance. When you explain this to a client, frame it as a benefit. Having coverage usually shrinks what has to be paid back.",
    "type": "content",
    "src": [
     "hs1",
@@ -165,7 +165,7 @@
   {
    "kicker": "Fundamentals",
    "title": "Identification of Subrogation Opportunity",
-   "notes": "How do we spot a subrogation opportunity? Look at four things on every file: whether EMS or an ambulance was involved, which hospital the client went to, what treatments and procedures were done, and what health insurance the client has. Each one tells you where bills were generated and who may have paid them. An ambulance ride and an emergency room visit almost always produce bills that a health plan may pay and later claim back.",
+   "notes": "How do you spot a subrogation opportunity? There are four things to look at on every file, and we'll take them two at a time. First, was EMS or an ambulance involved? Second, which hospital did the client go to? Say John Doe was taken by ambulance to the emergency room. That ride and that ER visit almost always produce bills, and those are bills a health plan may pay and later claim back.",
    "type": "content",
    "src": [
     "hs1",
@@ -179,7 +179,7 @@
   {
    "kicker": "Fundamentals",
    "title": "Identification of Subrogation Opportunity",
-   "notes": "How do we spot a subrogation opportunity? Look at four things on every file: whether EMS or an ambulance was involved, which hospital the client went to, what treatments and procedures were done, and what health insurance the client has. Each one tells you where bills were generated and who may have paid them. An ambulance ride and an emergency room visit almost always produce bills that a health plan may pay and later claim back.",
+   "notes": "The other two are the treatments and procedures the client had, and the health insurance they have. Put all four together and you've got a clear picture of the file, because each one tells you where bills were generated and who may have paid them. That's really what you're hunting for. Once you've spotted the opportunity, the next step is getting subrogation started.",
    "type": "content",
    "src": [
     "hs1",
@@ -248,7 +248,7 @@
     "From DOL, Medical Providers often give a Limited Time (typically 30-90 Days) to submit a Claim to the Health Insurance.",
     "Some Providers allow more than 90 Days to submit a Claim depending on the Type of Health Plan the Client has."
    ],
-   "notes": "This slide is about timing. From the date of loss, medical providers often have a limited window, typically thirty to ninety days, to submit a claim to the health insurance. Some allow more than ninety days depending on the client's plan. Why does this matter to us? If the bill is not submitted in time, the client could be left holding the full charge. Getting insurance information to providers early protects the client.",
+   "notes": "Getting subrogation started comes down to timing. Counting from the date of loss, medical providers often give a limited window, typically 30 to 90 days, to get a claim submitted to the health insurance. Some allow more than 90 days, depending on the type of plan the client has. Here's why that matters to us. If the bill isn't submitted in time, the client could be left holding the full charge. Get the insurance information to the providers early. That's how you protect the client.",
    "type": "content",
    "src": [
     "hs1",
@@ -281,7 +281,7 @@
    "kicker": "Fundamentals",
    "title": "Initiating Subrogation",
    "lead": "The Key Objective is to ensure that all Hospital Bills are submitted to the Health Insurance as opposed to having the Client bear the Entire Medical Expenses.",
-   "notes": "Here is the key objective of this phase. We want every hospital bill submitted to health insurance, rather than leaving the client to carry the full medical expense. That ties back to the discounted rate we discussed. If a hospital sends the client a full balance statement, that may be a sign the bill never went to insurance. Follow up, give the provider the insurance details, and confirm it was submitted.",
+   "notes": "Which brings us to the key objective of this phase. Every hospital bill should go to the health insurance, so the client isn't left carrying the full medical expense. Remember the discounted rate from earlier? This is where it pays off for the client. Now, a warning sign to watch for. If the hospital sends the client a statement for the full balance, the bill may never have gone to insurance. Follow up with the provider and give them the insurance details, then confirm the bill was actually submitted.",
    "type": "content",
    "src": [
     "hs1",
@@ -397,7 +397,7 @@
    "kicker": "Fundamentals",
    "title": "Exemption",
    "lead": "Medicare Clients are exempted as Subrogation should be initiated as soon as the Case is set up whether or not they received Treatment under Medicare.",
-   "notes": "Here is the exception to the rule we saw earlier. Normally we open subrogation only when the client went to a hospital and used health insurance. Medicare clients are different: subrogation should be initiated as soon as the case is set up, whether or not they treated under Medicare. Don't wait to see if Medicare paid anything. So when do we open Medicare subrogation? At case setup, every time.",
+   "notes": "There's one big exception to what we've just covered. Normally, we open subrogation only when the client went to a hospital and used their health insurance. Medicare clients are different. For them, subrogation should be started as soon as the case is set up, whether or not they treated under Medicare. Don't wait to see if Medicare paid anything. So if anyone asks you when we open Medicare subrogation, the answer is at case setup. Every time.",
    "type": "content",
    "src": [
     "hs1",
@@ -408,7 +408,7 @@
    "kicker": "Case Work Flow",
    "title": "Critical Details to Consider",
    "lead": "LOR should be sent along with a Signed HIPAA Form to the Subrogation Department.",
-   "notes": "Now some critical details in the workflow. When you notify the plan, the LOR should go to the subrogation department together with a signed HIPAA form. The LOR tells them we represent the client, and the HIPAA form allows them to share the client's health information with us. A common mistake is sending the LOR alone and then waiting weeks, only to find the request was not processed.",
+   "notes": "Now a few details that can make or break this process. When you notify the plan, your LOR, the letter of representation, goes to the subrogation department together with a signed HIPAA form. They do different jobs. The LOR tells them we represent the client. The HIPAA form lets them share the client's health information with us. Where people go wrong is sending the LOR on its own, waiting weeks, and then finding out the request was never processed. Send them as a pair.",
    "type": "content",
    "src": [
     "hs1",
@@ -419,7 +419,7 @@
    "kicker": "Case Work Flow",
    "title": "Critical Details to Consider",
    "lead": "Ensure that the Subrogation Department has received your Letter of Representation.",
-   "notes": "Sending is not the same as receiving. Make sure the subrogation department actually received your letter of representation. Call or check, confirm they have it, and note who confirmed and when. Letters get misrouted and faxes fail. If you don't confirm, you may find out months later that no file was opened, and then you are scrambling at settlement. Make confirmation a routine step.",
+   "notes": "Sending isn't the same as receiving. Once your letter of representation goes out, make sure the subrogation department actually has it. Call or check, and once they confirm it's there, note who confirmed it and when. Letters get misrouted. Faxes fail. If you don't confirm, you may find out months later that no file was ever opened, and then you're scrambling at settlement. Make confirmation a routine step, every time you send one.",
    "type": "content",
    "src": [
     "hs1",
@@ -452,7 +452,7 @@
    "kicker": "Case Work Flow",
    "title": "Critical Details to Consider",
    "lead": "Refrain from sharing the Defendant's Auto Insurance Details to prevent the Insurance Company from notifying the Defendant about Health Insurance, potentially leading to a Lien on the File. Decide whether to release the Information if Health Insurance Subrogation requires the Auto Insurance Details.",
-   "notes": "This is a critical detail. Refrain from sharing the defendant's auto insurance details with the health insurer. If you do, the plan may notify the defendant's carrier about the health insurance, which can lead to a lien on the file. If the subrogation department says it needs the auto insurance details, that becomes a decision to make deliberately, not something you volunteer. When unsure, escalate to your supervisor or attorney.",
+   "notes": "This last detail is about what you don't share. Don't give the health insurer the defendant's auto insurance details. If you do, the plan may notify the defendant's carrier about the health insurance, and that can lead to a lien on the file. Sometimes the subrogation department will say it needs those auto details. At that point, releasing them becomes a deliberate decision, not something you volunteer. And if you're unsure, escalate it to your supervisor or the attorney.",
    "type": "content",
    "src": [
     "hs1",
@@ -474,7 +474,7 @@
    "kicker": "HIPAA and LORs",
    "title": "Letter of Representation",
    "lead": "A Letter of Representation (LOR) is a Formal Document from a Lawyer or Law Firm indicating their Representation of a Client in Legal Matters. It is essential in Health Insurance Subrogation as it establishes the Attorney-client Relationship and directs all Communications to the Attorney.",
-   "notes": "Let's define the letter of representation. An LOR is a formal document from the lawyer or law firm stating that we represent the client. In health subrogation it does two jobs: it establishes the attorney-client relationship, and it directs all communications to the attorney. That matters because we want lien notices, ledgers and final amounts coming to us, so nothing is missed. Who should the plan contact once our LOR is on file? Us.",
+   "notes": "We keep mentioning the LOR, so here's what it actually is. A letter of representation is a formal document from the lawyer or law firm saying we represent the client. In health subrogation it does two jobs. It establishes the attorney-client relationship, and it directs all communications to the attorney. That second job is a big deal for us. We want the lien notices, the ledgers and the final amounts coming to us, so nothing gets missed. So once our LOR is on file, who should the plan be contacting? Us.",
    "type": "content",
    "src": [
     "hs1",

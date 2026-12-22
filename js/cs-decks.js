@@ -17,7 +17,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 2",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "The initial net sheet you built on Day 4 was a working estimate: it used the balances in the file. The final net sheet is the one the closing statement is built from, so every figure on it has to be the figure that will actually be paid. That means current balances, written final payoffs and the agreed reduction amounts, nothing estimated. Ask the group: what is the difference between a lien notice amount and a final payoff?"
+    "notes": "The initial Net Sheet you built on Day 4 was a working estimate. It used the balances in the file. The final Net Sheet is different, because it's the one the Closing Statement is built from. So every figure on it has to be the figure that will actually be paid. That means current balances, written final payoffs and the agreed reduction amounts. Nothing estimated. Quick question before we start updating things: what's the difference between a lien notice amount and a final payoff? (Give them a few seconds.)"
    },
    {
     "n": 2,
@@ -30,7 +30,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 3",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "Before you finalize anything, check the date on every bill and payoff. A provider statement from three months ago may not show a later PIP payment, and a funding company's payoff grows every month. Wherever the file is out of date, request the updated bill or payoff, using the client's full name and date of loss so the request routes the first time."
+    "notes": "Before you finalize anything, look at the date on every bill and every payoff in the file. Old paperwork can fool you. A provider statement from three months ago may not show a PIP payment that came in after it, and a funding company's payoff grows every month. Wherever the file is out of date, request the updated bill or payoff. Put the client's full name and date of loss on the request, so it gets routed right the first time. And once the update comes in, there's one more step."
    },
    {
     "n": 3,
@@ -43,7 +43,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 3",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "When the updated bill arrives, square it again against the PIP log and the EOBs: charges, minus PIP, minus other payments, minus adjustments, equals the balance owed. Only then replace the old figure on the net sheet. If the squared figure and the provider's figure don't agree, ask the provider to post the missing payment before you go further."
+    "notes": "When the updated bill arrives, square it again against the PIP log and the EOBs. Take John Doe's updated bill: the charges, minus PIP, minus other payments, minus adjustments, and what's left is the balance owed. Only then does the old figure on the Net Sheet get replaced with the current one. If your squared figure and the provider's figure don't agree, don't just pick one. Ask the provider to post the missing payment before you go any further."
    },
    {
     "n": 4,
@@ -57,7 +57,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 4",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "Every lien is paid at the figure in its final payoff letter, never at a figure someone said on the phone. Read each letter for its expiration date: many payoffs are only good for thirty days, and a funding company's payoff keeps growing. If the funds won't clear in time, ask in writing for the payoff to be extended before it lapses. Check question: the reduction was agreed by phone yesterday. Can you put it on the final net sheet?"
+    "notes": "Every lien gets paid at the figure in its final payoff letter. Never at a figure someone said on the phone. When each letter comes in, find its expiration date. Many payoffs are only good for 30 days, and a funding company's payoff keeps growing. If the funds won't clear in time, ask in writing for the payoff to be extended, and do it before it lapses. Here's a check for you. Say the provider agreed the reduction on a phone call the day before. Can you put it on the final Net Sheet? (Listen for: no, not without the payoff letter.)"
    },
    {
     "n": 5,
@@ -74,7 +74,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 5",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "Here is where each line of the final net sheet comes from. The gross from the release or releases, the fee from the fee agreement, the costs from the receipted cost ledger, each medical bill at its updated balance or its agreed reduction, and each lien at its written final payoff. If you can't point to the document behind a figure, the figure isn't final yet. Then run the final check in the Net Sheet and fix anything it flags."
+    "notes": "Each line on the final Net Sheet has a document behind it. The gross comes from the release, or releases. The fee comes from the fee agreement's percentage, and the costs from the cost ledger, with receipts. Each medical bill sits at its updated balance or its agreed reduction, and each lien at its written final payoff. So here's your test. If you can't point to the document behind a figure, that figure isn't final yet. When every line passes, run the final check in the Net Sheet and fix anything it flags."
    },
    {
     "n": 6,
@@ -88,7 +88,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 6",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "The net sheet is your working calculation. The closing statement is the document the client sees and signs: the written accounting of the settlement, from the gross amount down to the client's net. It is built from the final net sheet, and nothing is disbursed until the client has reviewed and signed it."
+    "notes": "Think about who each document is for. The Net Sheet is your working calculation. The Closing Statement is the one the client actually sees and signs. It's the written accounting of the settlement, every dollar from the gross amount down to the client's net. You build it from the final Net Sheet, and nothing is disbursed until the client has reviewed it and signed it. Not one payment goes out before that signature."
    },
    {
     "n": 7,
@@ -101,7 +101,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 7",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "The closing statement must match the final net sheet to the cent. Read them side by side, line by line, before anything goes to the client. If a figure changes after the client has signed, for example a payoff comes in higher, the old statement is no longer accurate: you prepare a new one and the client signs again. You never pay a figure the client hasn't seen."
+    "notes": "The Closing Statement has to match the final Net Sheet to the cent. Not close. Exact. Before anything goes to the client, put the two side by side and read them line by line. Now suppose a figure changes after the client has signed. Say a payoff comes in higher. The statement they signed isn't accurate anymore, so you prepare a new Closing Statement and the client signs again. Underneath all of this is one simple rule: we never pay a figure the client hasn't seen."
    },
    {
     "n": 8,
@@ -115,7 +115,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 8",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "The firm's naming conventions make every document findable. The file is named with the client's name, Closing Statement, and your name in brackets. The email to the client uses the subject line last name, first name, dash, Closing Statement and Settlement Release Form or Forms, and it attaches the closing statement with every release form. In the demo this afternoon, these are checked exactly."
+    "notes": "Our naming conventions are what make every document findable later. The file name is the client's name, then Closing Statement, then your name in brackets. The email to the client gets the subject line last name, first name, dash, Closing Statement and Settlement Release Form or Forms. Attach the Closing Statement and every single release form. In the demo this afternoon, these get checked exactly, so get them right from the start."
    },
    {
     "n": 9,
@@ -128,7 +128,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 9",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "These are the errors that send a closing statement back. Costs shown as one lump sum instead of itemized. A bill at its old balance instead of the updated or agreed amount. A figure that doesn't match the net sheet. And a missing release form in the email. Each of them either confuses the client or delays the disbursement."
+    "notes": "These are the errors that send a Closing Statement back to you. Costs shown as one lump sum instead of itemized. A bill still at its old balance when it should show the updated or agreed amount. A figure that doesn't match the Net Sheet. And a release form missing from the email. Each one either confuses the client or delays the disbursement. So check for all four before anything goes out."
    },
    {
     "n": 10,
@@ -138,7 +138,7 @@ window.CS_DECKS = {
     "text": [],
     "from": "Closing & Disbursement, slide 10",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "Now we follow the money. The settlement check goes into the firm's trust account, and from there every payment goes out. The rules that govern that account are the attorney's ethics rules, so this is where accuracy matters most."
+    "notes": "Now we follow the money. The settlement check goes into the firm's trust account, and every payment goes out from there. The rules that govern that account are the attorney's ethics rules, which is why this is where accuracy matters most. A small slip here isn't just a clerical problem. It's the attorney's ethics on the line. We'll start with the checklist that takes a file from settled to disbursed."
    },
    {
     "n": 11,
@@ -152,7 +152,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 11",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "Settlement money belongs to the client and the people the client owes, not to the firm. So it goes into the firm's trust account, often an IOLTA account, and is never mixed with the firm's operating money. ABA Model Rule 1.15 and each state's version of it govern this account. Every deposit and every payment is recorded on that client's ledger."
+    "notes": "Here's the principle behind the trust account. Settlement money belongs to the client and to the people the client owes. It isn't the firm's money. So it goes into the firm's trust account, often an IOLTA account, and it's never mixed with the firm's own operating money. ABA Model Rule 1.15, and each state's version of it, governs that account. And every deposit and every payment is recorded on that client's ledger. If money moves, it's on the ledger."
    },
    {
     "n": 12,
@@ -165,7 +165,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 12",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "Good funds means the money is actually collected in the trust account, not just deposited. Paying out before the check clears means paying with other clients' money if it bounces. Rules vary by state. Washington's RPC 1.15A bars disbursing until deposits have cleared, and a Nevada ethics opinion says the same. Florida allows disbursing against an insurer's check before it clears, at the lawyer's risk. Our rule in training is simple: nothing goes out until the funds have cleared, unless the attorney says otherwise."
+    "notes": "Good funds means the money has actually been collected in the trust account, not just deposited. Here's why that matters. If you pay out before the check clears and it bounces, you've paid with other clients' money. Rules vary by state. Washington's RPC 1.15A bars disbursing until deposits have cleared, and a Nevada ethics opinion says the same. Florida allows disbursing against an insurer's check before it clears, at the lawyer's risk. In training, our rule is simple: nothing goes out until the funds have cleared, unless the attorney says otherwise. And always follow the firm's policy."
    },
    {
     "n": 13,
@@ -178,7 +178,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 13",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "Under the trust rules, undisputed funds go out promptly, but if a lienholder has a real claim to part of the money, that portion stays in trust until the dispute is resolved. You don't decide the dispute yourself, and the money is not released to the client while it is open. Escalate to the attorney, who decides how it is resolved."
+    "notes": "Sometimes a lienholder has a real claim to part of the money, and it's in dispute. Under the trust rules, the undisputed amounts still go out promptly. The disputed portion stays in trust until the dispute is resolved. There are two things you don't do. You don't decide the dispute yourself, and you don't release that money to the client while it's still open. Escalate it to the attorney, who decides how it gets resolved."
    },
    {
     "n": 14,
@@ -191,7 +191,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 14",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "The order matters, and you don't cut the checks yourself: the Accounting Department does. First, the funds have cleared and the client's signed closing statement is on file. Then send Accounting the Disbursement Request, subject line Disbursement Request, the client's last name and first name, with the signed closing statement and every executed release attached. Accounting won't disburse without them."
+    "notes": "The order matters here, and one thing up front: you don't cut the checks yourself. The Accounting Department does. First, the funds have cleared and the client's signed Closing Statement is on file. Then you send Accounting the Disbursement Request. The subject line is Disbursement Request, followed by the client's last name and first name. Attach the signed Closing Statement and every executed release. Accounting won't disburse without them. Then it's Accounting's turn."
    },
    {
     "n": 15,
@@ -204,7 +204,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 14",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "Accounting pays every lien and provider at its final figure, each by its own check or payment, matching the closing statement line for line. The attorney fee and reimbursed costs move to the firm exactly as the closing statement shows them."
+    "notes": "Once Accounting has the Disbursement Request, it pays every lien and every provider at its final figure. Each one gets its own check or payment, and those payments match the Closing Statement line for line. That's one more reason the Closing Statement has to be right before the client signs it. The attorney fee and the reimbursed costs move to the firm too, exactly as the Closing Statement shows them. Not a dollar more."
    },
    {
     "n": 16,
@@ -217,7 +217,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 14",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "Accounting disburses the client's net and sends you its disbursement ledger. When every payment is out, the client's trust ledger must reconcile to zero. A ledger that doesn't come to zero means something was missed. Only once Accounting confirms it is at zero do you send the closing letter and close the file."
+    "notes": "Last in the order, Accounting disburses the client's net and sends you back its disbursement ledger. Once every payment is out, the client's trust ledger has to reconcile to $0.00. If it doesn't come to zero, something was missed. Only when Accounting confirms the ledger is at zero do you send the closing letter and close the file. Not a day before."
    },
    {
     "n": 17,
@@ -230,7 +230,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 15",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "A lien isn't closed when the check goes out. It is closed when the lienholder confirms in writing that it has been satisfied: a lien release, a satisfaction letter or a zero-balance statement. Save it to the case file and close it in the lien tracker. Without that proof, the client can be billed again years later."
+    "notes": "A lien isn't closed when the check goes out. It's closed when the lienholder confirms in writing that it's been satisfied, with a lien release, a satisfaction letter or a zero-balance statement. Get one for every lien you paid. Save it to the case file and close the lien in the tracker. Why chase paperwork once the money's gone? Because without that proof, the client can be billed again years later."
    },
    {
     "n": 18,
@@ -243,7 +243,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 16",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "Insurers report payments made to an attorney on Form 1099, which is why the carrier asks for the firm's W-9 before it issues the settlement check. If a client asks whether the settlement is taxable, don't answer it: that is a question for their tax adviser."
+    "notes": "Before the carrier issues the settlement check, it'll ask for the firm's W-9. The reason is simple. Insurers report payments made to an attorney on Form 1099, and the W-9 is what they need to do that. Now the other side of the tax question. Sooner or later a client will ask you whether their settlement is taxable. Don't answer it, even if you think you know. That's a question for their tax adviser, so point them there."
    },
    {
     "n": 19,
@@ -257,7 +257,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 17",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "When a claimant is a minor, many states require court approval of the settlement before any money goes out, and the minor's share often goes into a blocked account. Nevada requires district-court approval and a blocked account, with small net amounts exempt. California uses a petition on form MC-350. Texas courts may appoint a guardian ad litem. Wrongful-death settlements can need approval too. Thresholds vary by state, so flag every minor or death claim to the attorney."
+    "notes": "When the claimant is a minor, many states require a court to approve the settlement before any money goes out, and the minor's share often goes into a blocked account. Nevada requires district-court approval and a blocked account under NRS 41.200, with small net amounts exempt. California uses a petition on form MC-350. In Texas, the court may appoint a guardian ad litem. Wrongful-death settlements can need approval too. Thresholds vary by state, so you're not the one deciding which rule applies. Flag every minor or death claim to the attorney."
    },
    {
     "n": 20,
@@ -270,7 +270,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 18",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "Some liens arrive at the last minute. A child support agency can learn of the settlement through the insurer and assert its lien days before disbursement. When that happens, hold the amount, get the agency's written payoff, and update the net sheet and the closing statement. The client signs the corrected statement before anything goes out."
+    "notes": "Some liens show up at the last minute. Picture John Doe's file just days before disbursement, when a child support agency asserts its lien. It learned about the settlement through the insurer. When that happens, hold the amount and get the agency's written payoff. Then update the Net Sheet and the Closing Statement, and John Doe signs the corrected statement before anything goes out. Even if everything else was ready."
    },
    {
     "n": 21,
@@ -283,7 +283,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 19",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "These are the mistakes that create real liability for the firm and the client. Paying before the funds clear. Paying on a verbal figure instead of a written final payoff. Disbursing without the client's signed closing statement. Each of them can leave a lien unpaid or the trust account short."
+    "notes": "These are the mistakes that create real liability, for the firm and for the client. Paying before the funds clear. Paying on a verbal figure instead of a written final payoff. Disbursing without the client's signed Closing Statement. Any one of them can leave a lien unpaid or the trust account short. You'll notice each one breaks a rule you've already heard."
    },
    {
     "n": 22,
@@ -296,7 +296,7 @@ window.CS_DECKS = {
     ],
     "from": "Closing & Disbursement, slide 20",
     "handout": "/handouts/std-closing.pdf",
-    "notes": "Your role is to prepare, check and document. The decisions belong to the attorney. Escalate a disputed lien, any minor or wrongful-death claim, a client who won't sign, and any figure that changes after the client signed. When in doubt, ask before money moves, not after."
+    "notes": "Your job on a closing is to prepare, check and document. The decisions belong to the attorney. So escalate a disputed lien, any minor or wrongful-death claim, a client who won't sign, and any figure that changes after the client has signed. None of those are yours to settle alone. And when you're not sure whether something needs the attorney, ask. Ask before money moves, not after."
    }
   ]
  },
@@ -315,7 +315,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 4",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Here is why ERISA liens are different. ERISA plans often claim an absolute right to reimbursement, and because ERISA is federal law, it can override state lien reduction rules. Two state defenses, the made whole doctrine and the common fund doctrine, may not apply. That means negotiation depends entirely on what the plan documents say. Remember the bottom line: ERISA liens are harder to reduce and carry higher risk if mishandled."
+    "notes": "What makes an ERISA lien different? Start with what the plan says it's owed. ERISA plans often claim an absolute right to reimbursement. And because ERISA is federal law, it can override state lien reduction rules. Think about what that takes away from you. Two common state defenses, the made whole doctrine and the common fund doctrine, may not apply. Those are the tools you'd normally reach for, and with an ERISA plan you may not have them."
    },
    {
     "n": 2,
@@ -328,7 +328,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 4",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Here is why ERISA liens are different. ERISA plans often claim an absolute right to reimbursement, and because ERISA is federal law, it can override state lien reduction rules. Two state defenses, the made whole doctrine and the common fund doctrine, may not apply. That means negotiation depends entirely on what the plan documents say. Remember the bottom line: ERISA liens are harder to reduce and carry higher risk if mishandled."
+    "notes": "That leaves you one thing to work from when it's time to negotiate: the plan documents. Negotiation on an ERISA lien depends entirely on what they say. Bottom line, ERISA liens are harder to reduce, and they carry a higher risk if they're mishandled. So give them extra care from the moment you spot one. Next up, a closer look at the first of those state defenses, the made whole doctrine."
    },
    {
     "n": 3,
@@ -344,7 +344,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 5",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "The made whole doctrine says a health plan gets reimbursed only after the client is made whole, meaning all of their losses are covered. In the example, medical bills are six thousand, total losses are ten thousand, and the case settles for eight thousand. The client has not been made whole, so the plan may get a reduced repayment. It protects the client first, but notice the note: it does not apply to ERISA liens."
+    "notes": "The made whole doctrine is a state law rule, and it's simple. The health plan gets reimbursed only after the client is made whole, meaning all of their losses are covered. Put John Doe in the example. His medical bills are $6,000, his total losses are $10,000, and his case settles for $8,000. The settlement doesn't cover his losses, so he hasn't been made whole, and the plan may get a reduced repayment. That's the point of the doctrine. It protects the client first. But here's the catch for us. It does not apply to ERISA liens."
    },
    {
     "n": 4,
@@ -359,7 +359,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 7",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "This table is the core distinction. A self-funded plan is paid directly by the employer, is governed by federal ERISA, and is the hardest lien to reduce. A fully insured plan is paid by an insurance company, is governed by state law, and is easier. Now the note: a logo like BCBS or UHC does not automatically mean non-ERISA. Big carriers often just administer self-funded employer plans, so never decide the plan type from the card alone."
+    "notes": "Here's the core distinction, and it starts with who pays. In a self-funded plan, the employer pays directly. That plan is governed by federal ERISA, and it's the hardest lien to reduce. In a fully insured plan, an insurance company pays, state law governs, and the lien is easier. Now watch for this. A logo like BCBS or UHC doesn't automatically mean non-ERISA. Big carriers often just administer self-funded employer plans, so the name on the card may only tell you who's administering the plan, not who's paying for it. Never decide the plan type from the card alone."
    },
    {
     "n": 5,
@@ -374,7 +374,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 8",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Here is a simple checklist for spotting a likely ERISA self-funded plan. Look for the employer's name or logo on the plan documents, the employer listed as Plan Sponsor, a Summary Plan Description that says self-funded or ERISA plan, language saying the plan is not subject to state insurance laws, or payments coming from an employer benefit fund. Any one of these is a strong signal, so request the Summary Plan Description early."
+    "notes": "If the card can't tell you, what can? A handful of signs, and if you see any of them, the plan is most likely ERISA, meaning self-funded. Start with the plan documents. Look for the employer's name or logo on them. The employer's, not the insurance company's. Then check whether the employer is listed as the Plan Sponsor. And read the Summary Plan Description, the SPD. If it says \"self-funded\" or \"ERISA plan\", that's the plan describing itself in its own words."
    },
    {
     "n": 6,
@@ -387,7 +387,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 8",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Here is a simple checklist for spotting a likely ERISA self-funded plan. Look for the employer's name or logo on the plan documents, the employer listed as Plan Sponsor, a Summary Plan Description that says self-funded or ERISA plan, language saying the plan is not subject to state insurance laws, or payments coming from an employer benefit fund. Any one of these is a strong signal, so request the Summary Plan Description early."
+    "notes": "Two more signs to add to that list. One is plan language saying it's not subject to state insurance laws. When a plan puts that in writing, take it seriously. The other is payments coming from an employer benefit fund, rather than from an insurance company. Any one of these is a strong signal on its own, so don't wait for all five. Request the Summary Plan Description early, not at the last minute."
    },
    {
     "n": 7,
@@ -402,7 +402,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 12",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Now the verification flowchart. Step one is identifying your source document. What do you actually have in hand? It might be an EOB, a lien or reimbursement letter, a subrogation notice, or a demand from a recovery vendor such as Rawlings, Equian or Optum. Each one points you to who to contact next. Note in the file which document triggered the lien, then proceed to step two."
+    "notes": "Now we move from spotting ERISA to verifying it, and the flowchart takes you there one step at a time. Step one is identifying your source document. What do you actually have in hand? It might be an EOB. It might be a lien or reimbursement letter. Or it might be a subrogation notice. It matters which one, because each one points you to who to contact next."
    },
    {
     "n": 8,
@@ -415,7 +415,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 12",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Now the verification flowchart. Step one is identifying your source document. What do you actually have in hand? It might be an EOB, a lien or reimbursement letter, a subrogation notice, or a demand from a recovery vendor such as Rawlings, Equian or Optum. Each one points you to who to contact next. Note in the file which document triggered the lien, then proceed to step two."
+    "notes": "There's one more possibility. What lands on your desk might be a demand from a recovery vendor, such as Rawlings, Equian or Optum. Whichever of the four it is, note in the file which document triggered the lien, so anyone who opens that file later can see where the lien came from. Once that's noted, you proceed to step two. Next, a few quick decision rules to keep in your back pocket."
    },
    {
     "n": 9,
@@ -429,7 +429,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 20",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "These quick decision rules help you classify a plan fast. A TPA or ASO arrangement usually means ERISA. ASO does not mean non-ERISA, because the carrier is administering, not insuring. Rawlings and Equian are not the administrator; they are recovery vendors. And the simplest test: if the employer pays, it is ERISA; if the carrier pays, it is not. Use these as starting rules and confirm with the plan documents."
+    "notes": "These rules are for classifying a plan fast, when you're looking at a letter and need a first read. If you see a TPA or an ASO arrangement, that usually means ERISA. And don't let ASO fool you into thinking non-ERISA. With ASO, the carrier is administering the plan, not insuring it. One more: Rawlings and Equian are not the administrator. They're recovery vendors. They collect for the plan, but they don't run it."
    },
    {
     "n": 10,
@@ -442,7 +442,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 20",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "These quick decision rules help you classify a plan fast. A TPA or ASO arrangement usually means ERISA. ASO does not mean non-ERISA, because the carrier is administering, not insuring. Rawlings and Equian are not the administrator; they are recovery vendors. And the simplest test: if the employer pays, it is ERISA; if the carrier pays, it is not. Use these as starting rules and confirm with the plan documents."
+    "notes": "And then there's the simplest test of all. If the employer pays, it's ERISA. If the carrier pays, it's not. That's the same who-pays question we started with on self-funded versus fully insured plans. One caution, though. These are starting rules, not final answers. You still confirm with the plan documents before you decide."
    },
    {
     "n": 11,
@@ -459,7 +459,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 21",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "These are the pitfalls we see most. First, Aetna means it's insurance. Not necessarily, because Aetna ASO is ERISA. Second, no ERISA mentioned, so it is not ERISA. Wrong, ERISA can still apply, so request the documents. Third, the recovery vendor controls the lien. No, the plan's rights come from the plan document, not the vendor's letter. In every case the fix is the same: get and read the plan documents."
+    "notes": "These are the three mistakes we see most, and every one of them sounds reasonable at the time. Quick one for you first. The card says Aetna. Is it insurance? (Give them a second.) Not necessarily. Aetna ASO is ERISA. Second mistake: nothing mentions ERISA, so it isn't ERISA. Wrong. ERISA can still apply, so you request the documents. And third: the recovery vendor controls the lien. It doesn't. The plan's rights come from the plan document, not from the vendor's letter. Notice the fix is the same every time. Get the plan documents, and read them."
    },
    {
     "n": 12,
@@ -475,7 +475,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 30",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "This is a quick reference for the names you will see on lien paperwork. UMR and Meritain are primary ERISA TPAs. Aetna, Cigna and BCBS, when acting as ASO, are ERISA administrators. Optum is usually not, since it is typically a pharmacy benefit manager or service provider. Rawlings and Equian are subrogation and recovery vendors. Keep this page handy when you open a new lien."
+    "notes": "When you open lien paperwork, these are the names you'll run into, so it helps to know what each one usually means. UMR and Meritain are primary ERISA TPAs. See either of them, and you should be thinking ERISA. Aetna and Cigna are different, because what matters is the role they're playing. When they're acting as ASO, they're ERISA administrators. Same familiar name, but in that role there's an ERISA plan behind it."
    },
    {
     "n": 13,
@@ -491,7 +491,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 30",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "This is a quick reference for the names you will see on lien paperwork. UMR and Meritain are primary ERISA TPAs. Aetna, Cigna and BCBS, when acting as ASO, are ERISA administrators. Optum is usually not, since it is typically a pharmacy benefit manager or service provider. Rawlings and Equian are subrogation and recovery vendors. Keep this page handy when you open a new lien."
+    "notes": "BCBS follows the same pattern. When it's acting as ASO, it's an ERISA administrator. Optum usually isn't one. It's typically a pharmacy benefit manager or a service provider. And Rawlings and Equian are a different animal altogether. They're subrogation and recovery vendors, so their name on a letter doesn't tell you who administers the plan. Keep this page handy, and pull it up whenever you open a new lien."
    },
    {
     "n": 14,
@@ -503,7 +503,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 32",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Even though ERISA liens are strong, reductions may be possible. The first strategy is reviewing plan language for ambiguity. In the example, the SPD mentions a reimbursement right, but the full plan document is missing or does not match. Pointing out that ERISA enforcement requires clear and consistent plan terms led to a reduction. Your job is to gather both documents and flag differences for the attorney."
+    "notes": "After everything we've said about how strong ERISA liens are, here's the good news. Reductions may still be possible. Strong doesn't mean untouchable. The first strategy is reviewing the plan language for ambiguity, and for that you need two documents in front of you: the Summary Plan Description and the full plan document. Your job is to gather both and flag any differences between them for the attorney."
    },
    {
     "n": 15,
@@ -515,7 +515,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 32",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Even though ERISA liens are strong, reductions may be possible. The first strategy is reviewing plan language for ambiguity. In the example, the SPD mentions a reimbursement right, but the full plan document is missing or does not match. Pointing out that ERISA enforcement requires clear and consistent plan terms led to a reduction. Your job is to gather both documents and flag differences for the attorney."
+    "notes": "Here's how that plays out in the example. The SPD refers to a reimbursement right. But the full plan document is missing, or its language doesn't match the SPD. So we point out that under ERISA, enforcement requires clear and consistent plan terms. The administrator agrees to reduce the lien, because the language just isn't definitive. That's why the comparison matters. A mismatch you spot in the file can turn into a reduction for the client."
    },
    {
     "n": 16,
@@ -525,7 +525,7 @@ window.CS_DECKS = {
     "text": [],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 41",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "This graphic lays out the ERISA lien processing workflow in eight steps: identify ERISA coverage, gather client authorizations, review and analyze the lien, request the payoff or demand statement, negotiate the lien, confirm the lien amount, prepare the settlement documents, and handle disbursement and case closure. A fixed workflow means nothing gets skipped when you are juggling many files. Walk through each box in order."
+    "notes": "Put it all together and the ERISA lien process runs in eight steps. (Walk through each box in order.) First, you identify ERISA coverage. Then you gather the client's authorizations. You review and analyze the lien, and request the payoff or demand statement. Then you negotiate the lien and confirm the lien amount. After that, you prepare the settlement documents, and last comes disbursement and case closure. Why a fixed workflow? Because when you're juggling many files, it means nothing gets skipped."
    },
    {
     "n": 17,
@@ -542,7 +542,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 42",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Here are the do's and don'ts. Do identify ERISA early, gather the plan documents, escalate to the attorney, and narrow unrelated charges. Do not promise reductions, apply state law arguments, negotiate without approval, or share ERISA opinions with clients. If a client asks whether their lien will be reduced, the answer is that the attorney is reviewing it. Following these rules prevents real-world negotiation mistakes."
+    "notes": "Four do's and four don'ts. On the do side, identify ERISA early, gather the plan documents, escalate to the attorney, and narrow down the unrelated charges. The don'ts matter just as much. Never promise a reduction. Don't apply state law arguments. Don't negotiate without approval. And don't share ERISA opinions with clients. So John Doe calls and asks whether his lien is going to be reduced. What do you tell him? (Listen for: the attorney is reviewing it.) That's the whole answer. Stick to these, and they'll keep you clear of the usual mistakes in real-world lien negotiation."
    },
    {
     "n": 18,
@@ -559,7 +559,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 44",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Reductions on ERISA liens are limited but possible. Three strategies: challenge unrelated charges, use proportional allocation, and present settlement hardship. If a request is denied, follow the escalation flow: a phone call to the adjuster, then supervisor review, then a written justification, then attorney escalation. Document each step so the attorney sees what was already tried, and do not give up after the first no."
+    "notes": "Reductions on ERISA liens are limited, but they're possible, and there are three ways in. Challenge unrelated charges. Use proportional allocation. And present settlement hardship. What if they say no? Don't give up after the first no. There's an escalation flow. Start with a phone call to the adjuster. If that doesn't work, it goes to supervisor review, then a written justification, and then attorney escalation. Document every step as you go, so when it reaches the attorney, they can see exactly what's already been tried."
    },
    {
     "n": 19,
@@ -573,7 +573,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 53",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Let's lock in the takeaways. Early identification prevents settlement delays. ERISA liens override state law. Documentation and authorization are essential. Negotiation is possible but limited, so always escalate to the attorney. And compliance ensures smooth disbursement. If you remember one thing, it is that finding ERISA late is what causes held settlements. Next, we look at some real sample documents."
+    "notes": "Before we leave ERISA, lock these in. Early identification prevents settlement delays. If you remember one thing from all of this, make it that, because finding ERISA late is what causes held settlements. ERISA liens override state law, so don't count on state rules to help you. And documentation and authorization aren't extras. They're essential."
    },
    {
     "n": 20,
@@ -586,7 +586,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 53",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Let's lock in the takeaways. Early identification prevents settlement delays. ERISA liens override state law. Documentation and authorization are essential. Negotiation is possible but limited, so always escalate to the attorney. And compliance ensures smooth disbursement. If you remember one thing, it is that finding ERISA late is what causes held settlements. Next, we look at some real sample documents."
+    "notes": "Two more. Negotiation is possible, but it's limited, so you always escalate to the attorney. You don't decide a reduction on your own. And compliance is what keeps disbursement smooth. Do it by the book and the money goes out the way it should. Last thing on ERISA: how it stacks up against the government plans."
    },
    {
     "n": 21,
@@ -603,7 +603,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 51",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "This table compares private ERISA plans with government plans like Medicare and Medicaid. ERISA plans follow federal ERISA rules and enforce subrogation through plan terms. Government plans run on federal statutes and state regulations, with statutory recovery that is often mandatory. Negotiation flexibility is moderate for ERISA and limited for government plans. Coverage depends on plan documents for ERISA, versus broad uniform statutory rules for government plans."
+    "notes": "Side by side, ERISA and the government plans like Medicare and Medicaid work quite differently. Start with the law. ERISA plans follow federal ERISA rules and enforce subrogation through their plan terms. Government plans run on federal statutes plus state regulations, and their recovery is statutory and often mandatory. Negotiation? ERISA has moderate flexibility, and lien reductions are possible. Government plans are limited, with strict recovery formulas. Coverage is the other big difference. With ERISA, it comes down to the plan documents. Government plans have broad statutory coverage with uniform rules. So yes, ERISA is hard. But next to the government plans, it's the one with more room to negotiate."
    },
    {
     "n": 22,
@@ -613,7 +613,7 @@ window.CS_DECKS = {
     "text": [],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 58",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Now we shift to government health plans and lien management: how Medicare, Medicaid, the VA and ERISA plans are processed in personal injury cases. Each has its own workflow. As we go, notice the shared pattern of identify, notify, get the amount, resolve and close with proof of release, and notice where each plan differs."
+    "notes": "Now we shift to the government health plans and how their liens get managed. The question is how Medicare, Medicaid, the VA and ERISA plans each get processed in a personal injury case. Each one has its own workflow, so at first it can feel like four different processes. But listen for the shared pattern. You identify, you notify, you get the amount, you resolve, and you close with proof of release. Once you hear that, watch for where each plan differs. First, the government programs themselves."
    },
    {
     "n": 23,
@@ -627,7 +627,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 61",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Here is the Medicare lien workflow at a glance. Identify Medicare involvement, report the claim to the BCRC, receive and review the Conditional Payment Letter, dispute unrelated charges, receive the Final Demand Letter, and then pay and close the case with proof of satisfaction. The next six slides take each step in turn. Remember we pay from the final demand, not the conditional payment letter."
+    "notes": "Medicare's lien workflow runs in six steps, and the first three get the process started. Step one is identifying Medicare involvement. If John Doe is 65 or older, on SSDI, or has ESRD or ALS, Medicare may well be in the picture. Step two, you report the personal injury claim to the BCRC and give them the accident and client information. Step three is the conditional payment letter, the CPL. When it comes in, you review it for services that weren't related to the accident."
    },
    {
     "n": 24,
@@ -641,7 +641,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 61",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Here is the Medicare lien workflow at a glance. Identify Medicare involvement, report the claim to the BCRC, receive and review the Conditional Payment Letter, dispute unrelated charges, receive the Final Demand Letter, and then pay and close the case with proof of satisfaction. The next six slides take each step in turn. Remember we pay from the final demand, not the conditional payment letter."
+    "notes": "Picking up at step four. If the CPL includes charges that aren't related, you dispute them, and you back that up with records or physician letters. Step five is the Final Demand letter, which gives you the final amount owed. That's the number that counts. We pay from the Final Demand, not from the conditional payment letter. Step six is payment and case closure. The payment goes out, you get proof of satisfaction, and you upload it to the case file. That's the Medicare workflow, start to finish."
    },
    {
     "n": 25,
@@ -658,7 +658,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Now the Medicaid workflow. Step one is identifying Medicaid coverage. The client may qualify as low-income, as a child under EPSDT coverage, as disabled, or as pregnant. Look for state Medicaid cards and Medicaid EOBs. Remember that Medicaid is the payer of last resort, which means other coverage, including the settlement, is expected to pay first."
+    "notes": "On to the Medicaid workflow, and step one is identifying Medicaid coverage. A client can qualify in a few ways. They may be low-income. They may be a child with EPSDT coverage. They may be disabled, or pregnant. In the file, you're looking for state Medicaid cards and Medicaid EOBs. And keep one idea in mind the whole way through: Medicaid is the payer of last resort. That means other coverage, and that includes the settlement, is expected to pay first."
    },
    {
     "n": 26,
@@ -672,7 +672,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Step two is notifying the state Medicaid agency's recovery unit. Provide the accident details, attorney information and the claim status. Each state has its own Medicaid recovery process, so check which unit handles recovery in the client's state and what forms it requires before you send anything."
+    "notes": "Step two is notifying the state Medicaid agency, and specifically its recovery unit. Not just anyone at the agency. The recovery unit is who needs to hear from us. You give them the accident details and the attorney information. Between them, those tell the unit what happened and who's handling the case for the client."
    },
    {
     "n": 27,
@@ -685,7 +685,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Step two is notifying the state Medicaid agency's recovery unit. Provide the accident details, attorney information and the claim status. Each state has its own Medicaid recovery process, so check which unit handles recovery in the client's state and what forms it requires before you send anything."
+    "notes": "Add the claim status to that, so they know where the case stands. Then there's the catch. Each state has its own Medicaid recovery process. So before you send anything, check which unit handles recovery in the client's state, and what forms that unit requires. Don't assume one state does it the same way as another. Check first, then send."
    },
    {
     "n": 28,
@@ -700,7 +700,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Step three is requesting the Medicaid lien amount. Ask for the statutory lien calculation. Medicaid provides the accident-related medical payments and the total lien amount it claims. Medicaid liens are limited to medical expenses only, so review the list and make sure nothing else has been included in the amount claimed."
+    "notes": "Once Medicaid knows about the case, step three is getting the number. You request the lien amount, and what you're really asking for is the statutory lien calculation. What comes back from Medicaid is two things: the accident-related medical payments, and the total lien amount it's claiming. Don't just take that total and move on. Medicaid liens are limited to medical expenses only. So go through the list and make sure nothing else has crept into the amount claimed. If it isn't a medical expense, it doesn't belong there."
    },
    {
     "n": 29,
@@ -714,7 +714,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Step four is applying the state-specific rules. Medicaid lien rules vary by state. Some states allow proportional reductions, attorney fee offsets or client hardship considerations. State law controls how any reduction is calculated, so the attorney decides which rule applies to the file. Your job is to know the state and gather the numbers."
+    "notes": "This is step four, and it's where the client's state really starts to matter. Medicaid lien rules vary by state, so what's available on one file may not be on the next. Some states allow proportional reductions. Some allow attorney fee offsets. Either one can make a real difference to what the client takes home, but only where the client's state allows it."
    },
    {
     "n": 30,
@@ -727,7 +727,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Step four is applying the state-specific rules. Medicaid lien rules vary by state. Some states allow proportional reductions, attorney fee offsets or client hardship considerations. State law controls how any reduction is calculated, so the attorney decides which rule applies to the file. Your job is to know the state and gather the numbers."
+    "notes": "Some states also weigh client hardship. Whichever of these applies, state law controls how the reduction is calculated. That's why the attorney decides which rule applies to the file, not you. Your job is simpler: know the client's state, and gather the numbers. Next, negotiating, in the states that allow it."
    },
    {
     "n": 31,
@@ -741,7 +741,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Step five is negotiating, if the state allows it. Negotiation depends on the state statute. Consider the settlement amount, the attorney fees and costs, and the client's net recovery when building the request. The warning matters: not all states allow negotiation, so confirm with the attorney before you ask for a reduction."
+    "notes": "Negotiating is step five, but only if the state allows it. Whether you can negotiate at all depends on the state statute. Where it's allowed, you're building a request, and you build it on the numbers. Start with the settlement amount. Then add the attorney fees and costs. Together, they show what the case brought in and what it cost to get there."
    },
    {
     "n": 32,
@@ -754,7 +754,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Step five is negotiating, if the state allows it. Negotiation depends on the state statute. Consider the settlement amount, the attorney fees and costs, and the client's net recovery when building the request. The warning matters: not all states allow negotiation, so confirm with the attorney before you ask for a reduction."
+    "notes": "The third number is the client's net recovery, what John Doe actually walks away with. Put those three together and you've got the basis for your request. Now the warning, because it matters. Not all states allow negotiation. So before you ask for any reduction, confirm with the attorney that you can. It's one quick check, and it keeps you from asking for something the state doesn't allow."
    },
    {
     "n": 33,
@@ -768,7 +768,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Step six is payment and case closure. Submit payment to the state Medicaid agency and obtain the lien release and satisfaction confirmation. Upload the documents to the case file and the lien tracking system. The case is not closed until the lien release is confirmed, so keep following up until it is in the file."
+    "notes": "Step six closes out the Medicaid workflow: payment and case closure. You submit payment to the state Medicaid agency. But sending the money is only half of it. You also need two things back. One is the lien release. The other is the satisfaction confirmation. They're your receipts, the proof that the lien has been paid."
    },
    {
     "n": 34,
@@ -781,7 +781,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 63",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Step six is payment and case closure. Submit payment to the state Medicaid agency and obtain the lien release and satisfaction confirmation. Upload the documents to the case file and the lien tracking system. The case is not closed until the lien release is confirmed, so keep following up until it is in the file."
+    "notes": "Once you have them, upload the documents to two places, the case file and the lien tracking system. And here's the rule to hold onto. The case is not closed until the lien release is confirmed. Paid doesn't mean closed. So if the release hasn't come in, you keep following up until it's in the file. Next, an example of how this runs in some states."
    },
    {
     "n": 35,
@@ -795,7 +795,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Now the VA workflow. The first step is to identify VA care: determine whether the client received care at a VA hospital or VA clinic. Only accident-related care is subject to the lien. Check EOBs, VA medical records or provider letters to find out where the client was treated."
+    "notes": "Now the VA workflow. Step one is to identify VA care, which means finding out whether the client received care at a VA hospital or a VA clinic. Say John Doe is a veteran, and after the accident he was seen at a VA clinic. That's the care this whole workflow is about, because it's where a VA lien can come from."
    },
    {
     "n": 36,
@@ -808,7 +808,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Now the VA workflow. The first step is to identify VA care: determine whether the client received care at a VA hospital or VA clinic. Only accident-related care is subject to the lien. Check EOBs, VA medical records or provider letters to find out where the client was treated."
+    "notes": "Two things to keep straight. First, only accident-related care is subject to the lien. If John Doe also goes to the VA for something unrelated to the accident, that care isn't part of the lien. Second, to find out where he was treated, check the EOBs, the VA medical records, or provider letters. Next, how the VA asserts its claim."
    },
    {
     "n": 37,
@@ -822,7 +822,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Step two is the VA's assertion of its claim. The VA asserts its lien under 38 U.S.C. section 1729 and claims reimbursement from the client's settlement. Provide the VA with the accident details, attorney information and insurance details. The VA must be notified of the personal injury claim, and timely reporting prevents disputes or delays later."
+    "notes": "The VA's move comes in step two. It asserts its lien under 38 U.S.C. section 1729, and it claims reimbursement from the client's settlement. Your side of this step is giving the VA what it needs: the accident details, the attorney information, and the insurance details. Have all three ready before you reach out."
    },
    {
     "n": 38,
@@ -835,7 +835,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Step two is the VA's assertion of its claim. The VA asserts its lien under 38 U.S.C. section 1729 and claims reimbursement from the client's settlement. Provide the VA with the accident details, attorney information and insurance details. The VA must be notified of the personal injury claim, and timely reporting prevents disputes or delays later."
+    "notes": "The VA must be notified of the personal injury claim. That part isn't optional. And timing matters too, because timely reporting is what prevents disputes or delays later. Report late, and you're inviting exactly those problems. So when you spot VA care on a file, get that notice out early. Then it's on to the charges themselves."
    },
    {
     "n": 39,
@@ -850,7 +850,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Step three is requesting itemized charges. Ask the VA for a detailed breakdown of charges and review it carefully for accident relation, dates of service, and services that are not covered or unrelated. Only accident-related treatment can be reimbursed, and documentation is key for both the review and any negotiation."
+    "notes": "For step three, you ask the VA for itemized charges, a detailed breakdown rather than one total. Then you review it carefully, line by line, with three questions in mind. Is this charge related to the accident? Do the dates of service fit? And is anything on here a service that's not covered, or unrelated? You can't answer any of those from a single number, which is why the breakdown matters."
    },
    {
     "n": 40,
@@ -863,7 +863,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Step three is requesting itemized charges. Ask the VA for a detailed breakdown of charges and review it carefully for accident relation, dates of service, and services that are not covered or unrelated. Only accident-related treatment can be reimbursed, and documentation is key for both the review and any negotiation."
+    "notes": "That careful review pays off, because only accident-related treatment can be reimbursed. So every unrelated charge you catch is one the VA can't be paid back for. And documentation is key, both for the review and for any negotiation that comes after it. If it isn't documented, it's much harder to argue. You'll need every argument you've got, because negotiating with the VA is limited."
    },
    {
     "n": 41,
@@ -877,7 +877,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Step four is limited negotiation. The VA may allow reductions based on hardship, or adjustments according to statutory formulas. But negotiation is very limited compared to ERISA, and most reductions require attorney review. So prepare the hardship facts and the numbers, and let the attorney decide whether to make the request."
+    "notes": "Step four with the VA is negotiation, and it's limited from the start. The VA may allow two kinds of relief. One is a reduction based on hardship. The other is an adjustment according to statutory formulas. Listen to that word \"may.\" Neither one is guaranteed. So don't present either one as something the client can count on."
    },
    {
     "n": 42,
@@ -890,7 +890,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Step four is limited negotiation. The VA may allow reductions based on hardship, or adjustments according to statutory formulas. But negotiation is very limited compared to ERISA, and most reductions require attorney review. So prepare the hardship facts and the numbers, and let the attorney decide whether to make the request."
+    "notes": "Compared with ERISA, negotiation with the VA is very limited. And most reductions require attorney review. So your role here is preparation. Pull together the hardship facts and the numbers. Then let the attorney decide whether to make the request at all. That's the split: you prepare, and the attorney decides."
    },
    {
     "n": 43,
@@ -904,7 +904,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "The last step is payment and case closure. Submit payment to the VA for the final lien amount, obtain proof of satisfaction or a release, and upload it to the case file and the lien tracking system. The lien is not closed until the release is confirmed, and good documentation keeps the firm compliant and avoids liability."
+    "notes": "Last step: payment and case closure. You submit payment to the VA for the final lien amount. Then you get proof of satisfaction or a release. That document goes in two places, the case file and the lien tracking system. Getting the document isn't enough. It has to be uploaded."
    },
    {
     "n": 44,
@@ -917,7 +917,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "The last step is payment and case closure. Submit payment to the VA for the final lien amount, obtain proof of satisfaction or a release, and upload it to the case file and the lien tracking system. The lien is not closed until the release is confirmed, and good documentation keeps the firm compliant and avoids liability."
+    "notes": "Before you call it done, remember this. The lien is not considered closed until the release is confirmed. Sending the payment isn't the finish line. The confirmed release is. And keep your documentation tight the whole way through, because good documentation is what keeps the firm compliant, and it's how we avoid liability. That completes the VA workflow."
    }
   ]
  },
@@ -934,7 +934,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 6",
     "handout": "/handouts/std-hs1.pdf",
-    "notes": "We start with the definition, because everything else builds on it. Subrogation is the health insurer asking to be paid back by the responsible party, or that party's insurance, for medical bills it paid for our client. The key words are legally accountable: someone else caused the injury, so the plan wants its money back out of the recovery. For a Settlement and Liens Specialist, every health insurance payment on an injury case is a potential lien to resolve before the client is paid."
+    "notes": "Today is all about health insurance subrogation, and we'll start with the definition, because everything else builds on it. Subrogation is the health insurer asking to be paid back for the medical bills it paid for our client. It asks the responsible party, or that party's insurance. The words to hold on to are 'legally accountable.' Someone else caused the injury, so the plan wants its money back out of the recovery. For you, as a Settlement and Liens Specialist, that means every health insurance payment on an injury case is a potential lien, and it has to be resolved before the client is paid."
    },
    {
     "n": 2,
@@ -946,7 +946,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 7",
     "handout": "/handouts/std-hs1.pdf",
-    "notes": "This slide states the basis of the right. When a health insurer pays for treatment caused by someone else, it has a right to recover those costs from the at-fault party. In practice, that right usually reaches us as a claim against the settlement. A common mistake is assuming that because the client paid premiums, the plan has no claim. The premiums bought coverage, not a free pass on reimbursement. So where does the plan expect to be repaid from? The injury recovery."
+    "notes": "The plan's right to be paid back rests on one simple idea. When a health insurer covers medical costs from an accident someone else caused, it has the right to recover those costs from the at-fault party. In practice, that right usually reaches us as a claim against the settlement. A lot of people trip up here. They assume that because the client paid their premiums, the plan has no claim. It doesn't work that way. The premiums bought coverage, not a free pass on reimbursement. So where does the plan expect to be repaid from? The injury recovery."
    },
    {
     "n": 3,
@@ -958,7 +958,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 8",
     "handout": "/handouts/std-hs1.pdf",
-    "notes": "Keep this in perspective. What the health plan pays is usually a discounted, contracted amount, not the full amount the hospital billed. So the amount the plan asks back is often much smaller than the gross bills on the file. That is good news for the client, and it is why we want bills run through health insurance. When you explain this to a client, frame it as a benefit: having coverage usually shrinks what has to be paid back."
+    "notes": "Keep this in perspective, though. What the health plan pays is usually a discounted, contracted amount, not the full amount the hospital billed. Say John Doe's hospital bills look big on paper. What his plan asks back is often much smaller than those gross bills, because it paid the discounted rate. That's good news for him, and it's exactly why we want bills run through health insurance. When you explain this to a client, frame it as a benefit. Having coverage usually shrinks what has to be paid back."
    },
    {
     "n": 4,
@@ -972,7 +972,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 2, slide 13",
     "handout": "/handouts/std-hs2.pdf",
-    "notes": "This is the workflow in three steps. There is a car accident. Health insurance pays, which the slide calls health insurance compensation. Then subrogation follows, where the plan seeks to be reimbursed. Notice the order: the lien is resolved after the case pays out, but our work on it should start long before. If we only discover the health plan at settlement, we lose time. Ask yourself: at which step should a Settlement and Liens Specialist first think about the health insurance lien?"
+    "notes": "The whole process fits in three steps. There's a car accident. Health insurance pays, and that's what 'health insurance compensation' means here. Then subrogation follows, and the plan looks to be reimbursed. Pay attention to the order. The lien gets resolved after the case pays out, but our work on it should start long before that. If we only find out about the health plan at settlement, we've already lost time. Let me put it to you. Which of those three steps is where you should first start thinking about the health insurance lien? (Take a few answers.)"
    },
    {
     "n": 5,
@@ -987,7 +987,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 2, slide 45",
     "handout": "/handouts/std-hs2.pdf",
-    "notes": "Here is who actually handles the recovery, in three steps. The health insurance pays the hospital expenses. The health insurer then engages a subrogation company to reclaim those expenses. The subrogation company goes after the at-fault insurance or the law firm that resolved the case. So the name on the lien letter is often a vendor, not the carrier. When the client is represented, that vendor works with us."
+    "notes": "Who actually chases the money? It's not always the health plan. The plan pays the hospital expenses, then brings in a subrogation company to reclaim them, and that company goes after the at-fault insurance or the law firm that resolved the case. In practice, the name on the lien letter is often a vendor, not the carrier. Don't let that throw you. The vendor is the go-between, recovering for the plan. And when the client is represented, as ours are, that vendor works with us."
    },
    {
     "n": 6,
@@ -999,7 +999,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 2, slide 53",
     "handout": "/handouts/std-hs2.pdf",
-    "notes": "So how do you find out which subrogation company manages the lien for a particular health plan? You contact the provider, meaning the health insurance company, and ask for the information. Have the client's details ready when you call, and write down who you spoke with, the vendor name, and any reference number they give you. Ask yourself: what would you want written in the file before you hang up?"
+    "notes": "So if a vendor's handling the lien, how do you find out which one? You contact the provider, which here means the health insurance company, and ask them. Have the client's details ready before you call. Now, a question for you. Before you hang up, what do you want written in the file? (Give them a few seconds.) Three things. Who you spoke with, the vendor name, and any reference number they gave you."
    },
    {
     "n": 7,
@@ -1011,7 +1011,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 2, slide 15",
     "handout": "/handouts/std-hs2.pdf",
-    "notes": "The first type is employer-sponsored insurance. It is provided by employers as a benefit to employees and often covers the employee and their family, with the employer paying a portion of the premium. This is one of the most common types you will see on injury files. When a client says their insurance is through work, write that down right away, because the kind of employer plan can affect the reimbursement rules that apply."
+    "notes": "We'll start with the first type of health insurance, employer-sponsored. Employers provide it as a benefit to their employees. It often covers the employee's family as well, and the employer pays a portion of the premium. It's one of the most common types you'll see on injury files. So when a client tells you their insurance is through work, write that down right away. The kind of employer plan they have can affect which reimbursement rules apply, and that's where ERISA comes in."
    },
    {
     "n": 8,
@@ -1024,7 +1024,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 2, slide 17",
     "handout": "/handouts/std-hs2.pdf",
-    "notes": "Here are the government programs. Medicare is the federal program for people sixty-five and older and some younger people with disabilities. Medicaid is a joint federal and state program for low-income individuals and families. CHIP, the Children's Health Insurance Program, covers children in low-income families who do not qualify for Medicaid but still need affordable coverage. A common mistake is mixing up Medicare and Medicaid when talking to clients, so be careful with those two names."
+    "notes": "Now the government programs, starting with two names that sound almost the same. Medicare is the federal program for people 65 and older, and for some younger people with disabilities. Medicaid is a joint federal and state program for low-income individuals and families. Mixing those two up when you're talking to clients is a common mistake. Be careful with the names, and if you're not sure which program a client is on, check before you say it."
    },
    {
     "n": 9,
@@ -1036,7 +1036,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 2, slide 17",
     "handout": "/handouts/std-hs2.pdf",
-    "notes": "Here are the government programs. Medicare is the federal program for people sixty-five and older and some younger people with disabilities. Medicaid is a joint federal and state program for low-income individuals and families. CHIP, the Children's Health Insurance Program, covers children in low-income families who do not qualify for Medicaid but still need affordable coverage. A common mistake is mixing up Medicare and Medicaid when talking to clients, so be careful with those two names."
+    "notes": "There's a third program on the list: CHIP, the Children's Health Insurance Program. It's for children in low-income families who don't qualify for Medicaid but still need affordable coverage. That means a child can fall outside Medicaid and still have government coverage through CHIP. Keep that in mind when you're working out who paid for a child's treatment. Next, we turn to Medicare."
    },
    {
     "n": 10,
@@ -1048,7 +1048,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 9",
     "handout": "/handouts/std-hs5.pdf",
-    "notes": "This slide covers ERISA plans, which are employer-sponsored health plans. The tricky part is identifying them, because an ERISA member's card often looks just like an ordinary HMO card. That is why we request the plan documents. The US Airways v. McCutchen case is the reminder that the plan's terms matter, so we need to see them before assuming anything about the lien. Ask the group: what do we request when we suspect ERISA?"
+    "notes": "ERISA plans are employer-sponsored health plans, and the hard part usually isn't the law. It's spotting them. A member's card for an ERISA plan can look just like any ordinary HMO card, so the card alone won't tell you. That's why we ask for the plan documents. Think of US Airways v. McCutchen as your reminder: the plan's own terms matter, so we read them before we assume anything about the lien. Quick check before we move on. When you suspect a plan is ERISA, what do you request? (Listen for: the plan documents.)"
    },
    {
     "n": 11,
@@ -1060,7 +1060,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 16",
     "handout": "/handouts/std-hs5.pdf",
-    "notes": "Now a contrast. When the client buys their own health insurance rather than getting it through an employer, the insurer may not have a subrogation claim at all, so the client may owe nothing back. You will learn this when you open the health insurance claim. Even then, document it: note who confirmed there is no claim, so the file is clean at closing."
+    "notes": "Not every health plan comes with a lien. If the client pays for their own health insurance, rather than getting it through an employer, the insurer may not have a subrogation claim at all. That means the client may owe nothing back to their health insurance provider. You'll find this out when you open the health insurance claim, so don't be surprised if there's no lien. Even then, document it. Write down who confirmed there's no claim, so the file is clean at closing."
    },
    {
     "n": 12,
@@ -1073,7 +1073,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 10",
     "handout": "/handouts/std-hs1.pdf",
-    "notes": "How do we spot a subrogation opportunity? Look at four things on every file: whether EMS or an ambulance was involved, which hospital the client went to, what treatments and procedures were done, and what health insurance the client has. Each one tells you where bills were generated and who may have paid them. An ambulance ride and an emergency room visit almost always produce bills that a health plan may pay and later claim back."
+    "notes": "How do you spot a subrogation opportunity? There are four things to look at on every file, and we'll take them two at a time. First, was EMS or an ambulance involved? Second, which hospital did the client go to? Say John Doe was taken by ambulance to the emergency room. That ride and that ER visit almost always produce bills, and those are bills a health plan may pay and later claim back."
    },
    {
     "n": 13,
@@ -1086,7 +1086,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 10",
     "handout": "/handouts/std-hs1.pdf",
-    "notes": "How do we spot a subrogation opportunity? Look at four things on every file: whether EMS or an ambulance was involved, which hospital the client went to, what treatments and procedures were done, and what health insurance the client has. Each one tells you where bills were generated and who may have paid them. An ambulance ride and an emergency room visit almost always produce bills that a health plan may pay and later claim back."
+    "notes": "The other two are the treatments and procedures the client had, and the health insurance they have. Put all four together and you've got a clear picture of the file, because each one tells you where bills were generated and who may have paid them. That's really what you're hunting for. Once you've spotted the opportunity, the next step is getting subrogation started."
    },
    {
     "n": 14,
@@ -1099,7 +1099,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 14",
     "handout": "/handouts/std-hs1.pdf",
-    "notes": "This slide is about timing. From the date of loss, medical providers often have a limited window, typically thirty to ninety days, to submit a claim to the health insurance. Some allow more than ninety days depending on the client's plan. Why does this matter to us? If the bill is not submitted in time, the client could be left holding the full charge. Getting insurance information to providers early protects the client."
+    "notes": "Getting subrogation started comes down to timing. Counting from the date of loss, medical providers often give a limited window, typically 30 to 90 days, to get a claim submitted to the health insurance. Some allow more than 90 days, depending on the type of plan the client has. Here's why that matters to us. If the bill isn't submitted in time, the client could be left holding the full charge. Get the insurance information to the providers early. That's how you protect the client."
    },
    {
     "n": 15,
@@ -1111,7 +1111,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 17",
     "handout": "/handouts/std-hs1.pdf",
-    "notes": "Here is the key objective of this phase. We want every hospital bill submitted to health insurance, rather than leaving the client to carry the full medical expense. That ties back to the discounted rate we discussed. If a hospital sends the client a full balance statement, that may be a sign the bill never went to insurance. Follow up, give the provider the insurance details, and confirm it was submitted."
+    "notes": "Which brings us to the key objective of this phase. Every hospital bill should go to the health insurance, so the client isn't left carrying the full medical expense. Remember the discounted rate from earlier? This is where it pays off for the client. Now, a warning sign to watch for. If the hospital sends the client a statement for the full balance, the bill may never have gone to insurance. Follow up with the provider and give them the insurance details, then confirm the bill was actually submitted."
    },
    {
     "n": 16,
@@ -1123,7 +1123,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 25",
     "handout": "/handouts/std-hs1.pdf",
-    "notes": "Here is the exception to the rule we saw earlier. Normally we open subrogation only when the client went to a hospital and used health insurance. Medicare clients are different: subrogation should be initiated as soon as the case is set up, whether or not they treated under Medicare. Don't wait to see if Medicare paid anything. So when do we open Medicare subrogation? At case setup, every time."
+    "notes": "There's one big exception to what we've just covered. Normally, we open subrogation only when the client went to a hospital and used their health insurance. Medicare clients are different. For them, subrogation should be started as soon as the case is set up, whether or not they treated under Medicare. Don't wait to see if Medicare paid anything. So if anyone asks you when we open Medicare subrogation, the answer is at case setup. Every time."
    },
    {
     "n": 17,
@@ -1135,7 +1135,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 26",
     "handout": "/handouts/std-hs1.pdf",
-    "notes": "Now some critical details in the workflow. When you notify the plan, the LOR should go to the subrogation department together with a signed HIPAA form. The LOR tells them we represent the client, and the HIPAA form allows them to share the client's health information with us. A common mistake is sending the LOR alone and then waiting weeks, only to find the request was not processed."
+    "notes": "Now a few details that can make or break this process. When you notify the plan, your LOR, the letter of representation, goes to the subrogation department together with a signed HIPAA form. They do different jobs. The LOR tells them we represent the client. The HIPAA form lets them share the client's health information with us. Where people go wrong is sending the LOR on its own, waiting weeks, and then finding out the request was never processed. Send them as a pair."
    },
    {
     "n": 18,
@@ -1147,7 +1147,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 27",
     "handout": "/handouts/std-hs1.pdf",
-    "notes": "Sending is not the same as receiving. Make sure the subrogation department actually received your letter of representation. Call or check, confirm they have it, and note who confirmed and when. Letters get misrouted and faxes fail. If you don't confirm, you may find out months later that no file was opened, and then you are scrambling at settlement. Make confirmation a routine step."
+    "notes": "Sending isn't the same as receiving. Once your letter of representation goes out, make sure the subrogation department actually has it. Call or check, and once they confirm it's there, note who confirmed it and when. Letters get misrouted. Faxes fail. If you don't confirm, you may find out months later that no file was ever opened, and then you're scrambling at settlement. Make confirmation a routine step, every time you send one."
    },
    {
     "n": 19,
@@ -1159,7 +1159,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 30",
     "handout": "/handouts/std-hs1.pdf",
-    "notes": "This is a critical detail. Refrain from sharing the defendant's auto insurance details with the health insurer. If you do, the plan may notify the defendant's carrier about the health insurance, which can lead to a lien on the file. If the subrogation department says it needs the auto insurance details, that becomes a decision to make deliberately, not something you volunteer. When unsure, escalate to your supervisor or attorney."
+    "notes": "This last detail is about what you don't share. Don't give the health insurer the defendant's auto insurance details. If you do, the plan may notify the defendant's carrier about the health insurance, and that can lead to a lien on the file. Sometimes the subrogation department will say it needs those auto details. At that point, releasing them becomes a deliberate decision, not something you volunteer. And if you're unsure, escalate it to your supervisor or the attorney."
    },
    {
     "n": 20,
@@ -1171,7 +1171,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 1, slide 32",
     "handout": "/handouts/std-hs1.pdf",
-    "notes": "Let's define the letter of representation. An LOR is a formal document from the lawyer or law firm stating that we represent the client. In health subrogation it does two jobs: it establishes the attorney-client relationship, and it directs all communications to the attorney. That matters because we want lien notices, ledgers and final amounts coming to us, so nothing is missed. Who should the plan contact once our LOR is on file? Us."
+    "notes": "We keep mentioning the LOR, so here's what it actually is. A letter of representation is a formal document from the lawyer or law firm saying we represent the client. In health subrogation it does two jobs. It establishes the attorney-client relationship, and it directs all communications to the attorney. That second job is a big deal for us. We want the lien notices, the ledgers and the final amounts coming to us, so nothing gets missed. So once our LOR is on file, who should the plan be contacting? Us."
    },
    {
     "n": 21,
@@ -1185,7 +1185,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 4",
     "handout": "/handouts/std-hs3.pdf",
-    "notes": "This is the health insurance subro work flow from start to finish, in two parts. It begins at intake. Then we open the third-party or first-party claim, prepare the client information, send the letter of representation and HIPAA, and put the health insurance company on notice. Notice that all of this happens early, long before there is any lien amount to review. Ask yourself: which of these steps depends on what the client told us at intake?"
+    "notes": "Time to put it all in order: the health insurance subro work flow, from start to finish. It begins at intake. From there, we open the claim, either third-party or first-party, and we prepare the client information. We'll take the rest a couple of steps at a time. As we go, keep one question in mind, because I'll come back to it in a minute. Which of these steps depends on what the client told us at intake?"
    },
    {
     "n": 22,
@@ -1198,7 +1198,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 4",
     "handout": "/handouts/std-hs3.pdf",
-    "notes": "This is the health insurance subro work flow from start to finish, in two parts. It begins at intake. Then we open the third-party or first-party claim, prepare the client information, send the letter of representation and HIPAA, and put the health insurance company on notice. Notice that all of this happens early, long before there is any lien amount to review. Ask yourself: which of these steps depends on what the client told us at intake?"
+    "notes": "Next, we send the LOR together with the HIPAA form, and we put the health insurance company on notice. Look at when all of this happens. It's early, long before there's any lien amount to review. None of it waits for a number. So, back to that question. Looking at everything up to this point, which steps depended on what the client told us at intake? (Pause for answers.)"
    },
    {
     "n": 23,
@@ -1211,7 +1211,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 4",
     "handout": "/handouts/std-hs3.pdf",
-    "notes": "Continuing the flow, we set up the health insurance subro claim, generate the subrogation letter, send it to the subrogation company, and then confirm receipt and follow up after sixty days. Keep in mind that the step seven slides later say to verify receipt within fifteen to thirty days. Treat the early call as confirming the letter arrived, and the later follow-up as chasing the lien itself."
+    "notes": "Back to the flow for the second half. Once the health insurance company is on notice, we set up the health insurance subro claim, and then we generate the subrogation letter. Notice how the work shifts at this point. Up to now, it's mostly been about opening claims and giving notice. From here on, it's about the subrogation company, starting with getting that letter to them."
    },
    {
     "n": 24,
@@ -1224,7 +1224,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 4",
     "handout": "/handouts/std-hs3.pdf",
-    "notes": "Continuing the flow, we set up the health insurance subro claim, generate the subrogation letter, send it to the subrogation company, and then confirm receipt and follow up after sixty days. Keep in mind that the step seven slides later say to verify receipt within fifteen to thirty days. Treat the early call as confirming the letter arrived, and the later follow-up as chasing the lien itself."
+    "notes": "Then the subro letter goes to the subrogation company, and we confirm receipt and follow up after 60 days. Don't let the timing confuse you. Step seven of this process has you verify receipt within fifteen to thirty days, so it can look like two deadlines for the same thing. They're really two different calls. The early one confirms the letter arrived. The 60-day follow-up is where you chase the lien itself. Next up, the subro checklist."
    },
    {
     "n": 25,
@@ -1234,7 +1234,7 @@ window.CS_DECKS = {
     "text": [],
     "from": "Health Insurance Subrogation Training · Day 3, slide 5",
     "handout": "/handouts/std-hs3.pdf",
-    "notes": "This is the subrogation checklist you will use on intake. It asks whether the client has health insurance, whether an uninsured client should apply for Medicaid, whether the client wants to use their health insurance, whether we have copies of the card, and whether a letter of representation went out to start subrogation. Then it lists where treatment happened: ambulance, hospital, urgent care with its name, and any other treatment on health insurance."
+    "notes": "You'll fill in this checklist at intake, so get to know it now. It opens with the insurance questions. Does the client have health insurance, and if not, should they apply for Medicaid? Do they want to use their health insurance? Have we got copies of the card? And has a letter of representation gone out to start subrogation? After that, it's about where they treated: the ambulance, the hospital, any urgent care along with its name, and any other treatment on health insurance."
    },
    {
     "n": 26,
@@ -1246,7 +1246,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 7",
     "handout": "/handouts/std-hs3.pdf",
-    "notes": "Here we cover the notice of lien. It is correspondence from the health insurance provider to the law firm saying it may have paid claims tied to the accident and expects reimbursement when the case concludes. Treat it as an official claim against the recovery. Log it, save it to the file, and update your lien tracking. A notice is not yet the final amount; it tells us the plan has an interest."
+    "notes": "Sooner or later, a notice of lien lands on your desk. It's a letter from the health insurance provider to the law firm, saying it may have paid claims tied to the accident and expects reimbursement when the case concludes. Treat it as an official claim against the recovery. Log it and save it to the file, then update your lien tracking. Just don't mistake it for the final amount. All a notice tells us is that the plan has an interest."
    },
    {
     "n": 27,
@@ -1258,7 +1258,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 25",
     "handout": "/handouts/std-hs3.pdf",
-    "notes": "Step seven is confirming receipt. Verify with the subrogation company within fifteen to thirty days that our letter was received and that a case has been set up on their side. The typical turnaround for the initial lien is thirty days. So if you call at day twenty and they have no record, you have time to resend before the delay builds."
+    "notes": "Step 7 is confirming receipt. Within 15 to 30 days, check with the subrogation company that our letter arrived and that they've set up a case on their side. The typical turnaround for the initial lien is 30 days, so the timing matters. If you call partway through that window and they've got no record of the letter, you still have time to resend it before the delay builds. Wait until the lien is late to find out, and that time's gone."
    },
    {
     "n": 28,
@@ -1270,7 +1270,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 26",
     "handout": "/handouts/std-hs3.pdf",
-    "notes": "Some companies ask for first-party or third-party insurance information. Instead, we can provide a lien protection letter, which guarantees that the lien will be settled when the case resolves. It is a commitment that we will protect the lien out of the settlement, so only send it when it is appropriate and approved on the file."
+    "notes": "One more thing that can come up at this step. Some companies want the first-party or third-party insurance information. Instead of handing that over, we can provide a lien protection letter. It guarantees the lien will be settled when the case resolves. Think about what that means, though. It's a commitment from us to protect the lien out of the settlement. It's not something to send automatically. Send it only when it's appropriate and it's been approved on the file."
    },
    {
     "n": 29,
@@ -1283,7 +1283,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 29",
     "handout": "/handouts/std-hs3.pdf",
-    "notes": "If providers have the health insurance information and billed it correctly, give the claims time to process and request the lien again after a month. If a bill shows a health insurance payment but that claim is not on the lien, send an abundance letter. An incomplete lien now can turn into a surprise later, after funds have gone out."
+    "notes": "Step 8 is reviewing the lien, and the first question is whether it's complete. If the providers have the health insurance information and billed it correctly, give the claims time to process, and request the lien again after a month. But say a bill on John Doe's file shows a health insurance payment, and that claim isn't on the lien. That's when you send an abundance letter. Don't let it slide. An incomplete lien now can turn into a surprise later, after the funds have gone out."
    },
    {
     "n": 30,
@@ -1295,7 +1295,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 31",
     "handout": "/handouts/std-hs3.pdf",
-    "notes": "The other side of step eight is removing claims that do not belong. If unrelated claims are on the lien, send a request for removal. For example, a routine visit for an ongoing condition that has nothing to do with the accident should not be repaid out of the injury settlement. Be specific, so the request is easy to act on."
+    "notes": "That covers what's missing. The other side of step 8 is what shouldn't be there at all. If unrelated claims are on the lien, send a request for removal. A routine visit for an ongoing condition, something with nothing to do with the accident, shouldn't be repaid out of the injury settlement. When you write the request, be specific. Point to the claim and say why it doesn't belong, so it's easy for them to act on."
    },
    {
     "n": 31,
@@ -1308,7 +1308,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 35",
     "handout": "/handouts/std-hs3.pdf",
-    "notes": "When the case moves to settlement, request the final lien. Some companies require settlement information before they send it, so have those details ready. Then update the disbursement sheet with the final number so the closing statement is accurate. A common mistake is disbursing using an old interim figure instead of the final lien."
+    "notes": "When the case moves to settlement, you're at step 9: request the final lien. Some companies won't send it until they have the settlement information, so have those details ready. When the final number comes in, update the disbursement sheet with it, so the Closing Statement is accurate. And watch for a common mistake: disbursing on an old interim figure instead of the final lien. Before anything goes out, check that the number you're using is the final one."
    },
    {
     "n": 32,
@@ -1320,7 +1320,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 42",
     "handout": "/handouts/std-hs3.pdf",
-    "notes": "This slide is about judgment. Review the lien again to make sure all relevant bills are on it, and request removal of irrelevant ones. But weigh the cost-benefit. If a disputed charge is small and removing it would take hours of calls and letters, it may not be worth the fight. Pick your battles."
+    "notes": "After the bills have been submitted, review the lien again. Check that every relevant bill is on it, and request removal of the ones that don't belong. But this is also where your judgment comes in. Weigh the cost against the benefit. If a disputed charge is small and getting it removed would take hours of calls and letters, it may not be worth the fight. Some bills would cost you more in time than they're worth. Pick your battles."
    },
    {
     "n": 33,
@@ -1332,7 +1332,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 48",
     "handout": "/handouts/std-hs3.pdf",
-    "notes": "When reading the ledger, check that the dates and services are linked to the incident. Compare against your records to see whether all bills are accounted for. Decide whether to request bills and records, which usually depends on whether you need them for the demand. If you do not recognize a provider, research it online to see whether it connects to the collision."
+    "notes": "Reading the ledger is detail work. Check that the dates and services link to the incident, line by line. Then compare it with your own records to see whether every bill is accounted for, or whether something's missing. You'll also decide whether to request the bills and records, and that usually comes down to whether you need them for the demand. And if there's a provider you don't recognize, research it online to see whether it's connected to the collision."
    },
    {
     "n": 34,
@@ -1344,7 +1344,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 12",
     "handout": "/handouts/std-hs4.pdf",
-    "notes": "To open Medicare subrogation, you send a letter of representation and a HIPAA authorization to Medicare's Benefits Coordination & Recovery Center (the BCRC), or you open a claim in the Medicare portal. The sample card is shown again because you will need the client's Medicare information to do either. A common mistake is waiting to open the claim. Ask the group: where on the card do you find the Medicare number?"
+    "notes": "There are two ways to open Medicare subrogation. You can send a letter of representation and a HIPAA authorization to Medicare's Benefits Coordination & Recovery Center, the BCRC. Or you can open a claim in the Medicare portal. Either way, you'll need the client's Medicare information, which is why the sample card is back up. And don't wait to open the claim. That's a common mistake. Now take a look at the card. Where do you find the Medicare number? (Let them point it out.)"
    },
    {
     "n": 35,
@@ -1356,7 +1356,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 15",
     "handout": "/handouts/std-hs4.pdf",
-    "notes": "A conditional payment letter is a crucial document whenever Medicare has paid for treatment related to an injury or illness that another party is liable for. Those payments are called conditional because Medicare expects to be repaid from the recovery. Review the letter like any lien ledger: check the dates, the providers, and whether each charge relates to the accident."
+    "notes": "The conditional payment letter is one of the most important documents on a Medicare file. It matters whenever Medicare has paid for treatment related to an injury or illness that another party is liable for. Why 'conditional'? Because Medicare expects to be repaid from the recovery. When one comes in, review it the way you'd review any lien ledger. Look at the dates and the providers, and ask whether each charge actually relates to the accident."
    },
    {
     "n": 36,
@@ -1370,7 +1370,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 17",
     "handout": "/handouts/std-hs4.pdf",
-    "notes": "This is the law behind it, the Medicare Secondary Payer statute, at 42 U.S.C. 1395y(b)(2). Medicare may not pay if medical expenses can reasonably be expected to be paid under workers' compensation, auto, liability or no-fault insurance, including self-insurance. That is why Medicare is treated as secondary on injury cases. Ask the group: name the types of coverage listed here that put Medicare in the secondary position."
+    "notes": "Here's the law behind all of that: the Medicare Secondary Payer statute, at 42 U.S.C. 1395y(b)(2). Under it, Medicare may not pay if the medical expenses can reasonably be expected to be paid under certain other coverage, self-insurance included. That's why Medicare is treated as secondary on injury cases. Quick test for the room. Which types of coverage put Medicare in the secondary position? (Listen for: workers' compensation, auto, liability and no-fault insurance, including self-insurance.)"
    },
    {
     "n": 37,
@@ -1383,7 +1383,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 20",
     "handout": "/handouts/std-hs4.pdf",
-    "notes": "Double damages means up to twice the lien amount (the Medicare Secondary Payer Act). If Medicare's lien is not paid, Medicare can claim that from any responsible party, and the list includes the defendant's insurer, the client's insurer, or the law firm. So an unpaid Medicare lien is a risk to the firm, not just to the client. Ask the group: who can Medicare pursue if the lien goes unpaid?"
+    "notes": "Double damages is why Medicare lien letters get so much attention. Under the Medicare Secondary Payer Act, it means up to twice the lien amount. If Medicare's lien isn't paid, Medicare can claim that from any responsible party. Here's one for you. Who can Medicare go after if the lien goes unpaid? (Wait for a couple of answers.) That can be the defendant's insurer, the client's insurer, or the law firm. That last one is us. An unpaid Medicare lien isn't just the client's problem. It's a risk to the firm."
    },
    {
     "n": 38,
@@ -1395,7 +1395,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 31",
     "handout": "/handouts/std-hs4.pdf",
-    "notes": "Once the case settles and you request the final lien, Medicare requires you to complete the settlement detail document. That information lets Medicare calculate what it is owed and assess whether the case qualifies for a reduction. Make sure the figures match the settlement documents and closing statement exactly, including fees and costs, because inconsistent numbers lead to delays."
+    "notes": "Once the case settles and you've requested the final lien, Medicare will require you to complete the settlement detail document. That's what lets Medicare work out what it's owed, and whether the case qualifies for a reduction. Fill it in carefully. Every figure on it should match the settlement documents and the Closing Statement exactly, fees and costs included. If the numbers don't line up, expect delays. Check them against each other before anything goes to Medicare."
    },
    {
     "n": 39,
@@ -1408,7 +1408,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 32",
     "handout": "/handouts/std-hs4.pdf",
-    "notes": "This is Medicare's fixed percentage option. If the case settles for ten thousand dollars or less (the ceiling since October 2, 2023; it was five thousand before), Medicare will agree to accept twenty-five percent of the settlement amount, regardless of how large its lien is. As the slide says, this situation is quite uncommon, but know it exists and raise it with your attorney when a small Medicare case comes across your desk."
+    "notes": "This is Medicare's fixed percentage option. If the case settles for $10,000 or less, Medicare will agree to accept 25% of the settlement amount, regardless of how large its lien is. That $10,000 ceiling has been in place since October 2, 2023. Before that, it was five thousand dollars. It's quite uncommon, so you won't see it often. But know it exists, and when a small Medicare case comes across your desk, raise it with your attorney. Next, we'll go through the Medicare lien workflow step by step."
    },
    {
     "n": 40,
@@ -1421,7 +1421,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 50",
     "handout": "/handouts/std-hs4.pdf",
-    "notes": "Here is an example process from some states. Report the claim to the state Medicaid recovery unit. Receive the notice of lien. Once the case settles, get the final lien amount to negotiate or pay. Submit settlement details, including attorney fees, case expenses and the total recovery. After paying, obtain a lien release. Ask the group: which step do people most often skip at the very end?"
+    "notes": "Let me walk you through an example of the Medicaid process. It's how things run in some states, so treat it as one example, not a rule for everywhere. First, you report the third-party liability claim to the state Medicaid recovery unit. Then the Medicaid office places a lien on the case, and you receive the notice of Medicaid lien. That notice is your sign that Medicaid has an interest in the case."
    },
    {
     "n": 41,
@@ -1434,7 +1434,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 50",
     "handout": "/handouts/std-hs4.pdf",
-    "notes": "Here is an example process from some states. Report the claim to the state Medicaid recovery unit. Receive the notice of lien. Once the case settles, get the final lien amount to negotiate or pay. Submit settlement details, including attorney fees, case expenses and the total recovery. After paying, obtain a lien release. Ask the group: which step do people most often skip at the very end?"
+    "notes": "Two more steps sit in the middle. Once the case is settled, Medicaid provides a final lien amount, and that's the number you negotiate or pay. Then you submit the final settlement details to Medicaid, with a breakdown of the attorney fees, the case expenses and the total recovery amount. Have those numbers ready before you get there."
    },
    {
     "n": 42,
@@ -1446,7 +1446,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 50",
     "handout": "/handouts/std-hs4.pdf",
-    "notes": "Here is an example process from some states. Report the claim to the state Medicaid recovery unit. Receive the notice of lien. Once the case settles, get the final lien amount to negotiate or pay. Submit settlement details, including attorney fees, case expenses and the total recovery. After paying, obtain a lien release. Ask the group: which step do people most often skip at the very end?"
+    "notes": "And the last step. Quick question first. Which step do you think people most often skip at the very end? (Give them a few seconds.) After you pay Medicaid's lien, you obtain a lien release, and that's what finalizes the process. Paying the lien doesn't close it out. The release does, so don't treat the lien as done until you have it."
    },
    {
     "n": 43,
@@ -1456,7 +1456,7 @@ window.CS_DECKS = {
     "text": [],
     "from": "Health Insurance Subrogation Training · Day 4, slide 54",
     "handout": "/handouts/std-hs4.pdf",
-    "notes": "To finish, we compare Medicaid and Medicare side by side, and then look at dual-eligible beneficiaries, the clients who have both. Knowing which program pays first and which one recovers first will help you read the liens correctly and make sure neither program is missed at closing."
+    "notes": "To finish this section, we'll put Medicaid and Medicare side by side. Some clients have both. They're called dual-eligible beneficiaries, and they're the files where this comparison really earns its keep. When both programs are involved, you need to know which one pays first and which one recovers first. That's what helps you read the liens correctly, and it's how you make sure neither program gets missed at closing."
    },
    {
     "n": 44,
@@ -1471,7 +1471,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 54",
     "handout": "/handouts/std-hs4.pdf",
-    "notes": "This table pulls the two programs together. Medicaid is income-based, jointly funded by federal and state governments, state-administered, low or no cost, with coverage that varies by state, and it can recover from third-party payers. Medicare covers people sixty-five and older or younger people with certain disabilities, is federally funded and administered, has premiums, deductibles and copays, and recovers under the MSP Act."
+    "notes": "The first half of the comparison is about who qualifies and who's in charge. Medicaid is income-based. Medicare covers people 65 and older, or younger people with certain disabilities. On funding, Medicaid is a joint federal and state effort, and the state administers it under federal guidelines. Medicare is federally funded and federally administered. If you need a quick way to keep them apart, Medicaid is state-run and Medicare is federal."
    },
    {
     "n": 45,
@@ -1486,7 +1486,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 54",
     "handout": "/handouts/std-hs4.pdf",
-    "notes": "This table pulls the two programs together. Medicaid is income-based, jointly funded by federal and state governments, state-administered, low or no cost, with coverage that varies by state, and it can recover from third-party payers. Medicare covers people sixty-five and older or younger people with certain disabilities, is federally funded and administered, has premiums, deductibles and copays, and recovers under the MSP Act."
+    "notes": "The second half of the table starts with cost. Medicaid is low or no cost, and its coverage is comprehensive, though it varies by state. Medicare has premiums, deductibles and copayments, and its coverage is divided into Parts A, B, C and D. For your work, though, the last row is the one to remember. Medicaid can recover from third-party payers. Medicare recovers under the MSP Act. Either way, the program that paid has a way to get its money back, so treat both as liens to resolve."
    },
    {
     "n": 46,
@@ -1499,7 +1499,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 29",
     "handout": "/handouts/std-hs5.pdf",
-    "notes": "To request a reduction, the first step is identifying who actually holds the lien. It could be the client's health insurer, an auto insurer, or another party involved. Sending a reduction request to the wrong entity simply wastes time while the settlement sits. A common mistake is negotiating with one lien holder while a second is still unaddressed. How would you confirm you have found every lien holder?"
+    "notes": "Before you can get a reduction in writing, you need to know who to ask. The first step is identifying who actually holds the lien. It could be the client's health insurer, an auto insurer, or another party involved. Send your Reduction Request to the wrong entity and you've wasted time while the settlement sits. And watch for this common mistake: negotiating with one lien holder while a second one still hasn't been dealt with. So how would you confirm you've found every lien holder? (Let a few people answer.)"
    },
    {
     "n": 47,
@@ -1513,7 +1513,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 31",
     "handout": "/handouts/std-hs5.pdf",
-    "notes": "Step three is preparing the request. Draft a formal request that states the reason for the reduction, such as financial hardship or the portion of the settlement used for medical expenses, and attach supporting documents such as financial statements, medical bills and settlement details. A specific, documented request is far more persuasive than a one-line email asking for a discount."
+    "notes": "Skipping ahead to step three, which is preparing the Reduction Request. It's a formal request for a reduction in the lien amount, so draft it that way. And it has to give a reason. Financial hardship is one. The portion of the settlement used for medical expenses is another. Say one of those fits John Doe's case. Then that's the reason that goes in his request, stated plainly."
    },
    {
     "n": 48,
@@ -1525,7 +1525,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 31",
     "handout": "/handouts/std-hs5.pdf",
-    "notes": "Step three is preparing the request. Draft a formal request that states the reason for the reduction, such as financial hardship or the portion of the settlement used for medical expenses, and attach supporting documents such as financial statements, medical bills and settlement details. A specific, documented request is far more persuasive than a one-line email asking for a discount."
+    "notes": "Along with the reason, the request should include supporting documentation that justifies it. Think financial statements, medical bills and settlement details. Don't skip this part. A specific, documented request is far more persuasive than a one-line email asking for a discount, and the documents are what make it specific. Once your request goes out, it can come back one of three ways."
    },
    {
     "n": 49,
@@ -1540,7 +1540,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 34",
     "handout": "/handouts/std-hs5.pdf",
-    "notes": "A reduction request leads to one of three outcomes. It may be approved, and you pay the lower amount. It may be rejected, and the request is denied. Or the insurer may counter with a different amount, often asking for settlement information first. Whatever happens, get the result in writing, and do not accept a counter offer without checking with the attorney."
+    "notes": "So, three possible outcomes. Your request is approved, and you pay the lower amount. It's rejected, and the request is denied. Or the insurer counters with a different amount, and they'll often ask for settlement information before you decide. Whatever comes back, two things hold. Get the result in writing. And don't accept a counter offer without checking with the attorney first."
    },
    {
     "n": 50,
@@ -1553,7 +1553,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 37",
     "handout": "/handouts/std-hs5.pdf",
-    "notes": "Here is the basic UM and UIM subrogation process. After paying the client's medical expenses, the health insurer will assert a subrogation claim to recover those amounts from any available UM or UIM coverage. So a lien does not only attach to the at-fault driver's policy. A common mistake is assuming no lien applies because the money came from the client's own policy."
+    "notes": "The at-fault driver's policy isn't the only place a health plan looks for its money. After paying the client's medical expenses, the health insurer will assert a subrogation claim to recover those amounts from any UM or UIM coverage that's available. Say part of John Doe's recovery comes from his own UM or UIM coverage. A common mistake is assuming no lien applies because the money came from his own policy. The health plan can still come after it."
    },
    {
     "n": 51,
@@ -1565,7 +1565,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 42",
     "handout": "/handouts/std-hs5.pdf",
-    "notes": "This is coordination of benefits. When both PIP and health insurance are available, PIP usually pays first, and after PIP is exhausted health insurance may cover the remaining costs. Coordination ensures neither policy pays more than the total medical expenses. Track exactly what each paid, so a bill is not counted twice. Why does the payment order matter when you review a lien ledger?"
+    "notes": "When a client has both PIP and health insurance, PIP usually pays first. Once the PIP benefits are exhausted, health insurance may cover the remaining costs. That's coordination of benefits, and it's there to make sure neither policy pays more than the total medical expenses. Question for you. Why does that payment order matter when you're reviewing a lien ledger? (Listen for: so the same bill isn't counted twice.) That's why you track exactly what each one paid."
    },
    {
     "n": 52,
@@ -1579,7 +1579,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 48",
     "handout": "/handouts/std-hs5.pdf",
-    "notes": "This flow shows how subrogation can chain when PIP is involved. The health insurer or its subrogation company may seek reimbursement from the PIP carrier, and the PIP carrier in turn may seek recovery from the at-fault party's insurance. Practically, you may see more than one party with an interest in the same medical payments. How many reimbursement claims could you be tracking?"
+    "notes": "Add PIP to the picture and subrogation can turn into a chain. The health insurer, or its subrogation company, may seek reimbursement from the PIP carrier. The PIP carrier, in turn, may seek recovery from the at-fault party's insurance. In practice, that means more than one party can have an interest in the same medical payments. On a file like that, how many reimbursement claims could you be tracking? (Give them a few seconds.)"
    },
    {
     "n": 53,
@@ -1591,7 +1591,7 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 50",
     "handout": "/handouts/std-hs5.pdf",
-    "notes": "Let's summarize. Paying off subrogation liens means identifying and calculating every lien, negotiating reductions where needed, preparing and issuing payments, and keeping proper documentation and client communication throughout. Done carefully, every lien is resolved correctly and the client receives their settlement efficiently and without complications. The next few slides recap the key points of today's material."
+    "notes": "To pull today together, paying off subrogation liens comes down to a handful of jobs. You identify and calculate every lien. You negotiate reductions where they're needed. You prepare and issue the payments. And the whole way through, you keep proper documentation and keep the client informed. Do all of that carefully and every lien gets resolved correctly, and the client receives their settlement efficiently and without complications. That's the goal on every file."
    }
   ]
  },
@@ -1609,7 +1609,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 3",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Let's start with the basic definition. In a personal injury case, a lien is a legal claim placed on a portion of the injured person's settlement or court award by a third party who is owed money. The key point for you as a Settlement and Liens Specialist is the order of payment. Lienholders are repaid from the settlement funds before the injured person receives the rest. So every lien we miss or mishandle directly affects what the client takes home."
+    "notes": "We'll start today with the question everything else in this job rests on. What is a lien? In a personal injury case, it's a legal claim on part of the injured person's settlement or court award, placed there by a third party who's owed money. For you as a Settlement and Liens Specialist, the part that matters most is the order of payment. The lienholders are repaid from the settlement funds first, and the client receives the rest. That's why every lien we miss or mishandle directly affects what the client takes home. And a lien isn't the same thing as a debt, which is where we're going next."
    },
    {
     "n": 2,
@@ -1625,7 +1625,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 3",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "A lien and a debt are not the same thing, and the difference decides what we do. A lien is a legal claim on a specific asset, and in our cases that asset is the settlement. It comes from a statute, like Medicare, Medicaid, hospital and child support liens, from a contract, like a health plan or a letter of protection, or from a court. It is paid out of the settlement before the client receives anything, and if the firm disburses while ignoring it, the firm and the attorney can be liable to the lien holder. A debt is simply money the client owes, like a credit card or a loan. It is not attached to the settlement. It stays between the client and the creditor, and we never pay a client's ordinary debt from trust unless the client instructs it in writing and the attorney approves."
+    "notes": "Whether it's a lien or a debt decides what we do. A lien is a legal claim on a specific asset, and for us, that asset is the settlement. It comes from a statute, a contract or a court. Medicare, Medicaid, hospital and child support liens come from statute. Health plans and letters of protection are contracts. A lien is paid from the settlement before the client receives anything, and if the firm disburses while ignoring it, the firm and the attorney can be liable to the lien holder. A debt is money the client owes, like a credit card or a loan. It isn't attached to the settlement, so it stays between the client and the creditor. We never pay a client's ordinary debt from trust unless the client instructs it in writing and the attorney approves."
    },
    {
     "n": 3,
@@ -1640,7 +1640,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 3",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "So how do liens and subrogation connect? Subrogation is a right. When a health plan, Medicare, Medicaid or workers' compensation pays the client's accident bills, it steps into the client's shoes and gets the right to be repaid from the recovery. The lien is how that right is collected: the payer asserts it against the settlement. That is why every subrogation claim shows up on the file as a lien."
+    "notes": "How do liens and subrogation fit together? Subrogation is a right. When a health plan, Medicare, Medicaid or workers' comp pays the client's accident bills, it steps into the client's shoes, and that gives it the right to be repaid from the recovery. The lien is how that right actually gets collected. The payer asserts it against the settlement. So the right and the lien go hand in hand, and that's why every subrogation claim you come across will show up on the file as a lien."
    },
    {
     "n": 4,
@@ -1656,7 +1656,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 3",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "But the reverse is not true. A provider treating on a lien or a letter of protection, a funding company, a child support agency or a prior attorney all hold liens, yet none of them paid the client's bills as an insurer, so they are not subrogation. For you, the work is the same either way: identify it, verify it, ask for a reduction, and pay it before the client."
+    "notes": "The reverse isn't true, though. Not every lien is subrogation. Think about a provider treating the client on a lien or an LOP, a funding company, a child support agency or a prior attorney. They all hold liens, but none of them paid the client's bills as an insurer, so none of them is subrogation. Here's the good news. For you, the work doesn't change. Whatever kind of lien it is, you identify it, verify it, ask for a reduction, and pay it before the client gets their money."
    },
    {
     "n": 5,
@@ -1673,7 +1673,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 4",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "This table lists who might hold a lien and what each wants reimbursed. A health insurance provider wants back the medical bills it covered for the injury. Medical providers who treated on a lien basis, with no upfront payment, want payment for that treatment. Medicare and Medicaid want government-paid medical expenses. Workers' compensation wants benefits paid to the injured worker. And Veterans Affairs wants the cost of VA medical care for accident-related injuries."
+    "notes": "These are the parties who might be standing in line ahead of the client, and what each one wants back. A health insurer wants the medical bills it covered for the injury. A provider who treated on a lien basis never got paid upfront, so it wants payment for that treatment. Medicare and Medicaid want the medical expenses the government paid. Workers' comp wants the benefits it paid the injured worker. And the VA wants the cost of the care it gave for accident-related injuries. See the pattern? Each of them paid for or provided something tied to the injury, and each expects to be repaid from the settlement."
    },
    {
     "n": 6,
@@ -1689,7 +1689,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 4",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "The list continues. A child support agency can claim past-due child support, and it can attach to any legal settlement. Pre-settlement funding companies want back advances made to plaintiffs while the case was pending. Third party funding companies want what they paid a provider upfront, and they then hold the lien instead of the provider. Prior attorneys want costs for legal work performed before withdrawal or substitution. Keep this whole list in mind on every file."
+    "notes": "There's more. A child support agency can claim past-due child support, and that claim can attach to any legal settlement. Pre-settlement funding companies want back the advances they made to the plaintiff while the case was pending. Third party funding companies work a little differently. They pay a provider upfront, and from then on they hold the lien instead of the provider. And a prior attorney wants costs for the legal work done before they withdrew or were substituted out. Keep this whole list in your head whenever you open a file, because next we start working out how to find which ones are actually there."
    },
    {
     "n": 7,
@@ -1699,7 +1699,7 @@ window.CS_DECKS = {
     "text": [],
     "from": "The Lien Negotiator Role · Part 1, slide 5",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Now we move into Part One, how to identify liens. You cannot negotiate a lien you do not know about. Over the next slides we start with a case audit checklist, then walk through each type of lienholder: health insurance, Medicare, Veterans Affairs, workers' compensation, child support, pre-settlement funding, third party funding, and prior attorneys. For each one, focus on how you find out whether it exists."
+    "notes": "Part One is about finding liens, and there's a simple reason it comes first. You can't negotiate a lien you don't know about. We'll begin with a case audit, the checklist you'll run on each file. Then we'll take the lienholders one at a time: health insurance, workers' comp, child support, the funding companies and prior attorneys. For each one, keep a single question in front of you. How would I find out whether this lien exists on my file?"
    },
    {
     "n": 8,
@@ -1713,7 +1713,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 5",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Identifying liens starts with a case audit. These are the questions to ask on every file. Does the client have private health insurance? Have they received Medicare or Medicaid benefits? Have they been treated at a Veterans Affairs facility? Did any medical provider treat on a lien basis? A yes to any of these means there may be a lienholder waiting to be repaid from the settlement, so note it and follow up."
+    "notes": "The audit opens with who's been paying the client's medical bills. Does the client have private health insurance? Have they received Medicare benefits? What about Medicaid? A yes to any one of these means there may be a lienholder waiting to be repaid out of the settlement. These are questions you ask on every file, no exceptions. And ask each one on its own, even when an earlier answer seems to cover it."
    },
    {
     "n": 9,
@@ -1726,7 +1726,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 5",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Identifying liens starts with a case audit. These are the questions to ask on every file. Does the client have private health insurance? Have they received Medicare or Medicaid benefits? Have they been treated at a Veterans Affairs facility? Did any medical provider treat on a lien basis? A yes to any of these means there may be a lienholder waiting to be repaid from the settlement, so note it and follow up."
+    "notes": "Two more for the audit. Has the client been treated at a Veterans Affairs facility? And did any medical provider treat them on a lien basis, without being paid upfront? When you get a yes, to these or to any of the others, don't just tick a box. Note it in the file and follow up on it. That yes may be a lien you'll need to track down."
    },
    {
     "n": 10,
@@ -1739,7 +1739,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 5",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "The audit continues. Is there any pre-settlement funding or lawsuit loan? Is the client receiving workers' compensation benefits? Does the client owe child support? And was there a prior attorney on the case? Together these nine questions line up with the lienholders we just saw in the table. Work through all of them every time, because a single missed lien can hold up the disbursement or come back after the case is closed."
+    "notes": "Moving on through the audit. Has the client taken any pre-settlement funding, what you'll also hear called a lawsuit loan? And is the client receiving workers' compensation benefits? Give these the same attention as the health insurance questions. A single missed lien can hold up the disbursement, and everyone waits, the client included. Or it can come back after the case is closed, when the money has already gone out."
    },
    {
     "n": 11,
@@ -1752,7 +1752,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 5",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "The audit continues. Is there any pre-settlement funding or lawsuit loan? Is the client receiving workers' compensation benefits? Does the client owe child support? And was there a prior attorney on the case? Together these nine questions line up with the lienholders we just saw in the table. Work through all of them every time, because a single missed lien can hold up the disbursement or come back after the case is closed."
+    "notes": "Last two questions. Does the client owe child support? And was there a prior attorney on the case before us? That makes nine questions in all, and together they line up with the lienholders we saw in the table. Work through all nine every time, even the ones that feel unlikely for that client. First up, health insurance providers, and how you confirm them."
    },
    {
     "n": 12,
@@ -1766,7 +1766,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 6",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "For health insurance, follow these steps in order. First verify whether the client has health insurance and get their HI ID. Then check whether the client was taken to the emergency room. Review the hospital bill to see if health insurance covered any expenses. If there are paid hospital bills, call the insurer and ask whether they are handling the subrogation. Then file the subrogation claim, and finally get the final subrogation lien letter for the file."
+    "notes": "With health insurance, the order of the steps matters. Start by confirming that the client has health insurance at all, and get their HI ID. Then find out whether the client was taken to the emergency room. If they were, there'll be a hospital bill, so review it and see whether health insurance covered any of those expenses. What you find on that bill decides what happens next."
    },
    {
     "n": 13,
@@ -1780,7 +1780,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 6",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "For health insurance, follow these steps in order. First verify whether the client has health insurance and get their HI ID. Then check whether the client was taken to the emergency room. Review the hospital bill to see if health insurance covered any expenses. If there are paid hospital bills, call the insurer and ask whether they are handling the subrogation. Then file the subrogation claim, and finally get the final subrogation lien letter for the file."
+    "notes": "Say the bill shows health insurance paid part of it. That's your cue to pick up the phone. Call the insurer and ask whether they're handling the subrogation or not. Then file the subrogation claim. The last step is getting the final subrogation lien letter for the file. That letter puts the insurer's final lien in writing, so make sure it actually gets saved there."
    },
    {
     "n": 14,
@@ -1792,7 +1792,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 7",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Medicare works a little differently from private health insurance. If the client qualifies for Medicare, you contact the Medicare hotline to submit the subrogation claim. Pay attention to the last part of this slide: you do this regardless of whether the client was transported to the emergency room or not. So with Medicare, an ER visit is not the trigger. Qualifying for Medicare is enough to start the claim."
+    "notes": "Medicare works a little differently from private health insurance. If the client qualifies for Medicare, you contact the Medicare hotline to submit the subrogation claim. And you do that whether or not they were taken to the emergency room. That's the part to hold on to. With Medicare, the ER visit isn't the trigger. Qualifying for Medicare is enough to start the claim. Next, we'll walk through opening it."
    },
    {
     "n": 15,
@@ -1806,7 +1806,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 7",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Medicaid is the state's health program for people with limited income. When Medicaid pays for care related to the accident, the state has a statutory right to be repaid from the settlement, so it is a lien you must find on every file. Two things to know. First, the U.S. Supreme Court held in Arkansas versus Ahlborn in 2006 that the state can recover only from the part of the settlement that represents medical care, and each state sets its own formula for that. Second, many clients are in a Medicaid managed-care plan, and that plan may handle the recovery itself rather than the state agency. The attorney decides any argument about the formula; your job is to find the lien and get the numbers."
+    "notes": "Medicaid is the state's health program for people with limited income. When it pays for care related to the accident, the state has a statutory right to be repaid from the settlement, so it's a lien you have to look for on every file. Two things to know. First, the U.S. Supreme Court held in Arkansas v. Ahlborn, in 2006, that the state can recover only from the part of the settlement that represents medical care. Each state sets its own formula for that. Second, many clients are in a Medicaid managed-care plan, and that plan may handle the recovery itself instead of the state agency. Any argument about the formula is the attorney's call. Your job is to find the lien and get the numbers."
    },
    {
     "n": 16,
@@ -1822,7 +1822,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 7",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "To identify a Medicaid lien, ask the client at intake and look for a Medicaid card or a managed-care plan card. Check the hospital and provider bills for Medicaid payments, because clients do not always mention it. Then notify the state Medicaid recovery unit, or the contractor it uses, of the claim. Ask for the itemized payment ledger and check that only accident-related charges are on it; anything unrelated should come off. And as with every lien, get the final amount in writing before anything is disbursed."
+    "notes": "To spot a Medicaid lien, start at intake. Ask the client, and look for a Medicaid card or a managed-care plan card. Then check the hospital and provider bills for Medicaid payments, because clients don't always mention it. Once you know Medicaid's involved, notify the state Medicaid recovery unit, or the contractor it uses, about the claim. Ask for the itemized payment ledger and go through it. Only accident-related charges belong there, so anything unrelated should come off. And as with every lien, you get the final amount in writing before anything is disbursed."
    },
    {
     "n": 17,
@@ -1837,7 +1837,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 7",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "If the client was treated by Veterans Affairs, remember that each VA facility has a Revenue Office responsible for third-party recoveries. When you call, ask for three things. Ask for the Third-Party Liability Unit. Ask for confirmation of any active lien or subrogation claim. And ask for a copy of the lien or billing statement. That statement is what goes into the file and later into the net sheet."
+    "notes": "When a client has been treated by Veterans Affairs, start with the facility itself. Every VA facility has a Revenue Office, and that office is responsible for third-party recoveries. Call and ask for the Third-Party Liability Unit. Once you're through, ask them to confirm whether there's any active lien or subrogation claim. Then ask for a copy of the lien or the billing statement. That's the one not to forget, because the statement is what goes into the file, and later into the Net Sheet."
    },
    {
     "n": 18,
@@ -1852,7 +1852,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 8",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "A workers' compensation lien lets the employer's insurance carrier, or sometimes the employer itself, recover benefits it paid. That can include medical expenses, temporary disability payments, and permanent impairment benefits. So if the injury happened on the job, or the client is receiving comp benefits, expect that the carrier will want to be repaid from the settlement. On the next slide we look at how to identify one."
+    "notes": "Say John Doe was hurt at work. A workers' comp lien lets the employer's insurance carrier, or sometimes the employer itself, recover the benefits it paid him. And those benefits aren't only medical expenses. They can include temporary disability payments and permanent impairment benefits as well. So whenever an injury happened on the job, or a client is receiving comp benefits, expect the carrier to want repayment from the settlement. Next, how you find out whether there's one on the file."
    },
    {
     "n": 19,
@@ -1866,7 +1866,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 8",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Here is how to identify a workers' compensation lien. First, ask the client during intake. Second, check the court or comp board records. Third, contact the workers' comp carrier directly. Each step confirms the one before it. The client may not remember every benefit paid, so the records and the carrier are where you get the real picture before settlement funds are distributed."
+    "notes": "You find a comp lien by asking first and then checking. Start with the client during intake. Then look at the court or comp board records, and after that, contact the workers' comp carrier directly. Each step confirms the one before it. That matters, because the client may not remember every benefit they were paid. The records and the carrier give you the real picture, and you want that picture before any settlement funds are distributed."
    },
    {
     "n": 20,
@@ -1881,7 +1881,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 9",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Child support liens are statutory, meaning they come from law. They allow the government to collect unpaid child support from legal recoveries. This lien can attach to any lump-sum payment, including personal injury settlements, workers' compensation awards, and insurance payouts. So even though it has nothing to do with the accident, a child support lien can still take part of the client's settlement."
+    "notes": "Child support liens are statutory, which means they come straight from the law. They let the government collect unpaid child support out of legal recoveries, and they can attach to any lump-sum payment. A personal injury settlement is one. A workers' comp award or an insurance payout can be another. The thing to remember is that this lien has nothing to do with the accident, and it can still take part of the client's settlement."
    },
    {
     "n": 21,
@@ -1895,7 +1895,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 9",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "To identify a child support lien, start by asking the client during intake. Then check public records and agency databases. And watch for a notice of lien arriving on the file. Clients do not always volunteer this information, which is why the records check and the notice matter. If a notice comes in, make sure it is logged so it is handled before disbursement."
+    "notes": "Start by asking the client about child support at intake. But clients don't always volunteer it, and that's why the other two checks matter. Go through the public records and the agency databases. And keep an eye out for a notice of lien arriving on the file. When one does come in, make sure it's logged, so it's handled before disbursement."
    },
    {
     "n": 22,
@@ -1910,7 +1910,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 10",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Pre-settlement funding is a non-recourse cash advance based on the expected value of a pending claim. The company is repaid only if the plaintiff wins or settles. Clients usually use these funds for medical expenses, for rent, utilities, or living costs, and in some cases for legal expenses. Because many clients are under financial pressure while a case is pending, this kind of funding comes up often."
+    "notes": "Pre-settlement funding is a cash advance based on what a pending claim is expected to be worth. It's non-recourse, which in practice means the company is repaid only if the plaintiff wins or settles. As for what clients spend it on, it usually goes toward medical expenses, and that's only the start of the list."
    },
    {
     "n": 23,
@@ -1923,7 +1923,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 10",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Pre-settlement funding is a non-recourse cash advance based on the expected value of a pending claim. The company is repaid only if the plaintiff wins or settles. Clients usually use these funds for medical expenses, for rent, utilities, or living costs, and in some cases for legal expenses. Because many clients are under financial pressure while a case is pending, this kind of funding comes up often."
+    "notes": "It also goes on rent, utilities and other living costs, and in some cases on legal expenses. That tells you why this kind of funding comes up so often. Many clients are under financial pressure while their case is pending, and the bills don't stop because a case is open. Finding an advance on a file is normal. Treat it as a lien to identify like any other."
    },
    {
     "n": 24,
@@ -1938,7 +1938,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 10",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Here is what non-recourse means in practice. The client owes nothing if they lose the case, but repayment is required if funds are recovered. Since our cases are settling, assume repayment is due. To identify this lien, ask the client, check for funding agreements or notices in the file, and contact the funding company to confirm what is owed."
+    "notes": "Non-recourse is easiest to see with an example. If John Doe took an advance and then lost his case, he'd owe the funding company nothing. But if funds are recovered, repayment is required. Our cases are working toward a settlement, so assume repayment will be due. To find out whether there's an advance, ask the client, look in the file for funding agreements or notices, and contact the funding company to confirm what's owed."
    },
    {
     "n": 25,
@@ -1950,7 +1950,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 11",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Third-party funding companies advance funds to personal injury plaintiffs and to medical providers in exchange for a lien on a future settlement. These are non-recourse loans or assignments. Remember from the table that when a funder pays a provider upfront, the funder then holds the lien instead of the provider. Every one of these must be identified, tracked, and resolved before settlement funds are distributed."
+    "notes": "Third-party funding companies advance money to personal injury plaintiffs, and to medical providers too, in exchange for a lien on a future settlement. These are non-recourse loans or assignments. Remember from the table that when a funder pays a provider upfront, the funder then holds the lien, not the provider. That means the name on the original bill isn't always the party with the claim. Every one of these has to be identified, tracked and resolved before any settlement funds are distributed."
    },
    {
     "n": 26,
@@ -1963,7 +1963,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 11",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "To identify third-party funding, ask the client, review the client file, check with the medical provider, and contact the funding company. Checking with the medical provider matters here, because the provider may have sold or assigned its bill to a funder without the client knowing. If that happened, the funder is the party you negotiate with and pay, not the provider."
+    "notes": "Finding third-party funding starts the same way as the others. Ask the client. Then review the client file for anything that points to a funder. Those two checks come first, but with this kind of lien they're not enough on their own, and you'll see why in a moment."
    },
    {
     "n": 27,
@@ -1976,7 +1976,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 11",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "To identify third-party funding, ask the client, review the client file, check with the medical provider, and contact the funding company. Checking with the medical provider matters here, because the provider may have sold or assigned its bill to a funder without the client knowing. If that happened, the funder is the party you negotiate with and pay, not the provider."
+    "notes": "The last two checks catch what the client may not know. Check with the medical provider, because the provider may have sold or assigned its bill to a funder without the client knowing. Then contact the funding company. If that's happened, the funder is the party you negotiate with and the party you pay. Not the provider."
    },
    {
     "n": 28,
@@ -1988,7 +1988,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 12",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "A prior attorney lien, also called an attorney's charging lien or a quantum meruit claim, arises when a previous lawyer worked on the personal injury case but was terminated or replaced before it settled. That attorney may have a legal right to payment from the settlement proceeds. So if the client came to us from another firm, the earlier lawyer's work may still need to be paid for out of the settlement."
+    "notes": "Last on our list is a lienholder you might not expect: another lawyer. Say John Doe hired a different attorney first, then let them go and came to us. If that lawyer worked on his case before being terminated or replaced, they may have a legal right to payment from the settlement proceeds. You'll hear it called a prior attorney lien, an attorney's charging lien or a quantum meruit claim. Different names, same idea. The earlier lawyer's work may still need to be paid for out of the settlement."
    },
    {
     "n": 29,
@@ -2002,7 +2002,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 12",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "When does a prior attorney lien arise? There are three conditions on this slide. The client changes attorneys mid-case. The original attorney withdraws or is discharged. And the case eventually settles or is awarded damages. When all of that has happened, the earlier lawyer may claim part of the proceeds. So whenever a file came to us from another lawyer, treat it as a possible lien until you confirm otherwise."
+    "notes": "A prior attorney lien doesn't come out of nowhere. It takes a particular chain of events. The client changes attorneys partway through the case. The original attorney withdraws or is discharged. And the case goes on to settle or be awarded damages. Once all of that has happened, the earlier lawyer may claim part of the proceeds. So the working rule is simple. Whenever a file came to us from another lawyer, treat it as a possible lien until you've confirmed otherwise."
    },
    {
     "n": 30,
@@ -2016,7 +2016,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 12",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "To identify a prior attorney lien, ask the client whether anyone else represented them, review the case file, and contact the former attorney. The former attorney is the one who can tell you whether they are asserting a claim against the settlement. Get their position in writing and save it to the file, so it can be resolved before the settlement funds are distributed."
+    "notes": "To find out, ask the client whether anyone else represented them, and review the case file. But the person who can really answer the question is the former attorney, so contact them. They're the one who can tell you whether they're asserting a claim against the settlement. Whatever their position is, get it in writing and save it to the file, so it can be resolved before the settlement funds are distributed. And that wraps up how to identify liens."
    },
    {
     "n": 31,
@@ -2028,7 +2028,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 13",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Once liens are identified, we negotiate them. Lien negotiation is the process of communicating with medical providers, insurance companies, or government agencies to reduce or resolve claims for repayment on a personal injury settlement. The goal is to lower the amount owed so the client receives the highest possible share of the settlement, while still satisfying all legal and contractual obligations. We reduce, we do not avoid."
+    "notes": "Once you've identified the liens on a file, the next job is negotiating them. Lien negotiation means communicating with medical providers, insurance companies or government agencies to reduce or resolve what they're claiming from a personal injury settlement. The goal is to lower the amount owed, so the client receives the highest possible share of their settlement. But notice the other half of that goal. We still satisfy every legal and contractual obligation. We reduce. We don't avoid."
    }
   ]
  },
@@ -2045,7 +2045,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 4",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Why do we verify? This essential step protects both the firm and the client from medical expenses that go beyond the established limits. If we pay off a number nobody confirmed, the firm can carry the loss or the liability, and the client's net shrinks. Verifying the balance before settlement closes is how we avoid those surprises during the claim's settlement process."
+    "notes": "Why verify a lien balance at all? Because verifying protects both the firm and the client from medical expenses that go past the established limits. Think about what happens if we pay off a number nobody ever confirmed. The firm can end up carrying the loss, or the liability, and the client's net shrinks. Nobody wants that kind of surprise during a settlement. Verifying the balance before the settlement closes is how we avoid it."
    },
    {
     "n": 2,
@@ -2057,7 +2057,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 39",
     "handout": "/handouts/std-lv3.pdf",
-    "notes": "Here we revisit the basics. A lien is a legal claim on part of the settlement, owed to healthcare providers before the client receives their net amount. Verification means getting the lienholder to confirm what is actually owed. That ensures accurate allocation of funds and protects both the client and the company from discrepancies. A common mistake is relying on an old bill amount from months ago. Ask the group: who gets paid first, the lienholders or the client?"
+    "notes": "A quick one to start us off. Who gets paid first, the lienholders or the client? (Listen for: the lienholders.) That order is why verification matters so much. A lien gives a healthcare provider a legal claim on part of the settlement, ahead of the client's net. Verifying means getting that lienholder to confirm what's actually owed. Do that, and the funds get allocated accurately, and both the client and the firm are protected from discrepancies. One common mistake is relying on an old bill amount from months ago. An old figure isn't a verified one."
    },
    {
     "n": 3,
@@ -2069,7 +2069,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 40",
     "handout": "/handouts/std-lv3.pdf",
-    "notes": "This slide is about the client's bottom line. Every dollar of lien we pay comes out of the client's net, so an unverified lien can significantly reduce what they take home. Verification confirms each bill and lien is legitimate and accounted for. Picture a provider that was already paid by health insurance but still shows the full charge; without verification we could pay it twice. Ask trainees: what two problems does verification prevent? Overpayment and double payment."
+    "notes": "Every dollar of lien we pay comes out of the client's net. That means an unverified lien can take a big bite out of what the client takes home. Verification is how you confirm that each bill and each lien is legitimate and accounted for. Say one of John Doe's providers was already paid by his health insurance, but its bill still shows the full charge. Without verification, we could pay that charge twice. Tell me, what two problems does verification protect us from? (Listen for: overpayment and double payment.)"
    },
    {
     "n": 4,
@@ -2083,7 +2083,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 5",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Step one is gathering the relevant information. You need the client details: full name, claim number, date of birth and case number. You need the lienholder information, meaning who is holding the lien, whether that is an attorney, a health insurer, a medical provider or a hospital. And you need the service details: the dates of service or treatment and the total amount claimed. Missing details slow everything down, so check this list before you draft."
+    "notes": "Step one is getting your information together before you write anything. For the client, you need their full name, claim number, date of birth and case number. For the lienholder, you need to know who's holding the lien, whether that's an attorney, a health insurer, a medical provider or a hospital. And for the services, you need the dates of service or treatment and the total amount being claimed. Missing details slow everything down, so check this list before you start drafting."
    },
    {
     "n": 5,
@@ -2095,7 +2095,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 6",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Step two is drafting the Lien Balance Verification request. Keep it formal and concise. The lienholder's billing team should be able to read it quickly and know whose account we are asking about and what we need back. Include the essential information from step one so they can process the verification without having to come back to us with questions."
+    "notes": "With that in hand, you draft the Lien Balance Verification request. Keep it formal, and keep it concise. Picture the person on the lienholder's billing team who opens it. They should be able to read it quickly and know whose account we're asking about and what we need back. Include the essentials from step one, so they can process the verification without having to come back to us with questions. Every question they have to send back is a delay on the file."
    },
    {
     "n": 6,
@@ -2107,7 +2107,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 8",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Sometimes a provider has sent the account to a collections agency. When that happens, the agency is who you contact about the balance. Ask specifically for the client's balance, and do not settle for a verbal figure. Request an email or fax confirmation that clearly displays the balance, so the file has written proof of what the agency says is owed."
+    "notes": "Sometimes you'll find the provider has sent the account to a collections agency. When that happens, the agency is who you contact about the balance. Ask them specifically for the client's balance, and don't settle for a figure someone reads to you over the phone. Ask for an email or fax confirmation that clearly shows the balance. That way, the file has written proof of what the agency says is owed. Next up, a sample of the request letter itself."
    },
    {
     "n": 7,
@@ -2117,7 +2117,7 @@ window.CS_DECKS = {
     "text": [],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 9",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Here is a sample request letter for lien verification. Notice the callouts. Edit the line showing how it is being sent, facsimile, email or both, and make sure the fax number or email address matches. Add your initials beside the attorney's initials in small caps. The response section asks for last day of treatment, whether treatment is complete, total charges, insurance payments, adjustments and the final lien balance, plus a billing statement."
+    "notes": "Take a look at the sample request letter, and especially at the callouts. First, edit the line that shows how it's being sent, whether that's facsimile, email or both, and check that the fax number or email address on it matches. Then add your initials beside the attorney's initials, in small caps. Down in the response section, the letter asks the lienholder for everything we need back: the last day of treatment, whether treatment is complete, total charges, insurance payments, adjustments and the final lien balance. It also asks for a billing statement."
    },
    {
     "n": 8,
@@ -2129,7 +2129,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 10",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Step three is sending the request. Use whatever method the lienholder prefers, whether that is certified mail, email or fax. Whichever you use, make sure you keep a record that it went out. That record is what lets you follow up with confidence and show exactly when the request was made, for example the fax confirmation sheet or the sent email saved to the file."
+    "notes": "Step three is sending it, and the lienholder decides how. It might be certified mail, email or fax, so use whatever they prefer. What doesn't change is that you keep a record that it went out, like the fax confirmation sheet or the sent email saved to the file. That record lets you follow up with confidence, and it shows exactly when the request was made."
    },
    {
     "n": 9,
@@ -2141,7 +2141,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 11",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Step four is reviewing the lienholder's response. Do not just copy the balance into the file. Review the balance details and make sure every charge is accurate and consistent with what is already documented in our records, such as treatment dates and payments we know about. If something does not match, that is a discrepancy to raise before the number is relied on."
+    "notes": "When the response comes back, it's tempting to copy the balance into the file and move on. Don't. Step four is actually reviewing it. Go through the balance details and check that every charge is accurate and consistent with what's already in our records, things like treatment dates and the payments we know about. If something doesn't match, that's a discrepancy, and you raise it before anyone relies on that number."
    },
    {
     "n": 10,
@@ -2153,7 +2153,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 12",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Sometimes a billing representative will verify the balance over the phone. That is helpful, but a phone call is not documentation. Follow up by sending a confirmation letter or email that puts what you were told in writing. That way the file has a record if the number is ever questioned later. Let's look at an example of that confirmation email next."
+    "notes": "A billing rep will sometimes verify the balance for you over the phone. That's helpful, but a phone call on its own isn't documentation. Once you hang up, follow it with a confirmation letter or email that puts what you were told in writing. Then, if the number is ever questioned later, the file has a record, and nobody has to rely on memory of a phone call."
    },
    {
     "n": 11,
@@ -2165,7 +2165,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 14",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Step five is negotiating if necessary. If the response shows discrepancies, or the lien amount is higher than expected, we engage with the lienholder to resolve the issue or dispute. Sometimes that simply means correcting an error. Other times it means a reduction request, which is covered in the reductions training. Always follow the firm's approval process and get any agreed amount in writing."
+    "notes": "Step five only comes into play if something's off. Maybe the response shows discrepancies, or the lien amount is higher than you expected. Either way, you work with the lienholder to resolve it. Sometimes that just means getting an error corrected. Other times it means a Reduction Request, and the reductions training covers that later in the course. Whatever happens, follow the firm's approval process, and get any amount you agree on in writing. Next, how all this looks inside the CMS."
    },
    {
     "n": 12,
@@ -2177,7 +2177,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 16",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Step one in the CMS is opening the client's matter and going to the Meds Tab, where the treating providers are listed. Find the provider you are sending the request to, and confirm it is the right entity and location. Picking the wrong provider entry means the request goes to the wrong place or carries the wrong contact details."
+    "notes": "In the CMS, step one is opening the client's matter and going to the Meds Tab. That's where the treating providers are listed. Find the provider you're sending the request to, and take a moment to confirm it's the right entity and the right location. Pick the wrong provider entry, and the request either goes to the wrong place or goes out with the wrong contact details."
    },
    {
     "n": 13,
@@ -2190,7 +2190,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 20",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Step three is selecting the template. Within the Meds Tab, go to the Medical LOR and Lien Balance Verification section. Then open Lien BV for Provider and Lien Holder and select the template called Lien BV v2, Provider and Lien Holder, with the date. Using the current template keeps every letter consistent and makes sure it asks for all the right fields."
+    "notes": "Inside the Meds Tab, step two is picking the template. Go to the Medical LOR and Lien Balance Verification section, open Lien BV for Provider and Lien Holder, and choose the template called Lien BV v2, Provider and Lien Holder, with the date. Stick with that current template. It keeps every letter consistent, and it makes sure the letter asks for all the right fields."
    },
    {
     "n": 14,
@@ -2200,7 +2200,7 @@ window.CS_DECKS = {
     "text": [],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 28",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Here is a sample healthcare provider balance verification form. It is clearly marked as not a medical records or bills request, so the provider does not route it to records. It names the facility and the client, the date of loss and dates of service, and asks for total charges, insurance available, whether any insurance has not been billed, the amount already paid, and the payors on the account."
+    "notes": "Here's a sample of the balance verification form that goes to a healthcare provider. One thing to notice: it's clearly marked as not a request for medical records or bills. That's deliberate, so the provider doesn't route it to their records team. The form names the facility and the client, gives the date of loss and the dates of service, and then asks for what we need. That's the total charges, the insurance available, whether any insurance hasn't been billed, the amount already paid, and the payors on the account."
    },
    {
     "n": 15,
@@ -2212,7 +2212,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 31",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Next, save the letter in your CMS or Drive, following the firm's established protocols for naming and location. A saved letter is your proof of what was asked and when, and it lets anyone on the team pick up the file and follow up if you are out."
+    "notes": "Once the letter's ready, save it in the CMS or the Drive, and follow the firm's established protocols for what to name it and where it goes. It sounds like a small step, but it does two jobs. The saved letter is your proof of what was asked and when. And it means anyone on the team can pick up the file and follow up if you're out."
    },
    {
     "n": 16,
@@ -2224,7 +2224,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 38",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "A Final Lien Ledger is a detailed document summarizing every transaction on the lien: charges, credits, payments and adjustments. Its purpose is to make sure every financial piece is accounted for accurately before we close out the lien with a final payment. Think of it as the reconciliation behind the balance figure."
+    "notes": "Now, the Final Lien Ledger. Every charge, credit, payment and adjustment on the lien ends up on this one detailed record. The balance tells you what's owed, and the ledger shows how it got there. Its job is to make sure every financial piece is accounted for accurately before we close out the lien with a final payment. In practice, it's the reconciliation behind the balance figure."
    },
    {
     "n": 17,
@@ -2239,7 +2239,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 39",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "When the ledger arrives, verify it before you save it. Check the name of the client, the name of the medical provider, the last day of treatment, the final lien balance amount, and the date it was signed. A ledger with the wrong client name or the wrong provider should never be filed as final."
+    "notes": "When the ledger arrives, check it before you save it. Start with who it's about. Is the client's name right? Is it the right medical provider? And what does it give as the LDT, the last day of treatment? A ledger with the wrong client name or the wrong provider should never be filed as final, however good the balance looks."
    },
    {
     "n": 18,
@@ -2252,7 +2252,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 39",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "When the ledger arrives, verify it before you save it. Check the name of the client, the name of the medical provider, the last day of treatment, the final lien balance amount, and the date it was signed. A ledger with the wrong client name or the wrong provider should never be filed as final."
+    "notes": "Then two more checks. Look at the final lien balance amount, because that's the figure the final payment will rest on. And look at the date it was signed, which tells you how current that figure is. Only once all five of these check out does the ledger get saved."
    },
    {
     "n": 19,
@@ -2265,7 +2265,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 40",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Here are the key points a Final Lien Ledger should show. Outstanding charges, meaning the original charges that built the balance. Payments made to the lienholder, with dates and amounts. Adjustments, such as negotiated discounts, documented clearly. And once the lien is fully paid, the balance should show zero dollars, meaning the lien has been satisfied."
+    "notes": "So what should a good Final Lien Ledger show you? First, the outstanding charges, meaning the original charges that built up the balance in the first place. Second, every payment made to the lienholder, with the date and the amount of each one. If a payment you know about is missing, that's something to ask about."
    },
    {
     "n": 20,
@@ -2278,7 +2278,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 40",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Here are the key points a Final Lien Ledger should show. Outstanding charges, meaning the original charges that built the balance. Payments made to the lienholder, with dates and amounts. Adjustments, such as negotiated discounts, documented clearly. And once the lien is fully paid, the balance should show zero dollars, meaning the lien has been satisfied."
+    "notes": "The ledger should also show any adjustments, like negotiated discounts or other reductions, documented clearly enough that anyone reading it can see why the number came down. And once the lien has been fully paid, the balance should read zero dollars. That zero is how you know the lien has been satisfied."
    },
    {
     "n": 21,
@@ -2290,7 +2290,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 41",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "The ledger must be free of discrepancies, because it serves as a reference for resolving the case. If something does not reconcile, such as a missing payment or a reduction that was not applied, resolve it before disbursement. Everyone involved should know the final balance, so the process stays transparent and there are no surprises."
+    "notes": "Before anyone relies on it, the ledger has to be free of discrepancies, because it serves as a reference for resolving the case. If something doesn't reconcile, say a payment is missing or a reduction was never applied, you sort it out before disbursement, not after. And make sure everyone involved knows the final balance. That keeps the process transparent, and nobody gets a surprise at the end."
    },
    {
     "n": 22,
@@ -2303,7 +2303,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 43",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Keep your CRM or tracking system updated with each client's balance for each provider. Then store every confirmation document from providers in the CRM, whether it arrived by email, fax or portal. That way the file shows both the current verified number and the proof behind it, and nobody has to hunt through an inbox to find it."
+    "notes": "Tracking is where all of this comes together. Keep your CRM, or whatever tracking system you're using, updated with each client's balance for each provider. Then store every confirmation document from providers in the CRM too, whether it came in by email, fax or a portal. That way the file shows both the current verified number and the proof behind it, and nobody has to go hunting through an inbox to find it."
    },
    {
     "n": 23,
@@ -2315,7 +2315,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 49",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Update the Balance Verification Tracker so we can confirm requests were sent for every client, not just the ones we remembered. Keep your notes precise and accurate. The next person reading them needs to know what was sent, to whom, and what came back, especially when a provider's balance changes during the client's case."
+    "notes": "Keep the Balance Verification Tracker up to date as well. It's how we confirm a request went out for every client, not just the ones someone happened to remember. And keep your notes on it precise and accurate. Write them for the next person who picks up the file. They need to know what was sent, who it went to and what came back. That matters most when a provider's balance changes partway through the client's case."
    },
    {
     "n": 24,
@@ -2327,7 +2327,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 4",
     "handout": "/handouts/std-lv3.pdf",
-    "notes": "Now we cover who can place a lien on a claim. Several types of entities can hold a lien, and each one represents a legal right to a portion of the settlement for services rendered or costs incurred. Knowing who the lienholder is shapes who you contact and what documents you request. For example, a provider lien and a lien owned by a funding company are verified with different parties. Ask the group to name as many types of lienholders as they can before we go through them."
+    "notes": "Lots of different players can put a lien on a client's claim. What they share is a legal right to part of the settlement, for services they rendered or costs they incurred. Knowing who the lienholder is shapes who you contact and what documents you ask for. A lien held by a provider and a lien owned by a funding company, for example, get verified with different parties. Before we go through them, over to you. How many types of lienholders can you name? (Give them a minute.)"
    },
    {
     "n": 25,
@@ -2339,7 +2339,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 5",
     "handout": "/handouts/std-lv3.pdf",
-    "notes": "First, medical providers. Doctors, chiropractors and other professionals who treated the client on a lien basis can claim reimbursement from the settlement. Treating on lien means the client did not pay upfront, and the provider waits for the case to resolve. These are among the most common liens a Settlement and Liens Specialist sees. For example, a chiropractor who treated the client for months after the accident will expect payment from the settlement. Ask trainees: why would a provider agree to wait for payment?"
+    "notes": "Medical providers come first, and they're among the most common liens you'll see in this role. Doctors, chiropractors and other professionals who treated the client on a lien basis can claim reimbursement from the settlement. Treating on a lien means the client didn't pay upfront, and the provider waits for the case to resolve. If a chiropractor treated John Doe for months after his accident, for example, that chiropractor will expect payment from his settlement. Quick question for you. Why would a provider agree to wait for payment at all? (Listen for: the lien makes sure they're paid from the settlement.)"
    },
    {
     "n": 26,
@@ -2351,7 +2351,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 6",
     "handout": "/handouts/std-lv3.pdf",
-    "notes": "Next, hospitals. Hospitals can place liens for emergency care, surgeries and other treatment. Note the point on the slide: in some cases a hospital may place a lien even when health insurance covered part of the costs, depending on state law and specific agreements. That is exactly why we verify instead of assuming. A hospital lien may show the full billed charges while the insurer already paid a portion. Your job is to confirm what is actually owed and flag anything unusual to the attorney."
+    "notes": "Hospitals can place liens for the care they gave, whether that's emergency care, surgery or any other treatment. Here's the part to watch. In some cases, a hospital may place a lien even when health insurance covered some of the costs. Whether it can depends on state law and the specific agreements involved. That's exactly why we verify instead of assuming. A hospital lien can show the full billed charges when the insurer has already paid a portion. Your job is to confirm what's actually owed, and to flag anything unusual to the attorney."
    },
    {
     "n": 27,
@@ -2363,7 +2363,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 11",
     "handout": "/handouts/std-lv3.pdf",
-    "notes": "Third-party lien funders are private companies that provide loans or cash advances for medical bills or legal fees in exchange for a claim against the settlement. They are not the treating provider, so their paperwork and balances look different. Always get a current figure in writing close to disbursement. A common mistake is paying the provider directly when the right to payment actually belongs to the funder. Next, we look at duplicate liens, where this often matters."
+    "notes": "Third-party lien funders are private companies that give loans or cash advances for medical bills or legal fees, and in return they get a claim against the settlement. They aren't the treating provider, so expect their paperwork and their balances to look different. Two habits to build. Always get a current figure from them in writing, close to disbursement. And watch for the common mistake you just heard about: paying the provider directly when the right to payment actually belongs to the funder. You'll see an example of that next."
    },
    {
     "n": 28,
@@ -2376,7 +2376,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 15",
     "handout": "/handouts/std-lv3.pdf",
-    "notes": "In this example, the liens are handled by RDG Holdings, LLC instead of the facility itself. This happens when a medical provider sells its invoices, transferring its right to reimbursement to a third party such as a lienholder or medical finance company. Practically, the verification request goes to that company, not the clinic. Ask the group: if the clinic says the account is zero, does that mean nothing is owed? Not necessarily, because the balance may now sit with the funder."
+    "notes": "In this example, the liens are handled by RDG Holdings, LLC, not by the facility itself. That happens when a medical provider sells its invoices. Its right to reimbursement moves to a third party, typically a lienholder or a medical finance company. In practice, that means your verification request goes to that company, not to the clinic. One for the room. The clinic tells you the account is at zero. Does that mean nothing's owed? (Listen for: not necessarily, the balance may now sit with the funder.)"
    },
    {
     "n": 29,
@@ -2388,7 +2388,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 18",
     "handout": "/handouts/std-lv3.pdf",
-    "notes": "Now duplicate liens. Sometimes the same medical bill gets sold to more than one party, and you end up with two lienholders claiming the same services. There should only be one valid lienholder for any given set of services. If we pay both, the client's net is reduced twice for the same treatment. Watch for liens with the same dates of service and similar amounts from different companies. Ask trainees: what would make you suspect a duplicate?"
+    "notes": "The same medical bill can sometimes be sold to more than one party, and then you've got two lienholders claiming the same services. There should only ever be one valid lienholder for a given set of services. If we pay both, the client's net gets cut twice for the same treatment. Have a think. What would make you suspect a duplicate? (Listen for: the same dates of service and similar amounts from different companies.) That's the pattern to watch for, and when you spot it, stop and look closer."
    },
    {
     "n": 30,
@@ -2400,7 +2400,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 19",
     "handout": "/handouts/std-lv3.pdf",
-    "notes": "When you suspect duplicates, request lien documentation from every claimant. That means the lien agreement, proof of assignment from the medical provider, and any supporting filings or notices. Then compare the dates and details side by side. If one assignment is dated before another, or the dates of service only partly overlap, those inconsistencies tell you where to dig. Do not decide who is valid on your own; document the conflict and escalate it."
+    "notes": "Once you suspect a duplicate, ask every lien claimant for their documentation. That's the lien agreement, the proof of assignment from the medical provider, and any filings or notices that support their claim. Then put them side by side and compare the dates and details. Maybe one assignment is dated before the other. Maybe the dates of service only partly overlap. Those inconsistencies tell you where to dig. What you don't do is decide on your own which claimant is valid. Document the conflict and escalate it."
    },
    {
     "n": 31,
@@ -2412,7 +2412,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 20",
     "handout": "/handouts/std-lv3.pdf",
-    "notes": "Next, go back to the source. Contact the original medical provider and ask them to confirm who the debt was assigned to. Clarify whether multiple lienholders were assigned or whether it was an administrative error. The provider's confirmation, in writing, is what lets us pay only the legitimate lienholder. Ask the group: why is the provider the best party to settle a duplicate dispute?"
+    "notes": "Then go back to the source. Contact the original medical provider and ask them to confirm who they assigned the debt to. You want to know which of two things happened. Either they really did assign it to more than one lienholder, or there's been an administrative error. Get the provider's confirmation in writing, because that's what lets us pay only the legitimate lienholder. Let me ask you this. Why is the provider the best party to settle a duplicate dispute? (Give them a few seconds.)"
    },
    {
     "n": 32,
@@ -2424,7 +2424,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 26",
     "handout": "/handouts/std-lv3.pdf",
-    "notes": "ChartSwap is a secure, HIPAA-compliant platform for exchanging medical records, bills and related documents between requesting parties and healthcare providers. It streamlines records requests in insurance claims, personal injury cases and legal proceedings. Because it is HIPAA-compliant, it is a safe channel for protected health information. Some providers route requests through it rather than answering fax or email. Ask trainees whether they have seen ChartSwap requests in a file before."
+    "notes": "ChartSwap is a secure, HIPAA-compliant platform for exchanging medical records, bills and related documents between requesting parties and healthcare providers. It's designed to make records requests easier to fulfill in insurance claims and legal proceedings, personal injury cases included. Because it's HIPAA-compliant, it's a safe channel for protected health information. And it matters to you because some providers route requests through ChartSwap rather than answering a fax or an email. Has anyone here seen a ChartSwap request in a file before? (Give them a few seconds.)"
    },
    {
     "n": 33,
@@ -2436,7 +2436,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 27",
     "handout": "/handouts/std-lv3.pdf",
-    "notes": "ChartSwap also supports lien documents. When providers have placed liens on a settlement, they can upload bills or lien information, and law firms or lienholders can access and download them for verification. When you pull a document from the platform, it still goes through the same review: check the client, provider, dates and balance, then save it to the CMS. A common mistake is leaving it in your downloads folder."
+    "notes": "ChartSwap isn't only for records. It handles lien documents too. When providers have placed liens on a settlement, they can upload bills or lien information, and law firms or lienholders can access and download them for verification. Anything you pull from ChartSwap gets the same review as any other document. Check the client, the provider, the dates and the balance, and then save it to the CMS. A common mistake is leaving it sitting in your downloads folder, where nobody else on the team can find it."
    },
    {
     "n": 34,
@@ -2448,7 +2448,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 45",
     "handout": "/handouts/std-lv3.pdf",
-    "notes": "First takeaway: accuracy is key. Accurate records and verified liens let settlements be processed smoothly and reduce the risk of disputes or overpayment. Every step we covered serves that goal. If you are ever unsure whether a number is current and confirmed in writing, treat it as unverified. Ask the group: what is one accuracy check you will add to your own routine this week?"
+    "notes": "Three things to take away from all this, starting with accuracy. Accurate records and verified liens are what let a settlement be processed smoothly, and they cut the risk of disputes or overpayment. Every step we've covered serves that goal. One simple rule: if you're ever unsure whether a number is current and confirmed in writing, treat it as unverified. Now think about your own routine. What's one accuracy check you'll add to it this week? (Give them a minute.)"
    },
    {
     "n": 35,
@@ -2460,7 +2460,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 46",
     "handout": "/handouts/std-lv3.pdf",
-    "notes": "Second takeaway: communication matters. Regular and clear communication with lienholders, healthcare providers and third-party handlers keeps the verification process moving. That means clear requests, timely follow-ups and written confirmation of phone calls. A polite follow-up with the exact account details often gets a faster response than a vague second request. Ask trainees: which of these three groups do you contact most often?"
+    "notes": "The second is communication. Regular, clear communication with lienholders, healthcare providers and third-party handlers is what keeps verification moving. In practice, that means clear requests and timely follow-ups, and it means confirming phone calls in writing. When you do follow up, be polite and give the exact account details. That often gets a faster response than a vague second request. Of those three groups, which do you think you'll be contacting most often?"
    },
    {
     "n": 36,
@@ -2472,7 +2472,7 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 3, slide 47",
     "handout": "/handouts/std-lv3.pdf",
-    "notes": "Final takeaway: preparedness. Keep a separate tracker and documentation for each case so you are always ready to resolve a discrepancy if something goes wrong. When a lienholder disputes a balance at closing, the person with the saved documents, the written confirmation and the tracker resolves it quickly. To wrap up, take questions before we move on."
+    "notes": "And the last one is preparedness. Keep a separate tracker and separate documentation for each case, so you're always ready to resolve a discrepancy if something goes wrong. Picture a lienholder disputing a balance at closing. The person who resolves it quickly is the one with the saved documents, the written confirmation and the tracker. Make that person you. That wraps up verification. What questions do you have before we move on?"
    }
   ]
  },
@@ -2490,7 +2490,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 15",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Lien negotiation begins immediately after the settlement negotiations are finalized, and it must be completed before the client's funds are disbursed. The goal is to reduce lien amounts legally and ethically so the client's net recovery is as high as it can fairly be. Notice both words, legally and ethically. We never misstate the settlement or hide facts to get a lower number. A common mistake is letting the file sit once the case settles, as if the hard part is over. For the client, the clock on their money starts now. Quick check: what has to be finished before a single dollar goes to the client?"
+    "notes": "The case has settled, and this is where lien negotiation starts. Right away, not next week. It has to be finished before any of the client's funds are disbursed. The goal is to bring the lien amounts down, legally and ethically, so the client's net recovery is as high as it can fairly be. Both of those words matter. We never misstate the settlement or hide facts to get a lower number. Where people slip is letting the file sit once the case settles, as if the hard part's over. For the client, the clock on their money starts now. Quick check: what has to be finished before a single dollar goes to the client? (Listen for: the lien negotiation.)"
    },
    {
     "n": 2,
@@ -2504,7 +2504,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 16",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Let's make sure we all mean the same thing by settlement. A settlement is a voluntary agreement between two parties that ends a dispute and results in the dismissal of any litigation. It is beneficial because it speeds up the process and avoids ongoing legal fees. Parties tend to settle before trial because a favorable jury outcome is never guaranteed. For you, the practical point is that a settlement fixes the gross amount. From that moment, every lien and bill is paid out of a known, limited number. A common mistake is talking about reductions before the settlement figure is final. Ask the group: why does a fixed settlement amount give us leverage in a reduction request?"
+    "notes": "Before we talk reductions, we need to mean the same thing by settlement. A settlement is a voluntary agreement between two parties that ends a dispute and leads to the dismissal of any litigation. It speeds things up and avoids ongoing legal fees, and parties often settle before trial because a good result in front of a jury is never guaranteed. For you, the practical point is this: the settlement fixes the gross amount. From that moment, every lien and bill gets paid out of a known, limited number. That's why you don't start talking reductions until the settlement figure is final. Here's a question for the room: why does a fixed settlement amount give us bargaining power in a Reduction Request? (Give them a few seconds.)"
    },
    {
     "n": 3,
@@ -2521,7 +2521,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 17",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "This is the closing checklist we will keep coming back to. Reduction net sheet requirements, medical bill reductions, final lien letters, the settlement release, the net sheet draft, and finally the closing statement. Think of it as the path from settled case to money in the client's hands. Each item depends on the one before it. For example, you cannot finish a reliable net sheet draft while a lien letter still shows an old balance. A common mistake is treating the closing statement as the starting point and working backward from a number someone wants to see. We build forward from documents. Transition: before we work through the checklist, we need two definitions, subrogation and reduction."
+    "notes": "This is the closing checklist we'll keep coming back to. It's the path from a settled case to money in the client's hands. It runs from the Reduction Net Sheet requirements and the medical bill reductions, through the final lien letters and the settlement release, to the Net Sheet draft and, last of all, the Closing Statement. Each item leans on the one before it. You can't finish a reliable Net Sheet draft while a lien letter still shows an old balance, for example. The trap is starting at the Closing Statement and working backward from a number someone wants to see. We build forward, from documents. With that in mind, here's how a file gets from settled to disbursed."
    },
    {
     "n": 4,
@@ -2531,7 +2531,7 @@ window.CS_DECKS = {
     "text": [],
     "from": "The Lien Negotiator Role · Part 1, slide 18",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Two words you'll hear on every settled case: subrogation and reduction. Let's define each, then walk the eight steps."
+    "notes": "Two words come up on every settled case: subrogation and reduction. You'll hear them from lienholders and from the attorney, and you'll use them yourself, so everyone here should be using them the same way. We'll pin down each one first. Then we'll walk the eight steps, one at a time and in order. Keep both words in mind as we go, because every one of those steps comes back to one or the other."
    },
    {
     "n": 5,
@@ -2543,7 +2543,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 18",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Subrogation is the legal right of an insurance company or other third-party payer to seek reimbursement from the settlement for benefits it already paid on the client's behalf. The slide's example is simple. A PIP insurer pays six thousand dollars in medical bills, and the client later settles for thirty thousand. The PIP insurer may demand repayment of that six thousand, in full or in part, depending on state law and the policy terms. Notice that phrase. Whether and how much they can recover is not automatic, and it is the attorney's call, not ours. A common mistake is assuming that because insurance paid the bill, the bill is gone. Check question: who in our example has the subrogation right?"
+    "notes": "Subrogation is the legal right of an insurance company, or another third-party payer, to seek reimbursement from the client's settlement for benefits it already paid on the client's behalf. Here's why that matters to you. It's easy to assume that once insurance has paid a bill, the bill is gone. It isn't. The payer may come back for its money, and it comes back to the settlement."
    },
    {
     "n": 6,
@@ -2557,7 +2557,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 18",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Subrogation is the legal right of an insurance company or other third-party payer to seek reimbursement from the settlement for benefits it already paid on the client's behalf. The slide's example is simple. A PIP insurer pays six thousand dollars in medical bills, and the client later settles for thirty thousand. The PIP insurer may demand repayment of that six thousand, in full or in part, depending on state law and the policy terms. Notice that phrase. Whether and how much they can recover is not automatic, and it is the attorney's call, not ours. A common mistake is assuming that because insurance paid the bill, the bill is gone. Check question: who in our example has the subrogation right?"
+    "notes": "Put numbers on subrogation and it gets clearer. A PIP insurer pays $6,000 in medical bills. Later, the client settles for $30,000. That PIP insurer may now demand repayment of its $6,000, in full or in part, depending on state law and the policy terms. Hang on to that last phrase. Whether they can recover, and how much, isn't automatic, and it's the attorney's call, not ours. Check question: in this example, who holds the subrogation right? (Listen for: the PIP insurer.)"
    },
    {
     "n": 7,
@@ -2571,7 +2571,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 19",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "A reduction is a negotiated decrease in the amount the insurer or lienholder will accept as repayment, often to make sure the client receives a fair share of the settlement. Using the slide's example, the lien is six thousand dollars, the attorney negotiates a fifty percent reduction, and the lienholder accepts three thousand. The client keeps the difference in their net recovery. So subrogation is the right to be repaid, and a reduction is the negotiated discount on that repayment. A common mistake is putting the reduced figure on the net sheet because a reduction was requested or discussed on a call. Until it is agreed in writing, the full amount stays. Transition: here are the eight steps that get us there."
+    "notes": "A reduction is a negotiated decrease in what the insurer or lienholder will accept as repayment, and the point is often to make sure the client gets a fair share of the settlement. Take a $6,000 lien. The attorney negotiates a 50% reduction. Now the catch. A reduction that's only been requested, or talked about on a call, doesn't go on the Net Sheet. Until it's agreed in writing, the full amount stays. There are eight steps that get us from a lien to a reduction like that, and we'll take them in order."
    },
    {
     "n": 8,
@@ -2584,7 +2584,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 19",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "A reduction is a negotiated decrease in the amount the insurer or lienholder will accept as repayment, often to make sure the client receives a fair share of the settlement. Using the slide's example, the lien is six thousand dollars, the attorney negotiates a fifty percent reduction, and the lienholder accepts three thousand. The client keeps the difference in their net recovery. So subrogation is the right to be repaid, and a reduction is the negotiated discount on that repayment. A common mistake is putting the reduced figure on the net sheet because a reduction was requested or discussed on a call. Until it is agreed in writing, the full amount stays. Transition: here are the eight steps that get us there."
+    "notes": "This is where a reduction lands. Start with a $6,000 lien. The attorney negotiates it down by 50%, and the final amount paid to the lienholder is $3,000. The client keeps the difference in their net recovery, and that's the whole point. Keep the two ideas separate in your head. Subrogation is the payer's right to be repaid. A reduction is the discount we negotiate on that repayment."
    },
    {
     "n": 9,
@@ -2596,7 +2596,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 20",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Step one is identifying third-party payors, and it starts as soon as a personal injury file is opened, not at settlement. Someone needs to determine who has paid the client's medical expenses. That means checking for PIP coverage, health insurance, Medicaid, Medicare, and any providers treating on a lien. A thorough intake and a review of the medical bills and insurance information will reveal the payors. For example, a client may mention only the hospital, while the billing records show a health plan quietly paid the MRI. A common mistake is relying on the client's memory alone. Cross-check the bills. Ask the group: which payor on this list do you think is easiest to miss?"
+    "notes": "Step one starts the day a personal injury file is opened, not the day it settles. Someone has to work out who's paid the client's medical expenses: PIP coverage, health insurance, Medicaid, Medicare, and any providers treating on a lien. A thorough intake and a careful review of the medical bills and insurance information will turn them up. Don't lean on the client's memory alone, though. John Doe might mention only the hospital, while his billing records show a health plan quietly paid for the MRI. Cross-check the bills. One for the group: which payor on this list do you think is easiest to miss? (Take two or three answers.)"
    },
    {
     "n": 10,
@@ -2608,7 +2608,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 21",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Step two is confirming subrogation rights or liens. Once payors are identified, contact each one directly and ask whether it is asserting a right of subrogation or has filed a lien. Then request that confirmation in writing, along with an itemized ledger or payment summary showing the exact amounts paid on the client's behalf. Save it to the case file and keep it updated. Here is a concrete example. A health plan rep tells you on the phone that the balance is about four thousand. That is not a number you can use. You need the itemized ledger. A common mistake is saving the first ledger and never refreshing it as treatment continues. Check question: what two things do we ask each payor for?"
+    "notes": "Once you know who the payors are, step two is to contact each one directly. Ask whether it's asserting a right of subrogation or has filed a lien, and get that confirmation in writing. Ask for an itemized ledger or a payment summary too, showing the exact amounts paid on the client's behalf. Say a health plan rep tells you on the phone the balance is about four thousand. You can't use that number. You need the ledger. Save it to the case file and keep it current, because a ledger saved once and never refreshed while treatment goes on is a common miss. Check question: what two things do we ask each payor for? (Listen for: written confirmation and an itemized ledger.)"
    },
    {
     "n": 11,
@@ -2620,7 +2620,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 22",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Step three is building the subrogation and lien log. This log tracks how much each third party has paid, what payments are still pending, and whether any portion is disputed. It keeps the case organized and makes sure the settlement breakdown later reflects every required repayment. Picture a file with PIP, a health plan, and two LOP providers. Without one log, someone will end up working from an old email for at least one of them. A common mistake is leaving the disputed column blank. If a charge looks unrelated to the accident, flag it in the log so the attorney sees it before negotiation. Ask the group: where would you record a charge that is pending but not yet billed?"
+    "notes": "Step three is the subrogation and lien log, one place that shows how much each third party has paid, what's still pending and whether any part of it is disputed. It keeps the case organized, and it's how we make sure the settlement breakdown later reflects every repayment that's owed. Picture a file with PIP, a health plan and two LOP providers. Without one log, somebody ends up working from an old email for at least one of them. And don't leave the disputed column blank. If a charge looks unrelated to the accident, flag it in the log so the attorney sees it before negotiation. Where would you record a charge that's pending but not yet billed? (Let a couple of people answer.)"
    },
    {
     "n": 12,
@@ -2632,7 +2632,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 23",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Step four is preparing for negotiation. As the case nears settlement, you may be asked to help the attorney prepare for lien or subrogation negotiations. That means pulling together the key documents: medical records, billing summaries, hardship letters from the client if applicable, and a preliminary disbursement sheet showing how much will remain for the client after deductions. That preliminary sheet is often the most persuasive document in the packet, because it shows the lienholder the real math. A common mistake is sending the attorney a pile of documents with no summary. Give them an organized packet. Check question: why does a preliminary disbursement sheet help the attorney ask for a reduction?"
+    "notes": "As the case gets close to settlement, the attorney may ask you to help prepare for the lien or subrogation negotiations. That's step four. You pull the key documents together: medical records, billing summaries, hardship letters from the client if there are any, and a preliminary disbursement sheet showing what's left for the client after deductions. That last one is often the most persuasive document in the packet, because it shows the lienholder the real math. Don't hand the attorney a pile of documents with no summary. Give them an organized packet. Check question for you: why does a preliminary disbursement sheet help the attorney ask for a reduction? (Listen for: it shows the real math.)"
    },
    {
     "n": 13,
@@ -2644,7 +2644,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 24",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Step five is assisting with reduction requests. If the attorney decides to request a reduction of a lien or subrogation claim, you may draft the request letter and compile the supporting documentation. These requests usually argue fairness, proportionality to the settlement amount, or the client's financial need. Once a request is sent, follow up and document all correspondence until a response comes back. Notice the decision belongs to the attorney. You prepare and track; you do not decide on your own which liens to challenge or what to offer. A common mistake is sending a letter and then waiting silently. Unanswered requests stall the whole closing. Ask the group: how would you document a follow-up phone call?"
+    "notes": "Step five starts with a decision, and it's the attorney's. If they decide to ask for a reduction on a lien or a subrogation claim, you may draft the request letter and pull the supporting documents together. These requests usually argue fairness, proportionality to the settlement amount or the client's financial need. You prepare and you track. You don't decide on your own which liens to challenge or what to offer. Once a request goes out, follow up and document every bit of correspondence until a response comes back. Don't send it and wait in silence, because unanswered requests stall the whole closing. How would you document a follow-up phone call? (Take an answer or two.)"
    },
    {
     "n": 14,
@@ -2656,7 +2656,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 25",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Step six is the rule I want everyone to remember: no payment until written confirmation is received. After a reduction is negotiated, the insurer or provider must issue written confirmation of the new, reduced amount. Review it carefully for accuracy before saving it to the case file. Check the client name, the dates of service, the account, and the reduced figure against what was actually agreed. For example, a provider may confirm the reduction but list the original balance in the payoff line, or omit one date of service. Catch that now, not after the check is cut. A common mistake is accepting a verbal yes from a billing rep. Check question: what do you do if the confirmation does not match the agreement?"
+    "notes": "If you remember one rule from step six, make it this: no payment until written confirmation is received. After a reduction is negotiated, the insurer or provider has to confirm the new, reduced amount in writing. Read that confirmation carefully before you save it to the case file. Check the client name, the dates of service, the account and the reduced figure against what was actually agreed. Here's what can go wrong. A provider might confirm the reduction but leave the original balance in the payoff line, or leave out a date of service. Catch it now, not after the check is cut. A verbal yes from a billing rep isn't enough. What do you do if the confirmation doesn't match the agreement? (Give them a few seconds.)"
    },
    {
     "n": 15,
@@ -2668,7 +2668,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 26",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Step seven is reflecting the reductions on the net sheet and disbursing funds. With the reduced figures in hand, update the final net sheet or disbursement statement to show the correct lien or subrogation payoff. After attorney review, payments can be processed. Make sure each third party is paid the correct amount and obtain receipts or acknowledgments of satisfaction. A concrete example: if the reduction letter says three thousand, the net sheet, the check, and the payment record should all say three thousand. A common mistake is updating one line on the net sheet but forgetting to recalculate the client's net below it. Ask the group: what proves a lienholder considers the debt satisfied?"
+    "notes": "With the reduced figures in hand, step seven is updating the final Net Sheet, or the disbursement statement, so it shows the correct lien or subrogation payoff. Payments are processed after the attorney reviews it. Make sure each third party gets paid the correct amount, and get a receipt or an acknowledgment of satisfaction back. The numbers have to line up. If the reduction letter says three thousand, the Net Sheet, the check and the payment record all say three thousand. And watch the line below it. It's easy to update the lien and forget to recalculate the client's net. Say it out loud for me: what proves a lienholder considers the debt satisfied? (Listen for: a receipt or an acknowledgment of satisfaction.)"
    },
    {
     "n": 16,
@@ -2680,7 +2680,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 27",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Step eight is close-out. Once all payments are made, confirm that every subrogation claim or lien has been resolved and that all documentation is complete. Save a final copy of the disbursement sheet, the payoff letters, and the receipts in the case file for audit or future reference. Think of the file as something a stranger could open a year from now and understand without asking you anything. A common mistake is closing the file the day the checks go out, before acknowledgments of payment come back. Check question: walk me through the eight steps in order, from identifying payors to close-out. Transition: now we narrow in on medical bills specifically."
+    "notes": "Step eight is close-out. Once all the payments are made, confirm that every subrogation claim or lien is resolved and the documentation is complete. Save a final copy of the disbursement sheet, the payoff letters and the receipts to the case file, for audit or future reference. A good test: could a stranger open this file a year from now and follow it without asking you a thing? And don't close the file the day the checks go out. Wait until the acknowledgments of payment come back. Now walk me through all eight steps in order, from identifying payors to close-out. (Give them a minute.) After that, we'll narrow in on medical bills."
    },
    {
     "n": 17,
@@ -2690,7 +2690,7 @@ window.CS_DECKS = {
     "text": [],
     "from": "The Lien Negotiator Role · Part 1, slide 28",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Now the hands-on part of your role: asking each provider to reduce its bill."
+    "notes": "This next part is the hands-on side of your role: asking each provider to reduce its bill. So far we've looked at liens and subrogation claims in general, and the eight steps that carry a file from opening to close-out. From here it gets specific. It's you, a provider's bill and a request to bring that bill down so the client keeps more of the settlement."
    },
    {
     "n": 18,
@@ -2702,7 +2702,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 28",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Now we move to medical bill reductions. If a client is under a letter of protection and has hospital liens, health insurance liens, or medical payment liens, the firm resolves those debts using the client's settlement amount. The goal is to negotiate lower bills and increase the client's net settlement. The slide also makes an important point. Even if the client's medical bills are lien-free, it is still wise for the attorney to negotiate them lower and pay them from the settlement. A common mistake is skipping the reduction request on an unsecured bill because there is no formal lien. The client still owes it, so lowering it still helps them. Ask the group: why help with a bill that has no lien attached?"
+    "notes": "Picture a client under a letter of protection who also has hospital liens, health insurance liens or medical payment liens. Those debts don't just sit there. The firm resolves them, and it does that using the client's settlement amount. So every one of those debts is paid out of the same money the client is counting on, and whatever doesn't come down comes out of their share. That goes for a bill with no lien on it, too, because the client still owes it. That's why reductions matter so much, and it's where we're going next."
    },
    {
     "n": 19,
@@ -2714,7 +2714,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 28",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Now we move to medical bill reductions. If a client is under a letter of protection and has hospital liens, health insurance liens, or medical payment liens, the firm resolves those debts using the client's settlement amount. The goal is to negotiate lower bills and increase the client's net settlement. The slide also makes an important point. Even if the client's medical bills are lien-free, it is still wise for the attorney to negotiate them lower and pay them from the settlement. A common mistake is skipping the reduction request on an unsecured bill because there is no formal lien. The client still owes it, so lowering it still helps them. Ask the group: why help with a bill that has no lien attached?"
+    "notes": "The goal behind all of this fits in one line: negotiate the bills lower and increase the client's net settlement. Keep that in front of you every time you pick up a bill. A reduction isn't about winning an argument with a provider. Whatever a provider agrees to take off stays in the settlement. And who gets to keep that money? The client. That's what you're working for, one bill at a time."
    },
    {
     "n": 20,
@@ -2726,7 +2726,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 28",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Now we move to medical bill reductions. If a client is under a letter of protection and has hospital liens, health insurance liens, or medical payment liens, the firm resolves those debts using the client's settlement amount. The goal is to negotiate lower bills and increase the client's net settlement. The slide also makes an important point. Even if the client's medical bills are lien-free, it is still wise for the attorney to negotiate them lower and pay them from the settlement. A common mistake is skipping the reduction request on an unsecured bill because there is no formal lien. The client still owes it, so lowering it still helps them. Ask the group: why help with a bill that has no lien attached?"
+    "notes": "Even when a client's medical bills are lien-free, it's still wise for the attorney to negotiate them lower and pay them out of the total settlement. Question for you: why help with a bill that has no lien attached? (Listen for: the client still owes it.) That's the part people miss. They see an unsecured bill with no formal lien and skip the Reduction Request. But the client owes that money either way, so bringing it down still helps them."
    },
    {
     "n": 21,
@@ -2739,7 +2739,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 29",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "This slide explains why reductions matter to the client. The last thing the client or the attorney wants is debt collectors calling about these bills after the case has closed. The slide says it is the VA's job, meaning the person handling the file, to communicate with each provider and ask for reductions, and it is up to you to negotiate so the client maximizes the settlement. Sometimes the bills exceed the settlement amount, and then you need to find a way for the client to receive something. Say a ten thousand dollar settlement with twelve thousand in bills leaves nothing unless providers agree to come down. A common mistake is giving up when the math looks hopeless. Check question: what happens to the client if a bill is missed?"
+    "notes": "Reductions matter to the client for a very practical reason. The last thing they want, or their attorney wants, is debt collectors calling about these bills after the case has closed. It's also the VA's job, and VA here means the person handling the file, to contact each of the client's medical providers and ask for those reductions. Every provider on the file. Quick check: what happens to the client if a bill gets missed? (Listen for: collectors calling after the case has closed.) Next up: how to request one."
    },
    {
     "n": 22,
@@ -2751,7 +2751,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 29",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "This slide explains why reductions matter to the client. The last thing the client or the attorney wants is debt collectors calling about these bills after the case has closed. The slide says it is the VA's job, meaning the person handling the file, to communicate with each provider and ask for reductions, and it is up to you to negotiate so the client maximizes the settlement. Sometimes the bills exceed the settlement amount, and then you need to find a way for the client to receive something. Say a ten thousand dollar settlement with twelve thousand in bills leaves nothing unless providers agree to come down. A common mistake is giving up when the math looks hopeless. Check question: what happens to the client if a bill is missed?"
+    "notes": "Negotiating with the providers is up to you, and the aim is for the client to get the most out of the settlement. Sometimes the bills add up to more than the settlement itself. Say the case settles for ten thousand dollars and there's twelve thousand in bills. As it stands, the client walks away with nothing unless the providers agree to come down. That's when you have to find a way for the client to receive something. Don't give up because the math looks hopeless. That's the file where your negotiating counts most."
    },
    {
     "n": 23,
@@ -2763,7 +2763,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 30",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Here is the process for requesting a reduction. Identify the final bill or lien. Compare the final amount to standard pricing for that specific treatment, which may vary by state, to decide your maximum offer. Send the request, preferably by email or mail, and negotiate until the goal is met. The boxes explain why LOP prices run higher: delayed payment risk, higher default rates, expected attorney negotiation, and a built-in margin for reductions. LOP prices are not regulated and vary by provider and region, and insurers often challenge LOP bills as inflated. A common mistake is negotiating from a bill that is not final, then getting a new balance after you agreed. Ask the group: how do you confirm a bill is final?"
+    "notes": "Here's how you actually ask for a reduction, and it starts with having the right bill. Identify the final bill or lien. Then compare that final amount with standard pricing for that specific treatment, keeping in mind it can vary by state. That comparison helps you set your maximum offer. LOP prices aren't regulated, and they vary by provider and region, so you check rather than guess. The classic mistake is negotiating from a bill that isn't final, then getting a new balance after you've agreed. Question for the room: how do you confirm a bill is final? (Take a couple of answers.)"
    },
    {
     "n": 24,
@@ -2775,7 +2775,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 30",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Here is the process for requesting a reduction. Identify the final bill or lien. Compare the final amount to standard pricing for that specific treatment, which may vary by state, to decide your maximum offer. Send the request, preferably by email or mail, and negotiate until the goal is met. The boxes explain why LOP prices run higher: delayed payment risk, higher default rates, expected attorney negotiation, and a built-in margin for reductions. LOP prices are not regulated and vary by provider and region, and insurers often challenge LOP bills as inflated. A common mistake is negotiating from a bill that is not final, then getting a new balance after you agreed. Ask the group: how do you confirm a bill is final?"
+    "notes": "Once you've got your number, send the request, preferably by email or by regular mail. Either way, it's in writing. Go in knowing this about LOP bills, too. The provider expects attorney negotiation, and it often builds a margin into the bill for the reduction it expects to give. So your request isn't a surprise to anyone. It's part of how these bills work. When it lands, the provider has its own things to weigh, and that's what we'll look at next."
    },
    {
     "n": 25,
@@ -2787,7 +2787,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 30",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Here is the process for requesting a reduction. Identify the final bill or lien. Compare the final amount to standard pricing for that specific treatment, which may vary by state, to decide your maximum offer. Send the request, preferably by email or mail, and negotiate until the goal is met. The boxes explain why LOP prices run higher: delayed payment risk, higher default rates, expected attorney negotiation, and a built-in margin for reductions. LOP prices are not regulated and vary by provider and region, and insurers often challenge LOP bills as inflated. A common mistake is negotiating from a bill that is not final, then getting a new balance after you agreed. Ask the group: how do you confirm a bill is final?"
+    "notes": "Patience is the last part of asking for a reduction: you negotiate until the goal is met. It helps to remember why an LOP bill runs high in the first place. The provider waits to be paid and takes on a higher risk of default. Insurers often challenge LOP bills as inflated, too. So the first answer you get back doesn't have to be the last one. Keep negotiating, steadily, until you reach the goal."
    },
    {
     "n": 26,
@@ -2800,7 +2800,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 30",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Before you negotiate an LOP bill, know why it's higher than cash pricing: the provider waits to be paid, takes on default risk, expects attorney negotiation, and often builds in a margin for the reduction it expects to give."
+    "notes": "Before you negotiate an LOP bill, know why it's higher than cash pricing. Two of the reasons come down to risk the provider takes on. One is time: a provider treating on an LOP waits to be paid. The other is default. LOP accounts go unpaid more often, so the provider takes a bigger chance on every patient it treats that way. Both risks show up in the price on the bill. That's not the whole story on LOP pricing, though."
    },
    {
     "n": 27,
@@ -2813,7 +2813,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 30",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Before you negotiate an LOP bill, know why it's higher than cash pricing: the provider waits to be paid, takes on default risk, expects attorney negotiation, and often builds in a margin for the reduction it expects to give."
+    "notes": "When you're actually negotiating an LOP bill, two of the reasons it runs higher than cash pricing matter most. First, providers expect attorney negotiation on these bills, so they know a Reduction Request is coming. Second, many of them build a margin into the price for the reduction they expect to give. Put those together and asking for a reduction is a normal part of the process, not an insult. The room to come down is often already sitting in the number."
    },
    {
     "n": 28,
@@ -2827,7 +2827,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 30",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Keep these points in mind when you weigh an LOP bill: nothing regulates the price, and inflated LOP charges are often challenged."
+    "notes": "Keep a few points in mind whenever you weigh an LOP bill. Nothing regulates the price. LOP prices vary widely by provider and by region, so two bills for the same treatment can look very different. And inflated charges get challenged. Some states, Texas and Florida among them, have seen litigation over excessive LOP charges, and insurance companies often challenge LOP bills in court as inflated. So weigh an LOP figure. Don't just accept it. You'll see how wide the spread gets in the comparison table coming up."
    },
    {
     "n": 29,
@@ -2842,7 +2842,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 31",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "This table compares cash prices with LOP prices for common treatments in five cities: Los Angeles, Miami, Dallas, New York, and Chicago. In each cell the first figure is cash and the second is the LOP price. For example, a cervical spine MRI is shown at six hundred dollars cash and two thousand on an LOP in Los Angeles. Please treat these figures as the deck's illustrative comparison, not quotes to use in a letter or on a net sheet. The lesson is the pattern: LOP charges run well above cash prices, which is exactly why there is room to ask for a reduction. A common mistake is citing a number from this table to a provider as fact. Ask the group: which treatment shows the widest gap?"
+    "notes": "This table puts cash prices and LOP prices side by side for common treatments in five cities: Los Angeles, Miami, Dallas, New York and Chicago. In each cell, the first figure is cash and the second is the LOP price. A cervical spine MRI in Los Angeles, for instance, is $600 cash and $2,000 on an LOP. One caution. These are the deck's illustrative figures, not quotes for a letter or a Net Sheet, so never cite one to a provider as fact. What matters is the pattern: LOP charges run well above cash prices, and that's exactly why there's room to ask for a reduction. Which treatment shows the widest gap? (Let them look at the table first.) After this, a sample request."
    },
    {
     "n": 30,
@@ -2856,7 +2856,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 31",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "This table compares cash prices with LOP prices for common treatments in five cities: Los Angeles, Miami, Dallas, New York, and Chicago. In each cell the first figure is cash and the second is the LOP price. For example, a cervical spine MRI is shown at six hundred dollars cash and two thousand on an LOP in Los Angeles. Please treat these figures as the deck's illustrative comparison, not quotes to use in a letter or on a net sheet. The lesson is the pattern: LOP charges run well above cash prices, which is exactly why there is room to ask for a reduction. A common mistake is citing a number from this table to a provider as fact. Ask the group: which treatment shows the widest gap?"
+    "notes": "More of the same comparison, this time a lumbar spine MRI and a chiropractic visit. In New York, the lumbar MRI shows $800 cash against $2,800 on an LOP. In Dallas, a single chiropractic visit is $55 cash and $175 on an LOP. Same pattern, different treatments. And the same caution applies. The table is here to show you the gap. It isn't a source for the figures in your letter."
    },
    {
     "n": 31,
@@ -2871,7 +2871,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 31",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "The rest of the comparison table. The gap widens on procedures: an outpatient lumbar discectomy can be tens of thousands of dollars more on an LOP."
+    "notes": "We're into the rest of the comparison table now: physical therapy, an epidural steroid injection and an orthopedic consultation. Watch the gap once you get to procedures. A physical therapy session in Los Angeles shows $125 cash and $350 on an LOP. The epidural steroid injection there is $1,800 cash against $4,500 on an LOP, and in New York it's $2,000 against $5,500. On procedures, the dollar gap gets much wider. Same caution as before, though. These figures show a pattern. They aren't numbers to quote."
    },
    {
     "n": 32,
@@ -2885,7 +2885,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 31",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "The rest of the comparison table. The gap widens on procedures: an outpatient lumbar discectomy can be tens of thousands of dollars more on an LOP."
+    "notes": "Last rows, and they make the point on their own. A pain management follow-up visit is still in the hundreds, $175 cash against $400 on an LOP in Los Angeles. Then look at the outpatient lumbar discectomy. In Los Angeles it's $18K cash, and anywhere from $45K to $75K on an LOP. In New York it's $20K cash against $50K to $80K. That's tens of thousands of dollars more on an LOP, for one procedure. The gap really does widen on procedures, and this is where you see it most."
    },
    {
     "n": 33,
@@ -2901,7 +2901,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 32",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Finally, a sample reduction request letter. Walk through its structure. It opens by thanking the provider for the care given to our client. It states that the case is approaching conclusion and asks to resolve the outstanding balance. It gives the settlement amount, here ten thousand dollars, appeals to fair and proportional distribution of limited proceeds, and makes a specific ask, here reducing a seven thousand dollar bill to three thousand. It closes by seeking a mutually agreeable resolution. Treat those numbers as an example only; your actual ask comes from the attorney. A common mistake is a vague letter with no specific figure. Activity: in pairs, adapt this letter for a made-up bill and settlement, then we will move on to building the initial net sheet."
+    "notes": "Here's what a Reduction Request looks like on paper. Watch how it's built. It opens by thanking the provider for the care they've given our client. It says the case is coming to a close and asks to resolve the outstanding balance. Then it gives the settlement amount, $10,000 here, appeals to a fair and proportional split of limited proceeds, and makes a specific ask: bring the bill down from $7,000 to $3,000. It closes by looking for a mutually agreeable resolution. Treat those figures as an example only. Your real ask comes from the attorney. And never send a vague letter with no specific figure in it. Now, in pairs, adapt this letter for a made-up bill and settlement. (Walk the room while they work.)"
    }
   ]
  },
@@ -2920,7 +2920,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 2",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "This is the wording you saw in the Reductions deck. A settlement is a voluntary agreement between two parties that ends a dispute and results in the dismissal of any litigation. For us, the key point is that it fixes the gross amount. From that moment, every fee, cost, medical bill and lien is paid out of a known, limited number. The post-settlement process runs from that point until the trust ledger for the case is back to zero. A common mistake is letting the file sit once the case settles. For the client, the clock on their money starts now."
+    "notes": "We'll start with what a settlement actually does. Two parties agree, voluntarily, to end their dispute, and any litigation gets dismissed. For us, though, the part that matters is that it fixes the gross amount. From that moment on, every fee, cost, medical bill and lien gets paid out of one known, limited number. That's where the post-settlement process begins, and it runs until the trust ledger for the case is back to zero. The common mistake is letting the file sit once the case settles. Don't. Lien negotiation starts right away, because the client's money can't go out until it's done. For the client, the clock on their money starts now."
    },
    {
     "n": 2,
@@ -2934,7 +2934,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 3",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Here is the job in four lines, taken from the lien law guide. You gather documents, audit the ledgers, run the math, draft the correspondence, track deadlines and prepare closing statements for attorney review. Notice the last line. Every lien position, reduction request, release term and disbursement in a real file is the responsible attorney's decision. Unauthorized-practice rules make that boundary real: a Texas ethics opinion summary says paralegals appear to be barred from negotiating settlement agreements, and a Florida Bar opinion says lawyers may not delegate negotiations to lay persons. Rules vary by state, so your firm's attorney sets your limits."
+    "notes": "Your job after settlement fits in four lines, and they come straight from the lien law guide. All four happen under attorney supervision, so keep that in mind as we go. You gather the documents, and you audit every bill and every ledger in the file. You run the math, which means the Net Sheet, the Reduction Requests and the Closing Statement. You also draft the correspondence that goes with all of it. Two more lines after this, and I want you to pay close attention to the last one."
    },
    {
     "n": 3,
@@ -2947,7 +2947,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 3",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Here is the job in four lines, taken from the lien law guide. You gather documents, audit the ledgers, run the math, draft the correspondence, track deadlines and prepare closing statements for attorney review. Notice the last line. Every lien position, reduction request, release term and disbursement in a real file is the responsible attorney's decision. Unauthorized-practice rules make that boundary real: a Texas ethics opinion summary says paralegals appear to be barred from negotiating settlement agreements, and a Florida Bar opinion says lawyers may not delegate negotiations to lay persons. Rules vary by state, so your firm's attorney sets your limits."
+    "notes": "On top of that, you track every payoff, deadline and follow-up, and all of it goes in writing. Then the line I want you to remember: you prepare everything for attorney review. In a real file, every lien position, Reduction Request, release term and disbursement is the responsible attorney's decision. Not yours. Unauthorized-practice rules make that boundary real. A Texas ethics opinion summary says paralegals appear to be barred from negotiating settlement agreements, and a Florida Bar opinion says lawyers may not delegate negotiations to lay persons. Rules vary by state, so the attorney sets your limits."
    },
    {
     "n": 4,
@@ -2960,7 +2960,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 4",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "When an adjuster emails an offer, you never accept, reject or counter it. You log the offer, prepare the net sheet at that figure, and send both to the attorney, who decides with the client. That is exactly the first step of today's simulation. With providers, you have authority to negotiate reductions, but only up to the max offer on your net sheet. If a provider's best figure is above it, you counter and escalate rather than accept. Ask the group: an adjuster calls you directly with a new number. What are your next two actions?"
+    "notes": "When an adjuster emails you an offer, you never accept it, reject it or counter it. Not even when the number looks good. What you do is log the offer and prepare the Net Sheet at that figure. Then both go to the attorney, who makes the call together with the client. That's exactly the first step of today's simulation, so you'll get to do it yourself."
    },
    {
     "n": 5,
@@ -2973,7 +2973,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 4",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "When an adjuster emails an offer, you never accept, reject or counter it. You log the offer, prepare the net sheet at that figure, and send both to the attorney, who decides with the client. That is exactly the first step of today's simulation. With providers, you have authority to negotiate reductions, but only up to the max offer on your net sheet. If a provider's best figure is above it, you counter and escalate rather than accept. Ask the group: an adjuster calls you directly with a new number. What are your next two actions?"
+    "notes": "Providers are a different story. With them, you do have authority to negotiate reductions, but only up to the max offer on your Net Sheet, the one the attorney approved. If a provider's best figure is still above it, you don't accept. You counter, and you escalate. Release terms, and anything else that looks unusual, go to the attorney for review as well. Quick question to check that it's landed. An adjuster calls you directly with a new number. What are your next two actions? (Listen for: log the offer, and prepare the Net Sheet at that figure.)"
    },
    {
     "n": 6,
@@ -2987,7 +2987,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 5",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "With the client, you are the person who explains the numbers. Walk them through the net sheet and closing statement, keep them updated, and refer any question about whether to settle, or what the case is worth, to the attorney. With providers and lienholders, you request itemized bills, square them with the PIP log, ask for reductions with a reason and the math, and get every agreed figure in a written payoff. The carrier needs the signed release and the firm's W-9 before it issues the check, because insurers report payments to attorneys on Form 1099. Clients with tax questions go to a tax adviser, never to you."
+    "notes": "With the client, you're the one who explains the numbers. You walk them through the Net Sheet and the Closing Statement, and you keep them updated. But the moment they ask whether they should settle, or what their case is worth, that question goes to the attorney. With providers and lienholders, you ask for itemized bills and square them with the PIP log. When you ask for a reduction, you give a reason and show the math, and every figure you agree on comes back as a written payoff. The carrier needs the signed release and the firm's W-9 before it'll issue the check, because insurers report payments to attorneys on Form 1099. And if a client asks you a tax question, don't answer it. Send them to a tax adviser."
    },
    {
     "n": 7,
@@ -3000,7 +3000,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 6",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "These are the first four steps of the settlement order from the simulation. The offer is logged and the net sheet prepared at that figure. The attorney decides with the client. Acceptance is confirmed in writing, never just on a call. Then the release is reviewed with the client and signed. Notice that the client sees a net figure before deciding. That matters later when we discuss when to present the net sheet. A common mistake is sending the release out for signature before the attorney has reviewed its terms. Quick check: who confirms acceptance, and how?"
+    "notes": "These are the first four steps of the settlement order you'll follow in the simulation. First, the offer is logged and the Net Sheet is prepared at that figure. Second, the attorney decides, together with the client. Notice the order. The client sees a net figure before they decide anything. Hang on to that, because it matters later, when we talk about the right time to present the Net Sheet."
    },
    {
     "n": 8,
@@ -3013,7 +3013,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 6",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "These are the first four steps of the settlement order from the simulation. The offer is logged and the net sheet prepared at that figure. The attorney decides with the client. Acceptance is confirmed in writing, never just on a call. Then the release is reviewed with the client and signed. Notice that the client sees a net figure before deciding. That matters later when we discuss when to present the net sheet. A common mistake is sending the release out for signature before the attorney has reviewed its terms. Quick check: who confirms acceptance, and how?"
+    "notes": "Steps three and four. Quick check first: once the client says yes, how does the acceptance get confirmed? (Give them a few seconds.) In writing, never just on a call. Then the release is reviewed with the client, and they sign it. The mistake to avoid here is sending the release out for signature before the attorney has reviewed its terms. The attorney sees it first. Every time."
    },
    {
     "n": 9,
@@ -3026,7 +3026,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 7",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Steps five to eight finish the file. The settlement check is deposited the same day and must clear in the trust account before anything goes out. You pull a fresh, written final balance for every lien, finalize the net sheet, and draft a closing statement that matches it exactly. The attorney reviews it, then the client reviews it line by line and signs. Only then do you send the Accounting Department the disbursement request: Accounting pays liens and providers from their payoff letters, disburses the client's net, and reconciles the trust ledger to zero dollars. Then the closing letter goes out. Ask: what happens if one payoff letter is still missing at step eight?"
+    "notes": "Settled isn't the finish line. Steps five to eight take us from a signed deal to money actually going out, and they start with the check. It's deposited the same day it comes in, and then it has to clear in the trust account. Nothing goes out before that. Not one payment. While it clears, you get a fresh final balance from every lienholder, in writing. Then you finalize the Net Sheet and draft the Closing Statement so it matches the Net Sheet exactly."
    },
    {
     "n": 10,
@@ -3039,7 +3039,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 7",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Steps five to eight finish the file. The settlement check is deposited the same day and must clear in the trust account before anything goes out. You pull a fresh, written final balance for every lien, finalize the net sheet, and draft a closing statement that matches it exactly. The attorney reviews it, then the client reviews it line by line and signs. Only then do you send the Accounting Department the disbursement request: Accounting pays liens and providers from their payoff letters, disburses the client's net, and reconciles the trust ledger to zero dollars. Then the closing letter goes out. Ask: what happens if one payoff letter is still missing at step eight?"
+    "notes": "Here's how the money actually goes out. The attorney reviews the Closing Statement first. Then the client goes through it line by line and signs. Only after that do you send the Accounting Department the Disbursement Request. Accounting pays the liens and providers from their payoff letters, sends the client their net, and reconciles the trust ledger to zero dollars. Then the closing letter goes out. One for the group: you're at step eight and one payoff letter still hasn't come in. What happens? (Give them a few seconds.)"
    },
    {
     "n": 11,
@@ -3052,7 +3052,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 8",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "This definition comes from the Lien Negotiator deck. A lien is a legal claim placed on a portion of the injured person's settlement or court award by a third party who is owed money. These liens ensure that certain parties are repaid from the settlement funds before the injured person receives the rest. That is why a lien never simply disappears because the client would like more money. It is paid, reduced by agreement, or held in trust while it is disputed. Next, we sort liens into three kinds, because the kind decides which rules apply."
+    "notes": "We borrowed this definition from the Lien Negotiator deck. A lien is a third party's legal claim on part of the injured person's settlement, or court award, because they're owed money. What it means in practice is that those parties get repaid from the settlement funds before the client receives the rest. That's why a lien never just disappears because the client would like more money. It gets paid, it gets reduced by agreement, or it sits in trust while it's disputed. Liens also come in three kinds, and the kind decides which rules apply."
    },
    {
     "n": 12,
@@ -3067,7 +3067,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 9",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Here are the three kinds side by side. A statutory lien exists because a law creates it: Medicare under the Medicare Secondary Payer Act, Medicaid, child support under federal and state law, workers' comp, and hospital lien statutes in many states. A contractual lien comes from an agreement, such as the reimbursement clause in a health plan or an ERISA plan document. A medical provider lien comes from a letter of protection, a promise to pay the provider from the settlement, or in some states from a provider-lien statute. Which states have provider-lien statutes, and on what terms, varies widely, so always check."
+    "notes": "The way to tell the three kinds apart is to ask one question: what created this lien? A statutory lien exists because a law creates it. That covers Medicare under the Medicare Secondary Payer Act, Medicaid, child support under federal and state law, workers' comp, and the hospital lien statutes in many states. A contractual lien comes from an agreement, like the reimbursement clause in a health plan or an ERISA plan document. A medical provider lien comes from a letter of protection, an LOP, which is a promise to pay the provider from the settlement. In some states it comes from a provider-lien statute instead. Which states have those, and on what terms, varies widely, so always check."
    },
    {
     "n": 13,
@@ -3080,7 +3080,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 10",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Legally, the kind of lien decides who can make you pay and how much. Statutory liens follow the statute: caps, perfection rules and priority. In Texas, a release is not valid unless a perfected hospital lien is paid. Medicare and Medicare Advantage can hold a firm liable for disbursing too early. Contractual liens depend on the plan's terms, and whether a plan is insured or self-funded under ERISA changes which state protections apply. Provider liens under an LOP are usually a contract, and the firm has a duty under ABA Model Rule 1.15 to protect funds that a known third party claims. All of this varies by state, so the attorney classifies each payor."
+    "notes": "Legally, the kind of lien decides who can make you pay, and how much. Statutory liens follow their statute, so the caps, the perfection rules and the priority all come from it. Two examples show how real that gets. In Texas, a release isn't valid unless a perfected hospital lien is paid. And Medicare and Medicare Advantage can hold a firm liable for disbursing too early. Contractual liens turn on the plan's terms, which is why you get the plan document. Whether a plan is insured or self-funded under ERISA changes which state protections apply. All of this varies by state, so the attorney classifies each payor."
    },
    {
     "n": 14,
@@ -3092,7 +3092,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 10",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Legally, the kind of lien decides who can make you pay and how much. Statutory liens follow the statute: caps, perfection rules and priority. In Texas, a release is not valid unless a perfected hospital lien is paid. Medicare and Medicare Advantage can hold a firm liable for disbursing too early. Contractual liens depend on the plan's terms, and whether a plan is insured or self-funded under ERISA changes which state protections apply. Provider liens under an LOP are usually a contract, and the firm has a duty under ABA Model Rule 1.15 to protect funds that a known third party claims. All of this varies by state, so the attorney classifies each payor."
+    "notes": "Now the medical provider lien. When it comes from an LOP, the provider holds a promise to be paid out of the settlement, and legally that's usually a contract. Don't let the word contract fool you into thinking it's optional. Under ABA Model Rule 1.15, the firm has a duty to protect funds that a known third party claims, and a provider with an LOP is a known third party. Here too, the rules vary by state, and classifying the payor is the attorney's call."
    },
    {
     "n": 15,
@@ -3105,7 +3105,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 11",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "A simple case has one settlement, a few providers and no outside liens. Even so, the file needs four things. The signed settlement release. Itemized bills and ledgers for every provider, squared with the PIP log using the formula you will use on Day 4: charges minus PIP, minus other payments, minus adjustments equals the balance owed. A written payoff or reduction agreement for every provider. And the net sheet, plus the closing statement signed by the client. A common mistake is trusting a provider's ledger without checking the date, because it can lag behind the PIP log."
+    "notes": "Even a simple case needs a complete file. By simple I mean one settlement, a few providers and no outside liens, and that file still needs four things. First, the signed settlement release. Second, itemized bills and ledgers for every provider, squared with the PIP log and the EOBs. To square them, you use the formula we're working with here on Day 4: charges, minus PIP, minus other payments, minus adjustments, equals the balance owed. One common mistake is trusting a provider's ledger without checking its date. A ledger can lag behind the PIP log."
    },
    {
     "n": 16,
@@ -3118,7 +3118,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 11",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "A simple case has one settlement, a few providers and no outside liens. Even so, the file needs four things. The signed settlement release. Itemized bills and ledgers for every provider, squared with the PIP log using the formula you will use on Day 4: charges minus PIP, minus other payments, minus adjustments equals the balance owed. A written payoff or reduction agreement for every provider. And the net sheet, plus the closing statement signed by the client. A common mistake is trusting a provider's ledger without checking the date, because it can lag behind the PIP log."
+    "notes": "Two more to make four. Third, a written payoff or reduction agreement for every provider. Every single one, in writing. Fourth, the Net Sheet, plus the Closing Statement with the client's signature on it. Until all four are in the file, even a simple case isn't ready to close."
    },
    {
     "n": 17,
@@ -3132,7 +3132,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 12",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "A complex case needs everything on the simple list, plus more. Each third-party lienholder, such as a health plan, Medicare or Medicaid, needs its own notice, itemization and written final demand. A child support lien needs the agency's payoff in writing. Extensive treatment means many providers, many ledgers, and a careful review for unrelated, duplicate or already-paid charges. Keep a lien log for every claim: lienholder and type, amount claimed, reduction requested, follow-up dates, agreed amount, and payment. Ask the group: which of these documents would you chase first, and why?"
+    "notes": "A complex case needs everything on the simple list, and then more. Every third-party lienholder, whether that's a health plan, Medicare or Medicaid, needs its own notice, its own itemization and its own written Final Demand. That's one set per lienholder, not one set for the whole file. If child support is involved, you need the agency's payoff in writing, just like every other payoff."
    },
    {
     "n": 18,
@@ -3145,7 +3145,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 12",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "A complex case needs everything on the simple list, plus more. Each third-party lienholder, such as a health plan, Medicare or Medicaid, needs its own notice, itemization and written final demand. A child support lien needs the agency's payoff in writing. Extensive treatment means many providers, many ledgers, and a careful review for unrelated, duplicate or already-paid charges. Keep a lien log for every claim: lienholder and type, amount claimed, reduction requested, follow-up dates, agreed amount, and payment. Ask the group: which of these documents would you chase first, and why?"
+    "notes": "Extensive treatment means many providers and many ledgers, and every one of them needs a careful review for charges that are unrelated, duplicated or already paid. Then there's the lien log. Every claim gets its own entry: the lienholder and type, the amount claimed, the reduction you requested, your follow-up dates, the agreed amount and the payment. That's how each claim gets tracked all the way to its written final. Question for the room: out of everything on the complex list, which document would you chase first, and why? (Give them a few seconds.)"
    },
    {
     "n": 19,
@@ -3159,7 +3159,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 13",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Child support is a statutory lien. Federal law requires every state to make overdue support a lien by operation of law, and it lets agencies match parents who owe support against insurers' claim data. The Child Support Lien Network, for example, matches against claims daily and serves liens on the insurer before settlement. So a child support lien can surface late, even two days before disbursement. When it does, you hold that amount in trust, get the agency's written payoff, and let the attorney decide how it is paid. Rules on arrears and intercepts vary by state."
+    "notes": "Child support is a statutory lien, and it's one that can catch you off guard. Federal law requires every state to make overdue support a lien by operation of law. It also lets agencies match parents who owe support against insurers' claim data. The Child Support Lien Network, for example, runs that match against claims daily and serves liens on the insurer before settlement. So a child support lien can surface late, even two days before disbursement. When it does, you hold that amount in trust and get the agency's written payoff. How it's paid is the attorney's decision. Rules on arrears and intercepts vary by state."
    },
    {
     "n": 20,
@@ -3173,7 +3173,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 14",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Settlement resistance is common. Clients compare their case with a friend's or a cousin's, or they are shocked by how much goes to fees, costs and liens. Your answer is transparency. Walk the client through the net sheet line by line so every deduction makes sense. What you do not do is tell them it is a good offer, or that they should take it. Advice on value and the decision belong to the attorney and the client. Dismissing the comparison is also a mistake. Acknowledge the concern, explain the figures, and route the decision to the attorney."
+    "notes": "You'll hear some version of this a lot. A client compares their case with a friend's or a cousin's, or they're just shocked at how much goes to fees, costs and liens. Your answer is transparency. Sit down with John Doe and walk him through the Net Sheet line by line, so every deduction makes sense to him. What you don't do is tell him it's a good offer, or that he should take it. Advice on value, and the decision itself, belong to the attorney and the client. Brushing off the cousin comparison is a mistake too. Acknowledge the concern and explain the figures, then route the decision to the attorney."
    },
    {
     "n": 21,
@@ -3187,7 +3187,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 15",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Another common form of resistance: can you just make the lien go away so I get more? The honest answer is that the lien has to be repaid from the settlement. What you can say is that you have already worked to reduce it and here is the agreed figure in writing. Never promise a waiver you cannot guarantee. And never leave a lien off the closing statement to make the net look better. An unpaid lien exposes both the client and the firm, and some lienholders can come back after the money is gone."
+    "notes": "Another one you'll hear: can't you just make the lien go away so I get more? The honest answer is that the lien has to be repaid from the settlement. What you can say is that you've already worked to reduce it, and then show them the agreed figure in writing. Never promise a waiver you can't guarantee. And never leave a lien off the Closing Statement to make the net look better. An unpaid lien exposes the client and the firm, and some lienholders can come back after the money's gone."
    },
    {
     "n": 22,
@@ -3200,7 +3200,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 16",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "When a provider decides whether to reduce, these are the factors they weigh. First, how big the settlement is, and whether a policy limit capped it. Second, how much is owed to everyone else, because a limited settlement shared among many liens means each must give a little. Third, what has already been paid by PIP or insurance on the account. Fourth, the client's hardship, and the offer of prompt payment in one lump sum, which saves the provider collection time. Comparative fault and litigation risk can also matter. There is no reliable published average reduction, so never quote a percentage as a rule."
+    "notes": "Put yourself on the provider's side of the desk for a minute. When they decide whether to reduce, there are a few things they weigh. The first is how big the settlement is, and whether a policy limit capped it. The second is how much is owed to everyone else. When a limited settlement has to be shared among many liens, each one has to give a little."
    },
    {
     "n": 23,
@@ -3213,7 +3213,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 16",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "When a provider decides whether to reduce, these are the factors they weigh. First, how big the settlement is, and whether a policy limit capped it. Second, how much is owed to everyone else, because a limited settlement shared among many liens means each must give a little. Third, what has already been paid by PIP or insurance on the account. Fourth, the client's hardship, and the offer of prompt payment in one lump sum, which saves the provider collection time. Comparative fault and litigation risk can also matter. There is no reliable published average reduction, so never quote a percentage as a rule."
+    "notes": "Third, what's already been paid on the account by PIP or insurance. Fourth, the client's hardship, along with your offer of prompt payment in one lump sum. That lump sum matters to a provider because it saves them collection time. Comparative fault and litigation risk can come into it too. And one warning. There's no reliable published average reduction, so never quote a percentage as if it were a rule."
    },
    {
     "n": 24,
@@ -3226,7 +3226,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 17",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Documentation is what turns a request into a yes. A provider who sees the settlement amount and the policy limit knows the money is truly limited. A lien summary shows every claim and the provider's fair share. A flagged ledger removes charges that should never have been there. A hardship letter shows why the client needs the reduction, but it is sent only with the client's consent and uses the minimum necessary health information. Requests that show the reason and the math are far more likely to be approved than a vague request to lower the bill."
+    "notes": "Documentation is what turns a request into a yes. When a provider can see the settlement amount and the policy limit, they know the money really is limited. It's not just you saying so. Then there's the lien summary. It lays out every claim against the settlement and shows the provider their fair share, with the pro-rata math right there on the page."
    },
    {
     "n": 25,
@@ -3239,7 +3239,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 17",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Documentation is what turns a request into a yes. A provider who sees the settlement amount and the policy limit knows the money is truly limited. A lien summary shows every claim and the provider's fair share. A flagged ledger removes charges that should never have been there. A hardship letter shows why the client needs the reduction, but it is sent only with the client's consent and uses the minimum necessary health information. Requests that show the reason and the math are far more likely to be approved than a vague request to lower the bill."
+    "notes": "Flagging the ledger for unrelated, duplicate or already-paid charges strips out everything that never should have been there. A hardship letter shows the provider why the client needs the reduction. Two rules on that letter: it goes out only with the client's consent, and it uses the minimum necessary health information. Put it all together, with the reason and the math, and your request is far more likely to be approved than a vague ask to lower the bill. Next, what that math actually looks like."
    },
    {
     "n": 26,
@@ -3253,7 +3253,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 18",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Here is the pro-rata math you will practice in tomorrow's reduction call simulation. The fee and costs together are eight thousand nine hundred eighty-three dollars and thirty-three cents, or thirty-five point nine three percent of the twenty-five thousand dollar gross. A pro-rata reduction asks the provider to share those procurement costs, so the provider receives the same share the client keeps: sixteen thousand sixteen dollars and sixty-seven cents out of twenty-five thousand. Applied to a six thousand four hundred dollar balance, the ask is four thousand one hundred dollars and twenty-seven cents. Show this math in the written request every time."
+    "notes": "This is the pro-rata math you'll practice in the reduction call simulation, so take it slowly. On a $25,000.00 gross, the fee of $8,333.33 plus $650.00 in costs comes to 35.93%. Those are the procurement costs, what it cost to get the settlement. A pro-rata reduction asks the provider to share them, so the provider ends up with the same share the client keeps. Here that's $16,016.67 out of $25,000.00. Apply that to a $6,400.00 balance and your ask is $4,100.27. Put this math in the written request every single time."
    },
    {
     "n": 27,
@@ -3267,7 +3267,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 19",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "When a provider counters above your max offer, you do not accept. You counter within your authority, restate the reason and the math, and escalate if they will not move. When you agree, ask for a written payoff letter that names the account, states the agreed amount as payment in full with no balance billing, and gives remittance details. A verbal figure is not a payoff, and a client's promise to pay later is never a substitute. Your net sheet and closing statement use the figure in the letter, nothing else."
+    "notes": "Sometimes a provider counters above your max offer. You don't accept. You counter within your authority and restate the reason and the math, and if they won't move, you escalate to the attorney. Once you do agree, ask for a written payoff letter. It should name the account and state the agreed amount as payment in full, with no balance billing. It also needs the remittance details. A figure someone gives you on the phone isn't a payoff. Neither is a client's promise to pay later. Your Net Sheet and your Closing Statement use the figure in the letter, and nothing else."
    },
    {
     "n": 28,
@@ -3281,7 +3281,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 20",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "The settlement release is the client's side of the bargain. The defendant's insurer pays the settlement, and in exchange the client signs a release giving up the claims arising from the accident. Once signed, it is final and binding. The client cannot later bring another claim for the same accident, even if they change their mind. That is why the release is reviewed by the attorney and explained to the client before signature, never after. Check question: after the client signs, can they bring another claim within thirty days?"
+    "notes": "The release is the client's side of the bargain. The defendant's insurer pays the settlement, and in exchange the client gives up the claims that came out of the accident. Once it's signed, it's final and binding, even if they change their mind. That's why the attorney reviews it, and why it's explained to the client before they sign, never after. Check question for you: after the client signs, can they bring another claim within thirty days? (Listen for: no, not for the same accident.)"
    },
    {
     "n": 29,
@@ -3294,7 +3294,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 21",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Here is what the client gives up and promises. They waive the right to sue the released parties for this accident, and that includes future claims, even if the injuries get worse later. Most releases also make the client responsible for paying the liens from the settlement, and many include an indemnity, a promise to hold the released parties harmless if a lien goes unpaid. Releases often include Medicare language, where the client states whether they are a Medicare beneficiary and that Medicare's interests are protected. Those statements have real consequences, so the attorney reviews them."
+    "notes": "Here's what the client gives up when they sign. They waive the right to sue the released parties for this accident, and that includes future claims, even if the injuries get worse later. So if John Doe signs and his condition gets worse down the line, the release still stands. There's no going back for more. Then there's what the client promises, which is next."
    },
    {
     "n": 30,
@@ -3307,7 +3307,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 21",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Here is what the client gives up and promises. They waive the right to sue the released parties for this accident, and that includes future claims, even if the injuries get worse later. Most releases also make the client responsible for paying the liens from the settlement, and many include an indemnity, a promise to hold the released parties harmless if a lien goes unpaid. Releases often include Medicare language, where the client states whether they are a Medicare beneficiary and that Medicare's interests are protected. Those statements have real consequences, so the attorney reviews them."
+    "notes": "On the promise side, most releases make the client responsible for paying the liens out of the settlement. Many also include an indemnity, a promise to hold the released parties harmless if a lien goes unpaid. Releases often carry Medicare language too, where the client states whether they're a Medicare beneficiary and that Medicare's interests are protected. Those statements have real consequences, so the attorney reviews them. We'll look at an actual indemnity clause next."
    },
    {
     "n": 31,
@@ -3322,7 +3322,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 22",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "This clause is from the simulation. It makes the client responsible for any lien left unpaid, which is why liens must be resolved before disbursement. Your job is to flag it for attorney review and make sure it is explained to the client before they sign. You never delete or rewrite a clause yourself. One clause is a true red flag: a term making the lawyer or firm personally indemnify the defendant for the client's liens. Ethics opinions in several states treat that as prohibited financial assistance under ABA Model Rule 1.8(e). Opinions differ by state, so always escalate it."
+    "notes": "This clause comes straight from the simulation. Read it from the client's side: if any lien is left unpaid, they're responsible for it. That's why liens have to be resolved before disbursement. Your job is to flag it for attorney review and make sure it's explained to the client before they sign. You never delete or rewrite a clause yourself. One version, though, is a true red flag: a term that makes the lawyer or the firm personally indemnify the defendant for the client's liens. Ethics opinions in several states treat that as prohibited financial assistance under ABA Model Rule 1.8(e). Opinions differ by state, so whenever you see it, escalate it."
    },
    {
     "n": 32,
@@ -3335,7 +3335,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 23",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "These are the review points the lien law guide lists for escalation to the attorney. Is the release general or limited, and does it accidentally release an uninsured or underinsured motorist claim or another defendant? Who indemnifies, and does the indemnity cover all liens known and unknown? What Medicare representations is the client making? And check confidentiality and liquidated-damages terms, whether dismissal is tied to receipt of funds, and whether the carrier will issue separate checks to lienholders. You spot and flag. The attorney decides. No single model release exists, so read every one."
+    "notes": "Whenever you read a release, the lien law guide gives you a set of points to escalate to the attorney. Start with scope. Is it general or limited? Does it accidentally release an uninsured or underinsured motorist claim, the UM/UIM, or another defendant? Then indemnity. Who indemnifies, and does that promise cover all liens known and unknown?"
    },
    {
     "n": 33,
@@ -3348,7 +3348,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 23",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "These are the review points the lien law guide lists for escalation to the attorney. Is the release general or limited, and does it accidentally release an uninsured or underinsured motorist claim or another defendant? Who indemnifies, and does the indemnity cover all liens known and unknown? What Medicare representations is the client making? And check confidentiality and liquidated-damages terms, whether dismissal is tied to receipt of funds, and whether the carrier will issue separate checks to lienholders. You spot and flag. The attorney decides. No single model release exists, so read every one."
+    "notes": "Keep going down the release. What Medicare representations is the client being asked to make? Look at any confidentiality and liquidated-damages terms. Check whether the dismissal is tied to receipt of the funds, and find out whether the carrier will issue separate checks to lienholders. You spot it and you flag it. The attorney decides. And there's no single model release, so you read every one all the way through, even when it looks familiar."
    },
    {
     "n": 34,
@@ -3363,7 +3363,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 24",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Why take the time to review the release with the client? Because the client is waiving rights, and once signed the release cannot be undone. If they sign without understanding, problems follow. They may later learn they cannot bring another claim, even if their injuries worsen. They may not have realized they are responsible for the liens, and feel misled when liens are paid from their money. That confusion turns into complaints, disputes and lost trust in the firm. The attorney explains the legal effect. You make sure the client has the documents, the time and the chance to ask questions."
+    "notes": "Why spend the time going through the release with the client? Because they're waiving rights, and once it's signed, it can't be undone. When someone signs without understanding it, the problems show up later. They find out they can't bring another claim, even though their injuries have gotten worse. Or they didn't realize they were responsible for the liens, and they feel misled when the liens come out of their money. That confusion turns into complaints, disputes and lost trust in the firm. The attorney explains the legal effect. Your part is making sure the client has the documents and the time, and a real chance to ask questions."
    },
    {
     "n": 35,
@@ -3377,7 +3377,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 25",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "The net sheet is your working calculation, the NET SETTLEMENT CALCULATIONS sheet you work on in the Lien Desk. It starts from the gross settlement, subtracts the attorney's fee and the case expenses, then the medical bills and non-medical liens, and arrives at the total net to the client. Its function is to show, before any money moves, exactly what the client will receive after deductions. It supports the attorney's settlement discussion, it sets your max offers in reductions, and its final version becomes the closing statement. Next slide: a worked example."
+    "notes": "Now the numbers. The Net Sheet is your working calculation, and in the Lien Desk it's the NET SETTLEMENT CALCULATIONS sheet. Its job is to show, before any money moves, exactly what the client will receive after every deduction. The attorney works from it in the settlement discussion, too. You start with the gross settlement and take out the attorney's fee and the case costs. The rest you'll see in a worked example in a moment, using John Doe's figures."
    },
    {
     "n": 36,
@@ -3390,7 +3390,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 25",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "The net sheet is your working calculation, the NET SETTLEMENT CALCULATIONS sheet you work on in the Lien Desk. It starts from the gross settlement, subtracts the attorney's fee and the case expenses, then the medical bills and non-medical liens, and arrives at the total net to the client. Its function is to show, before any money moves, exactly what the client will receive after deductions. It supports the attorney's settlement discussion, it sets your max offers in reductions, and its final version becomes the closing statement. Next slide: a worked example."
+    "notes": "Today starts with the Net Sheet, and with the lines where all your lien work shows up. Once the fee and the case costs are out, you subtract the medical bills and the non-medical liens, at their amounts after reductions. What's left is the total net to the client. The Net Sheet is also where your max offers for reductions come from. And its final version becomes the Closing Statement, which is where today is headed. First, though, how the initial Net Sheet turns into the final one."
    },
    {
     "n": 37,
@@ -3407,7 +3407,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 26",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Here is John Doe's net sheet, using the figures from today's simulation. The gross settlement is forty thousand dollars. The attorney fee is thirty-three and a third percent, per John's fee agreement, which is thirteen thousand three hundred thirty-three dollars and thirty-three cents. Case costs are four hundred eighty-six dollars and seventy-five cents. Medical bills and liens total five thousand eight hundred twenty dollars after reductions: a health lien agreed at one thousand two hundred forty dollars and provider payoffs agreed at four thousand five hundred eighty. John's net is twenty thousand three hundred fifty-nine dollars and ninety-two cents. Have trainees check the subtraction."
+    "notes": "These are John Doe's numbers from today's simulation. The gross settlement is $40,000.00. His fee agreement sets the attorney fee at 33⅓%, which is $13,333.33. Case costs are $486.75. Medical bills and liens come to $5,820.00 after reductions: a health lien agreed at one thousand two hundred forty dollars, plus provider payoffs agreed at four thousand five hundred eighty. That leaves John with a net of $20,359.92. Don't just take my word for it. Grab a calculator and check the subtraction yourselves. (Give them a minute.)"
    },
    {
     "n": 38,
@@ -3421,7 +3421,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 27",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Should the net sheet be presented before or after lien negotiations are final? The best answer is both, with care. Before, the client needs a realistic net to decide on an offer, so the attorney may share an estimate, clearly labeled as an estimate that can change. Practitioners also stress that reduction leverage is strongest before the settlement is final. But the final net sheet is presented only after every reduction is agreed in writing, because a figure that changes after the client has relied on it causes confusion and disputes. Never present an estimate as final."
+    "notes": "Remember how the client sees a net figure before deciding on an offer? That raises a fair question. Do you present the Net Sheet before lien negotiations are final, or after? The best answer is both, with care. Before, the client needs a realistic net to decide on the offer, so the attorney may share an estimate, clearly labeled as an estimate that can change. Practitioners also stress that your bargaining power on reductions is strongest before the settlement is final. The final Net Sheet, though, only goes out once every reduction is agreed in writing, because a figure that changes after the client has relied on it causes confusion and disputes. So never present an estimate as final."
    },
    {
     "n": 39,
@@ -3435,7 +3435,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 28",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "The final net sheet and the closing statement must match exactly, to the cent. The closing statement is what the client signs and what the disbursement follows. If the statement shows a provider at four thousand eight hundred dollars, but the payoff letter agreed four thousand five hundred, then the client is shortchanged by three hundred dollars or the provider is overpaid. Either way, the trust ledger will not reconcile and the client will rightly ask questions. When you find a mismatch, correct it from the written payoff letters before the client signs, not afterward."
+    "notes": "The final Net Sheet and the Closing Statement have to match exactly. To the cent. The client signs the Closing Statement, and the money moves according to it, so any difference means money going to the wrong place. Say the statement shows a provider at four thousand eight hundred dollars, but the payoff letter agreed four thousand five hundred. Either the client is shortchanged by three hundred dollars or the provider gets overpaid. Either way, the trust ledger won't reconcile, and the client will rightly ask questions. When you find a mismatch, fix it from the written payoff letters before the client signs. Not afterward."
    },
    {
     "n": 40,
@@ -3449,7 +3449,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 29",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "The closing statement reflects the full financial breakdown of a personal injury case. It shows the gross settlement amount, the attorney fee and how it was computed under the fee agreement, every case cost itemized line by line, every medical bill and lien paid with its agreed amount, and the client's net. The client reviews and signs it before any disbursement. On Day 5 you will draft one with the firm's naming convention: client's name, closing statement, then your name. It goes to the client with the settlement release forms."
+    "notes": "The Closing Statement is the full financial breakdown of a personal injury case. Up top, it shows the gross settlement and the attorney fee, along with how that fee was computed under the fee agreement. Then every case cost, itemized line by line, not rolled into one total. On Day 5 you'll draft one of these yourself and name it the firm's way: the client's name, Closing Statement, then your name."
    },
    {
     "n": 41,
@@ -3462,7 +3462,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 29",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "The closing statement reflects the full financial breakdown of a personal injury case. It shows the gross settlement amount, the attorney fee and how it was computed under the fee agreement, every case cost itemized line by line, every medical bill and lien paid with its agreed amount, and the client's net. The client reviews and signs it before any disbursement. On Day 5 you will draft one with the firm's naming convention: client's name, closing statement, then your name. It goes to the client with the settlement release forms."
+    "notes": "Below the fee and the costs, the Closing Statement lists every medical bill and lien that's being paid, each at its agreed amount. Then it shows the client's net. The client reviews the whole statement and signs it before any money is disbursed, and that signature is their acknowledgment of the figures. It goes to the client together with the settlement release forms, and before it does, it has to match the Net Sheet to the cent."
    },
    {
     "n": 42,
@@ -3476,7 +3476,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 30",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "The rules behind the closing statement come from the attorney's ethics rules. ABA Model Rule 1.5(c) requires a written statement at the end of a contingent fee matter showing the outcome, the remittance to the client and the method of computing it. Florida's Rule 4-1.5(f)(5) is the strictest verified standard: it requires a closing statement that itemizes all costs and each participating lawyer's fee, signed by the client and every participating lawyer, and kept for six years. In New York, some courts require closing statements to be filed. Other states differ, so follow your firm's template."
+    "notes": "Where do the Closing Statement rules come from? The attorney's ethics rules. ABA Model Rule 1.5(c) requires a written statement at the end of a contingent fee matter, showing the outcome, the remittance to the client and how it was computed. Florida's Rule 4-1.5(f)(5) is the strictest verified standard. It requires a Closing Statement that itemizes all costs and each participating lawyer's fee, signed by the client and every participating lawyer, and kept for six years. In New York, some courts require Closing Statements to be filed. Other states differ, so you follow our template."
    },
    {
     "n": 43,
@@ -3490,7 +3490,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 31",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Transparency is what makes the closing statement work. When every deduction is itemized, the client can see exactly where each dollar went, and there is nothing hidden to argue about later. Explaining it line by line gives the client the chance to ask questions before signing, not after the money is gone. The signature records that they reviewed and agreed to the figures. In one Florida discipline case, an unsigned closing statement with costs that were not itemized contributed to the lawyer's discipline. Transparency protects the client, the firm and you."
+    "notes": "Transparency is what makes a Closing Statement work. When every deduction is itemized, the client can see exactly where each dollar went, and there's nothing hidden to argue about later. Going through it line by line gives them the chance to ask their questions before they sign, not after the money's gone. Their signature then records that they reviewed the figures and agreed to them. This isn't just good manners. In one Florida discipline case, an unsigned Closing Statement with costs that weren't itemized contributed to the lawyer's discipline. Transparency protects the client, the firm and you. Once the statement's ready, you name it and send it, and that's next."
    },
    {
     "n": 44,
@@ -3504,7 +3504,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 32",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Settlement funds go into the firm's trust account, often an IOLTA account, and stay there until they are properly paid out. ABA Model Rule 1.15 requires lawyers to keep client and third-party funds safe and separate, to give prompt notice and delivery of undisputed funds, and to hold a disputed portion until the dispute is resolved. If one provider has not sent its final payoff, its amount stays in trust while everything else goes out. Good-funds rules differ by state: some allow disbursing against an insurer's check before it clears, others do not. Follow your firm's rule."
+    "notes": "Settlement funds go into the firm's trust account, often an IOLTA account, and they stay there until they're properly paid out. ABA Model Rule 1.15 is behind that. Lawyers have to keep client and third-party funds safe and separate, give prompt notice and delivery of undisputed funds, and hold any disputed portion until the dispute is resolved. So if one provider still hasn't sent its final payoff, that amount stays in trust while everything else goes out. Good-funds rules differ by state. Some allow disbursing against an insurer's check before it clears, and others don't. You follow the firm's rule, and here that means nothing goes out until the funds clear."
    },
    {
     "n": 45,
@@ -3519,7 +3519,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 33",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "ABA Model Rule 1.2(a) says a lawyer shall abide by a client's decision whether to settle a matter. That is the foundation for everything we covered about roles. The attorney advises the client, may recommend accepting or rejecting an offer, and handles the offers and counteroffers. You prepare the net sheet and explain the figures clearly. But the final yes or no belongs to the client. States adopt their own version of the rule, so the wording may differ, but the principle is the same everywhere."
+    "notes": "Everything we've said about roles today rests on one rule. ABA Model Rule 1.2(a) says a lawyer shall abide by a client's decision whether to settle a matter. The attorney advises the client, may recommend accepting or rejecting an offer, and handles the offers and counteroffers. You prepare the Net Sheet and explain the figures clearly. But the final yes or no belongs to the client. Not the attorney, and not you. States adopt their own version of the rule, so the wording may differ, but the principle is the same everywhere."
    },
    {
     "n": 46,
@@ -3533,7 +3533,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 34",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Is it ever appropriate to pressure a client to accept a settlement? No. The team may explain the figures, the risks of trial, and the attorney's honest recommendation. That is informed advice. Pressure is different: repeated pushing, threats, rushing a signature, or telling the client it is a good offer and they should take it. The Florida Bar's trust rule comment says a lawyer may not hold funds to coerce a client. If a client feels pushed, escalate to the attorney. Ask the group: where does a strong recommendation end and pressure begin?"
+    "notes": "Is it ever okay to pressure a client into accepting a settlement? No. The team can explain the figures, the risks of trial and the attorney's honest recommendation. That's informed advice, and it's fine. Pressure is something else: pushing again and again, threats, rushing a signature, or telling the client it's a good offer and they should take it. The Florida Bar's trust rule comment says a lawyer may not hold funds to coerce a client. If a client feels pushed, take it to the attorney. Something to talk through together: where does a strong recommendation end and pressure begin? (Give them a minute.)"
    },
    {
     "n": 47,
@@ -3546,7 +3546,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 35",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Let's recap. The client decides whether to settle, the attorney advises and handles offers, and you prepare the figures and explain them. Classify each lien as statutory, contractual or provider, because the kind decides the rules, and get every final payoff in writing. Persuasive documentation, with the reason and the math, moves providers. The release is final and binding, so it is reviewed with the client before signing. And the final net sheet and closing statement match exactly, with funds held in trust until everything is resolved. Now, on to the process questions."
+    "notes": "Before we finish, the points I want you to walk out with. The client decides whether to settle. The attorney advises and handles the offers. You prepare the figures and explain them. On liens, classify each one as statutory, contractual or provider, because the kind decides the rules, and get every final payoff in writing. And when you're after a reduction, persuasive documentation, with the reason and the math, is what moves providers."
    },
    {
     "n": 48,
@@ -3559,7 +3559,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 35",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Let's recap. The client decides whether to settle, the attorney advises and handles offers, and you prepare the figures and explain them. Classify each lien as statutory, contractual or provider, because the kind decides the rules, and get every final payoff in writing. Persuasive documentation, with the reason and the math, moves providers. The release is final and binding, so it is reviewed with the client before signing. And the final net sheet and closing statement match exactly, with funds held in trust until everything is resolved. Now, on to the process questions."
+    "notes": "Two more. The release is final and binding, so it's reviewed with the client before they sign, never after. And the final Net Sheet and the Closing Statement match exactly, with the funds held in trust until everything is resolved. Hold on to those, along with the others, and you've got the core of how we take a file from settled to closed."
    },
    {
     "n": 49,
@@ -3569,7 +3569,7 @@ window.CS_DECKS = {
     "text": [],
     "from": "settlement, slide 36",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Thank you. This afternoon is the individual activity: answer the twelve process questions in your own words, using today's slides, the digital handouts and the simulation. Save your answers under the naming convention on the Process Questions page. If time is short, the facilitator will use the five core questions. Bring your hardest question to the afternoon discussion."
+    "notes": "Thank you, everyone. The afternoon session is the individual activity. You'll answer the twelve process questions in your own words, using the slides, the digital handouts and the simulation. Save your answers under the naming convention on the Process Questions page. If time runs short, we'll go with the five core questions instead. And bring your hardest question with you to the afternoon discussion."
    }
   ]
  }

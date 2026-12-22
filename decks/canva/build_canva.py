@@ -37,6 +37,8 @@ from concepts import DIAGRAMS, topic_of  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "decks" / "canva"
+# speaker notes for the pages the builders add: the day pages' covers and the topic dividers (decks/canva/transitions.json)
+TRANSITIONS = json.loads((SRC / "transitions.json").read_text(encoding="utf-8"))
 OUT = ROOT / "canva"
 E = lambda s: html.escape(str(s), quote=True)
 SITE = "https://closingspecialisttraining.legalsupporthelp.workers.dev"
@@ -298,6 +300,13 @@ def page(s, deck, logo, panel="panel.jpg"):
             f'<div class="bodyc">{body(s)}</div></div></section>')
 
 
+def topic_notes(topic, first):
+    """What the trainer says on a topic divider: the note written for this topic where it leads into this slide, else
+    for the topic, else a plain line."""
+    t = TRANSITIONS["topics"]
+    return t.get(f"{topic} > {first}") or t.get(topic) or f"Next, {topic}."
+
+
 def expand(deck):
     """The deck's pages in the order canva/<deck>.html has them: its own slides, and, in a deck that has no section pages
     of its own, a topic divider before each new topic. A divider has no entry in the deck's slides, so page n of the
@@ -311,7 +320,7 @@ def expand(deck):
                 and not re.search(r"^day \d|table of contents|course outline", k + " " + s["title"], re.I):
             # a divider for each new topic (the user's pattern), unless one is already there
             slides.append({"type": "topic", "kicker": deck.get("topic_kicker", re.sub(r"\s*(Training|Day\s*\d+)\b", "", deck["title"]).split(" ·")[0].strip()),
-                           "title": k, "notes": f"Next topic: {k}.", "src": s.get("src")})
+                           "title": k, "notes": topic_notes(k, s["title"]), "src": s.get("src")})
         seen.add(k)
         if s.get("type") in ("section", "topic"):
             last_k = (s.get("title") or "").split(" ·")[0]
@@ -347,7 +356,7 @@ def build(path):
 if __name__ == "__main__":
     names = sys.argv[1:]
     for p in sorted(SRC.glob("*.json")):
-        if p.stem in ("canva_ids", "lessons"):
+        if p.stem in ("canva_ids", "lessons", "transitions"):
             continue
         if not names or p.stem in names:
             build(p)

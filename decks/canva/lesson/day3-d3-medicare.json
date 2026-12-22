@@ -11,13 +11,13 @@
     "ln2",
     58
    ],
-   "notes": ""
+   "notes": "Next up is Medicare, the first of the government health plans. We'll see how a Medicare recovery gets opened, what the conditional payment letter is and why those letters matter so much, how the demand amount works and the fixed percentage option, and then the whole Medicare lien workflow, step by step."
   },
   {
    "type": "section",
    "kicker": "How Medicare, Medicaid, VA, and ERISA Plans are Processed in PI Cases",
    "title": "Government Health Plans & Lien Management",
-   "notes": "Now we shift to government health plans and lien management: how Medicare, Medicaid, the VA and ERISA plans are processed in personal injury cases. Each has its own workflow. As we go, notice the shared pattern of identify, notify, get the amount, resolve and close with proof of release, and notice where each plan differs.",
+   "notes": "Now we shift to the government health plans and how their liens get managed. The question is how Medicare, Medicaid, the VA and ERISA plans each get processed in a personal injury case. Each one has its own workflow, so at first it can feel like four different processes. But listen for the shared pattern. You identify, you notify, you get the amount, you resolve, and you close with proof of release. Once you hear that, watch for where each plan differs. First, the government programs themselves.",
    "src": [
     "ln2",
     58
@@ -26,7 +26,7 @@
   {
    "kicker": "Types of Health Insurance",
    "title": "Government Programs",
-   "notes": "Here are the government programs. Medicare is the federal program for people sixty-five and older and some younger people with disabilities. Medicaid is a joint federal and state program for low-income individuals and families. CHIP, the Children's Health Insurance Program, covers children in low-income families who do not qualify for Medicaid but still need affordable coverage. A common mistake is mixing up Medicare and Medicaid when talking to clients, so be careful with those two names.",
+   "notes": "Now the government programs, starting with two names that sound almost the same. Medicare is the federal program for people 65 and older, and for some younger people with disabilities. Medicaid is a joint federal and state program for low-income individuals and families. Mixing those two up when you're talking to clients is a common mistake. Be careful with the names, and if you're not sure which program a client is on, check before you say it.",
    "type": "content",
    "src": [
     "hs2",
@@ -40,7 +40,7 @@
   {
    "kicker": "Types of Health Insurance",
    "title": "Government Programs",
-   "notes": "Here are the government programs. Medicare is the federal program for people sixty-five and older and some younger people with disabilities. Medicaid is a joint federal and state program for low-income individuals and families. CHIP, the Children's Health Insurance Program, covers children in low-income families who do not qualify for Medicaid but still need affordable coverage. A common mistake is mixing up Medicare and Medicaid when talking to clients, so be careful with those two names.",
+   "notes": "There's a third program on the list: CHIP, the Children's Health Insurance Program. It's for children in low-income families who don't qualify for Medicaid but still need affordable coverage. That means a child can fall outside Medicaid and still have government coverage through CHIP. Keep that in mind when you're working out who paid for a child's treatment. Next, we turn to Medicare.",
    "type": "content",
    "src": [
     "hs2",
@@ -57,7 +57,7 @@
    "bullets": [
     "If the Client qualifies for Medicare, contact the Medicare Hotline to submit the Subrogation Claim, regardless of whether they were transported to the Emergency Room or not."
    ],
-   "notes": "Medicare works a little differently from private health insurance. If the client qualifies for Medicare, you contact the Medicare hotline to submit the subrogation claim. Pay attention to the last part of this slide: you do this regardless of whether the client was transported to the emergency room or not. So with Medicare, an ER visit is not the trigger. Qualifying for Medicare is enough to start the claim.",
+   "notes": "Medicare works a little differently from private health insurance. If the client qualifies for Medicare, you contact the Medicare hotline to submit the subrogation claim. And you do that whether or not they were taken to the emergency room. That's the part to hold on to. With Medicare, the ER visit isn't the trigger. Qualifying for Medicare is enough to start the claim. Next, we'll walk through opening it.",
    "src": [
     "ln1",
     7
@@ -68,7 +68,7 @@
    "title": "Opening Medicare Subrogation",
    "lead": "To open Subrogation, you will need to send a Letter of Representation and HIPAA to Medicare's Benefits Coordination & Recovery Center (BCRC) or open a Claim in the Medicare Portal.",
    "image": "/decks/canva/img/hs4/p12.png",
-   "notes": "To open Medicare subrogation, you send a letter of representation and a HIPAA authorization to Medicare's Benefits Coordination & Recovery Center (the BCRC), or you open a claim in the Medicare portal. The sample card is shown again because you will need the client's Medicare information to do either. A common mistake is waiting to open the claim. Ask the group: where on the card do you find the Medicare number?",
+   "notes": "There are two ways to open Medicare subrogation. You can send a letter of representation and a HIPAA authorization to Medicare's Benefits Coordination & Recovery Center, the BCRC. Or you can open a claim in the Medicare portal. Either way, you'll need the client's Medicare information, which is why the sample card is back up. And don't wait to open the claim. That's a common mistake. Now take a look at the card. Where do you find the Medicare number? (Let them point it out.)",
    "type": "content",
    "src": [
     "hs4",
@@ -79,7 +79,7 @@
    "kicker": "Medicare",
    "title": "Medicare and Conditional Payment Letter",
    "lead": "A Conditional Payment Letter from Medicare is a Crucial Document in Cases where Medicare has made Payments related to an Injury or Illness that is also subject to another Party's Liability.",
-   "notes": "A conditional payment letter is a crucial document whenever Medicare has paid for treatment related to an injury or illness that another party is liable for. Those payments are called conditional because Medicare expects to be repaid from the recovery. Review the letter like any lien ledger: check the dates, the providers, and whether each charge relates to the accident.",
+   "notes": "The conditional payment letter is one of the most important documents on a Medicare file. It matters whenever Medicare has paid for treatment related to an injury or illness that another party is liable for. Why 'conditional'? Because Medicare expects to be repaid from the recovery. When one comes in, review it the way you'd review any lien ledger. Look at the dates and the providers, and ask whether each charge actually relates to the accident.",
    "type": "content",
    "src": [
     "hs4",
@@ -94,7 +94,7 @@
     "42 U.S.C. 1395y(b)(2)",
     "Medicare “may not” pay if Medical Expenses can be reasonably expected to be paid under WC, Auto, Liability or No Fault Insurance (including Self-insurance)."
    ],
-   "notes": "This is the law behind it, the Medicare Secondary Payer statute, at 42 U.S.C. 1395y(b)(2). Medicare may not pay if medical expenses can reasonably be expected to be paid under workers' compensation, auto, liability or no-fault insurance, including self-insurance. That is why Medicare is treated as secondary on injury cases. Ask the group: name the types of coverage listed here that put Medicare in the secondary position.",
+   "notes": "Here's the law behind all of that: the Medicare Secondary Payer statute, at 42 U.S.C. 1395y(b)(2). Under it, Medicare may not pay if the medical expenses can reasonably be expected to be paid under certain other coverage, self-insurance included. That's why Medicare is treated as secondary on injury cases. Quick test for the room. Which types of coverage put Medicare in the secondary position? (Listen for: workers' compensation, auto, liability and no-fault insurance, including self-insurance.)",
    "type": "content",
    "src": [
     "hs4",
@@ -108,7 +108,7 @@
    "bullets": [
     "If Medicare’s Lien is not paid, they can claim up to Double the Lien Amount from any Responsible Party, which includes the Defendant’s Insurer, the Client’s Insurer, or the Law Firm."
    ],
-   "notes": "Double damages means up to twice the lien amount (the Medicare Secondary Payer Act). If Medicare's lien is not paid, Medicare can claim that from any responsible party, and the list includes the defendant's insurer, the client's insurer, or the law firm. So an unpaid Medicare lien is a risk to the firm, not just to the client. Ask the group: who can Medicare pursue if the lien goes unpaid?",
+   "notes": "Double damages is why Medicare lien letters get so much attention. Under the Medicare Secondary Payer Act, it means up to twice the lien amount. If Medicare's lien isn't paid, Medicare can claim that from any responsible party. Here's one for you. Who can Medicare go after if the lien goes unpaid? (Wait for a couple of answers.) That can be the defendant's insurer, the client's insurer, or the law firm. That last one is us. An unpaid Medicare lien isn't just the client's problem. It's a risk to the firm.",
    "type": "content",
    "src": [
     "hs4",
@@ -119,7 +119,7 @@
    "kicker": "Medicare",
    "title": "Demand Amount",
    "lead": "When a Case is settled and you've requested a Final Subrogation Lien, Medicare will require you to complete the Settlement Detail Document. This allows Medicare to accurately evaluate the Amount owed to them and to assess whether the Case qualifies for a Reduction.",
-   "notes": "Once the case settles and you request the final lien, Medicare requires you to complete the settlement detail document. That information lets Medicare calculate what it is owed and assess whether the case qualifies for a reduction. Make sure the figures match the settlement documents and closing statement exactly, including fees and costs, because inconsistent numbers lead to delays.",
+   "notes": "Once the case settles and you've requested the final lien, Medicare will require you to complete the settlement detail document. That's what lets Medicare work out what it's owed, and whether the case qualifies for a reduction. Fill it in carefully. Every figure on it should match the settlement documents and the Closing Statement exactly, fees and costs included. If the numbers don't line up, expect delays. Check them against each other before anything goes to Medicare.",
    "type": "content",
    "src": [
     "hs4",
@@ -133,7 +133,7 @@
    "bullets": [
     "* This Situation is quite uncommon."
    ],
-   "notes": "This is Medicare's fixed percentage option. If the case settles for ten thousand dollars or less (the ceiling since October 2, 2023; it was five thousand before), Medicare will agree to accept twenty-five percent of the settlement amount, regardless of how large its lien is. As the slide says, this situation is quite uncommon, but know it exists and raise it with your attorney when a small Medicare case comes across your desk.",
+   "notes": "This is Medicare's fixed percentage option. If the case settles for $10,000 or less, Medicare will agree to accept 25% of the settlement amount, regardless of how large its lien is. That $10,000 ceiling has been in place since October 2, 2023. Before that, it was five thousand dollars. It's quite uncommon, so you won't see it often. But know it exists, and when a small Medicare case comes across your desk, raise it with your attorney. Next, we'll go through the Medicare lien workflow step by step.",
    "type": "content",
    "src": [
     "hs4",
@@ -145,7 +145,7 @@
    "kicker": "Government Health Plans & Lien Management",
    "title": "Medicare Lien Workflow – Step by Step",
    "numbered": true,
-   "notes": "Here is the Medicare lien workflow at a glance. Identify Medicare involvement, report the claim to the BCRC, receive and review the Conditional Payment Letter, dispute unrelated charges, receive the Final Demand Letter, and then pay and close the case with proof of satisfaction. The next six slides take each step in turn. Remember we pay from the final demand, not the conditional payment letter.",
+   "notes": "Medicare's lien workflow runs in six steps, and the first three get the process started. Step one is identifying Medicare involvement. If John Doe is 65 or older, on SSDI, or has ESRD or ALS, Medicare may well be in the picture. Step two, you report the personal injury claim to the BCRC and give them the accident and client information. Step three is the conditional payment letter, the CPL. When it comes in, you review it for services that weren't related to the accident.",
    "src": [
     "ln2",
     61
@@ -161,7 +161,7 @@
    "kicker": "Government Health Plans & Lien Management",
    "title": "Medicare Lien Workflow – Step by Step",
    "numbered": true,
-   "notes": "Here is the Medicare lien workflow at a glance. Identify Medicare involvement, report the claim to the BCRC, receive and review the Conditional Payment Letter, dispute unrelated charges, receive the Final Demand Letter, and then pay and close the case with proof of satisfaction. The next six slides take each step in turn. Remember we pay from the final demand, not the conditional payment letter.",
+   "notes": "Picking up at step four. If the CPL includes charges that aren't related, you dispute them, and you back that up with records or physician letters. Step five is the Final Demand letter, which gives you the final amount owed. That's the number that counts. We pay from the Final Demand, not from the conditional payment letter. Step six is payment and case closure. The payment goes out, you get proof of satisfaction, and you upload it to the case file. That's the Medicare workflow, start to finish.",
    "src": [
     "ln2",
     61

@@ -170,7 +170,7 @@
     "Health Insurance Compensation",
     "Subrogation"
    ],
-   "notes": "This is the workflow in three steps. There is a car accident. Health insurance pays, which the slide calls health insurance compensation. Then subrogation follows, where the plan seeks to be reimbursed. Notice the order: the lien is resolved after the case pays out, but our work on it should start long before. If we only discover the health plan at settlement, we lose time. Ask yourself: at which step should a Settlement and Liens Specialist first think about the health insurance lien?",
+   "notes": "The whole process fits in three steps. There's a car accident. Health insurance pays, and that's what 'health insurance compensation' means here. Then subrogation follows, and the plan looks to be reimbursed. Pay attention to the order. The lien gets resolved after the case pays out, but our work on it should start long before that. If we only find out about the health plan at settlement, we've already lost time. Let me put it to you. Which of those three steps is where you should first start thinking about the health insurance lien? (Take a few answers.)",
    "type": "content",
    "src": [
     "hs2",
@@ -202,7 +202,7 @@
    "kicker": "Types of Health Insurance",
    "title": "Employer-Sponsored Insurance",
    "lead": "Provided by Employers as a Benefit to Employees. Often includes Coverage for the Employee and their Family, with the Employer covering a Portion of the Premium.",
-   "notes": "The first type is employer-sponsored insurance. It is provided by employers as a benefit to employees and often covers the employee and their family, with the employer paying a portion of the premium. This is one of the most common types you will see on injury files. When a client says their insurance is through work, write that down right away, because the kind of employer plan can affect the reimbursement rules that apply.",
+   "notes": "We'll start with the first type of health insurance, employer-sponsored. Employers provide it as a benefit to their employees. It often covers the employee's family as well, and the employer pays a portion of the premium. It's one of the most common types you'll see on injury files. So when a client tells you their insurance is through work, write that down right away. The kind of employer plan they have can affect which reimbursement rules apply, and that's where ERISA comes in.",
    "type": "content",
    "src": [
     "hs2",
@@ -223,7 +223,7 @@
   {
    "kicker": "Types of Health Insurance",
    "title": "Government Programs",
-   "notes": "Here are the government programs. Medicare is the federal program for people sixty-five and older and some younger people with disabilities. Medicaid is a joint federal and state program for low-income individuals and families. CHIP, the Children's Health Insurance Program, covers children in low-income families who do not qualify for Medicaid but still need affordable coverage. A common mistake is mixing up Medicare and Medicaid when talking to clients, so be careful with those two names.",
+   "notes": "Now the government programs, starting with two names that sound almost the same. Medicare is the federal program for people 65 and older, and for some younger people with disabilities. Medicaid is a joint federal and state program for low-income individuals and families. Mixing those two up when you're talking to clients is a common mistake. Be careful with the names, and if you're not sure which program a client is on, check before you say it.",
    "type": "content",
    "src": [
     "hs2",
@@ -237,7 +237,7 @@
   {
    "kicker": "Types of Health Insurance",
    "title": "Government Programs",
-   "notes": "Here are the government programs. Medicare is the federal program for people sixty-five and older and some younger people with disabilities. Medicaid is a joint federal and state program for low-income individuals and families. CHIP, the Children's Health Insurance Program, covers children in low-income families who do not qualify for Medicaid but still need affordable coverage. A common mistake is mixing up Medicare and Medicaid when talking to clients, so be careful with those two names.",
+   "notes": "There's a third program on the list: CHIP, the Children's Health Insurance Program. It's for children in low-income families who don't qualify for Medicaid but still need affordable coverage. That means a child can fall outside Medicaid and still have government coverage through CHIP. Keep that in mind when you're working out who paid for a child's treatment. Next, we turn to Medicare.",
    "type": "content",
    "src": [
     "hs2",
@@ -571,7 +571,7 @@
     "Subrogate against the at-fault Insurance or the Law Firm that resolved the Case."
    ],
    "lead": "Subrogation Companies act as Intermediaries to recover Bodily Injury Costs, either directly from the at-fault Party's Insurance or by collaborating with Law Firms when the Client is represented.",
-   "notes": "Here is who actually handles the recovery, in three steps. The health insurance pays the hospital expenses. The health insurer then engages a subrogation company to reclaim those expenses. The subrogation company goes after the at-fault insurance or the law firm that resolved the case. So the name on the lien letter is often a vendor, not the carrier. When the client is represented, that vendor works with us.",
+   "notes": "Who actually chases the money? It's not always the health plan. The plan pays the hospital expenses, then brings in a subrogation company to reclaim them, and that company goes after the at-fault insurance or the law firm that resolved the case. In practice, the name on the lien letter is often a vendor, not the carrier. Don't let that throw you. The vendor is the go-between, recovering for the plan. And when the client is represented, as ours are, that vendor works with us.",
    "type": "content",
    "src": [
     "hs2",
@@ -659,7 +659,7 @@
    "kicker": "Subrogation Companies",
    "title": "Finding the Subrogation Company",
    "lead": "To find out which Subrogation Company manages the Lien for a Particular Health Insurance, contact the Provider for the Necessary Information.",
-   "notes": "So how do you find out which subrogation company manages the lien for a particular health plan? You contact the provider, meaning the health insurance company, and ask for the information. Have the client's details ready when you call, and write down who you spoke with, the vendor name, and any reference number they give you. Ask yourself: what would you want written in the file before you hang up?",
+   "notes": "So if a vendor's handling the lien, how do you find out which one? You contact the provider, which here means the health insurance company, and ask them. Have the client's details ready before you call. Now, a question for you. Before you hang up, what do you want written in the file? (Give them a few seconds.) Three things. Who you spoke with, the vendor name, and any reference number they gave you.",
    "type": "content",
    "src": [
     "hs2",

@@ -125,7 +125,7 @@
    "kicker": "Health Insurances",
    "title": "ERISA",
    "lead": "ERISA Plans - Commonly referred to as Employee Retirement Income Security Act Plans, these are “Employer-sponsored Health Plans.” It can be challenging to determine whether your Client is an ERISA Member, as their Health Insurance Card resembles Standard HMO Health Insurance Cards. As highlighted in the Case of US Airways v. McCutchen, it is essential to request the Plan Documents for Clarification.",
-   "notes": "This slide covers ERISA plans, which are employer-sponsored health plans. The tricky part is identifying them, because an ERISA member's card often looks just like an ordinary HMO card. That is why we request the plan documents. The US Airways v. McCutchen case is the reminder that the plan's terms matter, so we need to see them before assuming anything about the lien. Ask the group: what do we request when we suspect ERISA?",
+   "notes": "ERISA plans are employer-sponsored health plans, and the hard part usually isn't the law. It's spotting them. A member's card for an ERISA plan can look just like any ordinary HMO card, so the card alone won't tell you. That's why we ask for the plan documents. Think of US Airways v. McCutchen as your reminder: the plan's own terms matter, so we read them before we assume anything about the lien. Quick check before we move on. When you suspect a plan is ERISA, what do you request? (Listen for: the plan documents.)",
    "type": "content",
    "src": [
     "hs5",
@@ -223,7 +223,7 @@
    "kicker": "Health Insurances",
    "title": "Personal Insurance",
    "lead": "If your Client is responsible for paying for their Own Health Insurance (not through an Employer), the Insurance Company may not have a Subrogation Claim. This indicates that your Client will not owe anything to their Health Insurance Provider. You will be informed of this when you initiate the Health Insurance Claim, so don't be surprised if there is no Subrogation Lien present.",
-   "notes": "Now a contrast. When the client buys their own health insurance rather than getting it through an employer, the insurer may not have a subrogation claim at all, so the client may owe nothing back. You will learn this when you open the health insurance claim. Even then, document it: note who confirmed there is no claim, so the file is clean at closing.",
+   "notes": "Not every health plan comes with a lien. If the client pays for their own health insurance, rather than getting it through an employer, the insurer may not have a subrogation claim at all. That means the client may owe nothing back to their health insurance provider. You'll find this out when you open the health insurance claim, so don't be surprised if there's no lien. Even then, document it. Write down who confirmed there's no claim, so the file is clean at closing.",
    "type": "content",
    "src": [
     "hs5",
@@ -387,7 +387,7 @@
    "bullets": [
     "Identify the Subrogation Lien Holder: Determine which Insurance Company or Entity holds the Lien. This could be the Client's Health Insurance Company, Auto Insurer, or another Party involved."
    ],
-   "notes": "To request a reduction, the first step is identifying who actually holds the lien. It could be the client's health insurer, an auto insurer, or another party involved. Sending a reduction request to the wrong entity simply wastes time while the settlement sits. A common mistake is negotiating with one lien holder while a second is still unaddressed. How would you confirm you have found every lien holder?",
+   "notes": "Before you can get a reduction in writing, you need to know who to ask. The first step is identifying who actually holds the lien. It could be the client's health insurer, an auto insurer, or another party involved. Send your Reduction Request to the wrong entity and you've wasted time while the settlement sits. And watch for this common mistake: negotiating with one lien holder while a second one still hasn't been dealt with. So how would you confirm you've found every lien holder? (Let a few people answer.)",
    "type": "content",
    "src": [
     "hs5",
@@ -411,7 +411,7 @@
   {
    "kicker": "Reduction",
    "title": "Steps to Request a Reduction",
-   "notes": "Step three is preparing the request. Draft a formal request that states the reason for the reduction, such as financial hardship or the portion of the settlement used for medical expenses, and attach supporting documents such as financial statements, medical bills and settlement details. A specific, documented request is far more persuasive than a one-line email asking for a discount.",
+   "notes": "Skipping ahead to step three, which is preparing the Reduction Request. It's a formal request for a reduction in the lien amount, so draft it that way. And it has to give a reason. Financial hardship is one. The portion of the settlement used for medical expenses is another. Say one of those fits John Doe's case. Then that's the reason that goes in his request, stated plainly.",
    "type": "content",
    "src": [
     "hs5",
@@ -426,7 +426,7 @@
   {
    "kicker": "Reduction",
    "title": "Steps to Request a Reduction",
-   "notes": "Step three is preparing the request. Draft a formal request that states the reason for the reduction, such as financial hardship or the portion of the settlement used for medical expenses, and attach supporting documents such as financial statements, medical bills and settlement details. A specific, documented request is far more persuasive than a one-line email asking for a discount.",
+   "notes": "Along with the reason, the request should include supporting documentation that justifies it. Think financial statements, medical bills and settlement details. Don't skip this part. A specific, documented request is far more persuasive than a one-line email asking for a discount, and the documents are what make it specific. Once your request goes out, it can come back one of three ways.",
    "type": "content",
    "src": [
     "hs5",
@@ -473,7 +473,7 @@
     "Rejected Request: Your Request for Lien Reduction is denied.",
     "Counter Offer: Insurance Companies may counter with a Different Amount, asking for Settlement Information before you decide whether to accept their Offer."
    ],
-   "notes": "A reduction request leads to one of three outcomes. It may be approved, and you pay the lower amount. It may be rejected, and the request is denied. Or the insurer may counter with a different amount, often asking for settlement information first. Whatever happens, get the result in writing, and do not accept a counter offer without checking with the attorney.",
+   "notes": "So, three possible outcomes. Your request is approved, and you pay the lower amount. It's rejected, and the request is denied. Or the insurer counters with a different amount, and they'll often ask for settlement information before you decide. Whatever comes back, two things hold. Get the result in writing. And don't accept a counter offer without checking with the attorney first.",
    "type": "content",
    "src": [
     "hs5",
@@ -549,7 +549,7 @@
    "bullets": [
     "After paying the Medical Expenses, the Health Insurer will assert a Subrogation Claim to recover the Amounts paid from any UM/UIM Coverage that might be available."
    ],
-   "notes": "Here is the basic UM and UIM subrogation process. After paying the client's medical expenses, the health insurer will assert a subrogation claim to recover those amounts from any available UM or UIM coverage. So a lien does not only attach to the at-fault driver's policy. A common mistake is assuming no lien applies because the money came from the client's own policy.",
+   "notes": "The at-fault driver's policy isn't the only place a health plan looks for its money. After paying the client's medical expenses, the health insurer will assert a subrogation claim to recover those amounts from any UM or UIM coverage that's available. Say part of John Doe's recovery comes from his own UM or UIM coverage. A common mistake is assuming no lien applies because the money came from his own policy. The health plan can still come after it.",
    "type": "content",
    "src": [
     "hs5",
@@ -619,7 +619,7 @@
    "kicker": "PIP and HI",
    "title": "Coordination of Benefits",
    "lead": "Coordination of Benefits: If both PIP and Health Insurance are available, PIP usually pays first. After PIP Benefits are exhausted, Health Insurance may cover the Remaining Costs. Coordination of Benefits ensures that neither Policy pays more than the Total Medical Expenses incurred.",
-   "notes": "This is coordination of benefits. When both PIP and health insurance are available, PIP usually pays first, and after PIP is exhausted health insurance may cover the remaining costs. Coordination ensures neither policy pays more than the total medical expenses. Track exactly what each paid, so a bill is not counted twice. Why does the payment order matter when you review a lien ledger?",
+   "notes": "When a client has both PIP and health insurance, PIP usually pays first. Once the PIP benefits are exhausted, health insurance may cover the remaining costs. That's coordination of benefits, and it's there to make sure neither policy pays more than the total medical expenses. Question for you. Why does that payment order matter when you're reviewing a lien ledger? (Listen for: so the same bill isn't counted twice.) That's why you track exactly what each one paid.",
    "type": "content",
    "src": [
     "hs5",
@@ -697,7 +697,7 @@
     "PIP CARRIER",
     "AT FAULT PARTY'S INSURANCE"
    ],
-   "notes": "This flow shows how subrogation can chain when PIP is involved. The health insurer or its subrogation company may seek reimbursement from the PIP carrier, and the PIP carrier in turn may seek recovery from the at-fault party's insurance. Practically, you may see more than one party with an interest in the same medical payments. How many reimbursement claims could you be tracking?",
+   "notes": "Add PIP to the picture and subrogation can turn into a chain. The health insurer, or its subrogation company, may seek reimbursement from the PIP carrier. The PIP carrier, in turn, may seek recovery from the at-fault party's insurance. In practice, that means more than one party can have an interest in the same medical payments. On a file like that, how many reimbursement claims could you be tracking? (Give them a few seconds.)",
    "type": "content",
    "src": [
     "hs5",
@@ -719,7 +719,7 @@
    "kicker": "Summary",
    "title": "Summary",
    "lead": "Handling the Payoff of Subrogation Liens involves identifying and calculating all Liens, Negotiating Reductions if needed, preparing and issuing Payments, and ensuring Proper Documentation and Client Communication. By carefully managing these Steps, a Law Firm ensures that all Liens are resolved correctly, allowing the Client to receive their Settlement efficiently and without Complications.",
-   "notes": "Let's summarize. Paying off subrogation liens means identifying and calculating every lien, negotiating reductions where needed, preparing and issuing payments, and keeping proper documentation and client communication throughout. Done carefully, every lien is resolved correctly and the client receives their settlement efficiently and without complications. The next few slides recap the key points of today's material.",
+   "notes": "To pull today together, paying off subrogation liens comes down to a handful of jobs. You identify and calculate every lien. You negotiate reductions where they're needed. You prepare and issue the payments. And the whole way through, you keep proper documentation and keep the client informed. Do all of that carefully and every lien gets resolved correctly, and the client receives their settlement efficiently and without complications. That's the goal on every file.",
    "type": "content",
    "src": [
     "hs5",

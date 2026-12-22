@@ -11,7 +11,7 @@
     "ln1",
     7
    ],
-   "notes": ""
+   "notes": "Last of the government plans: the VA. We'll go through the VA lien workflow step by step, from identifying VA care to the VA's assertion of claim, requesting the itemized charges, the limited room there is to negotiate, and finally payment and closing the case."
   },
   {
    "type": "content",
@@ -23,7 +23,7 @@
     "Confirmation of any Active Lien or Subrogation Claim",
     "A Copy of the Lien or Billing Statement"
    ],
-   "notes": "If the client was treated by Veterans Affairs, remember that each VA facility has a Revenue Office responsible for third-party recoveries. When you call, ask for three things. Ask for the Third-Party Liability Unit. Ask for confirmation of any active lien or subrogation claim. And ask for a copy of the lien or billing statement. That statement is what goes into the file and later into the net sheet.",
+   "notes": "When a client has been treated by Veterans Affairs, start with the facility itself. Every VA facility has a Revenue Office, and that office is responsible for third-party recoveries. Call and ask for the Third-Party Liability Unit. Once you're through, ask them to confirm whether there's any active lien or subrogation claim. Then ask for a copy of the lien or the billing statement. That's the one not to forget, because the statement is what goes into the file, and later into the Net Sheet.",
    "src": [
     "ln1",
     7
@@ -33,7 +33,7 @@
    "type": "content",
    "kicker": "VA Health Care Lien Workflow – Step By Step",
    "title": "Identify VA Care",
-   "notes": "Now the VA workflow. The first step is to identify VA care: determine whether the client received care at a VA hospital or VA clinic. Only accident-related care is subject to the lien. Check EOBs, VA medical records or provider letters to find out where the client was treated.",
+   "notes": "Now the VA workflow. Step one is to identify VA care, which means finding out whether the client received care at a VA hospital or a VA clinic. Say John Doe is a veteran, and after the accident he was seen at a VA clinic. That's the care this whole workflow is about, because it's where a VA lien can come from.",
    "src": [
     "ln2",
     64
@@ -49,7 +49,7 @@
    "type": "content",
    "kicker": "VA Health Care Lien Workflow – Step By Step",
    "title": "Identify VA Care",
-   "notes": "Now the VA workflow. The first step is to identify VA care: determine whether the client received care at a VA hospital or VA clinic. Only accident-related care is subject to the lien. Check EOBs, VA medical records or provider letters to find out where the client was treated.",
+   "notes": "Two things to keep straight. First, only accident-related care is subject to the lien. If John Doe also goes to the VA for something unrelated to the accident, that care isn't part of the lien. Second, to find out where he was treated, check the EOBs, the VA medical records, or provider letters. Next, how the VA asserts its claim.",
    "src": [
     "ln2",
     64
@@ -63,7 +63,7 @@
    "type": "content",
    "kicker": "VA Health Care Lien Workflow – Step By Step",
    "title": "VA Assertion of Claim",
-   "notes": "Step two is the VA's assertion of its claim. The VA asserts its lien under 38 U.S.C. section 1729 and claims reimbursement from the client's settlement. Provide the VA with the accident details, attorney information and insurance details. The VA must be notified of the personal injury claim, and timely reporting prevents disputes or delays later.",
+   "notes": "The VA's move comes in step two. It asserts its lien under 38 U.S.C. section 1729, and it claims reimbursement from the client's settlement. Your side of this step is giving the VA what it needs: the accident details, the attorney information, and the insurance details. Have all three ready before you reach out.",
    "src": [
     "ln2",
     64
@@ -79,7 +79,7 @@
    "type": "content",
    "kicker": "VA Health Care Lien Workflow – Step By Step",
    "title": "VA Assertion of Claim",
-   "notes": "Step two is the VA's assertion of its claim. The VA asserts its lien under 38 U.S.C. section 1729 and claims reimbursement from the client's settlement. Provide the VA with the accident details, attorney information and insurance details. The VA must be notified of the personal injury claim, and timely reporting prevents disputes or delays later.",
+   "notes": "The VA must be notified of the personal injury claim. That part isn't optional. And timing matters too, because timely reporting is what prevents disputes or delays later. Report late, and you're inviting exactly those problems. So when you spot VA care on a file, get that notice out early. Then it's on to the charges themselves.",
    "src": [
     "ln2",
     64
@@ -93,7 +93,7 @@
    "type": "content",
    "kicker": "VA Health Care Lien Workflow – Step By Step",
    "title": "Request Itemized Charges",
-   "notes": "Step three is requesting itemized charges. Ask the VA for a detailed breakdown of charges and review it carefully for accident relation, dates of service, and services that are not covered or unrelated. Only accident-related treatment can be reimbursed, and documentation is key for both the review and any negotiation.",
+   "notes": "For step three, you ask the VA for itemized charges, a detailed breakdown rather than one total. Then you review it carefully, line by line, with three questions in mind. Is this charge related to the accident? Do the dates of service fit? And is anything on here a service that's not covered, or unrelated? You can't answer any of those from a single number, which is why the breakdown matters.",
    "src": [
     "ln2",
     64
@@ -110,7 +110,7 @@
    "type": "content",
    "kicker": "VA Health Care Lien Workflow – Step By Step",
    "title": "Request Itemized Charges",
-   "notes": "Step three is requesting itemized charges. Ask the VA for a detailed breakdown of charges and review it carefully for accident relation, dates of service, and services that are not covered or unrelated. Only accident-related treatment can be reimbursed, and documentation is key for both the review and any negotiation.",
+   "notes": "That careful review pays off, because only accident-related treatment can be reimbursed. So every unrelated charge you catch is one the VA can't be paid back for. And documentation is key, both for the review and for any negotiation that comes after it. If it isn't documented, it's much harder to argue. You'll need every argument you've got, because negotiating with the VA is limited.",
    "src": [
     "ln2",
     64
@@ -124,7 +124,7 @@
    "type": "content",
    "kicker": "VA Health Care Lien Workflow – Step By Step",
    "title": "Limited Negotiation",
-   "notes": "Step four is limited negotiation. The VA may allow reductions based on hardship, or adjustments according to statutory formulas. But negotiation is very limited compared to ERISA, and most reductions require attorney review. So prepare the hardship facts and the numbers, and let the attorney decide whether to make the request.",
+   "notes": "Step four with the VA is negotiation, and it's limited from the start. The VA may allow two kinds of relief. One is a reduction based on hardship. The other is an adjustment according to statutory formulas. Listen to that word \"may.\" Neither one is guaranteed. So don't present either one as something the client can count on.",
    "src": [
     "ln2",
     64
@@ -140,7 +140,7 @@
    "type": "content",
    "kicker": "VA Health Care Lien Workflow – Step By Step",
    "title": "Limited Negotiation",
-   "notes": "Step four is limited negotiation. The VA may allow reductions based on hardship, or adjustments according to statutory formulas. But negotiation is very limited compared to ERISA, and most reductions require attorney review. So prepare the hardship facts and the numbers, and let the attorney decide whether to make the request.",
+   "notes": "Compared with ERISA, negotiation with the VA is very limited. And most reductions require attorney review. So your role here is preparation. Pull together the hardship facts and the numbers. Then let the attorney decide whether to make the request at all. That's the split: you prepare, and the attorney decides.",
    "src": [
     "ln2",
     64
@@ -154,7 +154,7 @@
    "type": "content",
    "kicker": "VA Health Care Lien Workflow – Step By Step",
    "title": "Payment & Case Closure",
-   "notes": "The last step is payment and case closure. Submit payment to the VA for the final lien amount, obtain proof of satisfaction or a release, and upload it to the case file and the lien tracking system. The lien is not closed until the release is confirmed, and good documentation keeps the firm compliant and avoids liability.",
+   "notes": "Last step: payment and case closure. You submit payment to the VA for the final lien amount. Then you get proof of satisfaction or a release. That document goes in two places, the case file and the lien tracking system. Getting the document isn't enough. It has to be uploaded.",
    "src": [
     "ln2",
     64
@@ -170,7 +170,7 @@
    "type": "content",
    "kicker": "VA Health Care Lien Workflow – Step By Step",
    "title": "Payment & Case Closure",
-   "notes": "The last step is payment and case closure. Submit payment to the VA for the final lien amount, obtain proof of satisfaction or a release, and upload it to the case file and the lien tracking system. The lien is not closed until the release is confirmed, and good documentation keeps the firm compliant and avoids liability.",
+   "notes": "Before you call it done, remember this. The lien is not considered closed until the release is confirmed. Sending the payment isn't the finish line. The confirmed release is. And keep your documentation tight the whole way through, because good documentation is what keeps the firm compliant, and it's how we avoid liability. That completes the VA workflow.",
    "src": [
     "ln2",
     64
