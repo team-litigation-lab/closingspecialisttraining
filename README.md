@@ -136,7 +136,7 @@ The Case Profile, the Lien Desk, the Scorecard and Admin hold still between the 
 
 ## 📁 The case named right
 
-The 📁 Case Profile's title is the client against the at-fault party; a UM / UIM-only case (James Taylor's phantom vehicle, Jane Doe's) names the client's own carrier and the claim ("James Taylor v. Lonestar Family Insurance (UM claim)"), never the client against themselves. `.github/scripts/case-names.cjs` opens every case.
+The 📁 Case Profile's title is the client against the at-fault party; a UM / UIM-only case (James Taylor's phantom vehicle, Jane Doe's) names the client's own carrier and the claim ("James Taylor v. Lonestar Family Insurance (UM claim)"), never the client against themselves. The practice files are named for the trainee's own client where the activity is worked on their case: the LSH portal activities already were, and now the VA & TRICARE letters too (`js/cs-practice-days.js`: name and pronouns; an 8-year-old client keeps the sample file, whose letters are about an adult), and a Practice card's note follows its activity ("Classify Omar's plan …", not "John's"). `.github/scripts/case-names.cjs` opens every case, and Practice Day 3 and the VA & TRICARE activity as a trainee.
 
 ## 👁 Switch View
 

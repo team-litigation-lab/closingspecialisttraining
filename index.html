@@ -1474,7 +1474,7 @@ function viewPracticeLab(){
       return `<div class="card lab-card${jb ? " lab-card-job" : ""}" onclick="goto('lab','${m.id}')">
         <div class="lab-card-h"><div class="mh-day">Day ${d.day} · Practice Lab</div><div class="mh-title">${esc(jb ? jb.title : labTitle(m))}</div></div>
         <div class="lab-card-b"><div class="module-icon" aria-hidden="true">${d.icon || "🎯"}</div>
-          <p class="lab-desc">${esc(jb ? jb.ask : m.note || sim.intro || "")}</p>
+          <p class="lab-desc">${esc(jb ? jb.ask : m.note ? (window.csForCase ? csForCase(m.note, sim) : m.note) : sim.intro || "")}</p>
           <p class="lab-meta">${jb ? `Hands-on job · ${esc(jb.client)}'s case · graded when you submit` : `${(sim.scenarios || []).length} scenarios · ${n} steps · John Doe's file`}</p>
           <div class="lab-status ${s.cls}"><span>${s.icon}</span> ${esc(s.text)}</div>
           <button class="btn btn-primary lab-open" onclick="event.stopPropagation(); goto('lab','${m.id}')">${jb ? (s.cls === "st-notstarted" ? "Open the work order" : "Continue the job") : s.cls === "st-notstarted" ? "Open the simulation" : "Open again"} →</button></div></div>`; }).join("") || `<div class="card empty">No simulations yet.</div>`}</div></section>`;
