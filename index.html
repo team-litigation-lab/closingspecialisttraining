@@ -717,18 +717,40 @@ main.main-lab{max-width:1600px;margin:0 auto;padding:12px 20px 10px;}
   .guide-rows td{padding:3px 6px !important;}
   .guide-pre{margin:4px 0 !important;} .guide-pre pre{padding:6px 10px !important;}
   .guide-pre-h{padding:3px 8px !important;font-size:calc(var(--gk) * 12.5px) !important;}
+  .guide-pre pre.guide-pre-scroll{overflow-y:auto;scrollbar-gutter:stable;}
+  .guide.guide-scroll{overflow-y:auto !important;}
 }
 </style>
 <script>
 // 📘 One screen: the Guide's type steps down until every box fits its stage (desktop only).
 (function(){
   // 🔠 the Guide as big as the screen allows (up to 1.6×, down to 0.62× when it's long), then centred in the space left
+  // A box taller than a column even at the smallest type (the Demo Guide's letter template with its Example) keeps its
+  // place: its letters get a scroll of their own (the box's height shared between them, the scrollbar shown), at full-size
+  // type; and if even that doesn't fit, the Guide scrolls (guide-scroll). Nothing is ever cut off out of reach.
   function fitGuide(g){
-    g.style.setProperty("--gk", "1"); g.style.removeProperty("padding-top");
+    g.style.setProperty("--gk", "1"); g.style.removeProperty("padding-top"); g.classList.remove("guide-scroll");
+    [].forEach.call(g.querySelectorAll(".guide-pre pre"), function(x){ x.style.removeProperty("max-height"); x.classList.remove("guide-pre-scroll"); });
     if(innerWidth < 1000 || innerHeight < 480) return;
-    var k = 1.6, over = function(){ return g.scrollHeight > g.clientHeight + 1 || g.scrollWidth > g.clientWidth + 1; };
-    g.style.setProperty("--gk", String(k));
-    while(over() && k > 0.62){ k = Math.round((k - 0.04) * 100) / 100; g.style.setProperty("--gk", String(k)); }
+    var k, over = function(){
+      if(g.scrollHeight > g.clientHeight + 1 || g.scrollWidth > g.clientWidth + 1) return true;
+      var gb = g.getBoundingClientRect().bottom;
+      return [].some.call(g.querySelectorAll(".guide-sec"), function(x){ return x.getBoundingClientRect().bottom > gb + 1; });
+    };
+    var shrink = function(){ k = 1.6; g.style.setProperty("--gk", String(k)); while(over() && k > 0.62){ k = Math.round((k - 0.04) * 100) / 100; g.style.setProperty("--gk", String(k)); } };
+    shrink();
+    var sizePres = function(){
+      [].forEach.call(g.querySelectorAll(".guide-sec"), function(sec){
+        var pres = sec.querySelectorAll(".guide-pre pre"), room = g.clientHeight - 14;
+        [].forEach.call(pres, function(x){ x.style.removeProperty("max-height"); x.classList.remove("guide-pre-scroll"); });
+        if(!pres.length || sec.offsetHeight <= room) return;
+        var rest = sec.offsetHeight - [].reduce.call(pres, function(a, x){ return a + x.offsetHeight; }, 0);
+        var each = Math.max(72, Math.floor((room - rest) / pres.length));
+        [].forEach.call(pres, function(x){ if(x.offsetHeight > each){ x.style.setProperty("max-height", each + "px"); x.classList.add("guide-pre-scroll"); } });
+      });
+    };
+    if(over()) for(k = 1; k >= 0.62; k = Math.round((k - 0.04) * 100) / 100){ g.style.setProperty("--gk", String(k)); sizePres(); if(!over()) break; }
+    if(over()){ g.classList.add("guide-scroll"); return; }
     var r = g.getBoundingClientRect(), b = r.top;
     [].forEach.call(g.querySelectorAll(".guide-sec"), function(x){ b = Math.max(b, x.getBoundingClientRect().bottom); });
     var free = r.bottom - b - 12;
