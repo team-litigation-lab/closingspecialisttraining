@@ -291,7 +291,7 @@
   {
    "kicker": "HI Subro Work Flow",
    "title": "Step 7: Confirm Receipt of the Letter",
-   "lead": "Verify with the Subrogation Company within 15 to 30 Days to ensure that the Letter of Request (LOR) was received and that a Case has been established. The Typical Turnaround Time for the Initial Lien is 30 Days.",
+   "lead": "Verify with the Subrogation Company within 15 to 30 Days to ensure that the Letter of Representation (LOR) was received and that a Case has been established. The Typical Turnaround Time for the Initial Lien is 30 Days.",
    "notes": "Step 7 is confirming receipt. Within 15 to 30 days, check with the subrogation company that our letter arrived and that they've set up a case on their side. The typical turnaround for the initial lien is 30 days, so the timing matters. If you call partway through that window and they've got no record of the letter, you still have time to resend it before the delay builds. Wait until the lien is late to find out, and that time's gone.",
    "type": "content",
    "src": [
@@ -340,7 +340,7 @@
    "title": "Step 9: Request Final Lien",
    "lead": "When Case moves to Settlement, Request for the Final Lien. Some Companies will require Settlement Information before sending the Final Lien.",
    "bullets": [
-    "Make sure to update the Disbursment Sheet."
+    "Make sure to update the Disbursement Sheet."
    ],
    "notes": "When the case moves to settlement, you're at step 9: request the final lien. Some companies won't send it until they have the settlement information, so have those details ready. When the final number comes in, update the disbursement sheet with it, so the Closing Statement is accurate. And watch for a common mistake: disbursing on an old interim figure instead of the final lien. Before anything goes out, check that the number you're using is the final one.",
    "type": "content",

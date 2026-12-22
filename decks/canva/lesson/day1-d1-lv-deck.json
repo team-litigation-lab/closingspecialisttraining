@@ -164,6 +164,39 @@
    "notes": "Inside the Meds Tab, step two is picking the template. Go to the Medical LOR and Lien Balance Verification section, open Lien BV for Provider and Lien Holder, and choose the template called Lien BV v2, Provider and Lien Holder, with the date. Stick with that current template. It keeps every letter consistent, and it makes sure the letter asks for all the right fields."
   },
   {
+   "kicker": "Process Flow",
+   "title": "Step 3",
+   "lead": "To download the File, use the Dropdown Arrow to the Right or open the File and click the Download Button in the Upper Right Corner of the Pop-up Page.",
+   "type": "content",
+   "src": [
+    "lv2",
+    22
+   ],
+   "notes": "Step three is downloading the file. You've got two ways to do it. Use the dropdown arrow to the right of the file, or open the file and click the download button in the upper right corner of the pop-up page. Either one works. What matters is getting the letter onto your computer, because that's where you'll fill it in next."
+  },
+  {
+   "kicker": "Process Flow",
+   "title": "Step 4",
+   "lead": "Launch the File in MS Word and update the Highlighted Fields with the Accurate Information.",
+   "type": "content",
+   "src": [
+    "lv2",
+    24
+   ],
+   "notes": "With the file downloaded, step four is completing the letter. Open it in Microsoft Word and update the highlighted fields with accurate information for this client and this provider. Don't leave any template placeholders behind. A leftover fax number or name from the template is one of the most common mistakes on these letters, and it's an easy one to catch. Read it through once before it goes anywhere."
+  },
+  {
+   "kicker": "Process Flow",
+   "title": "Step 5",
+   "lead": "Send the Letter to the Appropriate Entity.",
+   "type": "content",
+   "src": [
+    "lv2",
+    27
+   ],
+   "notes": "Once it's complete, step five is sending the letter to the appropriate entity. That means the right provider, the right billing office, or the collections agency if the account has been sent there. Send it the way that entity prefers. And keep your proof of sending in the file, because it shows exactly when the request went out."
+  },
+  {
    "kicker": "Step 5",
    "title": "Process Flow",
    "image": "/decks/canva/img/lv2/p28.png",
@@ -183,7 +216,7 @@
     "lv2",
     31
    ],
-   "notes": "Once the letter's ready, save it in the CMS or the Drive, and follow the firm's established protocols for what to name it and where it goes. It sounds like a small step, but it does two jobs. The saved letter is your proof of what was asked and when. And it means anyone on the team can pick up the file and follow up if you're out."
+   "notes": "After it goes out, save the letter in the CMS or the Drive, and follow the firm's established protocols for what to name it and where it goes. It sounds like a small step, but it does two jobs. The saved letter is your proof of what was asked and when. And it means anyone on the team can pick up the file and follow up if you're out."
   },
   {
    "kicker": "Process Flow",
