@@ -126,6 +126,7 @@ As in every LSH program: trainees sign in once, on the LSH Training Portal, and 
 ## 🧭 Back, Forward and reload
 
 - Every page opened is an entry in the browser tab's history (`navMark` in `index.html`: `history.pushState` with the page and its tab; the address doesn't change). The browser's ← Back and Forward walk the course's pages, each with the tab it had (the Lien Desk's, the Case Profile's, the Practice day, Admin's sections): Back never leaves the course for the Portal mid-way, and Forward doesn't reload the Dashboard. A tab picked on a page, or a step of a day's lesson, updates that page's entry. `.github/scripts/nav.cjs` checks it as a trainee and as the trainer.
+- ⟳ A reload opens the same page and tab (`resumeWhereLeftOff`): the tab's own history entry, else the last page saved on this device (`ln.last`, now with the page's tab and whose it is): the Lien Desk or the Case Profile on its tab, the Practice day, a Practice Lab activity, the Scorecard, a day's Objectives or lesson step. Arriving from the Portal still opens the Dashboard (its ▶ Continue button resumes).
 
 ## What's saved
 

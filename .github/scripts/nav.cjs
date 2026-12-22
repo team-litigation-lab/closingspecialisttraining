@@ -1,6 +1,8 @@
 // The browser's ← Back and Forward, and a reload, keep the person in the course on the page and tab they were on.
 //   · Back walks back through the pages opened (Dashboard → 📁 Case Profile on a tab → 🧪 Practice → 🗂 Lien Desk on a tab),
 //     each with the tab it had, and Forward walks forward again: never out of the course, never a reload of the Dashboard.
+//   · ⟳ a reload opens the same page and tab: the Lien Desk (and its tab), the Case Profile (and its tab), Practice (and its
+//     day tab), a Practice Lab activity, the Scorecard, a day's Objectives and a lesson step.
 // Signed in as a trainee (a Portal ticket) and as the trainer (the admin password), at 1366×768. Pages are opened with the
 // top bar's own buttons and the pages' own tabs.
 // Usage: node .github/scripts/nav.cjs http://localhost:8787/   (server.mjs with MASTER_ADMIN_PASSWORD=ci-admin PORTAL_SSO_SECRET=ci-portal)
@@ -28,7 +30,7 @@ const WHERE = () => {
 async function signIn(browser, role) {
   const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } });
   await ctx.route(/canva\.com|drive\.google\.com|fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/html', body: 'stub' }));
-  const p = await ctx.newPage();
+  const p = await ctx.newPage(); p.setDefaultTimeout(6000);
   p.on('pageerror', (e) => fail.push(`${role}: page error: ${e.message}`));
   if (role === 'trainee') {
     await p.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Nav', last: 'Check' + Date.now() % 100000, b: 'B100926', exp: Date.now() + 300000 })));
@@ -41,6 +43,17 @@ async function signIn(browser, role) {
 const settle = (p) => p.waitForFunction(() => window.state && state.view !== 'boot', null, { timeout: 10000 }).then(() => p.waitForTimeout(400));
 const where = (p) => p.evaluate(WHERE).catch(() => 'out of the course');
 
+// each action opens a page (or a tab), then the page is reloaded: it opens on the same page and tab
+async function reloads(p, role, list) {
+  for (const [what, act] of list) {
+    try { await act(); } catch (e) { fail.push(`${role}: couldn't open ${what}: ${e.message.split('\n')[0]}`); continue; }
+    await p.waitForTimeout(400);
+    const was = await where(p);
+    await p.reload(); await settle(p).catch(() => {});
+    const now = await where(p);
+    if (now !== was) fail.push(`${role}: a reload on ${what} ("${was}") opens "${now}"`);
+  }
+}
 (async () => {
   const browser = await chromium.launch();
   for (const role of ['trainee', 'trainer']) {
@@ -58,6 +71,17 @@ const where = (p) => p.evaluate(WHERE).catch(() => 'out of the course');
       await p.goForward().catch(() => {}); await settle(p).catch(() => {});
       const w = await where(p); if (w !== seen[i]) { fail.push(`${role}: Forward from "${seen[i - 1]}" shows "${w}" (expected "${seen[i]}")`); break; }
     }
+    // ⟳ reload
+    if (role === 'trainee') await reloads(p, role, [
+      ['the Lien Desk on Email', async () => { await p.click('.nav .nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Email Simulator")'); }],
+      ['the Lien Desk on the Case File', async () => { await p.click('.nav .nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Lien Desk")'); await p.click('.ld-tabs button:has-text("Case File")'); }],
+      ['the Case Profile on a tab', async () => { await p.click('.nav button:has-text("Case Profile")'); await p.click('.cp-tabs button:has-text("Insurance")'); }],
+      ['Practice on Day 3', async () => { await p.click('.nav button:has-text("Practice")'); await p.click('.pxd-tab:has-text("Day 3")'); }],
+      ['a Practice Lab activity', async () => { await p.click('.nav button:has-text("Practice")'); await p.click('.pxd-tab:has-text("Day 2")'); await p.click('.lab-open >> nth=0'); }],
+      ['the Scorecard', async () => { await p.click('.nav .nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Scorecard")'); }],
+      ['a day\'s Objectives', async () => { await p.click('.nav button:has-text("Dashboard")'); await p.click('#day-2 .module-start-btn'); }],
+      ['a lesson step', async () => { await p.click('.nav button:has-text("Dashboard")'); await p.click('#day-2 .module-start-btn'); await p.click('.stage-bar .btn-primary'); await p.click('.next-btn'); await p.click('.next-btn'); }]
+    ]);
     await p.context().close();
   }
   await browser.close();

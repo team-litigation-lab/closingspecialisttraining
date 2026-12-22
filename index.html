@@ -944,7 +944,6 @@ function goto(view, arg){
   if(view === "lab"){ state.labId = arg || state.labId; if(!moduleById(state.labId)) state.view = "practice"; } else if(view !== "player") state.labFrom = null;
   if(view !== "desk" && view !== "lab") state.jobFrom = null;
   if((view === "day" || view === "player") && !dayByNum(state.dayNum)) state.view = "dashboard";
-  if(state.traineeId && !POP) store(TOKEN_KEYS.last, JSON.stringify({view: state.view, dayNum: state.dayNum, step: state.step}));
   render();
   navMark(true);
   window.scrollTo(0, 0);
@@ -957,7 +956,7 @@ let navLock = false;
 // the page's own key: a new page is a new history entry; the same page with another tab or step replaces its entry
 const navPage = (s) => s.view + (s.view === "day" || s.view === "player" ? ":" + s.dayNum : s.view === "lab" ? ":" + s.labId : "");
 function navSnap(){
-  const s = { view: state.view, dayNum: state.dayNum, step: state.step };
+  const s = { who: navWho(), view: state.view, dayNum: state.dayNum, step: state.step };
   if(state.view === "lab") s.labId = state.labId;
   if(state.view === "desk") s.tab = state.deskTab || "tasks";
   if(state.view === "caseprofile") s.tab = state.cpTab || "first";
@@ -973,7 +972,10 @@ function navMark(push){
     if(push && cur && navPage(cur) !== navPage(s)) history.pushState({ lsh: s }, "");
     else if(!cur || JSON.stringify(cur) !== JSON.stringify(s)) history.replaceState(e, "");
   }catch(err){}
+  // ⟳ a reload (or the next visit) opens the same page and tab: resumeWhereLeftOff()
+  if(state.traineeId && !state.isAdmin) store(TOKEN_KEYS.last, JSON.stringify(s));
 }
+const navWho = () => state.isAdmin ? "trainer" : state.traineeId;
 // a tab picked on a page: its module's own switch, then the page's history entry (installed once the modules are loaded)
 function navHooks(){
   const wrap = (o, k, before) => { if(!o || typeof o[k] !== "function" || o[k].lshNav) return; const f = o[k]; o[k] = function(){ before.apply(null, arguments); const r = f.apply(this, arguments); navMark(false); return r; }; o[k].lshNav = true; };
@@ -1011,12 +1013,15 @@ async function submitLogin(){
   state.view = traineeBlocked() ? "pendingApproval" : "dashboard";
   render();
 }
+// ⟳ a reload: the page and tab this browser tab was on (its history entry), else the last one saved on this device
+// (ln.last, by navMark), for the same person: the Lien Desk or the Case Profile on its tab, the Practice day, an activity,
+// the Scorecard, a day's lesson step or its Objectives
 function resumeWhereLeftOff(){
   state.resumePending = false;
-  let last = null; try{ last = JSON.parse(stored(TOKEN_KEYS.last) || "null"); }catch(e){}
-  if(last && last.view === "player" && dayByNum(last.dayNum)){ state.dayNum = last.dayNum; state.step = Math.max(0, Math.min(stepsOf(dayByNum(last.dayNum)).length - 1, Number(last.step) || 0)); goto("player"); }
-  else if(last && last.view === "day" && dayByNum(last.dayNum)) goto("day", last.dayNum);
-  else goto("dashboard");
+  let last = history.state && history.state.lsh && history.state.lsh.who === navWho() ? history.state.lsh : null;
+  if(!last){ try{ last = JSON.parse(stored(TOKEN_KEYS.last) || "null"); }catch(e){} }
+  if(last && (last.who || (state.isAdmin ? "" : state.traineeId)) !== navWho()) last = null;   // (one saved before who was recorded is a trainee's)
+  if(last && last.view && last.view !== "dashboard") navApply(last); else goto("dashboard");
 }
 
 /* ---------- the trainee's record ----------
