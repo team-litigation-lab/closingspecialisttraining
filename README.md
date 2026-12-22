@@ -77,6 +77,7 @@ Every day has a scored practice session, played on the stage as one of the day's
 
 - Each step gives feedback straight away (what was right, or the correction). The run is scored out of 100, and **Practice again** starts over.
 - The best score, the last score and the number of runs are saved to the trainee's account (`progress:<id>` → `practice`). Admin → Trainees shows the best per day (🎯 D1 90 · D3 100), and **✍️ Answers** lists them.
+- **A run in progress is kept** on the trainee's account (`progress:<id>` `inProgress[<module id>]`, written as each answer is given): a reload part-way through a Knowledge Check comes back on the same question with the answers and the score so far; it is cleared once the run is graded. `.github/scripts/kc-resume.cjs` checks it.
 - Step kinds: `choice` (with a line someone says to you, for the calls), `fields` (typed answers checked by a rule), `number` (a figure to work out) and `order` (steps to put in order). The checks refuse a sim with a question without exactly one right answer or feedback on every option, and `.github/scripts/practice.cjs` plays every sim end to end.
 
 ## 🔒 Day locks, as in the Property Damage course

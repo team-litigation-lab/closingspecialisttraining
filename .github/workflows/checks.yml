@@ -49,4 +49,5 @@ jobs:
           node .github/scripts/contrast.cjs http://localhost:8787/
           node .github/scripts/locks.cjs http://localhost:8787/
           node .github/scripts/kc-pass.cjs http://localhost:8787/
+          node .github/scripts/kc-resume.cjs http://localhost:8787/
           node .github/scripts/ai-review.cjs
