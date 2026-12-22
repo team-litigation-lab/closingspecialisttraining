@@ -22,7 +22,8 @@ OUT = SRC / "lesson"
 def course_modules():
     """Every lesson module of the course, in order: {day, id, title, deck, pick}."""
     js = ("global.window={};require(%r);console.log(JSON.stringify(window.LN_COURSE.days.flatMap((d)=>d.modules"
-          ".filter((m)=>m.kind==='slides').map((m)=>({day:d.day,id:m.id,title:m.title,deck:m.deck,pick:m.pick||null})))))"
+          ".filter((m)=>m.kind==='slides').map((m)=>({day:d.day,id:m.id,title:m.title,deck:m.deck,pick:m.pick||null,"
+          "course:window.LN_COURSE.title})))))"
           % str(ROOT / "js" / "cs-course.js"))
     return json.loads(subprocess.run(["node", "-e", js], check=True, capture_output=True, text=True).stdout)
 
@@ -55,7 +56,7 @@ def main():
             deck, n = (hit.group(1), int(hit.group(2))) if hit else (m["deck"], int(r))
             slides.append(decks[deck]["slides"][n - 1])
         slides = [s for s in slides if not re.match(r"thank you\b", s.get("title", ""), re.I)]
-        label = f"Closing Specialist Training · Day {m['day']}"
+        label = f"{m['course']} · Day {m['day']}"   # the course's own name, as the site shows it
         cover = {"type": "cover", "kicker": label, "title": m["title"], "src": slides[0]["src"], "notes": ""}
         page = f"day{m['day']}-{m['id']}"
         deck = {"id": page, "title": f"Day {m['day']} · {m['title']}", "footer": decks[m["deck"]]["footer"], "slides": [cover] + slides}
