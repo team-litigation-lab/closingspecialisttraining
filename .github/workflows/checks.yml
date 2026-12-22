@@ -31,6 +31,8 @@ jobs:
         run: node .github/scripts/sso.cjs
       - name: The liens figures (MediTrak's Final Demand estimate on every case, PIP logs within their limits) and the AI quota
         run: node .github/scripts/liens-data.cjs
+      - name: 🎧 Live Calls' Worker endpoint (sign-in, the Claude request, the gateway fallback, the quota counted on answers only)
+        run: node .github/scripts/ai-call.cjs
       - name: The Worker builds (nothing is deployed)
         run: npx --yes wrangler@4 deploy --dry-run --outdir=/tmp/wrangler-out
       - name: Smoke test in a browser, every step fits on one screen, every link and button resolves, the Lien Desk plays a case end to end, every practice session plays, colour contrast clears WCAG AA, and the simulators' QA-crawl fixes hold
@@ -61,4 +63,5 @@ jobs:
           node .github/scripts/nav.cjs http://localhost:8787/
           node .github/scripts/switch-view.cjs http://localhost:8787/
           node .github/scripts/case-names.cjs http://localhost:8787/
+          node .github/scripts/live-calls.cjs http://localhost:8787/
           node .github/scripts/ai-review.cjs

@@ -4,6 +4,8 @@
      · ONE "🛠 Tools for this session" row: each tool the day's activities are worked in, once, opening on the day's
        first activity worked in it (CM's practice-tools rule); a locked day offers no tools;
      · the day's activity cards, each with its own Open button (every card shows it: one row, not a page of twelve).
+   🎧 Under the tools row, the day's Live Calls (js/cs-calls.js): practice calls with the counterparts the day teaches,
+     each with its best debrief score. Practice only: they are not activities, so they never count toward the day.
    🔒 A day the trainee can't open yet (index.html dayLocked) shows its tab locked and, picked, what is left to open it
    instead of its activities; 🧪 Next activity never points into it.
    The picked day is remembered for this viewer (state.labDay, and this browser); it starts on the trainee's current day,
@@ -63,6 +65,7 @@
       ${d ? `<div class="pxd-day">
         <div class="pxd-head"><h2>Day ${d.day} · ${esc(d.title)}</h2><span class="pxd-n">${mods.length} activit${mods.length === 1 ? "y" : "ies"}</span></div>
         ${tools.length ? `<div class="pxd-tools"><span class="pxd-k">🛠 Tools for this session</span>${tools.map((t) => `<button type="button" class="pxd-tool" onclick="${t.on}">${t.ic ? t.ic + " " : ""}${esc(t.name)}</button>`).join("")}</div>` : ""}
+        ${!locked(d) && window.CSCalls ? CSCalls.dayRow(d) : ""}
         ${locked(d) ? `<div class="pxd-lock" role="note">${esc(window.lockMsg(d))}<ul>${mods.map((m) => `<li>${esc(JOB(m) ? CSJobs.brief(m).title : labTitle(m))}</li>`).join("")}</ul></div>`
           : `<div class="lab-grid pxd-grid" style="--pxd-cols:${Math.max(3, mods.length)}">${mods.map((m) => card(d, m)).join("")}</div>`}
       </div>` : `<div class="card empty">No simulations yet.</div>`}</section>`;
