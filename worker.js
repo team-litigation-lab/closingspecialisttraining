@@ -85,6 +85,42 @@ async function makeToken(env, role, subject, hours = SESSION_IDLE_HOURS) {
   const body = `${role}.${encodeURIComponent(subject)}.${exp}`;
   return `${body}.${await hmac(secretOf(env), body)}`;
 }
+/* ✍️ The AI writing review straight from the Claude API (ANTHROPIC_API_KEY, a secret on this Worker). Plain fetch: this
+   Worker has no bundler or package.json. The grade comes back as JSON that matches REVIEW_SCHEMA; a refused request is
+   re-run on Anthropic's recommended fallback model (fallbacks: "default"). Returns {out, model} or {error, status}.
+   ANTHROPIC_BASE_URL (optional) points the call elsewhere, for the local check (.github/scripts/ai-review.cjs). */
+const CLAUDE_MODEL = "claude-opus-5-6";
+const REVIEW_ITEM = { type: "object", additionalProperties: false, required: ["label", "score", "good", "fix"],
+  properties: { label: { type: "string" }, score: { type: "integer" }, good: { type: "string" }, fix: { type: "string" } } };
+const REVIEW_SCHEMA = { type: "object", additionalProperties: false, required: ["score", "summary", "items"],
+  properties: { score: { type: "integer" }, summary: { type: "string" }, items: { type: "array", items: REVIEW_ITEM } } };
+async function claudeReview(env, system, user) {
+  const url = String(env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/+$/, "") + "/v1/messages";
+  const body = JSON.stringify({ model: CLAUDE_MODEL, max_tokens: 8000, system, messages: [{ role: "user", content: user }],
+    output_config: { effort: "medium", format: { type: "json_schema", schema: REVIEW_SCHEMA } }, fallbacks: "default" });
+  const headers = { "Content-Type": "application/json", "x-api-key": String(env.ANTHROPIC_API_KEY).trim(),
+    "anthropic-version": "2026-10-21", "anthropic-beta": "server-side-fallback-2026-07-01" };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let r, m = null;
+    try { r = await fetch(url, { method: "POST", headers, body }); m = await r.json().catch(() => null); }
+    catch (e) { return { error: "The Claude API is unreachable.", status: 502 }; }
+    if (!r.ok || !m) {
+      const why = (m && m.error && m.error.message) || "";
+      if (r.status === 401 || r.status === 403) return { error: "The Claude API key on this program was refused. " + why, status: 502 };
+      if (r.status === 429 || r.status === 529) return { error: "The AI is busy right now. Submit again in a minute.", status: 429 };
+      return { error: ("AI review failed (" + r.status + ") " + why).trim(), status: 502 };
+    }
+    // Read stop_reason before the text: a refusal or a schema miss carries no usable grade (a schema miss can pass on a retry).
+    if (m.stop_reason === "schema_enforcement_failed" && attempt === 0) continue;
+    if (m.stop_reason === "refusal") return { error: "The AI declined to review this writing.", status: 502 };
+    if (m.stop_reason !== "end_turn") return { error: "The AI review came back incomplete (" + m.stop_reason + "). Submit again to retry.", status: 502 };
+    const texts = (m.content || []).filter((b) => b.type === "text");
+    try { return { out: JSON.parse(texts[texts.length - 1].text), model: m.model }; }
+    catch (e) { return { error: "The AI review came back unreadable. Submit again to retry.", status: 502 }; }
+  }
+  return { error: "The AI review came back unreadable. Submit again to retry.", status: 502 };
+}
+
 async function readToken(env, request) {
   const h = request.headers.get("Authorization") || "";
   const t = h.startsWith("Bearer ") ? h.slice(7) : "";
@@ -268,7 +304,7 @@ export default {
         const html = await page.text();
         const m = html.match(/APP_BUILD = "([^"]+)"/);
         const deployment = (env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id) || "unknown";
-        return new Response(`Build deployed: ${m ? m[1] : "unknown"}\nDeployment: ${deployment}\nWorker: secure-mode worker.js\nSecure mode: ${secure ? "ON" : "OFF"}\nAdmin password: ${adminPassStatus(env)}\nPortal sign-in secret: ${portalSecret(env) ? "set" : "not set"}\n`, { headers: { "Content-Type": "text/plain", "Cache-Control": "no-store" } });
+        return new Response(`Build deployed: ${m ? m[1] : "unknown"}\nDeployment: ${deployment}\nWorker: secure-mode worker.js\nSecure mode: ${secure ? "ON" : "OFF"}\nAdmin password: ${adminPassStatus(env)}\nPortal sign-in secret: ${portalSecret(env) ? "set" : "not set"}\nAI writing review: ${String(env.ANTHROPIC_API_KEY || "").trim() ? "Claude API (ANTHROPIC_API_KEY set)" + (String(env.AI_GATEWAY_SECRET || "").trim() ? ", Portal gateway as fallback" : "") : String(env.AI_GATEWAY_SECRET || "").trim() ? "Portal gateway" : "off"}\n`, { headers: { "Content-Type": "text/plain", "Cache-Control": "no-store" } });
       }
       if (!path.startsWith("/api/")) {
         const res = await env.ASSETS.fetch(request);
@@ -401,11 +437,13 @@ export default {
       }
 
       /* ---------- ✍️ the AI writing review of a submitted work order (js/cs-jobs.js) ----------
-         The trainee's e-mails for the job are read against a rubric by the Training Portal's shared AI gateway (the same keys
-         and budget as the CMS and the other programs). Needs AI_GATEWAY_SECRET on this Worker, the same value as the Portal's;
-         without it the answer is 501 and the work order keeps its rule-based grade alone. */
+         The trainee's e-mails for the job are read against a rubric by Claude. With ANTHROPIC_API_KEY on this Worker the
+         review goes straight to the Claude API (claudeReview above); otherwise, or if that call fails, through the Training
+         Portal's shared AI gateway (AI_GATEWAY_SECRET, the same value as the Portal's). With neither, the answer is 501 and
+         the work order keeps its rule-based grade alone. */
       if (path === "/api/ai-review") {
-        if (!String(env.AI_GATEWAY_SECRET || "").trim()) return json({ error: "AI review is not switched on for this program yet.", code: "ai-off" }, 501);
+        const hasClaude = !!String(env.ANTHROPIC_API_KEY || "").trim(), hasGateway = !!String(env.AI_GATEWAY_SECRET || "").trim();
+        if (!hasClaude && !hasGateway) return json({ error: "AI review is not switched on for this program yet.", code: "ai-off" }, 501);
         const b = await request.json().catch(() => ({}));
         const cut = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, "").slice(0, n);
         const pieces = (Array.isArray(b.pieces) ? b.pieces : []).slice(0, 8).map((x, i) => ({ label: cut(x && x.label, 120) || "E-mail " + (i + 1), text: cut(x && x.text, 2500) })).filter((x) => x.text.trim());
@@ -420,6 +458,15 @@ export default {
         ].join(" ");
         const user = `Task: ${cut(b.title, 200)}\nWhat the attorney asked: ${cut(b.ask, 600)}\nCase facts: ${cut(b.facts, 800)}\n\n` +
           pieces.map((x) => `### ${x.label}\n${x.text}`).join("\n\n");
+        const n = (v) => Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
+        const answer = (out, model) => json({ score: n(out.score), summary: cut(out.summary, 400), items: (Array.isArray(out.items) ? out.items : []).slice(0, 8).map((x) => ({ label: cut(x && x.label, 120), score: n(x && x.score), good: cut(x && x.good, 240), fix: cut(x && x.fix, 240) })), model: cut(model, 60) });
+        let claudeErr = null;
+        if (hasClaude) {
+          const c = await claudeReview(env, system, user);
+          if (c.out) return answer(c.out, c.model);
+          claudeErr = c;
+          if (!hasGateway) return json({ error: c.error }, c.status || 502);
+        }
         let r, data = null;
         try {
           r = await fetch(String(env.PORTAL_URL || "https://cm-training-activity.pages.dev").replace(/\/+$/, "") + "/api/ai-gateway", {
@@ -427,13 +474,12 @@ export default {
             body: JSON.stringify({ module: "cs", user: String(tok.id || "cs").slice(0, 80), system, messages: [{ role: "user", text: user }], json: true, maxTokens: 1500 })
           });
           data = await r.json().catch(() => null);
-        } catch (e) { return json({ error: "The shared AI gateway is unreachable." }, 502); }
-        if (!data || !data.success) return json({ error: (data && data.error) || "AI review failed (" + (r && r.status) + ")" }, r && r.status === 429 ? 429 : 502);
+        } catch (e) { return json({ error: claudeErr ? claudeErr.error : "The shared AI gateway is unreachable." }, (claudeErr && claudeErr.status) || 502); }
+        if (!data || !data.success) return json({ error: claudeErr ? claudeErr.error : (data && data.error) || "AI review failed (" + (r && r.status) + ")" }, claudeErr ? (claudeErr.status || 502) : r && r.status === 429 ? 429 : 502);
         let out = null;
         try { const t = String(data.text || ""); out = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); } catch (e) {}
-        const n = (v) => Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
         if (!out || !Number.isFinite(Number(out.score))) return json({ error: "The AI review came back unreadable. Submit again to retry." }, 502);
-        return json({ score: n(out.score), summary: cut(out.summary, 400), items: (Array.isArray(out.items) ? out.items : []).slice(0, 8).map((x) => ({ label: cut(x && x.label, 120), score: n(x && x.score), good: cut(x && x.good, 240), fix: cut(x && x.fix, 240) })), model: cut(data.model, 60) });
+        return answer(out, data.model);
       }
 
       /* ---------- 🕘 automatic Time In: a trainee's first visit today (see checkIn) ---------- */
