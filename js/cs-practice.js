@@ -746,6 +746,20 @@ window.CS_PRACTICE = {
     // then, if anything is still over (the header, an intro or a result card), the whole step, and the columns again
     let k = 1;
     while(over() && k > 0.56){ k = Math.round((k - 0.04) * 100) / 100; el.style.setProperty("--px-k", String(k)); cols.forEach((c) => shrink(c, 0.48)); }
+    reveal(el);
+  }
+  // A panel that scrolls on its own (the call's phone, a portal's page) opens each step at its top, which can leave the
+  // question and its answers below the panel's edge. Scroll it to them: the answers' end at the bottom when the whole
+  // move fits (the conversation stays above it), else "Your move" at the top.
+  function reveal(el){
+    el.querySelectorAll(".px-move").forEach((mv) => {
+      let sc = mv.parentElement;
+      while(sc && sc !== el && !(sc.scrollHeight - sc.clientHeight > 1 && /auto|scroll/.test(getComputedStyle(sc).overflowY))) sc = sc.parentElement;
+      if(!sc || sc === el.parentElement) return;
+      const top = sc.getBoundingClientRect().top - sc.scrollTop, kids = [...mv.parentElement.children], end = kids[kids.length - 1];
+      const moveTop = mv.getBoundingClientRect().top - top, endBottom = end.getBoundingClientRect().bottom - top;
+      sc.scrollTop = Math.max(0, Math.min(moveTop - 8, endBottom - sc.clientHeight + 8));
+    });
   }
   const fitAll = () => document.querySelectorAll(".px-box").forEach(fit);
   let rt = 0;
