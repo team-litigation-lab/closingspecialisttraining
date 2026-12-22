@@ -809,7 +809,8 @@ function bindSheet(){
 }
 window.LNDesk = {
   // 🧰 for the Practice Lab's hands-on jobs (js/cs-jobs.js): the trainee's own work on their case, read-only
-  job: () => { const c = CASE(), w = W(); return { c, w, docs: docs(c, w), outdated: outdated(c), reducible: c.payees.filter(reducible), rrIssues: (p) => rrValid(c, w, p), csIssues: () => csIssues(c, w), refusal: REFUSAL }; },
+  // (a reply that came in before its flags were kept, in an older record, still counts: arrived() is idempotent)
+  job: () => { const c = CASE(), w = W(); arrived(w); return { c, w, docs: docs(c, w), outdated: outdated(c), reducible: c.payees.filter(reducible), rrIssues: (p) => rrValid(c, w, p), csIssues: () => csIssues(c, w), refusal: REFUSAL }; },
   view, tasks, cases: CASES, caseOf: () => CASE(), expected: (stage) => expected(CASE(), W(), stage),
   // 📞 the Day 5 call (js/call-practice.js): a payee's true balance (the bill squared with the PIP log and the plan's payments)
   balanceOf: (p) => figures(p, true).balance,
