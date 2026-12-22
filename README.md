@@ -128,6 +128,10 @@ As in every LSH program: trainees sign in once, on the LSH Training Portal, and 
 - Every page opened is an entry in the browser tab's history (`navMark` in `index.html`: `history.pushState` with the page and its tab; the address doesn't change). The browser's ← Back and Forward walk the course's pages, each with the tab it had (the Lien Desk's, the Case Profile's, the Practice day, Admin's sections): Back never leaves the course for the Portal mid-way, and Forward doesn't reload the Dashboard. A tab picked on a page, or a step of a day's lesson, updates that page's entry. `.github/scripts/nav.cjs` checks it as a trainee and as the trainer.
 - ⟳ A reload opens the same page and tab (`resumeWhereLeftOff`): the tab's own history entry, else the last page saved on this device (`ln.last`, now with the page's tab and whose it is): the Lien Desk or the Case Profile on its tab, the Practice day, a Practice Lab activity, the Scorecard, a day's Objectives or lesson step. Arriving from the Portal still opens the Dashboard (its ▶ Continue button resumes). The trainer's last page is kept too (🛡 Admin on its section and sub-tab, 🏅 Scorecards, and 👁 Switch View, which stays on).
 
+## 👁 Switch View
+
+A trainer's 👁 Switch View shows exactly what a trainee sees (`trainerUI()` in `index.html`: a trainer, not in Switch View): a new trainee's Dashboard tiles, 🧰 Tools ▾ → 🏅 Scorecard (a new trainee's My Scorecard, not the batch's 🏅 Scorecards), the Practice page's day tabs, and the 📁 Case Profile without the 🔒 Trainer key, the "Preview a case" picker and the "🎯 Assign this case" bar. Nothing is saved for the trainer either way. `.github/scripts/switch-view.cjs` compares it with a trainee's pages.
+
 ## What's saved
 
 Everything is in `LSH_KV` under the **`cs:`** prefix, so it never mixes with Lien Negotiator (`ln:`), CM (`cm:`) or any other program.

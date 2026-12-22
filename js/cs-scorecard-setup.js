@@ -58,7 +58,9 @@ LSHScorecard.setup({
   list: (prefix) => SRC.list(prefix),
   getMany: (keys) => SRC.getMany(keys),
   // the signed-in trainee's own records, as this page holds them (their latest work, saved or about to be)
-  me: () => { const S = window.state; return S && S.trainee ? { rec: Object.assign({ id: S.traineeId }, S.trainee), extra: { ["trainee:" + S.traineeId]: S.trainee, ["progress:" + S.traineeId]: S.progress || {} } } : null; },
+  // (👁 Switch View: the trainer sees a new trainee's Scorecard, nothing done yet)
+  me: () => { const S = window.state; if(S && S.isAdmin && S.traineeView){ const t = { id: "trainee-view", name: "A new trainee", dayProgress: {} }; return { rec: t, extra: { "trainee:trainee-view": t, "progress:trainee-view": {} } }; }
+    return S && S.trainee ? { rec: Object.assign({ id: S.traineeId }, S.trainee), extra: { ["trainee:" + S.traineeId]: S.trainee, ["progress:" + S.traineeId]: S.progress || {} } } : null; },
   redraw: () => window.render()
 });
 })();
