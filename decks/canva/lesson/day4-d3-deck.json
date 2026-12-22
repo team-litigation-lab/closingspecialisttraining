@@ -318,7 +318,21 @@
   {
    "kicker": "Reduction",
    "title": "Steps to Request a Reduction",
-   "notes": "Skipping ahead to step three, which is preparing the Reduction Request. It's a formal request for a reduction in the lien amount, so draft it that way. And it has to give a reason. Financial hardship is one. The portion of the settlement used for medical expenses is another. Say one of those fits John Doe's case. Then that's the reason that goes in his request, stated plainly.",
+   "lead": "To request a Reduction on Subrogation Liens, you generally need to follow these Steps:",
+   "bullets": [
+    "Review the Lien Details: Gather all Relevant Documents related to the Lien, including the Lien Amount, the Basis for the Lien, and any Correspondence from the Lien Holder."
+   ],
+   "notes": "Once you know who holds it, step two is reviewing the lien details. Pull together every document related to the lien: the amount, the basis for the lien, and any correspondence from the lien holder. Then read it closely. This is where you check that the charges relate to the accident and that the amount matches what was actually paid. You can't argue for a reduction on a lien you haven't read.",
+   "type": "content",
+   "src": [
+    "hs5",
+    30
+   ]
+  },
+  {
+   "kicker": "Reduction",
+   "title": "Steps to Request a Reduction",
+   "notes": "Step three is preparing the Reduction Request. It's a formal request for a reduction in the lien amount, so draft it that way. And it has to give a reason. Financial hardship is one. The portion of the settlement used for medical expenses is another. Say one of those fits John Doe's case. Then that's the reason that goes in his request, stated plainly.",
    "type": "content",
    "src": [
     "hs5",
@@ -333,7 +347,7 @@
   {
    "kicker": "Reduction",
    "title": "Steps to Request a Reduction",
-   "notes": "Along with the reason, the request should include supporting documentation that justifies it. Think financial statements, medical bills and settlement details. Don't skip this part. A specific, documented request is far more persuasive than a one-line email asking for a discount, and the documents are what make it specific. Once your request goes out, it can come back one of three ways.",
+   "notes": "Along with the reason, the request should include supporting documentation that justifies it. Think financial statements, medical bills and settlement details. Don't skip this part. A specific, documented request is far more persuasive than a one-line email asking for a discount, and the documents are what make it specific. With the reason and the documents in place, the request is ready to go out.",
    "type": "content",
    "src": [
     "hs5",
@@ -341,6 +355,34 @@
    ],
    "bullets": [
     "Supporting Documentation to justify the Request (e.g., Financial Statements, Medical Bills, Settlement Details)."
+   ]
+  },
+  {
+   "kicker": "Reduction",
+   "title": "Steps to Request a Reduction",
+   "lead": "To request a Reduction on Subrogation Liens, you generally need to follow these Steps:",
+   "bullets": [
+    "Submit the Request: Send the Reduction Request to the Lien Holder. This can typically be done via Mail, Email, or through their Designated Online Portal. Ensure you follow any Specific Submission Instructions provided by the Lien Holder."
+   ],
+   "notes": "Step four is submitting the request to the lien holder, by mail, by email or through their designated online portal. Whichever it is, follow any specific submission instructions the lien holder gives you. If they require a portal or a particular form and you send something else, the request may never reach the right person. Then note the date and the method of submission in the file.",
+   "type": "content",
+   "src": [
+    "hs5",
+    32
+   ]
+  },
+  {
+   "kicker": "Reduction",
+   "title": "Steps to Request a Reduction",
+   "lead": "To request a Reduction on Subrogation Liens, you generally need to follow these Steps:",
+   "bullets": [
+    "Document Everything: Keep Detailed Records of all Communications and Documents related to the Lien Reduction Request for Future Reference and to ensure you have a Complete Trail of the Process."
+   ],
+   "notes": "The last step is to document everything. Keep detailed records of every communication and document related to the Reduction Request. That trail matters if the lien holder later disputes the agreed amount, if another team member picks up the file, or if the attorney needs to see what was offered and accepted. If it isn't in the file, it didn't happen.",
+   "type": "content",
+   "src": [
+    "hs5",
+    33
    ]
   },
   {

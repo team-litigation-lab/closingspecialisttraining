@@ -87,12 +87,12 @@ window.LN_COURSE = {
         ]
       },
       modules: [
-        { id: "d1-deck", kind: "slides", deck: "liens-key", slides: 31, pick: [1, 2, "settlement-key#12", "settlement-key#13", 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 19, 20, 21, "settlement-key#19", 22, 23, 24, 25, 26, 27, "lv-essentials#27", "lv-essentials#28", 28, 29, 30], title: "Liens & Lien Holders",
+        { id: "d1-deck", kind: "slides", deck: "liens-key", slides: 31, pick: [1, 2, "settlement-key#12", "settlement-key#13", 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 18, 19, 20, 21, "settlement-key#19", 22, 23, 24, 25, 26, 27, "lv-essentials#30", "lv-essentials#31", 28, 29, 30], title: "Liens & Lien Holders",
           note: "What a lien is, who holds one and how to identify them. The health insurance subrogation workflow is taught on Day 2, ERISA and government plans on Day 3, and reductions on Day 4." },
         { id: "d1-video", kind: "video", title: "Liens, Lien Holders & Reductions",
           link: "https://drive.google.com/file/d/1rmdqifC5m_3c9FYDZkrzsUampVKmUMaY/view" },
         { id: "d1-liens-lab", kind: "practice", sim: "lv1-sim", title: "Lien Verification Email Sim", label: "LV Email Sim", note: "Search for John Doe's file in CaseWorX (not settled yet), identify every lien holder, and e-mail each one for a lien balance verification." },
-        { id: "d1-lv-deck", kind: "slides", deck: "lv-essentials", slides: 34, pick: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 29, 30, 31, 32, 33, 34, 35, 36], title: "Lien Balance Verification Essentials",
+        { id: "d1-lv-deck", kind: "slides", deck: "lv-essentials", slides: 37, pick: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 32, 33, 34, 35, 36, 37, 38, 39], title: "Lien Balance Verification Essentials",
           note: "The key slides of the Medical Lien Balance Verification Training (Days 2 and 3)." },
         { id: "d1-lv-tutorial", kind: "video", title: "Tutorial Video: Lien Balance Verification Request", label: "LV Tutorial",
           note: "Take notes as you watch: they become your process guide for the demo.",
@@ -155,7 +155,7 @@ window.LN_COURSE = {
         { h: "PIP, UM/UIM & Coordination of Benefits" }
       ],
       modules: [
-        { id: "d2-hs-deck", kind: "slides", deck: "hs-essentials", slides: 33, pick: [1, 2, 3, 4, 5, 6, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 50, 51, 52, 53], title: "Health Insurance Subrogation",
+        { id: "d2-hs-deck", kind: "slides", deck: "hs-essentials", slides: 33, pick: [1, 2, 3, 4, 5, 6, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 53, 54, 55, 56], title: "Health Insurance Subrogation",
           note: "The key slides of the five-day Health Insurance Subrogation Training." },
         { id: "d2-hi-guide", kind: "guide", title: "HI Subro Guide", label: "HI Subro Guide",
           sections: [
@@ -323,7 +323,7 @@ window.LN_COURSE = {
           note: "Releases, settlement resistance, the net sheet and the closing statement." },
         { id: "d4-practice", kind: "practice", sim: "settlement", title: "Simulation: Settlement Negotiation", label: "Simulation", group: "AM · Settlement Negotiation & Process Questions",
           note: "An offer comes in: prepare what the attorney needs, handle a resistant client and review the release, within your role." },
-        { id: "d3-deck", kind: "slides", group: "PM · Lien Negotiation & Reductions", slides: 30, pick: ["liens-key#31", 1, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 23, 24, "settlement-key#22", "settlement-key#23", "settlement-key#24", "settlement-key#25", "settlement-key#26", "settlement-key#27", "hs-essentials#46", "hs-essentials#47", "hs-essentials#48", "hs-essentials#49", 26, 28, 29, 33], deck: "reductions-key", title: "Reductions",
+        { id: "d3-deck", kind: "slides", group: "PM · Lien Negotiation & Reductions", slides: 33, pick: ["liens-key#31", 1, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 23, 24, "settlement-key#22", "settlement-key#23", "settlement-key#24", "settlement-key#25", "settlement-key#26", "settlement-key#27", "hs-essentials#46", "hs-essentials#47", "hs-essentials#48", "hs-essentials#49", "hs-essentials#50", "hs-essentials#51", "hs-essentials#52", 26, 28, 29, 33], deck: "reductions-key", title: "Reductions",
           note: "The reduction lessons from the Lien Negotiator deck: when lien negotiation starts, subrogation vs. reduction, the eight steps from the third-party payors to close-out, and medical bill reductions." },
         { id: "d3-tools", kind: "tools", group: "PM · Lien Negotiation & Reductions", title: "Know Your Tools", label: "Know Your Tools",
           note: "Everything you use to work a settled case, before you start yours.",

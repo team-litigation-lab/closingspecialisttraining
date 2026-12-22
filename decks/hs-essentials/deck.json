@@ -98,22 +98,22 @@
   ],
   [
    46,
-   49,
+   52,
    "Reduction"
   ],
   [
-   50,
-   50,
+   53,
+   53,
    "UM / UIM"
   ],
   [
-   51,
-   52,
+   54,
+   55,
    "PIP and HI"
   ],
   [
-   53,
-   53,
+   56,
+   56,
    "Summary"
   ]
  ],
@@ -304,11 +304,23 @@
   },
   {
    "src": "hs5",
+   "n": 30
+  },
+  {
+   "src": "hs5",
    "n": 31
   },
   {
    "src": "hs5",
    "n": 31
+  },
+  {
+   "src": "hs5",
+   "n": 32
+  },
+  {
+   "src": "hs5",
+   "n": 33
   },
   {
    "src": "hs5",
@@ -380,6 +392,9 @@
   "Steps to Request a Reduction",
   "Steps to Request a Reduction",
   "Steps to Request a Reduction",
+  "Steps to Request a Reduction",
+  "Steps to Request a Reduction",
+  "Steps to Request a Reduction",
   "Requesting for Reduction",
   "UM / UIM",
   "Coordination of Benefits",
@@ -433,8 +448,11 @@
   72,
   73,
   32,
+  33,
   34,
   35,
+  36,
+  37,
   38,
   45,
   52,

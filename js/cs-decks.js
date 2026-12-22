@@ -599,11 +599,11 @@ window.CS_DECKS = {
      "Subrogation | Enforceable via Plan Terms | Statutory Recovery Rules; often mandatory",
      "Flexibility in Negotiation | Moderate; Lien Reductions possible | Limited; Strict Recovery Formulas",
      "Coverage Scope | Based on Plan Documents | Broad Statutory Coverage; Uniform Rules",
-     "Coordination with Other Insurance | Allowed, but Plan Rules apply | Often preempts Other Insurance (Medicare Secondary Payer Rules)"
+     "Coordination with Other Insurance | Allowed, but Plan Rules apply | Usually pays after Other Insurance (Medicare Secondary Payer Rules)"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 51",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Side by side, ERISA and the government plans like Medicare and Medicaid work quite differently. Start with the law. ERISA plans follow federal ERISA rules and enforce subrogation through their plan terms. Government plans run on federal statutes plus state regulations, and their recovery is statutory and often mandatory. Negotiation? ERISA has moderate flexibility, and lien reductions are possible. Government plans are limited, with strict recovery formulas. Coverage is the other big difference. With ERISA, it comes down to the plan documents. Government plans have broad statutory coverage with uniform rules. So yes, ERISA is hard. But next to the government plans, it's the one with more room to negotiate."
+    "notes": "Side by side, ERISA and the government plans like Medicare and Medicaid work quite differently. Start with the law. ERISA plans follow federal ERISA rules and enforce subrogation through their plan terms. Government plans run on federal statutes plus state regulations, and their recovery is statutory and often mandatory. Negotiation? ERISA has moderate flexibility, and lien reductions are possible. Government plans are limited, with strict recovery formulas. Coverage is the other big difference. With ERISA, it comes down to the plan documents. Government plans have broad statutory coverage with uniform rules. And when other insurance is in the picture, the government plan usually pays after it. For Medicare, that comes from the Medicare Secondary Payer rules. So yes, ERISA is hard. But next to the government plans, it's the one with more room to negotiate."
    },
    {
     "n": 22,
@@ -622,7 +622,7 @@ window.CS_DECKS = {
     "section": "Government Health Plans & Lien Management",
     "text": [
      "Identify Medicare Involvement – Age 65+, SSDI, ESRD, ALS",
-     "Report PI Claim to BCRC (Beneficiary Contact Recovery Center) – provide Accident and Client Info",
+     "Report PI Claim to BCRC (Benefits Coordination & Recovery Center) – provide Accident and Client Info",
      "Conditional Payment Letter (CPL) – Review for Unrelated Services"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 61",
@@ -1254,7 +1254,7 @@ window.CS_DECKS = {
     "title": "Step 7: Confirm Receipt of the Letter",
     "section": "HI Subro Work Flow",
     "text": [
-     "Verify with the Subrogation Company within 15 to 30 Days to ensure that the Letter of Request (LOR) was received and that a Case has been established. The Typical Turnaround Time for the Initial Lien is 30 Days."
+     "Verify with the Subrogation Company within 15 to 30 Days to ensure that the Letter of Representation (LOR) was received and that a Case has been established. The Typical Turnaround Time for the Initial Lien is 30 Days."
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 25",
     "handout": "/handouts/std-hs3.pdf",
@@ -1304,7 +1304,7 @@ window.CS_DECKS = {
     "section": "HI Subro Work Flow",
     "text": [
      "When Case moves to Settlement, Request for the Final Lien. Some Companies will require Settlement Information before sending the Final Lien.",
-     "Make sure to update the Disbursment Sheet."
+     "Make sure to update the Disbursement Sheet."
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 35",
     "handout": "/handouts/std-hs3.pdf",
@@ -1508,12 +1508,11 @@ window.CS_DECKS = {
     "section": "Reduction",
     "text": [
      "To request a Reduction on Subrogation Liens, you generally need to follow these Steps:",
-     "Prepare a Reduction Request: Draft a Formal Request for a Reduction in the Lien Amount. This Request should include:",
-     "The Reason for the Reduction (e.g., Financial Hardship, Portion of the Settlement used for Medical Expenses)."
+     "Review the Lien Details: Gather all Relevant Documents related to the Lien, including the Lien Amount, the Basis for the Lien, and any Correspondence from the Lien Holder."
     ],
-    "from": "Health Insurance Subrogation Training · Day 5, slide 31",
+    "from": "Health Insurance Subrogation Training · Day 5, slide 30",
     "handout": "/handouts/std-hs5.pdf",
-    "notes": "Skipping ahead to step three, which is preparing the Reduction Request. It's a formal request for a reduction in the lien amount, so draft it that way. And it has to give a reason. Financial hardship is one. The portion of the settlement used for medical expenses is another. Say one of those fits John Doe's case. Then that's the reason that goes in his request, stated plainly."
+    "notes": "Once you know who holds it, step two is reviewing the lien details. Pull together every document related to the lien: the amount, the basis for the lien, and any correspondence from the lien holder. Then read it closely. This is where you check that the charges relate to the accident and that the amount matches what was actually paid. You can't argue for a reduction on a lien you haven't read."
    },
    {
     "n": 48,
@@ -1521,15 +1520,55 @@ window.CS_DECKS = {
     "title": "Steps to Request a Reduction",
     "section": "Reduction",
     "text": [
-     "Supporting Documentation to justify the Request (e.g., Financial Statements, Medical Bills, Settlement Details)."
+     "To request a Reduction on Subrogation Liens, you generally need to follow these Steps:",
+     "Prepare a Reduction Request: Draft a Formal Request for a Reduction in the Lien Amount. This Request should include:",
+     "The Reason for the Reduction (e.g., Financial Hardship, Portion of the Settlement used for Medical Expenses)."
     ],
     "from": "Health Insurance Subrogation Training · Day 5, slide 31",
     "handout": "/handouts/std-hs5.pdf",
-    "notes": "Along with the reason, the request should include supporting documentation that justifies it. Think financial statements, medical bills and settlement details. Don't skip this part. A specific, documented request is far more persuasive than a one-line email asking for a discount, and the documents are what make it specific. Once your request goes out, it can come back one of three ways."
+    "notes": "Step three is preparing the Reduction Request. It's a formal request for a reduction in the lien amount, so draft it that way. And it has to give a reason. Financial hardship is one. The portion of the settlement used for medical expenses is another. Say one of those fits John Doe's case. Then that's the reason that goes in his request, stated plainly."
    },
    {
     "n": 49,
     "img": "/decks/hs-essentials/49.webp",
+    "title": "Steps to Request a Reduction",
+    "section": "Reduction",
+    "text": [
+     "Supporting Documentation to justify the Request (e.g., Financial Statements, Medical Bills, Settlement Details)."
+    ],
+    "from": "Health Insurance Subrogation Training · Day 5, slide 31",
+    "handout": "/handouts/std-hs5.pdf",
+    "notes": "Along with the reason, the request should include supporting documentation that justifies it. Think financial statements, medical bills and settlement details. Don't skip this part. A specific, documented request is far more persuasive than a one-line email asking for a discount, and the documents are what make it specific. With the reason and the documents in place, the request is ready to go out."
+   },
+   {
+    "n": 50,
+    "img": "/decks/hs-essentials/50.webp",
+    "title": "Steps to Request a Reduction",
+    "section": "Reduction",
+    "text": [
+     "To request a Reduction on Subrogation Liens, you generally need to follow these Steps:",
+     "Submit the Request: Send the Reduction Request to the Lien Holder. This can typically be done via Mail, Email, or through their Designated Online Portal. Ensure you follow any Specific Submission Instructions provided by the Lien Holder."
+    ],
+    "from": "Health Insurance Subrogation Training · Day 5, slide 32",
+    "handout": "/handouts/std-hs5.pdf",
+    "notes": "Step four is submitting the request to the lien holder, by mail, by email or through their designated online portal. Whichever it is, follow any specific submission instructions the lien holder gives you. If they require a portal or a particular form and you send something else, the request may never reach the right person. Then note the date and the method of submission in the file."
+   },
+   {
+    "n": 51,
+    "img": "/decks/hs-essentials/51.webp",
+    "title": "Steps to Request a Reduction",
+    "section": "Reduction",
+    "text": [
+     "To request a Reduction on Subrogation Liens, you generally need to follow these Steps:",
+     "Document Everything: Keep Detailed Records of all Communications and Documents related to the Lien Reduction Request for Future Reference and to ensure you have a Complete Trail of the Process."
+    ],
+    "from": "Health Insurance Subrogation Training · Day 5, slide 33",
+    "handout": "/handouts/std-hs5.pdf",
+    "notes": "The last step is to document everything. Keep detailed records of every communication and document related to the Reduction Request. That trail matters if the lien holder later disputes the agreed amount, if another team member picks up the file, or if the attorney needs to see what was offered and accepted. If it isn't in the file, it didn't happen."
+   },
+   {
+    "n": 52,
+    "img": "/decks/hs-essentials/52.webp",
     "title": "Requesting for Reduction",
     "section": "Reduction",
     "text": [
@@ -1543,8 +1582,8 @@ window.CS_DECKS = {
     "notes": "So, three possible outcomes. Your request is approved, and you pay the lower amount. It's rejected, and the request is denied. Or the insurer counters with a different amount, and they'll often ask for settlement information before you decide. Whatever comes back, two things hold. Get the result in writing. And don't accept a counter offer without checking with the attorney first."
    },
    {
-    "n": 50,
-    "img": "/decks/hs-essentials/50.webp",
+    "n": 53,
+    "img": "/decks/hs-essentials/53.webp",
     "title": "UM / UIM",
     "section": "UM / UIM",
     "text": [
@@ -1556,8 +1595,8 @@ window.CS_DECKS = {
     "notes": "The at-fault driver's policy isn't the only place a health plan looks for its money. After paying the client's medical expenses, the health insurer will assert a subrogation claim to recover those amounts from any UM or UIM coverage that's available. Say part of John Doe's recovery comes from his own UM or UIM coverage. A common mistake is assuming no lien applies because the money came from his own policy. The health plan can still come after it."
    },
    {
-    "n": 51,
-    "img": "/decks/hs-essentials/51.webp",
+    "n": 54,
+    "img": "/decks/hs-essentials/54.webp",
     "title": "Coordination of Benefits",
     "section": "PIP and HI",
     "text": [
@@ -1568,8 +1607,8 @@ window.CS_DECKS = {
     "notes": "When a client has both PIP and health insurance, PIP usually pays first. Once the PIP benefits are exhausted, health insurance may cover the remaining costs. That's coordination of benefits, and it's there to make sure neither policy pays more than the total medical expenses. Question for you. Why does that payment order matter when you're reviewing a lien ledger? (Listen for: so the same bill isn't counted twice.) That's why you track exactly what each one paid."
    },
    {
-    "n": 52,
-    "img": "/decks/hs-essentials/52.webp",
+    "n": 55,
+    "img": "/decks/hs-essentials/55.webp",
     "title": "Subrogation Involving PIP",
     "section": "PIP and HI",
     "text": [
@@ -1582,8 +1621,8 @@ window.CS_DECKS = {
     "notes": "Add PIP to the picture and subrogation can turn into a chain. The health insurer, or its subrogation company, may seek reimbursement from the PIP carrier. The PIP carrier, in turn, may seek recovery from the at-fault party's insurance. In practice, that means more than one party can have an interest in the same medical payments. On a file like that, how many reimbursement claims could you be tracking? (Give them a few seconds.)"
    },
    {
-    "n": 53,
-    "img": "/decks/hs-essentials/53.webp",
+    "n": 56,
+    "img": "/decks/hs-essentials/56.webp",
     "title": "Summary",
     "section": "Summary",
     "text": [
@@ -2195,6 +2234,42 @@ window.CS_DECKS = {
    {
     "n": 14,
     "img": "/decks/lv-essentials/14.webp",
+    "title": "Step 3",
+    "section": "Process Flow",
+    "text": [
+     "To download the File, use the Dropdown Arrow to the Right or open the File and click the Download Button in the Upper Right Corner of the Pop-up Page."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 22",
+    "handout": "/handouts/std-lv2.pdf",
+    "notes": "Step three is downloading the file. You've got two ways to do it. Use the dropdown arrow to the right of the file, or open the file and click the download button in the upper right corner of the pop-up page. Either one works. What matters is getting the letter onto your computer, because that's where you'll fill it in next."
+   },
+   {
+    "n": 15,
+    "img": "/decks/lv-essentials/15.webp",
+    "title": "Step 4",
+    "section": "Process Flow",
+    "text": [
+     "Launch the File in MS Word and update the Highlighted Fields with the Accurate Information."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 24",
+    "handout": "/handouts/std-lv2.pdf",
+    "notes": "With the file downloaded, step four is completing the letter. Open it in Microsoft Word and update the highlighted fields with accurate information for this client and this provider. Don't leave any template placeholders behind. A leftover fax number or name from the template is one of the most common mistakes on these letters, and it's an easy one to catch. Read it through once before it goes anywhere."
+   },
+   {
+    "n": 16,
+    "img": "/decks/lv-essentials/16.webp",
+    "title": "Step 5",
+    "section": "Process Flow",
+    "text": [
+     "Send the Letter to the Appropriate Entity."
+    ],
+    "from": "Medical Lien Balance Verification Training · Day 2, slide 27",
+    "handout": "/handouts/std-lv2.pdf",
+    "notes": "Once it's complete, step five is sending the letter to the appropriate entity. That means the right provider, the right billing office, or the collections agency if the account has been sent there. Send it the way that entity prefers. And keep your proof of sending in the file, because it shows exactly when the request went out."
+   },
+   {
+    "n": 17,
+    "img": "/decks/lv-essentials/17.webp",
     "title": "Process Flow",
     "section": "Step 5",
     "text": [],
@@ -2203,8 +2278,8 @@ window.CS_DECKS = {
     "notes": "Here's a sample of the balance verification form that goes to a healthcare provider. One thing to notice: it's clearly marked as not a request for medical records or bills. That's deliberate, so the provider doesn't route it to their records team. The form names the facility and the client, gives the date of loss and the dates of service, and then asks for what we need. That's the total charges, the insurance available, whether any insurance hasn't been billed, the amount already paid, and the payors on the account."
    },
    {
-    "n": 15,
-    "img": "/decks/lv-essentials/15.webp",
+    "n": 18,
+    "img": "/decks/lv-essentials/18.webp",
     "title": "Step 6",
     "section": "Process Flow",
     "text": [
@@ -2212,11 +2287,11 @@ window.CS_DECKS = {
     ],
     "from": "Medical Lien Balance Verification Training · Day 2, slide 31",
     "handout": "/handouts/std-lv2.pdf",
-    "notes": "Once the letter's ready, save it in the CMS or the Drive, and follow the firm's established protocols for what to name it and where it goes. It sounds like a small step, but it does two jobs. The saved letter is your proof of what was asked and when. And it means anyone on the team can pick up the file and follow up if you're out."
+    "notes": "After it goes out, save the letter in the CMS or the Drive, and follow the firm's established protocols for what to name it and where it goes. It sounds like a small step, but it does two jobs. The saved letter is your proof of what was asked and when. And it means anyone on the team can pick up the file and follow up if you're out."
    },
    {
-    "n": 16,
-    "img": "/decks/lv-essentials/16.webp",
+    "n": 19,
+    "img": "/decks/lv-essentials/19.webp",
     "title": "Final Lien Ledger",
     "section": "Process Flow",
     "text": [
@@ -2227,8 +2302,8 @@ window.CS_DECKS = {
     "notes": "Now, the Final Lien Ledger. Every charge, credit, payment and adjustment on the lien ends up on this one detailed record. The balance tells you what's owed, and the ledger shows how it got there. Its job is to make sure every financial piece is accounted for accurately before we close out the lien with a final payment. In practice, it's the reconciliation behind the balance figure."
    },
    {
-    "n": 17,
-    "img": "/decks/lv-essentials/17.webp",
+    "n": 20,
+    "img": "/decks/lv-essentials/20.webp",
     "title": "Process Flow",
     "section": "Final Lien Ledger",
     "text": [
@@ -2242,8 +2317,8 @@ window.CS_DECKS = {
     "notes": "When the ledger arrives, check it before you save it. Start with who it's about. Is the client's name right? Is it the right medical provider? And what does it give as the LDT, the last day of treatment? A ledger with the wrong client name or the wrong provider should never be filed as final, however good the balance looks."
    },
    {
-    "n": 18,
-    "img": "/decks/lv-essentials/18.webp",
+    "n": 21,
+    "img": "/decks/lv-essentials/21.webp",
     "title": "Process Flow",
     "section": "Final Lien Ledger",
     "text": [
@@ -2255,8 +2330,8 @@ window.CS_DECKS = {
     "notes": "Then two more checks. Look at the final lien balance amount, because that's the figure the final payment will rest on. And look at the date it was signed, which tells you how current that figure is. Only once all five of these check out does the ledger get saved."
    },
    {
-    "n": 19,
-    "img": "/decks/lv-essentials/19.webp",
+    "n": 22,
+    "img": "/decks/lv-essentials/22.webp",
     "title": "Key Points",
     "section": "Final Lien Ledger",
     "text": [
@@ -2268,8 +2343,8 @@ window.CS_DECKS = {
     "notes": "So what should a good Final Lien Ledger show you? First, the outstanding charges, meaning the original charges that built up the balance in the first place. Second, every payment made to the lienholder, with the date and the amount of each one. If a payment you know about is missing, that's something to ask about."
    },
    {
-    "n": 20,
-    "img": "/decks/lv-essentials/20.webp",
+    "n": 23,
+    "img": "/decks/lv-essentials/23.webp",
     "title": "Key Points",
     "section": "Final Lien Ledger",
     "text": [
@@ -2281,8 +2356,8 @@ window.CS_DECKS = {
     "notes": "The ledger should also show any adjustments, like negotiated discounts or other reductions, documented clearly enough that anyone reading it can see why the number came down. And once the lien has been fully paid, the balance should read zero dollars. That zero is how you know the lien has been satisfied."
    },
    {
-    "n": 21,
-    "img": "/decks/lv-essentials/21.webp",
+    "n": 24,
+    "img": "/decks/lv-essentials/24.webp",
     "title": "Process Flow",
     "section": "Final Lien Ledger",
     "text": [
@@ -2293,8 +2368,8 @@ window.CS_DECKS = {
     "notes": "Before anyone relies on it, the ledger has to be free of discrepancies, because it serves as a reference for resolving the case. If something doesn't reconcile, say a payment is missing or a reduction was never applied, you sort it out before disbursement, not after. And make sure everyone involved knows the final balance. That keeps the process transparent, and nobody gets a surprise at the end."
    },
    {
-    "n": 22,
-    "img": "/decks/lv-essentials/22.webp",
+    "n": 25,
+    "img": "/decks/lv-essentials/25.webp",
     "title": "Tracking",
     "section": "Process Flow",
     "text": [
@@ -2306,8 +2381,8 @@ window.CS_DECKS = {
     "notes": "Tracking is where all of this comes together. Keep your CRM, or whatever tracking system you're using, updated with each client's balance for each provider. Then store every confirmation document from providers in the CRM too, whether it came in by email, fax or a portal. That way the file shows both the current verified number and the proof behind it, and nobody has to go hunting through an inbox to find it."
    },
    {
-    "n": 23,
-    "img": "/decks/lv-essentials/23.webp",
+    "n": 26,
+    "img": "/decks/lv-essentials/26.webp",
     "title": "Process Flow",
     "section": "Tracking",
     "text": [
@@ -2318,8 +2393,8 @@ window.CS_DECKS = {
     "notes": "Keep the Balance Verification Tracker up to date as well. It's how we confirm a request went out for every client, not just the ones someone happened to remember. And keep your notes on it precise and accurate. Write them for the next person who picks up the file. They need to know what was sent, who it went to and what came back. That matters most when a provider's balance changes partway through the client's case."
    },
    {
-    "n": 24,
-    "img": "/decks/lv-essentials/24.webp",
+    "n": 27,
+    "img": "/decks/lv-essentials/27.webp",
     "title": "Participating Entities",
     "section": "Entities Involved",
     "text": [
@@ -2330,8 +2405,8 @@ window.CS_DECKS = {
     "notes": "Lots of different players can put a lien on a client's claim. What they share is a legal right to part of the settlement, for services they rendered or costs they incurred. Knowing who the lienholder is shapes who you contact and what documents you ask for. A lien held by a provider and a lien owned by a funding company, for example, get verified with different parties. Before we go through them, over to you. How many types of lienholders can you name? (Give them a minute.)"
    },
    {
-    "n": 25,
-    "img": "/decks/lv-essentials/25.webp",
+    "n": 28,
+    "img": "/decks/lv-essentials/28.webp",
     "title": "Medical Providers",
     "section": "Participating Entities",
     "text": [
@@ -2342,8 +2417,8 @@ window.CS_DECKS = {
     "notes": "Medical providers come first, and they're among the most common liens you'll see in this role. Doctors, chiropractors and other professionals who treated the client on a lien basis can claim reimbursement from the settlement. Treating on a lien means the client didn't pay upfront, and the provider waits for the case to resolve. If a chiropractor treated John Doe for months after his accident, for example, that chiropractor will expect payment from his settlement. Quick question for you. Why would a provider agree to wait for payment at all? (Listen for: the lien makes sure they're paid from the settlement.)"
    },
    {
-    "n": 26,
-    "img": "/decks/lv-essentials/26.webp",
+    "n": 29,
+    "img": "/decks/lv-essentials/29.webp",
     "title": "Hospitals",
     "section": "Participating Entities",
     "text": [
@@ -2354,8 +2429,8 @@ window.CS_DECKS = {
     "notes": "Hospitals can place liens for the care they gave, whether that's emergency care, surgery or any other treatment. Here's the part to watch. In some cases, a hospital may place a lien even when health insurance covered some of the costs. Whether it can depends on state law and the specific agreements involved. That's exactly why we verify instead of assuming. A hospital lien can show the full billed charges when the insurer has already paid a portion. Your job is to confirm what's actually owed, and to flag anything unusual to the attorney."
    },
    {
-    "n": 27,
-    "img": "/decks/lv-essentials/27.webp",
+    "n": 30,
+    "img": "/decks/lv-essentials/30.webp",
     "title": "Third Party Lien Funders",
     "section": "Participating Entities",
     "text": [
@@ -2366,8 +2441,8 @@ window.CS_DECKS = {
     "notes": "Third-party lien funders are private companies that give loans or cash advances for medical bills or legal fees, and in return they get a claim against the settlement. They aren't the treating provider, so expect their paperwork and their balances to look different. Two habits to build. Always get a current figure from them in writing, close to disbursement. And watch for the common mistake you just heard about: paying the provider directly when the right to payment actually belongs to the funder. You'll see an example of that next."
    },
    {
-    "n": 28,
-    "img": "/decks/lv-essentials/28.webp",
+    "n": 31,
+    "img": "/decks/lv-essentials/31.webp",
     "title": "When a Lien Is Held by a Funder",
     "section": "Process Flow",
     "text": [
@@ -2379,8 +2454,8 @@ window.CS_DECKS = {
     "notes": "In this example, the liens are handled by RDG Holdings, LLC, not by the facility itself. That happens when a medical provider sells its invoices. Its right to reimbursement moves to a third party, typically a lienholder or a medical finance company. In practice, that means your verification request goes to that company, not to the clinic. One for the room. The clinic tells you the account is at zero. Does that mean nothing's owed? (Listen for: not necessarily, the balance may now sit with the funder.)"
    },
    {
-    "n": 29,
-    "img": "/decks/lv-essentials/29.webp",
+    "n": 32,
+    "img": "/decks/lv-essentials/32.webp",
     "title": "Check for Duplicate Liens",
     "section": "Process Flow",
     "text": [
@@ -2391,8 +2466,8 @@ window.CS_DECKS = {
     "notes": "The same medical bill can sometimes be sold to more than one party, and then you've got two lienholders claiming the same services. There should only ever be one valid lienholder for a given set of services. If we pay both, the client's net gets cut twice for the same treatment. Have a think. What would make you suspect a duplicate? (Listen for: the same dates of service and similar amounts from different companies.) That's the pattern to watch for, and when you spot it, stop and look closer."
    },
    {
-    "n": 30,
-    "img": "/decks/lv-essentials/30.webp",
+    "n": 33,
+    "img": "/decks/lv-essentials/33.webp",
     "title": "Request Lien Documentation",
     "section": "Process Flow",
     "text": [
@@ -2403,8 +2478,8 @@ window.CS_DECKS = {
     "notes": "Once you suspect a duplicate, ask every lien claimant for their documentation. That's the lien agreement, the proof of assignment from the medical provider, and any filings or notices that support their claim. Then put them side by side and compare the dates and details. Maybe one assignment is dated before the other. Maybe the dates of service only partly overlap. Those inconsistencies tell you where to dig. What you don't do is decide on your own which claimant is valid. Document the conflict and escalate it."
    },
    {
-    "n": 31,
-    "img": "/decks/lv-essentials/31.webp",
+    "n": 34,
+    "img": "/decks/lv-essentials/34.webp",
     "title": "Verify with the Original Provider",
     "section": "Process Flow",
     "text": [
@@ -2415,8 +2490,8 @@ window.CS_DECKS = {
     "notes": "Then go back to the source. Contact the original medical provider and ask them to confirm who they assigned the debt to. You want to know which of two things happened. Either they really did assign it to more than one lienholder, or there's been an administrative error. Get the provider's confirmation in writing, because that's what lets us pay only the legitimate lienholder. Let me ask you this. Why is the provider the best party to settle a duplicate dispute? (Give them a few seconds.)"
    },
    {
-    "n": 32,
-    "img": "/decks/lv-essentials/32.webp",
+    "n": 35,
+    "img": "/decks/lv-essentials/35.webp",
     "title": "What Is ChartSwap?",
     "section": "ChartSwap",
     "text": [
@@ -2427,8 +2502,8 @@ window.CS_DECKS = {
     "notes": "ChartSwap is a secure, HIPAA-compliant platform for exchanging medical records, bills and related documents between requesting parties and healthcare providers. It's designed to make records requests easier to fulfill in insurance claims and legal proceedings, personal injury cases included. Because it's HIPAA-compliant, it's a safe channel for protected health information. And it matters to you because some providers route requests through ChartSwap rather than answering a fax or an email. Has anyone here seen a ChartSwap request in a file before? (Give them a few seconds.)"
    },
    {
-    "n": 33,
-    "img": "/decks/lv-essentials/33.webp",
+    "n": 36,
+    "img": "/decks/lv-essentials/36.webp",
     "title": "ChartSwap for Lien Documents",
     "section": "ChartSwap",
     "text": [
@@ -2439,8 +2514,8 @@ window.CS_DECKS = {
     "notes": "ChartSwap isn't only for records. It handles lien documents too. When providers have placed liens on a settlement, they can upload bills or lien information, and law firms or lienholders can access and download them for verification. Anything you pull from ChartSwap gets the same review as any other document. Check the client, the provider, the dates and the balance, and then save it to the CMS. A common mistake is leaving it sitting in your downloads folder, where nobody else on the team can find it."
    },
    {
-    "n": 34,
-    "img": "/decks/lv-essentials/34.webp",
+    "n": 37,
+    "img": "/decks/lv-essentials/37.webp",
     "title": "Key Takeaways",
     "section": "Summary",
     "text": [
@@ -2451,8 +2526,8 @@ window.CS_DECKS = {
     "notes": "Three things to take away from all this, starting with accuracy. Accurate records and verified liens are what let a settlement be processed smoothly, and they cut the risk of disputes or overpayment. Every step we've covered serves that goal. One simple rule: if you're ever unsure whether a number is current and confirmed in writing, treat it as unverified. Now think about your own routine. What's one accuracy check you'll add to it this week? (Give them a minute.)"
    },
    {
-    "n": 35,
-    "img": "/decks/lv-essentials/35.webp",
+    "n": 38,
+    "img": "/decks/lv-essentials/38.webp",
     "title": "Key Takeaways",
     "section": "Summary",
     "text": [
@@ -2463,8 +2538,8 @@ window.CS_DECKS = {
     "notes": "The second is communication. Regular, clear communication with lienholders, healthcare providers and third-party handlers is what keeps verification moving. In practice, that means clear requests and timely follow-ups, and it means confirming phone calls in writing. When you do follow up, be polite and give the exact account details. That often gets a faster response than a vague second request. Of those three groups, which do you think you'll be contacting most often?"
    },
    {
-    "n": 36,
-    "img": "/decks/lv-essentials/36.webp",
+    "n": 39,
+    "img": "/decks/lv-essentials/39.webp",
     "title": "Key Takeaways",
     "section": "Summary",
     "text": [

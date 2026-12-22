@@ -1955,11 +1955,11 @@
      [
       "Coordination with Other Insurance",
       "Allowed, but Plan Rules apply",
-      "Often preempts Other Insurance (Medicare Secondary Payer Rules)"
+      "Usually pays after Other Insurance (Medicare Secondary Payer Rules)"
      ]
     ]
    },
-   "notes": "Side by side, ERISA and the government plans like Medicare and Medicaid work quite differently. Start with the law. ERISA plans follow federal ERISA rules and enforce subrogation through their plan terms. Government plans run on federal statutes plus state regulations, and their recovery is statutory and often mandatory. Negotiation? ERISA has moderate flexibility, and lien reductions are possible. Government plans are limited, with strict recovery formulas. Coverage is the other big difference. With ERISA, it comes down to the plan documents. Government plans have broad statutory coverage with uniform rules. So yes, ERISA is hard. But next to the government plans, it's the one with more room to negotiate.",
+   "notes": "Side by side, ERISA and the government plans like Medicare and Medicaid work quite differently. Start with the law. ERISA plans follow federal ERISA rules and enforce subrogation through their plan terms. Government plans run on federal statutes plus state regulations, and their recovery is statutory and often mandatory. Negotiation? ERISA has moderate flexibility, and lien reductions are possible. Government plans are limited, with strict recovery formulas. Coverage is the other big difference. With ERISA, it comes down to the plan documents. Government plans have broad statutory coverage with uniform rules. And when other insurance is in the picture, the government plan usually pays after it. For Medicare, that comes from the Medicare Secondary Payer rules. So yes, ERISA is hard. But next to the government plans, it's the one with more room to negotiate.",
    "src": [
     "ln2",
     51
@@ -2147,7 +2147,7 @@
    ],
    "bullets": [
     "Identify Medicare Involvement – Age 65+, SSDI, ESRD, ALS",
-    "Report PI Claim to BCRC (Beneficiary Contact Recovery Center) – provide Accident and Client Info",
+    "Report PI Claim to BCRC (Benefits Coordination & Recovery Center) – provide Accident and Client Info",
     "Conditional Payment Letter (CPL) – Review for Unrelated Services"
    ]
   },
