@@ -23,6 +23,7 @@ const failures = []; const fail = (m) => failures.push(m);
   await page.route(/canva\.com|fonts\.(googleapis|gstatic)\.com|pages\.dev/, r => r.fulfill({ status: 200, contentType: 'text/html', body: '' }));
   await page.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Link', last: 'Walker', b: 'B100926', exp: Date.now() + 300000 })));
   await page.waitForSelector('.day-card');
+  await page.evaluate(() => { COURSE.days.forEach((d) => { state.trainee.dayProgress[d.day] = Object.assign({}, state.trainee.dayProgress[d.day], { opened: true }); }); saveTrainee(); render(); });   // (every day open: this walks each day as a trainee who has reached it; the day locks have their own check, locks.cjs)
   await page.evaluate(() => { window.open = () => null; });
   const r = await page.evaluate(async () => {
     const sleep = ms => new Promise(f => setTimeout(f, ms));

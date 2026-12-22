@@ -79,6 +79,10 @@ Every day has a scored practice session, played on the stage as one of the day's
 - The best score, the last score and the number of runs are saved to the trainee's account (`progress:<id>` → `practice`). Admin → Trainees shows the best per day (🎯 D1 90 · D3 100), and **✍️ Answers** lists them.
 - Step kinds: `choice` (with a line someone says to you, for the calls), `fields` (typed answers checked by a rule), `number` (a figure to work out) and `order` (steps to put in order). The checks refuse a sim with a question without exactly one right answer or feedback on every option, and `.github/scripts/practice.cjs` plays every sim end to end.
 
+## 🔒 Day locks, as in the Property Damage course
+
+A trainee's **Day N+1 opens once Day N is complete**: its lessons, its Practice Lab handed in and its Knowledge Check passed (`dayLocked()` in `index.html`). Every way into a day asks it (the Day card's Start, the Objectives page, Open Lessons, the 🧪 Practice day tabs, 🧪 Next activity, ▶ resume and a deep link), and a locked day says what is still to do on the day before. A day the trainee already started or opened (`dayProgress[day].opened`) never re-locks; trainers, and their 👁 Switch View, open every day. A locked day's guide or Know Your Tools still opens, in a panel. `.github/scripts/locks.cjs` checks it.
+
 ## 🧪 The Practice page, as in Case Management
 
 The 🧪 **Practice** page is laid out as the Case Management course's (`js/cs-practice-days.js`, styles under "The Practice page, as CM's" in `css/cs-academy.css`):

@@ -4,6 +4,8 @@
      · ONE "🛠 Tools for this session" row: each tool the day's activities are worked in, once, opening on the day's
        first activity worked in it (CM's practice-tools rule); a locked day offers no tools;
      · the day's activity cards, each with its own Open button (every card shows it: one row, not a page of twelve).
+   🔒 A day the trainee can't open yet (index.html dayLocked) shows its tab locked and, picked, what is left to open it
+   instead of its activities; 🧪 Next activity never points into it.
    The picked day is remembered for this viewer (state.labDay, and this browser); it starts on the trainee's current day,
    the first day not finished. Every activity still opens with goto('lab', id), as before. */
 (function(){
@@ -52,7 +54,7 @@
     const anyDay = desk ? [["📁", "Case File", "goto('desk');LNDesk.tab('file')"], ["✉️", "Email", "goto('desk');LNDesk.tab('mail')"], ["✍️", "Drafting Tool", "goto('desk');LNDesk.tab('drafts')"], ["📊", "Net Sheet", "goto('desk');LNDesk.tab('sheet')"]]
       .concat(window.CSCaseProfile ? [["📇", "Case Profile", "goto('caseprofile')"]] : []) : [];
     const tabs = ds.map((x) => { const ms = labMods(x), done = ms.filter((m) => labStatus(m).cls === "st-done").length;
-      return `<button type="button" class="pxd-tab${x.day === n ? " on" : ""}" role="tab" aria-selected="${x.day === n}" onclick="CSLabDay.pick(${x.day})"><b>Day ${x.day}</b><small>${esc(x.title)}</small><i>${state.isAdmin ? `${ms.length} activit${ms.length === 1 ? "y" : "ies"}` : `${done} / ${ms.length} done`}</i></button>`; }).join("");
+      return `<button type="button" class="pxd-tab${x.day === n ? " on" : ""}${locked(x) ? " pxd-locked" : ""}" role="tab" aria-selected="${x.day === n}" onclick="CSLabDay.pick(${x.day})"><b>${locked(x) ? "🔒 " : ""}Day ${x.day}</b><small>${esc(x.title)}</small><i>${state.isAdmin ? `${ms.length} activit${ms.length === 1 ? "y" : "ies"}` : `${done} / ${ms.length} done`}</i></button>`; }).join("");
     const mods = d ? labMods(d) : [], tools = d && !locked(d) ? toolsOf(d) : [];
     return `<section class="lab-hub pxd"><p class="eyebrow">Practice Lab</p><h1>🧪 ${desk ? "Practice · Work Your Case" : "Practice · Real-World Simulations"}</h1>${desk && window.CSJobs && CSJobs.cwChip ? CSJobs.cwChip() : ""}
       <p class="lab-lead">${desk ? `You're the ${esc(COURSE.role || "Specialist")} on your assigned case. Every activity is a work order from the attorney, done in the real tools and graded automatically from your work.` : `You're the ${esc(COURSE.role || "Specialist")}. Every activity is a real-world simulation on John Doe's file, graded automatically.`}</p>
@@ -61,7 +63,8 @@
       ${d ? `<div class="pxd-day">
         <div class="pxd-head"><h2>Day ${d.day} · ${esc(d.title)}</h2><span class="pxd-n">${mods.length} activit${mods.length === 1 ? "y" : "ies"}</span></div>
         ${tools.length ? `<div class="pxd-tools"><span class="pxd-k">🛠 Tools for this session</span>${tools.map((t) => `<button type="button" class="pxd-tool" onclick="${t.on}">${t.ic ? t.ic + " " : ""}${esc(t.name)}</button>`).join("")}</div>` : ""}
-        <div class="lab-grid pxd-grid" style="--pxd-cols:${Math.max(3, mods.length)}">${mods.map((m) => card(d, m)).join("")}</div>
+        ${locked(d) ? `<div class="pxd-lock" role="note">${esc(window.lockMsg(d))}<ul>${mods.map((m) => `<li>${esc(JOB(m) ? CSJobs.brief(m).title : labTitle(m))}</li>`).join("")}</ul></div>`
+          : `<div class="lab-grid pxd-grid" style="--pxd-cols:${Math.max(3, mods.length)}">${mods.map((m) => card(d, m)).join("")}</div>`}
       </div>` : `<div class="card empty">No simulations yet.</div>`}</section>`;
   };
   // 🧪 Next activity (the CM dashboard's pill under the day cards): the first Practice Lab activity not done yet, in day order
@@ -71,7 +74,7 @@
     // ▶ Continue where you left off sits here too, beside it (on a wide screen the banner keeps to one row: css/cs-academy.css)
     const r = typeof resumeTarget === "function" ? resumeTarget() : null;
     const resume = r ? `<button type="button" class="dash-resume-btn pxd-resume" onclick="resumeDay()" title="Back to ${esc(r.label)}">▶ Continue where you left off<span>${esc(r.label)}</span></button>` : "";
-    const next = x ? `<button type="button" class="pxd-next" onclick="goto('lab','${x.m.id}')"><b>🧪 Next activity</b><span>· Day ${x.d.day}: ${esc(JOB(x.m) ? CSJobs.brief(x.m).title : labTitle(x.m))}</span></button>` : "";
+    const next = x && !locked(x.d) ? `<button type="button" class="pxd-next" onclick="goto('lab','${x.m.id}')"><b>🧪 Next activity</b><span>· Day ${x.d.day}: ${esc(JOB(x.m) ? CSJobs.brief(x.m).title : labTitle(x.m))}</span></button>` : "";
     return resume || next ? `<div class="pxd-next-row">${resume}${next}</div>` : "";
   }
   window.CSLabDay = { pick, current, toolsOf, nextPill };

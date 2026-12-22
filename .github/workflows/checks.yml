@@ -47,5 +47,6 @@ jobs:
           node .github/scripts/scorecard.cjs http://localhost:8787/
           node .github/scripts/scorecard-new-trainees.cjs http://localhost:8787/
           node .github/scripts/contrast.cjs http://localhost:8787/
+          node .github/scripts/locks.cjs http://localhost:8787/
           node .github/scripts/kc-pass.cjs http://localhost:8787/
           node .github/scripts/ai-review.cjs

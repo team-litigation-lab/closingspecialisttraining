@@ -19,6 +19,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   p.on('pageerror', (e) => errors.push(e.message));
   await p.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Ada', last: 'Desk', b: 'B100926', exp: Date.now() + 300000 })));
   await p.waitForSelector('.day-card');
+  await p.evaluate(() => { COURSE.days.forEach((d) => { state.trainee.dayProgress[d.day] = Object.assign({}, state.trainee.dayProgress[d.day], { opened: true }); }); saveTrainee(); render(); });   // (every day open: this walks each day as a trainee who has reached it; the day locks have their own check, locks.cjs)
   // every trainee works the same case here: John Doe, the demo's own case (what a trainer's assignment does)
   await p.evaluate(() => { state.deskAssign = 'johndoe'; });
   await p.click('.nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Lien Desk")');
