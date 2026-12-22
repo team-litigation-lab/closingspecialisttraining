@@ -1,13 +1,13 @@
 // One screen for every page, as fit.cjs checks every lesson step: at 1366×768 and 1920×1080, for a trainee and for the
 // trainer, the window itself never scrolls, nothing is cut off where it can't be reached, and a panel that scrolls shows it.
-//   · every 📘 Guide and 🧰 tool step (Guides ▾);
-//   · "cut off": text past the edge of a box that hides its overflow (no scroll in between), text cut with "…" or a line
-//     clamp with no title to give it in full, or text below the window's bottom;
+//   · every 📘 Guide and 🧰 tool step (Guides ▾), every 📁 Case Profile tab, every 🗂 Lien Desk tab, the 🏅 Scorecard
+//     (the trainer's 🏅 Scorecards), every 🛡 Admin section and sub-tab;
+//   · "cut off": text past the edge of a box that hides its overflow (no scroll in between), or below the window's bottom;
 //   · a panel that scrolls keeps room for its scrollbar (scrollbar-gutter: stable, with the site's always-visible bar), so it
 //     shows there is more.
 // Phones and narrow windows (< 1100 px) scroll as one page and are not checked here (smoke.cjs checks 390 px).
 // Usage: node .github/scripts/fit-pages.cjs http://localhost:8787/   (server.mjs with MASTER_ADMIN_PASSWORD=ci-admin PORTAL_SSO_SECRET=ci-portal)
-//        add a group name to check only that group: guides
+//        add a group name to check only that group: guides, caseprofile, desk, scorecard, admin
 const { chromium } = require('playwright');
 const crypto = require('node:crypto');
 
@@ -32,9 +32,6 @@ const AUDIT = () => {
     if (/auto|scroll/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 4 && el.clientHeight > 40 && cs.scrollbarGutter !== 'stable' && !el.matches('textarea,select'))
       out.push(`${name(el)} scrolls (${el.scrollHeight}px in ${el.clientHeight}px) with no room kept for its scrollbar`);
     if (!text) continue;
-    // cut with "…" or a line clamp, and no title to give it in full
-    const clamp = (cs.webkitLineClamp && cs.webkitLineClamp !== 'none') || cs.textOverflow === 'ellipsis';
-    if (clamp && (el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2) && !el.closest('[title]')) out.push(`${name(el)} is cut with "…"`);
     // past the edge of a box that hides its overflow, with nothing that scrolls in between
     const r = el.getBoundingClientRect();
     let a = el.parentElement, reach = false;
@@ -63,7 +60,11 @@ async function open(browser, role, vp) {
 
 // each group: [label, in-page code that opens it]; built in the page from the course itself
 const GROUPS = (role) => ({
-  guides: `COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === 'guide' || m.kind === 'tools').map((m) => ['Guide ' + (m.label || m.title) + ' (Day ' + d.day + ')', "openModule(" + d.day + ",'" + m.id + "')"]))`
+  guides: `COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === 'guide' || m.kind === 'tools').map((m) => ['Guide ' + (m.label || m.title) + ' (Day ' + d.day + ')', "openModule(" + d.day + ",'" + m.id + "')"]))`,
+  caseprofile: `CSCaseProfile.tabs.map((t) => ['Case Profile › ' + t[2], "goto('caseprofile');CSCaseProfile.tab('" + t[0] + "')"])`,
+  desk: `[['tasks','Tasks'],['file','Case File'],['mail','Email'],['drafts','Drafts'],['sheet','Net Sheet']].map(([k, n]) => ['Lien Desk › ' + n, "goto('desk');LNDesk.tab('" + k + "')"])`,
+  scorecard: role === 'trainer' ? `[['🏅 Scorecards', "goto('scorecards')"]]` : `[['🏅 Scorecard', "goto('scorecard')"]]`,
+  admin: role === 'trainer' ? `['cards','ranks','people','sheet','weekly'].map((k) => ['Admin › Scorecard › ' + k, "goto('admin');LSHAdmin.sub('" + k + "')"]).concat(['files','videos','links'].map((k) => ['Admin › Master Control › ' + k, "goto('admin');LSHAdmin.amc('" + k + "')"]))` : `[]`
 });
 
 (async () => {

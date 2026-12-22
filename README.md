@@ -130,7 +130,9 @@ As in every LSH program: trainees sign in once, on the LSH Training Portal, and 
 
 ## 📐 One screen for every page
 
-`.github/scripts/fit-pages.cjs` (CI, beside `fit.cjs`, which walks every lesson step) opens every 📘 Guide and 🧰 tool step from Guides ▾ at 1366×768 and 1920×1080, as a trainee and as the trainer: the window never scrolls, no text is cut off out of reach, and a panel that scrolls keeps room for its scrollbar. A Guide box taller than a column even at the smallest type (the Demo Guide's letter template and its Example) keeps its place and its letters scroll inside it (`fitGuide` in `index.html`); the ⧉ Copy button still copies the whole letter.
+`.github/scripts/fit-pages.cjs` (CI, beside `fit.cjs`, which walks every lesson step) opens every 📘 Guide and 🧰 tool step from Guides ▾, every 📁 Case Profile tab, every 🗂 Lien Desk tab, the 🏅 Scorecard (the trainer's 🏅 Scorecards) and every 🛡 Admin section and sub-tab at 1366×768 and 1920×1080, as a trainee and as the trainer (with a batch of trainees): the window never scrolls, no text is cut off out of reach, and a panel that scrolls keeps room for its scrollbar.
+
+The Case Profile, the Lien Desk, the Scorecard and Admin hold still between the top bar and the footer on a laptop or larger, as the Practice page and a Practice Lab activity do, and their panel scrolls (`css/cs-fit.css`; `render()` marks them `main-fit`): the Case Profile's tab card (its hero and twelve tabs smaller on a 768 px screen), the Lien Desk's lists, document viewer, draft form, Net Sheet grid and task list (its case header stays), and the Scorecard and Admin under their header (Admin's section pills and sub-tabs stay in view). A panel's scrollbar is always shown on a laptop or larger (a laptop's overlay scrollbars hide it until it is scrolled). Below 1100 px every page scrolls as one page, as before. A Guide box taller than a column even at the smallest type (the Demo Guide's letter template and its Example) keeps its place and its letters scroll inside it (`fitGuide` in `index.html`); the ⧉ Copy button still copies the whole letter.
 
 ## 👁 Switch View
 
