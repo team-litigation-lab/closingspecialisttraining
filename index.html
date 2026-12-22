@@ -644,7 +644,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/cs-course.js?v=2026.12.22ct"></script>
 <script src="/js/lsh-scorecard.js?v=2026.12.03-eapa"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
 <script src="/js/lsh-admin-shell.js?v=2026.12.22pg"></script>   <!-- 🛡 Admin in the EA / PA sections -->
-<script src="/js/cs-tracking.js?v=2026.12.09v5"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
+<script src="/js/cs-tracking.js?v=2026.12.22pg"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
 <script src="/js/cs-scorecard-setup.js?v=2026.12.03-cmfeat"></script>
 <script src="/js/ln-desk-cases.js?v=2026.12.22md"></script>
 <style>html.lsh-booting #app{visibility:hidden;}
@@ -1994,12 +1994,15 @@ async function loadAdmin(){
 const QUESTION_MODULES = ALL_MODULES.filter((m) => m.kind === "questions");
 // 🎯 A trainee's practice sessions (progress:<id> practice), best score per day: "🎯 D1 90 · D3 100".
 const PRACTICE_MODULES = ALL_MODULES.filter((m) => m.kind === "practice");
-function practiceLine(p){ const px = (p || {}).practice || {}; const got = PRACTICE_MODULES.filter((m) => px[m.id]); return got.length ? "🎯 " + got.map((m) => `D${m.day} ${px[m.id].best}`).join(" · ") : ""; }
+// (a hands-on job shows its last submission's score, never the live score of work not submitted yet: CSScore.jobScore)
+const isJobRec = (m, x) => !!((window.CSJobs && CSJobs.has(m)) || (x && x.job));
+function practiceLine(p){ const px = (p || {}).practice || {}; const got = PRACTICE_MODULES.filter((m) => px[m.id] && (!isJobRec(m, px[m.id]) || px[m.id].submitted)); return got.length ? "🎯 " + got.map((m) => `D${m.day} ${isJobRec(m, px[m.id]) ? CSScore.jobScore(m, px[m.id]) : px[m.id].best}`).join(" · ") : ""; }
 function answersHtml(id){
   const r = (state.admin.rows || []).find((x) => x.id === id), p = (state.admin.progress || {})[id], px = (p || {}).practice || {};
   // (everything in progress:<id> is written by the trainee's own page: a number is shown as a number, never as markup)
   const num = (v) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? n : 0; };
   const prac = PRACTICE_MODULES.filter((m) => px[m.id]).map((m) => { const x = px[m.id] || {}, runs = num(x.runs);
+    if(isJobRec(m, x)) return `<li><b>Day ${m.day} · ${esc(m.title)}</b>: ${x.submitted ? `submitted ${runs || 1}×, last submission ${num(CSScore.jobScore(m, x))}/100` : "worked on, not submitted yet"}</li>`;
     return `<li><b>Day ${m.day} · ${esc(m.title)}</b>: best ${num(x.best)}/100, last ${num(x.last)}/100 · ${runs} run${runs === 1 ? "" : "s"}</li>`; }).join("");
   return (prac ? `<h3 style="margin:4px 0 8px;color:var(--navy)">🎯 Practice sessions & simulations</h3><ul class="topic-list">${prac}</ul>` : "") + QUESTION_MODULES.map((m) => `<h3 style="margin:4px 0 8px;color:var(--navy)">Day ${m.day} · ${esc(m.title)}${p && p.answerGrades && p.answerGrades[m.id] ? ` · 🏅 ${num(p.answerGrades[m.id].score)}/100` : ""}</h3><ol class="topic-list">${m.questions.map((q, j) => `<li><b>${q.core ? "★ " : ""}${esc(q.q)}</b><div class="ans">${esc((answersOf(m.id, p)[j] || "").trim() || "(no answer)")}</div></li>`).join("")}</ol>`).join("");
 }

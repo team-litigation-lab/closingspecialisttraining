@@ -16,8 +16,9 @@
      weekly:<batch>:W<n>           { ratings: {<id>: {att, disp, pd, ts, acc, dig, multi, tm}}, notes: {<id>: {strength, improve}}, at }
      bsheet-scores:<batch>         the ⚡ Update all scores snapshot { at, rows: [...] }
    Attendance comes from the automatic Time In (checkin:<YYYY-MM-DD>:<traineeId>, written on a trainee's first visit
-   of the day). Daily compliance = the share of required items done on the days the trainee has closed (done, or a later day started): the
-   Knowledge Check taken, every Skill Activity handed in, and the day's output file linked.
+   of the day). Daily compliance = the share of required items done on the days the trainee has closed (reached, and complete
+   or a later day reached; a score alone never makes a day reached): the Knowledge Check taken, every Skill Activity handed
+   in (a job submitted: its live score while it's worked on doesn't count), and the day's output file linked.
    js/lsh-admin-shell.js calls CSTrack.html(sub, batch, helpers).
    ============================================================ */
 (function(){
@@ -89,21 +90,27 @@ function weekDays(k, n){
 const isCheck = (m) => m.kind === "practice" && /-check$/.test(m.sim || "");
 const isJob = (m) => m.kind === "practice" && window.CSJobs && CSJobs.has(m);
 function dayState(r, d){ const dp = r.dayProgress || {}; return dp[d.day] || dp[String(d.day)] || {}; }
+// a day the trainee actually reached: opened or started (its steps), never a score alone (a practice record can carry a
+// score for a day never opened)
+const reachedDay = (st) => !!(st.done || st.step || st.opened || Object.keys(st.modules || {}).length);
+// a job is handed in once it is submitted (its live score while it is worked on is not a hand-in)
+const handedIn = (m, x) => !!(x && x.submitted);
 function track(r){
   const s = H.statsOf(r), P = (A().progress || {})[r.id] || {}, px = P.practice || {}, bs = T().bs[r.id] || {}, files = bs.files || {}, marks = bs.days || {};
   const days = COURSE().days;
-  // the days reached: every day up to the furthest one started
-  let reach = 0; days.forEach((d, i) => { const st = dayState(r, d); if(st.done || st.step || Object.keys(st.modules || {}).length || (s.c.days[i] && fin(s.c.days[i].score))) reach = i + 1; });
+  // the furthest day reached
+  let reach = 0; days.forEach((d, i) => { if(reachedDay(dayState(r, d))) reach = i + 1; });
   let need = 0, got = 0;
   const rows = days.map((d, i) => {
     const kc = d.modules.filter(isCheck), jobs = d.modules.filter(isJob), sc = s.c.days[i] || {}, st = dayState(r, d);
     const f = files[dayKey(d.day)] || [], missed = [];
     const items = [];
     kc.forEach((m) => items.push({ t: "Knowledge Check", ok: !!(px[m.id] && fin(px[m.id].best)), m }));
-    jobs.forEach((m) => items.push({ t: m.label && m.label !== "Simulation" ? m.title : m.title, ok: !!(px[m.id] && (px[m.id].submitted || fin(px[m.id].best))), m, job: true }));
+    jobs.forEach((m) => items.push({ t: m.title, ok: handedIn(m, px[m.id]), m, job: true }));
     items.push({ t: "Daily output file linked", ok: f.length > 0, file: true });
-    // a day counts once it is closed: done, or a later day has been started; the day being worked shows what is still to do
-    const reached = i < reach, closed = reached && (!!st.done || i < reach - 1), todo = [];
+    // a day counts once it is reached and closed: complete, or a later day reached; the day being worked shows what is
+    // still to do, and a day never reached lists nothing
+    const reached = reachedDay(st), closed = reached && (window.CSScore.dayDone(d, r, P) || days.slice(i + 1).some((x) => reachedDay(dayState(r, x)))), todo = [];
     if(closed) items.forEach((x) => { need++; if(x.ok) got++; else missed.push(x.t); });
     else if(reached) items.forEach((x) => { if(!x.ok) todo.push(x.t); });
     return { d, i, sc, st, kc, jobs, files: f, mark: marks[dayKey(d.day)] || {}, items, missed, todo, reached, closed };
@@ -190,10 +197,10 @@ function dailyTab(r, tr){
 function tasksTab(tr){
   if(!tr.jobs.length) return `<div class="empty-note">This course has no Skill Activity yet.</div>`;
   return `<div class="eash-tw"><table class="cst-t"><thead><tr><th>Day</th><th>Skill Activity</th><th>Handed in</th><th>Runs</th><th>Best</th><th>Last</th><th>Step review</th></tr></thead><tbody>${tr.jobs.map(({ d, m, r }) => {
-    const rev = r && Array.isArray(r.review) ? r.review : [];
+    const rev = r && Array.isArray(r.review) ? r.review : [], sc = window.CSScore.jobScore(m, r);   // (a job's score is its last submission's, never the live work)
     const steps = rev.length ? `<div class="cst-steps">${rev.map((s) => `<span class="cst-step cst-${s.ok || s.pass ? "hi" : "lo"}" title="${E(s.label || s.t || "")}">${s.ok || s.pass ? "✓" : "✕"} ${E((s.label || s.t || "").slice(0, 34))}</span>`).join("")}</div>` : "<small>—</small>";
-    return `<tr><td class="cst-c">Day ${d.day}</td><th scope="row">${E(m.title)}</th><td class="cst-c">${r && (r.submitted || fin(r.best)) ? `<span class="cst-yes">✓ ${r.at ? E(new Date(r.at).toLocaleDateString()) : "Yes"}</span>` : `<span class="cst-no">❗ Not yet</span>`}</td>
-      <td class="cst-c">${r ? r.runs || 1 : 0}</td><td class="cst-c">${num(r && r.best)}</td><td class="cst-c">${num(r && r.last)}</td><td>${steps}</td></tr>`; }).join("")}</tbody></table></div>`;
+    return `<tr><td class="cst-c">Day ${d.day}</td><th scope="row">${E(m.title)}</th><td class="cst-c">${handedIn(m, r) ? `<span class="cst-yes">✓ ${r.at ? E(new Date(r.at).toLocaleDateString()) : "Yes"}</span>` : `<span class="cst-no">❗ Not yet</span>`}</td>
+      <td class="cst-c">${handedIn(m, r) ? r.runs || 1 : 0}</td><td class="cst-c">${num(sc)}</td><td class="cst-c">${num(sc)}</td><td>${steps}</td></tr>`; }).join("")}</tbody></table></div>`;
 }
 function kcTab(tr){
   return `<div class="eash-tw"><table class="cst-t"><thead><tr><th>Day</th><th>Knowledge Check</th><th>Best</th><th>Last</th><th>Runs</th><th>Taken</th><th>Result</th></tr></thead><tbody>${tr.kcs.map(({ d, m, r }) => `<tr><td class="cst-c">Day ${d.day}</td><th scope="row">${E(d.title)} · ${E(m.title)}</th>
