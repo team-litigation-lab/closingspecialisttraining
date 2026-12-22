@@ -9,7 +9,7 @@
    (PORTAL_SSO_SECRET), so /api/auth/tool-ticket signs a fresh ticket for the trainee who is
    signed in here (good for 5 minutes, so a copied link is no use later) and the link carries it.
      • Every link and window.open to the CMS or a Portal simulator gets the ticket on the way out (click, middle-click,
-       New tab ↗), and LSHToolLinks.ticketed(url) gives a frame's address with it.
+       New tab ↗, a named tool window beside the page), and LSHToolLinks.ticketed(url) gives a frame's address with it.
      • A trainer (signed in with the admin password or from the Portal, the 👁 Trainee view included) gets the
        Portal's own administrator ticket, so the CMS opens on their trainer account, never its log-in page. The CMS
        takes an administrator's ticket once, so a trainer's is never reused: each tool opened asks for its own.
@@ -53,16 +53,21 @@ function ticketed(url){
   return ticket().then(t=>withTicket(url, t));
 }
 // Opens a tool in a new tab: the tab opens at once (so the browser doesn't block it), then goes to the signed link.
-function openTool(url, target){
-  const w = __open.call(window, "about:blank", target || "_blank");
-  if(!w){ ticketed(url).then(u=>{ location.href = u; }); return null; }
+// A named window (a tool beside the worksheet: window.open(url, "cs-tool-caseworx", "popup=…")) keeps its name and
+// size, and gets the ticket too. (noopener is left out of its features, or the browser hands back no window to send
+// the signed link to; the opener is cut by hand below.)
+function openTool(url, target, features){
+  const f = features ? String(features).split(",").filter(x=>!/^\s*no(opener|referrer)\s*(=|$)/i.test(x)).join(",") : "";
+  const w = f ? __open.call(window, "about:blank", target || "_blank", f) : __open.call(window, "about:blank", target || "_blank");
+  // blocked: a new tab goes here instead; a named window is left to its caller (as window.open would)
+  if(!w){ if(!target || target === "_blank") ticketed(url).then(u=>{ location.href = u; }); return null; }
   try{ w.opener = null; }catch(e){}
   ticketed(url).then(u=>{ try{ w.location.replace(u); }catch(e){ w.location = u; } });
   return w;
 }
 const __open = window.open;
 window.open = function(url, target, features){
-  if(url && isTool(url) && signedIn() && (!target || target === "_blank")) return openTool(String(url), target);
+  if(url && isTool(url) && signedIn() && !/^_(self|parent|top)$/i.test(target || "")) return openTool(String(url), target, features);
   return __open.apply(window, arguments);
 };
 // Links: the ticket is added on the way out (left click, middle click, Ctrl/⌘-click).

@@ -230,7 +230,7 @@ window.LN_CASES = [
     pip: { carrier: "Paramount American Insurance Company (PIP)", limit: 10000, payments: [
       { to: "Triad Lakes Medical Center", date: "08/23/2025", amount: 1037.42 }, { to: "Triad Lakes Medical Center", date: "08/23/2025", amount: 152.11 },
       { to: "Triad Lakes Medical Center", date: "08/23/2025", amount: 2878.66 }, { to: "Triad Lakes Medical Center", date: "08/23/2025", amount: 962.14 },
-      { to: "Triad Lakes Medical Center", date: "09/15/2025", amount: 1315.97 }, { to: "Triad Lakes Medical Center", date: "09/26/2025", amount: 1551.06 },
+      { to: "Triad Lakes Medical Center", date: "09/15/2025", amount: 1315.97 }, { to: "Triad Lakes Medical Center", date: "09/26/2025", amount: 1526.29 },
       { to: "Spinewell Orthopedic Specialists", date: "09/26/2025", amount: 190.35 },
       { to: "Allied Portable Diagnostic Imaging", date: "08/23/2025", amount: 1937.06 }
     ] },
@@ -242,7 +242,7 @@ window.LN_CASES = [
           { date: "05/25/2025 – 07/29/2025", code: "97110/97112/97140/G0283", desc: "Therapy visits", amount: 8215.34 },
           { date: "08/04/2025 – 10/19/2025", code: "97110/97112/97140/G0283", desc: "Therapy visits", amount: 6423.6 }
         ],
-        pip: 7897.36, health: 0, adj: 0,
+        pip: 7872.59, health: 0, adj: 0,
         onFile: { asOf: "10/20/2025", pip: 6353.94, reconcile: true },
         reduce: { floor: 3200 } },
       { id: "spinewell", type: "Orthopedic", name: "Spinewell Orthopedic Specialists", email: "billing@spinewellortho.example",
@@ -283,7 +283,7 @@ window.LN_CASES = [
       "Two settlements from one carrier, two releases: BI $10,000.00 and UM/UIM $25,000.00 = $35,000.00 gross.",
       "PIP is exhausted ($10,000.00, $1,000.00 deductible): Pagewood's whole $536.42 went to the deductible, so it's owed in full.",
       "Spinewell's statement shows $750.00 due with no payment; the PIP log shows $190.35 paid: $559.65. Allied's ledger shows $3,550.00 with no payment; PIP paid $1,937.06: $1,612.94.",
-      "Triad Lakes' ledger posts $6,353.94; the PIP log shows $7,897.36 paid (with interest): $7,517.58 owed, not $9,061.00.",
+      "Triad Lakes' ledger posts $6,353.94; the PIP log shows $7,872.59 paid (its last payment used up the $10,000.00 PIP limit): $7,542.35 owed, not $9,061.00.",
       "Sable Point's payoff on file expired 06/30/2026: updated payoff $2,560.00."
     ]
   }

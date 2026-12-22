@@ -29,9 +29,11 @@ jobs:
         run: node .github/scripts/check-site.mjs
       - name: Single sign-on and storage rules (the Portal is the only way a trainee gets in; a trainee touches only their own records)
         run: node .github/scripts/sso.cjs
+      - name: The liens figures (MediTrak's Final Demand estimate on every case, PIP logs within their limits) and the AI quota
+        run: node .github/scripts/liens-data.cjs
       - name: The Worker builds (nothing is deployed)
         run: npx --yes wrangler@4 deploy --dry-run --outdir=/tmp/wrangler-out
-      - name: Smoke test in a browser, every step fits on one screen, every link and button resolves, the Lien Desk plays a case end to end, every practice session plays, and colour contrast clears WCAG AA
+      - name: Smoke test in a browser, every step fits on one screen, every link and button resolves, the Lien Desk plays a case end to end, every practice session plays, colour contrast clears WCAG AA, and the simulators' QA-crawl fixes hold
         run: |
           npm install --no-save playwright@1
           npx playwright install --with-deps chromium
@@ -47,4 +49,5 @@ jobs:
           node .github/scripts/scorecard.cjs http://localhost:8787/
           node .github/scripts/scorecard-new-trainees.cjs http://localhost:8787/
           node .github/scripts/contrast.cjs http://localhost:8787/
+          node .github/scripts/liens-sims.cjs http://localhost:8787/
           node .github/scripts/ai-review.cjs
