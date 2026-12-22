@@ -39,6 +39,8 @@ async function signIn(browser, role) {
     await p.goto(BASE); await p.waitForSelector('#gate-apass'); await p.fill('#gate-apass', 'ci-admin'); await p.click('#gate-box .go');
   }
   await p.waitForSelector('.day-card');
+  // every day open (a branch adds day locks: Days 2–5 stay locked for a new trainee until the day before is done)
+  if (role === 'trainee') await p.evaluate(() => { COURSE.days.forEach((d) => { state.trainee.dayProgress[d.day] = Object.assign({}, state.trainee.dayProgress[d.day], { opened: true }); }); saveTrainee(); render(); });
   return p;
 }
 const settle = (p) => p.waitForFunction(() => window.state && state.view !== 'boot', null, { timeout: 10000 }).then(() => p.waitForTimeout(400));

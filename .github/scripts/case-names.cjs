@@ -36,7 +36,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     await t.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Names', last: 'Check' + i + (Date.now() % 1000), b: 'B100926', exp: Date.now() + 300000 })));
     await t.waitForSelector('.day-card');
     const c = await t.evaluate(() => LNDesk.caseOf().client);
-    if (c.guardian) await t.close(); else cl = c;
+    if (c.guardian) await t.close(); else { cl = c; await t.evaluate(() => { COURSE.days.forEach((d) => { state.trainee.dayProgress[d.day] = Object.assign({}, state.trainee.dayProgress[d.day], { opened: true }); }); saveTrainee(); render(); }); }   // every day open (day locks)
   }
   if (!cl) fail.push('no trainee with an adult client found');
   else {

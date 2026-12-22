@@ -68,6 +68,8 @@ async function open(browser, role, vp) {
   if (role === 'trainee') await p.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Fit', last: 'Pages' + vp.width, b: 'B100926', exp: Date.now() + 300000 })));
   else { await p.goto(BASE); await p.waitForSelector('#gate-apass'); await p.fill('#gate-apass', 'ci-admin'); await p.click('#gate-box .go'); }
   await p.waitForSelector('.day-card');
+  // every day open (a branch adds day locks: Days 2–5 stay locked for a new trainee until the day before is done)
+  if (role === 'trainee') await p.evaluate(() => { COURSE.days.forEach((d) => { state.trainee.dayProgress[d.day] = Object.assign({}, state.trainee.dayProgress[d.day], { opened: true }); }); saveTrainee(); render(); });
   await p.evaluate(() => { window.open = () => null; });
   return p;
 }

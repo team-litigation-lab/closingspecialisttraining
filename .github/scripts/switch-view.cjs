@@ -41,6 +41,8 @@ const LOOK = async (p) => {
   const t = await open();
   await t.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'View', last: 'Check' + Date.now() % 100000, b: 'B100926', exp: Date.now() + 300000 })));
   await t.waitForSelector('.day-card');
+  // every day open (a branch adds day locks: Days 2–5 stay locked for a new trainee until the day before is done)
+  await t.evaluate(() => { COURSE.days.forEach((d) => { state.trainee.dayProgress[d.day] = Object.assign({}, state.trainee.dayProgress[d.day], { opened: true }); }); saveTrainee(); render(); });
   const trainee = await LOOK(t);
 
   const a = await open();
