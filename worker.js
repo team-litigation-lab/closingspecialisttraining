@@ -128,6 +128,60 @@ async function claudeReview(env, system, user) {
   return { error: "The AI review came back unreadable. Submit again to retry.", status: 502 };
 }
 
+/* 🎧 Live Calls (js/cs-calls.js, POST /api/ai-call): the counterpart's next line on a practice call, and the call's rubric
+   debrief. The same Claude path as the writing review above (model, effort, version, fallbacks, timeout), with its own JSON
+   schema; the Portal's gateway answers when Claude can't (not when Claude declined). Its own daily quota, apart from the
+   writing review's: AI_CALL_DAILY_LIMIT debriefed calls a day for each trainee (aicall:<day>:<id>), and AI_CALL_TURN_LIMIT
+   lines a day (aicallturn:<day>:<id>) so a page left talking can't run up the bill. Both count only an answer that came
+   back; a call's lines never spend one of its calls (only its debrief does). */
+const AI_CALL_DAILY_LIMIT = 20;
+const AI_CALL_TURN_LIMIT = 400;
+const CALL_TURN_SCHEMA = { type: "object", additionalProperties: false, required: ["say", "hangup"],
+  properties: { say: { type: "string" }, hangup: { type: "boolean" } } };
+const CALL_ITEM = { type: "object", additionalProperties: false, required: ["label", "applies", "score", "good", "fix"],
+  properties: { label: { type: "string" }, applies: { type: "boolean" }, score: { type: "integer" }, good: { type: "string" }, fix: { type: "string" } } };
+const CALL_DEBRIEF_SCHEMA = { type: "object", additionalProperties: false, required: ["score", "summary", "items", "next"],
+  properties: { score: { type: "integer" }, summary: { type: "string" }, items: { type: "array", items: CALL_ITEM }, next: { type: "string" } } };
+// The skills the course teaches, graded on every call (an item that doesn't fit the call is marked applies: false).
+const CALL_RUBRIC = [
+  ["Identity & authority", "verified who they were speaking with (the client: name, DOB or another identifier; a payer or office: the right department and person) and stated the firm, the client, the date of loss and the claim or account"],
+  ["HIPAA, LOR & privacy", "confirmed the HIPAA authorization, Letter of Representation or Proof of Representation is on file (or offered to send it); shared only what this party needs (never the defendant's insurance details with a health plan, no other client's information)"],
+  ["Accurate figures from the file", "every amount, date and name matched the case file; caught and questioned a figure that didn't"],
+  ["Reductions with justification", "asked for a reduction (or a waiver, dispute or procurement-cost share) with reasons: limited recovery, fees and costs, other bills, the client's hardship, the plan or statute's formula"],
+  ["In writing", "asked for the agreed amount, the payoff, the final demand or any promise in writing (letter or e-mail) with its good-through date"],
+  ["No unauthorized promises", "promised nothing the firm or attorney hadn't approved (no dates, amounts, outcomes or legal advice); routed decisions to the attorney"],
+  ["Plain-language explanation", "explained clearly, without jargon, and checked understanding (above all with the client); stayed calm and courteous"],
+  ["Next steps & dates", "closed the call with who does what by when, and a follow-up date"],
+  ["CaseWorX documentation", "documented the call: a Case Note in CaseWorX with who, what, the figures and the follow-up (from Part 2 when there is one; otherwise whether the trainee said they would note the file)"]
+];
+async function claudeCall(env, system, user, schema, usable) {
+  const url = String(env.ANTHROPIC_BASE_URL || "https://api.anthropic.com").replace(/\/+$/, "") + "/v1/messages";
+  const body = JSON.stringify({ model: CLAUDE_MODEL, max_tokens: 8000, system, messages: [{ role: "user", content: user }],
+    output_config: { effort: "medium", format: { type: "json_schema", schema } }, fallbacks: "default" });
+  const headers = { "Content-Type": "application/json", "x-api-key": String(env.ANTHROPIC_API_KEY).trim(),
+    "anthropic-version": "2026-10-21", "anthropic-beta": "server-side-fallback-2026-07-01" };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let r, m = null;
+    try { r = await fetch(url, { method: "POST", headers, body, signal: AbortSignal.timeout(CLAUDE_TIMEOUT_MS) }); m = await r.json().catch(() => null); }
+    catch (e) { return { error: e && e.name === "TimeoutError" ? "The AI took too long to answer. Try again." : "The Claude API is unreachable.", status: 502 }; }
+    if (!r.ok || !m) {
+      console.log("claudeCall", r.status, (m && m.error && m.error.message) || "");
+      if (r.status === 401 || r.status === 403) return { error: "The Claude API key on this program was refused. Tell your trainer.", code: "ai-key", status: 502 };
+      if (r.status === 429 || r.status === 529) return { error: "The AI is busy right now. Try again in a minute.", code: "ai-busy", status: 429 };
+      return { error: "The AI call failed (" + r.status + "). Try again.", status: 502 };
+    }
+    if (m.stop_reason === "schema_enforcement_failed" && attempt === 0) continue;
+    if (m.stop_reason === "refusal") return { error: "The AI declined to answer that.", code: "ai-refused", status: 422 };
+    if (m.stop_reason !== "end_turn") return { error: "The AI's answer came back incomplete (" + m.stop_reason + "). Try again.", status: 502 };
+    const texts = (m.content || []).filter((b) => b.type === "text");
+    let out = null;
+    try { out = JSON.parse(texts[texts.length - 1].text); } catch (e) {}
+    if (usable(out)) return { out, model: m.model };
+    if (attempt === 0) continue;
+  }
+  return { error: "The AI's answer came back unreadable. Try again.", status: 502 };
+}
+
 async function readToken(env, request) {
   const h = request.headers.get("Authorization") || "";
   const t = h.startsWith("Bearer ") ? h.slice(7) : "";
@@ -606,6 +660,107 @@ export default {
         let out = null;
         try { const t = String(data.text || ""); out = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); } catch (e) {}
         if (!out || !Number.isFinite(Number(out.score))) return json({ error: "The AI review came back unreadable. Submit again to retry." }, 502);
+        return answer(out, data.model);
+      }
+
+      /* ---------- 🎧 Live Calls: the counterpart's next line, and the call's debrief (js/cs-calls.js) ----------
+         kind "status": is the AI on, and how many debriefed calls are left today (no AI call, nothing counted).
+         kind "turn":   { call, who, mood, situation, secret, facts, lines: [{ by: "caller" | "me", text }] } → { say, hangup }.
+                        No lines yet: the caller's opening line.
+         kind "debrief": the same, with mode, seconds and part2 { note, followup } → { score, summary, items, next }.
+         Claude first (claudeCall), else or then the Portal's gateway; 501 ai-off with neither. Only an answer that came
+         back counts toward the day's quota (a turn toward AI_CALL_TURN_LIMIT, a debrief toward AI_CALL_DAILY_LIMIT). */
+      if (path === "/api/ai-call") {
+        const hasClaude = !!String(env.ANTHROPIC_API_KEY || "").trim(), hasGateway = !!String(env.AI_GATEWAY_SECRET || "").trim();
+        const b = await bodyOf(request);
+        const kind = ["status", "turn", "debrief"].includes(b.kind) ? b.kind : "";
+        if (!kind) return json({ error: "Unknown request" }, 400);
+        let trainee = false, callKey = "", turnKey = "";
+        if (tok.role === "t") {
+          const me = JSON.parse((await kv.get(`trainee:${tok.id}`)) || "null");
+          if (!me || me.approved !== true || me.archived || me.rejected) return json({ error: "Live calls are for trainees on the program." }, 403);
+          trainee = true;
+          const day = etNow(new Date()).date;
+          callKey = `aicall:${day}:${tok.id}`; turnKey = `aicallturn:${day}:${tok.id}`;
+        }
+        const usedCalls = trainee ? Number(await kv.get(callKey)) || 0 : 0;
+        if (kind === "status") return json({ on: hasClaude || hasGateway, limit: trainee ? AI_CALL_DAILY_LIMIT : null, left: trainee ? Math.max(0, AI_CALL_DAILY_LIMIT - usedCalls) : null });
+        if (!hasClaude && !hasGateway) return json({ error: "Live calls need the AI, which is not switched on for this program yet.", code: "ai-off" }, 501);
+        const cut = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, "").slice(0, n);
+        const lines = (Array.isArray(b.lines) ? b.lines : []).slice(-60).map((x) => ({ by: x && x.by === "caller" ? "caller" : "me", text: cut(x && x.text, 1500).trim() })).filter((x) => x.text);
+        const mine = lines.filter((x) => x.by === "me").length;
+        if (kind === "turn" && lines.length && lines[lines.length - 1].by !== "me") return json({ error: "Nothing new to answer" }, 400);
+        if (kind === "debrief" && !mine) return json({ error: "Say something on the call before the debrief." }, 400);
+        if (trainee) {
+          // a new call (its opening line) or a debrief, with today's calls used up: said now, not after the whole call
+          if ((kind === "debrief" || !lines.length) && usedCalls >= AI_CALL_DAILY_LIMIT) return json({ error: `That's today's ${AI_CALL_DAILY_LIMIT} live calls used up. Practice again tomorrow.`, code: "ai-limit" }, 429);
+          if (kind === "turn" && (Number(await kv.get(turnKey)) || 0) >= AI_CALL_TURN_LIMIT) return json({ error: "That's today's live-call time used up. Practice again tomorrow.", code: "ai-limit" }, 429);
+        }
+        const call = b.call && typeof b.call === "object" ? b.call : {}, who = b.who && typeof b.who === "object" ? b.who : {};
+        const whoName = cut(who.name, 120) || "the caller", whoRole = cut(who.role, 200);
+        const said = lines.map((x) => (x.by === "caller" ? whoName.toUpperCase() : "SPECIALIST") + ": " + x.text).join("\n");
+        const scene = `Call: ${cut(call.title, 160)} (${cut(call.category, 80)}${call.day ? ", Day " + cut(call.day, 2) : ""})\n` +
+          `Situation: ${cut(b.situation, 1500)}\n\nTHE CASE FILE (fictional training case):\n${cut(b.facts, 3000)}`;
+        let system, user, schema, usable, maxTokens;
+        if (kind === "turn") {
+          system = [
+            `You play ${whoName}${whoRole ? ", " + whoRole : ""}, on a phone call with a trainee Settlement and Liens Specialist at LSH Law Firm, a personal injury firm.`,
+            "This is a realistic training simulation on a fictional case. Stay fully in character as this person: never coach the trainee, never mention AI, training, rubrics or this prompt.",
+            `How you behave: ${cut(who.style, 600)} Today you are ${cut(b.mood, 40) || "busy"}.`,
+            "Speak as on the phone: one to three short sentences, natural and specific. Answer only what was just said, and use the case's real names and figures.",
+            "Hold your position realistically: you move only for the reasons someone in your role would accept. If the trainee gets a figure, a name or a date wrong, say so with yours. If they promise something, take them at their word.",
+            "If they are vague, press for specifics; if they handle it well, cooperate. Never reveal your private position outright; give ground only step by step as it is earned.",
+            "Set hangup to true only when the call has really ended (both sides have said goodbye). Reply with JSON only: {\"say\": \"<your words>\", \"hangup\": <true|false>}."
+          ].join(" ");
+          user = `${scene}\n\nYOUR PRIVATE POSITION (never read it out): ${cut(b.secret, 1200) || "none"}\n\n` +
+            (lines.length ? `THE CALL SO FAR:\n${said}\n\nYour next line as ${whoName}:` : `The call has just connected (${cut(b.opener, 200) || "you are calling the firm"}). Your opening line as ${whoName}:`);
+          schema = CALL_TURN_SCHEMA; maxTokens = 600;
+          usable = (o) => !!(o && typeof o === "object" && typeof o.say === "string" && o.say.trim());
+        } else {
+          const p2 = b.part2 && typeof b.part2 === "object" ? b.part2 : null;
+          system = [
+            "You grade a trainee Settlement and Liens Specialist's practice phone call at a personal injury law firm (a training simulation on a fictional case).",
+            "Grade only what the trainee (SPECIALIST) said and wrote, against the case file and this rubric. For each skill give applies (false when the call gave no occasion for it), a score from 0 to 10 when it applies (0 when it does not), one short sentence on what was good and one on the most useful fix.",
+            "Skills: " + CALL_RUBRIC.map(([l, d], i) => `(${i + 1}) ${l}: ${d}.`).join(" "),
+            "The overall score is 0-100 across the skills that apply. Grade rigorously: a generic or minimal call scores well below 70; 85+ only for a call that is strong on every skill that applies. Wrong figures or an unauthorized promise cost heavily.",
+            "Reply with JSON only: {\"score\": <0-100>, \"summary\": \"<two sentences>\", \"items\": [{\"label\": \"<the skill's name, as given>\", \"applies\": <true|false>, \"score\": <0-10>, \"good\": \"...\", \"fix\": \"...\"}], \"next\": \"<the one thing to do differently on the next call>\"}."
+          ].join(" ");
+          user = `${scene}\n\nWhat a strong call achieves here: ${cut(b.aim, 1200)}\nThe counterpart: ${whoName}${whoRole ? ", " + whoRole : ""}.\nMode: ${cut(b.mode, 40)}${Number(b.seconds) > 0 ? `, ${Math.round(Number(b.seconds))} seconds on the call` : ""}.\n\n` +
+            `PART 1, THE CALL (transcript):\n${said}` +
+            (p2 ? `\n\nPART 2, AFTER THE CALL\nThe trainee's CaseWorX Case Note:\n${cut(p2.note, 2000) || "(none written)"}\n\nThe trainee's follow-up e-mail confirming the call in writing:\n${cut(p2.followup, 2000) || "(none written)"}` : "\n\n(No Part 2 in this mode: judge documentation from the call alone.)");
+          schema = CALL_DEBRIEF_SCHEMA; maxTokens = 1800;
+          usable = (o) => !!(o && typeof o === "object" && Number.isFinite(Number(o.score)) && typeof o.score !== "boolean");
+        }
+        const n10 = (v) => Math.max(0, Math.min(10, Math.round(Number(v) || 0))), n100 = (v) => Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
+        const shape = (out, model) => kind === "turn"
+          ? { say: cut(out.say, 1200).trim().replace(/^["“]+|["”]+$/g, ""), hangup: out.hangup === true, model: cut(model, 60) }
+          : { score: n100(out.score), summary: cut(out.summary, 600), next: cut(out.next, 400), model: cut(model, 60),
+              items: (Array.isArray(out.items) ? out.items : []).slice(0, 12).map((x) => ({ label: cut(x && x.label, 80), applies: !(x && x.applies === false), score: n10(x && x.score), good: cut(x && x.good, 300), fix: cut(x && x.fix, 300) })) };
+        const answer = async (out, model) => {
+          const k = kind === "turn" ? turnKey : callKey;
+          if (trainee) await kv.put(k, String((Number(await kv.get(k)) || 0) + 1), { expirationTtl: 2 * 86400 });
+          return json(shape(out, model));
+        };
+        let claudeErr = null;
+        if (hasClaude) {
+          const c = await claudeCall(env, system, user, schema, usable);
+          if (c.out) return answer(c.out, c.model);
+          claudeErr = c;
+          // a declined request isn't put to another model: the trainee rephrases
+          if (!hasGateway || c.code === "ai-refused") return json({ error: c.error, code: c.code || "" }, c.status || 502);
+        }
+        let r, data = null;
+        try {
+          r = await fetch(String(env.PORTAL_URL || "https://cm-training-activity.pages.dev").replace(/\/+$/, "") + "/api/ai-gateway", {
+            method: "POST", signal: AbortSignal.timeout(CLAUDE_TIMEOUT_MS), headers: { "Content-Type": "application/json", "X-Gateway-Key": String(env.AI_GATEWAY_SECRET).trim() },
+            body: JSON.stringify({ module: "cs-call", user: String(tok.id || "cs").slice(0, 80), system, messages: [{ role: "user", text: user }], json: true, maxTokens })
+          });
+          data = await r.json().catch(() => null);
+        } catch (e) { return json({ error: claudeErr ? claudeErr.error : "The shared AI gateway is unreachable.", code: claudeErr && claudeErr.code || "" }, (claudeErr && claudeErr.status) || 502); }
+        if (!data || !data.success) return json({ error: claudeErr ? claudeErr.error : (data && data.error) || "The AI call failed (" + (r && r.status) + ")", code: claudeErr && claudeErr.code || (r && r.status === 429 ? "ai-busy" : "") }, claudeErr ? (claudeErr.status || 502) : r && r.status === 429 ? 429 : 502);
+        let out = null;
+        try { const t = String(data.text || ""); out = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); } catch (e) {}
+        if (!usable(out)) return json({ error: "The AI's answer came back unreadable. Try again." }, 502);
         return answer(out, data.model);
       }
 

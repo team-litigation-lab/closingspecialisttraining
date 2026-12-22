@@ -1,7 +1,7 @@
 // Colour contrast: every piece of visible text clears WCAG AA against what is behind it (4.5:1; 3:1 for large text,
 // 24px, or 18.66px bold). The background is worked out the way the browser paints it: each ancestor's background
 // colour composited over the next (translucent glass included), a gradient read as the average of its colours. Runs over
-// the dashboard, a day's Objectives page, every kind of step, every Lien Desk tab and Admin.
+// the dashboard, a day's Objectives page, every kind of step, every Lien Desk tab, Admin and 🎧 Live Calls.
 // Usage: node .github/scripts/contrast.cjs http://localhost:8787/   (server.mjs with PORTAL_SSO_SECRET=ci-portal, MASTER_ADMIN_PASSWORD=ci-admin)
 const { chromium } = require('playwright');
 const crypto = require('node:crypto');
@@ -82,6 +82,14 @@ const nextStep = async (pg) => {
   await p.click('.nav-dd-b:has-text("Tools")'); await p.click('.nav-dd-m button:has-text("Lien Desk")'); await p.waitForSelector('.ld-head');
   for (const t of ['Tasks', 'Case File', 'Email', 'Net Sheet']) { await p.click(`.ld-tabs button:has-text("${t}")`); await check(`Lien Desk ${t}`); }
   await p.click('.ld-tabs button:has-text("Email")'); await p.click('.ld-box button:has-text("Drafts")'); await check('Lien Desk Email › Drafts');
+  // 🎧 Live Calls: the hub, a category with its setup, a call, Part 2 and the debrief (the AI is a stand-in)
+  await p.route('**/api/ai-call', (r) => { const b = JSON.parse(r.request().postData() || '{}'); r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(b.kind === 'status' ? { on: true, limit: 20, left: 20 } : b.kind === 'turn' ? { say: 'Who am I speaking with?', hangup: false } : { score: 72, summary: 'Good start.', next: 'Put it in writing.', items: [{ label: 'In writing', applies: true, score: 6, good: 'Clear.', fix: 'Ask by e-mail.' }, { label: 'Reductions with justification', applies: false, score: 0, good: '', fix: '' }] }) }); });
+  await p.evaluate(() => goto('calls', 'hub')); await p.waitForSelector('.cl-cat'); await check('Live Calls hub');
+  await p.evaluate(() => goto('calls', 'sit:g-cpl')); await p.waitForSelector('.cl-setup'); await check('Live Calls category');
+  await p.click('.cl-modes label:has-text("2-Part")'); await p.click('.cl-start'); await p.waitForSelector('.cl-msg.them:not(.wait)'); await check('Live Calls call');
+  await p.fill('#clSay', 'Hello, calling about the conditional payments.'); await p.click('.cl-sayrow .btn-primary'); await p.waitForFunction(() => document.querySelectorAll('.cl-msg.them:not(.wait)').length === 2); await check('Live Calls call, lines');
+  await p.click('.cl-end'); await p.waitForSelector('#clNote'); await check('Live Calls Part 2'); await p.fill('#clNote', 'Called the BCRC; CPL requested.');
+  await p.click('.cl-p2 .btn-primary'); await p.waitForSelector('.cl-ring'); await check('Live Calls debrief');
   await browser.close();
   if (fail.length) { console.error(fail.slice(0, 60).join('\n') + (fail.length > 60 ? `\n… and ${fail.length - 60} more` : '')); process.exit(1); }
   console.log('OK: every text clears WCAG AA contrast.');
