@@ -167,5 +167,85 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
     assert.ok(!sb.LSHToolLinks.isTool('/handouts/std-closing.pdf'));
   }
 
+  // 🎯 A Portal ticket names the program it was made for (p): another program's, a tool's or a trainer's ticket for Ring
+  // Channel, the CMS or the KB is no sign-in here; this program's, or one with no p, is (COURSE-PROGRAMS.md item 5).
+  // Every ticket works once: a trainee's, a trainer's and the Portal's Sign-in check's.
+  {
+    for (const [t, why] of [[{ first: 'Ann', last: 'Other', b: 'B100926', p: 'EA  PA TRAINING-OUTSOURCED MANP' }, 'another program\'s ticket'],
+      [{ first: 'Ann', last: 'Other', b: 'B100926', p: 'ringchannel' }, 'a tool\'s ticket'], [{ r: 'a', p: 'kb' }, 'a trainer\'s ticket for the KB']]) {
+      const q = await call(base, '/api/auth/portal', { ticket: ticket(Object.assign({ exp: exp() }, t)) });
+      assert.equal(q.status, 401, `${why} should not sign in here`); assert.equal(q.j.code, 'audience', why);
+    }
+    assert.ok(!store.has('cs:trainee:ann-other--b100926'), 'a refused ticket makes no record');
+    const own = ticket({ first: 'Ann', last: 'Own', b: 'B100926', p: 'SETTLEMENTS CLOSING', exp: exp() });
+    let q = await call(base, '/api/auth/portal', { ticket: own });
+    assert.equal(q.status, 200, 'this program\'s own ticket signs in');
+    q = await call(base, '/api/auth/portal', { ticket: own });
+    assert.equal(q.status, 401, 'a trainee\'s ticket works once'); assert.equal(q.j.code, 'used');
+    const sys = ticket({ r: 's', p: 'SETTLEMENTS CLOSING', exp: exp() });
+    q = await call(base, '/api/auth/portal', { ticket: sys }); assert.equal(q.status, 200); assert.equal(q.j.admin, true);
+    q = await call(base, '/api/auth/portal', { ticket: sys }); assert.equal(q.status, 401, 'the Sign-in check\'s ticket works once');
+    q = await call(Object.assign({}, base, { SSO_REQUIRE_AUDIENCE: '1' }), '/api/auth/portal', { ticket: ticket({ first: 'Ann', last: 'Own', b: 'B100926', exp: exp() }) });
+    assert.equal(q.j.code, 'audience', 'SSO_REQUIRE_AUDIENCE=1 refuses a ticket with no program on it');
+  }
+
+  // 🚫 The Portal's block list (cs:access:blocked, COURSE-PROGRAMS.md item 3): a trainee on it isn't signed in, a session
+  // they hold reads only their own record (shown revoked) and saves nothing, and they leave every list.
+  {
+    let q = await call(base, '/api/auth/portal', { ticket: ticket({ first: 'Bo', last: 'Blocked', b: 'B100926', exp: exp() }) });
+    const bTok = q.j.token;
+    await call(base, '/api/storage/set', { key: 'progress:bo-blocked--b100926', value: '{"answers":{}}' }, bTok);
+    store.set('cs:access:blocked', JSON.stringify({ ids: { 'bo-blocked--b100926': { why: 'offboarded', by: 'portal' } } }));
+    q = await call(base, '/api/auth/portal', { ticket: ticket({ first: 'Bo', last: 'Blocked', b: 'B100926', exp: exp() }) });
+    assert.equal(q.status, 403); assert.equal(q.j.code, 'access-offboarded', 'a blocked trainee is not signed in');
+    q = await call(base, '/api/storage/get', { key: 'trainee:bo-blocked--b100926' }, bTok);
+    assert.equal(q.status, 200); assert.equal(JSON.parse(q.j.value).rejected, true, 'their own record reads as revoked');
+    for (const [p, body] of [['/api/storage/set', { key: 'progress:bo-blocked--b100926', value: '{}' }], ['/api/storage/get', { key: 'progress:bo-blocked--b100926' }],
+      ['/api/checkin', { training: 'x' }], ['/api/auth/refresh', {}], ['/api/auth/tool-ticket', {}]]) {
+      q = await call(base, p, body, bTok);
+      assert.equal(q.status, 403, `${p} for a blocked trainee`); assert.equal(q.j.code, 'access-offboarded', p);
+    }
+    q = await call(base, '/api/storage/list', { prefix: '' }, aTok);
+    assert.ok(!q.j.keys.some((k) => k.endsWith('bo-blocked--b100926')), 'a blocked trainee leaves every list: ' + q.j.keys.join(' '));
+    assert.ok(q.j.keys.includes('trainee:jane-doe--b100926'), 'everyone else stays listed');
+    store.delete('cs:access:blocked');
+    q = await call(base, '/api/auth/portal', { ticket: ticket({ first: 'Bo', last: 'Blocked', b: 'B100926', exp: exp() }) });
+    assert.equal(q.status, 200, 'off the list, they sign in again');
+  }
+
+  // 🪪 A trainee can't change who their record is (name, batch…) or its access; ⏸ one a trainer here removed saves nothing;
+  // their own record stays small; a body that is null or not an object is refused, never a crash.
+  {
+    let q = await call(base, '/api/auth/portal', { ticket: ticket({ first: 'Pia', last: 'Protect', b: 'B100926', exp: exp() }) });
+    const pTok = q.j.token, key = 'trainee:pia-protect--b100926', cur = () => JSON.parse(store.get('cs:' + key));
+    q = await call(base, '/api/storage/set', { key, value: JSON.stringify(Object.assign({}, cur(), { name: 'Somebody Else', firstName: 'X', batch: 'B010126', fullName: 'Y', portalUid: 'z', lastActive: 'now' })) }, pTok);
+    assert.equal(q.status, 200);
+    assert.deepEqual([cur().name, cur().firstName, cur().batch, cur().fullName, cur().portalUid, cur().lastActive], ['Pia Protect', 'Pia', 'B100926', undefined, undefined, 'now'], 'who the record is stays the Worker\'s');
+    q = await call(base, '/api/storage/set', { key, value: JSON.stringify(Object.assign({}, cur(), { pad: 'x'.repeat(70 * 1024) })) }, pTok);
+    assert.equal(q.status, 403, 'a trainee record over 64 KB is refused'); assert.ok(!cur().pad);
+    store.set('cs:' + key, JSON.stringify(Object.assign(cur(), { archived: true })));
+    for (const k of [key, 'progress:pia-protect--b100926']) {
+      q = await call(base, '/api/storage/set', { key: k, value: JSON.stringify(Object.assign({}, cur(), { lastActive: 'later' })) }, pTok);
+      assert.equal(q.status, 403, `${k}: a trainee whose access was removed saves nothing`); assert.equal(q.j.code, 'access-paused');
+    }
+    assert.equal(cur().lastActive, 'now');
+    for (const p of ['/api/auth/portal', '/api/auth/admin', '/api/auth/trainee', '/api/checkin', '/api/storage/get', '/api/storage/set', '/api/ai-review']) {
+      for (const raw of ['null', '7', '"x"', '[]', '{']) {
+        const r2 = await worker.fetch(new Request('http://x' + p, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tTok }, body: raw }), base);
+        assert.notEqual(r2.status, 500, `${p} with the body ${raw} crashed the Worker`);   // (501: AI review not switched on here)
+      }
+    }
+  }
+
+  // 🧾 The AI writing review: at most 40 a day for each trainee (each one is billed); a trainer isn't counted.
+  {
+    const env = Object.assign({}, base, { AI_GATEWAY_SECRET: 'gw' });
+    const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    store.set(`cs:aiuse:${day}:jane-doe--b100926`, '40');
+    const q = await call(env, '/api/ai-review', { pieces: [{ label: 'E-mail 1', text: 'Hello' }] }, tTok);
+    assert.equal(q.status, 429); assert.equal(q.j.code, 'ai-limit', 'the 41st review of the day is refused');
+    store.delete(`cs:aiuse:${day}:jane-doe--b100926`);
+  }
+
   console.log('OK: single sign-on and storage rules hold.');
 })().catch((e) => { console.error(e); process.exit(1); });

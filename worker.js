@@ -90,7 +90,8 @@ async function makeToken(env, role, subject, hours = SESSION_IDLE_HOURS) {
    re-run on Anthropic's recommended fallback model (fallbacks: "default"). Returns {out, model} or {error, status}.
    ANTHROPIC_BASE_URL (optional) points the call elsewhere, for the local check (.github/scripts/ai-review.cjs). */
 const CLAUDE_MODEL = "claude-opus-5-6";
-const CLAUDE_TIMEOUT_MS = 90000;   // a hung call ends with an answer the page can show, not an open request
+const CLAUDE_TIMEOUT_MS = 90000;
+const AI_DAILY_LIMIT = 40;   // AI writing reviews a day for each trainee (/api/ai-review)   // a hung call ends with an answer the page can show, not an open request
 const REVIEW_ITEM = { type: "object", additionalProperties: false, required: ["label", "score", "good", "fix"],
   properties: { label: { type: "string" }, score: { type: "integer" }, good: { type: "string" }, fix: { type: "string" } } };
 const REVIEW_SCHEMA = { type: "object", additionalProperties: false, required: ["score", "summary", "items"],
@@ -162,15 +163,26 @@ function portalSecret(env) { return String(env.PORTAL_SSO_SECRET || "").trim(); 
    /api/auth/status reports portalSecret false, which the sign-in screen shows an administrator.
    PORTAL_ONLY=off is the way back to the old name + batch sign-in; leave it unset in production. */
 function portalOnly(env) { return !!(adminPass(env) && String(env.PORTAL_ONLY || "").trim().toLowerCase() !== "off"); }
-// why (optional) gets why a ticket was refused: "format", "signature" (the Portal and this program don't share the same secret) or "expired".
-// An administrator's Portal ticket signs in once: its signature is remembered for 10 minutes (longer than the ticket
-// lives), and a second use is refused.
+// why (optional) gets why a ticket was refused: "format", "signature" (the Portal and this program don't share the same secret),
+// "expired" or "audience" (made for another program or a tool).
+// Every Portal ticket signs in once (a trainee's, a trainer's and the Sign-in check's): its signature is remembered for
+// 10 minutes (longer than the ticket lives), and a second use is refused.
 async function useTicketOnce(kv, ticket) {
   if (!kv) return true;
   const key = "sso-used:" + String(ticket || "").split(".").pop().slice(0, 43);
   if (await kv.get(key)) return false;
   await kv.put(key, "1", { expirationTtl: 600 });
   return true;
+}
+/* 🎯 A Portal ticket names the program it was made for (p: the topic key, the Portal's functions/api/launch.js makeTicket). This
+   program refuses a ticket whose p is another program, a tool, or a course's tool link (p "tool"): why.r "audience", so the
+   Portal's Program Access stays the one gate, and a trainer's ticket for Ring Channel, the CMS or the KB is no sign-in here.
+   A ticket with no p is still taken, so nobody is locked out whichever side deploys first (COURSE-PROGRAMS.md item 5). */
+const PORTAL_TOPIC = "SETTLEMENTS CLOSING";
+// SSO_REQUIRE_AUDIENCE=1 refuses a ticket with no p too: set it once the Portal and every program are deployed.
+function ticketAudienceOk(env, t) {
+  if (t && t.p != null) return String(t.p) === PORTAL_TOPIC;
+  return String((env && env.SSO_REQUIRE_AUDIENCE) || "").trim() !== "1";
 }
 async function readPortalTicket(env, ticket, why = {}) {
   if (!portalSecret(env)) { why.r = "format"; return null; }
@@ -181,7 +193,7 @@ async function readPortalTicket(env, ticket, why = {}) {
   let t; try { t = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(parts[0].replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)))); } catch (e) { why.r = "format"; return null; }
   const exp = Number(t && t.exp);
   if (!exp || Date.now() > exp || exp - Date.now() > PORTAL_TICKET_MAX_MS) { why.r = "expired"; return null; }
-  if (t.p === "tool") { why.r = "format"; return null; }   // a training tool's ticket (/api/auth/tool-ticket): it opens a tool, never a program
+  if (!ticketAudienceOk(env, t)) { why.r = "audience"; return null; }   // another program's, a tool's, or a tool link's (p "tool", /api/auth/tool-ticket)
   if (t.r === "s") return { system: true };   // the Portal's own server-side tools (sign-in check, registration import): never given to a person
   if (t.r === "a") return { admin: true, name: String(t.n || "").trim().slice(0, 60) };   // an administrator signed in on the Portal (their own admin account)
   const first = String(t.first || "").trim(), last = String(t.last || "").trim(), batch = String(t.b || "").trim();
@@ -238,7 +250,17 @@ function candidateIds(name, batch) {
 // settings:openvideos holds which recorded videos a trainer has unlocked (Admin → 🎬 Unlock videos), for all batches or one.
 const PUBLIC_READ = [/^settings:course$/, /^settings:openvideos$/];
 const OWN = (id) => [`trainee:${id}`, `progress:${id}`];
-const PROTECTED_TRAINEE_FIELDS = ["approved", "rejected", "archived", "registeredAt"];
+// (name, firstName, lastName, batch, fullName, portalUid, batchFrom: who the record is, set from the Portal's ticket and by a
+// trainer. A trainee who could change them could move to another batch or pass for someone else on the Scorecards, the CSVs
+// and the Portal's progress and attendance. The same list as the Lien Negotiator course.)
+const FIRST_WRITE_FIELDS = ["name", "firstName", "lastName", "batch"];
+const PROTECTED_TRAINEE_FIELDS = ["name", "firstName", "lastName", "batch", "fullName", "portalUid", "batchFrom", "batchMovedAt", "approved", "rejected", "archived", "registeredAt"];
+// A trainee's own record is a small thing (dayProgress, lastActive): anything bigger slows every trainer's list.
+const TRAINEE_RECORD_MAX = 64 * 1024;
+// ⏸ A trainee a trainer here revoked (archived) or rejected, or one not approved yet, saves nothing more: their open page
+// shows "Access paused" (code access-paused) instead of carrying on.
+const PAUSE_MSG = "Your access to this course has been paused by a trainer. Please contact your trainer.";
+const onProgram = (rec) => !!(rec && rec.approved === true && !rec.archived && !rec.rejected);
 function canRead(tok, key) {
   if (tok.role === "a") return true;
   // assign:<id> (the Lien Desk case a trainer assigned) and release:<id> (a fully executed release a trainer uploaded):
@@ -246,23 +268,29 @@ function canRead(tok, key) {
   // piece of their Scorecard (js/lsh-scorecard.js).
   return OWN(tok.id).includes(key) || key === `scfb:${tok.id}` || key === `assign:${tok.id}` || key === `release:${tok.id}` || PUBLIC_READ.some((re) => re.test(key));
 }
+const PAUSED = "paused";   // (traineeWrite's answer for a trainee who is no longer on the program)
 async function traineeWrite(env, tok, key, value) {
   const kv = kvOf(env);
   const id = tok.id;
   let incoming; try { incoming = JSON.parse(value); } catch (e) { return "Invalid JSON"; }
   if (!incoming || typeof incoming !== "object" || Array.isArray(incoming)) return "Invalid JSON";
   if (key === `trainee:${id}`) {
-    // Trainees keep their own record current, but can never change their approval.
+    // Trainees keep their own record current, but can never change their approval, or who the record is.
+    if (String(value).length > TRAINEE_RECORD_MAX) return "Too large";
     const existingRaw = await kv.get(key);
     let existing = null; try { existing = existingRaw ? JSON.parse(existingRaw) : null; } catch (e) { /* a damaged record is replaced */ }
+    if (existing && !onProgram(existing)) return PAUSED;
     const merged = Object.assign({}, incoming);
-    PROTECTED_TRAINEE_FIELDS.forEach((f) => { if (existing && f in existing) merged[f] = existing[f]; else delete merged[f]; });
+    // (a brand-new record's own name and batch are taken from its first write; after that they are the Worker's)
+    PROTECTED_TRAINEE_FIELDS.forEach((f) => { if (existing && f in existing) merged[f] = existing[f]; else if (existing || !FIRST_WRITE_FIELDS.includes(f)) delete merged[f]; });
     if (!existing) { merged.approved = false; merged.registeredAt = new Date().toISOString(); }
     merged.id = id;
     await kv.put(key, JSON.stringify(merged)); return null;
   }
   if (key === `progress:${id}`) {
     if (String(value).length > 1000000) return "Too large";   // the answers and a whole Lien Desk case, emails included
+    let rec = null; try { rec = JSON.parse((await kv.get(`trainee:${id}`)) || "null"); } catch (e) { rec = null; }
+    if (!onProgram(rec)) return PAUSED;
     await kv.put(key, value); return null;
   }
   return "Not allowed";
@@ -276,7 +304,40 @@ async function listAll(env, prefix) {
     r.keys.forEach((k) => out.push(k.name));
     cursor = r.list_complete ? undefined : r.cursor;
   } while (cursor);
-  return out;
+  return withoutBlocked(env, out);
+}
+
+/* ---------- 🚫 trainees whose access the LSH Training Portal closed ----------
+   access:blocked = {ids: {"<trainee id>": {why: "offboarded", name, batch, at, by: "portal", reason, portalUser}}}, written by the
+   Portal (its functions/_ft-block.js programBlock / programUnblock): a trainer revokes or suspends this program for a trainee on the
+   Portal's Program Access, and it is taken off again when the access is granted or restored. A trainee on it leaves every list here
+   (listAll drops every key of theirs, so every roster, Batch Sheet, ranking and scorecard leaves them out), a Portal ticket doesn't
+   sign them in, and a session they already hold reads only their own record, shown not approved (rejected), so the page closes.
+   The list is read at most once a minute per Worker instance. The same code is in every LSH course: the contract is
+   COURSE-PROGRAMS.md in the Training-Portal repo. */
+const BLOCK_KEY = "access:blocked";
+const BLOCK_MSG = "Your access to this program has been revoked. Contact your trainer if you believe this is a mistake.";
+let BLOCKED = { at: 0, ids: {} };
+async function blockedIds(env, fresh) {
+  const kv = kvOf(env);
+  if (!kv) return {};
+  if (fresh || Date.now() - BLOCKED.at > 60000) {
+    let v = null; try { v = JSON.parse((await kv.get(BLOCK_KEY)) || "null"); } catch (e) { v = null; }
+    BLOCKED = { at: Date.now(), ids: (v && v.ids && typeof v.ids === "object") ? v.ids : {} };
+  }
+  return BLOCKED.ids;
+}
+// the trainee id a key belongs to (trainee:<id>, progress:<id>, checkin:<day>:<id>…): its last part
+const keyTrainee = (k) => String(k).slice(String(k).lastIndexOf(":") + 1);
+// (listAll's keys, without any of a blocked trainee's)
+async function withoutBlocked(env, keys) {
+  const b = await blockedIds(env);
+  return Object.keys(b).length ? keys.filter((k) => k === BLOCK_KEY || !b[keyTrainee(k)]) : keys;
+}
+// A request's JSON body as an object: {} for none, a broken one, or one that isn't an object (null, a number, a string).
+async function bodyOf(request) {
+  const b = await request.json().catch(() => null);
+  return b && typeof b === "object" && !Array.isArray(b) ? b : {};
 }
 
 /* ---------- 🕘 automatic Time In: a trainee's first visit today ----------
@@ -328,7 +389,7 @@ export default {
       if (path === "/api/auth/status") return json({ secure, portalOnly: portalOnly(env), portalSecret: !!portalSecret(env) });
       if (path === "/api/auth/admin") {
         if (!secure) return json({ error: "not-configured" }, 501);
-        const { passphrase } = await request.json().catch(() => ({}));
+        const { passphrase } = await bodyOf(request);
         await new Promise((r) => setTimeout(r, 400)); // slow down guessing
         const given = normPass(passphrase), want = normPass(adminPass(env));
         if (!given || !want || !safeEqual(given, want)) return json({ error: "Incorrect password" }, 401);
@@ -350,11 +411,12 @@ export default {
         }
         if (id && id !== chosen && id !== newId && id !== rawId && id !== legacyId) return json({ error: "Name/batch don't match this session" }, 403);
         if (id && id !== chosen && (id === newId || id === rawId || id === legacyId)) { chosen = id; existing = await kv.get(`trainee:${id}`); }
+        if ((await blockedIds(env, true))[chosen]) return json({ error: BLOCK_MSG, code: "access-offboarded" }, 403);
         return json({ id: chosen, token: await makeToken(env, "t", chosen, SESSION_IDLE_HOURS), existing: existing ? JSON.parse(existing) : null, batch: canonicalBatch(batch) || String(batch || "").trim() });
       };
       if (path === "/api/auth/trainee") {
         if (!secure) return json({ error: "not-configured" }, 501);
-        const { name, batch, id } = await request.json().catch(() => ({}));
+        const { name, batch, id } = await bodyOf(request);
         if (!name || !batch) return json({ error: "Name and batch are required" }, 400);
         const { newId, rawId, legacyId } = candidateIds(name, batch);
         let own = null;
@@ -380,21 +442,24 @@ export default {
         // Single sign-on is on, but this Worker has no PORTAL_SSO_SECRET, so no ticket can be checked and nobody
         // can be signed in. Say which setting is missing rather than letting it read as an expired link.
         if (!portalSecret(env)) return json({ error: "This program isn't connected to the LSH Training Portal yet. Please tell your administrator: PORTAL_SSO_SECRET needs to be set on this program's Worker, to the same value as the Portal's.", code: "portal-secret-missing" }, 503);
-        const { ticket } = await request.json().catch(() => ({}));
+        const { ticket } = await bodyOf(request);
         const why = {};
         const who = await readPortalTicket(env, ticket, why);
         if (!who) return json({ error: why.r === "signature"
           ? "The LSH Training Portal couldn't be verified (code: bad-signature). Please tell your administrator: the Portal and this program need the same sign-in secret."
+          : why.r === "audience" ? "This sign-in link was made for another program or tool. Open this program from the LSH Training Portal's Training Directory."
           : "This sign-in link has expired. Open the program again from the LSH Training Portal.", code: why.r || "format" }, 401);
+        // Every Portal ticket works once (a trainee's, a trainer's and the Sign-in check's), so a copy of the link (browser
+        // history, a forwarded URL) can't sign anyone in again inside its 5 minutes.
+        if (!(await useTicketOnce(kv, ticket))) return json({ error: "This sign-in link was already used. Open the program again from the LSH Training Portal.", code: "used" }, 401);
         if (who.system) return json({ admin: true, token: await makeToken(env, "a", "admin", SESSION_IDLE_HOURS) });
         if (who.admin) {
           // Single sign-on for trainers too: an administrator signed in on the Main Portal opens every program as a
-          // trainer, with no second password here. Their ticket works once, so a copy of the link (browser history,
-          // a forwarded URL) can't sign anyone in again inside its 5 minutes.
-          if (!(await useTicketOnce(kv, ticket))) return json({ error: "This sign-in link was already used. Open the program again from the LSH Training Portal.", code: "used" }, 401);
+          // trainer, with no second password here (the ticket was taken once, above).
           return json({ admin: true, name: who.name, token: await makeToken(env, "a", "admin", SESSION_IDLE_HOURS) });
         }
         const res = await traineeSession(who.name, who.batch, "");
+        if (res.status !== 200) return res;   // 🚫 (blocked: access-offboarded)
         const out = await res.json();
         // The Portal's approval is the only trainee approval: a trainee it signs in is approved here too
         // (unless an admin here rejected them), so this program never shows "Registration Pending Approval".
@@ -409,6 +474,15 @@ export default {
 
       const tok = secure ? await readToken(env, request) : { role: "a", id: "open-mode" };
       if (!tok) return json({ error: "Sign-in required" }, 401);
+      // 🚫 a trainee whose access the Portal closed: their own record only, shown not approved, so the page closes; nothing else
+      if (tok.role === "t" && (await blockedIds(env))[tok.id]) {
+        const b = await bodyOf(request.clone());
+        if (path === "/api/storage/get" && b.key === `trainee:${tok.id}`) {
+          const rec = JSON.parse((await kv.get(b.key)) || "null");
+          return json({ value: rec ? JSON.stringify(Object.assign({}, rec, { approved: false, rejected: true })) : null });
+        }
+        return json({ error: BLOCK_MSG, code: "access-offboarded" }, 403);
+      }
 
       /* ---------- 🔓 a session in use is renewed (js/lsh-session.js): 8 hours from now (SESSION_IDLE_HOURS) ----------
          A page of the course that is open and in view asks every 10 minutes, so a trainer's tab left open through a long
@@ -454,8 +528,13 @@ export default {
         if (tok.role === "t") {
           const me = JSON.parse((await kv.get(`trainee:${tok.id}`)) || "null");
           if (!me || me.approved !== true || me.archived || me.rejected) return json({ error: "AI review is for trainees on the program." }, 403);
+          // 🧾 at most AI_DAILY_LIMIT reviews a day for each trainee (aiuse:<day>:<id>, kept 2 days): a page or a script
+          // that submits over and over can't run up the bill. Seven work orders with a few resubmits fit easily.
+          const useKey = `aiuse:${etNow(new Date()).date}:${tok.id}`, used = Number(await kv.get(useKey)) || 0;
+          if (used >= AI_DAILY_LIMIT) return json({ error: "That's today's AI writing reviews used up. Your work is saved with its work grade; submit again tomorrow for a writing review.", code: "ai-limit" }, 429);
+          await kv.put(useKey, String(used + 1), { expirationTtl: 2 * 86400 });
         }
-        const b = await request.json().catch(() => ({}));
+        const b = await bodyOf(request);
         const cut = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, "").slice(0, n);
         const pieces = (Array.isArray(b.pieces) ? b.pieces : []).slice(0, 8).map((x, i) => ({ label: cut(x && x.label, 120) || "E-mail " + (i + 1), text: cut(x && x.text, 2500) })).filter((x) => x.text.trim());
         if (!pieces.length) return json({ error: "Nothing written to review" }, 400);
@@ -495,14 +574,14 @@ export default {
 
       /* ---------- 🕘 automatic Time In: a trainee's first visit today (see checkIn) ---------- */
       if (path === "/api/checkin") {
-        const b = await request.json().catch(() => ({}));
+        const b = await bodyOf(request);
         const id = tok.role === "t" ? tok.id : (!secure && typeof b.id === "string" ? b.id.slice(0, 100) : "");
         if (!id) return json({ ok: false, error: "Trainees only" }, 403);
         return json(await checkIn(kv, id, b.training));
       }
 
       /* ---------- storage ---------- */
-      const body = await request.json().catch(() => ({}));
+      const body = await bodyOf(request);
       const key = String(body.key || "");
       if (path === "/api/storage/get") {
         if (!key) return json({ error: "Missing key" }, 400);
@@ -523,6 +602,7 @@ export default {
         if (typeof body.value !== "string") return json({ error: "value must be a string" }, 400);
         if (tok.role === "a") { await kv.put(key, body.value); return json({ ok: true }); }
         const err = await traineeWrite(env, tok, key, body.value);
+        if (err === PAUSED) return json({ error: PAUSE_MSG, code: "access-paused" }, 403);
         return err ? json({ error: err }, 403) : json({ ok: true });
       }
       if (path === "/api/storage/list") {
