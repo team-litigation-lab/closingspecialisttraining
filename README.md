@@ -137,6 +137,8 @@ Everything is in `LSH_KV` under the **`cs:`** prefix, so it never mixes with Lie
 - `checkin:<date>:<id>`: the automatic Time In on a trainee's first visit of the day.
 - `settings:course`: the admin's replacement addresses, by module id (Admin → Course links).
 
+- **Nothing is lost on the way out:** a graded result (a Knowledge Check or simulation just finished) is saved at once, what is still waiting is sent as the page closes or hides, and **⎋ Sign out** saves it first, with the sign-in, before clearing it. `.github/scripts/kc-save.cjs` checks a reload 0.3 s and a Sign out 0.2 s after a result.
+
 ## ✍️ Editing the course
 
 - **Change a deck or video:** Admin → **Course links**, paste the new address, **Save course links**. It takes effect at once, no deploy. To change it for good, edit `js/cs-course.js`.

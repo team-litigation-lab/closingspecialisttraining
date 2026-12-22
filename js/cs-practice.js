@@ -802,7 +802,7 @@ window.CS_PRACTICE = {
     const p = st.progress.practice[id] || { best: 0, runs: 0 };
     st.progress.practice[id] = { best: Math.max(p.best || 0, s), last: s, runs: (p.runs || 0) + 1, at: new Date().toISOString(), sim: m.sim };
     if(st.progress.inProgress && st.progress.inProgress[id]){ st.progress.inProgress = Object.assign({}, st.progress.inProgress); delete st.progress.inProgress[id]; }   // (graded: no run in progress)
-    window.saveProgress();
+    window.saveProgress(true);   // (a result is saved at once, not a moment later: a reload or Sign out right after keeps it)
   }
 
   // 🇺🇸 The module's background: light, over the American flag.

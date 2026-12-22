@@ -632,7 +632,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/lsh-session.js?v=1"></script>   <!-- 🔓 signed in until 8 hours with no activity (before the page reads its tokens) -->
 <script src="/js/lsh-tool-links.js?v=1"></script>   <!-- 🔑 CaseWorX opens signed in: every link to it carries a fresh ticket, as in the CM course -->
 <script src="/js/cs-decks.js?v=2026.12.22ct"></script>
-<script src="/js/cs-practice.js?v=2026.12.22pg2"></script>
+<script src="/js/cs-practice.js?v=2026.12.22pg3"></script>
 <script src="/js/hs-practice.js?v=2026.12.22ct"></script>
 <script src="/js/lv-practice.js?v=2026.12.03kc"></script>
 <script src="/js/portal-practice.js?v=2026.12.11f"></script>
@@ -912,7 +912,7 @@ async function api(path, body){
   const h = authHeaders();
   const r = await fetch(path, {method:"POST", headers:h, body:JSON.stringify(body || {})});
   const j = await r.json().catch(() => ({}));
-  if(r.status === 401 && path.startsWith("/api/storage")){ await logout(); throw new Error("Sign-in required"); }
+  if(r.status === 401 && path.startsWith("/api/storage")){ await logout({ expired: true }); throw new Error("Sign-in required"); }
   // 🚫 the LSH Training Portal revoked or suspended this program for the trainee (worker.js access:blocked), or ⏸ a trainer
   // here removed their access (access-paused): the page closes with that screen instead of carrying on
   if(r.status === 403 && (j.code === "access-offboarded" || j.code === "access-paused") && state.traineeId && !state.isAdmin){
@@ -936,7 +936,17 @@ async function authStatus(){
 function tokenSubject(tok){ const p = String(tok || "").split("."); return p.length === 4 ? decodeURIComponent(p[1]) : ""; }
 function setAdminToken(tok){ state.adminToken = tok || ""; state.isAdmin = !!tok; store(TOKEN_KEYS.admin, state.adminToken); }
 function setTraineeToken(tok){ state.authToken = tok || ""; state.traineeId = tokenSubject(tok); store(TOKEN_KEYS.trainee, state.authToken); }
-async function logout(){
+// ⎋ Sign out: what is still waiting to be saved (a result just graded, an answer just typed) is saved first, with the
+// sign-in, and only then is the sign-in cleared: a save left for later would go out with no sign-in and be refused (401).
+// (A sign-in the Worker already refused, { expired }, has nothing left to save with.)
+async function logout(opts){
+  if(!(opts && opts.expired) && !state.isAdmin && state.traineeId && !savesOff()){
+    const w = [];
+    if(saveTimer || traineeSaved < traineeRev) w.push(writeTrainee());
+    if(progressTimer || progressSaved < progressRev) w.push(writeProgress());
+    if(w.length) await Promise.race([Promise.all(w).catch(() => {}), new Promise((ok) => setTimeout(ok, 5000))]);
+  }
+  clearTimeout(saveTimer); clearTimeout(progressTimer); saveTimer = progressTimer = null;
   setAdminToken(""); setTraineeToken("");
   state.trainee = null; state.traineeId = ""; state.isAdmin = false; state.admin.rows = null;
   state.view = "login"; render();
@@ -1821,15 +1831,17 @@ function trainerNotes(d, s){
 }
 // The trainee's answers (process questions), kept in progress:<id> as { answers: { <module id>: [answer, …] } }.
 function answersOf(id, rec){ const a = ((rec || state.progress) || {}).answers || {}; return a[id] || []; }
-// progress:<id> (the process-question answers and the Lien Desk), saved a moment after the last change.
+// progress:<id> (the process-question answers and the Lien Desk), saved a moment after the last change; a graded result
+// (saveProgress(true): a Knowledge Check or simulation just finished) is saved at once.
 let progressTimer = null, progressRev = 0, progressSaved = 0;
-function saveProgress(){
+function saveProgress(now){
   if(state.isAdmin || !state.traineeId || !state.progress || savesOff()) return;
   progressRev++;
   settleDays();
   clearTimeout(progressTimer);
-  progressTimer = setTimeout(() => writeProgress(), 600);
+  progressTimer = now ? null : setTimeout(() => writeProgress(), 600);
   try{ if(PROGRESS_CH) PROGRESS_CH.postMessage({ id: state.traineeId, progress: state.progress }); }catch(e){}
+  if(now) writeProgress();
 }
 function writeProgress(keep){
   clearTimeout(progressTimer); progressTimer = null;
