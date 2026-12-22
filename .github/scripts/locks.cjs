@@ -47,7 +47,8 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   assert.equal(await p.locator('.pxd-day .lab-open').count(), 0, 'no Open buttons on a locked day');
   assert.match(await p.textContent('.pxd-tab:has-text("Day 2")'), /🔒/);
   // ▶ resume: a saved place in a locked day goes to the dashboard
-  await p.evaluate(() => localStorage.setItem('ln.last', JSON.stringify({ view: 'player', dayNum: 3, step: 4 })));
+  await p.evaluate(() => { const at = { who: navWho(), view: 'player', dayNum: 3, step: 4 };   // (a reload resumes from the tab's history entry first, then ln.last)
+    localStorage.setItem('ln.last', JSON.stringify(at)); history.replaceState({ lsh: at }, ''); });
   await p.reload(); await p.waitForSelector('.day-card');
   assert.equal((await where()).view, 'dashboard', 'resume does not open a locked day');
 

@@ -861,7 +861,7 @@ window.LNDesk = {
   sheetHtml(){ const c = CASE(), w = W(); return vSheet(c, w); },
   sheetOk: (stage) => !!(W().checks[stage] && W().checks[stage].ok),
   grade: (stage) => grade(stage), gradeCard: (stage, title) => gradeCard(grade(stage), title),
-  tab(k){ UI.tab = k; UI.compose = null; window.render(); },
+  tab(k){ UI.tab = k; UI.compose = null; composeFor = null; window.render(); },   // (opening Email shows the e-mail being written, if any)
   round(k){ UI.stage = k; window.render(); },
   doc(id){ UI.doc = id; window.render(); },
   print(){ const f = document.querySelector(".ld-doc"); try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){ window.toast("Open the document in a new tab to print it."); } },
