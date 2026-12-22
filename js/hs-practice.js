@@ -763,10 +763,10 @@ Object.assign(window.CS_PRACTICE, {
           ] },
           { t: "choice", q: "If Medicare's lien isn't paid, what can Medicare claim, and from whom?", options: [
             { a: "Only the lien amount, from the client", fb: "It's more, and from more parties." },
-            { a: "Up to three times the lien amount (treble damages), from any responsible party, including the defendant's insurer, the client's insurer or the law firm", ok: true, fb: "Right. That's why adjusters require a Medicare letter before settling." },
+            { a: "Up to double the lien amount (double damages), from any responsible party, including the defendant's insurer, the client's insurer or the law firm", ok: true, fb: "Right. Double damages come from the Medicare Secondary Payer Act. That's why adjusters require a Medicare letter before settling." },
             { a: "Nothing, once the case is closed", fb: "An unpaid Medicare lien is a risk to the firm, not just the client." }
           ] },
-          { t: "choice", q: "A Medicare case settles for $5,000 or less. What option may apply?", options: [
+          { t: "choice", q: "A Medicare case settles for $10,000 or less. What option may apply?", options: [
             { a: "Medicare waives its lien entirely", fb: "Not a waiver: a fixed percentage." },
             { a: "Medicare takes 55% of the settlement", fb: "55% is the hospital statutory lien cap. The Fixed % option is 25%." },
             { a: "The Fixed % option: Medicare accepts 25% of the settlement, whatever the size of its lien", ok: true, fb: "Right. It's quite uncommon, so raise it with the attorney when a small Medicare case comes up." }
@@ -926,8 +926,8 @@ Object.assign(window.CS_PRACTICE, {
           "Med Pay paid $5,000.00 · Injuries: neck sprain, left shoulder"],
         steps: [
           { t: "choice", who: "Defense adjuster", line: "We can't release the settlement funds without Medicare's letter.", q: "What do you do?", options: [
-            { a: "Argue that Medicare isn't the adjuster's concern", fb: "It is: Medicare can claim treble damages from any responsible party, the defendant's insurer included." },
-            { a: "Send the Medicare letter on file, and keep the Medicare process moving to the final demand", ok: true, fb: "Right. The adjuster needs it to avoid treble damages, and this is why you opened Medicare early." },
+            { a: "Argue that Medicare isn't the adjuster's concern", fb: "It is: Medicare can claim double damages from any responsible party, the defendant's insurer included." },
+            { a: "Send the Medicare letter on file, and keep the Medicare process moving to the final demand", ok: true, fb: "Right. The adjuster needs it to avoid double damages, and this is why you opened Medicare early." },
             { a: "Tell the adjuster John has no Medicare claim", fb: "There's a conditional payment on file. Send the Medicare letter." }
           ] },
           { t: "fields", q: "Fill in the Final Settlement Detail Document.", fields: [
@@ -943,8 +943,8 @@ Object.assign(window.CS_PRACTICE, {
             { a: "Nothing: once the case settles, Medicare is paid by the defendant", fb: "Medicare's demand is paid from the settlement through our office." },
             { a: "$2,812.09, the demand amount", ok: true, fb: "Right. It matches your estimate, so the settlement detail was read the way you sent it." }
           ] },
-          { t: "number", q: "If that $2,812.09 went unpaid, how much could Medicare claim under treble damages?", answer: 8436.27, tol: 0.01, unit: "$", fb: "3 × $2,812.09 = $8,436.27, from any responsible party, the law firm included." },
-          { t: "number", q: "On another Medicare file, the case settles for $4,800.00 and Medicare's lien is $6,200.00. What would Medicare accept under the Fixed % option?", answer: 1200, tol: 0.01, unit: "$", fb: "The settlement is $5,000 or less, so Medicare accepts 25% of the settlement: $4,800.00 × 25% = $1,200.00, regardless of the $6,200.00 lien. Raise it with the attorney." }
+          { t: "number", q: "If that $2,812.09 went unpaid, how much could Medicare claim under double damages?", answer: 5624.18, tol: 0.01, unit: "$", fb: "2 × $2,812.09 = $5,624.18, from any responsible party, the law firm included." },
+          { t: "number", q: "On another Medicare file, the case settles for $4,800.00 and Medicare's lien is $6,200.00. What would Medicare accept under the Fixed % option?", answer: 1200, tol: 0.01, unit: "$", fb: "The settlement is $10,000 or less (the ceiling since 10/02/2023), so Medicare accepts 25% of the settlement: $4,800.00 × 25% = $1,200.00, regardless of the $6,200.00 lien. Raise it with the attorney." }
         ]
       },
       {

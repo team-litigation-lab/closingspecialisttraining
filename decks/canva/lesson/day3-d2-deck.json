@@ -26,8 +26,8 @@
   },
   {
    "kicker": "Health Insurances",
-   "title": "Erisa",
-   "lead": "ERISA Plans - Commonly referred to as Employee Retirement and Income Security Act Plans, these are “Employer-sponsored Health Plans.” It can be challenging to determine whether your Client is an ERISA Member, as their Health Insurance Card resembles Standard HMO Health Insurance Cards. As highlighted in the Case of US Airways v. McCutchen, it is essential to request the Plan Documents for Clarification.",
+   "title": "ERISA",
+   "lead": "ERISA Plans - Commonly referred to as Employee Retirement Income Security Act Plans, these are “Employer-sponsored Health Plans.” It can be challenging to determine whether your Client is an ERISA Member, as their Health Insurance Card resembles Standard HMO Health Insurance Cards. As highlighted in the Case of US Airways v. McCutchen, it is essential to request the Plan Documents for Clarification.",
    "notes": "This slide covers ERISA plans, which are employer-sponsored health plans. The tricky part is identifying them, because an ERISA member's card often looks just like an ordinary HMO card. That is why we request the plan documents. The US Airways v. McCutchen case is the reminder that the plan's terms matter, so we need to see them before assuming anything about the lien. Ask the group: what do we request when we suspect ERISA?",
    "type": "content",
    "src": [

@@ -298,11 +298,10 @@ def page(s, deck, logo, panel="panel.jpg"):
             f'<div class="bodyc">{body(s)}</div></div></section>')
 
 
-def build(path):
-    deck = json.loads(path.read_text(encoding="utf-8"))
-    logo = deck.get("logo", "https://closingspecialisttraining.legalsupporthelp.workers.dev/js/lsh-logo-dark.png")
-    SHOWN.clear()
-    pages, sec, last = [], 0, None
+def expand(deck):
+    """The deck's pages in the order canva/<deck>.html has them: its own slides, and, in a deck that has no section pages
+    of its own, a topic divider before each new topic. A divider has no entry in the deck's slides, so page n of the
+    HTML is not slide n of the JSON: decks/canva/to_lesson.py finds each slide's page here (the same object)."""
     slides, last_k, prev, seen = [], None, None, set()
     # a deck that has its own section pages keeps them as its dividers; one without gets a divider per new topic
     own = any(x.get("type") == "section" and not re.search(r"thank you", x["title"], re.I) for x in deck["slides"])
@@ -319,6 +318,15 @@ def build(path):
         else:
             last_k = k or last_k
         slides.append(s); prev = s
+    return slides
+
+
+def build(path):
+    deck = json.loads(path.read_text(encoding="utf-8"))
+    logo = deck.get("logo", "https://closingspecialisttraining.legalsupporthelp.workers.dev/js/lsh-logo-dark.png")
+    SHOWN.clear()
+    pages, sec, last = [], 0, None
+    slides = expand(deck)
     for s in slides:
         k = s.get("kicker") or ""
         if s.get("type") == "section" or (k and k.split(" ·")[0] != last):

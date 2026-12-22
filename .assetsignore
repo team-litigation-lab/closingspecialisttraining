@@ -7,3 +7,11 @@ wrangler.json
 cards/build_pages.py
 plan
 *.whl
+# build-only files (the site never fetches them): deck sources, Canva links, build scripts
+*.py
+*.pyc
+__pycache__
+decks/canva/*.json
+decks/canva/*.cjs
+decks/canva/lesson
+decks/canva/icons

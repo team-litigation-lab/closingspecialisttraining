@@ -40,7 +40,7 @@
     2
    ],
    "bullets": [
-    "Chartswap",
+    "ChartSwap",
     "Summary and Key Takeaways"
    ],
    "start": 3
@@ -305,7 +305,7 @@
   {
    "type": "section",
    "kicker": "Part Three",
-   "title": "Chartswap",
+   "title": "ChartSwap",
    "notes": "Part three is ChartSwap. This is a platform you will use to request and download medical records, bills and lien documents. We will cover what it is, why it is useful, and then walk through the screens step by step, from logging in to saving the documents in the CMS.",
    "src": [
     "lv3",
@@ -313,7 +313,7 @@
    ]
   },
   {
-   "kicker": "Chartswap",
+   "kicker": "ChartSwap",
    "title": "What Is ChartSwap?",
    "lead": "ChartSwap is a Secure, HIPAA-compliant Platform designed to facilitate the Exchange of Medical Records, Bills, and Other Related Documents between requesting Parties and Healthcare Providers. It streamlines the Process of Fulfilling Medical Records Requests, especially in the Context of Insurance Claims, Personal Injury Cases, and Legal Proceedings.",
    "notes": "ChartSwap is a secure, HIPAA-compliant platform for exchanging medical records, bills and related documents between requesting parties and healthcare providers. It streamlines records requests in insurance claims, personal injury cases and legal proceedings. Because it is HIPAA-compliant, it is a safe channel for protected health information. Some providers route requests through it rather than answering fax or email. Ask trainees whether they have seen ChartSwap requests in a file before.",
@@ -324,7 +324,7 @@
    ]
   },
   {
-   "kicker": "Chartswap",
+   "kicker": "ChartSwap",
    "title": "ChartSwap for Lien Documents",
    "lead": "In Cases where Medical Providers have placed Liens on Settlements or Judgments (common in Personal Injury Claims), ChartSwap facilitates the Exchange of Lien-related Documents. Providers can upload Bills or Lien Information, and Lienholders or Law Firms can access and download them for Verification.",
    "notes": "ChartSwap also supports lien documents. When providers have placed liens on a settlement, they can upload bills or lien information, and law firms or lienholders can access and download them for verification. When you pull a document from the platform, it still goes through the same review: check the client, provider, dates and balance, then save it to the CMS. A common mistake is leaving it in your downloads folder.",
@@ -335,7 +335,7 @@
    ]
   },
   {
-   "kicker": "Chartswap",
+   "kicker": "ChartSwap",
    "title": "Faster Access to Documents",
    "lead": "ChartSwap’s Cloud-based System provides Electronic Access to Documents, allowing for Quick Retrieval and Reduced Wait Times. Records and Bills are often needed urgently in Claims or Legal Cases, and ChartSwap simplifies this Process by providing a Direct, Digital Connection between the Provider and the Requester.",
    "notes": "Speed is the main benefit here. ChartSwap's cloud-based system gives electronic access to documents, so retrieval is quick and wait times are reduced. Records and bills are often needed urgently in claims and legal cases, and ChartSwap provides a direct, digital connection between the provider and the requester. For a Settlement and Liens Specialist waiting on a final bill before disbursement, that can save days.",
@@ -346,7 +346,7 @@
    ]
   },
   {
-   "kicker": "Chartswap",
+   "kicker": "ChartSwap",
    "title": "Where ChartSwap Is Used",
    "lead": "ChartSwap is widely used in Industries where Medical Records are frequently requested, such as Personal Injury Law, Insurance, and Healthcare Revenue Cycle Management. It improves Transparency, Compliance, and Efficiency in Medical Record Exchanges, which is crucial in Timely Claims Processing and Case Management.",
    "notes": "ChartSwap is widely used wherever medical records are requested often, such as personal injury law, insurance, and healthcare revenue cycle management. It improves transparency, compliance and efficiency in medical record exchanges. That matters for timely claims processing and case management. Next, we will walk through the actual screens so you know what to click at each step.",
@@ -357,9 +357,9 @@
    ]
   },
   {
-   "kicker": "Chartswap · Process Flow",
+   "kicker": "ChartSwap · Process Flow",
    "title": "Sign Up or Log In",
-   "lead": "Sign Up: Visit the Chartswap Website and create an Account if you don't already have one or Access Your Dashboard: Log in with your Credentials to access your Chartswap Dashboard.",
+   "lead": "Sign Up: Visit the ChartSwap Website and create an Account if you don't already have one or Access Your Dashboard: Log in with your Credentials to access your ChartSwap Dashboard.",
    "image": "/decks/canva/img/lv3/p30.png",
    "notes": "Step one. Visit the ChartSwap website and create an account if you don't already have one. If you do, log in with your credentials to reach your ChartSwap dashboard. On the screenshot you can see the email and password fields highlighted and the login button. Use the firm's assigned credentials and never share them.",
    "type": "content",
@@ -369,7 +369,7 @@
    ]
   },
   {
-   "kicker": "Chartswap · Process Flow",
+   "kicker": "ChartSwap · Process Flow",
    "title": "Start a New Request",
    "image": "/decks/canva/img/lv3/p31.png",
    "notes": "This screenshot shows a request in ChartSwap. You can see the request number, the requestor and provider details, the patient demographics and the request details highlighted. The note on the right points to where you click to download. On the next slide we will read the steps from this page: starting a new request, entering patient information and specifying the records needed.",
@@ -380,7 +380,7 @@
    ]
   },
   {
-   "kicker": "Chartswap · Process Flow",
+   "kicker": "ChartSwap · Process Flow",
    "title": "Start a New Request (Steps)",
    "numbered": true,
    "notes": "Here are the steps from that screen. Start a new request by selecting the option to create a request for medical records or bills. Enter the patient information, including full name, date of birth and any other identifying details. Then specify the records needed, meaning the types of records or bills and the date range if it applies. Accurate patient details keep the provider from returning the wrong records.",
@@ -395,7 +395,7 @@
    ]
   },
   {
-   "kicker": "Chartswap · Process Flow",
+   "kicker": "ChartSwap · Process Flow",
    "title": "Start a New Request (Steps)",
    "numbered": true,
    "notes": "Here are the steps from that screen. Start a new request by selecting the option to create a request for medical records or bills. Enter the patient information, including full name, date of birth and any other identifying details. Then specify the records needed, meaning the types of records or bills and the date range if it applies. Accurate patient details keep the provider from returning the wrong records.",
@@ -410,7 +410,7 @@
    "start": 3
   },
   {
-   "kicker": "Chartswap · Process Flow",
+   "kicker": "ChartSwap · Process Flow",
    "title": "Identify Provider and Attach Authorizations",
    "image": "/decks/canva/img/lv3/p32.png",
    "notes": "This is a completed ChartSwap request summary. It shows the requestor, the provider, the request details, the record type of balance verification, the date range and the services requested. On the next slide we will read the two steps from this page: identifying the provider and attaching authorizations.",
@@ -421,7 +421,7 @@
    ]
   },
   {
-   "kicker": "Chartswap · Process Flow",
+   "kicker": "ChartSwap · Process Flow",
    "title": "Identify Provider and Attach Authorizations (Steps)",
    "bullets": [
     "Identify Provider: Enter the Name and Contact Information of the Healthcare Provider or Facility where the Records are located.",
@@ -436,7 +436,7 @@
    ]
   },
   {
-   "kicker": "Chartswap · Process Flow",
+   "kicker": "ChartSwap · Process Flow",
    "title": "Save the Lien Documents",
    "lead": "Save the Lien Documents accordingly",
    "image": "/decks/canva/img/lv3/p33.png",
@@ -448,7 +448,7 @@
    ]
   },
   {
-   "kicker": "Chartswap · Process Flow",
+   "kicker": "ChartSwap · Process Flow",
    "title": "Upload to Processing Documents",
    "lead": "In your CMS, Hit Processing Documents and the UPLOAD",
    "image": "/decks/canva/img/lv3/p34.png",
@@ -460,7 +460,7 @@
    ]
   },
   {
-   "kicker": "Chartswap · Process Flow",
+   "kicker": "ChartSwap · Process Flow",
    "title": "Complete the Upload",
    "lead": "Identify Provider: Enter the Name and Contact Information of the Healthcare Provider or Facility where the Records are located.",
    "image": "/decks/canva/img/lv3/p35.png",
@@ -472,7 +472,7 @@
    ]
   },
   {
-   "kicker": "Chartswap · Process Flow",
+   "kicker": "ChartSwap · Process Flow",
    "title": "Record the Balance Verification",
    "lead": "Ensure that all Saved Records are organized and stored securely.",
    "image": "/decks/canva/img/lv3/p36.png",
@@ -572,7 +572,7 @@
   },
   {
    "kicker": "Summary",
-   "title": "Key Take Aways",
+   "title": "Key Takeaways",
    "lead": "Accuracy is Key: Keeping Accurate Records and verifying Liens ensures that Settlements are processed smoothly, reducing the Risk of Disputes or Overpayments.",
    "notes": "First takeaway: accuracy is key. Accurate records and verified liens let settlements be processed smoothly and reduce the risk of disputes or overpayment. Every step we covered serves that goal. If you are ever unsure whether a number is current and confirmed in writing, treat it as unverified. Ask the group: what is one accuracy check you will add to your own routine this week?",
    "type": "content",
@@ -583,7 +583,7 @@
   },
   {
    "kicker": "Summary",
-   "title": "Key Take Aways",
+   "title": "Key Takeaways",
    "lead": "Communication Matters: Regular and Clear Communication with Lienholders, Healthcare Providers, and Third-party Handlers is essential to the Lien Verification Process.",
    "notes": "Second takeaway: communication matters. Regular and clear communication with lienholders, healthcare providers and third-party handlers keeps the verification process moving. That means clear requests, timely follow-ups and written confirmation of phone calls. A polite follow-up with the exact account details often gets a faster response than a vague second request. Ask trainees: which of these three groups do you contact most often?",
    "type": "content",
@@ -594,7 +594,7 @@
   },
   {
    "kicker": "Summary",
-   "title": "Key Take Aways",
+   "title": "Key Takeaways",
    "lead": "Preparedness: Having a Separate Tracker and Documentation for each Case ensures that you are always ready to resolve Discrepancies if something goes wrong during the Process.",
    "notes": "Final takeaway: preparedness. Keep a separate tracker and documentation for each case so you are always ready to resolve a discrepancy if something goes wrong. When a lienholder disputes a balance at closing, the person with the saved documents, the written confirmation and the tracker resolves it quickly. To wrap up, take questions before we move on.",
    "type": "content",

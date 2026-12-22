@@ -123,8 +123,8 @@
   },
   {
    "kicker": "Health Insurances",
-   "title": "Erisa",
-   "lead": "ERISA Plans - Commonly referred to as Employee Retirement and Income Security Act Plans, these are “Employer-sponsored Health Plans.” It can be challenging to determine whether your Client is an ERISA Member, as their Health Insurance Card resembles Standard HMO Health Insurance Cards. As highlighted in the Case of US Airways v. McCutchen, it is essential to request the Plan Documents for Clarification.",
+   "title": "ERISA",
+   "lead": "ERISA Plans - Commonly referred to as Employee Retirement Income Security Act Plans, these are “Employer-sponsored Health Plans.” It can be challenging to determine whether your Client is an ERISA Member, as their Health Insurance Card resembles Standard HMO Health Insurance Cards. As highlighted in the Case of US Airways v. McCutchen, it is essential to request the Plan Documents for Clarification.",
    "notes": "This slide covers ERISA plans, which are employer-sponsored health plans. The tricky part is identifying them, because an ERISA member's card often looks just like an ordinary HMO card. That is why we request the plan documents. The US Airways v. McCutchen case is the reminder that the plan's terms matter, so we need to see them before assuming anything about the lien. Ask the group: what do we request when we suspect ERISA?",
    "type": "content",
    "src": [
@@ -134,7 +134,7 @@
   },
   {
    "kicker": "Health Insurances",
-   "title": "Erisa",
+   "title": "ERISA",
    "lead": "Types of ERISA Plans:",
    "bullets": [
     "Health Insurance Plans: Includes Medical, Dental, and Vision Coverage provided by an Employer.",
@@ -150,7 +150,7 @@
   },
   {
    "kicker": "Health Insurances",
-   "title": "Erisa",
+   "title": "ERISA",
    "lead": "Regulations:",
    "bullets": [
     "Governance: ERISA sets Standards for the Administration of these Plans, including Fiduciary Responsibilities, Reporting and Disclosure Requirements, and Participant Rights.",
@@ -165,7 +165,7 @@
   },
   {
    "kicker": "Health Insurances",
-   "title": "Erisa",
+   "title": "ERISA",
    "lead": "Subrogation Rights:",
    "bullets": [
     "ERISA Health Plans often include Subrogation Clauses that allow the Plan to recover Costs from a Third Party responsible for a Beneficiary's Injury or Illness.",
@@ -180,7 +180,7 @@
   },
   {
    "kicker": "Health Insurances",
-   "title": "Erisa",
+   "title": "ERISA",
    "lead": "Subrogation Process:",
    "bullets": [
     "Claim Identification: The Plan identifies Potential Subrogation Cases when a Claim is made for Injuries caused by a Third Party.",
@@ -195,7 +195,7 @@
   },
   {
    "kicker": "Health Insurances",
-   "title": "Erisa",
+   "title": "ERISA",
    "lead": "Subrogation Process:",
    "bullets": [
     "Recovery: The Plan seeks to recover the Costs it has paid on Behalf of the Beneficiary from the Responsible Party or their Insurer.",
@@ -210,7 +210,7 @@
   },
   {
    "kicker": "Health Insurances",
-   "title": "Erisa",
+   "title": "ERISA",
    "lead": "For Specific Details about an ERISA Plan's Subrogation Provisions, Beneficiaries should refer to their Plan's SPD or consult with a Benefits Administrator or Legal Advisor.",
    "notes": "The takeaway for ERISA is simple. For the specific subrogation provisions of any plan, go to the plan's SPD, or consult a benefits administrator or legal advisor. On our files, the legal advisor is the attorney. Do not guess at an ERISA plan's rights from memory or from another client's plan; each plan's own documents control.",
    "type": "content",
