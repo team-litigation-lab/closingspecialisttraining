@@ -13,6 +13,23 @@
    ============================================================ */
 (function () {
   const P = window.CS_PRACTICE = window.CS_PRACTICE || {};
+  // 🧮 MediTrak's "estimate the Final Demand" step, from its figures: the answer, the box's tolerance and the feedback come
+  // from one formula, done the way the lesson teaches it (the share of procurement costs rounded to a percentage with two
+  // decimals, then related payments × (1 − that share)). The tolerance grows with the amount, so the unrounded share
+  // (what Medicare's own letter uses) is right too on every case, a large one included. personal() below rebuilds it from
+  // each case's own figures.
+  const r2 = (n) => Math.round(n * 100) / 100;
+  const usd = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function demandStep(f){
+    const bp = Math.round((f.fees + f.costs) / f.settlement * 10000), pct = bp / 100, share = bp / 10000;
+    // (in whole cents and basis points, so a half cent rounds up as on paper)
+    const answer = Math.round(Math.round(f.related * 100) * (10000 - bp) / 10000) / 100, exact = r2(f.related * (1 - (f.fees + f.costs) / f.settlement));
+    return { t: "number", page: "Final Demand", calc: f, unit: "$", answer, tol: r2(Math.max(0.5, f.related * 0.0001)),
+      q: "Before the letter arrives, estimate the Final Demand. Medicare takes off its share of the procurement costs: related payments × (1 − (fees + costs) ÷ settlement).",
+      fb: `(${usd(f.fees)} + ${usd(f.costs)}) ÷ ${usd(f.settlement)} = ${pct.toFixed(2)}%. ${usd(f.related)} × (1 − ${share.toFixed(4)}) = ${usd(answer)}.` +
+        (exact !== answer ? " Medicare works it with the unrounded share, so its letter can be off from yours by that rounding alone (cents, not dollars): that still matches." : "") + " Check the letter against your figure." };
+  }
+  P.demandStep = demandStep;
 
   const MEDICARE = { name: "LSH MediTrak™", brand: "MEDITRAK", tag: "Medicare recovery: report, dispute, settle, pay · LSH training replica",
     url: "https://meditrak.lsh-training.example", color: "#12395E",
@@ -93,8 +110,7 @@
             { label: "Attorney fees", re: "^\\$?\\s?20,?000(\\.00)?$", answer: "$20,000.00" },
             { label: "Procurement costs", re: "^\\$?\\s?1,?500(\\.00)?$", answer: "$1,500.00" }
           ] },
-          { t: "number", page: "Final Demand", q: "Before the letter arrives, estimate the Final Demand. Medicare takes off its share of the procurement costs: related payments × (1 − (fees + costs) ÷ settlement).", answer: 5229.58, tol: 0.5, unit: "$",
-            fb: "($20,000.00 + $1,500.00) ÷ $60,000.00 = 35.83%. $8,150.00 × (1 − 0.3583) = $5,229.58. Check the letter against your figure." },
+          demandStep({ related: 8150, fees: 20000, costs: 1500, settlement: 60000 }),
           { t: "choice", page: "Final Demand", screen: ["Final Demand · dated 10/01/2026 · Medicare case ID 20261005-0042117", "Total conditional payments $8,150.00 · procurement costs reduction $2,920.42 · amount due $5,229.58", "Payment is due within 60 days of the date of this letter"],
             q: "When must the Final Demand be paid, and what happens if it isn't?", options: [
             { a: "Within 60 days of the letter (by 11/30/2026). After that, interest runs from the letter's date and the debt can be sent to the Treasury for collection", ok: true, fb: "Right. Pay inside the 60 days. Late, interest is charged from the date of the demand, and an unpaid debt can go to the Treasury. The firm can be liable too." },
@@ -356,7 +372,9 @@
     // each box's rule, from its answer: a date, an amount or the client's last name
     out.scenarios.forEach((sc, si) => sc.steps.forEach((st, i) => {
       const was = b.scenarios[si].steps[i];
-      if(st.t === "number" && st.unit === "$"){ st.answer = r2(was.answer * k); st.tol = Math.max(was.tol, 0.05); }
+      // (the Final Demand estimate: worked again from this case's own figures, the answer and its feedback together)
+      if(st.t === "number" && was.calc) Object.assign(st, P.demandStep(Object.fromEntries(Object.entries(was.calc).map(([key, v]) => [key, r2(v * k)]))));
+      else if(st.t === "number" && st.unit === "$"){ st.answer = r2(was.answer * k); st.tol = Math.max(was.tol, 0.05); }
       if(st.t === "fields") st.fields.forEach((f, j) => { const a0 = was.fields[j].answer;
         if(/^\d{2}\/\d{2}\/\d{4}$/.test(a0)){ const [m, d, y] = f.answer.split("/"); f.re = `^0?${+m}/0?${+d}/(20)?${y.slice(2)}$`; }
         else if(/^\$[\d,]+\.\d{2}$/.test(a0)){ const [i2, c2] = f.answer.slice(1).split("."); f.re = `^\\$?\\s?${i2.split(",").join(",?")}${c2 === "00" ? "(\\.00)?" : "\\." + c2}$`; }
