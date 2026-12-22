@@ -132,13 +132,13 @@
     const S = st(); if(!S.progress || S.isAdmin || !window.LNDesk) return;
     S.progress.practice = S.progress.practice || {};
     let changed = false;
-    mods().forEach((m) => { const r0 = result(m); if(!r0) return; const p = S.progress.practice[m.id];
-      // once the AI has reviewed the writing, the grade is 80% the work (live) and 20% that writing score
-      const ai = p && p.review && p.review.ai && Number.isFinite(p.review.ai.score) ? p.review.ai.score : null;
-      const r = ai == null ? r0 : Object.assign({}, r0, { score: Math.round(r0.score * (1 - AI_W) + ai * AI_W) });
+    mods().forEach((m) => { const r = result(m); if(!r) return; const p = S.progress.practice[m.id];
+      // once submitted, best and last are the grades of the submissions (the work, blended with the writing review when
+      // there is one): work done since then counts at the next 📤 Submit, never on its own
+      if(p && p.submitted) return;
       if(!p && r.score === 0) return;
       // (runs counts the submissions: none until the first 📤 Submit)
-      if(!p || p.last !== r.score || (p.best || 0) < r.score){ S.progress.practice[m.id] = Object.assign({}, p || {}, { best: Math.max((p && p.best) || 0, r.score), last: r.score, runs: p && p.submitted ? p.runs || 1 : 0, at: new Date().toISOString(), sim: m.sim, job: true, title: r.j.title, steps: stepsRec(r) }); changed = true; }
+      if(!p || p.last !== r.score || (p.best || 0) < r.score){ S.progress.practice[m.id] = Object.assign({}, p || {}, { best: Math.max((p && p.best) || 0, r.score), last: r.score, runs: 0, at: new Date().toISOString(), sim: m.sim, job: true, title: r.j.title, steps: stepsRec(r) }); changed = true; }
       else if(!p.steps || JSON.stringify(p.steps) !== JSON.stringify(stepsRec(r))){ p.steps = stepsRec(r); p.title = r.j.title; changed = true; } });
     if(changed && typeof window.saveProgress === "function") window.saveProgress();
   }
@@ -167,10 +167,15 @@
     if(sending[id]) return;
     S.progress.practice = S.progress.practice || {};
     const p = S.progress.practice[id] || {};
-    S.progress.practice[id] = { best: Math.max(p.best || 0, r.score), last: r.score, runs: (p.submitted ? p.runs || 0 : 0) + 1, at: new Date().toISOString(), sim: m.sim, job: true, submitted: true, title: r.j.title, steps: stepsRec(r), review: { score: r.score, steps: stepsRec(r), at: new Date().toISOString() } };
+    // the best of the earlier submissions (an unsubmitted record's best is only the live work, never a grade)
+    const prevBest = p.submitted ? p.best || 0 : 0;
+    // 🏷 each submission is tagged, so a review that comes back late, for an older one, is ignored
+    const sub = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    // until the writing review is back the grade is the work alone (as it stays if the AI is off or fails)
+    S.progress.practice[id] = { best: Math.max(prevBest, r.score), last: r.score, runs: (p.submitted ? p.runs || 0 : 0) + 1, at: new Date().toISOString(), sim: m.sim, job: true, submitted: true, title: r.j.title, steps: stepsRec(r), review: { score: r.score, steps: stepsRec(r), at: new Date().toISOString(), sub } };
     if(typeof window.saveProgress === "function") window.saveProgress();
     const t0 = sending[id] = Date.now();
-    aiReview(m, r, p.best || 0).catch(() => {}).then(() => setTimeout(() => { delete sending[id]; if(window.render) window.render(); }, Math.max(0, 1000 - (Date.now() - t0))));
+    aiReview(m, r, prevBest, sub).catch(() => {}).then(() => setTimeout(() => { delete sending[id]; if(window.render) window.render(); }, Math.max(0, 1000 - (Date.now() - t0))));
     window.toast(r.score >= 80 ? `✅ Submitted to ${(window.LN_FIRM || {}).attorney || "your attorney"}: ${r.score}/100.` : `Submitted: ${r.score}/100. Passing is 80: read the review, finish the job and submit again.`);
     if(window.render) window.render();
   }
@@ -183,34 +188,51 @@
     return out.map((x, i) => ({ label: `E-mail ${i + 1} · to ${x.to || "?"} · ${x.subject || "(no subject)"}`,
       text: `To: ${x.to || ""}\nSubject: ${x.subject || ""}\n${(x.att || []).length ? "Attached: " + x.att.map((a) => a.name).join(", ") + "\n" : ""}\n${x.body || ""}` }));
   }
-  async function aiReview(m, r, prevBest){
+  // the reply as the page keeps it: scores 0–100, items a list of {label, score, good, fix}; anything else is no review
+  const clamp = (v) => { const n = typeof v === "string" && v.trim() !== "" ? Number(v) : v; return typeof n === "number" && Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : null; };
+  const txt = (v) => (v == null || typeof v === "object" ? "" : String(v));
+  function cleanAi(ai){
+    if(!ai || typeof ai !== "object") return null;
+    const score = clamp(ai.score); if(score == null) return null;
+    const items = (Array.isArray(ai.items) ? ai.items : []).filter((x) => x && typeof x === "object")
+      .map((x) => ({ label: txt(x.label), score: clamp(x.score), good: txt(x.good), fix: txt(x.fix) }));
+    return { score, summary: txt(ai.summary), items };
+  }
+  async function aiReview(m, r, prevBest, sub){
     const S = st(), id = m.id, ps = pieces(r), rec = () => (S.progress.practice || {})[id];
+    // (the record now in the page may be a newer submission, from this window or another one: then this one is stale)
+    const mine = () => { const p = rec(); return p && p.review && p.review.sub === sub ? p : null; };
     if(!ps.length || typeof window.api !== "function") return;
     const c = r.x.c;
-    rec().review.ai = { pending: true, at: new Date().toISOString() }; if(window.render) window.render();
+    if(!mine()) return;
+    mine().review.ai = { pending: true, at: new Date().toISOString() }; if(window.render) window.render();
     let ai = null, err = "";
     try{ ai = await window.api("/api/ai-review", { sim: m.sim, title: r.j.title, ask: r.j.ask(c), pieces: ps,
       facts: `Client ${name(c)}, date of loss ${c.dol}, case ${c.caseNo}. Lien holders and providers: ${c.payees.map((p) => p.name).join("; ")}.` }); }
     catch(e){ err = /not switched on/i.test(e.message) ? "off" : (e.message || "unavailable"); }
-    const p = rec(); if(!p || !p.review) return;
-    if(ai && Number.isFinite(ai.score)){
-      const total = Math.round(r.score * (1 - AI_W) + ai.score * AI_W);
-      p.review.ai = { score: ai.score, summary: ai.summary || "", items: ai.items || [], at: new Date().toISOString() };
+    const p = mine(); if(!p) return;
+    const got = cleanAi(ai);
+    if(ai && !got && !err) err = "the review came back unreadable";
+    if(got){
+      const total = Math.round(r.score * (1 - AI_W) + got.score * AI_W);
+      p.review.ai = Object.assign(got, { at: new Date().toISOString() });
       p.review.work = r.score; p.review.score = total; p.last = total; p.best = Math.max(prevBest, total);
     } else p.review.ai = { error: err || "unavailable" };
     if(typeof window.saveProgress === "function") window.saveProgress();
     if(window.render) window.render();
   }
   function aiHtml(rv){
-    const a = rv && rv.ai; if(!a) return "";
+    const a = rv && rv.ai; if(!a || typeof a !== "object") return "";
     // A review still "pending" after 3 minutes never finished (the page was closed or reloaded meanwhile): say so.
     if(a.pending && Date.now() - Date.parse(a.at || 0) > 180000) return `<section class="jb-ai"><h3>✍️ Writing review <small>AI</small></h3><p class="jb-ai-n">The AI review didn't finish (the page was closed or reloaded while it read). Your grade is the work alone: submit again to have your writing reviewed.</p></section>`;
     if(a.pending) return `<section class="jb-ai"><h3>✍️ Writing review <small>AI</small></h3><p class="jb-ai-n">Reading your e-mails…</p></section>`;
     if(a.error) return a.error === "off" ? "" : `<section class="jb-ai"><h3>✍️ Writing review <small>AI</small></h3><p class="jb-ai-n">The AI review couldn't run this time (${E(a.error)}). Your grade is the work alone; submit again to retry.</p></section>`;
-    return `<section class="jb-ai"><h3>✍️ Writing review <small>AI · ${a.score}/100 · counts ${Math.round(AI_W * 100)}% of the grade</small></h3>
-      ${a.summary ? `<p class="jb-ai-s">${E(a.summary)}</p>` : ""}
-      <ol>${(a.items || []).map((x) => `<li><b>${E(x.label)}</b> <span class="mono">${x.score}/100</span>${x.good ? `<br>✓ ${E(x.good)}` : ""}${x.fix ? `<br>✎ ${E(x.fix)}` : ""}</li>`).join("")}</ol>
-      ${rv.work != null ? `<p class="jb-ai-n">Your grade: the work ${rv.work}/100 (80%) + the writing ${a.score}/100 (20%) = <b>${rv.score}/100</b>.</p>` : ""}</section>`;
+    // (a review saved before replies were checked can hold anything: shown as far as it reads, never an error)
+    const v = cleanAi(a); if(!v) return "";
+    return `<section class="jb-ai"><h3>✍️ Writing review <small>AI · ${v.score}/100 · counts ${Math.round(AI_W * 100)}% of the grade</small></h3>
+      ${v.summary ? `<p class="jb-ai-s">${E(v.summary)}</p>` : ""}
+      <ol>${v.items.map((x) => `<li><b>${E(x.label)}</b>${x.score != null ? ` <span class="mono">${x.score}/100</span>` : ""}${x.good ? `<br>✓ ${E(x.good)}` : ""}${x.fix ? `<br>✎ ${E(x.fix)}` : ""}</li>`).join("")}</ol>
+      ${rv.work != null ? `<p class="jb-ai-n">Your grade: the work ${E(rv.work)}/100 (80%) + the writing ${v.score}/100 (20%) = <b>${E(rv.score)}/100</b>.</p>` : ""}</section>`;
   }
   function html(m){
     const r = result(m); if(!r) return "";
