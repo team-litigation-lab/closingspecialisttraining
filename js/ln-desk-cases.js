@@ -563,7 +563,7 @@ window.LN_CASES = [
           { date: "04/02/2026", code: "27125", desc: "Hemiarthroplasty, hip (facility & implant)", amount: 52800 },
           { date: "04/01/2026 – 04/05/2026", code: "0120 ×4", desc: "Inpatient room & board (4 days × $3,300)", amount: 13200 }
         ],
-        pip: 0, health: 15200, adj: 51568, reduce: { floor: 1224 } },
+        pip: 0, health: 15200, adj: 51464, reduce: { floor: 1302 } },
       { id: "northgate", type: "Skilled nursing (Medicare)", name: "Northgate Rehab & Skilled Nursing", email: "billing@northgaterehab.example",
         address: "4700 Northgate Drive, Garland, TX 75041", dos: "04/05/2026 – 04/19/2026",
         lines: [{ date: "04/05/2026 – 04/19/2026", code: "SNF ×14", desc: "Skilled nursing & rehab days (14 × $700)", amount: 9800 }],
@@ -589,7 +589,7 @@ window.LN_CASES = [
       "Medicare's conditional payment letter on file includes a $640.00 cardiology visit for atrial fibrillation, unrelated to the fall. Dispute it and request the Final Demand: $21,340.00.",
       "Medicare's reduction is its own formula, not a negotiation: (fees + costs) ÷ gross = 34.69% off, $13,937.00.",
       "HomeAgain's statement on file (06/02/2026) predates Medicare's $1,180.00 payment and the $1,420.00 adjustment, so it shows $2,600.00 owed. Request an updated bill: the balance is $0.00, and it comes off the payables.",
-      "Northgate has a $0.00 balance; Lakewood's $1,632.00 is the Medicare Part A deductible (reducible to $1,224.00).",
+      "Northgate has a $0.00 balance; Lakewood's $1,736.00 is the 2026 Medicare Part A deductible (reducible to $1,302.00).",
       "Keystone's payoff on file expired 09/01/2026: updated payoff $4,515.00."
     ]
   },
