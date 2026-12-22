@@ -17,7 +17,7 @@
     if(ok(state.labDay)) return Number(state.labDay);
     let saved = null; try{ saved = localStorage.getItem(KEY); }catch(e){}
     if(ok(saved)) return Number(saved);
-    const open = !state.isAdmin && state.trainee ? ds.find((d) => !dayProg(d).done) : null;
+    const open = !state.isAdmin && state.trainee ? ds.find((d) => !dayDone(d)) : null;
     return (open || ds[0]).day;
   }
   function pick(n){ state.labDay = Number(n); try{ localStorage.setItem(KEY, String(n)); }catch(e){} if(state.view === "practice") render(); }

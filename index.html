@@ -626,7 +626,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/lsh-session.js?v=1"></script>   <!-- 🔓 signed in until 8 hours with no activity (before the page reads its tokens) -->
 <script src="/js/lsh-tool-links.js?v=1"></script>   <!-- 🔑 CaseWorX opens signed in: every link to it carries a fresh ticket, as in the CM course -->
 <script src="/js/cs-decks.js?v=2026.12.22ct"></script>
-<script src="/js/cs-practice.js?v=2026.12.22tr"></script>
+<script src="/js/cs-practice.js?v=2026.12.22pg"></script>
 <script src="/js/hs-practice.js?v=2026.12.22ct"></script>
 <script src="/js/lv-practice.js?v=2026.12.03kc"></script>
 <script src="/js/portal-practice.js?v=2026.12.11f"></script>
@@ -634,10 +634,10 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/cs-checks.js?v=2026.12.22ct"></script>
 <script src="/js/cs-presenter.js?v=2026.12.04ls"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
-<script src="/js/cs-scorecard.js?v=2026.12.22tr"></script>
+<script src="/js/cs-scorecard.js?v=2026.12.22pg"></script>
 <script src="/js/cs-course.js?v=2026.12.22ct"></script>
 <script src="/js/lsh-scorecard.js?v=2026.12.03-eapa"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
-<script src="/js/lsh-admin-shell.js?v=2026.12.22a"></script>   <!-- 🛡 Admin in the EA / PA sections -->
+<script src="/js/lsh-admin-shell.js?v=2026.12.22pg"></script>   <!-- 🛡 Admin in the EA / PA sections -->
 <script src="/js/cs-tracking.js?v=2026.12.09v5"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
 <script src="/js/cs-scorecard-setup.js?v=2026.12.03-cmfeat"></script>
 <script src="/js/ln-desk-cases.js?v=2026.12.22md"></script>
@@ -1120,26 +1120,49 @@ function stepsOf(d){
 const IS_CHECK = (m) => (m.kind === "practice" && /knowledge check/i.test(m.title || "")) || m.kind === "questions";
 // 📚 the LSH Knowledge Base, opened through the Training Portal's sign-in (as the Foundational Training opens it)
 const KB_URL = "https://cm-training-activity.pages.dev/api/launch?tool=kb";
-// ✍️ The day's Knowledge Check: it is linked from the last step and must be finished before the module can end.
+// ✍️ The day's Knowledge Check: it is linked from the last step and must be PASSED (CSScore.PASS, 80 or more) before the
+// module can end: an attempt below the pass mark doesn't complete the day.
 const IS_KC = (m) => m.kind === "practice" && /knowledge check/i.test(m.title || "");
-// (a day can have more than one: Day 4 has one for Settlement Negotiation and one for Reductions; every one must be done)
-const kcTaken = (m) => !!(((state.progress || {}).practice || {})[m.id]);
+// (a day can have more than one: Day 4 has one for Settlement Negotiation and one for Reductions; every one must be passed)
+const kcPassed = (m) => CSScore.kcPassed(m, state.progress);
+const KC_FIRST = `Finish the Knowledge Check first: pass it with ${CSScore.PASS} or more.`;
 function kcOf(d){ return stepMods(d).find(IS_KC); }
-function kcDone(d){ return state.isAdmin || stepMods(d).filter(IS_KC).every(kcTaken); }
-function kcStep(d){ const st = stepsOf(d), k = st.findIndex((s) => s.type === "module" && IS_KC(s.module) && !kcTaken(s.module)); return k >= 0 ? k : st.findIndex((s) => s.type === "module" && IS_KC(s.module)); }
-// 🏁 END of Module: the last step's button. It records the day once every module (the Knowledge Check included) is done.
+function kcDone(d){ return state.isAdmin || stepMods(d).filter(IS_KC).every(kcPassed); }
+function kcStep(d){ const st = stepsOf(d), k = st.findIndex((s) => s.type === "module" && IS_KC(s.module) && !kcPassed(s.module)); return k >= 0 ? k : st.findIndex((s) => s.type === "module" && IS_KC(s.module)); }
+// 🧪 the day's Practice Lab activities still to hand in (a job submitted, a simulation played through)
+function labsLeft(d){ return state.isAdmin ? [] : labMods(d).filter((m) => !CSScore.labIn(m, state.progress)); }
+const labName = (m) => typeof JOB === "function" && JOB(m) ? CSJobs.brief(m).title : labTitle(m);
+// ✅ a day is complete with its lessons done, its Knowledge Check passed and its Practice Lab handed in (CSScore.dayDone):
+// the dashboard, the Scorecard and the next day's lock all read it
+function dayDone(d, rec, prog){ return CSScore.dayDone(d, rec || state.trainee, prog || (rec ? {} : state.progress)); }
+// 🏁 END of Module: the last step's button. It records the day once every module is done, the Knowledge Check is passed
+// and the Practice Lab is handed in (what is left is named; the day completes by itself once the last piece lands: settleDays).
 function endModule(){
   const d = dayByNum(state.dayNum), steps = stepsOf(d);
-  if(!kcDone(d)){ toast("Finish the Knowledge Check first."); const k = kcStep(d); if(k >= 0 && k !== state.step){ recordStep(d, state.step, k); state.step = k; } return goto("player"); }
+  if(!kcDone(d)){ toast(KC_FIRST); const k = kcStep(d); if(k >= 0 && k !== state.step){ recordStep(d, state.step, k); state.step = k; } return goto("player"); }
   recordStep(d, state.step, steps.length);
   const p = ((state.trainee || {}).dayProgress || {})[d.day] || {};
-  if(!state.isAdmin && !p.done){ const left = stepMods(d).filter((m) => !(p.modules || {})[m.id]); if(left.length) toast(`Still to finish: ${left.map(modLabel).join(", ")}.`); }
+  if(!state.isAdmin && !p.done){ const left = stepMods(d).filter((m) => !(p.modules || {})[m.id]).map(modLabel).concat(labsLeft(d).map((m) => `the Practice Lab's ${labName(m)} (${JOB(m) ? "submit it" : "play it through"})`));
+    if(left.length) toast(`Still to finish: ${left.join(", ")}.`); }
   goto("dashboard");
+}
+// 🏁 a day whose END of Module was reached with a Practice Lab activity or the Knowledge Check pass still to come: it
+// completes as soon as that last piece lands (each one is saved through saveProgress)
+function settleDays(){
+  if(state.isAdmin || !state.trainee || !state.trainee.dayProgress) return;
+  COURSE.days.forEach((d) => {
+    const p = dayProg(d); if(p.done || !(p.step >= stepsOf(d).length) || !kcDone(d) || labsLeft(d).length) return;
+    const q = Object.assign({}, p, { modules: Object.assign({}, p.modules || {}) });
+    stepMods(d).filter(IS_KC).forEach((m) => { q.modules[m.id] = true; });
+    if(!stepMods(d).every((m) => q.modules[m.id])) return;
+    q.done = true; q.doneAt = new Date().toISOString(); state.trainee.dayProgress[d.day] = q;
+    toast(`Day ${d.day} completed. Nice work!`); saveTrainee();
+  });
 }
 function dayProg(d, rec){ const dp = ((rec || state.trainee) || {}).dayProgress || {}; return dp[d.day] || dp[String(d.day)] || {}; }
 function moduleDone(m, rec){ const p = dayProg(dayByNum(m.day), rec); return !!(p.modules && p.modules[m.id]); }
 function dayCount(d, rec){ return stepMods(d).filter((m) => moduleDone(Object.assign({ day: d.day }, m), rec)).length; }
-function dayStatus(d, rec){ const p = dayProg(d, rec); return p.done ? "done" : (dayCount(d, rec) || p.step) ? "open" : "new"; }
+function dayStatus(d, rec, prog){ const p = dayProg(d, rec); return dayDone(d, rec, prog) ? "done" : (dayCount(d, rec) || p.step) ? "open" : "new"; }
 function pillFor(st){ return st === "done" ? '<span class="pill pill-done">✓ Completed</span>' : st === "open" ? '<span class="pill pill-open">In progress</span>' : '<span class="pill pill-new">Not started</span>'; }
 // The trainee's place in a day, and what moving on from a step records: a module is complete once they go past it,
 // the day once they finish its last step. A trainer moves freely and nothing is recorded.
@@ -1150,7 +1173,7 @@ function recordStep(d, from, to){
   if(to > from && steps[from] && steps[from].type === "module" && (steps[from].slide == null || steps[from].last)){ const m = steps[from].module; if((m.kind !== "lab" || LNDesk.stageDone(m.stage)) && (m.kind !== "netsheet" || LNDesk.sheetOk(m.stage)) && (!IS_KC(m) || kcDone(d))) p.modules[m.id] = true; }
   p.step = to; p.stepAt = new Date().toISOString();
   const was = !!p.done;
-  if(to >= steps.length && stepMods(d).every((m) => p.modules[m.id])) p.done = true;
+  if(to >= steps.length && stepMods(d).every((m) => p.modules[m.id]) && kcDone(d) && !labsLeft(d).length) p.done = true;
   if(p.done && !was){ p.doneAt = new Date().toISOString(); toast(`Day ${d.day} completed. Nice work!`); }
   dp[d.day] = p;
   state.trainee.lastActive = new Date().toISOString();
@@ -1245,14 +1268,14 @@ const SPARK = (lead) => `<svg class="hero-spark${lead ? " hero-spark-lead" : ""}
 // Where the trainee left off: the first day that isn't done and has been started, at its saved step.
 function resumeTarget(){
   if(state.isAdmin) return null;
-  const d = COURSE.days.find((x) => { const p = dayProg(x); return !p.done && (p.step || dayCount(x)); });
+  const d = COURSE.days.find((x) => { const p = dayProg(x); return !dayDone(x) && (p.step || dayCount(x)); });
   if(!d) return null;
   const steps = stepsOf(d), i = Math.max(0, Math.min(steps.length - 1, dayProg(d).step || 0));
   return { day: d.day, step: i, label: `Day ${d.day} · ${steps[i].title}` };
 }
 function resumeDay(){ const r = resumeTarget(); if(r){ state.dayNum = r.day; state.step = r.step; goto("player"); } }
 function dashBanner(){
-  const done = state.isAdmin ? 0 : COURSE.days.filter((d) => dayProg(d).done).length;
+  const done = state.isAdmin ? 0 : COURSE.days.filter((d) => dayDone(d)).length;
   const pct = Math.round(done / COURSE.days.length * 100), r = resumeTarget();
   return `<div class="dash-top">
     <div class="dash-hero">
@@ -1510,7 +1533,7 @@ function showTopics(n){
 // A day's Objectives page: what the trainee will be able to do, and the day's outline (the CM course's day page).
 function viewDay(){
   const d = dayByNum(state.dayNum);
-  const p = dayProg(d), resume = !state.isAdmin && p.step && !p.done;
+  const p = dayProg(d), resume = !state.isAdmin && p.step && !dayDone(d);
   return `<div class="day-headline"><span class="mono">Day ${d.day} of ${COURSE.days.length}</span><h1>Day ${d.day} · ${esc(d.title)}</h1></div>
     <section class="stage-shell">
       <div class="obj-wrap">
@@ -1529,7 +1552,7 @@ function viewDay(){
 function openDay(n){
   const d = dayByNum(n), p = dayProg(d), last = stepsOf(d).length - 1;
   state.dayNum = n;
-  state.step = !state.isAdmin && p.step && !p.done ? Math.min(p.step, last) : 0;
+  state.step = !state.isAdmin && p.step && !dayDone(d) ? Math.min(p.step, last) : 0;
   goto("player");
 }
 function stepTo(i){
@@ -1745,6 +1768,7 @@ let progressTimer = null, progressRev = 0, progressSaved = 0;
 function saveProgress(){
   if(state.isAdmin || !state.traineeId || !state.progress || savesOff()) return;
   progressRev++;
+  settleDays();
   clearTimeout(progressTimer);
   progressTimer = setTimeout(() => writeProgress(), 600);
   try{ if(PROGRESS_CH) PROGRESS_CH.postMessage({ id: state.traineeId, progress: state.progress }); }catch(e){}
@@ -2076,7 +2100,7 @@ function render(){
 <script src="/js/ln-desk.js?v=2026.12.22tr"></script>
 <script src="/js/cs-case-profile.js?v=2026.12.22tr"></script>
 <script src="/js/cs-jobs.js?v=2026.12.22tr"></script>
-<script src="/js/cs-practice-days.js?v=2026.12.21"></script>
+<script src="/js/cs-practice-days.js?v=2026.12.22pg"></script>
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js"></script>
 <link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.22tr">

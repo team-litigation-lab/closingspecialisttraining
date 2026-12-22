@@ -127,7 +127,9 @@ const nextStep = async (pg) => {
       assert.match(await p.textContent('.next-btn'), /END of Module|Knowledge Check first/);
       await nextStep(p);
       await p.waitForSelector('.px-kcsheet');   // held: it opens the Knowledge Check instead of ending the module
-      await p.evaluate(() => { const k = kcOf(dayByNum(state.dayNum)); state.progress.practice = state.progress.practice || {}; state.progress.practice[k.id] = { best: 90, last: 90, runs: 1, at: new Date().toISOString() }; });
+      // (the Knowledge Check passed, and the day's Practice Lab handed in: a day completes only with both)
+      await p.evaluate(() => { const d = dayByNum(state.dayNum), k = kcOf(d), at = new Date().toISOString(); state.progress.practice = state.progress.practice || {}; state.progress.practice[k.id] = { best: 90, last: 90, runs: 1, at };
+        labMods(d).forEach((m) => { state.progress.practice[m.id] = CSJobs.has(m) ? { best: 90, last: 90, runs: 1, at, job: true, submitted: true, review: { score: 90 } } : { best: 90, last: 90, runs: 1, at }; }); });
       await p.evaluate((t) => stepTo(t - 1), total); await p.waitForSelector('.stage-module');
       assert.match(await p.textContent('.next-btn'), /END of Module/, `day ${day}: END of Module once the Knowledge Check is done`);
       const hasLab = day === 1 || day === 4 || day === 5;   // the days with a case-work step in the Lien Desk

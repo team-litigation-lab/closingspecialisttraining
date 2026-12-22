@@ -618,7 +618,7 @@ window.CS_PRACTICE = {
   function kcSheet(m, inner){
     const track = course().track || course().title || "Training";
     return `<div class="px-kcsheet"><header class="px-kc-hero"><span class="px-kc-eye">LSH NEXUS · ${E(String(track).toUpperCase())}</span>
-      <h2>✍️ ${E(kcName(m))}</h2><p>Answer every question; each one is graded as you go and your score saves to your account automatically. Finish it before you end the module.</p></header>
+      <h2>✍️ ${E(kcName(m))}</h2><p>Answer every question; each one is graded as you go and your score saves to your account automatically. Finish it with ${E(String((window.CSScore || {}).PASS || 80))} or more before you end the module.</p></header>
       <div class="px-kc-card">${inner}</div></div>`;
   }
   const sitesOf = (sim) => [sim.site, ...sim.scenarios.map((x) => x.site)].filter((x, i, a) => x && a.indexOf(x) === i);
