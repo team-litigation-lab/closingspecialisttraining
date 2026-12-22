@@ -546,14 +546,16 @@ export default {
         const hasClaude = !!String(env.ANTHROPIC_API_KEY || "").trim(), hasGateway = !!String(env.AI_GATEWAY_SECRET || "").trim();
         if (!hasClaude && !hasGateway) return json({ error: "AI review is not switched on for this program yet.", code: "ai-off" }, 501);
         // Billed per call: only a trainer or a trainee still on the program (not archived, rejected or unapproved).
+        // (only a review that comes back counts toward the day's limit: a failed call, or nothing to read, costs nothing)
+        let useKey = "";
         if (tok.role === "t") {
           const me = JSON.parse((await kv.get(`trainee:${tok.id}`)) || "null");
           if (!me || me.approved !== true || me.archived || me.rejected) return json({ error: "AI review is for trainees on the program." }, 403);
           // 🧾 at most AI_DAILY_LIMIT reviews a day for each trainee (aiuse:<day>:<id>, kept 2 days): a page or a script
           // that submits over and over can't run up the bill. Seven work orders with a few resubmits fit easily.
-          const useKey = `aiuse:${etNow(new Date()).date}:${tok.id}`, used = Number(await kv.get(useKey)) || 0;
+          useKey = `aiuse:${etNow(new Date()).date}:${tok.id}`;
+          const used = Number(await kv.get(useKey)) || 0;
           if (used >= AI_DAILY_LIMIT) return json({ error: "That's today's AI writing reviews used up. Your work is saved with its work grade; submit again tomorrow for a writing review.", code: "ai-limit" }, 429);
-          await kv.put(useKey, String(used + 1), { expirationTtl: 2 * 86400 });
         }
         const b = await bodyOf(request);
         const cut = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, "").slice(0, n);
@@ -570,7 +572,11 @@ export default {
         const user = `Task: ${cut(b.title, 200)}\nWhat the attorney asked: ${cut(b.ask, 600)}\nCase facts: ${cut(b.facts, 800)}\n\n` +
           pieces.map((x) => `### ${x.label}\n${x.text}`).join("\n\n");
         const n = (v) => Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
-        const answer = (out, model) => json({ score: n(out.score), summary: cut(out.summary, 400), items: (Array.isArray(out.items) ? out.items : []).slice(0, 8).map((x) => ({ label: cut(x && x.label, 120), score: n(x && x.score), good: cut(x && x.good, 240), fix: cut(x && x.fix, 240) })), model: cut(model, 60) });
+        const answer = async (out, model) => {
+          if (useKey) await kv.put(useKey, String((Number(await kv.get(useKey)) || 0) + 1), { expirationTtl: 2 * 86400 });
+          return answerJson(out, model);
+        };
+        const answerJson = (out, model) => json({ score: n(out.score), summary: cut(out.summary, 400), items: (Array.isArray(out.items) ? out.items : []).slice(0, 8).map((x) => ({ label: cut(x && x.label, 120), score: n(x && x.score), good: cut(x && x.good, 240), fix: cut(x && x.fix, 240) })), model: cut(model, 60) });
         let claudeErr = null;
         if (hasClaude) {
           const c = await claudeReview(env, system, user);

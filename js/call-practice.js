@@ -14,7 +14,7 @@
 (function () {
   const P = window.CS_PRACTICE = window.CS_PRACTICE || {};
   const r2 = (n) => Math.round(n * 100) / 100;
-  const money = (n) => "$" + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const money = (n) => (Number(n) < 0 ? "-$" : "$") + Math.abs(Number(n) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const SIGN = { name: "LSH SignDesk™", brand: "SIGNDESK", tag: "Send, sign and track documents · LSH training replica",
     url: "https://signdesk.lsh-training.example", color: "#0F5C4D",
     banner: "Training simulation · Not a real e-signature service · Nothing you enter is sent anywhere",
@@ -30,8 +30,14 @@
   function data() {
     try {
       const D = window.LNDesk; if (!D || !D.caseOf) return DEMO;
-      const c = D.caseOf(), x = D.expected("final");
-      return { c, gross: x.gross, fee: x.fee, costs: x.costs, net: x.net, rows: x.rows.map((o) => ({ p: o.p, want: o.want, bal: D.balanceOf ? D.balanceOf(o.p) : o.want })) };
+      const c = D.caseOf(), x = D.expected("final"), got = (((D.job && D.job().w) || {}).got || {}).approved || {};
+      // The call is about the statement after the reductions (Day 4): a bill whose Reduction Request has no answer on the
+      // trainee's desk yet is taken at the figure billing agrees to (the case's floor), so the client never hears of a
+      // statement that leaves them owing money before anything was negotiated.
+      const rows = x.rows.map((o) => { const r = o.p.reduce || {}, bal = D.balanceOf ? D.balanceOf(o.p) : o.want;
+        const want = r.floor != null && got[o.p.id] == null && o.want > r.floor ? r.floor : o.want;
+        return { p: o.p, want, bal }; });
+      return { c, gross: x.gross, fee: x.fee, costs: x.costs, net: r2(x.gross - x.fee - x.costs - rows.reduce((s, o) => s + o.want, 0)), rows };
     } catch (e) { return DEMO; }
   }
   // a choice step's options with the right one at a given place (so it isn't always first)
