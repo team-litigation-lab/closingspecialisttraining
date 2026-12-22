@@ -15,6 +15,20 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   const errors = []; p.on('pageerror', (e) => errors.push(e.message));
   await p.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Pat', last: 'Practice', b: 'B100926', exp: Date.now() + 300000 })));
   await p.waitForSelector('.day-card');
+  // 🧪 the Practice page, as CM's: Day tabs, and for the picked day ONE 🛠 Tools row (each tool once, each opening on the
+  // day's first activity worked in it) above the day's activity cards, every card's Open button on screen
+  await p.click('.nav button:has-text("Practice")'); await p.waitForSelector('.pxd-tabs');
+  for (const d of await p.evaluate(() => COURSE.days.filter((x) => labMods(x).length).map((x) => x.day))) {
+    await p.click(`.pxd-tab:has-text("Day ${d}")`);
+    const r = await p.evaluate((d) => { const ids = labMods(dayByNum(d)).map((m) => m.id), rows = document.querySelectorAll('.pxd-tools'), tools = [...document.querySelectorAll('.pxd-tools .pxd-tool')].map((b) => b.textContent.trim());
+      const cards = [...document.querySelectorAll('.lab-card')], opens = [...document.querySelectorAll('.lab-card .lab-open')].filter((b) => { const q = b.getBoundingClientRect(); return q.height > 10 && q.bottom <= innerHeight; });
+      return { ids, rows: rows.length, tools, dup: tools.length !== new Set(tools).size, cards: cards.map((c) => (c.getAttribute('onclick').match(/'([^']+)'\)/) || [])[1]), opens: opens.length,
+        firstOk: [...document.querySelectorAll('.pxd-tools .pxd-tool')].every((b) => ids.some((id) => b.getAttribute('onclick').includes(`'${id}'`))), scroll: document.scrollingElement.scrollHeight - innerHeight }; }, d);
+    assert.deepEqual(r.cards, r.ids, `Day ${d}: the tab shows exactly the day's activities, in order`);
+    assert.equal(r.rows, 1, `Day ${d}: one Tools row`); assert.ok(r.tools.length >= 1 && !r.dup, `Day ${d}: each tool once (${r.tools.join(', ')})`);
+    assert.ok(r.firstOk, `Day ${d}: each tool opens on one of the day's activities`);
+    assert.equal(r.opens, r.ids.length, `Day ${d}: every activity's Open button is on screen`); assert.ok(r.scroll <= 2, `Day ${d}: the page does not scroll`);
+  }
   const mods = await p.evaluate(() => COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === 'practice').map((m) => ({ day: d.day, id: m.id, label: m.label }))));
   const dayNums = await p.evaluate(() => COURSE.days.map((d) => d.day));
   for (const d of dayNums) assert.ok(mods.some((m) => m.day === d && /check/.test(m.id)), `Day ${d} ends with a Knowledge Check`);
@@ -31,6 +45,9 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
       const chip = await p.evaluate(() => { const el = document.querySelector('.lab-hub > .cw-chip'); return el ? { txt: el.textContent, no: LNDesk.caseOf().caseNo } : null; });
       if (chip) { assert.ok(chip.txt.includes(chip.no), 'the Practice Lab page names the CaseWorX file'); assert.doesNotMatch(chip.txt, /MC-\d/, 'no MC id for a trainee'); }
       else assert.ok(!(await p.evaluate(() => HAS_DESK() && !!LNDesk.caseOf().caseworx)), 'the Practice Lab page names the CaseWorX file');
+      // as in CM, the Practice page shows one day at a time: its Day tab first, then the activity's Open
+      await p.click(`.pxd-tab:has-text("Day ${m.day}")`);
+      assert.ok(await p.locator('.pxd-tabs .pxd-tab.on').textContent().then((t) => t.includes(`Day ${m.day}`)), `Day ${m.day}'s tab is picked`);
       await p.click(`.lab-card[onclick*="'${m.id}'"] .lab-open`);
       // 🧰 with a Lien Desk, the Practice Lab is the job itself: a work order done in the desk's tools, graded from the work
       if (await p.evaluate((id) => !!(window.CSJobs && HAS_DESK() && CSJobs.has(moduleById(id))), m.id)) {

@@ -1252,7 +1252,7 @@ function utilStrip(sc){
   const sheet = state.isAdmin ? "CSScore.openAdmin()" : "goto('scorecard')";
   return `<section class="dash-util">
     <div class="util-cards">
-      <div class="util-card"><span class="util-pill">Know Your Tools</span>${ktm ? `<button type="button" class="util-go" onclick="openModule(${kt.day},'${ktm.id}')">Start →</button>` : `<button type="button" class="util-go" onclick="goto('desk')">Start →</button>`}</div>
+      <div class="util-card"><span class="util-pill">Know Your Tools</span><p class="util-line">Every tool the course uses, and the ones to open every time you log in.</p>${ktm ? `<button type="button" class="util-go" onclick="openModule(${kt.day},'${ktm.id}')">Start →</button>` : `<button type="button" class="util-go" onclick="goto('desk')">Start →</button>`}</div>
     </div>
     <div class="kpi-strip" aria-label="${state.isAdmin ? "Course at a glance" : "Your progress"}">
       ${state.isAdmin ? tile(n, "Training days") : tile(pct + "%", "Program complete", `<i class="kpi-bar"><i style="width:${pct}%"></i></i>`)}
@@ -1289,7 +1289,7 @@ function viewDashboard(){
     <div class="ac-body"><div class="atlas-pills">${cats.map((c, k) => `<span class="atlas-pill ap-${k}">${esc(c)}</span>`).join("")}</div></div>
     <div class="ac-act ac-atlas-act"><a class="atlas-open" href="${KB_URL}" target="_blank" rel="noopener">Open ↗</a></div></article>`;
   const cards = COURSE.days.map((d) => dayCardHtml(d, sc)).concat(extra).slice(0, 7).concat(atlas);
-  return `<div class="acad-dash">${dashBanner()}${utilStrip(sc || { daysDone: 0 })}<div class="module-grid day-grid acad-grid">${cards.join("")}</div></div>`;
+  return `<div class="acad-dash">${dashBanner()}${utilStrip(sc || { daysDone: 0 })}<div class="module-grid day-grid acad-grid">${cards.join("")}</div>${window.CSLabDay ? CSLabDay.nextPill() : ""}</div>`;
 }
 /* ---------- 🧪 the Practice Lab (as in EA / PA and CM): every day's simulations, on their own page ---------- */
 function labStatus(m){
@@ -1947,9 +1947,10 @@ function render(){
 <script src="/js/ln-desk.js?v=2026.12.17ac"></script>
 <script src="/js/cs-case-profile.js?v=2026.12.17cw"></script>
 <script src="/js/cs-jobs.js?v=2026.12.17cw"></script>
+<script src="/js/cs-practice-days.js?v=2026.12.21"></script>
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js"></script>
-<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.21introcw">
+<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.21pxdcw">
 <script src="/js/lsh-fit-text.js?v=2026.12.17"></script>
     <!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an LSH admin presses it in the Portal -->
     <script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>
