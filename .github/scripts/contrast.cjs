@@ -71,6 +71,7 @@ const nextStep = async (pg) => {
   const check = async (what) => { await p.waitForTimeout(250); (await p.evaluate(audit)).forEach((x) => fail.push(`${what}: ${x}`)); };
   await p.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Cora', last: 'Contrast', b: 'B100926', exp: Date.now() + 300000 })));
   await p.waitForSelector('.day-card'); await check('dashboard');
+  await p.evaluate(() => { COURSE.days.forEach((d) => { state.trainee.dayProgress[d.day] = Object.assign({}, state.trainee.dayProgress[d.day], { opened: true }); }); saveTrainee(); render(); });   // (every day open: this walks each day as a trainee who has reached it; the day locks have their own check, locks.cjs)
   for (const day of [1, 2, 3]) {
     await p.click(`#day-${day} .module-start-btn`); await p.waitForSelector('.obj-list'); await check(`day ${day} objectives`);
     await p.click('.stage-bar .btn-primary'); await p.waitForSelector('.stage');

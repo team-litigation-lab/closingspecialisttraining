@@ -278,6 +278,12 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 .guide-pre pre{margin:0;padding:10px 12px;font:500 12.5px/1.5 'IBM Plex Mono',monospace;white-space:pre-wrap;}
 .stage-done .done-box{max-height:max(300px, calc(100vh - 380px));overflow-y:auto;}
 .done-count{font-weight:700 !important;color:var(--navy) !important;}
+/* 🔒 a day not open yet (dayLocked): its card, its Open Lessons entry and its Practice page tab */
+.ac-head .ac-st.ac-st-locked{background:#334155;}
+.mc-locked .module-start-btn{background:#475569 !important;color:#fff !important;}
+.ol-day h3 em.ol-lock{background:#334155;}
+.pxd-lock{margin:10px 0;padding:14px 18px;border:1px solid #CBD5E1;border-left:5px solid #334155;border-radius:12px;background:#F8FAFC;color:#1E293B;font:700 16px/1.45 'Inter',sans-serif;}
+.pxd-lock ul{margin:8px 0 0;padding-left:20px;font-weight:600;color:#334155;}
 .wrap-box{text-align:left;background:#FFFDF8;border:1px solid var(--orange-soft);border-radius:12px;padding:12px 16px;margin:6px auto 14px;max-width:720px;}
 .wrap-box h3{margin:0 0 6px;color:var(--navy);font-size:17px;}
 .wrap-box p{margin:0 0 8px !important;max-width:none !important;}
@@ -626,7 +632,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/lsh-session.js?v=1"></script>   <!-- 🔓 signed in until 8 hours with no activity (before the page reads its tokens) -->
 <script src="/js/lsh-tool-links.js?v=2026.12.22sim"></script>   <!-- 🔑 CaseWorX opens signed in: every link to it carries a fresh ticket, as in the CM course -->
 <script src="/js/cs-decks.js?v=2026.12.22ct"></script>
-<script src="/js/cs-practice.js?v=2026.12.22tr"></script>
+<script src="/js/cs-practice.js?v=2026.12.22pg3"></script>
 <script src="/js/hs-practice.js?v=2026.12.22ct"></script>
 <script src="/js/lv-practice.js?v=2026.12.03kc"></script>
 <script src="/js/portal-practice.js?v=2026.12.22sim"></script>
@@ -634,11 +640,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/cs-checks.js?v=2026.12.22ct"></script>
 <script src="/js/cs-presenter.js?v=2026.12.04ls"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
-<script src="/js/cs-scorecard.js?v=2026.12.22tr"></script>
+<script src="/js/cs-scorecard.js?v=2026.12.22pg2"></script>
 <script src="/js/cs-course.js?v=2026.12.22ct"></script>
 <script src="/js/lsh-scorecard.js?v=2026.12.03-eapa"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
-<script src="/js/lsh-admin-shell.js?v=2026.12.22a"></script>   <!-- 🛡 Admin in the EA / PA sections -->
-<script src="/js/cs-tracking.js?v=2026.12.09v5"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
+<script src="/js/lsh-admin-shell.js?v=2026.12.22pg"></script>   <!-- 🛡 Admin in the EA / PA sections -->
+<script src="/js/cs-tracking.js?v=2026.12.22pg"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
 <script src="/js/cs-scorecard-setup.js?v=2026.12.03-cmfeat"></script>
 <script src="/js/ln-desk-cases.js?v=2026.12.22sim"></script>
 <style>html.lsh-booting #app{visibility:hidden;}
@@ -906,7 +912,7 @@ async function api(path, body){
   const h = authHeaders();
   const r = await fetch(path, {method:"POST", headers:h, body:JSON.stringify(body || {})});
   const j = await r.json().catch(() => ({}));
-  if(r.status === 401 && path.startsWith("/api/storage")){ await logout(); throw new Error("Sign-in required"); }
+  if(r.status === 401 && path.startsWith("/api/storage")){ await logout({ expired: true }); throw new Error("Sign-in required"); }
   // 🚫 the LSH Training Portal revoked or suspended this program for the trainee (worker.js access:blocked), or ⏸ a trainer
   // here removed their access (access-paused): the page closes with that screen instead of carrying on
   if(r.status === 403 && (j.code === "access-offboarded" || j.code === "access-paused") && state.traineeId && !state.isAdmin){
@@ -930,13 +936,32 @@ async function authStatus(){
 function tokenSubject(tok){ const p = String(tok || "").split("."); return p.length === 4 ? decodeURIComponent(p[1]) : ""; }
 function setAdminToken(tok){ state.adminToken = tok || ""; state.isAdmin = !!tok; store(TOKEN_KEYS.admin, state.adminToken); }
 function setTraineeToken(tok){ state.authToken = tok || ""; state.traineeId = tokenSubject(tok); store(TOKEN_KEYS.trainee, state.authToken); }
-async function logout(){
+// ⎋ Sign out: what is still waiting to be saved (a result just graded, an answer just typed) is saved first, with the
+// sign-in, and only then is the sign-in cleared: a save left for later would go out with no sign-in and be refused (401).
+// (A sign-in the Worker already refused, { expired }, has nothing left to save with.)
+async function logout(opts){
+  if(!(opts && opts.expired) && !state.isAdmin && state.traineeId && !savesOff()){
+    const w = [];
+    if(saveTimer || traineeSaved < traineeRev) w.push(writeTrainee());
+    if(progressTimer || progressSaved < progressRev) w.push(writeProgress());
+    if(w.length) await Promise.race([Promise.all(w).catch(() => {}), new Promise((ok) => setTimeout(ok, 5000))]);
+  }
+  clearTimeout(saveTimer); clearTimeout(progressTimer); saveTimer = progressTimer = null;
   setAdminToken(""); setTraineeToken("");
   state.trainee = null; state.traineeId = ""; state.isAdmin = false; state.admin.rows = null;
   state.view = "login"; render();
 }
 function goto(view, arg){
   closeOverlay();
+  // 🔒 a locked day doesn't open: the trainee is told what is left and stays where they were (else the dashboard)
+  const into = dayOfView(view, view === "lab" ? arg : view === "day" ? arg : null);
+  if(into && dayLocked(into)){
+    toast(lockMsg(into));
+    if(state.openAt){ state.dayNum = state.openAt.dayNum; state.step = state.openAt.step; }
+    const here = dayOfView(state.view);
+    if(state.view !== "boot" && state.view !== "login" && (!here || !dayLocked(here))){ render(); return; }
+    view = "dashboard"; arg = undefined;
+  }
   // 📁 the Case Profile remembers the lesson step it was opened from (its ← Back to lessons returns there)
   if(view === "caseprofile" && state.view !== "caseprofile") state.cpFrom = state.view === "player" ? { day: state.dayNum, step: state.step } : null;
   state.view = view;
@@ -945,6 +970,8 @@ function goto(view, arg){
   if(view !== "desk" && view !== "lab") state.jobFrom = null;
   if((view === "day" || view === "player") && !dayByNum(state.dayNum)) state.view = "dashboard";
   if(state.traineeId && !POP) store(TOKEN_KEYS.last, JSON.stringify({view: state.view, dayNum: state.dayNum, step: state.step}));
+  if(state.view === "day" || state.view === "player") state.openAt = { dayNum: state.dayNum, step: state.step };
+  markOpened(dayOfView(state.view));
   render();
   window.scrollTo(0, 0);
 }
@@ -1120,26 +1147,87 @@ function stepsOf(d){
 const IS_CHECK = (m) => (m.kind === "practice" && /knowledge check/i.test(m.title || "")) || m.kind === "questions";
 // 📚 the LSH Knowledge Base, opened through the Training Portal's sign-in (as the Foundational Training opens it)
 const KB_URL = "https://cm-training-activity.pages.dev/api/launch?tool=kb";
-// ✍️ The day's Knowledge Check: it is linked from the last step and must be finished before the module can end.
+// ✍️ The day's Knowledge Check: it is linked from the last step and must be PASSED (CSScore.PASS, 80 or more) before the
+// module can end: an attempt below the pass mark doesn't complete the day.
 const IS_KC = (m) => m.kind === "practice" && /knowledge check/i.test(m.title || "");
-// (a day can have more than one: Day 4 has one for Settlement Negotiation and one for Reductions; every one must be done)
-const kcTaken = (m) => !!(((state.progress || {}).practice || {})[m.id]);
+// (a day can have more than one: Day 4 has one for Settlement Negotiation and one for Reductions; every one must be passed)
+const kcPassed = (m) => CSScore.kcPassed(m, state.progress);
+const KC_FIRST = `Finish the Knowledge Check first: pass it with ${CSScore.PASS} or more.`;
 function kcOf(d){ return stepMods(d).find(IS_KC); }
-function kcDone(d){ return state.isAdmin || stepMods(d).filter(IS_KC).every(kcTaken); }
-function kcStep(d){ const st = stepsOf(d), k = st.findIndex((s) => s.type === "module" && IS_KC(s.module) && !kcTaken(s.module)); return k >= 0 ? k : st.findIndex((s) => s.type === "module" && IS_KC(s.module)); }
-// 🏁 END of Module: the last step's button. It records the day once every module (the Knowledge Check included) is done.
+function kcDone(d){ return state.isAdmin || stepMods(d).filter(IS_KC).every(kcPassed); }
+function kcStep(d){ const st = stepsOf(d), k = st.findIndex((s) => s.type === "module" && IS_KC(s.module) && !kcPassed(s.module)); return k >= 0 ? k : st.findIndex((s) => s.type === "module" && IS_KC(s.module)); }
+// 🧪 the day's Practice Lab activities still to hand in (a job submitted, a simulation played through)
+function labsLeft(d){ return state.isAdmin ? [] : labMods(d).filter((m) => !CSScore.labIn(m, state.progress)); }
+const labName = (m) => typeof JOB === "function" && JOB(m) ? CSJobs.brief(m).title : labTitle(m);
+// ✅ a day is complete with its lessons done, its Knowledge Check passed and its Practice Lab handed in (CSScore.dayDone):
+// the dashboard, the Scorecard and the next day's lock all read it
+function dayDone(d, rec, prog){ return CSScore.dayDone(d, rec || state.trainee, prog || (rec ? {} : state.progress)); }
+// 🏁 END of Module: the last step's button. It records the day once every module is done, the Knowledge Check is passed
+// and the Practice Lab is handed in (what is left is named; the day completes by itself once the last piece lands: settleDays).
 function endModule(){
   const d = dayByNum(state.dayNum), steps = stepsOf(d);
-  if(!kcDone(d)){ toast("Finish the Knowledge Check first."); const k = kcStep(d); if(k >= 0 && k !== state.step){ recordStep(d, state.step, k); state.step = k; } return goto("player"); }
+  if(!kcDone(d)){ toast(KC_FIRST); const k = kcStep(d); if(k >= 0 && k !== state.step){ recordStep(d, state.step, k); state.step = k; } return goto("player"); }
   recordStep(d, state.step, steps.length);
   const p = ((state.trainee || {}).dayProgress || {})[d.day] || {};
-  if(!state.isAdmin && !p.done){ const left = stepMods(d).filter((m) => !(p.modules || {})[m.id]); if(left.length) toast(`Still to finish: ${left.map(modLabel).join(", ")}.`); }
+  if(!state.isAdmin && !p.done){ const left = stepMods(d).filter((m) => !(p.modules || {})[m.id]).map(modLabel).concat(labsLeft(d).map((m) => `the Practice Lab “${labName(m)}” (${JOB(m) ? "submit it" : "play it through"})`));
+    if(left.length) toast(`Still to finish: ${left.join(", ")}.`); }
   goto("dashboard");
+}
+// 🏁 a day whose END of Module was reached with a Practice Lab activity or the Knowledge Check pass still to come: it
+// completes as soon as that last piece lands (each one is saved through saveProgress)
+function settleDays(){
+  if(state.isAdmin || !state.trainee || !state.trainee.dayProgress) return;
+  COURSE.days.forEach((d) => {
+    const p = dayProg(d); if(p.done || !(p.step >= stepsOf(d).length) || !kcDone(d) || labsLeft(d).length) return;
+    const q = Object.assign({}, p, { modules: Object.assign({}, p.modules || {}) });
+    stepMods(d).filter(IS_KC).forEach((m) => { q.modules[m.id] = true; });
+    if(!stepMods(d).every((m) => q.modules[m.id])) return;
+    q.done = true; q.doneAt = new Date().toISOString(); state.trainee.dayProgress[d.day] = q;
+    toast(`Day ${d.day} completed. Nice work!`); saveTrainee();
+  });
 }
 function dayProg(d, rec){ const dp = ((rec || state.trainee) || {}).dayProgress || {}; return dp[d.day] || dp[String(d.day)] || {}; }
 function moduleDone(m, rec){ const p = dayProg(dayByNum(m.day), rec); return !!(p.modules && p.modules[m.id]); }
 function dayCount(d, rec){ return stepMods(d).filter((m) => moduleDone(Object.assign({ day: d.day }, m), rec)).length; }
-function dayStatus(d, rec){ const p = dayProg(d, rec); return p.done ? "done" : (dayCount(d, rec) || p.step) ? "open" : "new"; }
+function dayStatus(d, rec, prog){ const p = dayProg(d, rec); return dayDone(d, rec, prog) ? "done" : (dayCount(d, rec) || p.step) ? "open" : "new"; }
+/* 🔒 Day locks, as in the Property Damage course: a trainee's Day N+1 opens once Day N is complete (dayDone: its lessons,
+   its Practice Lab handed in, its Knowledge Check passed). A day the trainee already started or opened never re-locks, and
+   trainers (their 👁 Switch View included) open every day. Every way into a day asks it: goto('day' | 'player' | 'lab') (the
+   Day cards' Start, the Objectives page, Open Lessons, a guide, ▶ resume and a deep link all go through goto), the Practice
+   page's day tabs and 🧪 Next activity (js/cs-practice-days.js). */
+function dayStarted(d){ const p = dayProg(d); return !!(p.done || p.step || p.opened || stepMods(d).some((m) => (p.modules || {})[m.id])); }
+function dayLocked(d){
+  d = d && typeof d === "object" ? dayByNum(d.day) : dayByNum(d);
+  if(!d || state.isAdmin || !state.trainee) return false;
+  const i = COURSE.days.indexOf(d);
+  if(i <= 0 || dayStarted(d)) return false;
+  return !dayDone(COURSE.days[i - 1]);
+}
+// what the trainee still has to do on the day before, to open this one
+function lockMsg(d){
+  d = d && typeof d === "object" ? dayByNum(d.day) : dayByNum(d);
+  const before = (x) => COURSE.days[COURSE.days.indexOf(x) - 1], prev = before(d); if(!prev) return "";
+  let root = prev; while(before(root) && dayLocked(root)) root = before(root);   // (the day to finish first: the earliest one not complete)
+  const l = CSScore.leftOf(root, state.trainee, state.progress), left = [];
+  const ls = stepMods(root).filter((m) => !IS_KC(m)), done = ls.filter((m) => moduleDone(Object.assign({ day: root.day }, m))).length;
+  if(done < ls.length) left.push(`the lessons (${done} of ${ls.length} done)`);
+  l.labs.forEach((m) => left.push(`the Practice Lab “${labName(m)}” (${JOB(m) ? "submit it" : "play it through"})`));
+  if(l.kcs.length) left.push(`the Knowledge Check (pass it with ${CSScore.PASS} or more)`);
+  if(!left.length && l.lessons) left.push("🏁 END of Module");
+  return `🔒 Day ${d.day} opens once Day ${prev.day} is complete${root !== prev ? `, and Day ${prev.day} once Day ${root.day} is` : ""}. Still to do on Day ${root.day}: ${left.join(", ")}.`;
+}
+// the day a page belongs to (a day's Objectives, its steps, a Practice Lab activity)
+function dayOfView(view, arg){
+  if(view === "day") return dayByNum(Number(arg) || state.dayNum);
+  if(view === "player") return dayByNum(state.dayNum);
+  if(view === "lab"){ const m = moduleById(arg || state.labId); return m ? dayByNum(m.day) : null; }
+  return null;
+}
+// 🔓 a trainee opening a day keeps it open for good (dayProgress[day].opened)
+function markOpened(d){
+  if(!d || state.isAdmin || !state.trainee || savesOff() || dayProg(d).opened) return;
+  const dp = state.trainee.dayProgress; dp[d.day] = Object.assign({}, dp[d.day] || {}, { opened: true }); saveTrainee();
+}
 function pillFor(st){ return st === "done" ? '<span class="pill pill-done">✓ Completed</span>' : st === "open" ? '<span class="pill pill-open">In progress</span>' : '<span class="pill pill-new">Not started</span>'; }
 // The trainee's place in a day, and what moving on from a step records: a module is complete once they go past it,
 // the day once they finish its last step. A trainer moves freely and nothing is recorded.
@@ -1150,7 +1238,7 @@ function recordStep(d, from, to){
   if(to > from && steps[from] && steps[from].type === "module" && (steps[from].slide == null || steps[from].last)){ const m = steps[from].module; if((m.kind !== "lab" || LNDesk.stageDone(m.stage)) && (m.kind !== "netsheet" || LNDesk.sheetOk(m.stage)) && (!IS_KC(m) || kcDone(d))) p.modules[m.id] = true; }
   p.step = to; p.stepAt = new Date().toISOString();
   const was = !!p.done;
-  if(to >= steps.length && stepMods(d).every((m) => p.modules[m.id])) p.done = true;
+  if(to >= steps.length && stepMods(d).every((m) => p.modules[m.id]) && kcDone(d) && !labsLeft(d).length) p.done = true;
   if(p.done && !was){ p.doneAt = new Date().toISOString(); toast(`Day ${d.day} completed. Nice work!`); }
   dp[d.day] = p;
   state.trainee.lastActive = new Date().toISOString();
@@ -1207,7 +1295,7 @@ function showLessons(){
   overlay(`<div class="mh-day">📚 Open Lessons</div><div class="mh-title">${esc(COURSE.track || "Settlement and Liens Specialist Track")}</div>`,
     `<div class="ol-days">${COURSE.days.map((d) => { const st = state.isAdmin ? "new" : dayStatus(d), steps = stepsOf(d);
       const items = steps.map((s, i) => ({ s, i })).filter(({ s }) => s.type === "agenda" || s.type === "activity" || (s.type === "module" && !(s.slide > 0)));
-      return `<section class="ol-day ol-${st}"><h3><span>Day ${d.day}</span> ${esc(d.title)}${st === "done" ? ' <em class="ol-ok">✓ Completed</em>' : st === "open" ? ` <em class="ol-on">${dayCount(d)}/${stepMods(d).length}</em>` : ""}</h3>
+      return `<section class="ol-day ol-${st}"><h3><span>Day ${d.day}</span> ${esc(d.title)}${dayLocked(d) ? ` <em class="ol-lock" title="${esc(lockMsg(d))}">🔒 Locked</em>` : st === "done" ? ' <em class="ol-ok">✓ Completed</em>' : st === "open" ? ` <em class="ol-on">${dayCount(d)}/${stepMods(d).length}</em>` : ""}</h3>
         <ol>${items.map(({ s, i }) => `<li><button onclick="closeOverlay();state.dayNum=${d.day};state.step=${i};goto('player')">${s.type === "agenda" ? "📅 Training Agenda" : s.type === "activity" ? `🎯 ${esc(actTitle(s.module))}` : `${KIND[s.module.kind] ? KIND[s.module.kind].icon : "•"} ${esc(s.module.kind === "slides" ? s.module.title : modLabel(s.module))}`}${s.type === "module" && !state.isAdmin && moduleDone(s.module) ? " <span>✓</span>" : ""}</button></li>`).join("")}</ol></section>`; }).join("")}</div>`);
   const o = document.querySelector("#overlay .overlay-card"); if(o) o.classList.add("ol-ov");
 }
@@ -1245,14 +1333,14 @@ const SPARK = (lead) => `<svg class="hero-spark${lead ? " hero-spark-lead" : ""}
 // Where the trainee left off: the first day that isn't done and has been started, at its saved step.
 function resumeTarget(){
   if(state.isAdmin) return null;
-  const d = COURSE.days.find((x) => { const p = dayProg(x); return !p.done && (p.step || dayCount(x)); });
+  const d = COURSE.days.find((x) => { const p = dayProg(x); return !dayDone(x) && (p.step || dayCount(x)); });
   if(!d) return null;
   const steps = stepsOf(d), i = Math.max(0, Math.min(steps.length - 1, dayProg(d).step || 0));
   return { day: d.day, step: i, label: `Day ${d.day} · ${steps[i].title}` };
 }
 function resumeDay(){ const r = resumeTarget(); if(r){ state.dayNum = r.day; state.step = r.step; goto("player"); } }
 function dashBanner(){
-  const done = state.isAdmin ? 0 : COURSE.days.filter((d) => dayProg(d).done).length;
+  const done = state.isAdmin ? 0 : COURSE.days.filter((d) => dayDone(d)).length;
   const pct = Math.round(done / COURSE.days.length * 100), r = resumeTarget();
   return `<div class="dash-top">
     <div class="dash-hero">
@@ -1274,6 +1362,8 @@ function openModule(day, id){
   const m = d.modules.find((x) => x.id === id); if(!m) return;
   if(IS_VIDEO(m)) return openVideos(day, id);
   if(IS_LAB(m)) return goto("lab", id);
+  // 🔒 a guide or Know Your Tools on a day not open yet: read in a panel (the day itself stays locked)
+  if(dayLocked(d) && (m.kind === "guide" || m.kind === "tools")){ overlay(`<div class="mh-day">Day ${d.day} · ${esc(modLabel(m))}</div><div class="mh-title">${esc(m.title)}</div>`, moduleBody(Object.assign({ day: d.day }, m))); return; }
   const i = stepsOf(d).findIndex((s) => s.type === "module" && s.module.id === id); if(i < 0) return;
   state.dayNum = day; state.step = i; goto("player");
 }
@@ -1342,11 +1432,12 @@ function utilStrip(sc){
 // foot), then 🗂 Your Case, and the 📚 LSH Atlas (two columns wide) (the Knowledge Base) in the bottom-right corner.
 function dayCardHtml(d, sc){
   const st = state.isAdmin ? "new" : dayStatus(d), line = dayStatusLine(d, st, sc), v = videoMods(d).length, l = labMods(d).length;   // (the Practice page's count: its activities)
+  const lk = dayLocked(d), why = lk ? lockMsg(d) : "";
   const foot = [v ? `<button class="dc-foot" onclick="openVideos(${d.day})">📹 Video${v > 1 ? "s" : ""} <span>· ${v}</span></button>` : "", l ? `<button class="dc-foot dc-lab" onclick="openLabs(${d.day})">🧪 Practice Lab <span>· ${l}</span></button>` : ""].filter(Boolean);
-  return `<article class="module-card day-card acad-card mc-${st}" id="day-${d.day}">
-    <div class="ac-head"><div class="mh-title"><span class="ac-day">Day ${d.day}<i class="ac-dot"> · </i></span>${esc(d.title)}</div>${!state.isAdmin && st !== "new" ? `<span class="ac-st ac-st-${st}" title="${esc(line.replace(/<[^>]+>/g, ""))}">${st === "done" ? "✓" : `${dayCount(d)}/${stepMods(d).length}`}</span>` : ""}</div>
+  return `<article class="module-card day-card acad-card mc-${st}${lk ? " mc-locked" : ""}" id="day-${d.day}">
+    <div class="ac-head"><div class="mh-title"><span class="ac-day">Day ${d.day}<i class="ac-dot"> · </i></span>${esc(d.title)}</div>${lk ? `<span class="ac-st ac-st-locked" title="${esc(why)}" aria-label="Locked">🔒</span>` : !state.isAdmin && st !== "new" ? `<span class="ac-st ac-st-${st}" title="${esc(line.replace(/<[^>]+>/g, ""))}">${st === "done" ? "✓" : `${dayCount(d)}/${stepMods(d).length}`}</span>` : ""}</div>
     <div class="ac-body"><div class="module-icon" aria-hidden="true">${d.icon}</div><p class="ac-theme">${esc(d.theme)}</p></div>
-    <div class="ac-act"><button class="module-start-btn" onclick="goto('day',${d.day})">${st === "done" ? "Review" : st === "open" ? "Continue" : "Start"}</button><button class="module-topics-btn" onclick="showTopics(${d.day})">☰ Topics <span>· ${d.topics.length}</span></button></div>
+    <div class="ac-act"><button class="module-start-btn" onclick="goto('day',${d.day})"${lk ? ` title="${esc(why)}"` : ""}>${lk ? "🔒 Locked" : st === "done" ? "Review" : st === "open" ? "Continue" : "Start"}</button><button class="module-topics-btn" onclick="showTopics(${d.day})">☰ Topics <span>· ${d.topics.length}</span></button></div>
     <div class="ac-foot${foot.length > 1 ? " ac-split" : ""}">${foot.join("") || `<span class="dc-foot">📅 ${stepMods(d).length} lessons</span>`}</div>
   </article>`;
 }
@@ -1510,7 +1601,7 @@ function showTopics(n){
 // A day's Objectives page: what the trainee will be able to do, and the day's outline (the CM course's day page).
 function viewDay(){
   const d = dayByNum(state.dayNum);
-  const p = dayProg(d), resume = !state.isAdmin && p.step && !p.done;
+  const p = dayProg(d), resume = !state.isAdmin && p.step && !dayDone(d);
   return `<div class="day-headline"><span class="mono">Day ${d.day} of ${COURSE.days.length}</span><h1>Day ${d.day} · ${esc(d.title)}</h1></div>
     <section class="stage-shell">
       <div class="obj-wrap">
@@ -1529,7 +1620,7 @@ function viewDay(){
 function openDay(n){
   const d = dayByNum(n), p = dayProg(d), last = stepsOf(d).length - 1;
   state.dayNum = n;
-  state.step = !state.isAdmin && p.step && !p.done ? Math.min(p.step, last) : 0;
+  state.step = !state.isAdmin && p.step && !dayDone(d) ? Math.min(p.step, last) : 0;
   goto("player");
 }
 function stepTo(i){
@@ -1740,14 +1831,17 @@ function trainerNotes(d, s){
 }
 // The trainee's answers (process questions), kept in progress:<id> as { answers: { <module id>: [answer, …] } }.
 function answersOf(id, rec){ const a = ((rec || state.progress) || {}).answers || {}; return a[id] || []; }
-// progress:<id> (the process-question answers and the Lien Desk), saved a moment after the last change.
+// progress:<id> (the process-question answers and the Lien Desk), saved a moment after the last change; a graded result
+// (saveProgress(true): a Knowledge Check or simulation just finished) is saved at once.
 let progressTimer = null, progressRev = 0, progressSaved = 0;
-function saveProgress(){
+function saveProgress(now){
   if(state.isAdmin || !state.traineeId || !state.progress || savesOff()) return;
   progressRev++;
+  settleDays();
   clearTimeout(progressTimer);
-  progressTimer = setTimeout(() => writeProgress(), 600);
+  progressTimer = now ? null : setTimeout(() => writeProgress(), 600);
   try{ if(PROGRESS_CH) PROGRESS_CH.postMessage({ id: state.traineeId, progress: state.progress }); }catch(e){}
+  if(now) writeProgress();
 }
 function writeProgress(keep){
   clearTimeout(progressTimer); progressTimer = null;
@@ -1900,12 +1994,15 @@ async function loadAdmin(){
 const QUESTION_MODULES = ALL_MODULES.filter((m) => m.kind === "questions");
 // 🎯 A trainee's practice sessions (progress:<id> practice), best score per day: "🎯 D1 90 · D3 100".
 const PRACTICE_MODULES = ALL_MODULES.filter((m) => m.kind === "practice");
-function practiceLine(p){ const px = (p || {}).practice || {}; const got = PRACTICE_MODULES.filter((m) => px[m.id]); return got.length ? "🎯 " + got.map((m) => `D${m.day} ${px[m.id].best}`).join(" · ") : ""; }
+// (a hands-on job shows its last submission's score, never the live score of work not submitted yet: CSScore.jobScore)
+const isJobRec = (m, x) => !!((window.CSJobs && CSJobs.has(m)) || (x && x.job));
+function practiceLine(p){ const px = (p || {}).practice || {}; const got = PRACTICE_MODULES.filter((m) => px[m.id] && (!isJobRec(m, px[m.id]) || px[m.id].submitted)); return got.length ? "🎯 " + got.map((m) => `D${m.day} ${isJobRec(m, px[m.id]) ? CSScore.jobScore(m, px[m.id]) : px[m.id].best}`).join(" · ") : ""; }
 function answersHtml(id){
   const r = (state.admin.rows || []).find((x) => x.id === id), p = (state.admin.progress || {})[id], px = (p || {}).practice || {};
   // (everything in progress:<id> is written by the trainee's own page: a number is shown as a number, never as markup)
   const num = (v) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? n : 0; };
   const prac = PRACTICE_MODULES.filter((m) => px[m.id]).map((m) => { const x = px[m.id] || {}, runs = num(x.runs);
+    if(isJobRec(m, x)) return `<li><b>Day ${m.day} · ${esc(m.title)}</b>: ${x.submitted ? `submitted ${runs || 1}×, last submission ${num(CSScore.jobScore(m, x))}/100` : "worked on, not submitted yet"}</li>`;
     return `<li><b>Day ${m.day} · ${esc(m.title)}</b>: best ${num(x.best)}/100, last ${num(x.last)}/100 · ${runs} run${runs === 1 ? "" : "s"}</li>`; }).join("");
   return (prac ? `<h3 style="margin:4px 0 8px;color:var(--navy)">🎯 Practice sessions & simulations</h3><ul class="topic-list">${prac}</ul>` : "") + QUESTION_MODULES.map((m) => `<h3 style="margin:4px 0 8px;color:var(--navy)">Day ${m.day} · ${esc(m.title)}${p && p.answerGrades && p.answerGrades[m.id] ? ` · 🏅 ${num(p.answerGrades[m.id].score)}/100` : ""}</h3><ol class="topic-list">${m.questions.map((q, j) => `<li><b>${q.core ? "★ " : ""}${esc(q.q)}</b><div class="ans">${esc((answersOf(m.id, p)[j] || "").trim() || "(no answer)")}</div></li>`).join("")}</ol>`).join("");
 }
@@ -2022,6 +2119,7 @@ function viewPending(){
 function render(){
   const app = document.getElementById("app"); if(!app) return;
   let main;
+  { const d = dayOfView(state.view); if(d && dayLocked(d)){ toast(lockMsg(d)); state.view = "dashboard"; } }   // (a locked day, however it was reached)
   if(state.view === "boot") main = "";
   else if(state.view === "login" || (!state.isAdmin && !state.traineeId)) { state.view = "login"; app.innerHTML = window.portalGate.renderCard(); return; }
   else if(state.view === "pendingApproval") main = viewPending();
@@ -2075,8 +2173,8 @@ function render(){
 <script src="/js/ln-deck.js?v=2026.11.26"></script>
 <script src="/js/ln-desk.js?v=2026.12.22sim"></script>
 <script src="/js/cs-case-profile.js?v=2026.12.22tr"></script>
-<script src="/js/cs-jobs.js?v=2026.12.22sim"></script>
-<script src="/js/cs-practice-days.js?v=2026.12.21"></script>
+<script src="/js/cs-jobs.js?v=2026.12.22qa"></script>
+<script src="/js/cs-practice-days.js?v=2026.12.22pg"></script>
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js"></script>
 <link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.22tr">

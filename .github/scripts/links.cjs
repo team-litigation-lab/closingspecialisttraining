@@ -30,6 +30,7 @@ const failures = []; const fail = (m) => failures.push(m);
   const t = ticket({ first: 'Link', last: 'Walker' + String(Date.now()).slice(-5).replace(/\d/g, (d) => 'abcdefghij'[d]), b: 'B100926', exp: Date.now() + 5 * 60 * 1000 });
   await page.goto(BASE + '?ticket=' + encodeURIComponent(t));
   await page.waitForSelector('.day-card');
+  await page.evaluate(() => { COURSE.days.forEach((d) => { state.trainee.dayProgress[d.day] = Object.assign({}, state.trainee.dayProgress[d.day], { opened: true }); }); saveTrainee(); render(); });   // (every day open: this walks each day as a trainee who has reached it; the day locks have their own check, locks.cjs)
   await page.evaluate(() => { window.open = () => null; window.print = () => {}; });
 
   const r = await page.evaluate(async () => {
