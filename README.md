@@ -146,6 +146,7 @@ node .github/scripts/links.cjs http://localhost:8787/ --external
 1. Cloudflare → Workers & Pages → Create → import this repository (root directory: the repository root). The Worker is `closingspecialisttraining`, so the program is at `https://closingspecialisttraining.legalsupporthelp.workers.dev`.
 2. KV: the same `LSH_KV` namespace as the other programs (already in `wrangler.json`); every key is under `cs:`.
 3. Secrets (Settings → Variables and Secrets): `MASTER_ADMIN_PASSWORD` and `PORTAL_SSO_SECRET`, the same values as the Portal's.
+   - ✍️ **The AI writing review** (the e-mails of a submitted work order, 20% of its grade): `ANTHROPIC_API_KEY` sends it straight to the Claude API (Claude Opus 5.6, `claudeReview` in `worker.js`); `AI_GATEWAY_SECRET` (the Portal's value) sends it through the Portal's shared AI gateway, and is the fallback when the Claude API fails. With neither, work orders keep their rule-based grade.
 4. `/version` shows the deployed build and whether both secrets are set.
 
 `.assetsignore` keeps `worker.js`, `wrangler.json`, the Markdown files, `.github/`, `plan/` and `cards/build_pages.py` out of the published site.

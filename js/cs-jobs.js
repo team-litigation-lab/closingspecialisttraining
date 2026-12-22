@@ -168,7 +168,7 @@
     window.toast(r.score >= 80 ? `✅ Submitted to ${(window.LN_FIRM || {}).attorney || "your attorney"}: ${r.score}/100.` : `Submitted: ${r.score}/100. Passing is 80: read the review, finish the job and submit again.`);
     if(window.render) window.render();
   }
-  // ✍️ the AI writing review: the trainee's e-mails for this job, read against a rubric by the Portal's shared AI gateway
+  // ✍️ the AI writing review: the trainee's e-mails for this job, read against a rubric by Claude (straight from the Claude API, or the Portal's shared AI gateway)
   // (worker.js /api/ai-review). The grade becomes 80% the work (the rules above) and 20% the writing. Without AI (not
   // switched on, busy or offline) the job keeps its rule-based grade and says so.
   const AI_W = 0.2;

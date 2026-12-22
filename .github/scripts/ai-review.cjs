@@ -1,27 +1,43 @@
-// ✍️ The AI writing review (worker.js /api/ai-review, js/cs-jobs.js aiReview): a trainee's e-mails for a work order go to the
-// Portal's shared AI gateway and come back with a writing score that counts 20% of the grade. Runs its own copy of the site
-// with AI_GATEWAY_SECRET set, against a stand-in gateway; checks the secret is sent, the grade blends 80/20 and the review shows.
+// ✍️ The AI writing review (worker.js /api/ai-review, js/cs-jobs.js aiReview): a trainee's e-mails for a work order are read
+// by Claude and come back with a writing score that counts 20% of the grade. Runs its own copy of the site against a
+// stand-in Claude API and a stand-in Portal gateway, three ways:
+//   1. ANTHROPIC_API_KEY set: the review goes straight to the Claude API (key, version, model, JSON schema, fallbacks sent);
+//   2. only AI_GATEWAY_SECRET set: the review goes through the Portal's shared gateway, as before;
+//   3. both set and the Claude API fails: the gateway answers instead.
+// Each time the grade blends 80/20 and the review shows on the work order.
 // Usage: node .github/scripts/ai-review.cjs   (needs Playwright)
 const { chromium } = require('playwright');
 const http = require('node:http'), crypto = require('node:crypto'), path = require('node:path'), { spawn } = require('node:child_process');
 const assert = require('node:assert/strict');
 const b64u = (b) => Buffer.from(b).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(crypto.createHmac('sha256', 'portal-sso:ci-portal').update(p).digest())}`; };
-const GW = 8941, SITE = 8942;
-(async () => {
-  const seen = [];
-  const gw = http.createServer((req, res) => { let b = ''; req.on('data', (c) => (b += c)); req.on('end', () => {
-    const body = JSON.parse(b || '{}'); seen.push({ key: req.headers['x-gateway-key'], path: req.url, body });
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ success: true, model: 'stand-in', text: 'Here it is: ' + JSON.stringify({ score: 70, summary: 'Clear requests; add a sign-off.', items: [{ label: 'E-mail 1', score: 70, good: 'Names the client and DOL.', fix: 'Close with your name and the firm.' }] }) }));
-  }); }).listen(GW);
-  const site = spawn(process.execPath, [path.join(__dirname, 'server.mjs'), String(SITE)], { env: Object.assign({}, process.env, { MASTER_ADMIN_PASSWORD: 'ci-admin', PORTAL_SSO_SECRET: 'ci-portal', AI_GATEWAY_SECRET: 'gw-test', PORTAL_URL: `http://localhost:${GW}` }), stdio: 'ignore' });
+const GW = 8941;
+const REVIEW = { score: 70, summary: 'Clear requests; add a sign-off.', items: [{ label: 'E-mail 1', score: 70, good: 'Names the client and DOL.', fix: 'Close with your name and the firm.' }] };
+let claudeFails = false;
+const seen = [];
+const stub = http.createServer((req, res) => { let b = ''; req.on('data', (c) => (b += c)); req.on('end', () => {
+  const body = JSON.parse(b || '{}'); seen.push({ path: req.url, headers: req.headers, body });
+  res.setHeader('Content-Type', 'application/json');
+  if (req.url === '/v1/messages') {
+    if (claudeFails) { res.writeHead(529); return res.end(JSON.stringify({ type: 'error', error: { type: 'overloaded_error', message: 'Overloaded' } })); }
+    res.writeHead(200);
+    return res.end(JSON.stringify({ id: 'msg_1', type: 'message', role: 'assistant', model: body.model, stop_reason: 'end_turn',
+      content: [{ type: 'thinking', thinking: '', signature: 'x' }, { type: 'text', text: JSON.stringify(REVIEW) }] }));
+  }
+  res.writeHead(200);
+  res.end(JSON.stringify({ success: true, model: 'stand-in', text: 'Here it is: ' + JSON.stringify(REVIEW) }));
+}); });
+
+async function run(label, port, extraEnv) {
+  seen.length = 0;
+  const site = spawn(process.execPath, [path.join(__dirname, 'server.mjs'), String(port)], { env: Object.assign({}, process.env,
+    { MASTER_ADMIN_PASSWORD: 'ci-admin', PORTAL_SSO_SECRET: 'ci-portal', PORTAL_URL: `http://localhost:${GW}`, ANTHROPIC_BASE_URL: `http://localhost:${GW}` }, extraEnv), stdio: 'ignore' });
   await new Promise((r) => setTimeout(r, 2500));
   const browser = await chromium.launch();
   try {
     const p = await browser.newPage({ viewport: { width: 1366, height: 900 } });
     const errors = []; p.on('pageerror', (e) => errors.push(e.message));
-    await p.goto(`http://localhost:${SITE}/?ticket=` + encodeURIComponent(ticket({ first: 'Ada', last: 'Writer', b: 'B100926', exp: Date.now() + 300000 })));
+    await p.goto(`http://localhost:${port}/?ticket=` + encodeURIComponent(ticket({ first: 'Ada', last: 'Writer', b: 'B100926', exp: Date.now() + 300000 })));
     await p.waitForSelector('.day-card');
     await p.evaluate(() => goto('lab', 'd1-liens-lab')); await p.waitForSelector('.jb');
     const rules = await p.evaluate(() => { const x = LNDesk.job(), w = x.w, c = x.c;
@@ -29,15 +45,36 @@ const GW = 8941, SITE = 8942;
       x.docs.forEach((d) => { w.viewed[d.id] = true; }); return CSJobs.score(moduleById('d1-liens-lab')); });
     await p.click('.jb-score button[onclick^="CSJobs.submit"]');
     await p.waitForSelector('.jb-ai .jb-ai-s', { timeout: 20000 });
-    assert.equal(seen.length, 1, 'one call to the gateway'); assert.equal(seen[0].key, 'gw-test', 'the gateway secret is sent');
-    assert.equal(seen[0].path, '/api/ai-gateway'); assert.equal(seen[0].body.module, 'cs'); assert.ok(seen[0].body.json);
-    assert.match(seen[0].body.messages[0].text, /Request for Lien Verification/, 'the e-mails are what is reviewed');
     const rec = await p.evaluate(() => state.progress.practice['d1-liens-lab']);
     const want = Math.round(rules * 0.8 + 70 * 0.2);
-    assert.equal(rec.review.ai.score, 70); assert.equal(rec.review.work, rules); assert.equal(rec.last, want, `the grade blends the work and the writing (${rules} → ${want})`);
+    assert.equal(rec.review.ai.score, 70, label); assert.equal(rec.review.work, rules); assert.equal(rec.last, want, `${label}: the grade blends the work and the writing (${rules} → ${want})`);
     assert.match(await p.textContent('.jb-ai'), /Close with your name and the firm/);
     assert.match(await p.textContent('.jb-ai'), new RegExp(`= ${want}/100`));
     assert.deepEqual(errors, []);
-    console.log(`OK: the AI writing review reads the trainee's e-mails through the Portal's gateway and counts 20% (work ${rules}, writing 70, grade ${want}).`);
-  } finally { await browser.close(); site.kill(); gw.close(); }
+    return { rules, want, calls: seen.map((x) => x) };
+  } finally { await browser.close(); site.kill(); }
+}
+
+(async () => {
+  stub.listen(GW);
+  try {
+    // 1. Claude directly
+    let r = await run('Claude API', 8942, { ANTHROPIC_API_KEY: 'sk-test', AI_GATEWAY_SECRET: '' });
+    assert.equal(r.calls.length, 1, 'one call, to the Claude API'); let c = r.calls[0];
+    assert.equal(c.path, '/v1/messages'); assert.equal(c.headers['x-api-key'], 'sk-test', 'the API key is sent');
+    assert.equal(c.headers['anthropic-version'], '2026-10-21'); assert.match(c.headers['anthropic-beta'], /server-side-fallback-2026-07-01/);
+    assert.equal(c.body.model, 'claude-opus-5-6'); assert.equal(c.body.fallbacks, 'default');
+    assert.equal(c.body.output_config.format.type, 'json_schema'); assert.deepEqual(c.body.output_config.format.schema.required, ['score', 'summary', 'items']);
+    assert.match(c.body.system, /Closing Specialist/); assert.match(c.body.messages[0].content, /Request for Lien Verification/, 'the e-mails are what is reviewed');
+    // 2. the Portal's gateway alone (as before)
+    r = await run('gateway', 8943, { ANTHROPIC_API_KEY: '', AI_GATEWAY_SECRET: 'gw-test' });
+    assert.equal(r.calls.length, 1, 'one call, to the gateway'); c = r.calls[0];
+    assert.equal(c.path, '/api/ai-gateway'); assert.equal(c.headers['x-gateway-key'], 'gw-test', 'the gateway secret is sent');
+    assert.equal(c.body.module, 'cs'); assert.ok(c.body.json); assert.match(c.body.messages[0].text, /Request for Lien Verification/);
+    // 3. the Claude API is down: the gateway answers
+    claudeFails = true;
+    r = await run('fallback', 8944, { ANTHROPIC_API_KEY: 'sk-test', AI_GATEWAY_SECRET: 'gw-test' });
+    assert.deepEqual(r.calls.map((x) => x.path), ['/v1/messages', '/api/ai-gateway'], 'the Claude API first, then the gateway');
+    console.log(`OK: the AI writing review reads the trainee's e-mails with Claude (straight from the Claude API, through the Portal's gateway, and the gateway when the API fails) and counts 20% (work ${r.rules}, writing 70, grade ${r.want}).`);
+  } finally { stub.close(); }
 })().catch((e) => { console.error(e); process.exit(1); });
