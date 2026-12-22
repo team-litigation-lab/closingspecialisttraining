@@ -43,5 +43,5 @@ def run(key):
     print(key, "slides changed:", n)
 
 if __name__ == "__main__":
-    keys = sys.argv[1:] or [p.stem for p in sorted(HERE.glob("*.json")) if p.stem not in ("canva_ids", "lessons")]
+    keys = sys.argv[1:] or [p.stem for p in sorted(HERE.glob("*.json")) if p.stem not in ("canva_ids", "lessons", "transitions")]
     for k in keys: run(k)

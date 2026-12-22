@@ -11,7 +11,7 @@
     "ln1",
     7
    ],
-   "notes": ""
+   "notes": "Now Medicaid. It's easy to mix up with Medicare, so keep the two apart in your head. Medicaid is a joint federal and state program, and the rules change from state to state. We'll go from identifying Medicaid coverage to notifying the state agency, requesting the lien amount, applying the state's own rules, negotiating where that's allowed, and closing the case. Then we'll put Medicaid and Medicare side by side."
   },
   {
    "type": "content",
@@ -22,7 +22,7 @@
     "Recovery is limited to the Settlement's Medical Portion (Arkansas v. Ahlborn, 2006); each State sets its own Formula",
     "A Medicaid Managed-care Plan may handle the Recovery itself"
    ],
-   "notes": "Medicaid is the state's health program for people with limited income. When Medicaid pays for care related to the accident, the state has a statutory right to be repaid from the settlement, so it is a lien you must find on every file. Two things to know. First, the U.S. Supreme Court held in Arkansas versus Ahlborn in 2006 that the state can recover only from the part of the settlement that represents medical care, and each state sets its own formula for that. Second, many clients are in a Medicaid managed-care plan, and that plan may handle the recovery itself rather than the state agency. The attorney decides any argument about the formula; your job is to find the lien and get the numbers.",
+   "notes": "Medicaid is the state's health program for people with limited income. When it pays for care related to the accident, the state has a statutory right to be repaid from the settlement, so it's a lien you have to look for on every file. Two things to know. First, the U.S. Supreme Court held in Arkansas v. Ahlborn, in 2006, that the state can recover only from the part of the settlement that represents medical care. Each state sets its own formula for that. Second, many clients are in a Medicaid managed-care plan, and that plan may handle the recovery itself instead of the state agency. Any argument about the formula is the attorney's call. Your job is to find the lien and get the numbers.",
    "src": [
     "ln1",
     7
@@ -39,7 +39,7 @@
     "Get the itemized Payment Ledger: only Accident-related Charges",
     "Get the Final Lien Amount in Writing before Disbursement"
    ],
-   "notes": "To identify a Medicaid lien, ask the client at intake and look for a Medicaid card or a managed-care plan card. Check the hospital and provider bills for Medicaid payments, because clients do not always mention it. Then notify the state Medicaid recovery unit, or the contractor it uses, of the claim. Ask for the itemized payment ledger and check that only accident-related charges are on it; anything unrelated should come off. And as with every lien, get the final amount in writing before anything is disbursed.",
+   "notes": "To spot a Medicaid lien, start at intake. Ask the client, and look for a Medicaid card or a managed-care plan card. Then check the hospital and provider bills for Medicaid payments, because clients don't always mention it. Once you know Medicaid's involved, notify the state Medicaid recovery unit, or the contractor it uses, about the claim. Ask for the itemized payment ledger and go through it. Only accident-related charges belong there, so anything unrelated should come off. And as with every lien, you get the final amount in writing before anything is disbursed.",
    "src": [
     "ln1",
     7
@@ -76,7 +76,7 @@
      ]
     ]
    },
-   "notes": "Now the Medicaid workflow. Step one is identifying Medicaid coverage. The client may qualify as low-income, as a child under EPSDT coverage, as disabled, or as pregnant. Look for state Medicaid cards and Medicaid EOBs. Remember that Medicaid is the payer of last resort, which means other coverage, including the settlement, is expected to pay first.",
+   "notes": "On to the Medicaid workflow, and step one is identifying Medicaid coverage. A client can qualify in a few ways. They may be low-income. They may be a child with EPSDT coverage. They may be disabled, or pregnant. In the file, you're looking for state Medicaid cards and Medicaid EOBs. And keep one idea in mind the whole way through: Medicaid is the payer of last resort. That means other coverage, and that includes the settlement, is expected to pay first.",
    "src": [
     "ln2",
     63
@@ -86,7 +86,7 @@
    "type": "content",
    "kicker": "Medicaid Lien Workflow – Step by Step",
    "title": "Notify the State Medicaid Agency",
-   "notes": "Step two is notifying the state Medicaid agency's recovery unit. Provide the accident details, attorney information and the claim status. Each state has its own Medicaid recovery process, so check which unit handles recovery in the client's state and what forms it requires before you send anything.",
+   "notes": "Step two is notifying the state Medicaid agency, and specifically its recovery unit. Not just anyone at the agency. The recovery unit is who needs to hear from us. You give them the accident details and the attorney information. Between them, those tell the unit what happened and who's handling the case for the client.",
    "src": [
     "ln2",
     63
@@ -102,7 +102,7 @@
    "type": "content",
    "kicker": "Medicaid Lien Workflow – Step by Step",
    "title": "Notify the State Medicaid Agency",
-   "notes": "Step two is notifying the state Medicaid agency's recovery unit. Provide the accident details, attorney information and the claim status. Each state has its own Medicaid recovery process, so check which unit handles recovery in the client's state and what forms it requires before you send anything.",
+   "notes": "Add the claim status to that, so they know where the case stands. Then there's the catch. Each state has its own Medicaid recovery process. So before you send anything, check which unit handles recovery in the client's state, and what forms that unit requires. Don't assume one state does it the same way as another. Check first, then send.",
    "src": [
     "ln2",
     63
@@ -123,7 +123,7 @@
     "Total Lien Amount claimed",
     "📌 Medicaid Liens are limited to Medical Expenses only"
    ],
-   "notes": "Step three is requesting the Medicaid lien amount. Ask for the statutory lien calculation. Medicaid provides the accident-related medical payments and the total lien amount it claims. Medicaid liens are limited to medical expenses only, so review the list and make sure nothing else has been included in the amount claimed.",
+   "notes": "Once Medicaid knows about the case, step three is getting the number. You request the lien amount, and what you're really asking for is the statutory lien calculation. What comes back from Medicaid is two things: the accident-related medical payments, and the total lien amount it's claiming. Don't just take that total and move on. Medicaid liens are limited to medical expenses only. So go through the list and make sure nothing else has crept into the amount claimed. If it isn't a medical expense, it doesn't belong there.",
    "src": [
     "ln2",
     63
@@ -133,7 +133,7 @@
    "type": "content",
    "kicker": "Medicaid Lien Workflow – Step by Step",
    "title": "Apply State-Specific Rules",
-   "notes": "Step four is applying the state-specific rules. Medicaid lien rules vary by state. Some states allow proportional reductions, attorney fee offsets or client hardship considerations. State law controls how any reduction is calculated, so the attorney decides which rule applies to the file. Your job is to know the state and gather the numbers.",
+   "notes": "This is step four, and it's where the client's state really starts to matter. Medicaid lien rules vary by state, so what's available on one file may not be on the next. Some states allow proportional reductions. Some allow attorney fee offsets. Either one can make a real difference to what the client takes home, but only where the client's state allows it.",
    "src": [
     "ln2",
     63
@@ -149,7 +149,7 @@
    "type": "content",
    "kicker": "Medicaid Lien Workflow – Step by Step",
    "title": "Apply State-Specific Rules",
-   "notes": "Step four is applying the state-specific rules. Medicaid lien rules vary by state. Some states allow proportional reductions, attorney fee offsets or client hardship considerations. State law controls how any reduction is calculated, so the attorney decides which rule applies to the file. Your job is to know the state and gather the numbers.",
+   "notes": "Some states also weigh client hardship. Whichever of these applies, state law controls how the reduction is calculated. That's why the attorney decides which rule applies to the file, not you. Your job is simpler: know the client's state, and gather the numbers. Next, negotiating, in the states that allow it.",
    "src": [
     "ln2",
     63
@@ -163,7 +163,7 @@
    "type": "content",
    "kicker": "Medicaid Lien Workflow – Step by Step",
    "title": "Negotiate (If Allowed)",
-   "notes": "Step five is negotiating, if the state allows it. Negotiation depends on the state statute. Consider the settlement amount, the attorney fees and costs, and the client's net recovery when building the request. The warning matters: not all states allow negotiation, so confirm with the attorney before you ask for a reduction.",
+   "notes": "Negotiating is step five, but only if the state allows it. Whether you can negotiate at all depends on the state statute. Where it's allowed, you're building a request, and you build it on the numbers. Start with the settlement amount. Then add the attorney fees and costs. Together, they show what the case brought in and what it cost to get there.",
    "src": [
     "ln2",
     63
@@ -179,7 +179,7 @@
    "type": "content",
    "kicker": "Medicaid Lien Workflow – Step by Step",
    "title": "Negotiate (If Allowed)",
-   "notes": "Step five is negotiating, if the state allows it. Negotiation depends on the state statute. Consider the settlement amount, the attorney fees and costs, and the client's net recovery when building the request. The warning matters: not all states allow negotiation, so confirm with the attorney before you ask for a reduction.",
+   "notes": "The third number is the client's net recovery, what John Doe actually walks away with. Put those three together and you've got the basis for your request. Now the warning, because it matters. Not all states allow negotiation. So before you ask for any reduction, confirm with the attorney that you can. It's one quick check, and it keeps you from asking for something the state doesn't allow.",
    "src": [
     "ln2",
     63
@@ -193,7 +193,7 @@
    "type": "content",
    "kicker": "Medicaid Lien Workflow – Step by Step",
    "title": "Payment & Case Closure",
-   "notes": "Step six is payment and case closure. Submit payment to the state Medicaid agency and obtain the lien release and satisfaction confirmation. Upload the documents to the case file and the lien tracking system. The case is not closed until the lien release is confirmed, so keep following up until it is in the file.",
+   "notes": "Step six closes out the Medicaid workflow: payment and case closure. You submit payment to the state Medicaid agency. But sending the money is only half of it. You also need two things back. One is the lien release. The other is the satisfaction confirmation. They're your receipts, the proof that the lien has been paid.",
    "src": [
     "ln2",
     63
@@ -209,7 +209,7 @@
    "type": "content",
    "kicker": "Medicaid Lien Workflow – Step by Step",
    "title": "Payment & Case Closure",
-   "notes": "Step six is payment and case closure. Submit payment to the state Medicaid agency and obtain the lien release and satisfaction confirmation. Upload the documents to the case file and the lien tracking system. The case is not closed until the lien release is confirmed, so keep following up until it is in the file.",
+   "notes": "Once you have them, upload the documents to two places, the case file and the lien tracking system. And here's the rule to hold onto. The case is not closed until the lien release is confirmed. Paid doesn't mean closed. So if the release hasn't come in, you keep following up until it's in the file. Next, an example of how this runs in some states.",
    "src": [
     "ln2",
     63
@@ -223,7 +223,7 @@
    "kicker": "Medicaid",
    "title": "Example Process in Some States",
    "numbered": true,
-   "notes": "Here is an example process from some states. Report the claim to the state Medicaid recovery unit. Receive the notice of lien. Once the case settles, get the final lien amount to negotiate or pay. Submit settlement details, including attorney fees, case expenses and the total recovery. After paying, obtain a lien release. Ask the group: which step do people most often skip at the very end?",
+   "notes": "Let me walk you through an example of the Medicaid process. It's how things run in some states, so treat it as one example, not a rule for everywhere. First, you report the third-party liability claim to the state Medicaid recovery unit. Then the Medicaid office places a lien on the case, and you receive the notice of Medicaid lien. That notice is your sign that Medicaid has an interest in the case.",
    "type": "content",
    "src": [
     "hs4",
@@ -238,7 +238,7 @@
    "kicker": "Medicaid",
    "title": "Example Process in Some States",
    "numbered": true,
-   "notes": "Here is an example process from some states. Report the claim to the state Medicaid recovery unit. Receive the notice of lien. Once the case settles, get the final lien amount to negotiate or pay. Submit settlement details, including attorney fees, case expenses and the total recovery. After paying, obtain a lien release. Ask the group: which step do people most often skip at the very end?",
+   "notes": "Two more steps sit in the middle. Once the case is settled, Medicaid provides a final lien amount, and that's the number you negotiate or pay. Then you submit the final settlement details to Medicaid, with a breakdown of the attorney fees, the case expenses and the total recovery amount. Have those numbers ready before you get there.",
    "type": "content",
    "src": [
     "hs4",
@@ -254,7 +254,7 @@
    "kicker": "Medicaid",
    "title": "Example Process in Some States",
    "numbered": true,
-   "notes": "Here is an example process from some states. Report the claim to the state Medicaid recovery unit. Receive the notice of lien. Once the case settles, get the final lien amount to negotiate or pay. Submit settlement details, including attorney fees, case expenses and the total recovery. After paying, obtain a lien release. Ask the group: which step do people most often skip at the very end?",
+   "notes": "And the last step. Quick question first. Which step do you think people most often skip at the very end? (Give them a few seconds.) After you pay Medicaid's lien, you obtain a lien release, and that's what finalizes the process. Paying the lien doesn't close it out. The release does, so don't treat the lien as done until you have it.",
    "type": "content",
    "src": [
     "hs4",
@@ -269,7 +269,7 @@
    "type": "section",
    "kicker": "Part 4",
    "title": "Medicaid vs Medicare",
-   "notes": "To finish, we compare Medicaid and Medicare side by side, and then look at dual-eligible beneficiaries, the clients who have both. Knowing which program pays first and which one recovers first will help you read the liens correctly and make sure neither program is missed at closing.",
+   "notes": "To finish this section, we'll put Medicaid and Medicare side by side. Some clients have both. They're called dual-eligible beneficiaries, and they're the files where this comparison really earns its keep. When both programs are involved, you need to know which one pays first and which one recovers first. That's what helps you read the liens correctly, and it's how you make sure neither program gets missed at closing.",
    "src": [
     "hs4",
     54
@@ -278,7 +278,7 @@
   {
    "kicker": "Medicaid vs Medicare",
    "title": "Medicaid vs Medicare",
-   "notes": "This table pulls the two programs together. Medicaid is income-based, jointly funded by federal and state governments, state-administered, low or no cost, with coverage that varies by state, and it can recover from third-party payers. Medicare covers people sixty-five and older or younger people with certain disabilities, is federally funded and administered, has premiums, deductibles and copays, and recovers under the MSP Act.",
+   "notes": "The first half of the comparison is about who qualifies and who's in charge. Medicaid is income-based. Medicare covers people 65 and older, or younger people with certain disabilities. On funding, Medicaid is a joint federal and state effort, and the state administers it under federal guidelines. Medicare is federally funded and federally administered. If you need a quick way to keep them apart, Medicaid is state-run and Medicare is federal.",
    "type": "content",
    "src": [
     "hs4",
@@ -312,7 +312,7 @@
   {
    "kicker": "Medicaid vs Medicare",
    "title": "Medicaid vs Medicare",
-   "notes": "This table pulls the two programs together. Medicaid is income-based, jointly funded by federal and state governments, state-administered, low or no cost, with coverage that varies by state, and it can recover from third-party payers. Medicare covers people sixty-five and older or younger people with certain disabilities, is federally funded and administered, has premiums, deductibles and copays, and recovers under the MSP Act.",
+   "notes": "The second half of the table starts with cost. Medicaid is low or no cost, and its coverage is comprehensive, though it varies by state. Medicare has premiums, deductibles and copayments, and its coverage is divided into Parts A, B, C and D. For your work, though, the last row is the one to remember. Medicaid can recover from third-party payers. Medicare recovers under the MSP Act. Either way, the program that paid has a way to get its money back, so treat both as liens to resolve.",
    "type": "content",
    "src": [
     "hs4",

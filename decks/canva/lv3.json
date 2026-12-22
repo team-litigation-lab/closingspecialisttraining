@@ -59,7 +59,7 @@
    "kicker": "Entities Involved",
    "title": "Participating Entities",
    "lead": "Several Entities can place a Lien on a Client's Injury Claim to ensure they are reimbursed once a Settlement is reached. These Liens represent a Legal Right to a Portion of the Settlement Funds for the Payment of Services rendered or Costs incurred.",
-   "notes": "Now we cover who can place a lien on a claim. Several types of entities can hold a lien, and each one represents a legal right to a portion of the settlement for services rendered or costs incurred. Knowing who the lienholder is shapes who you contact and what documents you request. For example, a provider lien and a lien owned by a funding company are verified with different parties. Ask the group to name as many types of lienholders as they can before we go through them.",
+   "notes": "Lots of different players can put a lien on a client's claim. What they share is a legal right to part of the settlement, for services they rendered or costs they incurred. Knowing who the lienholder is shapes who you contact and what documents you ask for. A lien held by a provider and a lien owned by a funding company, for example, get verified with different parties. Before we go through them, over to you. How many types of lienholders can you name? (Give them a minute.)",
    "type": "content",
    "src": [
     "lv3",
@@ -70,7 +70,7 @@
    "kicker": "Participating Entities",
    "title": "Medical Providers",
    "lead": "Doctors, Chiropractors, and Other Medical Professionals who provided Care on a Lien Basis can claim Reimbursement for their Services from the Settlement. These Liens ensure that the Medical Professionals are compensated for the Treatments provided to the Client without Upfront Payment.",
-   "notes": "First, medical providers. Doctors, chiropractors and other professionals who treated the client on a lien basis can claim reimbursement from the settlement. Treating on lien means the client did not pay upfront, and the provider waits for the case to resolve. These are among the most common liens a Settlement and Liens Specialist sees. For example, a chiropractor who treated the client for months after the accident will expect payment from the settlement. Ask trainees: why would a provider agree to wait for payment?",
+   "notes": "Medical providers come first, and they're among the most common liens you'll see in this role. Doctors, chiropractors and other professionals who treated the client on a lien basis can claim reimbursement from the settlement. Treating on a lien means the client didn't pay upfront, and the provider waits for the case to resolve. If a chiropractor treated John Doe for months after his accident, for example, that chiropractor will expect payment from his settlement. Quick question for you. Why would a provider agree to wait for payment at all? (Listen for: the lien makes sure they're paid from the settlement.)",
    "type": "content",
    "src": [
     "lv3",
@@ -81,7 +81,7 @@
    "kicker": "Participating Entities",
    "title": "Hospitals",
    "lead": "Hospitals can place Liens for the Services they rendered, including Emergency Care, Surgeries, and any Other Medical Treatments. In some Cases, the Hospital may place a Lien even if Health Insurance covered some Costs, depending on State Laws and Specific Agreements.",
-   "notes": "Next, hospitals. Hospitals can place liens for emergency care, surgeries and other treatment. Note the point on the slide: in some cases a hospital may place a lien even when health insurance covered part of the costs, depending on state law and specific agreements. That is exactly why we verify instead of assuming. A hospital lien may show the full billed charges while the insurer already paid a portion. Your job is to confirm what is actually owed and flag anything unusual to the attorney.",
+   "notes": "Hospitals can place liens for the care they gave, whether that's emergency care, surgery or any other treatment. Here's the part to watch. In some cases, a hospital may place a lien even when health insurance covered some of the costs. Whether it can depends on state law and the specific agreements involved. That's exactly why we verify instead of assuming. A hospital lien can show the full billed charges when the insurer has already paid a portion. Your job is to confirm what's actually owed, and to flag anything unusual to the attorney.",
    "type": "content",
    "src": [
     "lv3",
@@ -136,7 +136,7 @@
    "kicker": "Participating Entities",
    "title": "Third Party Lien Funders",
    "lead": "Private Companies that provide Loans or Cash Advances for Medical Bills or Legal Fees in Exchange for a Claim against the Settlement.",
-   "notes": "Third-party lien funders are private companies that provide loans or cash advances for medical bills or legal fees in exchange for a claim against the settlement. They are not the treating provider, so their paperwork and balances look different. Always get a current figure in writing close to disbursement. A common mistake is paying the provider directly when the right to payment actually belongs to the funder. Next, we look at duplicate liens, where this often matters.",
+   "notes": "Third-party lien funders are private companies that give loans or cash advances for medical bills or legal fees, and in return they get a claim against the settlement. They aren't the treating provider, so expect their paperwork and their balances to look different. Two habits to build. Always get a current figure from them in writing, close to disbursement. And watch for the common mistake you just heard about: paying the provider directly when the right to payment actually belongs to the funder. You'll see an example of that next.",
    "type": "content",
    "src": [
     "lv3",
@@ -192,7 +192,7 @@
    "bullets": [
     "This Scenario occurs when Medical Providers sell their Invoices, transferring their Rights to reimbursement to a Third-party Entity, typically a Lienholder or a Medical Finance Company."
    ],
-   "notes": "In this example, the liens are handled by RDG Holdings, LLC instead of the facility itself. This happens when a medical provider sells its invoices, transferring its right to reimbursement to a third party such as a lienholder or medical finance company. Practically, the verification request goes to that company, not the clinic. Ask the group: if the clinic says the account is zero, does that mean nothing is owed? Not necessarily, because the balance may now sit with the funder.",
+   "notes": "In this example, the liens are handled by RDG Holdings, LLC, not by the facility itself. That happens when a medical provider sells its invoices. Its right to reimbursement moves to a third party, typically a lienholder or a medical finance company. In practice, that means your verification request goes to that company, not to the clinic. One for the room. The clinic tells you the account is at zero. Does that mean nothing's owed? (Listen for: not necessarily, the balance may now sit with the funder.)",
    "type": "content",
    "src": [
     "lv3",
@@ -229,7 +229,7 @@
    "kicker": "Process Flow",
    "title": "Check for Duplicate Liens",
    "lead": "In some Cases, the Same Medical Bill may be sold to Multiple Parties, resulting in Duplicate Liens. Ensure that there is only one Valid Lienholder for the Same Set of Services.",
-   "notes": "Now duplicate liens. Sometimes the same medical bill gets sold to more than one party, and you end up with two lienholders claiming the same services. There should only be one valid lienholder for any given set of services. If we pay both, the client's net is reduced twice for the same treatment. Watch for liens with the same dates of service and similar amounts from different companies. Ask trainees: what would make you suspect a duplicate?",
+   "notes": "The same medical bill can sometimes be sold to more than one party, and then you've got two lienholders claiming the same services. There should only ever be one valid lienholder for a given set of services. If we pay both, the client's net gets cut twice for the same treatment. Have a think. What would make you suspect a duplicate? (Listen for: the same dates of service and similar amounts from different companies.) That's the pattern to watch for, and when you spot it, stop and look closer.",
    "type": "content",
    "src": [
     "lv3",
@@ -240,7 +240,7 @@
    "kicker": "Process Flow",
    "title": "Request Lien Documentation",
    "lead": "Request Lien Documentation from all Lien Claimants, including the Lien Agreement, Proof of Assignment from the Medical Provider, and supporting Filings or Notices. Compare Dates and Details to find Inconsistencies or Duplications.",
-   "notes": "When you suspect duplicates, request lien documentation from every claimant. That means the lien agreement, proof of assignment from the medical provider, and any supporting filings or notices. Then compare the dates and details side by side. If one assignment is dated before another, or the dates of service only partly overlap, those inconsistencies tell you where to dig. Do not decide who is valid on your own; document the conflict and escalate it.",
+   "notes": "Once you suspect a duplicate, ask every lien claimant for their documentation. That's the lien agreement, the proof of assignment from the medical provider, and any filings or notices that support their claim. Then put them side by side and compare the dates and details. Maybe one assignment is dated before the other. Maybe the dates of service only partly overlap. Those inconsistencies tell you where to dig. What you don't do is decide on your own which claimant is valid. Document the conflict and escalate it.",
    "type": "content",
    "src": [
     "lv3",
@@ -251,7 +251,7 @@
    "kicker": "Process Flow",
    "title": "Verify with the Original Provider",
    "lead": "Contact the Original Medical Provider to verify the Assigned Debt Party. Clarify if Multiple Lienholders were assigned or if an Administrative Error occurred, ensuring only Legitimate Lienholders claim the Payment.",
-   "notes": "Next, go back to the source. Contact the original medical provider and ask them to confirm who the debt was assigned to. Clarify whether multiple lienholders were assigned or whether it was an administrative error. The provider's confirmation, in writing, is what lets us pay only the legitimate lienholder. Ask the group: why is the provider the best party to settle a duplicate dispute?",
+   "notes": "Then go back to the source. Contact the original medical provider and ask them to confirm who they assigned the debt to. You want to know which of two things happened. Either they really did assign it to more than one lienholder, or there's been an administrative error. Get the provider's confirmation in writing, because that's what lets us pay only the legitimate lienholder. Let me ask you this. Why is the provider the best party to settle a duplicate dispute? (Give them a few seconds.)",
    "type": "content",
    "src": [
     "lv3",
@@ -316,7 +316,7 @@
    "kicker": "ChartSwap",
    "title": "What Is ChartSwap?",
    "lead": "ChartSwap is a Secure, HIPAA-compliant Platform designed to facilitate the Exchange of Medical Records, Bills, and Other Related Documents between requesting Parties and Healthcare Providers. It streamlines the Process of Fulfilling Medical Records Requests, especially in the Context of Insurance Claims, Personal Injury Cases, and Legal Proceedings.",
-   "notes": "ChartSwap is a secure, HIPAA-compliant platform for exchanging medical records, bills and related documents between requesting parties and healthcare providers. It streamlines records requests in insurance claims, personal injury cases and legal proceedings. Because it is HIPAA-compliant, it is a safe channel for protected health information. Some providers route requests through it rather than answering fax or email. Ask trainees whether they have seen ChartSwap requests in a file before.",
+   "notes": "ChartSwap is a secure, HIPAA-compliant platform for exchanging medical records, bills and related documents between requesting parties and healthcare providers. It's designed to make records requests easier to fulfill in insurance claims and legal proceedings, personal injury cases included. Because it's HIPAA-compliant, it's a safe channel for protected health information. And it matters to you because some providers route requests through ChartSwap rather than answering a fax or an email. Has anyone here seen a ChartSwap request in a file before? (Give them a few seconds.)",
    "type": "content",
    "src": [
     "lv3",
@@ -327,7 +327,7 @@
    "kicker": "ChartSwap",
    "title": "ChartSwap for Lien Documents",
    "lead": "In Cases where Medical Providers have placed Liens on Settlements or Judgments (common in Personal Injury Claims), ChartSwap facilitates the Exchange of Lien-related Documents. Providers can upload Bills or Lien Information, and Lienholders or Law Firms can access and download them for Verification.",
-   "notes": "ChartSwap also supports lien documents. When providers have placed liens on a settlement, they can upload bills or lien information, and law firms or lienholders can access and download them for verification. When you pull a document from the platform, it still goes through the same review: check the client, provider, dates and balance, then save it to the CMS. A common mistake is leaving it in your downloads folder.",
+   "notes": "ChartSwap isn't only for records. It handles lien documents too. When providers have placed liens on a settlement, they can upload bills or lien information, and law firms or lienholders can access and download them for verification. Anything you pull from ChartSwap gets the same review as any other document. Check the client, the provider, the dates and the balance, and then save it to the CMS. A common mistake is leaving it sitting in your downloads folder, where nobody else on the team can find it.",
    "type": "content",
    "src": [
     "lv3",
@@ -508,7 +508,7 @@
    "kicker": "Summary",
    "title": "Purpose and Relevance",
    "lead": "Verifying Lien Balances is essential in Legal and Financial Cases involving Medical Treatments. A Lien is a Legal Claim on Part of the Settlement owed to Healthcare Providers before the Client receives their Net Amount. This Verification ensures Accurate Allocation of Funds, safeguarding both the Client and the Company from Discrepancies.",
-   "notes": "Here we revisit the basics. A lien is a legal claim on part of the settlement, owed to healthcare providers before the client receives their net amount. Verification means getting the lienholder to confirm what is actually owed. That ensures accurate allocation of funds and protects both the client and the company from discrepancies. A common mistake is relying on an old bill amount from months ago. Ask the group: who gets paid first, the lienholders or the client?",
+   "notes": "A quick one to start us off. Who gets paid first, the lienholders or the client? (Listen for: the lienholders.) That order is why verification matters so much. A lien gives a healthcare provider a legal claim on part of the settlement, ahead of the client's net. Verifying means getting that lienholder to confirm what's actually owed. Do that, and the funds get allocated accurately, and both the client and the firm are protected from discrepancies. One common mistake is relying on an old bill amount from months ago. An old figure isn't a verified one.",
    "type": "content",
    "src": [
     "lv3",
@@ -519,7 +519,7 @@
    "kicker": "Summary",
    "title": "Impact on Settlements",
    "lead": "Unverified Liens can significantly reduce the Final Amount the Client takes Home. Therefore, the Verification Process ensures all Bills and Liens are legitimate and accounted for, preventing overpayment or double Payment.",
-   "notes": "This slide is about the client's bottom line. Every dollar of lien we pay comes out of the client's net, so an unverified lien can significantly reduce what they take home. Verification confirms each bill and lien is legitimate and accounted for. Picture a provider that was already paid by health insurance but still shows the full charge; without verification we could pay it twice. Ask trainees: what two problems does verification prevent? Overpayment and double payment.",
+   "notes": "Every dollar of lien we pay comes out of the client's net. That means an unverified lien can take a big bite out of what the client takes home. Verification is how you confirm that each bill and each lien is legitimate and accounted for. Say one of John Doe's providers was already paid by his health insurance, but its bill still shows the full charge. Without verification, we could pay that charge twice. Tell me, what two problems does verification protect us from? (Listen for: overpayment and double payment.)",
    "type": "content",
    "src": [
     "lv3",
@@ -574,7 +574,7 @@
    "kicker": "Summary",
    "title": "Key Takeaways",
    "lead": "Accuracy is Key: Keeping Accurate Records and verifying Liens ensures that Settlements are processed smoothly, reducing the Risk of Disputes or Overpayments.",
-   "notes": "First takeaway: accuracy is key. Accurate records and verified liens let settlements be processed smoothly and reduce the risk of disputes or overpayment. Every step we covered serves that goal. If you are ever unsure whether a number is current and confirmed in writing, treat it as unverified. Ask the group: what is one accuracy check you will add to your own routine this week?",
+   "notes": "Three things to take away from all this, starting with accuracy. Accurate records and verified liens are what let a settlement be processed smoothly, and they cut the risk of disputes or overpayment. Every step we've covered serves that goal. One simple rule: if you're ever unsure whether a number is current and confirmed in writing, treat it as unverified. Now think about your own routine. What's one accuracy check you'll add to it this week? (Give them a minute.)",
    "type": "content",
    "src": [
     "lv3",
@@ -585,7 +585,7 @@
    "kicker": "Summary",
    "title": "Key Takeaways",
    "lead": "Communication Matters: Regular and Clear Communication with Lienholders, Healthcare Providers, and Third-party Handlers is essential to the Lien Verification Process.",
-   "notes": "Second takeaway: communication matters. Regular and clear communication with lienholders, healthcare providers and third-party handlers keeps the verification process moving. That means clear requests, timely follow-ups and written confirmation of phone calls. A polite follow-up with the exact account details often gets a faster response than a vague second request. Ask trainees: which of these three groups do you contact most often?",
+   "notes": "The second is communication. Regular, clear communication with lienholders, healthcare providers and third-party handlers is what keeps verification moving. In practice, that means clear requests and timely follow-ups, and it means confirming phone calls in writing. When you do follow up, be polite and give the exact account details. That often gets a faster response than a vague second request. Of those three groups, which do you think you'll be contacting most often?",
    "type": "content",
    "src": [
     "lv3",
@@ -596,7 +596,7 @@
    "kicker": "Summary",
    "title": "Key Takeaways",
    "lead": "Preparedness: Having a Separate Tracker and Documentation for each Case ensures that you are always ready to resolve Discrepancies if something goes wrong during the Process.",
-   "notes": "Final takeaway: preparedness. Keep a separate tracker and documentation for each case so you are always ready to resolve a discrepancy if something goes wrong. When a lienholder disputes a balance at closing, the person with the saved documents, the written confirmation and the tracker resolves it quickly. To wrap up, take questions before we move on.",
+   "notes": "And the last one is preparedness. Keep a separate tracker and separate documentation for each case, so you're always ready to resolve a discrepancy if something goes wrong. Picture a lienholder disputing a balance at closing. The person who resolves it quickly is the one with the saved documents, the written confirmation and the tracker. Make that person you. That wraps up verification. What questions do you have before we move on?",
    "type": "content",
    "src": [
     "lv3",

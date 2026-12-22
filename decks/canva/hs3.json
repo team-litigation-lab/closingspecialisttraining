@@ -32,7 +32,7 @@
   {
    "kicker": "HI Subro Work Flow",
    "title": "HI Subro Work Flow",
-   "notes": "This is the health insurance subro work flow from start to finish, in two parts. It begins at intake. Then we open the third-party or first-party claim, prepare the client information, send the letter of representation and HIPAA, and put the health insurance company on notice. Notice that all of this happens early, long before there is any lien amount to review. Ask yourself: which of these steps depends on what the client told us at intake?",
+   "notes": "Time to put it all in order: the health insurance subro work flow, from start to finish. It begins at intake. From there, we open the claim, either third-party or first-party, and we prepare the client information. We'll take the rest a couple of steps at a time. As we go, keep one question in mind, because I'll come back to it in a minute. Which of these steps depends on what the client told us at intake?",
    "type": "content",
    "src": [
     "hs3",
@@ -47,7 +47,7 @@
   {
    "kicker": "HI Subro Work Flow",
    "title": "HI Subro Work Flow",
-   "notes": "This is the health insurance subro work flow from start to finish, in two parts. It begins at intake. Then we open the third-party or first-party claim, prepare the client information, send the letter of representation and HIPAA, and put the health insurance company on notice. Notice that all of this happens early, long before there is any lien amount to review. Ask yourself: which of these steps depends on what the client told us at intake?",
+   "notes": "Next, we send the LOR together with the HIPAA form, and we put the health insurance company on notice. Look at when all of this happens. It's early, long before there's any lien amount to review. None of it waits for a number. So, back to that question. Looking at everything up to this point, which steps depended on what the client told us at intake? (Pause for answers.)",
    "type": "content",
    "src": [
     "hs3",
@@ -61,7 +61,7 @@
   {
    "kicker": "HI Subro Work Flow",
    "title": "HI Subro Work Flow",
-   "notes": "Continuing the flow, we set up the health insurance subro claim, generate the subrogation letter, send it to the subrogation company, and then confirm receipt and follow up after sixty days. Keep in mind that the step seven slides later say to verify receipt within fifteen to thirty days. Treat the early call as confirming the letter arrived, and the later follow-up as chasing the lien itself.",
+   "notes": "Back to the flow for the second half. Once the health insurance company is on notice, we set up the health insurance subro claim, and then we generate the subrogation letter. Notice how the work shifts at this point. Up to now, it's mostly been about opening claims and giving notice. From here on, it's about the subrogation company, starting with getting that letter to them.",
    "type": "content",
    "src": [
     "hs3",
@@ -75,7 +75,7 @@
   {
    "kicker": "HI Subro Work Flow",
    "title": "HI Subro Work Flow",
-   "notes": "Continuing the flow, we set up the health insurance subro claim, generate the subrogation letter, send it to the subrogation company, and then confirm receipt and follow up after sixty days. Keep in mind that the step seven slides later say to verify receipt within fifteen to thirty days. Treat the early call as confirming the letter arrived, and the later follow-up as chasing the lien itself.",
+   "notes": "Then the subro letter goes to the subrogation company, and we confirm receipt and follow up after 60 days. Don't let the timing confuse you. Step seven of this process has you verify receipt within fifteen to thirty days, so it can look like two deadlines for the same thing. They're really two different calls. The early one confirms the letter arrived. The 60-day follow-up is where you chase the lien itself. Next up, the subro checklist.",
    "type": "content",
    "src": [
     "hs3",
@@ -90,7 +90,7 @@
    "kicker": "HI Subro Work Flow",
    "title": "Subro Checklist",
    "image": "/decks/canva/img/hs3/p05.png",
-   "notes": "This is the subrogation checklist you will use on intake. It asks whether the client has health insurance, whether an uninsured client should apply for Medicaid, whether the client wants to use their health insurance, whether we have copies of the card, and whether a letter of representation went out to start subrogation. Then it lists where treatment happened: ambulance, hospital, urgent care with its name, and any other treatment on health insurance.",
+   "notes": "You'll fill in this checklist at intake, so get to know it now. It opens with the insurance questions. Does the client have health insurance, and if not, should they apply for Medicaid? Do they want to use their health insurance? Have we got copies of the card? And has a letter of representation gone out to start subrogation? After that, it's about where they treated: the ambulance, the hospital, any urgent care along with its name, and any other treatment on health insurance.",
    "type": "content",
    "src": [
     "hs3",
@@ -112,7 +112,7 @@
    "kicker": "Fundamentals",
    "title": "Notice of Lien",
    "lead": "A Notice of Lien is a Correspondence from the Health Insurance Provider to the Law Firm, indicating that they may have settled Claims associated with the Accident and are expecting Reimbursement at the Conclusion of the Case.",
-   "notes": "Here we cover the notice of lien. It is correspondence from the health insurance provider to the law firm saying it may have paid claims tied to the accident and expects reimbursement when the case concludes. Treat it as an official claim against the recovery. Log it, save it to the file, and update your lien tracking. A notice is not yet the final amount; it tells us the plan has an interest.",
+   "notes": "Sooner or later, a notice of lien lands on your desk. It's a letter from the health insurance provider to the law firm, saying it may have paid claims tied to the accident and expects reimbursement when the case concludes. Treat it as an official claim against the recovery. Log it and save it to the file, then update your lien tracking. Just don't mistake it for the final amount. All a notice tells us is that the plan has an interest.",
    "type": "content",
    "src": [
     "hs3",
@@ -380,7 +380,7 @@
    "kicker": "HI Subro Work Flow",
    "title": "Step 7: Confirm Receipt of the Letter",
    "lead": "Verify with the Subrogation Company within 15 to 30 Days to ensure that the Letter of Request (LOR) was received and that a Case has been established. The Typical Turnaround Time for the Initial Lien is 30 Days.",
-   "notes": "Step seven is confirming receipt. Verify with the subrogation company within fifteen to thirty days that our letter was received and that a case has been set up on their side. The typical turnaround for the initial lien is thirty days. So if you call at day twenty and they have no record, you have time to resend before the delay builds.",
+   "notes": "Step 7 is confirming receipt. Within 15 to 30 days, check with the subrogation company that our letter arrived and that they've set up a case on their side. The typical turnaround for the initial lien is 30 days, so the timing matters. If you call partway through that window and they've got no record of the letter, you still have time to resend it before the delay builds. Wait until the lien is late to find out, and that time's gone.",
    "type": "content",
    "src": [
     "hs3",
@@ -391,7 +391,7 @@
    "kicker": "HI Subro Work Flow · Lien Protection Letter",
    "title": "Step 7: Confirm Receipt of the Letter",
    "lead": "Due to Certain Companies requiring 1P/3P Insurance Information, we can provide a Lien Protection Letter to guarantee that the Lien will be settled upon Resolution.",
-   "notes": "Some companies ask for first-party or third-party insurance information. Instead, we can provide a lien protection letter, which guarantees that the lien will be settled when the case resolves. It is a commitment that we will protect the lien out of the settlement, so only send it when it is appropriate and approved on the file.",
+   "notes": "One more thing that can come up at this step. Some companies want the first-party or third-party insurance information. Instead of handing that over, we can provide a lien protection letter. It guarantees the lien will be settled when the case resolves. Think about what that means, though. It's a commitment from us to protect the lien out of the settlement. It's not something to send automatically. Send it only when it's appropriate and it's been approved on the file.",
    "type": "content",
    "src": [
     "hs3",
@@ -427,7 +427,7 @@
    "bullets": [
     "If the Bill shows HI Payment but Claim is not on the Lien, send an Abundance Letter."
    ],
-   "notes": "If providers have the health insurance information and billed it correctly, give the claims time to process and request the lien again after a month. If a bill shows a health insurance payment but that claim is not on the lien, send an abundance letter. An incomplete lien now can turn into a surprise later, after funds have gone out.",
+   "notes": "Step 8 is reviewing the lien, and the first question is whether it's complete. If the providers have the health insurance information and billed it correctly, give the claims time to process, and request the lien again after a month. But say a bill on John Doe's file shows a health insurance payment, and that claim isn't on the lien. That's when you send an abundance letter. Don't let it slide. An incomplete lien now can turn into a surprise later, after the funds have gone out.",
    "type": "content",
    "src": [
     "hs3",
@@ -449,7 +449,7 @@
    "kicker": "HI Subro Work Flow · Subrogation Removal Request",
    "title": "Step 8: Review the Subro Lien",
    "lead": "If Unrelated Claims are on the Lien, send a Request for Removal.",
-   "notes": "The other side of step eight is removing claims that do not belong. If unrelated claims are on the lien, send a request for removal. For example, a routine visit for an ongoing condition that has nothing to do with the accident should not be repaid out of the injury settlement. Be specific, so the request is easy to act on.",
+   "notes": "That covers what's missing. The other side of step 8 is what shouldn't be there at all. If unrelated claims are on the lien, send a request for removal. A routine visit for an ongoing condition, something with nothing to do with the accident, shouldn't be repaid out of the injury settlement. When you write the request, be specific. Point to the claim and say why it doesn't belong, so it's easy for them to act on.",
    "type": "content",
    "src": [
     "hs3",
@@ -496,7 +496,7 @@
    "bullets": [
     "Make sure to update the Disbursment Sheet."
    ],
-   "notes": "When the case moves to settlement, request the final lien. Some companies require settlement information before they send it, so have those details ready. Then update the disbursement sheet with the final number so the closing statement is accurate. A common mistake is disbursing using an old interim figure instead of the final lien.",
+   "notes": "When the case moves to settlement, you're at step 9: request the final lien. Some companies won't send it until they have the settlement information, so have those details ready. When the final number comes in, update the disbursement sheet with it, so the Closing Statement is accurate. And watch for a common mistake: disbursing on an old interim figure instead of the final lien. Before anything goes out, check that the number you're using is the final one.",
    "type": "content",
    "src": [
     "hs3",
@@ -589,7 +589,7 @@
    "kicker": "HI Subro Work Flow",
    "title": "After Bills Have Been Submitted",
    "lead": "REVIEW the Lien again to ensure all RELEVANT Bills are on the Lien. Request to remove Irrelevant Bills. REMEMBER to weigh the Cost-benefit Analysis of the Amount of the Bill and the Work that you would need to put in to remove the Bill. Pick your Battles, some Bills are not worth fighting as they would cost you more in Time to remove.",
-   "notes": "This slide is about judgment. Review the lien again to make sure all relevant bills are on it, and request removal of irrelevant ones. But weigh the cost-benefit. If a disputed charge is small and removing it would take hours of calls and letters, it may not be worth the fight. Pick your battles.",
+   "notes": "After the bills have been submitted, review the lien again. Check that every relevant bill is on it, and request removal of the ones that don't belong. But this is also where your judgment comes in. Weigh the cost against the benefit. If a disputed charge is small and getting it removed would take hours of calls and letters, it may not be worth the fight. Some bills would cost you more in time than they're worth. Pick your battles.",
    "type": "content",
    "src": [
     "hs3",
@@ -672,7 +672,7 @@
    "kicker": "HI Subro Work Flow",
    "title": "Subrogation Lien Ledger",
    "lead": "Ensure that the DATES and SERVICES are linked to the Incident. Review your Records to confirm whether all Bills are accounted for or if any are missing. Depending on the Situation, you may choose to request the Bills and Records or not. This typically depends on whether you require them for the Demand. Research the Providers online to ascertain their Affiliations and see if they are connected to the Collision.",
-   "notes": "When reading the ledger, check that the dates and services are linked to the incident. Compare against your records to see whether all bills are accounted for. Decide whether to request bills and records, which usually depends on whether you need them for the demand. If you do not recognize a provider, research it online to see whether it connects to the collision.",
+   "notes": "Reading the ledger is detail work. Check that the dates and services link to the incident, line by line. Then compare it with your own records to see whether every bill is accounted for, or whether something's missing. You'll also decide whether to request the bills and records, and that usually comes down to whether you need them for the demand. And if there's a provider you don't recognize, research it online to see whether it's connected to the collision.",
    "type": "content",
    "src": [
     "hs3",

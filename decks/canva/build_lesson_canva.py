@@ -57,7 +57,7 @@ def main():
             slides.append(decks[deck]["slides"][n - 1])
         slides = [s for s in slides if not re.match(r"thank you\b", s.get("title", ""), re.I)]
         label = f"{m['course']} · Day {m['day']}"   # the course's own name, as the site shows it
-        cover = {"type": "cover", "kicker": label, "title": m["title"], "src": slides[0]["src"], "notes": ""}
+        cover = {"type": "cover", "kicker": label, "title": m["title"], "src": slides[0]["src"], "notes": B.TRANSITIONS["covers"].get(m["id"], "")}
         page = f"day{m['day']}-{m['id']}"
         deck = {"id": page, "title": f"Day {m['day']} · {m['title']}", "footer": decks[m["deck"]]["footer"], "slides": [cover] + slides}
         p = OUT / f"{page}.json"

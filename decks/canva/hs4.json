@@ -147,7 +147,7 @@
    "title": "Opening Medicare Subrogation",
    "lead": "To open Subrogation, you will need to send a Letter of Representation and HIPAA to Medicare's Benefits Coordination & Recovery Center (BCRC) or open a Claim in the Medicare Portal.",
    "image": "/decks/canva/img/hs4/p12.png",
-   "notes": "To open Medicare subrogation, you send a letter of representation and a HIPAA authorization to Medicare's Benefits Coordination & Recovery Center (the BCRC), or you open a claim in the Medicare portal. The sample card is shown again because you will need the client's Medicare information to do either. A common mistake is waiting to open the claim. Ask the group: where on the card do you find the Medicare number?",
+   "notes": "There are two ways to open Medicare subrogation. You can send a letter of representation and a HIPAA authorization to Medicare's Benefits Coordination & Recovery Center, the BCRC. Or you can open a claim in the Medicare portal. Either way, you'll need the client's Medicare information, which is why the sample card is back up. And don't wait to open the claim. That's a common mistake. Now take a look at the card. Where do you find the Medicare number? (Let them point it out.)",
    "type": "content",
    "src": [
     "hs4",
@@ -180,7 +180,7 @@
    "kicker": "Medicare",
    "title": "Medicare and Conditional Payment Letter",
    "lead": "A Conditional Payment Letter from Medicare is a Crucial Document in Cases where Medicare has made Payments related to an Injury or Illness that is also subject to another Party's Liability.",
-   "notes": "A conditional payment letter is a crucial document whenever Medicare has paid for treatment related to an injury or illness that another party is liable for. Those payments are called conditional because Medicare expects to be repaid from the recovery. Review the letter like any lien ledger: check the dates, the providers, and whether each charge relates to the accident.",
+   "notes": "The conditional payment letter is one of the most important documents on a Medicare file. It matters whenever Medicare has paid for treatment related to an injury or illness that another party is liable for. Why 'conditional'? Because Medicare expects to be repaid from the recovery. When one comes in, review it the way you'd review any lien ledger. Look at the dates and the providers, and ask whether each charge actually relates to the accident.",
    "type": "content",
    "src": [
     "hs4",
@@ -206,7 +206,7 @@
     "42 U.S.C. 1395y(b)(2)",
     "Medicare “may not” pay if Medical Expenses can be reasonably expected to be paid under WC, Auto, Liability or No Fault Insurance (including Self-insurance)."
    ],
-   "notes": "This is the law behind it, the Medicare Secondary Payer statute, at 42 U.S.C. 1395y(b)(2). Medicare may not pay if medical expenses can reasonably be expected to be paid under workers' compensation, auto, liability or no-fault insurance, including self-insurance. That is why Medicare is treated as secondary on injury cases. Ask the group: name the types of coverage listed here that put Medicare in the secondary position.",
+   "notes": "Here's the law behind all of that: the Medicare Secondary Payer statute, at 42 U.S.C. 1395y(b)(2). Under it, Medicare may not pay if the medical expenses can reasonably be expected to be paid under certain other coverage, self-insurance included. That's why Medicare is treated as secondary on injury cases. Quick test for the room. Which types of coverage put Medicare in the secondary position? (Listen for: workers' compensation, auto, liability and no-fault insurance, including self-insurance.)",
    "type": "content",
    "src": [
     "hs4",
@@ -242,7 +242,7 @@
    "bullets": [
     "If Medicare’s Lien is not paid, they can claim up to Double the Lien Amount from any Responsible Party, which includes the Defendant’s Insurer, the Client’s Insurer, or the Law Firm."
    ],
-   "notes": "Double damages means up to twice the lien amount (the Medicare Secondary Payer Act). If Medicare's lien is not paid, Medicare can claim that from any responsible party, and the list includes the defendant's insurer, the client's insurer, or the law firm. So an unpaid Medicare lien is a risk to the firm, not just to the client. Ask the group: who can Medicare pursue if the lien goes unpaid?",
+   "notes": "Double damages is why Medicare lien letters get so much attention. Under the Medicare Secondary Payer Act, it means up to twice the lien amount. If Medicare's lien isn't paid, Medicare can claim that from any responsible party. Here's one for you. Who can Medicare go after if the lien goes unpaid? (Wait for a couple of answers.) That can be the defendant's insurer, the client's insurer, or the law firm. That last one is us. An unpaid Medicare lien isn't just the client's problem. It's a risk to the firm.",
    "type": "content",
    "src": [
     "hs4",
@@ -364,7 +364,7 @@
    "kicker": "Medicare",
    "title": "Demand Amount",
    "lead": "When a Case is settled and you've requested a Final Subrogation Lien, Medicare will require you to complete the Settlement Detail Document. This allows Medicare to accurately evaluate the Amount owed to them and to assess whether the Case qualifies for a Reduction.",
-   "notes": "Once the case settles and you request the final lien, Medicare requires you to complete the settlement detail document. That information lets Medicare calculate what it is owed and assess whether the case qualifies for a reduction. Make sure the figures match the settlement documents and closing statement exactly, including fees and costs, because inconsistent numbers lead to delays.",
+   "notes": "Once the case settles and you've requested the final lien, Medicare will require you to complete the settlement detail document. That's what lets Medicare work out what it's owed, and whether the case qualifies for a reduction. Fill it in carefully. Every figure on it should match the settlement documents and the Closing Statement exactly, fees and costs included. If the numbers don't line up, expect delays. Check them against each other before anything goes to Medicare.",
    "type": "content",
    "src": [
     "hs4",
@@ -378,7 +378,7 @@
    "bullets": [
     "* This Situation is quite uncommon."
    ],
-   "notes": "This is Medicare's fixed percentage option. If the case settles for ten thousand dollars or less (the ceiling since October 2, 2023; it was five thousand before), Medicare will agree to accept twenty-five percent of the settlement amount, regardless of how large its lien is. As the slide says, this situation is quite uncommon, but know it exists and raise it with your attorney when a small Medicare case comes across your desk.",
+   "notes": "This is Medicare's fixed percentage option. If the case settles for $10,000 or less, Medicare will agree to accept 25% of the settlement amount, regardless of how large its lien is. That $10,000 ceiling has been in place since October 2, 2023. Before that, it was five thousand dollars. It's quite uncommon, so you won't see it often. But know it exists, and when a small Medicare case comes across your desk, raise it with your attorney. Next, we'll go through the Medicare lien workflow step by step.",
    "type": "content",
    "src": [
     "hs4",
@@ -752,7 +752,7 @@
    "kicker": "Medicaid",
    "title": "Example Process in Some States",
    "numbered": true,
-   "notes": "Here is an example process from some states. Report the claim to the state Medicaid recovery unit. Receive the notice of lien. Once the case settles, get the final lien amount to negotiate or pay. Submit settlement details, including attorney fees, case expenses and the total recovery. After paying, obtain a lien release. Ask the group: which step do people most often skip at the very end?",
+   "notes": "Let me walk you through an example of the Medicaid process. It's how things run in some states, so treat it as one example, not a rule for everywhere. First, you report the third-party liability claim to the state Medicaid recovery unit. Then the Medicaid office places a lien on the case, and you receive the notice of Medicaid lien. That notice is your sign that Medicaid has an interest in the case.",
    "type": "content",
    "src": [
     "hs4",
@@ -767,7 +767,7 @@
    "kicker": "Medicaid",
    "title": "Example Process in Some States",
    "numbered": true,
-   "notes": "Here is an example process from some states. Report the claim to the state Medicaid recovery unit. Receive the notice of lien. Once the case settles, get the final lien amount to negotiate or pay. Submit settlement details, including attorney fees, case expenses and the total recovery. After paying, obtain a lien release. Ask the group: which step do people most often skip at the very end?",
+   "notes": "Two more steps sit in the middle. Once the case is settled, Medicaid provides a final lien amount, and that's the number you negotiate or pay. Then you submit the final settlement details to Medicaid, with a breakdown of the attorney fees, the case expenses and the total recovery amount. Have those numbers ready before you get there.",
    "type": "content",
    "src": [
     "hs4",
@@ -783,7 +783,7 @@
    "kicker": "Medicaid",
    "title": "Example Process in Some States",
    "numbered": true,
-   "notes": "Here is an example process from some states. Report the claim to the state Medicaid recovery unit. Receive the notice of lien. Once the case settles, get the final lien amount to negotiate or pay. Submit settlement details, including attorney fees, case expenses and the total recovery. After paying, obtain a lien release. Ask the group: which step do people most often skip at the very end?",
+   "notes": "And the last step. Quick question first. Which step do you think people most often skip at the very end? (Give them a few seconds.) After you pay Medicaid's lien, you obtain a lien release, and that's what finalizes the process. Paying the lien doesn't close it out. The release does, so don't treat the lien as done until you have it.",
    "type": "content",
    "src": [
     "hs4",
@@ -860,7 +860,7 @@
    "type": "section",
    "kicker": "Part 4",
    "title": "Medicaid vs Medicare",
-   "notes": "To finish, we compare Medicaid and Medicare side by side, and then look at dual-eligible beneficiaries, the clients who have both. Knowing which program pays first and which one recovers first will help you read the liens correctly and make sure neither program is missed at closing.",
+   "notes": "To finish this section, we'll put Medicaid and Medicare side by side. Some clients have both. They're called dual-eligible beneficiaries, and they're the files where this comparison really earns its keep. When both programs are involved, you need to know which one pays first and which one recovers first. That's what helps you read the liens correctly, and it's how you make sure neither program gets missed at closing.",
    "src": [
     "hs4",
     54
@@ -869,7 +869,7 @@
   {
    "kicker": "Medicaid vs Medicare",
    "title": "Medicaid vs Medicare",
-   "notes": "This table pulls the two programs together. Medicaid is income-based, jointly funded by federal and state governments, state-administered, low or no cost, with coverage that varies by state, and it can recover from third-party payers. Medicare covers people sixty-five and older or younger people with certain disabilities, is federally funded and administered, has premiums, deductibles and copays, and recovers under the MSP Act.",
+   "notes": "The first half of the comparison is about who qualifies and who's in charge. Medicaid is income-based. Medicare covers people 65 and older, or younger people with certain disabilities. On funding, Medicaid is a joint federal and state effort, and the state administers it under federal guidelines. Medicare is federally funded and federally administered. If you need a quick way to keep them apart, Medicaid is state-run and Medicare is federal.",
    "type": "content",
    "src": [
     "hs4",
@@ -903,7 +903,7 @@
   {
    "kicker": "Medicaid vs Medicare",
    "title": "Medicaid vs Medicare",
-   "notes": "This table pulls the two programs together. Medicaid is income-based, jointly funded by federal and state governments, state-administered, low or no cost, with coverage that varies by state, and it can recover from third-party payers. Medicare covers people sixty-five and older or younger people with certain disabilities, is federally funded and administered, has premiums, deductibles and copays, and recovers under the MSP Act.",
+   "notes": "The second half of the table starts with cost. Medicaid is low or no cost, and its coverage is comprehensive, though it varies by state. Medicare has premiums, deductibles and copayments, and its coverage is divided into Parts A, B, C and D. For your work, though, the last row is the one to remember. Medicaid can recover from third-party payers. Medicare recovers under the MSP Act. Either way, the program that paid has a way to get its money back, so treat both as liens to resolve.",
    "type": "content",
    "src": [
     "hs4",
