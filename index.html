@@ -946,8 +946,63 @@ function goto(view, arg){
   if((view === "day" || view === "player") && !dayByNum(state.dayNum)) state.view = "dashboard";
   if(state.traineeId && !POP) store(TOKEN_KEYS.last, JSON.stringify({view: state.view, dayNum: state.dayNum, step: state.step}));
   render();
+  navMark(true);
   window.scrollTo(0, 0);
 }
+/* 🧭 the browser's ← Back and Forward: every page the person opens is an entry in the tab's history ({ lsh: where }), and a
+   tab picked on a page (the Lien Desk's, the Case Profile's, the Practice day, Admin's sections) updates that page's entry.
+   Back and Forward put the page and its tab back. A step of a day's lesson updates the day's entry (its ← Previous is the
+   way back a step). The address stays as it is. */
+let navLock = false;
+// the page's own key: a new page is a new history entry; the same page with another tab or step replaces its entry
+const navPage = (s) => s.view + (s.view === "day" || s.view === "player" ? ":" + s.dayNum : s.view === "lab" ? ":" + s.labId : "");
+function navSnap(){
+  const s = { view: state.view, dayNum: state.dayNum, step: state.step };
+  if(state.view === "lab") s.labId = state.labId;
+  if(state.view === "desk") s.tab = state.deskTab || "tasks";
+  if(state.view === "caseprofile") s.tab = state.cpTab || "first";
+  if(state.view === "practice" && state.labDay) s.labDay = state.labDay;
+  if(state.view === "admin"){ const a = state.admin || {}; s.sec = a.sec || ""; s.scSub = a.scSub || ""; s.amc = a.amc || ""; }
+  return s;
+}
+function navMark(push){
+  navHooks();
+  if(POP || navLock || !(state.isAdmin || state.traineeId) || /^(boot|login|pendingApproval)$/.test(state.view)) return;
+  const s = navSnap(), cur = history.state && history.state.lsh, e = Object.assign({}, history.state || {}, { lsh: s });
+  try{
+    if(push && cur && navPage(cur) !== navPage(s)) history.pushState({ lsh: s }, "");
+    else if(!cur || JSON.stringify(cur) !== JSON.stringify(s)) history.replaceState(e, "");
+  }catch(err){}
+}
+// a tab picked on a page: its module's own switch, then the page's history entry (installed once the modules are loaded)
+function navHooks(){
+  const wrap = (o, k, before) => { if(!o || typeof o[k] !== "function" || o[k].lshNav) return; const f = o[k]; o[k] = function(){ before.apply(null, arguments); const r = f.apply(this, arguments); navMark(false); return r; }; o[k].lshNav = true; };
+  wrap(window.LNDesk, "tab", (k) => { state.deskTab = k; });
+  wrap(window.CSCaseProfile, "tab", (k) => { state.cpTab = k; });
+  wrap(window.CSLabDay, "pick", () => {});
+  if(window.LSHAdmin) ["go", "sub", "amc"].forEach((k) => wrap(window.LSHAdmin, k, () => {}));
+}
+// open a page and its tab, as navSnap() wrote it down
+function navApply(s){
+  navHooks();
+  const v = s && s.view, d = s && dayByNum(Number(s.dayNum));
+  if((v === "player" || v === "day") && d){ state.dayNum = d.day; state.step = Math.max(0, Math.min(stepsOf(d).length - 1, Number(s.step) || 0)); goto(v, d.day); }
+  else if(v === "lab" && s.labId && moduleById(s.labId)) goto("lab", s.labId);
+  else if(v === "practice"){ if(s.labDay) state.labDay = Number(s.labDay); goto("practice"); }
+  else if(v === "desk" && HAS_DESK()){ goto("desk"); const t = s.tab || "tasks"; if(window.LNDesk && t !== (state.deskTab || "tasks")) LNDesk.tab(t); }
+  else if(v === "caseprofile" && window.CSCaseProfile){ goto("caseprofile"); const t = s.tab || "first"; if(t !== (state.cpTab || "first")) CSCaseProfile.tab(t); }
+  else if(v === "admin" && state.isAdmin && !state.traineeView){ Object.assign(state.admin, { sec: s.sec || "", scSub: s.scSub || "", amc: s.amc || "" }); goto("admin"); }
+  else if(v === "scorecards" && state.isAdmin && !state.traineeView) goto("scorecards");
+  else if(v === "scorecard" && !state.isAdmin) goto("scorecard");
+  else goto("dashboard");
+}
+window.addEventListener("popstate", (e) => {
+  const s = e.state && e.state.lsh;
+  if(!s || POP || !(state.isAdmin || state.traineeId) || /^(boot|login|pendingApproval)$/.test(state.view)) return;
+  navLock = true;
+  try{ navApply(s); }finally{ navLock = false; }
+  navMark(false);
+});
 // The Portal's ticket has already been checked and the Worker has written the trainee's record (approved);
 // this reads it in and opens the dashboard.
 async function submitLogin(){
@@ -2064,6 +2119,7 @@ function render(){
     else state.view = "login";
   }
   render();
+  navMark(false);   // the first page's history entry
   document.documentElement.classList.remove("lsh-booting");
   // js/portal-gate.js covers the page while a Portal sign-in settles and lifts the cover from the engine's sign-in
   // card. This page goes straight to the dashboard instead, so it lifts the cover itself once the page is drawn.
