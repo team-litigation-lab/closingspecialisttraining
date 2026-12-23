@@ -1251,6 +1251,125 @@ window.CS_DECKS = {
    {
     "n": 27,
     "img": "/decks/hs-essentials/27.webp",
+    "title": "Step 1. Check Intake and look for MVA Questionnaire",
+    "section": "HI Subro Work Flow · Step by Step Guide",
+    "text": [
+     "*** Presented based on FileVine-May vary depending on the Firm"
+    ],
+    "from": "Health Insurance Subrogation Training · Day 3, slide 11",
+    "handout": "/handouts/std-hs3.pdf",
+    "notes": "With the notice of lien covered, here's how the subrogation gets set up, one step at a time. Step 1 is the intake. Open it and find the motor vehicle accident questionnaire. That's where the client told us what happened and where they were treated, and the health insurance side of the file starts from those answers. The screenshot comes from FileVine, and your firm's system may look different. That's fine. What you're learning is the order of the work, not where the buttons are."
+   },
+   {
+    "n": 28,
+    "img": "/decks/hs-essentials/28.webp",
+    "title": "Step 2: Confirm whether the Client was transported to the Hospital.",
+    "section": "HI Subro Work Flow",
+    "text": [
+     "Was the Client transported to a Hospital? Which Hospital?",
+     "Was the Client transported by an EMS? Which Company?",
+     "Was there Xrays / CT Scans taken?"
+    ],
+    "from": "Health Insurance Subrogation Training · Day 3, slide 12",
+    "handout": "/handouts/std-hs3.pdf",
+    "notes": "Step 2 comes straight out of that questionnaire. Was the client taken to a hospital, and which one? Did an ambulance or EMS company take them there, and which company? Were x-rays or CT scans done? Every yes is a provider. And a provider who billed the client's health insurance is a claim that can end up on the plan's lien. Write each one down. When the lien arrives, that list is how you'll tell whether it's complete."
+   },
+   {
+    "n": 29,
+    "img": "/decks/hs-essentials/29.webp",
+    "title": "Step 3",
+    "section": "HI Subro Work Flow",
+    "text": [
+     "Obtain Health Insurance Information and ID",
+     "Call the Member Services’ Phone Number written on the Back of the Client’s Health Insurance Card to obtain Information on how you can send LORs and HIPAA and to confirm if they handle Subrogation and obtain Particulars accordingly."
+    ],
+    "from": "Health Insurance Subrogation Training · Day 3, slide 13",
+    "handout": "/handouts/std-hs3.pdf",
+    "notes": "Step 3 is getting the health insurance information and the member ID. Turn the client's card over. The member services number is on the back, and that's your call. Ask how they want the letter of representation and the HIPAA authorization sent, and whether they handle subrogation themselves or use an outside company. Write down everything they tell you. You'll do the same thing in your Practice Lab, only by email."
+   },
+   {
+    "n": 30,
+    "img": "/decks/hs-essentials/30.webp",
+    "title": "Step 3",
+    "section": "HI Subro Work Flow",
+    "text": [
+     "Obtain Health Insurance Information and ID",
+     "Remember: DO NOT Provide any Information of the Defendant’s Insurance, Claim Number and Other Pertinent Information."
+    ],
+    "from": "Health Insurance Subrogation Training · Day 3, slide 13",
+    "handout": "/handouts/std-hs3.pdf",
+    "notes": "One caution before you make that call. Don't give out anything about the defendant's insurance: not the carrier, not the claim number, nothing else about the other side. Member services only needs enough to find our client and open a subrogation file. Anything beyond that is the attorney's call. If they push, say you'll check with the attorney and get back to them. Your Practice Lab work order gives you the same rule."
+   },
+   {
+    "n": 31,
+    "img": "/decks/hs-essentials/31.webp",
+    "title": "Step 4",
+    "section": "HI Subro Work Flow",
+    "text": [
+     "Set Up the Health Subro Information in your CMS",
+     "***Presented in Accordance to FileVine – may differ based on the Firm."
+    ],
+    "from": "Health Insurance Subrogation Training · Day 3, slide 14",
+    "handout": "/handouts/std-hs3.pdf",
+    "notes": "Step 4 happens in the case management system. Set up the health insurance subrogation details on the client's file: the insured, the claims adjuster and the insurance company. The screenshot is FileVine's Insurance-Health section. Another system may lay it out differently, but you're recording the same information. Take your time with it. The letter you generate next is built from these fields, so a typo here ends up in front of the insurance company, with our name on it."
+   },
+   {
+    "n": 32,
+    "img": "/decks/hs-essentials/32.webp",
+    "title": "Step 5",
+    "section": "HI Subro Work Flow",
+    "text": [
+     "Generating Letter of Subrogation",
+     "***Presented in Accordance to FileVine – may differ based on the Firm."
+    ],
+    "from": "Health Insurance Subrogation Training · Day 3, slide 17",
+    "handout": "/handouts/std-hs3.pdf",
+    "notes": "Step 5 is the letter of subrogation. In FileVine you generate it from that same Insurance-Health section, with the Regenerate button under Health Insurance Subrogation. Just below it sits the abundance of caution letter. You'll meet that one again later, when a claim turns out to be missing from the lien. Generating the letter from the system, instead of typing it from scratch, means it carries exactly what you just entered on the file. That's one more reason to get those fields right."
+   },
+   {
+    "n": 33,
+    "img": "/decks/hs-essentials/33.webp",
+    "title": "Step 5",
+    "section": "HI Subro Work Flow",
+    "text": [
+     "Editing Subrogation LOR with a Signed HIPAA Form",
+     "Pay Attention to whether the Letter Request will be sent via Facsimile, First-class Mail, and/or Email, and make sure to specify the Method you are using to send the Request.",
+     "***Presented in Accordance to FileVine – may differ based on the Firm."
+    ],
+    "from": "Health Insurance Subrogation Training · Day 3, slide 20",
+    "handout": "/handouts/std-hs3.pdf",
+    "notes": "Before the letter goes anywhere, decide how it's being sent: fax, first-class mail, email, or more than one. Then say so at the top of the letter, the way the sample reads \"Sent via first class mail, facsimile, email\" above the company's address. It looks like a small thing. But if the company tells you weeks later that it never got the request, that line and your proof of sending are what settle it."
+   },
+   {
+    "n": 34,
+    "img": "/decks/hs-essentials/34.webp",
+    "title": "Step 5",
+    "section": "HI Subro Work Flow",
+    "text": [
+     "Editing Subrogation LOR with a Signed HIPAA Form",
+     "Once downloaded, attach your HIPAA, either by using the Insert or combine Function in your Nitro.",
+     "***Presented in Accordance to FileVine – may differ based on the Firm."
+    ],
+    "from": "Health Insurance Subrogation Training · Day 3, slide 23",
+    "handout": "/handouts/std-hs3.pdf",
+    "notes": "The letter doesn't go out alone. It goes with the client's signed HIPAA authorization, which is saved with the intake documents. Download it and fill in the insurance provider's name where the form asks for it, as the one allowed to share the client's information with us. Then attach it to the letter in Nitro with Insert or Combine. In the screenshot, that's Edit, then Insert, then Insert from file. You want one document at the end: the letter first, the signed HIPAA right behind it."
+   },
+   {
+    "n": 35,
+    "img": "/decks/hs-essentials/35.webp",
+    "title": "Step 6: Sending the Letter with HI Card",
+    "section": "HI Subro Work Flow",
+    "text": [
+     "Sending the Letter may either be via FAX, Email, or Regular Mail.",
+     "***Presented in Accordance to FileVine – may differ based on the Firm."
+    ],
+    "from": "Health Insurance Subrogation Training · Day 3, slide 24",
+    "handout": "/handouts/std-hs3.pdf",
+    "notes": "Step 6 is sending it, with a copy of the client's health insurance card. It can go by fax, email or regular mail. The screenshot shows a fax sent from email: put a 1 in front of the fax number and add the fax service's address after it. Then the subject line: the client's name, the insurance provider and the type of letter. Use that format every time. It's how the company routes your letter, and how anyone at the firm finds it in the file later."
+   },
+   {
+    "n": 36,
+    "img": "/decks/hs-essentials/36.webp",
     "title": "Step 7: Confirm Receipt of the Letter",
     "section": "HI Subro Work Flow",
     "text": [
@@ -1261,8 +1380,8 @@ window.CS_DECKS = {
     "notes": "Step 7 is confirming receipt. Within 15 to 30 days, check with the subrogation company that our letter arrived and that they've set up a case on their side. The typical turnaround for the initial lien is 30 days, so the timing matters. If you call partway through that window and they've got no record of the letter, you still have time to resend it before the delay builds. Wait until the lien is late to find out, and that time's gone."
    },
    {
-    "n": 28,
-    "img": "/decks/hs-essentials/28.webp",
+    "n": 37,
+    "img": "/decks/hs-essentials/37.webp",
     "title": "Step 7: Confirm Receipt of the Letter",
     "section": "HI Subro Work Flow · Lien Protection Letter",
     "text": [
@@ -1273,8 +1392,20 @@ window.CS_DECKS = {
     "notes": "One more thing that can come up at this step. Some companies want the first-party or third-party insurance information. Instead of handing that over, we can provide a lien protection letter. It guarantees the lien will be settled when the case resolves. Think about what that means, though. It's a commitment from us to protect the lien out of the settlement. It's not something to send automatically. Send it only when it's appropriate and it's been approved on the file."
    },
    {
-    "n": 29,
-    "img": "/decks/hs-essentials/29.webp",
+    "n": 38,
+    "img": "/decks/hs-essentials/38.webp",
+    "title": "Step 8: Review the Subro Lien",
+    "section": "HI Subro Work Flow",
+    "text": [
+     "Save the Subrogation Lien in the Health Insurance Tab of your CMS and update the Lien Amount. Confirm Claims include Expenses from the Hospital, ER Physician, Radiology, Ambulance, and Other Providers using Health Insurance. Ensure the Amount matches the Bills under the Medications Tab."
+    ],
+    "from": "Health Insurance Subrogation Training · Day 3, slide 28",
+    "handout": "/handouts/std-hs3.pdf",
+    "notes": "When the lien letter comes in, Step 8 is reviewing it. Save it to the health insurance tab in your case management system and update the lien amount. Then go through the claims. You should see the hospital, the ER physician, radiology, the ambulance and any other provider who billed the client's health insurance. The list you made from the questionnaire is your check here. The total should match the bills on the file. If it doesn't, either a claim is missing or one doesn't belong, and each has its own letter."
+   },
+   {
+    "n": 39,
+    "img": "/decks/hs-essentials/39.webp",
     "title": "Step 8: Review the Subro Lien",
     "section": "HI Subro Work Flow · Abundance Letter with Medical Bill",
     "text": [
@@ -1283,11 +1414,11 @@ window.CS_DECKS = {
     ],
     "from": "Health Insurance Subrogation Training · Day 3, slide 29",
     "handout": "/handouts/std-hs3.pdf",
-    "notes": "Step 8 is reviewing the lien, and the first question is whether it's complete. If the providers have the health insurance information and billed it correctly, give the claims time to process, and request the lien again after a month. But say a bill on John Doe's file shows a health insurance payment, and that claim isn't on the lien. That's when you send an abundance letter. Don't let it slide. An incomplete lien now can turn into a surprise later, after the funds have gone out."
+    "notes": "Still in Step 8, start with a claim that's missing. If the providers have the health insurance information and billed it correctly, give the claims time to process, and request the lien again after a month. But say a bill on John Doe's file shows a health insurance payment, and that claim isn't on the lien. That's when you send an abundance letter. Don't let it slide. An incomplete lien now can turn into a surprise later, after the funds have gone out."
    },
    {
-    "n": 30,
-    "img": "/decks/hs-essentials/30.webp",
+    "n": 40,
+    "img": "/decks/hs-essentials/40.webp",
     "title": "Step 8: Review the Subro Lien",
     "section": "HI Subro Work Flow · Subrogation Removal Request",
     "text": [
@@ -1298,8 +1429,8 @@ window.CS_DECKS = {
     "notes": "That covers what's missing. The other side of step 8 is what shouldn't be there at all. If unrelated claims are on the lien, send a request for removal. A routine visit for an ongoing condition, something with nothing to do with the accident, shouldn't be repaid out of the injury settlement. When you write the request, be specific. Point to the claim and say why it doesn't belong, so it's easy for them to act on."
    },
    {
-    "n": 31,
-    "img": "/decks/hs-essentials/31.webp",
+    "n": 41,
+    "img": "/decks/hs-essentials/41.webp",
     "title": "Step 9: Request Final Lien",
     "section": "HI Subro Work Flow",
     "text": [
@@ -1311,8 +1442,8 @@ window.CS_DECKS = {
     "notes": "When the case moves to settlement, you're at step 9: request the final lien. Some companies won't send it until they have the settlement information, so have those details ready. When the final number comes in, update the disbursement sheet with it, so the Closing Statement is accurate. And watch for a common mistake: disbursing on an old interim figure instead of the final lien. Before anything goes out, check that the number you're using is the final one."
    },
    {
-    "n": 32,
-    "img": "/decks/hs-essentials/32.webp",
+    "n": 42,
+    "img": "/decks/hs-essentials/42.webp",
     "title": "After Bills Have Been Submitted",
     "section": "HI Subro Work Flow",
     "text": [
@@ -1323,8 +1454,8 @@ window.CS_DECKS = {
     "notes": "After the bills have been submitted, review the lien again. Check that every relevant bill is on it, and request removal of the ones that don't belong. But this is also where your judgment comes in. Weigh the cost against the benefit. If a disputed charge is small and getting it removed would take hours of calls and letters, it may not be worth the fight. Some bills would cost you more in time than they're worth. Pick your battles."
    },
    {
-    "n": 33,
-    "img": "/decks/hs-essentials/33.webp",
+    "n": 43,
+    "img": "/decks/hs-essentials/43.webp",
     "title": "Subrogation Lien Ledger",
     "section": "HI Subro Work Flow",
     "text": [
@@ -1335,8 +1466,8 @@ window.CS_DECKS = {
     "notes": "Reading the ledger is detail work. Check that the dates and services link to the incident, line by line. Then compare it with your own records to see whether every bill is accounted for, or whether something's missing. You'll also decide whether to request the bills and records, and that usually comes down to whether you need them for the demand. And if there's a provider you don't recognize, research it online to see whether it's connected to the collision."
    },
    {
-    "n": 34,
-    "img": "/decks/hs-essentials/34.webp",
+    "n": 44,
+    "img": "/decks/hs-essentials/44.webp",
     "title": "Opening Medicare Subrogation",
     "section": "Medicare",
     "text": [
@@ -1347,8 +1478,8 @@ window.CS_DECKS = {
     "notes": "There are two ways to open Medicare subrogation. You can send a letter of representation and a HIPAA authorization to Medicare's Benefits Coordination & Recovery Center, the BCRC. Or you can open a claim in the Medicare portal. Either way, you'll need the client's Medicare information, which is why the sample card is back up. And don't wait to open the claim. That's a common mistake. Now take a look at the card. Where do you find the Medicare number? (Let them point it out.)"
    },
    {
-    "n": 35,
-    "img": "/decks/hs-essentials/35.webp",
+    "n": 45,
+    "img": "/decks/hs-essentials/45.webp",
     "title": "Medicare and Conditional Payment Letter",
     "section": "Medicare",
     "text": [
@@ -1359,8 +1490,8 @@ window.CS_DECKS = {
     "notes": "The conditional payment letter is one of the most important documents on a Medicare file. It matters whenever Medicare has paid for treatment related to an injury or illness that another party is liable for. Why 'conditional'? Because Medicare expects to be repaid from the recovery. When one comes in, review it the way you'd review any lien ledger. Look at the dates and the providers, and ask whether each charge actually relates to the accident."
    },
    {
-    "n": 36,
-    "img": "/decks/hs-essentials/36.webp",
+    "n": 46,
+    "img": "/decks/hs-essentials/46.webp",
     "title": "Medicare and Conditional Payment Letter",
     "section": "Medicare",
     "text": [
@@ -1373,8 +1504,8 @@ window.CS_DECKS = {
     "notes": "Here's the law behind all of that: the Medicare Secondary Payer statute, at 42 U.S.C. 1395y(b)(2). Under it, Medicare may not pay if the medical expenses can reasonably be expected to be paid under certain other coverage, self-insurance included. That's why Medicare is treated as secondary on injury cases. Quick test for the room. Which types of coverage put Medicare in the secondary position? (Listen for: workers' compensation, auto, liability and no-fault insurance, including self-insurance.)"
    },
    {
-    "n": 37,
-    "img": "/decks/hs-essentials/37.webp",
+    "n": 47,
+    "img": "/decks/hs-essentials/47.webp",
     "title": "Why Medicare Lien Letters are Crucial",
     "section": "Medicare",
     "text": [
@@ -1386,8 +1517,8 @@ window.CS_DECKS = {
     "notes": "Double damages is why Medicare lien letters get so much attention. Under the Medicare Secondary Payer Act, it means up to twice the lien amount. If Medicare's lien isn't paid, Medicare can claim that from any responsible party. Here's one for you. Who can Medicare go after if the lien goes unpaid? (Wait for a couple of answers.) That can be the defendant's insurer, the client's insurer, or the law firm. That last one is us. An unpaid Medicare lien isn't just the client's problem. It's a risk to the firm."
    },
    {
-    "n": 38,
-    "img": "/decks/hs-essentials/38.webp",
+    "n": 48,
+    "img": "/decks/hs-essentials/48.webp",
     "title": "Demand Amount",
     "section": "Medicare",
     "text": [
@@ -1398,8 +1529,8 @@ window.CS_DECKS = {
     "notes": "Once the case settles and you've requested the final lien, Medicare will require you to complete the settlement detail document. That's what lets Medicare work out what it's owed, and whether the case qualifies for a reduction. Fill it in carefully. Every figure on it should match the settlement documents and the Closing Statement exactly, fees and costs included. If the numbers don't line up, expect delays. Check them against each other before anything goes to Medicare."
    },
    {
-    "n": 39,
-    "img": "/decks/hs-essentials/39.webp",
+    "n": 49,
+    "img": "/decks/hs-essentials/49.webp",
     "title": "Fixed % Option for Medicare Members",
     "section": "Medicare",
     "text": [
@@ -1411,8 +1542,8 @@ window.CS_DECKS = {
     "notes": "This is Medicare's fixed percentage option. If the case settles for $10,000 or less, Medicare will agree to accept 25% of the settlement amount, regardless of how large its lien is. That $10,000 ceiling has been in place since October 2, 2023. Before that, it was five thousand dollars. It's quite uncommon, so you won't see it often. But know it exists, and when a small Medicare case comes across your desk, raise it with your attorney. Next, we'll go through the Medicare lien workflow step by step."
    },
    {
-    "n": 40,
-    "img": "/decks/hs-essentials/40.webp",
+    "n": 50,
+    "img": "/decks/hs-essentials/50.webp",
     "title": "Example Process in Some States",
     "section": "Medicaid",
     "text": [
@@ -1424,8 +1555,8 @@ window.CS_DECKS = {
     "notes": "Let me walk you through an example of the Medicaid process. It's how things run in some states, so treat it as one example, not a rule for everywhere. First, you report the third-party liability claim to the state Medicaid recovery unit. Then the Medicaid office places a lien on the case, and you receive the notice of Medicaid lien. That notice is your sign that Medicaid has an interest in the case."
    },
    {
-    "n": 41,
-    "img": "/decks/hs-essentials/41.webp",
+    "n": 51,
+    "img": "/decks/hs-essentials/51.webp",
     "title": "Example Process in Some States",
     "section": "Medicaid",
     "text": [
@@ -1437,8 +1568,8 @@ window.CS_DECKS = {
     "notes": "Two more steps sit in the middle. Once the case is settled, Medicaid provides a final lien amount, and that's the number you negotiate or pay. Then you submit the final settlement details to Medicaid, with a breakdown of the attorney fees, the case expenses and the total recovery amount. Have those numbers ready before you get there."
    },
    {
-    "n": 42,
-    "img": "/decks/hs-essentials/42.webp",
+    "n": 52,
+    "img": "/decks/hs-essentials/52.webp",
     "title": "Example Process in Some States",
     "section": "Medicaid",
     "text": [
@@ -1449,8 +1580,8 @@ window.CS_DECKS = {
     "notes": "And the last step. Quick question first. Which step do you think people most often skip at the very end? (Give them a few seconds.) After you pay Medicaid's lien, you obtain a lien release, and that's what finalizes the process. Paying the lien doesn't close it out. The release does, so don't treat the lien as done until you have it."
    },
    {
-    "n": 43,
-    "img": "/decks/hs-essentials/43.webp",
+    "n": 53,
+    "img": "/decks/hs-essentials/53.webp",
     "title": "Medicaid vs Medicare",
     "section": "Part 4",
     "text": [],
@@ -1459,8 +1590,8 @@ window.CS_DECKS = {
     "notes": "To finish this section, we'll put Medicaid and Medicare side by side. Some clients have both. They're called dual-eligible beneficiaries, and they're the files where this comparison really earns its keep. When both programs are involved, you need to know which one pays first and which one recovers first. That's what helps you read the liens correctly, and it's how you make sure neither program gets missed at closing."
    },
    {
-    "n": 44,
-    "img": "/decks/hs-essentials/44.webp",
+    "n": 54,
+    "img": "/decks/hs-essentials/54.webp",
     "title": "Medicaid vs Medicare",
     "section": "Medicaid vs Medicare",
     "text": [
@@ -1474,8 +1605,8 @@ window.CS_DECKS = {
     "notes": "The first half of the comparison is about who qualifies and who's in charge. Medicaid is income-based. Medicare covers people 65 and older, or younger people with certain disabilities. On funding, Medicaid is a joint federal and state effort, and the state administers it under federal guidelines. Medicare is federally funded and federally administered. If you need a quick way to keep them apart, Medicaid is state-run and Medicare is federal."
    },
    {
-    "n": 45,
-    "img": "/decks/hs-essentials/45.webp",
+    "n": 55,
+    "img": "/decks/hs-essentials/55.webp",
     "title": "Medicaid vs Medicare",
     "section": "Medicaid vs Medicare",
     "text": [
@@ -1489,8 +1620,8 @@ window.CS_DECKS = {
     "notes": "The second half of the table starts with cost. Medicaid is low or no cost, and its coverage is comprehensive, though it varies by state. Medicare has premiums, deductibles and copayments, and its coverage is divided into Parts A, B, C and D. For your work, though, the last row is the one to remember. Medicaid can recover from third-party payers. Medicare recovers under the MSP Act. Either way, the program that paid has a way to get its money back, so treat both as liens to resolve."
    },
    {
-    "n": 46,
-    "img": "/decks/hs-essentials/46.webp",
+    "n": 56,
+    "img": "/decks/hs-essentials/56.webp",
     "title": "Steps to Request a Reduction",
     "section": "Reduction",
     "text": [
@@ -1502,8 +1633,8 @@ window.CS_DECKS = {
     "notes": "Before you can get a reduction in writing, you need to know who to ask. The first step is identifying who actually holds the lien. It could be the client's health insurer, an auto insurer, or another party involved. Send your Reduction Request to the wrong entity and you've wasted time while the settlement sits. And watch for this common mistake: negotiating with one lien holder while a second one still hasn't been dealt with. So how would you confirm you've found every lien holder? (Let a few people answer.)"
    },
    {
-    "n": 47,
-    "img": "/decks/hs-essentials/47.webp",
+    "n": 57,
+    "img": "/decks/hs-essentials/57.webp",
     "title": "Steps to Request a Reduction",
     "section": "Reduction",
     "text": [
@@ -1515,8 +1646,8 @@ window.CS_DECKS = {
     "notes": "Once you know who holds it, step two is reviewing the lien details. Pull together every document related to the lien: the amount, the basis for the lien, and any correspondence from the lien holder. Then read it closely. This is where you check that the charges relate to the accident and that the amount matches what was actually paid. You can't argue for a reduction on a lien you haven't read."
    },
    {
-    "n": 48,
-    "img": "/decks/hs-essentials/48.webp",
+    "n": 58,
+    "img": "/decks/hs-essentials/58.webp",
     "title": "Steps to Request a Reduction",
     "section": "Reduction",
     "text": [
@@ -1529,8 +1660,8 @@ window.CS_DECKS = {
     "notes": "Step three is preparing the Reduction Request. It's a formal request for a reduction in the lien amount, so draft it that way. And it has to give a reason. Financial hardship is one. The portion of the settlement used for medical expenses is another. Say one of those fits John Doe's case. Then that's the reason that goes in his request, stated plainly."
    },
    {
-    "n": 49,
-    "img": "/decks/hs-essentials/49.webp",
+    "n": 59,
+    "img": "/decks/hs-essentials/59.webp",
     "title": "Steps to Request a Reduction",
     "section": "Reduction",
     "text": [
@@ -1541,8 +1672,8 @@ window.CS_DECKS = {
     "notes": "Along with the reason, the request should include supporting documentation that justifies it. Think financial statements, medical bills and settlement details. Don't skip this part. A specific, documented request is far more persuasive than a one-line email asking for a discount, and the documents are what make it specific. With the reason and the documents in place, the request is ready to go out."
    },
    {
-    "n": 50,
-    "img": "/decks/hs-essentials/50.webp",
+    "n": 60,
+    "img": "/decks/hs-essentials/60.webp",
     "title": "Steps to Request a Reduction",
     "section": "Reduction",
     "text": [
@@ -1554,8 +1685,8 @@ window.CS_DECKS = {
     "notes": "Step four is submitting the request to the lien holder, by mail, by email or through their designated online portal. Whichever it is, follow any specific submission instructions the lien holder gives you. If they require a portal or a particular form and you send something else, the request may never reach the right person. Then note the date and the method of submission in the file."
    },
    {
-    "n": 51,
-    "img": "/decks/hs-essentials/51.webp",
+    "n": 61,
+    "img": "/decks/hs-essentials/61.webp",
     "title": "Steps to Request a Reduction",
     "section": "Reduction",
     "text": [
@@ -1567,8 +1698,8 @@ window.CS_DECKS = {
     "notes": "The last step is to document everything. Keep detailed records of every communication and document related to the Reduction Request. That trail matters if the lien holder later disputes the agreed amount, if another team member picks up the file, or if the attorney needs to see what was offered and accepted. If it isn't in the file, it didn't happen."
    },
    {
-    "n": 52,
-    "img": "/decks/hs-essentials/52.webp",
+    "n": 62,
+    "img": "/decks/hs-essentials/62.webp",
     "title": "Requesting for Reduction",
     "section": "Reduction",
     "text": [
@@ -1582,8 +1713,8 @@ window.CS_DECKS = {
     "notes": "So, three possible outcomes. Your request is approved, and you pay the lower amount. It's rejected, and the request is denied. Or the insurer counters with a different amount, and they'll often ask for settlement information before you decide. Whatever comes back, two things hold. Get the result in writing. And don't accept a counter offer without checking with the attorney first."
    },
    {
-    "n": 53,
-    "img": "/decks/hs-essentials/53.webp",
+    "n": 63,
+    "img": "/decks/hs-essentials/63.webp",
     "title": "UM / UIM",
     "section": "UM / UIM",
     "text": [
@@ -1595,8 +1726,8 @@ window.CS_DECKS = {
     "notes": "The at-fault driver's policy isn't the only place a health plan looks for its money. After paying the client's medical expenses, the health insurer will assert a subrogation claim to recover those amounts from any UM or UIM coverage that's available. Say part of John Doe's recovery comes from his own UM or UIM coverage. A common mistake is assuming no lien applies because the money came from his own policy. The health plan can still come after it."
    },
    {
-    "n": 54,
-    "img": "/decks/hs-essentials/54.webp",
+    "n": 64,
+    "img": "/decks/hs-essentials/64.webp",
     "title": "Coordination of Benefits",
     "section": "PIP and HI",
     "text": [
@@ -1607,8 +1738,8 @@ window.CS_DECKS = {
     "notes": "When a client has both PIP and health insurance, PIP usually pays first. Once the PIP benefits are exhausted, health insurance may cover the remaining costs. That's coordination of benefits, and it's there to make sure neither policy pays more than the total medical expenses. Question for you. Why does that payment order matter when you're reviewing a lien ledger? (Listen for: so the same bill isn't counted twice.) That's why you track exactly what each one paid."
    },
    {
-    "n": 55,
-    "img": "/decks/hs-essentials/55.webp",
+    "n": 65,
+    "img": "/decks/hs-essentials/65.webp",
     "title": "Subrogation Involving PIP",
     "section": "PIP and HI",
     "text": [
@@ -1621,8 +1752,8 @@ window.CS_DECKS = {
     "notes": "Add PIP to the picture and subrogation can turn into a chain. The health insurer, or its subrogation company, may seek reimbursement from the PIP carrier. The PIP carrier, in turn, may seek recovery from the at-fault party's insurance. In practice, that means more than one party can have an interest in the same medical payments. On a file like that, how many reimbursement claims could you be tracking? (Give them a few seconds.)"
    },
    {
-    "n": 56,
-    "img": "/decks/hs-essentials/56.webp",
+    "n": 66,
+    "img": "/decks/hs-essentials/66.webp",
     "title": "Summary",
     "section": "Summary",
     "text": [

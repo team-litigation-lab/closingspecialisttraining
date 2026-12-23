@@ -150,7 +150,7 @@ window.LN_COURSE = {
         { h: "PIP, UM/UIM & Coordination of Benefits" }
       ],
       modules: [
-        { id: "d2-hs-deck", kind: "slides", deck: "hs-essentials", slides: 33, pick: [1, 2, 3, 4, 5, 6, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 53, 54, 55, 56], title: "Health Insurance Subrogation",
+        { id: "d2-hs-deck", kind: "slides", deck: "hs-essentials", slides: 43, pick: [1, 2, 3, 4, 5, 6, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 63, 64, 65, 66], title: "Health Insurance Subrogation",
           note: "The key slides of the five-day Health Insurance Subrogation Training." },
         { id: "d2-hi-guide", kind: "guide", title: "HI Subro Guide", label: "HI Subro Guide",
           sections: [
@@ -213,11 +213,11 @@ window.LN_COURSE = {
           note: "ERISA plans: why they differ, self-funded vs. fully insured, spotting one, the workflow and negotiation." },
         { id: "d3-erisa-portal", kind: "practice", sim: "portal-erisa", title: "LSH PlanScope™ & SubroLink™: the ERISA Plan Lien", label: "Portal Activity",
           note: "Classify John's plan on LSH PlanScope™ (the Form 5500 filing search), then work the lien on LSH SubroLink™ (the plan administrator's recovery portal): documents, plan documents, disputes, the reduction request and the close-out." },
-        { id: "d3-medicare", kind: "slides", deck: "erisa-key", slides: 12, pick: [22, "hs-essentials#8", "hs-essentials#9", "liens-key#14", "hs-essentials#34", "hs-essentials#35", "hs-essentials#36", "hs-essentials#37", "hs-essentials#38", "hs-essentials#39", 23, 24], title: "Medicare",
+        { id: "d3-medicare", kind: "slides", deck: "erisa-key", slides: 12, pick: [22, "hs-essentials#8", "hs-essentials#9", "liens-key#14", "hs-essentials#44", "hs-essentials#45", "hs-essentials#46", "hs-essentials#47", "hs-essentials#48", "hs-essentials#49", 23, 24], title: "Medicare",
           note: "Medicare from intake to the final demand: the Conditional Payment Letter, why it must be paid, and the Fixed Percentage Option." },
         { id: "d3-medicare-portal", kind: "practice", sim: "portal-medicare", title: "LSH MediTrak™: the Medicare Lien", label: "Portal Activity",
           note: "On LSH MediTrak™, the Medicare recovery portal: report the case, upload the Proof of Representation, dispute unrelated claims, submit the settlement, check the Final Demand and pay it within 60 days." },
-        { id: "d3-medicaid", kind: "slides", deck: "erisa-key", slides: 18, pick: ["liens-key#15", "liens-key#16", 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, "hs-essentials#40", "hs-essentials#41", "hs-essentials#42", "hs-essentials#43", "hs-essentials#44", "hs-essentials#45"], title: "Medicaid",
+        { id: "d3-medicaid", kind: "slides", deck: "erisa-key", slides: 18, pick: ["liens-key#15", "liens-key#16", 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, "hs-essentials#50", "hs-essentials#51", "hs-essentials#52", "hs-essentials#53", "hs-essentials#54", "hs-essentials#55"], title: "Medicaid",
           note: "Medicaid's statutory right to be repaid: identifying it, notifying the state, its lien amount and each state's rules." },
         { id: "d3-medicaid-guide", kind: "guide", title: "Medicaid Lien Guide", label: "Medicaid Lien Guide",
           sections: [
@@ -318,7 +318,7 @@ window.LN_COURSE = {
           note: "Releases, settlement resistance, the net sheet and the closing statement." },
         { id: "d4-practice", kind: "practice", sim: "settlement", title: "Simulation: Settlement Negotiation", label: "Simulation", group: "AM · Settlement Negotiation & Process Questions",
           note: "An offer comes in: prepare what the attorney needs, handle a resistant client and review the release, within your role." },
-        { id: "d3-deck", kind: "slides", group: "PM · Lien Negotiation & Reductions", slides: 33, pick: ["liens-key#31", 1, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 23, 24, "settlement-key#22", "settlement-key#23", "settlement-key#24", "settlement-key#25", "settlement-key#26", "settlement-key#27", "hs-essentials#46", "hs-essentials#47", "hs-essentials#48", "hs-essentials#49", "hs-essentials#50", "hs-essentials#51", "hs-essentials#52", 26, 28, 29, 33], deck: "reductions-key", title: "Reductions",
+        { id: "d3-deck", kind: "slides", group: "PM · Lien Negotiation & Reductions", slides: 33, pick: ["liens-key#31", 1, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 23, 24, "settlement-key#22", "settlement-key#23", "settlement-key#24", "settlement-key#25", "settlement-key#26", "settlement-key#27", "hs-essentials#56", "hs-essentials#57", "hs-essentials#58", "hs-essentials#59", "hs-essentials#60", "hs-essentials#61", "hs-essentials#62", 26, 28, 29, 33], deck: "reductions-key", title: "Reductions",
           note: "The reduction lessons from the Lien Negotiator deck: when lien negotiation starts, subrogation vs. reduction, the eight steps from the third-party payors to close-out, and medical bill reductions." },
         { id: "d3-tools", kind: "tools", group: "PM · Lien Negotiation & Reductions", title: "Know Your Tools", label: "Know Your Tools",
           note: "Everything you use to work a settled case, before you start yours.",
