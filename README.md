@@ -127,11 +127,13 @@ The dashboard follows CM's too: the banner on one row, 🧰 **Know Your Tools** 
 Each trainee's assigned case is set in 🛡 Admin → Trainees → Case, or with 🎯 Assign on the Case Profile. A trainee with no assigned case gets a fixed pick from their ID. Every case also has a file in the **CaseWorX Training Library**, MC-61 to MC-76 (`caseworx` in `js/ln-desk-cases.js`), under the same case number. The Practice Lab names that file the way the PD track does (`js/cs-jobs.js`):
 
 - **🧪 Practice page:** the title bar shows "🗂 Your CaseWorX case" with the case number and client, and **Open my case**. That opens CaseWorX on the file (`?mock=<MC id>&program=cs`).
-- **Each job's 🧰 Your tools:** the 🗂 CaseWorX card names the file and what changes on it today:
+- **Each job's 🧰 Your tools:** 🗂 CaseWorX comes first, as the case itself. Its card names the file and what changes on it today:
   - Day 1: search the client and open the file.
   - Then: update each lien's confirmed balance, enter the health plan's lien, mark each reduction requested, file the executed releases, record each negotiated amount, and check the Settlement tab and file the Closing Statement.
 
   The work order's "🗂 Then, in CaseWorX" box gives the full steps.
+
+  There are no separate 📁 Case Profile or 📁 Case File buttons, since both repeated CaseWorX. The documents a job opens (bills, lien letters, the Health Insurance Card, the release forms) are in full in the tool windows' 📁 Case File tab, because CaseWorX's copy of the file lists them one line each. When a job opens them, its ✉️ Email button and its "Where:" line name that tab, and the work order says "In ✉️ Email, open the 📁 Case File tab". The 📁 Case Profile stays in the top bar and on the Practice page.
 - **Trainees see the case number, never the MC id**, which is CaseWorX's own rule. Admins see both. The Case Profile's CaseWorX link reads "Open in CaseWorX" for trainees.
 
 `.github/scripts/practice.cjs` checks that the page and every job's card name the file by its case number, never the MC id, and that each card says what changes today.

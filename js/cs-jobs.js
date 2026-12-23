@@ -38,8 +38,8 @@
   // Each activity ends by updating that file. CaseWorX runs on its own site, so this part is the trainer's to check, not auto-graded.
   const CW = "https://lshcasemanagementtraining-trainingcrm.pages.dev/";
   const cwUrl = (c) => c && c.caseworx ? `${CW}?mock=${encodeURIComponent(c.caseworx)}&program=cs&from=cs` : "";
-  // a job with cwSearch: the client's file is already in CaseWorX, so the trainee searches for it there (no direct link),
-  // reads it there, and the course's own Case Profile and Case File stay out of the tools
+  // a job with cwSearch: the client's file is already in CaseWorX, so the trainee searches for it there (no direct link) and
+  // reads it there; every other job's 🗂 CaseWorX card opens the file itself
   const cwHome = `${CW}?program=cs&from=cs`;
   // A trainee knows a CaseWorX file by its case number (the Lien Desk's own, the same in CaseWorX); admins also see its MC id.
   const cwRef = (c) => c.caseNo + (st().isAdmin && c.caseworx ? ` · ${c.caseworx}` : "");
@@ -51,6 +51,9 @@
     return `<div class="cw-chip"><span class="cw-k">🗂 Your CaseWorX case</span><b>${E(cwRef(c))} · ${E(name(c))}</b><button type="button" onclick="CSJobs.openCw('${cwUrl(c)}')">Open my case</button></div>`;
   }
   const cwFor = (j, c) => (j.cwSearch ? (c && c.caseworx ? cwHome : "") : cwUrl(c));
+  // 📁 a job that opens the case's documents (a Case File step, or a to-do naming the 📁 Case File): they are in full in the
+  // tool windows' 📁 Case File tab, beside ✉️ Email
+  const usesDocs = (j, c) => j.steps.some((t) => t.go === "file") || (j.todo || []).some((t) => String(typeof t === "function" ? t(c) : t).includes("📁 Case File"));
   const CMS = {
     "lv1-sim": ["Add a Case Note listing who you contacted for lien verification today, and how (e-mail or call)."],
     lv: ["In 🗂 CaseWorX, open the Liens tab and update each lien's amount to the confirmed balance, with its status (Confirmed or Final lien received).", "Add a Case Note with each confirmed balance and the date it was confirmed."],
@@ -73,7 +76,7 @@
       ] },
     "lv": { title: "Balance Verification (LV) Requests", when: "Day 1",
       ask: (c) => `Before we can close ${name(c)}'s file I need to know exactly what is owed. Verify every balance on the file.`,
-      todo: ["In the 📁 Case File, check each bill's date and balance against the PIP log, and note which ones are out of date.", "In ✉️ Email, press ✉️ New email to each provider and lien holder asking for the current balance or payoff. Use the LV Guide's subject line, and the client's full name and date of loss.", "Where the bill on file is out of date, ask for an updated itemized bill or payoff.", "Read every reply: an answered request confirms the balance. Re-send anything that bounced, with what was missing.", "Keep each confirmed balance for the Net Sheet."],
+      todo: ["In ✉️ Email, open the 📁 Case File tab: check each bill's date and balance against the PIP log, and note which ones are out of date.", "In ✉️ Email, press ✉️ New email to each provider and lien holder asking for the current balance or payoff. Use the LV Guide's subject line, and the client's full name and date of loss.", "Where the bill on file is out of date, ask for an updated itemized bill or payoff.", "Read every reply: an answered request confirms the balance. Re-send anything that bounced, with what was missing.", "Keep each confirmed balance for the Net Sheet."],
       output: "A confirmed current balance or payoff for every provider and lien holder, and an updated bill wherever the file was out of date.",
       steps: [
         { go: "mail", w: 40, t: "Every provider and lienholder confirms a current balance or payoff (your request routed and answered)", got: (x) => share(x.c.payees, (p) => verified(x, p)) },
@@ -82,7 +85,7 @@
       ] },
     "plans": { title: "Work the Health Insurance Lien", when: "Day 2",
       ask: (c) => `${name(c)}'s health insurance paid for some of the care. Find out who handles its subrogation, open the subrogation file, and confirm what the plan claims.`,
-      todo: ["In the 📁 Case File, open the Health Insurance Card and the bills the plan paid (the bills that show a health insurance payment).", "In ✉️ Email, write to the plan's Member Services (on the back of the card): the client's full name and the date of loss, and ask who handles recovery and subrogation for the plan. Never give out the defendant's insurance or claim number.", "Read the reply: it names the subrogation company and where to send your letter.", "Initiate subrogation: email the subrogation company the Letter of Subrogation with the signed HIPAA authorization (and the card), with the client's full name and DOL.", "Read their reply: the subrogation file is open and the lien notice is attached. Check each claim on it against the date of loss: only accident-related care belongs on the lien."],
+      todo: ["In ✉️ Email, open the 📁 Case File tab, then the Health Insurance Card and the bills the plan paid (the bills that show a health insurance payment).", "In ✉️ Email, write to the plan's Member Services (on the back of the card): the client's full name and the date of loss, and ask who handles recovery and subrogation for the plan. Never give out the defendant's insurance or claim number.", "Read the reply: it names the subrogation company and where to send your letter.", "Initiate subrogation: email the subrogation company the Letter of Subrogation with the signed HIPAA authorization (and the card), with the client's full name and DOL.", "Read their reply: the subrogation file is open and the lien notice is attached. Check each claim on it against the date of loss: only accident-related care belongs on the lien."],
       output: "The subrogation company identified, the subrogation file opened with the Letter of Subrogation and HIPAA, and the plan's lien amount confirmed in writing.",
       steps: [
         { go: "file", w: 10, t: "Open the Health Insurance Card and every bill the plan paid in the Case File", got: (x) => share(healthDocs(x), (id) => x.w.viewed[id]) },
@@ -92,7 +95,7 @@
       ] },
     "hs5-sim": { title: "Draft and Send the Reduction Requests", when: "Day 4",
       ask: (c) => `Let's bring ${name(c)}'s bills down. Ask for a reduction wherever we can.`,
-      todo: ["From the 📁 Case File and the 📊 Net Sheet, pick the bills you can reduce: provider balances still owed.", "Open the ✍️ Drafting Tool and draft a Reduction Request for each one. File name: MED - Provider's name - Reduction Request (your first name). Fill in the client, the date of loss, what PIP paid, the current balance and the amount you are asking for.", "💾 Save each draft.", "In ✉️ Email, send each one to the provider's billing office. Subject: Billing Reduction Request | LAST NAME, FIRST NAME. Attach the Reduction Request.", "Read each reply: billing must accept the request. If it comes back, fix what was missing and send it again."],
+      todo: ["In ✉️ Email, use the 📁 Case File and 📊 Net Sheet tabs to pick the bills you can reduce: provider balances still owed.", "Open the ✍️ Drafting Tool and draft a Reduction Request for each one. File name: MED - Provider's name - Reduction Request (your first name). Fill in the client, the date of loss, what PIP paid, the current balance and the amount you are asking for.", "💾 Save each draft.", "In ✉️ Email, send each one to the provider's billing office. Subject: Billing Reduction Request | LAST NAME, FIRST NAME. Attach the Reduction Request.", "Read each reply: billing must accept the request. If it comes back, fix what was missing and send it again."],
       output: "A correct Reduction Request for every bill you can reduce, sent and accepted by billing.",
       steps: [
         { go: "drafts", w: 60, t: "Draft each Reduction Request correctly in the Drafting Tool", got: (x) => x.reducible.length ? x.reducible.reduce((a, p) => a + (x.w.drafts.rr[p.id] && x.w.drafts.rr[p.id].file ? Math.max(0, 1 - x.rrIssues(p).length / 4) : 0), 0) / x.reducible.length : null },
@@ -100,7 +103,7 @@
       ] },
     "settlement": { title: "The Settlement Release Round-Trip", when: "Day 4",
       ask: (c) => `${name(c)}'s settlement needs its paperwork. Take care of the release.`,
-      todo: ["In the 📁 Case File, open each Settlement Release Form (BI, UM).", "In ✉️ Email, press ✉️ New email to your trainer with every release attached, each named by its type (Client's Name - Settlement Release Form BI / UM).", "Watch for the reply: the fully executed release comes back attached. Open it and keep it on file."],
+      todo: ["In ✉️ Email, open the 📁 Case File tab, then each Settlement Release Form (BI, UM).", "In ✉️ Email, press ✉️ New email to your trainer with every release attached, each named by its type (Client's Name - Settlement Release Form BI / UM).", "Watch for the reply: the fully executed release comes back attached. Open it and keep it on file."],
       output: "The fully executed release(s) on file before anything is disbursed.",
       steps: [
         { go: "file", w: 20, t: "Open the Settlement Release Form(s) in the Case File", got: (x) => share(x.c.settlements, (s) => x.w.viewed["release-" + s.type]) },
@@ -135,7 +138,7 @@
   const GOV_PLANS = {
     title: JOBS.plans.title, when: "Day 2", key: "plans-gov",
     ask: (c) => { const g = gv(c); return `${name(c)}'s accident care was paid by ${g.payer}, a government payer, not a private health plan: there is no Member Services to call and no subrogation company to find. Get ${g.payer} what it needs to deal with us, and confirm in writing what it claims.`; },
-    todo: [(c) => `In the 📁 Case File, open ${gv(c).payer}'s lien letter, the bills it paid (the ones that show a health insurance payment) and the signed ${gv(c).rep}.`,
+    todo: [(c) => `In ✉️ Email, open the 📁 Case File tab, then ${gv(c).payer}'s lien letter, the bills it paid (the ones that show a health insurance payment) and the signed ${gv(c).rep}.`,
       (c) => `${gv(c).payer} is not worked like a health plan: no Letter of Subrogation and no HIPAA. As on Day 3 (${gv(c).medicare ? "MediTrak™" : "StateClaim™"}), the firm first shows it represents the client.`,
       (c) => `In ✉️ Email, write to ${gv(c).p.name}: the client's full name and the date of loss, with the signed ${gv(c).rep} attached.`,
       (c) => `Read the reply: ${gv(c).medicare ? "the Conditional Payment Letter lists what Medicare has paid so far (the Final Demand comes only after the settlement is reported)" : "the Notice of Lien lists what Medicaid paid"}. Check each claim against the date of loss: only accident-related care belongs on it.`],
@@ -280,7 +283,7 @@
         <button type="button" class="jb-tips-b" onclick="CSJobs.tips('${m.id}')">💡 Tips</button></header>
       <section class="jb-order"><div class="jb-mail jb-case"><span class="jb-fold" aria-hidden="true">📂</span><div><div class="jb-yc">Your Case</div><p class="jb-ask">${E(r.j.ask(c))}</p></div></div></section>
       <div class="jb-body"><div class="jb-mid"><section class="jb-todo"><h3>What to do</h3><ol>${(r.j.todo || r.steps.filter((t) => !t.na).map((t) => t.t)).map((t) => `<li><span>${E(typeof t === "function" ? t(c) : t)}</span></li>`).join("")}</ol>
-        <p class="jb-where"><b>🧰 Where:</b> ${(r.j.cwSearch ? ["🗂 CaseWorX"] : []).concat([...new Set(r.j.steps.map((t) => t.go === "drafts" ? "mail" : t.go))].map((k) => `${APP[k][0]} ${APP[k][1]}`)).join(" · ")}</p>
+        <p class="jb-where"><b>🧰 Where:</b> ${(cwFor(r.j, c) ? ["🗂 CaseWorX"] : []).concat([...new Set(r.j.steps.map((t) => t.go === "drafts" || t.go === "file" ? "mail" : t.go))].map((k) => k === "mail" ? `✉️ Email${usesDocs(r.j, c) ? " (its 📁 Case File tab)" : ""}` : `${APP[k][0]} ${APP[k][1]}`)).join(" · ")}</p>
         ${CMS[r.key] && cwUrl(c) ? `<div class="jb-cms"><h4>🗂 Then, in CaseWorX <small>case ${E(cwRef(c))}</small></h4><ol>${CMS[r.key].map((t) => `<li><span>${E(t)}</span></li>`).join("")}</ol></div>` : ""}
         ${r.j.output ? `<p class="jb-out"><b>🎯 Hand in:</b> ${E(r.j.output)}</p>` : ""}</section>
       ${rv ? `<section class="jb-steps"><h3>${who}'s review <small>of your last submission</small></h3><ol>
@@ -293,20 +296,24 @@
           <button class="btn ${rv ? "btn-ghost" : "btn-primary"}" onclick="CSJobs.submit('${m.id}')"${sending[m.id] ? " disabled" : ""}>📤 ${sending[m.id] ? "Submitting…" : rv ? "Submit again" : `Submit to ${who}`}</button>${rv && window.continueDay ? ` <button class="btn btn-primary" onclick="continueDay('${m.id}')">Continue Day ${window.dayOfModule(m.id) || ""} →</button>` : ""}</aside></footer>
     </div>`;
   }
-  // 🧰 the work order's tools, for the Practice Lab's left panel: each pops up in its own window beside the worksheet
+  // 🧰 the work order's tools, for the Practice Lab's left panel: each pops up in its own window beside the worksheet.
+  // 🗂 CaseWorX is the case (the client's file, read and updated there), so it comes first on every job; the course's own
+  // 📁 Case Profile and 📁 Case File buttons are gone, as they repeated it. The documents a job opens are in the tool
+  // windows' 📁 Case File tab, which the Email button names (CaseWorX's copy of the file lists them in one line each).
   function rail(m){
     const r = result(m); if(!r) return ""; const c = r.x.c;
     // ✍️ Drafts are inside ✉️ Email: one Email button (it opens on Drafts when the job writes letters but sends no e-mail itself)
-    const uses = (k) => r.j.steps.some((t) => t.go === k);
-    const tools = ["file", uses("mail") ? "mail" : uses("drafts") ? "drafts" : "", "sheet"].filter((k) => k && (k === "drafts" || uses(k)));
-    // a cwSearch job starts in CaseWorX, so its button comes first
-    // (the CaseWorX card names the file, by its case number, and today's change to it)
+    const uses = (k) => r.j.steps.some((t) => t.go === k), docs = usesDocs(r.j, c);
+    const tools = [uses("mail") || (docs && !uses("drafts")) ? "mail" : uses("drafts") ? "drafts" : "", uses("sheet") ? "sheet" : ""].filter(Boolean);
+    // (the CaseWorX card names the file, by its case number, and today's change to it; a case with no CaseWorX file keeps
+    // the Case Profile)
     const cw = cwFor(r.j, c), today = CW_TODAY[r.key] || "";
-    const cwB = cw ? `<button type="button" class="jb-tool jb-cw" onclick="CSJobs.openCw('${cw}')"><span class="jb-cw-h">🗂 CaseWorX${r.j.cwSearch ? " <small>search the client</small>" : ""}</span><small class="jb-cw-f">${E(cwRef(c))} · ${E(name(c))}</small>${today ? `<small class="jb-cw-t">Today: ${E(today)}</small>` : ""}</button>` : "";
+    const caseB = cw ? `<button type="button" class="jb-tool jb-cw" onclick="CSJobs.openCw('${cw}')"><span class="jb-cw-h">🗂 CaseWorX${r.j.cwSearch ? " <small>search the client</small>" : ""}</span><small class="jb-cw-f">${E(cwRef(c))} · ${E(name(c))}</small>${today ? `<small class="jb-cw-t">Today: ${E(today)}</small>` : ""}</button>`
+      : `<button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','profile')">📁 Case Profile</button>`;
+    const toolB = (k) => k === "sheet" ? `<button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','sheet')">${APP.sheet[0]} ${APP.sheet[1]}</button>`
+      : `<button type="button" class="jb-tool${docs ? " jb-tool2" : ""}" onclick="CSJobs.open('${m.id}','${k}')"><span class="jb-cw-h">✉️ Email</span>${docs ? `<small class="jb-cw-f">📁 Case File tab: the documents</small>` : ""}</button>`;
     return `<div class="jb-rail" aria-label="Your tools"><h3>🧰 Your tools</h3><p class="jb-rail-n">Each opens in its own window beside the worksheet.</p>
-      ${r.j.cwSearch ? "" : `<button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','profile')">📁 Case Profile</button>`}
-      ${r.j.cwSearch ? cwB : ""}${tools.map((k) => `<button type="button" class="jb-tool" onclick="CSJobs.open('${m.id}','${k}')">${k === "drafts" ? "✉️ Email" : `${APP[k][0]} ${APP[k][1]}`}</button>`).join("")}
-      ${r.j.cwSearch ? "" : cwB}</div>`;
+      ${caseB}${tools.map(toolB).join("")}</div>`;
   }
   // 💡 Tips: what the attorney checks, and how much each part is worth
   function tips(id){

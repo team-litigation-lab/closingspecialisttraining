@@ -67,6 +67,11 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
         assert.ok(cw.txt.includes(cw.no), `${m.id}: the CaseWorX card names the file by its case number`);
         assert.doesNotMatch(cw.txt, /MC-\d/, `${m.id}: a trainee doesn't see the Training Library id`);
         assert.match(cw.txt, /Today: \w/, `${m.id}: the CaseWorX card says what changes on the file today`);
+        // 🗂 CaseWorX is the case, so it is the first tool, and the 📁 Case Profile and 📁 Case File buttons that repeated it
+        // are gone; a job that opens the documents names the 📁 Case File tab on its ✉️ Email button
+        assert.ok(await p.locator('.lab-side .jb-rail .jb-tool').first().evaluate((b) => b.classList.contains('jb-cw')), `${m.id}: 🗂 CaseWorX is the first tool`);
+        assert.equal(await p.locator(`.lab-side .jb-rail button[onclick*="'profile'"], .lab-side .jb-rail button[onclick*="'file'"]`).count(), 0, `${m.id}: no 📁 Case Profile or 📁 Case File button`);
+        if (/📁 Case File/.test(await p.textContent('.jb-todo'))) assert.match(await p.textContent(`.lab-side .jb-rail button[onclick*="'mail'"], .lab-side .jb-rail button[onclick*="'drafts'"]`), /📁 Case File tab/, `${m.id}: ✉️ Email names the 📁 Case File tab the work order opens`);
         const [pop] = await Promise.all([p.context().waitForEvent('page'), p.click(`.lab-side .jb-rail button[onclick*="'mail'"], .lab-side .jb-rail button[onclick*="'drafts'"]`)]);
         await pop.waitForSelector('.pop-head', { timeout: 20000 });
         assert.equal(await pop.locator('header.topbar').count(), 0, `${m.id}: the pop-up has no top bar`);
