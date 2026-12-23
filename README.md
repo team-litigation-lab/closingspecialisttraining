@@ -43,7 +43,7 @@ Each lesson deck holds **only the most important slides**; the full decks are **
 | `hs-essentials` | 43 | Day 2 · Health Subrogation Essentials | `health-subrogation-day-1.pdf` … `day-5.pdf` (49, 55, 51, 61, 59 slides) |
 | `erisa-key` | 18 | Day 2 · ERISA & Government Plan Liens | `erisa-government-plan-liens.pdf` (72 slides) |
 
-Health Subrogation Essentials runs in seven sections: what health insurance subrogation is; types of health insurance; initiating subrogation; LOR, HIPAA & critical details; the HI Subro workflow (Notice of Lien to the final lien and the ledger); Medicare & Medicaid; reductions, PIP & UM/UIM. The sample **Notice of Statutory Subrogation Lien** (`decks/docs/`) is in the HI Subro Guide, the handouts and the Day 2 simulation.
+Health Subrogation Essentials runs in seven sections: what health insurance subrogation is; types of health insurance; initiating subrogation; LOR, HIPAA & critical details; the HI Subro workflow (the Notice of Lien, then the nine steps from the intake's accident questionnaire to the final lien, and the ledger); Medicare & Medicaid; reductions, PIP & UM/UIM. The sample **Notice of Statutory Subrogation Lien** (`decks/docs/`) is in the HI Subro Guide, the handouts and the Day 2 simulation.
 
 A deck is a folder: `decks/<deck>/NN.webp` (1280×720), `text.json` (each slide's text) and `deck.json` (title, sections, each slide's source deck and slide number, its own title where needed, and the handouts). `decks/build_decks.py` builds `js/cs-decks.js` from them; a `"slides"` module (`deck: "<id>"`) shows the deck with ‹ › and the arrow keys, the section, **📄 Full deck**, **📝 Slide text** and **⛶ Full screen**. Nothing loads from Canva. The checks confirm every slide image and handout exists.
 

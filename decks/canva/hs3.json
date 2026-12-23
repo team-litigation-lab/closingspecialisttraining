@@ -156,7 +156,7 @@
    "title": "Step 1. Check Intake and look for MVA Questionnaire",
    "lead": "*** Presented based on FileVine-May vary depending on the Firm",
    "image": "/decks/canva/img/hs3/p11.png",
-   "notes": "Step one is to check intake and look for the motor vehicle accident questionnaire. In FileVine it sits in the Intake section, as the screenshot shows. The questionnaire tells us what the client reported about the accident and their treatment, which is where our health insurance work starts. Remember the note: this is presented in FileVine and may vary depending on the firm.",
+   "notes": "With the notice of lien covered, here's how the subrogation gets set up, one step at a time. Step 1 is the intake. Open it and find the motor vehicle accident questionnaire. That's where the client told us what happened and where they were treated, and the health insurance side of the file starts from those answers. The screenshot comes from FileVine, and your firm's system may look different. That's fine. What you're learning is the order of the work, not where the buttons are.",
    "type": "content",
    "src": [
     "hs3",
@@ -171,7 +171,7 @@
     "Was the Client transported by an EMS? Which Company?",
     "Was there Xrays / CT Scans taken?"
    ],
-   "notes": "Step two is confirming whether the client was transported to the hospital. Ask three questions. Was the client taken to a hospital, and which one? Was the client transported by EMS, and which company? Were x-rays or CT scans taken? Each answer points to a provider whose bills may have gone to health insurance, so each one may end up on the lien.",
+   "notes": "Step 2 comes straight out of that questionnaire. Was the client taken to a hospital, and which one? Did an ambulance or EMS company take them there, and which company? Were x-rays or CT scans done? Every yes is a provider. And a provider who billed the client's health insurance is a claim that can end up on the plan's lien. Write each one down. When the lien arrives, that list is how you'll tell whether it's complete.",
    "type": "content",
    "src": [
     "hs3",
@@ -186,7 +186,7 @@
     "Call the Member Services’ Phone Number written on the Back of the Client’s Health Insurance Card to obtain Information on how you can send LORs and HIPAA and to confirm if they handle Subrogation and obtain Particulars accordingly."
    ],
    "image": "/decks/canva/img/hs3/p13.png",
-   "notes": "Step three is obtaining the health insurance information and ID. Call the member services number on the back of the client's card. Ask how to send letters of representation and the HIPAA authorization, and confirm whether they handle subrogation themselves. Then write down the particulars they give you. Having a copy of the card on file makes this call much quicker.",
+   "notes": "Step 3 is getting the health insurance information and the member ID. Turn the client's card over. The member services number is on the back, and that's your call. Ask how they want the letter of representation and the HIPAA authorization sent, and whether they handle subrogation themselves or use an outside company. Write down everything they tell you. You'll do the same thing in your Practice Lab, only by email.",
    "type": "content",
    "src": [
     "hs3",
@@ -200,7 +200,7 @@
    "bullets": [
     "Remember: DO NOT Provide any Information of the Defendant’s Insurance, Claim Number and Other Pertinent Information."
    ],
-   "notes": "One important caution on that call. Do not provide any information about the defendant's insurance, the claim number or other pertinent details. Member services only needs what it takes to identify our client and set up the subrogation file. Share only what is needed, and let the attorney decide what else, if anything, goes to the plan.",
+   "notes": "One caution before you make that call. Don't give out anything about the defendant's insurance: not the carrier, not the claim number, nothing else about the other side. Member services only needs enough to find our client and open a subrogation file. Anything beyond that is the attorney's call. If they push, say you'll check with the attorney and get back to them. Your Practice Lab work order gives you the same rule.",
    "type": "content",
    "src": [
     "hs3",
@@ -215,7 +215,7 @@
     "***Presented in Accordance to FileVine – may differ based on the Firm."
    ],
    "image": "/decks/canva/img/hs3/p14.png",
-   "notes": "Step four is setting up the health subrogation information in your case management system. In FileVine, open the Insurance-Health section shown here. This is where the insured party, the claims adjuster and the insurance company are recorded. Getting this right now saves everyone time later, because every letter we generate pulls from these fields.",
+   "notes": "Step 4 happens in the case management system. Set up the health insurance subrogation details on the client's file: the insured, the claims adjuster and the insurance company. The screenshot is FileVine's Insurance-Health section. Another system may lay it out differently, but you're recording the same information. Take your time with it. The letter you generate next is built from these fields, so a typo here ends up in front of the insurance company, with our name on it.",
    "type": "content",
    "src": [
     "hs3",
@@ -260,7 +260,7 @@
     "***Presented in Accordance to FileVine – may differ based on the Firm."
    ],
    "image": "/decks/canva/img/hs3/p17.png",
-   "notes": "Step five is generating the letter of subrogation. In FileVine, go to Insurance-Health, and under Health Insurance Subrogation you will see the Regenerate button, highlighted here. Below it is the abundance of caution letter, which we will meet again later. Generating from the system keeps the client and insurance details consistent with what you entered in step four.",
+   "notes": "Step 5 is the letter of subrogation. In FileVine you generate it from that same Insurance-Health section, with the Regenerate button under Health Insurance Subrogation. Just below it sits the abundance of caution letter. You'll meet that one again later, when a claim turns out to be missing from the lien. Generating the letter from the system, instead of typing it from scratch, means it carries exactly what you just entered on the file. That's one more reason to get those fields right.",
    "type": "content",
    "src": [
     "hs3",
@@ -306,7 +306,7 @@
     "***Presented in Accordance to FileVine – may differ based on the Firm."
    ],
    "image": "/decks/canva/img/hs3/p20.png",
-   "notes": "Pay attention to how the letter will be sent: by fax, first-class mail, email, or a mix. Then state that method at the top of the letter, as the sample does. That line becomes our record of how and where we sent the request, which matters if the company later says it never received it.",
+   "notes": "Before the letter goes anywhere, decide how it's being sent: fax, first-class mail, email, or more than one. Then say so at the top of the letter, the way the sample reads \"Sent via first class mail, facsimile, email\" above the company's address. It looks like a small thing. But if the company tells you weeks later that it never got the request, that line and your proof of sending are what settle it.",
    "type": "content",
    "src": [
     "hs3",
@@ -354,7 +354,7 @@
     "***Presented in Accordance to FileVine – may differ based on the Firm."
    ],
    "image": "/decks/canva/img/hs3/p23.png",
-   "notes": "Once the HIPAA is downloaded, attach it to the letter. In Nitro, use the insert or combine function; the screenshot shows Edit, then Insert, then Insert from file. The result is one document: the letter followed by the signed HIPAA. Sending them together means the company has everything it needs in a single request.",
+   "notes": "The letter doesn't go out alone. It goes with the client's signed HIPAA authorization, which is saved with the intake documents. Download it and fill in the insurance provider's name where the form asks for it, as the one allowed to share the client's information with us. Then attach it to the letter in Nitro with Insert or Combine. In the screenshot, that's Edit, then Insert, then Insert from file. You want one document at the end: the letter first, the signed HIPAA right behind it.",
    "type": "content",
    "src": [
     "hs3",
@@ -369,7 +369,7 @@
     "***Presented in Accordance to FileVine – may differ based on the Firm."
    ],
    "image": "/decks/canva/img/hs3/p24.png",
-   "notes": "Step six is sending the letter with the health insurance card. It may go by fax, email or regular mail. This screenshot shows a fax sent through email: add 1 at the beginning of the fax number and the fax service address, and use the subject line format client's name, insurance provider, type of letter. A clear subject line makes the request easy to find later.",
+   "notes": "Step 6 is sending it, with a copy of the client's health insurance card. It can go by fax, email or regular mail. The screenshot shows a fax sent from email: put a 1 in front of the fax number and add the fax service's address after it. Then the subject line: the client's name, the insurance provider and the type of letter. Use that format every time. It's how the company routes your letter, and how anyone at the firm finds it in the file later.",
    "type": "content",
    "src": [
     "hs3",
@@ -413,7 +413,7 @@
    "kicker": "HI Subro Work Flow",
    "title": "Step 8: Review the Subro Lien",
    "lead": "Save the Subrogation Lien in the Health Insurance Tab of your CMS and update the Lien Amount. Confirm Claims include Expenses from the Hospital, ER Physician, Radiology, Ambulance, and Other Providers using Health Insurance. Ensure the Amount matches the Bills under the Medications Tab.",
-   "notes": "Step eight is reviewing the subrogation lien. Save it in the health insurance tab of your case management system and update the lien amount. Then check that the claims include the hospital, ER physician, radiology, ambulance and any other providers who billed health insurance. Make sure the amount matches the bills recorded under the medications tab. Gaps here usually mean a bill is missing somewhere.",
+   "notes": "When the lien letter comes in, Step 8 is reviewing it. Save it to the health insurance tab in your case management system and update the lien amount. Then go through the claims. You should see the hospital, the ER physician, radiology, the ambulance and any other provider who billed the client's health insurance. The list you made from the questionnaire is your check here. The total should match the bills on the file. If it doesn't, either a claim is missing or one doesn't belong, and each has its own letter.",
    "type": "content",
    "src": [
     "hs3",
@@ -427,7 +427,7 @@
    "bullets": [
     "If the Bill shows HI Payment but Claim is not on the Lien, send an Abundance Letter."
    ],
-   "notes": "Step 8 is reviewing the lien, and the first question is whether it's complete. If the providers have the health insurance information and billed it correctly, give the claims time to process, and request the lien again after a month. But say a bill on John Doe's file shows a health insurance payment, and that claim isn't on the lien. That's when you send an abundance letter. Don't let it slide. An incomplete lien now can turn into a surprise later, after the funds have gone out.",
+   "notes": "Still in Step 8, start with a claim that's missing. If the providers have the health insurance information and billed it correctly, give the claims time to process, and request the lien again after a month. But say a bill on John Doe's file shows a health insurance payment, and that claim isn't on the lien. That's when you send an abundance letter. Don't let it slide. An incomplete lien now can turn into a surprise later, after the funds have gone out.",
    "type": "content",
    "src": [
     "hs3",
