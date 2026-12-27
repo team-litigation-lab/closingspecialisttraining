@@ -37,6 +37,7 @@
                                         a pre-accident visit, an unrelated charge)
                     onFile.extra        a health lien itemization on file with unrelated charges ({date, desc, amount});
                                         its onFile.amount includes them, and the updated itemization drops them
+     client.guardianHe   the guardian's pronoun (they when not given)
      client.spouse       a spouse who joins the release (loss of consortium): the closing statement is paid to both
      source              the original activity a case is rewritten from (Jane / John / James Doe)
      onFile.reconcile    the provider's own ledger lags the PIP log: the trainee squares the bill with the PIP log
@@ -119,7 +120,7 @@ window.LN_CASES = [
         address: "PO Box 459087, Fort Lauderdale, FL 33345", amount: 312,
         plan: "Fully insured group plan (Mary's employer). Not self-funded: Florida law, so the common-fund (procurement cost) reduction applies.",
         notice: "Sunshine Health Plan paid $312.00 to Palmetto Urgent Care for care related to the 07/01/2025 accident and asserts its right of reimbursement.",
-        reduce: { floor: 208, why: "Pro-rata procurement costs: one-third off $312.00." } },
+        reduce: { floor: 186.39, why: "Pro-rata procurement costs, (fee + costs) ÷ gross: ($3,333.33 + $692.48) ÷ $10,000.00 of $312.00 comes off, leaving $186.39." } },
       { id: "harbor", type: "Pre-settlement funding", lien: true, name: "Harbor Pre-Settlement Funding", email: "payoffs@harborpsf.example",
         address: "1515 Broadway, Ste 300, Fort Myers, FL 33901", amount: 1315,
         onFile: { asOf: "03/31/2026", amount: 1240 },
@@ -130,7 +131,7 @@ window.LN_CASES = [
       "Colonnade's ledger posts $6,286.20 in payments, but the PIP log shows $6,272.66 paid to it: square the bill with the PIP log (balance $7,858.13), as the demo does. Its updated bill confirms it.",
       "Shreeve MRI: $5,400.00 – PIP $2,974.62 – adjustment $1,681.73 = $743.65 (reduced to $250.00). MediVista: $168.55, waived to $0.00.",
       "Mary Doe joins the release: the closing statement is paid to JOHN DOE & MARY DOE (as husband and wife), and both sign it.",
-      "Sunshine Health paid Palmetto's visit ($312.00): Palmetto has nothing owed; the plan's lien reduces by one-third to $208.00.",
+      "Sunshine Health paid Palmetto's visit ($312.00): Palmetto has nothing owed; the plan's lien takes its pro-rata share of the fee and costs off: ($3,333.33 + $692.48) ÷ $10,000.00 = 40.26%, so $186.39.",
       "Harbor's payoff on file expired 03/31/2026: updated payoff $1,315.00."
     ]
   },
@@ -193,7 +194,7 @@ window.LN_CASES = [
         address: "PO Box 2810, Tampa, FL 33601", amount: 245,
         plan: "Fully insured individual plan (Florida). The common-fund reduction applies, at the fee actually charged (40%).",
         notice: "Floridian Health Plans paid $245.00 to Conway Walk-In Clinic for care related to the 01/23/2026 accident and asserts its right of reimbursement.",
-        reduce: { floor: 147, why: "Pro-rata procurement costs at the 40% fee charged: $98.00 off $245.00." } },
+        reduce: { floor: 135.85, why: "Pro-rata procurement costs, (fee + costs) ÷ gross: ($4,000.00 + $455.19) ÷ $10,000.00 of $245.00 comes off, leaving $135.85." } },
       { id: "keel", type: "Pre-settlement funding", lien: true, name: "Keel Pre-Settlement Funding", email: "payoffs@keelfunding.example",
         address: "200 S. Orange Ave, Ste 1900, Orlando, FL 32801", amount: 925,
         onFile: { asOf: "06/30/2026", amount: 860 },
@@ -205,7 +206,7 @@ window.LN_CASES = [
       "HighView MRI's statement shows a $1,657.84 insurance payment; the PIP log shows $1,831.74. Balance $2,018.26, not $2,192.16 (reduced to $900.00).",
       "Good Hope: $450.00 – PIP $266.61 – provider discount $116.74 = $66.65, waived to $0.00.",
       "The fee is 40% (suit filed). PIP paid $9,266.08 in all against the $10,000.00 limit, after the $500.00 deductible.",
-      "Floridian's lien reduces at the 40% fee charged: $147.00. Keel's payoff on file expired 06/30/2026: updated payoff $925.00."
+      "Floridian's lien takes its pro-rata share of the 40% fee charged and the costs: ($4,000.00 + $455.19) ÷ $10,000.00 = 44.55% off, $135.85. Keel's payoff on file expired 06/30/2026: updated payoff $925.00."
     ]
   },
   {
@@ -272,7 +273,7 @@ window.LN_CASES = [
         address: "PO Box 31045, Tampa, FL 33631", amount: 338,
         plan: "Fully insured group plan (James's employer). Florida law: the common-fund reduction applies.",
         notice: "Seminole Health Partners paid $338.00 to Lehigh Walk-In Clinic for care related to the 05/10/2025 accident and asserts its right of reimbursement.",
-        reduce: { floor: 225.33, why: "Pro-rata procurement costs: one-third off $338.00." } },
+        reduce: { floor: 217.91, why: "Pro-rata procurement costs, (fee + costs) ÷ gross: ($11,666.67 + $768.62) ÷ $35,000.00 of $338.00 comes off, leaving $217.91." } },
       { id: "sable", type: "Pre-settlement funding", lien: true, name: "Sable Point Legal Funding", email: "payoffs@sablepointfunding.example",
         address: "2400 First St, Ste 500, Fort Myers, FL 33901", amount: 2560,
         onFile: { asOf: "06/30/2026", amount: 2410 },
@@ -342,7 +343,7 @@ window.LN_CASES = [
         address: "PO Box 81920, Austin, TX 78708", amount: 960,
         plan: "Fully insured group plan through Sarah's employer (Lakeshore Dental Group). Not self-funded: Texas law, so the common-fund (procurement cost) reduction applies.",
         notice: "Blue Horizon Health Plan paid $960.00 toward medical care related to the 03/10/2026 accident (Northside Physical Therapy, 07/06/2026 – 08/14/2026) and asserts its right of reimbursement from any recovery under the member's plan.",
-        reduce: { floor: 640, why: "Pro-rata procurement costs: the plan's share of the one-third fee, $320.00, off $960.00." } },
+        reduce: { floor: 631.99, why: "Pro-rata procurement costs, (fee + costs) ÷ gross: ($8,333.33 + $208.70) ÷ $25,000.00 of $960.00 comes off, leaving $631.99." } },
       { id: "summit", type: "Pre-settlement funding", lien: true, name: "Summit Legal Funding, LLC", email: "payoffs@summitlegalfunding.example",
         address: "2000 McKinney Avenue, Suite 900, Dallas, TX 75201", amount: 2235,
         onFile: { asOf: "09/30/2026", amount: 2145 },
@@ -353,7 +354,7 @@ window.LN_CASES = [
       "Mercy General's statement on file (as of 04/12/2026) predates State Shield's $2,500.00 PIP payment (05/02/2026, on the PIP log). Request an updated bill: the corrected statement shows a $2,350.00 balance.",
       "PIP is not a lien and not recovery: it appears only as a payment on the ER's ledger row.",
       "Northside PT was paid by Blue Horizon ($960.00) with a $640.00 contractual write-off: its balance is $0.00 and it is not a payee. The $960.00 comes back as Blue Horizon's health subrogation lien.",
-      "Blue Horizon is a fully insured plan (not ERISA self-funded), so the procurement-cost reduction applies: $960.00 less one-third = $640.00.",
+      "Blue Horizon is a fully insured plan (not ERISA self-funded), so the procurement-cost reduction applies: $960.00 less ($8,333.33 + $208.70) ÷ $25,000.00 = $631.99.",
       "Summit Legal Funding's payoff on file is good only through 09/30/2026 ($2,145.00). Request an updated payoff: $2,235.00 through the disbursement date. Funding companies don't reduce.",
       "The LOP providers reduce: Mercy General accepts $1,762.50 (25% off its corrected balance), Align $2,880.00, Clearview $1,295.00."
     ]
@@ -399,9 +400,9 @@ window.LN_CASES = [
         pip: 0, health: 2160, adj: 2640, reduce: { floor: null, policy: "zero" } },
       { id: "harborline", type: "Health subrogation lien", lien: true, name: "Harborline Logistics Employee Health Plan", email: "subrogation@harborlinebenefits.example",
         address: "c/o Meritline Recovery Services, PO Box 40291, Fort Worth, TX 76140", amount: 20560,
-        plan: "Self-funded ERISA plan (Harborline Logistics, Inc., plan sponsor; Meritline is the third-party administrator). Federal law: the plan's reimbursement terms control, and the Texas common-fund and made-whole rules don't apply.",
+        plan: "Self-funded ERISA plan (Harborline Logistics, Inc., plan sponsor; Meritline is the third-party administrator). Federal law: the plan document controls, not Texas law. Its reimbursement clause says the plan pays no share of attorney fees or costs and is repaid first, whether or not the member is made whole: that language overrides the common fund (US Airways v. McCutchen).",
         notice: "The Harborline Logistics Employee Health Plan paid $20,560.00 for injuries related to the 01/05/2026 accident (Parkview Regional $18,400.00; Riverbend Physical Therapy $2,160.00) and asserts its first-priority right of reimbursement under the plan document.",
-        reduce: { floor: 18500, why: "A self-funded ERISA plan: no common-fund reduction. The plan administrator approved a discretionary reduction of about 10% for the client's limited recovery." } },
+        reduce: { floor: 18500, why: "A self-funded ERISA plan whose document overrides the common fund (McCutchen): no pro-rata share. The plan administrator approved a discretionary reduction of about 10% for the client's limited recovery." } },
       { id: "liberty", type: "Pre-settlement funding", lien: true, name: "Liberty Bridge Funding", email: "payoffs@libertybridgefunding.example",
         address: "500 N. Akard Street, Suite 2400, Dallas, TX 75201", amount: 6480,
         onFile: { asOf: "08/31/2026", amount: 6120 },
@@ -411,7 +412,7 @@ window.LN_CASES = [
     challenges: [
       "Two settlements, two releases: Northstar BI $50,000.00 and Pacific Crest UIM $30,000.00. The gross is $80,000.00 and the fee one-third of it.",
       "Trinity's statement on file bills the 02/16/2026 post-op visit twice: the itemization shows five 99213 lines for four visits. Request a corrected bill ($1,350.00).",
-      "Harborline is a self-funded ERISA plan: no common-fund reduction. It still approves $18,500.00 on a hardship request.",
+      "Harborline is a self-funded ERISA plan whose document overrides the common fund (McCutchen): no pro-rata share. It still approves $18,500.00 on a hardship request.",
       "Riverbend PT has a $0.00 balance (paid by the plan, written off): its $2,160.00 is inside Harborline's lien. Don't count it twice.",
       "Liberty Bridge's payoff on file expired 08/31/2026: the updated payoff is $6,480.00. Funding companies don't reduce."
     ]
@@ -460,7 +461,7 @@ window.LN_CASES = [
         address: "PO Box 660218, Dallas, TX 75266", amount: 1100,
         plan: "Fully insured individual marketplace plan, issued in Texas: Texas law, so the common-fund (procurement cost) reduction applies.",
         notice: "Allcare Health Plans paid $1,100.00 for the 03/19/2026 cervical MRI (Metro Imaging Partners) related to the 02/20/2026 accident and asserts its right of reimbursement.",
-        reduce: { floor: 733.33, why: "Pro-rata procurement costs: one-third off $1,100.00." } },
+        reduce: { floor: 708.65, why: "Pro-rata procurement costs, (fee + costs) ÷ gross: ($23,333.33 + $1,570.60) ÷ $70,000.00 of $1,100.00 comes off, leaving $708.65." } },
       { id: "oag", type: "Child support lien", lien: true, name: "OAG Child Support Division (Texas)", email: "liens@oag-childsupport.example",
         address: "PO Box 12017, Austin, TX 78711", amount: 3850,
         notice: "A child support lien is filed against Elena Rodriguez's personal injury recovery for $3,850.00 in unpaid child support (Cause No. DF-19-04482). The lien attaches to the client's net proceeds and must be paid before disbursement to the client.",
@@ -475,7 +476,7 @@ window.LN_CASES = [
       "Cedar Valley's statement on file includes six visits from 01/06/2026 – 02/10/2026, before the 02/20/2026 accident (a prior shoulder complaint): $720.00 that isn't related. Request a corrected bill ($5,400.00).",
       "BI $25,000.00 (Car #5's limits) + UIM $45,000.00 = $70,000.00 gross; two releases.",
       "The child support lien is statutory: it isn't reduced and is paid in full ($3,850.00).",
-      "Metro Imaging has a $0.00 balance; its $1,100.00 is Allcare's lien, reduced by one-third to $733.33 (fully insured, Texas law).",
+      "Metro Imaging has a $0.00 balance; its $1,100.00 is Allcare's lien, reduced by its pro-rata share of the fee and costs to $708.65 (fully insured, Texas law).",
       "Pinnacle's payoff on file expired 08/15/2026: the updated payoff is $3,540.00."
     ]
   },
@@ -523,7 +524,7 @@ window.LN_CASES = [
         address: "PO Box 2208, Houston, TX 77252", amount: 3120,
         plan: "Fully insured group plan (Mark's employer, Brightline HVAC). Texas law: the common-fund reduction applies, at the fee actually charged (40%).",
         notice: "Unity Choice Health Plan paid $3,120.00 to Saint Agnes Medical Center for care related to the 12/31/2025 accident and asserts its right of reimbursement from the recovery.",
-        reduce: { floor: 1872, why: "Pro-rata procurement costs at the 40% fee actually charged: $1,248.00 off $3,120.00." } },
+        reduce: { floor: 1828.46, why: "Pro-rata procurement costs, (fee + costs) ÷ gross: ($40,000.00 + $1,395.50) ÷ $100,000.00 of $3,120.00 comes off, leaving $1,828.46." } },
       { id: "atlas", type: "Pre-settlement funding", lien: true, name: "Atlas Lawsuit Funding", email: "payoffs@atlasfunding.example",
         address: "2121 N. Pearl Street, Suite 900, Dallas, TX 75201", amount: 8415,
         onFile: { asOf: "07/31/2026", amount: 7890 },
@@ -533,7 +534,7 @@ window.LN_CASES = [
     challenges: [
       "Suit was filed: the fee is 40% ($40,000.00), not one-third. Filing, service and deposition costs are on the ledger.",
       "Saint Agnes's statement on file (as of 02/20/2026) predates Unity Choice's $3,120.00 payment and the $3,910.00 contractual write-off: request an updated bill (balance $1,140.00).",
-      "Unity Choice's reduction follows the 40% fee: $3,120.00 less 40% = $1,872.00.",
+      "Unity Choice's reduction follows the 40% fee and the costs: $3,120.00 less ($40,000.00 + $1,395.50) ÷ $100,000.00 = $1,828.46.",
       "Atlas made two advances; its payoff on file expired 07/31/2026. Updated payoff: $8,415.00."
     ]
   },
@@ -578,7 +579,7 @@ window.LN_CASES = [
         onFile: { asOf: "07/15/2026", amount: 21980, extra: [{ date: "05/12/2026", desc: "Dallas Heart Associates: cardiology follow-up (atrial fibrillation, unrelated)", amount: 640 }] },
         plan: "Medicare (the client is 74). A conditional payment letter lists what Medicare paid so far; the Final Demand, issued once the settlement is reported, is what is paid. Medicare's own formula takes off its share of the procurement costs (fees and costs ÷ gross).",
         notice: "Medicare made conditional payments for care related to the 04/01/2026 incident and has a statutory right of recovery under the Medicare Secondary Payer Act.",
-        reduce: { floor: 13937, why: "Medicare's procurement-cost formula: (fee $50,000.00 + costs $2,036.00) ÷ gross $150,000.00 = 34.69%, off $21,340.00 = $13,937.00." } },
+        reduce: { floor: 13937.15, why: "Medicare's procurement-cost formula: (fee $50,000.00 + costs $2,036.00) ÷ gross $150,000.00 = 34.69%, off $21,340.00 = $13,937.15 (unrounded, $13,937.01: either is right, it's rounding)." } },
       { id: "keystone", type: "Pre-settlement funding", lien: true, name: "Keystone Legal Funding", email: "payoffs@keystonelegalfunding.example",
         address: "100 Crescent Court, Suite 700, Dallas, TX 75201", amount: 4515,
         onFile: { asOf: "09/01/2026", amount: 4260 },
@@ -587,7 +588,7 @@ window.LN_CASES = [
     ],
     challenges: [
       "Medicare's conditional payment letter on file includes a $640.00 cardiology visit for atrial fibrillation, unrelated to the fall. Dispute it and request the Final Demand: $21,340.00.",
-      "Medicare's reduction is its own formula, not a negotiation: (fees + costs) ÷ gross = 34.69% off, $13,937.00.",
+      "Medicare's reduction is its own formula, not a negotiation: (fees + costs) ÷ gross = 34.69% off, $13,937.15 ($13,937.01 with the share unrounded: either is right).",
       "HomeAgain's statement on file (06/02/2026) predates Medicare's $1,180.00 payment and the $1,420.00 adjustment, so it shows $2,600.00 owed. Request an updated bill: the balance is $0.00, and it comes off the payables.",
       "Northgate has a $0.00 balance; Lakewood's $1,736.00 is the 2026 Medicare Part A deductible (reducible to $1,302.00).",
       "Keystone's payoff on file expired 09/01/2026: updated payoff $4,515.00."
@@ -634,9 +635,9 @@ window.LN_CASES = [
         pip: 0, health: 0, adj: 0, reduce: { floor: 1260 } },
       { id: "crestmark", type: "Health subrogation lien", lien: true, name: "Crestmark Employee Benefit Plan", email: "recovery@crestmarkbenefits.example",
         address: "c/o Apex Plan Recovery, PO Box 92010, Dallas, TX 75392", amount: 2980,
-        plan: "Self-funded ERISA plan through JT's mother's employer (Crestmark Industries); JT is a covered dependent. Federal law: the plan's reimbursement terms control.",
+        plan: "Self-funded ERISA plan through JT's mother's employer (Crestmark Industries); JT is a covered dependent. Federal law: the plan document controls. Its reimbursement clause expressly excludes the common-fund doctrine (the plan pays no share of fees or costs), which McCutchen lets it do.",
         notice: "The Crestmark Employee Benefit Plan paid $2,980.00 to Brazos Valley ER for care related to the 03/15/2026 accident and asserts its right of first-dollar reimbursement under the plan document.",
-        reduce: { floor: 2682, why: "Self-funded ERISA plan: no common-fund reduction. A discretionary 10% hardship reduction was approved." } },
+        reduce: { floor: 2682, why: "A self-funded ERISA plan whose document excludes the common fund (McCutchen): no pro-rata share. A discretionary 10% hardship reduction was approved." } },
       { id: "momentum", type: "Pre-settlement funding", lien: true, name: "Momentum Case Funding", email: "payoffs@momentumcasefunding.example",
         address: "777 Main Street, Suite 600, Fort Worth, TX 76102", amount: 2805,
         onFile: { asOf: "08/20/2026", amount: 2640 },
@@ -646,7 +647,7 @@ window.LN_CASES = [
     challenges: [
       "UM only: one release, type UM. There is no BI claim (no contact, phantom driver).",
       "NeuroCare's statement on file bills the 07/13/2026 follow-up twice (seven 99214 lines for six visits): request a corrected bill ($5,200.00).",
-      "Crestmark is a self-funded ERISA plan (JT is a dependent): no common-fund reduction, but a 10% hardship reduction to $2,682.00.",
+      "Crestmark is a self-funded ERISA plan (JT is a dependent) whose document excludes the common fund: no pro-rata share, but a 10% hardship reduction to $2,682.00.",
       "Momentum's payoff on file expired 08/20/2026: updated payoff $2,805.00."
     ]
   },
@@ -693,7 +694,7 @@ window.LN_CASES = [
         address: "PO Box 15006, San Antonio, TX 78212", amount: 410,
         plan: "Fully insured group plan (Sophie's employer, Studio Nine Architects). Texas law: the common-fund reduction applies.",
         notice: "Bluebonnet Health Plan paid $410.00 to Uptown Urgent Care for care related to the 04/10/2026 incident and asserts its right of reimbursement.",
-        reduce: { floor: 273.33, why: "Pro-rata procurement costs: one-third off $410.00." } },
+        reduce: { floor: 267.96, why: "Pro-rata procurement costs, (fee + costs) ÷ gross: ($5,000.00 + $196.60) ÷ $15,000.00 of $410.00 comes off, leaving $267.96." } },
       { id: "bridgepoint", type: "Pre-settlement funding", lien: true, name: "Bridgepoint Settlement Funding", email: "payoffs@bridgepointfunding.example",
         address: "1717 Main Street, Suite 3800, Dallas, TX 75201", amount: 1915,
         onFile: { asOf: "08/01/2026", amount: 1780 },
@@ -703,7 +704,7 @@ window.LN_CASES = [
     challenges: [
       "The gross is the BI settlement only, $15,000.00: the $5,000.00 bicycle payment is property damage, resolved separately, and isn't recovery on the Net Sheet.",
       "Motion Sports PT's statement on file bills a 05/22/2026 no-show ($190.00): request a corrected bill ($3,360.00).",
-      "A small, contested-liability settlement: the reductions matter. Bluebonnet takes one-third off ($273.33).",
+      "A small, contested-liability settlement: the reductions matter. Bluebonnet takes its pro-rata share of the fee and costs off ($267.96).",
       "Bridgepoint's payoff on file expired 08/01/2026: updated payoff $1,915.00."
     ]
   },
@@ -751,7 +752,7 @@ window.LN_CASES = [
         onFile: { asOf: "06/30/2026", amount: 2455, extra: [{ date: "02/14/2026", desc: "Endocrinology visit and diabetes supplies (unrelated)", amount: 865 }] },
         plan: "Fully insured group plan (Robert's employer). Texas law: the common-fund reduction applies.",
         notice: "Meridian Choice Health paid benefits for care following the 11/20/2025 accident and asserts its right of reimbursement for the claims itemized below.",
-        reduce: { floor: 1060, why: "Pro-rata procurement costs: one-third off the corrected $1,590.00." } },
+        reduce: { floor: 1045.05, why: "Pro-rata procurement costs, (fee + costs) ÷ gross: ($28,333.33 + $799.00) ÷ $85,000.00 of $1,590.00 comes off, leaving $1,045.05." } },
       { id: "crescent", type: "Pre-settlement funding", lien: true, name: "Crescent Capital Legal Funding", email: "payoffs@crescentcapitalfunding.example",
         address: "200 Crescent Court, Suite 1500, Dallas, TX 75201", amount: 5780,
         onFile: { asOf: "07/15/2026", amount: 5350 },
@@ -810,7 +811,7 @@ window.LN_CASES = [
         address: "PO Box 4411, Houston, TX 77210", amount: 16260,
         plan: "Fully insured group plan (Brick's employer, Bayport Marine Services). Texas law: the common-fund reduction applies.",
         notice: "Gulfstream Health Partners paid $16,260.00 for care related to the 04/18/2026 accident (Coastal Trauma Center $14,800.00; Bayou Wound Care Clinic $1,460.00) and asserts its right of reimbursement.",
-        reduce: { floor: 10840, why: "Pro-rata procurement costs: one-third off $16,260.00." } },
+        reduce: { floor: 10665.66, why: "Pro-rata procurement costs, (fee + costs) ÷ gross: ($30,000.00 + $965.00) ÷ $90,000.00 of $16,260.00 comes off, leaving $10,665.66." } },
       { id: "velocity", type: "Pre-settlement funding", lien: true, name: "Velocity Pre-Settlement Funding", email: "payoffs@velocityfunding.example",
         address: "1001 Fannin Street, Suite 2200, Houston, TX 77002", amount: 10080,
         onFile: { asOf: "08/30/2026", amount: 9450 },
@@ -827,7 +828,7 @@ window.LN_CASES = [
   },
   {
     id: "ortiz",
-    client: { first: "Mia", last: "Ortiz", guardian: "Carla Ortiz (mother and natural guardian)", dob: "09/14/2017", phone: "(407) 555-0172", email: "carla.ortiz@mail.example", address: "1180 Lake Underhill Road, Apt 4B, Orlando, FL 32803" },
+    client: { first: "Mia", last: "Ortiz", guardian: "Carla Ortiz (mother and natural guardian)", guardianHe: "she", dob: "09/14/2017", phone: "(407) 555-0172", email: "carla.ortiz@mail.example", address: "1180 Lake Underhill Road, Apt 4B, Orlando, FL 32803" },
     venue: { state: "Florida", county: "Orange" },
     dol: "05/09/2026", caseNo: "LSH-2026-MVA-902793", caseworx: "MC-73",
     facts: "Mia (8) was hit by a car in a school crosswalk. Her mother, Carla Ortiz, signs for her as parent and natural guardian. The household owns no car, so there is no PIP. Mia is on Medicaid.",
@@ -977,7 +978,7 @@ window.LN_CASES = [
         address: "PO Box 98113, Las Vegas, NV 89193", amount: 980,
         plan: "Fully insured individual plan, issued in Nevada: state law, so the common-fund (procurement cost) reduction applies.",
         notice: "NevadaCare Health paid $980.00 to Desert Sky Chiropractic for care related to the 03/03/2026 accident and asserts its right of reimbursement.",
-        reduce: { floor: 653.33, why: "Pro-rata procurement costs: one-third off $980.00." } },
+        reduce: { floor: 641.57, why: "Pro-rata procurement costs, (fee + costs) ÷ gross: ($25,000.00 + $900.00) ÷ $75,000.00 of $980.00 comes off, leaving $641.57." } },
       { id: "comstock", type: "Workers' compensation lien", lien: true, name: "Comstock Workers' Comp Insurance — Lien Unit", email: "liens@comstockwc.example",
         address: "PO Box 30417, Reno, NV 89520", amount: 14600,
         notice: "Comstock Workers' Comp Insurance paid $9,800.00 in medical benefits and $4,800.00 in wage benefits on Andre Brooks's claim (WC-26-0918) and asserts its statutory lien on his third-party recovery. Under the statute, its lien is reduced by its share of the attorney fees and costs, and it takes a credit against future benefits.",
@@ -992,7 +993,7 @@ window.LN_CASES = [
       "He was on the job: workers' comp paid $9,800.00 of medical care and $4,800.00 of wages, and its lien covers both. The WC-paid bills aren't on the provider ledger: don't look for them there, and don't add them twice.",
       "The WC lien is reduced by statute, not negotiated: its share of the fees and costs, 34.53% off, $9,558.13. Tell the attorney that the carrier also takes a credit against Andre's future WC benefits, so he must hear that before he signs.",
       "Desert Sky's statement on file (07/01/2026) predates NevadaCare's $980.00 payment and the $1,320.00 adjustment: request an updated bill ($700.00, reduced to $500.00).",
-      "Two different liens for two different payers: NevadaCare paid the chiropractic that WC denied. Its $980.00 is reduced by one-third to $653.33 (fully insured, Nevada law).",
+      "Two different liens for two different payers: NevadaCare paid the chiropractic that WC denied. Its $980.00 is reduced by its pro-rata share of the fee and costs to $641.57 (fully insured, Nevada law).",
       "Ridgeline's payoff on file expired 08/31/2026: updated payoff $4,260.00."
     ]
   },

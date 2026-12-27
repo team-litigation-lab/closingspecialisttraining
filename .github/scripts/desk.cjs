@@ -80,7 +80,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   await p.click('button:has-text("Check initial sheet")');
   const ini = await p.evaluate(() => state.progress.desk.cases.johndoe.checks.initial);
   assert.ok(ini.ok, `the initial sheet ties out: ${JSON.stringify(ini)}`);
-  const RR = { Colonnade: [6272.66, 7858.13, 600], Shreeve: [2974.62, 743.65, 250], MediVista: [456.45, 168.55, 0], Sunshine: [0, 312, 208] };
+  const RR = { Colonnade: [6272.66, 7858.13, 600], Shreeve: [2974.62, 743.65, 250], MediVista: [456.45, 168.55, 0], Sunshine: [0, 312, 186.39] };
   for (const [nm, [pip, bal, req]] of Object.entries(RR))
     await draft(`Reduction Request · ${nm}`, Object.assign({ file: `MED - ${nm} - Reduction Request (Ada)`, client: 'JOHN DOE', dob: '08/13/1990', dol: '07/01/2025', balance: bal, requested: req }, nm === 'Sunshine' ? {} : { pip }));
   assert.match(await p.locator('.ld-prev iframe').getAttribute('srcdoc'), /BILL REDUCTION REQUEST/);
@@ -100,14 +100,14 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   r = await send('billing@colonnaderehab.example', subj, body, [['Colonnade']]); assert.match(r.body, /lowest we can accept is \$700\.00/, 'below the floor: a counter-offer');
   r = await send('billing@shreevemri.example', subj, body, [['Shreeve']]); assert.match(r.body, /accept \$250\.00/);
   r = await send('billing@medivista.example', subj, body, [['MediVista']]); assert.match(r.body, /agree to waive/, 'a $0.00 request is a waiver');
-  r = await send('recovery@sunshinehealthplan.example', subj, body, [['Sunshine']]); assert.match(r.body, /accept \$208\.00/);
-  await fill({ M1red: 700, M2red: 250, M3red: 0, M4red: 0, M5red: 208, N1bal: 1315, N1red: 1315 });
+  r = await send('recovery@sunshinehealthplan.example', subj, body, [['Sunshine']]); assert.match(r.body, /accept \$186\.39/);   // the pro-rata share: 312 × (1 − (3,333.33 + 692.48) ÷ 10,000)
+  await fill({ M1red: 700, M2red: 250, M3red: 0, M4red: 0, M5red: 186.39, N1bal: 1315, N1red: 1315 });
   await p.click('button:has-text("Check final sheet")');
   const fin = await p.evaluate(() => state.progress.desk.cases.johndoe.checks.final);
   assert.ok(fin.ok, `the final sheet ties out: ${JSON.stringify(fin)}`);
-  assert.equal(await p.evaluate(() => LNDesk.expected('final').net), 3501.19);   // the demo's $5,024.19, less the health lien and the funding payoff
+  assert.equal(await p.evaluate(() => LNDesk.expected('final').net), 3522.80);   // the demo's $5,024.19, less the health lien (its pro-rata $186.39) and the funding payoff
   await draft('Closing Statement', { file: 'John Doe – Closing Statement (Ada Desk)', gross: 10000, feePct: '33.33%', fee: 3333.33, costs: 692.48,
-    'pay.colonnade': 700, 'pay.shreeve': 250, 'pay.medivista': 0, 'pay.palmetto': 0, 'pay.sunshine': 208, 'pay.harbor': 1315, net: 3501.19 });
+    'pay.colonnade': 700, 'pay.shreeve': 250, 'pay.medivista': 0, 'pay.palmetto': 0, 'pay.sunshine': 186.39, 'pay.harbor': 1315, net: 3522.80 });
   const cs = await p.locator('.ld-prev iframe').getAttribute('srcdoc');
   assert.match(cs, /SETTLEMENT CLOSING STATEMENT AND INSTRUCTION FOR DISTRIBUTION/i); assert.match(cs, /JOHN DOE &amp; MARY DOE/); assert.match(cs, /as husband and wife/); assert.match(cs, /\(Waived\)/);
   r = await send('john.doe@mail.example', 'DOE, JOHN - Closing Statement and Settlement Release Form/s',

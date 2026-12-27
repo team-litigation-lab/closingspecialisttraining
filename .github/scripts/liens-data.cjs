@@ -1,6 +1,8 @@
 // 🧮 The Settlement & Liens figures and the AI quota, straight from the code (no browser), from the QA crawl:
 //   6. MediTrak™'s "estimate the Final Demand", on every case: the method the lesson teaches (the share rounded to a
 //      percentage with two decimals) and Medicare's own letter are both right, and the feedback's arithmetic is true;
+//  10. every insured health plan's reduction floor is amount × (1 − (fee + costs) ÷ gross) (Day 2's pro-rata method), and
+//      Medicare's is the course's method (the share to four places);
 //   9. no PIP log pays more than its PIP limit; worker.js counts a trainee's daily AI reviews only for reviews that came
 //      back (not a failed call, not "Nothing written").
 // Usage: node .github/scripts/liens-data.cjs   (run from the repository root)
@@ -46,6 +48,29 @@ const cents = (s) => Number(String(s).replace(/[$,]/g, ''));
       const got = cents(m[1]) * (1 - Number(m[2]));
       assert.ok(Math.abs(got - cents(m[3])) < 0.006, `${label}: ${m[1]} × (1 − ${m[2]}) is ${got.toFixed(4)}, not ${m[3]}`);
     }
+  });
+
+  await section('10. every insured health plan\'s floor is its pro-rata share: amount × (1 − (fee + costs) ÷ gross), as Day 2 teaches', async () => {
+    const r2 = (n) => Math.round(n * 100) / 100, rate = (v) => /⅓|1\/3/.test(String(v)) ? 1 / 3 : parseFloat(String(v)) / 100;
+    let n = 0;
+    for (const c of CASES) {
+      const gross = r2(c.settlements.reduce((s, x) => s + x.amount, 0)), fee = r2(gross * rate(c.fee.pct)), costs = r2(c.costs.reduce((s, x) => s + x.amount, 0));
+      for (const p of c.payees) {
+        if (!p.lien || !/health subrogation/i.test(p.type) || !p.reduce || p.reduce.floor == null) continue;
+        if (/medicare/i.test(p.type)) {   // Medicare: its own formula, worked as the course does (the share to 4 places) or unrounded
+          const share = Math.round((fee + costs) / gross * 10000) / 10000, lo = r2(p.amount * (1 - (fee + costs) / gross)), hi = r2(p.amount * (1 - share));
+          assert.equal(p.reduce.floor, hi, `${c.id} ${p.id}: Medicare's floor is the course's method, ${hi} (unrounded ${lo})`);
+          assert.match(p.reduce.why, new RegExp('\\$' + hi.toLocaleString('en-US', { minimumFractionDigits: 2 }).replace(/\./, '\\.')), `${c.id}: the why shows ${hi}`);
+          continue;
+        }
+        if (/^self-funded/i.test(p.plan || '') || /made-whole/i.test(p.reduce.why || '')) continue;   // a plan document that overrides the common fund, or made-whole
+        const want = r2(p.amount * (1 - (fee + costs) / gross));
+        assert.equal(p.reduce.floor, want, `${c.id} ${p.id}: ${p.amount} × (1 − (${fee} + ${costs}) ÷ ${gross}) = ${want}, not ${p.reduce.floor}`);
+        assert.match(p.reduce.why || '', /fee \+ costs/, `${c.id} ${p.id}: the why names (fee + costs) ÷ gross`);
+        n++;
+      }
+    }
+    assert.equal(n, 10, `ten insured plans take the pro-rata share (${n})`);
   });
 
   await section('9a. no PIP log pays more than its limit', async () => {
