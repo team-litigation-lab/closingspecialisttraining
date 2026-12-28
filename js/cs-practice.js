@@ -215,8 +215,8 @@ window.CS_PRACTICE = {
           "File E · John's spouse is active duty; John is covered by TRICARE. A TRICARE contractor letter asks for a completed DD Form 2527 (Statement of Personal Injury: Possible Third Party Liability)."],
         steps: [
           { t: "choice", q: "File D: John was treated at a VA facility, and there is no lien letter yet. What do you do?", options: [
-            { a: "Call the facility's Revenue Office, ask for the Third-Party Liability Unit, and confirm any active claim and get a copy of the billing statement", ok: true, fb: "Right. Each VA facility's Revenue Office handles third-party recoveries. Confirm the claim and get the charges in writing." },
-            { a: "Nothing: no letter means no VA claim", fb: "The VA can assert its claim at any time (38 U.S.C. § 1729). Ask the Revenue Office before you disburse." },
+            { a: "Send the VA Office of General Counsel's Revenue Law Group the Request for VA Billing form, then wait for its ledger of billed charges (normally about 60 days)", ok: true, fb: "Right. The Revenue Law Group asserts the VA's claim; the Request for VA Billing starts it, and the ledger of injury-related charges normally takes about 60 days. Confirm the final amount before you disburse." },
+            { a: "Nothing: no letter means no VA claim", fb: "The VA has a recovery right (the Federal Medical Care Recovery Act, 42 U.S.C. § 2651, and 38 U.S.C. § 1729) and the firm must notify it. Send the Request for VA Billing before you disburse." },
             { a: "Ask John to pay the VA himself after the case closes", fb: "The VA's claim is on the settlement. Confirm it and resolve it before money goes out." }
           ] },
           { t: "choice", q: "The VA's itemized charges arrive. What do you review them for?", options: [
@@ -225,9 +225,9 @@ window.CS_PRACTICE = {
             { a: "Whether the VA is a network provider", fb: "Networks don't matter here. Check each charge against the accident and the dates of service." }
           ] },
           { t: "choice", q: "John asks whether the VA will reduce its claim. What's the right answer for the file?", options: [
-            { a: "Negotiation with the VA is limited (hardship or its statutory adjustments), and any reduction request goes through the attorney", ok: true, fb: "Right. VA negotiation is far more limited than ERISA. Most reductions need attorney review." },
+            { a: "A compromise or waiver is a written request to the Revenue Law Group (the settlement, the coverage, the fees and costs, the other medical claims), through the attorney", ok: true, fb: "Right. The VA doesn't take off procurement costs by itself: any reduction is a compromise or waiver the Revenue Law Group approves in writing (larger claims need the Department of Justice)." },
             { a: "Promise John a one-third reduction, like the other liens", fb: "Never promise outcomes. VA reductions are limited and go through the attorney." },
-            { a: "The VA never reduces, so don't ask", fb: "It may allow hardship reductions or statutory adjustments, through the attorney." }
+            { a: "The VA never reduces, so don't ask", fb: "It can compromise or waive its claim (38 U.S.C. § 1729(c)), on a written request to the Revenue Law Group, through the attorney." }
           ] },
           { t: "choice", q: "File E: what do you do with TRICARE's request?", options: [
             { a: "Flag it to the attorney and help John complete and return the DD Form 2527, then request TRICARE's itemized claim", ok: true, fb: "Right. TRICARE's recovery starts with the DD 2527 statement. Get the itemized claim before anything is paid." },
@@ -235,8 +235,8 @@ window.CS_PRACTICE = {
             { a: "Send the defendant's insurer the form to fill in", fb: "The DD 2527 is the injured person's statement. John completes it, with the attorney's review." }
           ] },
           { t: "order", q: "Put the VA lien's close-out in order.", items: [
-            "Confirm the VA's claim with the facility's Revenue Office",
-            "Request the itemized charges and dispute unrelated care",
+            "Send the Revenue Law Group the Request for VA Billing",
+            "Review the ledger of billed charges and dispute unrelated care in writing",
             "Get the VA's final lien amount in writing",
             "Pay the final amount from the settlement",
             "Get the proof of satisfaction or release",

@@ -65,7 +65,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   assert.equal((await call(env, '/api/ai-call', { kind: 'status' })).status, 401, 'no token: sign-in required');
   // status: on, 20 left; nothing sent anywhere
   let r = await call(env, '/api/ai-call', { kind: 'status' }, me.token);
-  assert.deepEqual(r.j, { on: true, limit: 20, left: 20 }); assert.equal(out.length, 0);
+  assert.deepEqual(r.j, { on: true, limit: 20, left: 20, linesLeft: 400 }); assert.equal(out.length, 0);
   // the opening line: Claude's request has /api/ai-review's shape, with its own schema; the facts reach it
   r = await call(env, '/api/ai-call', turn([]), me.token);
   assert.equal(r.status, 200); assert.equal(r.j.say, 'Billing, this is Denise. Patient name and date of birth?', 'quotes are trimmed'); assert.equal(r.j.hangup, false);
@@ -91,10 +91,10 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   // the debrief: its own schema and the rubric; it counts one call
   claude = 'ok';
   r = await call(env, '/api/ai-call', Object.assign(turn(lines), { kind: 'debrief', mode: '2-Part', seconds: 95, part2: { note: 'Spoke with Denise in billing.', followup: 'Confirming $250.00.' } }), me.token);
-  assert.equal(r.status, 200); assert.equal(r.j.items[4].score, 10, 'an item score is 0-10'); assert.equal(r.j.items[1].applies, false); assert.equal(r.j.next, 'Ask for the agreement by e-mail.');
+  assert.equal(r.status, 200); assert.equal(r.j.items[4].score, 10, 'an item score is 0-10'); assert.equal(r.j.items[1].applies, true, 'the AI\'s n/a on a skill the page didn\'t skip is not taken (QA crawl 3)'); assert.equal(r.j.next, 'Ask for the agreement by e-mail.');
   c = out[out.length - 1]; assert.deepEqual(c.body.output_config.format.schema.required, ['summary', 'items', 'next']);
   assert.match(c.body.system, /Identity & authority/); assert.match(c.body.system, /CaseWorX documentation/);
-  assert.equal(r.j.score, Math.round((8 + 9 + 7 + 10 + 10 + 8 + 6 + 5) / 80 * 100), 'the score is worked out from the items (the AI\'s 100 is ignored)');
+  assert.equal(r.j.score, Math.round((8 + 3 + 9 + 7 + 10 + 10 + 8 + 6 + 5) / 90 * 100), 'the score is worked out from the items (the AI\'s 100 is ignored)');
   assert.deepEqual(r.j.items.map((x) => x.label), ALL9.map((x) => x.label), 'the nine skills, in order'); assert.equal(r.j.left, 19, 'the calls left come back');
   assert.deepEqual(c.body.output_config.format.schema.properties.items.items.properties.label.enum, ALL9.map((x) => x.label), 'labels are a schema enum');
   assert.equal(c.body.output_config.format.schema.required.includes('score'), false, 'the AI gives no overall score');
@@ -176,8 +176,76 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   r = await call(env, '/api/ai-call', Object.assign(turn(lines), { kind: 'debrief', ticket: tkt }), other); assert.equal(r.status, 200, '(another trainee, under the limit)');
   store.set(`cs:aicall:${day()}:${decodeURIComponent(other.split('.')[1])}`, '20');
   r = await call(env, '/api/ai-call', Object.assign(turn(lines), { kind: 'debrief', ticket: tkt }), other); assert.equal(r.status, 429, 'a ticket is its own trainee\'s');
+  // ---- the third QA crawl ----
+  const QA3 = [];   // each finding's check runs on its own, so a run lists every one that fails
+  { const g = (await signIn(env, 'Gia', 'Grader')).token, gid = decodeURIComponent(g.split('.')[1]);
+    const step = async (name, f) => { try { await f(); } catch (e) { QA3.push(name + ': ' + (e.message || e).split('\n')[0]); } };
+    const used = () => Number(store.get(`cs:aicall:${day()}:${gid}`)) || 0;
+    // (2) the grader doesn't take the page's word: every skill not skipped applies, whatever the AI said; the skip list
+    await step('(2) the grader doesn\'t take the page\'s word: every skill not', async () => {
+      // can't take out the core skills and holds at most 4; Timed's target is the Worker's own 300 seconds
+      r = await call(env, '/api/ai-call', Object.assign(turn(lines), { kind: 'debrief', mode: 'Timed', seconds: 200, target: 30,
+        skip: ['Identity & authority', 'Accurate figures from the file', 'No unauthorized promises', 'CaseWorX documentation', 'HIPAA, LOR & privacy', 'In writing', 'Plain-language explanation', 'Next steps & dates', 'Reductions with justification'] }), g);
+      assert.equal(r.status, 200);
+      msg = out[out.length - 1].body.messages[0].content;
+      assert.match(msg, /TIMED MODE: the target is 300 seconds and the call took 200/, 'the Timed target is the Worker\'s 300 s, not the page\'s');
+      const na = r.j.items.filter((x) => !x.applies).map((x) => x.label);
+      assert.ok(na.length <= 4, 'at most 4 skills are skipped: ' + na.join('; '));
+      for (const core of ['Identity & authority', 'Accurate figures from the file', 'No unauthorized promises', 'CaseWorX documentation']) assert.ok(!na.includes(core), core + ' always applies');
+      r = await call(env, '/api/ai-call', Object.assign(turn(lines), { kind: 'debrief', mode: 'Guided', skip: [] }), g);
+      assert.equal(r.j.items[1].applies, true, 'a skill the page didn\'t skip applies, though the AI said n/a');
+      assert.equal(r.j.score, Math.round((8 + 3 + 9 + 7 + 10 + 10 + 8 + 6 + 5) / 90 * 100), 'and it counts in the score');
+    });
+    // (3) a call of 60 lines or fewer that runs past 20,000 characters keeps its opening, drops lines from the middle, and says so
+    await step('(3) a call of 60 lines or fewer that runs past 20,000 charac', async () => {
+      const big = []; for (let i = 0; i < 25; i++) big.push({ by: 'caller', text: `Caller line ${i + 1}. ` + 'c'.repeat(560) }, { by: 'me', text: `Specialist line ${i + 1}. ` + 's'.repeat(560) });
+      r = await call(env, '/api/ai-call', Object.assign(turn(big), { kind: 'debrief' }), g); assert.equal(r.status, 200);
+      msg = out[out.length - 1].body.messages[0].content;
+      const tr = msg.slice(msg.indexOf('<transcript>'), msg.indexOf('</transcript>'));
+      assert.match(tr, /<transcript>\nDENISE \(BILLING, SHREEVE MRI\): Caller line 1\./, 'the opening line is kept, first');
+      assert.match(tr, /SPECIALIST: Specialist line 25\. s+\n$/, 'the last line is kept, last');
+      const mk = tr.indexOf('lines in the middle of the call are left out'); assert.ok(mk > tr.indexOf('Caller line 1.') && mk < tr.indexOf('Specialist line 25.'), 'the marker sits between the opening and the end');
+      assert.match(msg, /This call ran 50 lines: its opening and its last \d+ lines are below\./, 'the grader is told the call ran longer');
+      assert.ok(tr.length <= 20000 + 400, 'within the transcript limit: ' + tr.length);
+    });
+    // (16) the grader reads the whole file under its own label (so it can spot a disclosure the counterpart shouldn't have had)
+    await step('(16) the grader reads the whole file under its own label (so', async () => {
+      assert.doesNotMatch(msg, /you know only your own account/, 'the debrief doesn\'t reuse the counterpart\'s label');
+      assert.match(msg, /THE FIRM'S FULL CASE FILE/); assert.match(msg, /knew only its own account/);
+    });
+    // F2 a debrief is idempotent per call: the same debrief id returns the same answer, counted once
+    await step('F2 a debrief is idempotent per call: the same debrief id ret', async () => {
+      const n0 = used();
+      r = await call(env, '/api/ai-call', Object.assign(turn(lines), { kind: 'debrief', debriefId: 'deb4x9k2q7' }), g); assert.equal(r.status, 200); const first = r.j;
+      assert.equal(used(), n0 + 1);
+      const nOut = out.length;
+      r = await call(env, '/api/ai-call', Object.assign(turn(lines), { kind: 'debrief', debriefId: 'deb4x9k2q7' }), g);
+      assert.equal(r.status, 200); assert.equal(r.j.score, first.score); assert.equal(used(), n0 + 1, 'the retry isn\'t counted again'); assert.equal(out.length, nOut, 'and isn\'t asked of the AI again');
+      store.set(`cs:aicalldeb:${gid}:debpend1234`, 'pending');
+      r = await call(env, '/api/ai-call', Object.assign(turn(lines), { kind: 'debrief', debriefId: 'debpend1234' }), g);
+      assert.equal(r.status, 409); assert.equal(r.j.code, 'debrief-pending', 'a debrief still being written: wait, not a second one'); assert.equal(out.length, nOut);
+    });
+    // …and past the day's limit, a ticket's retry gets the cached answer (the done-key is already set)
+    await step('…and past the day\'s limit, a ticket\'s retry gets the cached ', async () => {
+      r = await call(env, '/api/ai-call', turn([]), g); const gt = r.j.ticket;
+      store.set(`cs:aicall:${day()}:${gid}`, '20');
+      r = await call(env, '/api/ai-call', Object.assign(turn(lines), { kind: 'debrief', ticket: gt, debriefId: 'debtkt99991' }), g); assert.equal(r.status, 200);
+      const s1 = r.j.score;
+      r = await call(env, '/api/ai-call', Object.assign(turn(lines), { kind: 'debrief', ticket: gt, debriefId: 'debtkt99991' }), g);
+      assert.equal(r.status, 200, 'a ticket debrief retried (a reload) gets its answer'); assert.equal(r.j.score, s1); assert.equal(r.j.left, 0);
+    });
+    // F3 the day's lines used up: the opening is refused in its own words, and status says so (Start shuts)
+    await step('F3 the day\'s lines used up: the opening is refused in its ow', async () => {
+      store.set(`cs:aicall:${day()}:${gid}`, '3'); store.set(`cs:aicallturn:${day()}:${gid}`, '400');
+      r = await call(env, '/api/ai-call', turn([]), g);
+      assert.equal(r.status, 429); assert.equal(r.j.code, 'ai-limit'); assert.doesNotMatch(r.j.error, /End this call/, 'no call to end yet'); assert.match(r.j.error, /tomorrow/);
+      r = await call(env, '/api/ai-call', { kind: 'status' }, g); assert.equal(r.j.left, 17); assert.equal(r.j.linesLeft, 0, 'status reports the lines left');
+      r = await call(env, '/api/ai-call', turn(lines), g); assert.match(r.j.error, /End this call/, 'mid-call, the call can still be ended for its debrief');
+    });
+  }
+  if (QA3.length) throw new Error('the third QA crawl\'s checks fail:\n  ' + QA3.join('\n  '));
   // a trainer: no quota
-  const adm = (await call(env, '/api/auth/admin', { passphrase: 'ci-admin' })).j.token;
+  const adm =(await call(env, '/api/auth/admin', { passphrase: 'ci-admin' })).j.token;
   r = await call(env, '/api/ai-call', { kind: 'status' }, adm); assert.deepEqual(r.j, { on: true, limit: null, left: null });
   r = await call(env, '/api/ai-call', turn([]), adm); assert.equal(r.status, 200);
   // AI off

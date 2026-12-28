@@ -522,9 +522,9 @@ window.LN_CASES = [
         pip: 0, health: 0, adj: 0, reduce: { floor: 2100 } },
       { id: "unity", type: "Health subrogation lien", lien: true, name: "Unity Choice Health Plan", email: "subro@unitychoice.example",
         address: "PO Box 2208, Houston, TX 77252", amount: 3120,
-        plan: "Fully insured group plan (Mark's employer, Brightline HVAC). Texas law: the common-fund reduction applies, at the fee actually charged (40%).",
+        plan: "Fully insured group plan (Mark's employer, Brightline HVAC). Texas law (Civ. Prac. & Rem. Code ch. 140): the plan bears its share of the fees and costs. Unity Choice agreed in writing to share at the fee actually charged (40%); without that agreement, § 140.007 caps its fee share at one-third of its recovery.",
         notice: "Unity Choice Health Plan paid $3,120.00 to Saint Agnes Medical Center for care related to the 12/31/2025 accident and asserts its right of reimbursement from the recovery.",
-        reduce: { floor: 1828.46, why: "Pro-rata procurement costs, (fee + costs) ÷ gross: ($40,000.00 + $1,395.50) ÷ $100,000.00 of $3,120.00 comes off, leaving $1,828.46." } },
+        reduce: { floor: 1828.46, why: "Pro-rata procurement costs at the 40% fee Unity Choice agreed to share, (fee + costs) ÷ gross: ($40,000.00 + $1,395.50) ÷ $100,000.00 of $3,120.00 comes off, leaving $1,828.46. (With no agreement, Tex. Civ. Prac. & Rem. Code § 140.007 caps the plan's fee share at one-third: $3,120.00 − $1,040.00 − $43.54 in costs = $2,036.46.)" } },
       { id: "atlas", type: "Pre-settlement funding", lien: true, name: "Atlas Lawsuit Funding", email: "payoffs@atlasfunding.example",
         address: "2121 N. Pearl Street, Suite 900, Dallas, TX 75201", amount: 8415,
         onFile: { asOf: "07/31/2026", amount: 7890 },
@@ -534,7 +534,7 @@ window.LN_CASES = [
     challenges: [
       "Suit was filed: the fee is 40% ($40,000.00), not one-third. Filing, service and deposition costs are on the ledger.",
       "Saint Agnes's statement on file (as of 02/20/2026) predates Unity Choice's $3,120.00 payment and the $3,910.00 contractual write-off: request an updated bill (balance $1,140.00).",
-      "Unity Choice's reduction follows the 40% fee and the costs: $3,120.00 less ($40,000.00 + $1,395.50) ÷ $100,000.00 = $1,828.46.",
+      "Unity Choice's reduction follows the 40% fee and the costs: $3,120.00 less ($40,000.00 + $1,395.50) ÷ $100,000.00 = $1,828.46. That's the share the plan agreed to in writing: absent an agreement, Texas CPRC § 140.007 caps a payor's fee share at one-third of its recovery ($2,036.46 here), so get the agreement in the plan's letter.",
       "Atlas made two advances; its payoff on file expired 07/31/2026. Updated payoff: $8,415.00."
     ]
   },
@@ -881,6 +881,7 @@ window.LN_CASES = [
       "Orlando Children's statement on file has a $950.00 ER visit for Mia's brother Lucas (another DOB) on her account: request a corrected bill. Medicaid paid the rest and the hospital took Medicaid as payment in full: its balance is $0.00 and it can't bill the family.",
       "Medicaid's $4,520.00 lien is statutory. Florida's formula ($50,000.00 − 25% deemed fee − $1,501.00 costs, then half) caps it at $17,999.50, which is more than Medicaid paid: it's paid in full. Don't take a one-third reduction.",
       "The guardian ad litem fee and the petition filing fee are case costs the court approved: they belong on the closing statement.",
+      "Mia's net ($22,522.33) is over $15,000: in Florida a guardianship of the property is required (Fla. Stat. § 744.301(2), § 744.387) unless the court's order directs the funds into a restricted depository account, as this order does. Word the payee and the deposit exactly as the order directs. Evergreen advanced money on a minor's claim: that needed the court's approval, so confirm the order covers it or flag it to the attorney.",
       "Evergreen's payoff on file expired 09/15/2026: updated payoff $2,190.00. Lakeside (LOP) reduces to $2,600.00."
     ]
   },

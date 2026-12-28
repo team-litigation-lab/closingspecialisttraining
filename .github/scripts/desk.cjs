@@ -175,7 +175,47 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     assert.ok(Number.isFinite(x.net), `${id}: the case's figures compute`);   // (the net after reductions is checked in check-site.mjs)
   }
 
+  // ---- the third QA crawl: a Reduction Request to a lien set by statute or formula gets that lien's own answer ----
+  const qa3 = [];
+  const fix = async (name, fn) => { try { await fn(); console.log(`  ✓ ${name}`); } catch (e) { qa3.push(name); console.log(`  ✗ ${name}\n      ${String(e && e.message || e).split('\n').slice(0, 4).join(' ¦ ').slice(0, 500)}`); } };
+  // the case's Reduction Request to one payee, drafted in ✍️ Drafts, then sent from ✉️ Email; the reply that comes back
+  async function rrTo(caseId, word, payeeId, requested) {
+    await p.evaluate((x) => { state.deskAssign = x; goto('desk'); }, caseId); await p.waitForSelector('.ld-head');
+    const c = await p.evaluate((id) => { const c = LNDesk.cases.find((x) => x.id === id); return { first: c.client.first, last: c.client.last, dob: c.client.dob, dol: c.dol }; }, caseId);
+    const bal = await p.evaluate(([id, pid]) => LNDesk.cases.find((x) => x.id === id).payees.find((y) => y.id === pid).amount, [caseId, payeeId]);   // (a lien's current amount)
+    await draft(`Reduction Request · ${word}`, { file: `MED - ${word} - Reduction Request (Ada)`, client: `${c.first} ${c.last}`.toUpperCase(), dob: c.dob, dol: c.dol, balance: bal, requested });
+    await tab('Email'); await p.click('.ld-new');
+    const email = await p.evaluate(([id, pid]) => LNDesk.cases.find((x) => x.id === id).payees.find((y) => y.id === pid).email, [caseId, payeeId]);
+    await p.selectOption('#ldTo', { value: email });
+    await p.fill('#ldSubj', `Billing Reduction Request | ${c.last.toUpperCase()}, ${c.first.toUpperCase()}`);
+    await p.fill('#ldBody', `Good day! Please see the attached reduction request for our client ${c.last.toUpperCase()}, ${c.first.toUpperCase()} - DOL ${c.dol}.`);
+    await p.locator('.ld-att-row').filter({ has: p.locator(`.ld-att-name[value*="${word}"]`) }).first().locator('input[type=checkbox]').check();
+    const n = await p.evaluate((id) => state.progress.desk.cases[id].mail.filter((x) => x.dir === 'in').length, caseId);
+    await p.click('.ld-compose .btn-primary');
+    await p.waitForFunction(([id, k]) => state.progress.desk.cases[id].mail.filter((x) => x.dir === 'in').length > k, [caseId, n], { timeout: 8000 });
+    return p.evaluate((id) => { const w = state.progress.desk.cases[id]; const m = w.mail.filter((x) => x.dir === 'in').slice(-1)[0]; return { body: m.body, att: (m.att || []).map((a) => a.name), approved: w.got.approved }; }, caseId);
+  }
+  await fix('QA3 4: a Reduction Request to Sunstate Medicaid (ortiz) gets Medicaid\'s statute and formula, not a child-support reply', async () => {
+    const r = await rrTo('ortiz', 'Sunstate', 'sunstate', 3000);
+    assert.doesNotMatch(r.body, /child support/i); assert.match(r.body, /Medicaid's statutory lien \(Fla\. Stat\. § 409\.910\)/); assert.match(r.body, /\$17,999\.50, more than the \$4,520\.00 Medicaid paid, so the lien is paid in full/);
+  });
+  await fix('QA3 4: the OAG child support lien (rodriguez) still answers as child support', async () => {
+    const r = await rrTo('rodriguez', 'OAG', 'oag', 100); assert.match(r.body, /statutory lien for unpaid child support/);
+  });
+  await fix('QA3 5: Medicare (winslow) answers with its Final Demand at the formula, not a counter-offer; $13,937.01 is the same figure unrounded', async () => {
+    const r = await rrTo('winslow', 'Medicare', 'medicare', 13937.01);
+    assert.doesNotMatch(r.body, /lowest we can accept|Counter-Offer/i); assert.match(r.body, /doesn't negotiate[\s\S]*Final Demand[\s\S]*34\.69% off the related conditional payments of \$21,340\.00, so \$13,937\.15 is due/);
+    assert.match(r.body, /Your figure, \$13,937\.01, differs only by the rounding/); assert.ok(r.att.some((x) => /^Final Demand/.test(x)), 'the Final Demand is attached'); assert.equal(r.approved.medicare, 13937.15);
+    const low = await rrTo('winslow', 'Medicare', 'medicare', 5000); assert.match(low.body, /\$13,937\.15 is due/); assert.doesNotMatch(low.body, /Your figure/); assert.equal(low.approved.medicare, 13937.15, 'a low ask gets the formula figure, not a counter');
+  });
+  await fix('QA3 5: the workers\' comp lien (brooks) answers with the statute\'s figure (NRS 616C.215), not a negotiation', async () => {
+    const r = await rrTo('brooks', 'Comstock', 'comstock', 7000);
+    assert.doesNotMatch(r.body, /lowest we can accept/i); assert.match(r.body, /isn't negotiated by reduction request: under Nevada law \(NRS 616C\.215\)[\s\S]*34\.53% off the \$14,600\.00 lien, so \$9,558\.13 is due/);
+    assert.equal(r.approved.comstock, 9558.13);
+  });
+
   await browser.close();
+  if (qa3.length) { console.error(`The third QA crawl's Lien Desk fixes fail: ${qa3.join(' | ')}`); process.exit(1); }
   if (errors.length) { console.error('Page errors:\n' + errors.join('\n')); process.exit(1); }
   console.log('OK: the Lien Desk plays a case end to end.');
 })().catch((e) => { console.error(e); process.exit(1); });

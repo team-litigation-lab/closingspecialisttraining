@@ -113,6 +113,32 @@ const cents = (s) => Number(String(s).replace(/[$,]/g, ''));
     } finally { globalThis.fetch = real; console.log = log; }
   });
 
+  // ---- the third QA crawl: what the knowledge checks and practice files teach, and the minor's and Texas cases' notes ----
+  const src = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  await section('QA3 7. a fully insured employer plan is still ERISA: state insurance law governs its reduction (the savings clause)', async () => {
+    const t = src('js/cs-checks.js'); assert.doesNotMatch(t, /Fully insured \(non-ERISA\)/); assert.match(t, /fully insured employer plan is still an ERISA plan[^"]*savings clause/);
+  });
+  await section('QA3 8. the VA: the Office of General Counsel\'s Revenue Law Group, the Request for VA Billing, the ~60-day ledger, 42 U.S.C. § 2651 (Day 1 KC, File D, the call)', async () => {
+    for (const f of ['js/cs-checks.js', 'js/cs-practice.js', 'js/cs-calls.js']) { const t = src(f); assert.doesNotMatch(t, /Revenue Office/, `${f}: no "Revenue Office"`); assert.match(t, /Revenue Law Group/, f); assert.match(t, /Request for VA Billing/, f); assert.match(t, /2651/, f); }
+    assert.match(src('js/cs-checks.js'), /normally within 60 days/);
+  });
+  await section('QA3 10. Medicare recovers the amount from whoever received the payment (the attorney included), double damages from the primary plan', async () => {
+    const t = src('js/cs-checks.js'); assert.doesNotMatch(t, /double the lien amount from any responsible party, including the law firm/); assert.match(t, /411\.24\(g\)[^"]*double damages[^"]*primary plan/);
+  });
+  // a case's net, as the Lien Desk reckons it (the reductions at their floors)
+  const net = (c) => { const r2 = (n) => Math.round(n * 100) / 100, g = c.settlements.reduce((s, x) => s + x.amount, 0), pct = /⅓/.test(c.fee.pct) ? 1 / 3 : parseFloat(c.fee.pct) / 100;
+    const owed = c.payees.reduce((s, p) => { const bal = p.lien ? p.amount : r2(p.lines.reduce((a, l) => a + l.amount, 0) - (p.pip || 0) - (p.health || 0) - (p.adj || 0)); return s + (bal <= 0 ? 0 : p.reduce && p.reduce.floor != null && p.reduce.floor < bal ? p.reduce.floor : bal); }, 0);
+    return r2(g - r2(g * pct) - c.costs.reduce((s, x) => s + x.amount, 0) - owed); };
+  await section('QA3 11. ortiz: the minor\'s net ($22,522.33, unchanged) is over $15,000: a guardianship of the property unless the order directs a restricted account; the funding needed the court', async () => {
+    const c = CASES.find((x) => x.id === 'ortiz'); assert.equal(net(c), 22522.33);
+    const t = c.challenges.join(' '); assert.match(t, /\$22,522\.33\) is over \$15,000[\s\S]*744\.301\(2\)[\s\S]*744\.387[\s\S]*restricted depository account[\s\S]*Evergreen[\s\S]*court's approval/);
+  });
+  await section('QA3 12. thompson: the 40% share is the plan\'s agreement; Texas CPRC § 140.007 caps it at one-third without one (the floor stays $1,828.46)', async () => {
+    const u = CASES.find((x) => x.id === 'thompson').payees.find((p) => p.id === 'unity');
+    assert.equal(u.reduce.floor, 1828.46); assert.match(u.plan, /agreed in writing[\s\S]*§ 140\.007 caps its fee share at one-third/); assert.match(u.reduce.why, /\$2,036\.46/);
+    assert.equal(Math.round((3120 - 3120 / 3 - 3120 * 1395.5 / 100000) * 100) / 100, 2036.46, 'the one-third cap\'s figure');
+  });
+
   if (failed.length) { console.error(`FAILED: ${failed.join('; ')}`); process.exit(1); }
   console.log('OK: MediTrak\'s Final Demand estimate is right both ways on every case, with true feedback; PIP logs stay within their limits; the AI quota counts only reviews that came back.');
 })().catch((e) => { console.error(e); process.exit(1); });

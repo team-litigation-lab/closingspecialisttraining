@@ -168,7 +168,8 @@
 .cp-assign select{padding:5px 8px;border-radius:8px;border:1px solid #CBD5E1;font:inherit;min-width:240px;}
 .cp-assign-btn{background:#B45309;color:#fff;border:0;border-radius:9999px;padding:7px 16px;font:inherit;font-weight:800;cursor:pointer;}
 .cp-assign-btn:hover{background:#92400E;}
-.cp-assign-who{color:#475569;font-weight:600;}
+.cp-assign-who{color:#475569;font-weight:600;min-width:0;overflow-wrap:anywhere;}
+@media (max-width:560px){ .cp-assign{margin-left:0;padding-left:0;border-left:0;width:100%;min-width:0;} .cp-assign select{min-width:0;width:100%;max-width:100%;} .cp-admin{min-width:0;} .cp-admin > *{min-width:0;max-width:100%;} }
 .cp-unassign{border:0;background:none;color:#B91C1C;cursor:pointer;font-weight:800;padding:0 2px;}
 .cp-foot{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:6px 0 4px;}
 .cp-back{font-size:17px !important;padding:11px 26px !important;}

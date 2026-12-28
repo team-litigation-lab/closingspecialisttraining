@@ -62,7 +62,7 @@ function stub(seen, ctl) {
   async function answer(route) {
     const body = JSON.parse(route.request().postData() || '{}'); seen.push(body);
     const j = (o, s = 200) => route.fulfill({ status: s, contentType: 'application/json', body: JSON.stringify(o) });
-    if (body.kind === 'status') return j(ctl.off ? { on: false, limit: 20, left: 20 } : { on: true, limit: 20, left: ctl.left != null ? ctl.left : 17 });
+    if (body.kind === 'status') return j(ctl.off ? { on: false, limit: 20, left: 20 } : Object.assign({ on: true, limit: 20, left: ctl.left != null ? ctl.left : 17 }, ctl.linesLeft != null ? { linesLeft: ctl.linesLeft } : {}));
     if (ctl.hold) { ctl.hold = false; await new Promise((res) => { ctl.release = res; }); }
     if (ctl.delay) { const d = ctl.delay; ctl.delay = 0; await new Promise((res) => setTimeout(res, d)); }
     if (ctl.fail) { const f = ctl.fail; ctl.fail = null; try { return await j(f.body, f.status); } catch (e) { return; } }
@@ -453,6 +453,93 @@ const view = (p) => p.evaluate(() => ({ view: state.view, at: Object.assign({}, 
           assert.match(await q.textContent('.cl-err'), /Live calls can't start/); assert.equal(await q.locator('.cl-err button:has-text("Try again")').count(), 0, `${f.status}: no Try again`);
         }
       });
+      // ---------- the third QA crawl ----------
+      await fix('C3 F1 a category lists its situations in day order (Health Plans: Day 2 before Day 3)', async () => {
+        for (const cat of ['client', 'providers', 'plans', 'gov', 'adjusters', 'firm']) {
+          await q.evaluate((c) => goto('calls', 'cat:' + c), cat);
+          const days = (await q.$$eval('.cl-sit .cl-day', (els) => els.map((e) => Number(e.textContent.replace(/\D/g, ''))))); const sorted = days.slice().sort((a, b) => a - b);
+          assert.deepEqual(days, sorted, `${cat}: ${days.join(',')}`);
+        }
+      });
+      await fix('C3 2/16 the debrief reads the whole file (the defendant\'s insurer and claim, to spot a disclosure) with a debrief id; a line doesn\'t', async () => {
+        await q.evaluate(() => { state.deskAssign = 'johndoe'; });
+        await fresh('h-vendor', 'Guided'); await say('Hello, who is this and who do you act for?'); await q.waitForFunction(() => document.querySelectorAll('.cl-msg.them:not(.wait)').length === 2);
+        const t = s3.filter((x) => x.kind === 'turn').pop(); assert.doesNotMatch(t.facts, /8678440420-2|Harold Hines|Renee Starling/, 'the vendor isn\'t handed the defendant\'s claim, adjuster or insured');
+        await q.click('.cl-end'); await q.waitForSelector('.cl-ring'); const d = s3.filter((x) => x.kind === 'debrief').pop();
+        assert.match(d.facts, /BI settlement: Gulfline Casualty Company, insured Renee Starling, claim 8678440420-2, adjuster Harold Hines/, 'the grader gets the insurer and the claim'); assert.match(d.debriefId || '', /^[a-z0-9]{6,40}$/, 'a debrief id');
+      });
+      await fix('C3 F2 a reload while "Reviewing your call…", then "Try the debrief again": the same debrief id (the Worker counts it once)', async () => {
+        await fresh('c-liens', 'Guided'); await say('Hello, can I have your date of birth?'); await q.waitForFunction(() => document.querySelectorAll('.cl-msg.them:not(.wait)').length === 2);
+        const n0 = s3.filter((x) => x.kind === 'debrief').length;
+        k3.hold = true; await q.click('.cl-end'); await q.waitForSelector('.cl-wait');
+        await q.reload(); await q.waitForSelector('.cl-report .cl-err'); if (k3.release) k3.release();
+        await q.click('.cl-report .cl-err button:has-text("Try the debrief again")'); await q.waitForSelector('.cl-ring');
+        const ds = s3.filter((x) => x.kind === 'debrief').slice(n0); assert.equal(ds.length, 2, 'two requests'); assert.match(ds[0].debriefId || '', /^[a-z0-9]{6,40}$/, 'a debrief id'); assert.equal(ds[0].debriefId, ds[1].debriefId, 'one debrief id for the call');
+      });
+      await fix('C3 F2 a debrief still being written says so (wait, it won\'t be counted twice)', async () => {
+        await fresh('c-liens', 'Guided'); await say('Hello?'); await q.waitForFunction(() => document.querySelectorAll('.cl-msg.them:not(.wait)').length === 2);
+        k3.fail = { status: 409, body: { error: 'Your debrief is still being written.', code: 'debrief-pending' } }; await q.click('.cl-end'); await q.waitForSelector('.cl-report .cl-err');
+        assert.match(await q.textContent('.cl-report .cl-err'), /still being written[\s\S]*won't be counted twice/); assert.equal(await q.locator('.cl-report .cl-err button:has-text("Try the debrief again")').count(), 1);
+        k3.fail = null; await q.evaluate(() => CSCalls.endIt());
+      });
+      await fix('C3 F3 the day\'s lines used up: Start is shut and the note says live-call time (not "calls left")', async () => {
+        k3.linesLeft = 0; await q.reload(); await q.waitForSelector('.day-card, .cl'); await q.evaluate(() => goto('calls', 'sit:c-liens')); await q.waitForSelector('.cl-out');
+        assert.ok(await q.locator('.cl-start').isDisabled(), 'Start is shut'); assert.match(await q.textContent('.cl-out'), /live-call time used up/);
+        k3.linesLeft = null; await q.reload(); await q.waitForSelector('.day-card, .cl');
+      });
+      await fix('C3 F5 a sign-in that expired mid-call: the reply is kept in the box for after signing back in (no "press Send to try again")', async () => {
+        await fresh('p-lv', 'Guided'); k3.fail = { status: 401, body: { error: 'Sign in again.' } }; await say('Hello, calling for John Doe.'); await q.waitForSelector('.cl-senderr');
+        const t = await q.textContent('.cl-senderr'); assert.match(t, /sign-in has expired[\s\S]*kept in the box[\s\S]*sign out and back in/); assert.doesNotMatch(t, /press Send to try again/);
+        assert.equal(await q.inputValue('#clSay'), 'Hello, calling for John Doe.'); await q.evaluate(() => CSCalls.endIt());
+      });
+      await fix('C3 F4 the debrief table\'s headers never break mid-word (1366 and 1920)', async () => {
+        for (const vp of [{ width: 1366, height: 768 }, { width: 1920, height: 1080 }]) {
+          await q.setViewportSize(vp); await fresh('c-liens', 'Guided'); await say('Hello?'); await q.waitForFunction(() => document.querySelectorAll('.cl-msg.them:not(.wait)').length === 2);
+          const long = 'You verified the caller by name and date of birth, and walked each balance with its date of service, its charges, the payments and the adjustments, so the figures matched the file.';
+          k3.debrief = { score: 84, summary: 's', next: 'n', items: ['Identity & authority', 'HIPAA, LOR & privacy', 'Accurate figures from the file', 'Reductions with justification', 'In writing', 'No unauthorized promises', 'Plain-language explanation', 'Next steps & dates', 'CaseWorX documentation'].map((label) => ({ label, applies: true, score: 8, good: long, fix: long })) };
+          await q.click('.cl-end'); await q.waitForSelector('.cl-ring');
+          const bad = await q.$$eval('.cl-rub thead th', (ths) => ths.filter((th) => th.textContent.trim().split(/\s+/).some((w) => { const r = document.createRange(); const t = th.firstChild; const i = th.textContent.indexOf(w); r.setStart(t, i); r.setEnd(t, i + w.length); return r.getClientRects().length > 1; })).map((th) => th.textContent));
+          assert.deepEqual(bad, [], `${vp.width}`);
+        }
+        await q.setViewportSize({ width: 1366, height: 768 });
+      });
+      await q.evaluate(() => { window.__fo = (c) => CSCalls.fileOf(c); });   // (again: the reloads above dropped it)
+      await fix('C3 6 h-type: an individual plan isn\'t "an employer plan governed by ERISA"; an employer group plan is', async () => {
+        for (const c of ['janedoe', 'rodriguez', 'brooks']) { const x = await F1('h-type', c); assert.doesNotMatch(x.secret, /employer plan governed by ERISA/, c); assert.match(x.secret, /individual policy[\s\S]*ERISA doesn't apply/, c); }
+        for (const c of ['johndoe', 'miller', 'chen']) { const x = await F1('h-type', c); assert.match(x.secret, /employer plan governed by ERISA/, c); }
+      });
+      await fix('C3 8 the VA: the Office of General Counsel\'s Revenue Law Group, the Request for VA Billing, the ~60-day ledger, FMCRA § 2651 and § 1729', async () => {
+        const v = await F1('g-va', 'johndoe'), st = await q.evaluate(() => CSCalls.PERSONA.va.style + ' ' + CSCalls.PERSONA.va.kind);
+        assert.match(st, /Revenue Law Group[\s\S]*Request for VA Billing[\s\S]*60 days[\s\S]*2651[\s\S]*1729/); assert.doesNotMatch(st, /Revenue Office/);
+        assert.match(v.aim + v.secret, /Request for VA Billing/); assert.match(v.secret, /60 days/); assert.match(v.who, /Revenue Law Group/);
+      });
+      await fix('C3 13 g-va: File D is a separate file of John Doe\'s with its own figures (none of the Lien Desk case\'s net or liens)', async () => {
+        const v = await F1('g-va', 'johndoe');
+        assert.match(v.facts, /separate file[\s\S]*its own figures/); assert.doesNotMatch(v.facts, /Gross settlement|net to the client|Sunshine|Colonnade|\$10,000\.00/, 'no Lien Desk figures in File D');
+      });
+      await fix('C3 9 p-pip (the PIP log) is Day 2, the day PIP is taught', async () => {
+        assert.equal(await q.evaluate(() => CSCalls.SITS.find((s) => s.id === 'p-pip').day), 2);
+      });
+      await fix('C3 11 ortiz: a minor\'s net over $15,000 in Florida: a guardianship of the property unless the order directs a restricted account; the funding needed the court', async () => {
+        const f = await F1('p-lv', 'ortiz'); assert.match(f.facts, /\$22,522\.33\) is over \$15,000[\s\S]*744\.301\(2\)[\s\S]*744\.387[\s\S]*restricted depository account[\s\S]*Evergreen[\s\S]*court's approval/);
+        const p = await F1('p-payoff', 'ortiz'); assert.match(p.aim, /minor's claim, confirm the court approved it/);
+      });
+      await fix('C3 14 c-liens: an LOP is explained only when one is on file', async () => {
+        const bad = await all((s, F) => { if (s.id !== 'c-liens') return ''; const lop = F.rows.some((x) => !x.p.lien && /LOP/.test(x.p.type)); const t = s.aim(F) + JSON.stringify(s.cards(F)); return lop === /\bLOP\b/.test(t) ? '' : (lop ? 'LOP on file, not explained' : 'LOP explained, none on file'); });
+        assert.deepEqual(bad, []);
+      });
+      await fix('C3 15 nguyen\'s basis isn\'t doubled; chen/taylor/hassan ask on hardship, not "its share of the procurement costs"; pronouns follow the case', async () => {
+        const n = await F1('h-common', 'nguyen'); assert.doesNotMatch(n.aim, /made-whole rule: Washington's made-whole rule/i); assert.match(n.aim, /Washington's made-whole rule/);
+        for (const c of ['chen', 'taylor', 'hassan']) { const x = await F1('h-common', c); assert.doesNotMatch(x.ctx, /for its share of the procurement costs/, c); assert.match(x.ctx, /hardship/, c); }
+        const j = await F1('c-liens', 'johndoe'); assert.match(j.ctx, /what he will get/); const k = await F1('c-check', 'janedoe'); assert.match(k.ctx, /wants her money/);
+      });
+      await fix('C3 17 John Doe p-pip: the ledger shows LESS than the file; billing\'s position fits an under-billed balance', async () => {
+        const x = await F1('p-pip', 'johndoe'); assert.match(x.secret, /\$7,844\.59, less than the firm's file[\s\S]*\$13\.54 more in PIP/); assert.match(x.aim, /goes up/);
+      });
+      await fix('C3 ortiz x-accounting: the brief shows the court order and the restricted account the aim expects', async () => {
+        const x = await F1('x-accounting', 'ortiz'); assert.match(x.brief, /Court order of 10\/28\/2026[\s\S]*restricted depository account/); assert.match(x.ctx, /court's order/);
+      });
+      await q.evaluate(() => { delete state.deskAssign; });
       await fix('T1 a trainer\'s debrief doesn\'t claim to be saved', async () => {
         const t = await signIn(browser, { width: 1366, height: 768 }, 'trainer');
         await t.p.evaluate(() => goto('calls', 'sit:c-liens')); await t.p.click('.cl-start'); await t.p.waitForSelector('.cl-msg.them:not(.wait)');

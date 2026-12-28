@@ -32,10 +32,10 @@ Object.assign(window.CS_PRACTICE, {
             { a: "No: without an ER visit, Medicare has nothing to recover", fb: "Medicare is the exception. The claim is submitted regardless of an ER visit." },
             { a: "Only if a hospital bill shows Medicare paid", fb: "Checking paid hospital bills is the health insurance step. For Medicare, submit the claim regardless." }
           ] },
-          { t: "choice", q: "John Doe was treated at a VA facility. Whom do you call about a lien?", options: [
-            { a: "The VA's national customer service line", fb: "Each VA facility has its own Revenue Office that handles third-party recoveries. Call that office." },
-            { a: "John Doe's treating doctor at the VA", fb: "Recoveries go through the facility's Revenue Office, not the doctor." },
-            { a: "The facility's Revenue Office: ask for the Third-Party Liability Unit, whether there's an active lien, and a copy of the lien or billing statement", ok: true, fb: "Right. The Revenue Office handles third-party recoveries: confirm any active lien or subrogation claim and get a copy of it." }
+          { t: "choice", q: "John Doe was treated at a VA facility. How do you find out about the VA's claim?", options: [
+            { a: "The VA's national customer service line", fb: "Customer service doesn't handle recoveries. The VA Office of General Counsel's Revenue Law Group asserts the VA's claim: start with its Request for VA Billing form." },
+            { a: "John Doe's treating doctor at the VA", fb: "Recoveries go through the VA Office of General Counsel's Revenue Law Group, not the doctor." },
+            { a: "Send the VA Office of General Counsel's Revenue Law Group the Request for VA Billing form; the VA answers with a ledger of billed charges for the injury-related care, normally within 60 days", ok: true, fb: "Right. The Revenue Law Group asserts the VA's claim (the Federal Medical Care Recovery Act, 42 U.S.C. § 2651, and 38 U.S.C. § 1729). The Request for VA Billing starts it; the ledger normally takes about 60 days." }
           ] },
           { t: "choice", q: "A provider's billing office verifies John Doe's balance over the phone. What do you do next?", options: [
             { a: "Send a confirmation letter or email to document the verified balance", ok: true, fb: "Right. A balance given by phone is confirmed in writing, for documentation." },
@@ -390,7 +390,7 @@ Object.assign(window.CS_PRACTICE, {
           { t: "choice", who: "Lien letter", line: "Peach State Health Plan · Fully insured group policy GRP-41208 · Notice of subrogation interest", q: "What governs this plan's reduction?", options: [
             { a: "Federal ERISA preemption: the plan's terms override state law", fb: "That's for a self-funded plan. This policy is fully insured, so state law governs." },
             { a: "Nothing: health plans can't claim a share of a settlement", fb: "It can, through subrogation. The question is whose rules apply: here, the state's." },
-            { a: "State law: the insurance company pays the claims, so the state regulates it", ok: true, fb: "Right. Fully insured (non-ERISA): the carrier pays, state law governs, and the lien is easier to reduce." },
+            { a: "State law: the insurance company pays the claims, so the state regulates it", ok: true, fb: "Right. A fully insured employer plan is still an ERISA plan, but ERISA's savings clause leaves insurance to the states: the carrier pays, state insurance law governs the reduction, and the lien is easier to reduce." },
           ] },
           { t: "choice", who: "Letter", line: "Equian, on behalf of the Lakeside Freight, Inc. Employee Health Plan · Reimbursement demand: $8,420.00", q: "What do you do before you negotiate?", options: [
             { a: "Pay the $8,420.00 so the file can close", fb: "Never pay an unverified figure. Confirm the plan type and audit the itemization first." },
@@ -409,9 +409,9 @@ Object.assign(window.CS_PRACTICE, {
         brief: ["Answer each question from the Medicare, Medicaid and VA slides."],
         steps: [
           { t: "choice", q: "Why is Medicare's lien letter so important to resolve before disbursing?", options: [
-            { a: "If Medicare's lien isn't paid, it can recover double the lien amount from any responsible party, including the law firm", ok: true, fb: "Right. The defendant's insurer, the client's insurer or the law firm can be held responsible: the Medicare Secondary Payer Act provides double damages." },
-            { a: "Medicare charges a late fee of 10% a month", fb: "The risk is double damages, claimed from any responsible party." },
-            { a: "Medicare will cancel the client's coverage", fb: "The main risk is double damages, claimed from any responsible party, the law firm included." }
+            { a: "If Medicare isn't repaid, it can recover its payments from anyone who received the settlement money, the law firm included, and double damages from the primary plan (the insurer)", ok: true, fb: "Right. Under 42 CFR 411.24(g) Medicare recovers the amount from any entity that received payment from the primary payer, including the attorney; the double damages of the Medicare Secondary Payer Act run against the primary plan that should have paid." },
+            { a: "Medicare charges a late fee of 10% a month", fb: "The risk is Medicare recovering its payments from whoever received the settlement, the law firm included (and double damages from the primary plan)." },
+            { a: "Medicare will cancel the client's coverage", fb: "The main risk is Medicare recovering its payments from whoever received the settlement, the law firm included (and double damages from the primary plan)." }
           ] },
           { t: "choice", q: "John Doe's case settles for $5,000.00, and he's a Medicare member. What option might apply?", options: [
             { a: "Medicare waives its lien entirely", fb: "Medicare doesn't waive it. Under the Fixed Percentage Option it accepts 25% of the settlement." },

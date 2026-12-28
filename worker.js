@@ -144,7 +144,10 @@ const AI_CALL_TICKET_GRACE = 2;
 // A line is cut at 600 characters and what the AI reads of the transcript at 20,000: a long call keeps its first 10 lines
 // (who, the account, the opening) and its last 50.
 const AI_CALL_MAX_LINES = 90, AI_CALL_LINE_CHARS = 600, AI_CALL_TRANSCRIPT_CHARS = 20000, AI_CALL_HEAD = 10, AI_CALL_TAIL = 50;
-const AI_CALL_TARGET_S = 300;   // ⏱ Timed mode's target
+const AI_CALL_TARGET_S = 300;   // ⏱ Timed mode's target (the Worker's own: a target the page sends is ignored)
+// A debrief is kept for a while under the page's debrief id (aicalldeb:<trainee>:<id>), so a reload's retry gets the same
+// answer, counted once; "pending" while the AI is grading it.
+const AI_CALL_DEBRIEF_TTL = 6 * 3600, AI_CALL_DEBRIEF_PENDING_TTL = 120;
 // The counterpart's mood today: the page sends the key, the words are the Worker's.
 const CALL_MOODS = { usual: "as you usually are", cooperative: "cooperative and patient", rushed: "rushed and short on time, juggling other calls", difficult: "difficult: skeptical, pushing back hard and testing the specialist" };
 // Inside the firm (the client, Accounting, the attorney) the whole file is theirs; anyone else knows only their own account.
@@ -164,6 +167,12 @@ const CALL_RUBRIC = [
   ["CaseWorX documentation", "documented the call: a Case Note in CaseWorX with who, what, the figures and the follow-up (from Part 2 when there is one; otherwise whether the trainee said they would note the file)"]
 ];
 const CALL_LABELS = CALL_RUBRIC.map((x) => x[0]);
+// The page says which skills a situation can't test (skip); the Worker doesn't take its word for more than that: the core
+// skills always apply, at most CALL_SKIP_MAX are skipped (so at least 5 of the 9 are graded), and every skill not skipped
+// applies, whatever the AI says.
+const CALL_CORE = ["Identity & authority", "Accurate figures from the file", "No unauthorized promises", "CaseWorX documentation"];
+const CALL_SKIP_MAX = 4, CALL_MIN_APPLY = 5;
+const callSkip = (v) => [...new Set((Array.isArray(v) ? v : []).filter((x) => CALL_LABELS.includes(x) && !CALL_CORE.includes(x)))].slice(0, CALL_SKIP_MAX);
 const CALL_ITEM = { type: "object", additionalProperties: false, required: ["label", "applies", "score", "good", "fix"],
   properties: { label: { type: "string", enum: CALL_LABELS }, applies: { type: "boolean" }, score: { type: "integer" }, good: { type: "string" }, fix: { type: "string" } } };
 // (no overall score from the AI: the Worker works it out from the items, so it always matches the table)
@@ -180,10 +189,10 @@ function callItems(out, skip) {
   for (const label of CALL_LABELS) {
     const x = out.items.find((y) => y && y.label === label);
     if (!x || typeof x.score !== "number" || !Number.isFinite(x.score)) return null;
-    const applies = x.applies !== false && !skip.includes(label);
+    const applies = !skip.includes(label);
     items.push({ label, applies, score: applies ? Math.max(0, Math.min(10, Math.round(x.score))) : 0, good: cut(x.good, 300), fix: cut(x.fix, 300) });
   }
-  return items.some((x) => x.applies) ? items : null;
+  return items.filter((x) => x.applies).length >= CALL_MIN_APPLY ? items : null;
 }
 const callScore = (items) => { const a = items.filter((x) => x.applies); return Math.round(a.reduce((s, x) => s + x.score, 0) / (a.length * 10) * 100); };
 async function claudeCall(env, system, user, schema, usable, opts = {}) {
@@ -722,7 +731,9 @@ export default {
         }
         const usedCalls = trainee ? Number(await kv.get(callKey)) || 0 : 0;
         const leftNow = (used) => trainee ? Math.max(0, AI_CALL_DAILY_LIMIT - used) : null;
-        if (kind === "status") return json({ on: hasClaude || hasGateway, limit: trainee ? AI_CALL_DAILY_LIMIT : null, left: leftNow(usedCalls) });
+        // (linesLeft: the day's lines, so the page shuts Start when they're used up as well as the calls)
+        if (kind === "status") return json(Object.assign({ on: hasClaude || hasGateway, limit: trainee ? AI_CALL_DAILY_LIMIT : null, left: leftNow(usedCalls) },
+          trainee ? { linesLeft: Math.max(0, AI_CALL_TURN_LIMIT - (Number(await kv.get(turnKey)) || 0)) } : {}));
         if (!hasClaude && !hasGateway) return json({ error: "Live calls need the AI, which is not switched on for this program yet.", code: "ai-off" }, 501);
         const cut = (v, n) => String(v == null ? "" : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, "").slice(0, n);
         // only text lines count (a number, an object or null is no line); one line of the call is one line of text
@@ -737,26 +748,39 @@ export default {
         let ticket = null;
         { const t = String(b.ticket || "").split(".");
           if (t.length === 3 && /^[a-z0-9]{6,24}$/.test(t[0]) && Number(t[1]) > Date.now() && safeEqual(await ticketSig(t[0], t[1]), t[2])) ticket = { nonce: t[0], doneKey: `aicalldone:${t[0]}` }; }
+        // 🔁 the debrief id: the same call's debrief asked again (a reload, "Try the debrief again") gets the answer it already
+        // had, counted once; one still being graded is waited for, not asked a second time
+        const debId = kind === "debrief" && /^[a-z0-9]{6,40}$/.test(String(b.debriefId || "")) ? String(b.debriefId) : "";
+        const debKey = debId ? `aicalldeb:${String(tok.id).slice(0, 120)}:${debId}` : "";
+        if (debKey) {
+          const had = await kv.get(debKey);
+          if (had === "pending") return json({ error: "Your debrief is still being written. Wait a moment, then try the debrief again.", code: "debrief-pending" }, 409);
+          if (had) { let o = null; try { o = JSON.parse(had); } catch (e) {} if (o && typeof o.score === "number") return json(Object.assign(o, { left: leftNow(usedCalls), again: true })); }
+        }
         if (trainee) {
           if (!lines.length && usedCalls >= AI_CALL_DAILY_LIMIT) return json({ error: `That's today's ${AI_CALL_DAILY_LIMIT} live calls used up. Practice again tomorrow.`, code: "ai-limit", left: 0 }, 429);
           if (kind === "debrief" && usedCalls >= AI_CALL_DAILY_LIMIT && !(ticket && !(await kv.get(ticket.doneKey)) && (Number(await kv.get(graceKey)) || 0) < AI_CALL_TICKET_GRACE))
             return json({ error: `That's today's ${AI_CALL_DAILY_LIMIT} live calls used up. Practice again tomorrow.`, code: "ai-limit", left: 0 }, 429);
-          if (kind === "turn" && (Number(await kv.get(turnKey)) || 0) >= AI_CALL_TURN_LIMIT) return json({ error: "That's today's live-call time used up. End this call for its debrief, or practice again tomorrow.", code: "ai-limit", left: leftNow(usedCalls) }, 429);
+          if (kind === "turn" && (Number(await kv.get(turnKey)) || 0) >= AI_CALL_TURN_LIMIT)
+            return json({ error: lines.length ? "That's today's live-call time used up. End this call for its debrief, or practice again tomorrow." : "That's today's live-call time used up, so no new call can start. Practice again tomorrow.", code: "ai-limit", left: leftNow(usedCalls), linesLeft: 0 }, 429);
         }
         const call = b.call && typeof b.call === "object" ? b.call : {}, who = b.who && typeof b.who === "object" ? b.who : {};
         const whoName = cut(who.name, 120) || "the caller", whoRole = cut(who.role, 200), insider = CALL_INSIDERS.includes(String(who.key || ""));
         const mood = CALL_MOODS[String(b.mood || "")] || cut(b.mood, 120) || CALL_MOODS.usual;
         // a long call: its first lines and its last ones, within AI_CALL_TRANSCRIPT_CHARS
-        let head = lines, tail = [], gap = 0;
-        if (lines.length > AI_CALL_HEAD + AI_CALL_TAIL) { head = lines.slice(0, AI_CALL_HEAD); tail = lines.slice(-AI_CALL_TAIL); gap = lines.length - head.length - tail.length; }
+        // (copies, never the call's own lines; anything left out comes from the middle, so the marker sits where they were)
+        let head = lines.slice(0, AI_CALL_HEAD), tail = lines.slice(AI_CALL_HEAD), gap = 0;
+        if (tail.length > AI_CALL_TAIL) { gap = tail.length - AI_CALL_TAIL; tail = tail.slice(gap); }
         const size = () => head.concat(tail).reduce((s, x) => s + x.text.length + 16, 0);
         while (size() > AI_CALL_TRANSCRIPT_CHARS && tail.length > 1) { tail.shift(); gap++; }
-        while (size() > AI_CALL_TRANSCRIPT_CHARS && head.length > 1 && !tail.length) { head.splice(1, 1); gap++; }
+        while (size() > AI_CALL_TRANSCRIPT_CHARS && head.length > 1) { head.pop(); gap++; }
         const say1 = (x) => (x.by === "caller" ? whoName.toUpperCase() : "SPECIALIST") + ": " + fenceText(x.text);
         const said = "<transcript>\n" + head.map(say1).join("\n") + (gap ? `\n[… ${gap} lines in the middle of the call are left out …]` : "") + (tail.length ? "\n" + tail.map(say1).join("\n") : "") + "\n</transcript>";
         const scene = `Call: ${cut(call.title, 160)} (${cut(call.category, 80)}${call.day ? ", Day " + cut(call.day, 2) : ""})\n` +
           `Situation: ${cut(b.situation, 1500)}\n\n` +
-          (insider ? "THE CASE FILE (fictional training case; you know it as the firm does):\n" : "THE FIRM'S FILE (fictional training case; you know only your own account, your private position and what the specialist tells you):\n") + cut(b.facts, 3000);
+          (kind === "debrief" ? "THE FIRM'S FULL CASE FILE (fictional training case; the specialist had all of it): " + (insider ? "the counterpart, inside the firm, knew it too.\n"
+            : "the counterpart, outside the firm, knew only its own account, its private position and what the specialist said. Anything here the specialist disclosed that this party had no need for (the defendant's insurer, claim number or policy limits to a health plan, its vendor, a billing office or a government payer; another patient's information) is a privacy lapse under HIPAA, LOR & privacy.\n")
+          : insider ? "THE CASE FILE (fictional training case; you know it as the firm does):\n" : "THE FIRM'S FILE (fictional training case; you know only your own account, your private position and what the specialist tells you):\n") + cut(b.facts, 3500);
         let system, user, schema, usable, maxTokens, effort, skip = [];
         if (kind === "turn") {
           system = [
@@ -775,11 +799,11 @@ export default {
           usable = (o) => !!(o && typeof o === "object" && typeof o.say === "string" && o.say.trim());
         } else {
           const p2 = b.part2 && typeof b.part2 === "object" ? b.part2 : null;
-          skip = (Array.isArray(b.skip) ? b.skip : []).filter((x) => CALL_LABELS.includes(x));
-          const timed = /timed/i.test(String(b.mode || "")), secs = Math.round(Number(b.seconds)) || 0, target = Math.round(Number(b.target)) || AI_CALL_TARGET_S;
+          skip = callSkip(b.skip);
+          const timed = /timed/i.test(String(b.mode || "")), secs = Math.round(Number(b.seconds)) || 0, target = AI_CALL_TARGET_S;
           system = [
             "You grade a trainee Settlement and Liens Specialist's practice phone call at a personal injury law firm (a training simulation on a fictional case).",
-            "Grade only what the trainee (SPECIALIST) said and wrote, against the case file, what the counterpart knew and this rubric. For each skill give applies (false when the call gave no occasion for it), a score from 0 to 10 when it applies (0 when it does not), one short sentence on what was good and one on the most useful fix.",
+            "Grade only what the trainee (SPECIALIST) said and wrote, against the case file, what the counterpart knew and this rubric. For each skill give applies (false only for a skill listed as not applying on this call), a score from 0 to 10 when it applies (a skill the call gave no occasion to show scores low, not n/a), one short sentence on what was good and one on the most useful fix.",
             "Skills: " + CALL_RUBRIC.map(([l, d], i) => `(${i + 1}) ${l}: ${d}.`).join(" "),
             "Give every one of the nine skills exactly once, with its name as given. Grade rigorously: a generic or minimal call scores well below 7 on most skills; 9+ only for a skill done strongly. A wrong figure (check it against the file and what the counterpart knew) or an unauthorized promise costs heavily.",
             CALL_FENCE,
@@ -790,7 +814,7 @@ export default {
             (skip.length ? `On this call these skills do not apply (applies false): ${skip.join("; ")}. Every other skill applies.\n` : "") +
             `Mode: ${cut(b.mode, 40)}${secs > 0 ? `, ${secs} seconds on the call` : ""}.` +
             (timed ? ` TIMED MODE: the target is ${target} seconds and the call took ${secs}. Weigh the time: a call well past the target (rambling, dead ends, repeated questions) loses points on Plain-language explanation and Next steps & dates, and the summary says how the time went; finishing within the target with everything covered is a strength.` : "") +
-            (lines.length > head.length + tail.length ? `\nThis call ran ${lines.length} lines: its opening and its last ${tail.length} lines are below.` : "") +
+            (gap ? `\nThis call ran ${lines.length} lines: its opening and its last ${tail.length} lines are below.` : "") +
             `\n\nPART 1, THE CALL:\n${said}` +
             (p2 ? `\n\nPART 2, AFTER THE CALL\nThe trainee's CaseWorX Case Note:\n<case_note>\n${fenceText(cut(typeof p2.note === "string" ? p2.note : "", 2000)) || "(none written)"}\n</case_note>\n\nThe trainee's follow-up e-mail confirming the call in writing:\n<followup>\n${fenceText(cut(typeof p2.followup === "string" ? p2.followup : "", 2000)) || "(none written)"}\n</followup>` : "\n\n(No Part 2 in this mode: judge documentation from the call alone.)");
           schema = CALL_DEBRIEF_SCHEMA; maxTokens = 3000; effort = "medium";
@@ -812,17 +836,21 @@ export default {
             res.ticket = `${nonce}.${exp}.${await ticketSig(nonce, exp)}`;
           }
           if (kind === "debrief" && ticket) await kv.put(ticket.doneKey, "1", { expirationTtl: 2 * 86400 });
+          if (debKey) await kv.put(debKey, JSON.stringify(Object.assign({}, res, { left: undefined })), { expirationTtl: AI_CALL_DEBRIEF_TTL });
           // a debrief past the day's calls spends one of the day's few ticket debriefs
           if (trainee && kind === "debrief" && usedCalls >= AI_CALL_DAILY_LIMIT) await kv.put(graceKey, String((Number(await kv.get(graceKey)) || 0) + 1), { expirationTtl: 2 * 86400 });
           return json(res);
         };
+        // (a debrief being graded is marked, so a second request for it waits instead of being graded and counted twice)
+        if (debKey) await kv.put(debKey, "pending", { expirationTtl: AI_CALL_DEBRIEF_PENDING_TTL });
+        const fail = async (o, st) => { if (debKey) await kv.delete(debKey); return json(o, st); };
         let claudeErr = null;
         if (hasClaude) {
           const c = await claudeCall(env, system, user, schema, usable, { maxTokens, effort });
           if (c.out) return answer(c.out, c.model);
           claudeErr = c;
           // a declined request isn't put to another model: the trainee rephrases
-          if (!hasGateway || c.code === "ai-refused") return json({ error: c.error, code: c.code || "" }, c.status || 502);
+          if (!hasGateway || c.code === "ai-refused") return fail({ error: c.error, code: c.code || "" }, c.status || 502);
         }
         let r, data = null;
         try {
@@ -831,11 +859,11 @@ export default {
             body: JSON.stringify({ module: "cs-call", user: String(tok.id || "cs").slice(0, 80), system, messages: [{ role: "user", text: user }], json: true, maxTokens })
           });
           data = await r.json().catch(() => null);
-        } catch (e) { return json({ error: claudeErr ? claudeErr.error : "The shared AI gateway is unreachable.", code: claudeErr && claudeErr.code || "" }, (claudeErr && claudeErr.status) || 502); }
-        if (!data || !data.success) return json({ error: claudeErr ? claudeErr.error : (data && data.error) || "The AI call failed (" + (r && r.status) + ")", code: claudeErr && claudeErr.code || (r && r.status === 429 ? "ai-busy" : "") }, claudeErr ? (claudeErr.status || 502) : r && r.status === 429 ? 429 : 502);
+        } catch (e) { return fail({ error: claudeErr ? claudeErr.error : "The shared AI gateway is unreachable.", code: claudeErr && claudeErr.code || "" }, (claudeErr && claudeErr.status) || 502); }
+        if (!data || !data.success) return fail({ error: claudeErr ? claudeErr.error : (data && data.error) || "The AI call failed (" + (r && r.status) + ")", code: claudeErr && claudeErr.code || (r && r.status === 429 ? "ai-busy" : "") }, claudeErr ? (claudeErr.status || 502) : r && r.status === 429 ? 429 : 502);
         let out = null;
         try { const t = String(data.text || ""); out = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); } catch (e) {}
-        if (!usable(out)) return json({ error: "The AI's answer came back unreadable. Try again.", code: "ai-unreadable" }, 502);
+        if (!usable(out)) return fail({ error: "The AI's answer came back unreadable. Try again.", code: "ai-unreadable" }, 502);
         return answer(out, data.model);
       }
 
