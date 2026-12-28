@@ -2908,7 +2908,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 28",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Picture a client under a letter of protection who also has hospital liens, health insurance liens or medical payment liens. Those debts don't just sit there. The firm resolves them, and it does that using the client's settlement amount. So every one of those debts is paid out of the same money the client is counting on, and whatever doesn't come down comes out of their share. That goes for a bill with no lien on it, too, because the client still owes it. That's why reductions matter so much, and it's where we're going next."
+    "notes": "Picture a client under a letter of protection who also has hospital liens, health insurance liens or medical payment liens. Those debts don't just sit there. The firm resolves them, and it does that using the client's settlement amount. So every one of those debts is paid out of the same money the client is counting on, and whatever doesn't come down comes out of their share. That's why reductions matter so much. And it isn't only the debts with a lien on them, as you'll see next."
    },
    {
     "n": 19,
@@ -2945,7 +2945,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 29",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Reductions matter to the client for a very practical reason. The last thing they want, or their attorney wants, is debt collectors calling about these bills after the case has closed. It's also the VA's job, and VA here means the person handling the file, to contact each of the client's medical providers and ask for those reductions. Every provider on the file. Quick check: what happens to the client if a bill gets missed? (Listen for: collectors calling after the case has closed.) Next up: how to request one."
+    "notes": "Reductions matter to the client for a very practical reason. The last thing they want, or their attorney wants, is debt collectors calling about these bills after the case has closed. It's also the VA's job, and VA here means the person handling the file, to contact each of the client's medical providers and ask for those reductions. Every provider on the file. Quick check: what happens to the client if a bill gets missed? (Listen for: collectors calling after the case has closed.)"
    },
    {
     "n": 22,
@@ -2957,7 +2957,7 @@ window.CS_DECKS = {
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 29",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Negotiating with the providers is up to you, and the aim is for the client to get the most out of the settlement. Sometimes the bills add up to more than the settlement itself. Say the case settles for ten thousand dollars and there's twelve thousand in bills. As it stands, the client walks away with nothing unless the providers agree to come down. That's when you have to find a way for the client to receive something. Don't give up because the math looks hopeless. That's the file where your negotiating counts most."
+    "notes": "Negotiating with the providers is up to you, and the aim is for the client to get the most out of the settlement. Sometimes the bills add up to more than the settlement itself. Say the case settles for ten thousand dollars and there's twelve thousand in bills. As it stands, the client walks away with nothing unless the providers agree to come down. That's when you have to find a way for the client to receive something. Don't give up because the math looks hopeless. That's the file where your negotiating counts most. Next up: how to request one."
    },
    {
     "n": 23,
@@ -3298,7 +3298,7 @@ window.CS_DECKS = {
     ],
     "from": "settlement, slide 10",
     "handout": "/handouts/std-settlement.pdf",
-    "notes": "Now the medical provider lien. When it comes from an LOP, the provider holds a promise to be paid out of the settlement, and legally that's usually a contract. Don't let the word contract fool you into thinking it's optional. Under ABA Model Rule 1.15, the firm has a duty to protect funds that a known third party claims, and a provider with an LOP is a known third party. Here too, the rules vary by state, and classifying the payor is the attorney's call."
+    "notes": "On Day 1 we saw what statutory and contractual liens mean legally. Before we get to the documents, here's the third kind: the medical provider lien. When it comes from an LOP, the provider holds a promise to be paid out of the settlement, and legally that's usually a contract. Don't let the word contract fool you into thinking it's optional. Under ABA Model Rule 1.15, the firm has a duty to protect funds that a known third party claims, and a provider with an LOP is a known third party. Here too, the rules vary by state, and classifying the payor is the attorney's call."
    },
    {
     "n": 15,

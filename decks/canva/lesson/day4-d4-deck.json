@@ -149,6 +149,19 @@
   {
    "type": "content",
    "kicker": "Liens and Required Documents",
+   "title": "What Each Lien Means Legally",
+   "notes": "On Day 1 we saw what statutory and contractual liens mean legally. Before we get to the documents, here's the third kind: the medical provider lien. When it comes from an LOP, the provider holds a promise to be paid out of the settlement, and legally that's usually a contract. Don't let the word contract fool you into thinking it's optional. Under ABA Model Rule 1.15, the firm has a duty to protect funds that a known third party claims, and a provider with an LOP is a known third party. Here too, the rules vary by state, and classifying the payor is the attorney's call.",
+   "src": [
+    "settlement",
+    10
+   ],
+   "bullets": [
+    "Medical Provider: an LOP is a Promise to pay from the Settlement; the Firm must protect Known Third-party Claims"
+   ]
+  },
+  {
+   "type": "content",
+   "kicker": "Liens and Required Documents",
    "title": "Required Documents: Simple Case",
    "numbered": true,
    "notes": "Even a simple case needs a complete file. By simple I mean one settlement, a few providers and no outside liens, and that file still needs four things. First, the signed settlement release. Second, itemized bills and ledgers for every provider, squared with the PIP log and the EOBs. To square them, you use the formula we're working with here on Day 4: charges, minus PIP, minus other payments, minus adjustments, equals the balance owed. One common mistake is trusting a provider's ledger without checking its date. A ledger can lag behind the PIP log.",
