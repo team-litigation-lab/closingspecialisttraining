@@ -19,12 +19,14 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   // 🧪 the Practice page, as CM's: Day tabs, and for the picked day ONE 🛠 Tools row (each tool once, each opening on the
   // day's first activity worked in it) above the day's activity cards, every card's Open button on screen
   await p.click('.nav button:has-text("Practice")'); await p.waitForSelector('.pxd-tabs');
-  // 🗂 CaseWorX first (the case in the title bar), and as on the Practice Lab's 🧰 Your tools no 📁 Case File or 📇 Case
-  // Profile of its own: the documents are in ✉️ Email's 📁 Case File tab, and Email says so
+  // 🗂 CaseWorX first (the case in the title bar), and as on the Practice Lab's 🧰 Your tools no ✍️ Drafting Tool, 📁 Case
+  // File or 📇 Case Profile of its own: ✍️ Drafts are inside ✉️ Email, the documents are in its 📁 Case File tab, and Email
+  // says both
   const any = await p.evaluate(() => ({ cw: !!document.querySelector('.pxd .cw-chip'), chips: [...document.querySelectorAll('.pxd-any .pxd-chip')].map((b) => [b.textContent.replace(/\s+/g, ' ').trim(), b.getAttribute('onclick')]) }));
   assert.ok(any.cw, 'the Practice page shows the trainee\'s 🗂 CaseWorX case first, in the title bar');
   assert.ok(!any.chips.some(([, on]) => /tab\('file'\)|caseprofile/.test(on)), `the Any day row has no 📁 Case File or 📇 Case Profile chip (${any.chips.map(([t]) => t).join(', ')})`);
-  assert.ok(any.chips.some(([t, on]) => /tab\('mail'\)/.test(on) && /📁 Case File tab/.test(t)), 'the Any day row\'s ✉️ Email names its 📁 Case File tab');
+  assert.ok(!any.chips.some(([t, on]) => /tab\('drafts'\)|Drafting Tool/.test(on + ' ' + t)), `the Any day row has no ✍️ Drafting Tool chip (${any.chips.map(([t]) => t).join(', ')})`);
+  assert.ok(any.chips.some(([t, on]) => /tab\('mail'\)/.test(on) && /^✉️ Email with ✍️ Drafts and the 📁 Case File tab/.test(t)), 'the Any day row\'s ✉️ Email names its ✍️ Drafts and 📁 Case File tab');
   for (const d of await p.evaluate(() => COURSE.days.filter((x) => labMods(x).length).map((x) => x.day))) {
     await p.click(`.pxd-tab:has-text("Day ${d}")`);
     const r = await p.evaluate((d) => { const ids = labMods(dayByNum(d)).map((m) => m.id), rows = document.querySelectorAll('.pxd-tools'), tools = [...document.querySelectorAll('.pxd-tools .pxd-tool')].map((b) => b.textContent.trim());
@@ -34,9 +36,12 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     assert.deepEqual(r.cards, r.ids, `Day ${d}: the tab shows exactly the day's activities, in order`);
     assert.equal(r.rows, 1, `Day ${d}: one Tools row`); assert.ok(r.tools.length >= 1 && !r.dup, `Day ${d}: each tool once (${r.tools.join(', ')})`);
     assert.ok(r.firstOk, `Day ${d}: each tool opens on one of the day's activities`);
-    assert.ok(!r.tools.some((t) => /Case File$|Case Profile/.test(t)), `Day ${d}: no 📁 Case File or 📇 Case Profile tool of its own (${r.tools.join(', ')})`);
-    const docs = await p.evaluate((d) => labMods(dayByNum(d)).some((m) => CSJobs.has(m) && (CSJobs.brief(m) || {}).docs), d);
-    if (docs) assert.ok(r.tools.some((t) => /^✉️ Email with the 📁 Case File tab$/.test(t)), `Day ${d}: ✉️ Email names the 📁 Case File tab the day's work opens (${r.tools.join(', ')})`);
+    assert.ok(!r.tools.some((t) => /Case File$|Case Profile|Drafting Tool|^✍️/.test(t)), `Day ${d}: no ✍️ Drafting Tool, 📁 Case File or 📇 Case Profile tool of its own (${r.tools.join(', ')})`);
+    // ✉️ Email names what the day's jobs work inside it: ✍️ Drafts (a letter drafted) and the 📁 Case File tab (documents opened)
+    const inMail = await p.evaluate((d) => { const js = labMods(dayByNum(d)).filter((m) => CSJobs.has(m));
+      return { drafts: js.some((m) => (CSJobs.JOBS[m.sim].steps || []).some((s) => s.go === 'drafts')), docs: js.some((m) => (CSJobs.brief(m) || {}).docs) }; }, d);
+    const mailName = '✉️ Email' + (inMail.drafts || inMail.docs ? ' with ' + [inMail.drafts ? '✍️ Drafts' : '', inMail.docs ? 'the 📁 Case File tab' : ''].filter(Boolean).join(' and ') : '');
+    if (inMail.drafts || inMail.docs) assert.ok(r.tools.includes(mailName), `Day ${d}: the day's ✉️ Email tool is "${mailName}" (${r.tools.join(', ')})`);
     assert.equal(r.opens, r.ids.length, `Day ${d}: every activity's Open button is on screen`); assert.ok(r.scroll <= 2, `Day ${d}: the page does not scroll`);
   }
   const mods = await p.evaluate(() => COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === 'practice').map((m) => ({ day: d.day, id: m.id, label: m.label }))));

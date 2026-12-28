@@ -894,7 +894,7 @@ main.main-cp, main.main-wide{max-width:none !important;padding-left:24px !import
    repo) expects of an engine: state, render(), goto(), authStatus(), logout(), setAdminToken(),
    setTraineeToken(), submitLogin() and resumeWhereLeftOff().
    ============================================================ */
-const APP_BUILD = "2026.12.28-1";
+const APP_BUILD = "2026.12.28-2";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/js/lsh-logo-dark.png";
 const COURSE = window.LN_COURSE;
@@ -1344,7 +1344,7 @@ function topbar(){
     const tools = [];
     if(HAS_DESK()){
       tools.push(`<button onclick="navMenu();goto('desk')">🗂 Lien Desk</button>`);
-      [["file", "📁", "Case File"], ["mail", "✉️", "Email Simulator"], ["drafts", "✍️", "Drafting Tool"], ["sheet", "📊", "Net Sheet"]].forEach(([k, ic, n]) => tools.push(`<button onclick="navMenu();goto('desk');LNDesk.tab('${k}')">${ic} ${n}</button>`));
+      [["file", "📁", "Case File"], ["mail", "✉️", "Email Simulator", "with ✍️ Drafts"], ["sheet", "📊", "Net Sheet"]].forEach(([k, ic, n, sub]) => tools.push(`<button onclick="navMenu();goto('desk');LNDesk.tab('${k}')">${ic} ${n}${sub ? ` <small>${sub}</small>` : ""}</button>`));
     }
     if(window.CSCalls) tools.push(`<button onclick="navMenu();goto('calls','hub')">🎧 Live Calls</button>`);
     tools.push(trainerUI() ? `<button onclick="navMenu();CSScore.openAdmin()">🏅 Scorecards</button>` : `<button onclick="navMenu();goto('scorecard')">🏅 Scorecard</button>`);
@@ -1536,7 +1536,7 @@ function viewDashboard(){
   const extra = [];
   if(HAS_DESK()) extra.push(`<article class="module-card acad-card ac-tool" id="card-desk">
     <div class="ac-head"><div class="mh-title">Your Case · Lien Desk</div></div>
-    <div class="ac-body"><div class="module-icon" aria-hidden="true">🗂</div><p class="ac-theme">The Case File, Email, the Drafting Tool and the Net Sheet</p></div>
+    <div class="ac-body"><div class="module-icon" aria-hidden="true">🗂</div><p class="ac-theme">The Case File, Email (with its Drafts) and the Net Sheet</p></div>
     <div class="ac-act"><button class="module-start-btn" onclick="goto('desk')">Start</button></div>
     <div class="ac-foot ac-split">${window.CSCaseProfile ? `<button class="dc-foot" onclick="goto('caseprofile')">📁 Case Profile</button>` : ""}<button class="dc-foot" onclick="goto('desk');LNDesk.tab('mail')">✉️ Email</button></div></article>`);
   const cats = ["Liens", "Lien Verification", "Health Subro", "ERISA & Gov Plans", "Settlement", "Reductions", "Disbursement"];
@@ -1563,8 +1563,8 @@ function viewPracticeLab(){
   if(window.CSJobs) CSJobs.sync();
   const cards = COURSE.days.flatMap((d) => labMods(d).map((m) => ({ d, m })));
   return `<section class="lab-hub"><p class="eyebrow">Practice Lab</p><h1>${HAS_DESK() ? "The Job, Hands-On: Work Your Case" : "Work the File: Real-World Simulations"}</h1>${HAS_DESK() && window.CSJobs && CSJobs.cwChip ? CSJobs.cwChip() : ""}
-    <p class="lab-lead">${HAS_DESK() ? `You're the ${esc(COURSE.role || "Specialist")} on your assigned case. Every activity is a work order from the attorney, done in the real tools: the Case File, Email, the Drafting Tool and the Net Sheet. Providers, lienholders, the client and your trainer answer what you send, and each job is graded automatically from your work.` : `You're the ${esc(COURSE.role || "Specialist")} on John Doe's file. Each simulation hands you the documents as they arrive, then the calls, emails, figures and entries the job asks for. Every day's Practice Lab is open: start any of them at any time, and try again as often as you like.`}</p>
-    ${HAS_DESK() ? `<div class="lab-tools">${[["file", "📁", "Case File", "Your case's release, bills, PIP log, lien letters and costs"], ["mail", "✉️", "Email Simulator", "Send and receive: providers, lienholders, the client and your trainer answer"], ["drafts", "✍️", "Drafting Tool", "Reduction requests and the Closing Statement, with a live preview"], ["sheet", "📊", "Net Sheet (Google Sheets)", "The settlement, fee, costs and every balance, checked as you go"]].map(([k, ic, t, n]) => `<button class="lab-tool" onclick="goto('desk');LNDesk.tab('${k}')"><span class="lt-ic">${ic}</span><span><b>${t}</b><small>${n}</small></span><span class="lt-go">Open ↗</span></button>`).join("")}</div>` : ""}
+    <p class="lab-lead">${HAS_DESK() ? `You're the ${esc(COURSE.role || "Specialist")} on your assigned case. Every activity is a work order from the attorney, done in the real tools: the Case File, Email (with its Drafts) and the Net Sheet. Providers, lienholders, the client and your trainer answer what you send, and each job is graded automatically from your work.` : `You're the ${esc(COURSE.role || "Specialist")} on John Doe's file. Each simulation hands you the documents as they arrive, then the calls, emails, figures and entries the job asks for. Every day's Practice Lab is open: start any of them at any time, and try again as often as you like.`}</p>
+    ${HAS_DESK() ? `<div class="lab-tools">${[["file", "📁", "Case File", "Your case's release, bills, PIP log, lien letters and costs"], ["mail", "✉️", "Email Simulator", "Send and receive, and write the reduction requests and the Closing Statement in its ✍️ Drafts"], ["sheet", "📊", "Net Sheet (Google Sheets)", "The settlement, fee, costs and every balance, checked as you go"]].map(([k, ic, t, n]) => `<button class="lab-tool" onclick="goto('desk');LNDesk.tab('${k}')"><span class="lt-ic">${ic}</span><span><b>${t}</b><small>${n}</small></span><span class="lt-go">Open ↗</span></button>`).join("")}</div>` : ""}
     <div class="lab-grid">${cards.map(({ d, m }) => { const s = labStatus(m), sim = (window.CS_PRACTICE || {})[m.sim] || {}, n = (sim.scenarios || []).reduce((a, x) => a + x.steps.length, 0);
       const jb = JOB(m) ? CSJobs.brief(m) : null;
       return `<div class="card lab-card${jb ? " lab-card-job" : ""}" onclick="goto('lab','${m.id}')">
@@ -2266,8 +2266,8 @@ function render(){
 <script src="/js/ln-deck.js?v=2026.11.26"></script>
 <script src="/js/ln-desk.js?v=2026.12.22qa2"></script>
 <script src="/js/cs-case-profile.js?v=2026.12.22qa"></script>
-<script src="/js/cs-jobs.js?v=2026.12.28px"></script>
-<script src="/js/cs-practice-days.js?v=2026.12.28px"></script>
+<script src="/js/cs-jobs.js?v=2026.12.28dr"></script>
+<script src="/js/cs-practice-days.js?v=2026.12.28dr"></script>
 <script src="/js/cs-calls.js?v=2026.12.27fix2"></script>   <!-- 🎧 Live Calls: AI practice calls with every counterpart, on the trainee's case (worker.js /api/ai-call) -->
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js"></script>
