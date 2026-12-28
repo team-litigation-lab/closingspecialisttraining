@@ -784,6 +784,31 @@ window.CS_PRACTICE = {
     if(st.t === "pick") return "Right picks: " + st.items.filter((x) => x.ok).map((x) => x.a).join(" · ");
     return "";
   }
+  // 📖 Where a Knowledge Check question is taught (its src, js/cs-checks.js): "deck#n" is a lesson slide, shown as its picture with
+  // the day, lesson and slide number that show it (the check's own day first); "guide:<module id>#<section>" is a guide's section,
+  // shown as the guide shows it ("guide:<module id>" alone lists the guide's sections). The check-site guard keeps every src real.
+  const lessonSlides = (x) => { const all = window.CS_DECKS || {}, d = all[x.deck]; if(!d) return [];
+    const at = (ref) => { const g = /^([a-z0-9-]+)#(\d+)$/.exec(String(ref)), dk = g ? all[g[1]] : d; return dk && dk.slides[(g ? +g[2] : +ref) - 1]; };
+    // (as index.html's deckOf: the module's pick, or the whole deck, less any Thank-you slide)
+    return (x.pick ? x.pick.map(at).filter(Boolean) : d.slides).filter((sl) => !/^thank you\b/i.test(sl.title || "")); };
+  function taughtHtml(st, m){
+    const ref = st && st.src, days = ((window.LN_COURSE || {}).days) || [];
+    if(!ref) return "";
+    const g = /^guide:([a-z0-9-]+)(?:#(.+))?$/.exec(ref);
+    if(g){ let day = 0, mod = null;
+      days.forEach((d) => d.modules.forEach((x) => { if(!mod && x.id === g[1] && x.kind === "guide"){ mod = x; day = d.day; } }));
+      const secs = mod ? (mod.sections || []).filter((sc) => !g[2] || sc.h === g[2]) : [];
+      if(!secs.length) return "";
+      const body = g[2] ? secs.map((sc) => `${sc.p ? `<p>${E(sc.p)}</p>` : ""}${sc.rows ? `<table>${sc.rows.map((row) => `<tr><th>${E(row[0])}</th><td>${E(row[1])}</td></tr>`).join("")}</table>` : ""}`).join("")
+        : `<ul>${secs.map((sc) => `<li>${E(sc.h)}</li>`).join("")}</ul>`;
+      return `<details class="px-rvw-src"><summary>📖 See the guide <small>Day ${day} · ${E(mod.title)}${g[2] ? ` · ${E(g[2])}` : ""}</small></summary><div class="px-rvw-guide">${body}</div></details>`; }
+    const n = /^([a-z0-9-]+)#(\d+)$/.exec(ref), dk = n && (window.CS_DECKS || {})[n[1]], sl = dk && dk.slides[+n[2] - 1];
+    if(!sl || !sl.img) return "";
+    let at = null;
+    days.forEach((d) => d.modules.forEach((x) => { if(x.kind !== "slides") return; const k = lessonSlides(x).indexOf(sl);
+      if(k >= 0 && (!at || (d.day === (m || {}).day && at.day !== d.day))) at = { day: d.day, title: x.title, k: k + 1 }; }));
+    return `<details class="px-rvw-src"><summary>📖 See the slide <small>${at ? `Day ${at.day} · ${E(at.title)} · slide ${at.k}` : E(sl.title)}</small></summary><img loading="lazy" src="${E(sl.img)}" alt="${E("Slide: " + sl.title)}"></details>`;
+  }
   function reviewHtml(m, sim, r){
     const all = plan(sim, r), miss = all.map((x, j) => [x, j]).filter(([x, j]) => r.got[j] && r.got[j][0] < r.got[j][1]);
     if(!miss.length) return "";
@@ -791,7 +816,7 @@ window.CS_PRACTICE = {
       const why = st.t === "choice" ? noRight((st.options.find((o) => o.ok) || {}).fb) : st.fb || "";
       return `<li>${st.who ? `<span class="px-rvw-who">${E(st.who)}${st.line ? ` · “${E(st.line)}”` : ""}</span>` : ""}<p class="px-rvw-q">${E(st.q)}</p>
         ${a ? `<p class="px-rvw-you">✗ You answered: ${E(gave(st, a))}${mine && mine.fb ? `<small>${E(mine.fb)}</small>` : ""}</p>` : ""}
-        <p class="px-rvw-ok">✅ ${E(rightOf(st))}${why ? `<small>${E(why)}</small>` : ""}</p></li>`; }).join("");
+        <p class="px-rvw-ok">✅ ${E(rightOf(st))}${why ? `<small>${E(why)}</small>` : ""}</p>${taughtHtml(st, m)}</li>`; }).join("");
     return `<button class="btn btn-ghost px-rvw-open" type="button" onclick="CSPractice.review('${m.id}')">📋 Review the ${miss.length} you missed</button>
       <dialog class="px-rvw-dlg" id="px-rvw-${m.id}" aria-label="Review the questions you missed" onclick="if(event.target === this) this.close()"><div class="px-rvw-h"><b>📋 Review: the ${miss.length} you missed <small>· ${all.length - miss.length} of ${all.length} right</small></b><button class="btn btn-sm px-rvw-x" type="button" onclick="this.closest('dialog').close()">✕ Close</button></div><ol class="px-rvw-list">${items}</ol></dialog>`;
   }
@@ -810,8 +835,13 @@ window.CS_PRACTICE = {
       <p class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${drillBtn(m, nMiss)}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Take the whole check again</button></p></div>`); }
     // (passed: the best score counts, so a lower retake still passes once the best has)
     const passed = (prev ? prev.best : s) >= pass;
+    // (each part of the check: its questions right, the same count as "X of Y right", in green when the part's points reach the pass
+    // mark, as the score counts them: so a check not passed always shows the part to go over)
+    const parts = sim.scenarios.length > 1 ? `<p class="px-kc-parts">${sim.scenarios.map((sc, si) => { const g = all.map((x, j) => x.si === si && r.got[j]).filter(Boolean);
+      const ok = g.filter((x) => x[0] >= x[1]).length, w = g.reduce((a, x) => a + x[1], 0), pc = w ? Math.round(100 * g.reduce((a, x) => a + x[0], 0) / w) : 0;
+      return g.length ? `<span class="px-kc-part ${pc >= pass ? "ok" : "bad"}" title="${pc}% of this part's points">${E(sc.title)} <b>${ok}/${g.length}</b></span>` : ""; }).join("")}</p>` : "";
     if(isCheck(sim)) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${all.length} of ${all.length} answered</span><span class="px-pill px-pill-done">Submitted</span></span></div>
-      <div class="px-done"><h3>Score: ${s}/100</h3><p class="px-pass ${passed ? "ok" : "bad"}">${passed ? `✅ Passed: ${pass} or more${s < pass && prev ? ` (your best, ${prev.best}, counts)` : ""}` : `✗ Not passed yet: ${pass} to pass`} · ${rightCount(sim, r)}</p>
+      <div class="px-done"><h3>Score: ${s}/100</h3><p class="px-pass ${passed ? "ok" : "bad"}">${passed ? `✅ Passed: ${pass} or more${s < pass && prev ? ` (your best, ${prev.best}, counts)` : ""}` : `✗ Not passed yet: ${pass} to pass`} · ${rightCount(sim, r)}</p>${parts}
       <p>${s >= pass ? "Well done: you know today's lessons." : nMiss ? "Go over what you missed, practice those questions, then take the check again." : "Go back over the feedback, then try again."}${prev ? ` Your best: <b>${prev.best}</b> (${prev.runs} run${prev.runs === 1 ? "" : "s"}).` : ""}</p>
       <p class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${drillBtn(m, nMiss)}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Try again</button></p></div>`);
     return `<div class="px-card px-done"><h3>${icon(sim)} ${E(sim.title)}: ${s}/100</h3>${per}
@@ -1042,6 +1072,9 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
 .px-pass{display:inline-block;border-radius:9999px;padding:${K("4px")} ${K("14px")};font-weight:900 !important;font-size:${K("15px")} !important;}
 .px-pass.ok{background:#DCFCE7;color:#15803D;} .px-pass.bad{background:#FBE4E1;color:#8A1C12;}
 .px-done-go{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+.px-kc-parts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:${K("8px")} 0 0;}
+.px-kc-part{border-radius:9999px;padding:${K("3px")} ${K("12px")};font-weight:800;font-size:${K("14.5px")};background:#F1F5F9;color:#1E293B;}
+.px-kc-part b{font-weight:900;} .px-kc-part.ok{background:#E3F3EA;color:#0E5A3A;} .px-kc-part.bad{background:#FBE4E1;color:#8A1C12;}
 .px-rvw-dlg{width:min(940px, 94vw);max-height:88vh;border:0;border-radius:16px;padding:0;box-shadow:0 24px 64px rgba(15,23,42,.35);text-align:left;color:#1E293B;}
 .px-rvw-dlg::backdrop{background:rgba(15,23,42,.55);}
 .px-rvw-h{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:#1E2340;color:#fff;font-size:19px;font-weight:900;}
@@ -1055,6 +1088,18 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
 .px-rvw-q{color:#1E2340;font-weight:900 !important;font-size:18px !important;}
 .px-rvw-you{color:#8A1C12;} .px-rvw-ok{color:#0E5A3A;} .px-rvw-you, .px-rvw-ok{white-space:pre-line;}
 .px-rvw-list small{display:block;margin-top:2px;font-weight:600;color:#334155;font-size:15.5px;}
+.px-rvw-src{margin:10px 0 2px;border:1px solid #CBD5E1;border-radius:10px;background:#F8FAFC;}
+.px-rvw-src summary{cursor:pointer;padding:9px 14px;font-weight:900;font-size:16.5px;color:#1E2340;}
+.px-rvw-src summary small{display:inline;margin-left:6px;font-weight:700;font-size:15px;color:#475569;}
+.px-rvw-src[open] summary{border-bottom:1px solid #E2E8F0;}
+.px-rvw-src img{display:block;width:100%;height:auto;border-radius:0 0 10px 10px;background:#fff;}
+.px-rvw-guide{padding:6px 14px 12px;}
+.px-rvw-guide p, .px-rvw-guide li{font-size:16px !important;font-weight:700 !important;color:#1E293B;}
+.px-rvw-guide ul{margin:4px 0;padding-left:22px;}
+.px-rvw-guide table{width:100%;border-collapse:collapse;}
+.px-rvw-guide th, .px-rvw-guide td{padding:7px 8px;border-top:1px solid #E2E8F0;text-align:left;vertical-align:top;font-size:16px;line-height:1.4;}
+.px-rvw-guide tr:first-child th, .px-rvw-guide tr:first-child td{border-top:0;}
+.px-rvw-guide th{width:30%;font-weight:900;color:#1E2340;} .px-rvw-guide td{font-weight:700;color:#1E293B;}
 `;
   if(typeof document !== "undefined" && document.getElementById && document.createElement && !document.getElementById("px-style")){ const s = document.createElement("style"); s.id = "px-style"; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
 

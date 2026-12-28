@@ -68,6 +68,22 @@ for (const d of LN_COURSE.days) {
     if (m.kind === 'deck' && /\/edit\b/.test(m.link)) fail.push(`js/cs-course.js: ${m.id} is a Canva editor link; use the /view link`);
   }
 }
+// 📖 Every question's src (the answer review's "See the slide", js/cs-practice.js taughtHtml) is a slide a lesson shows,
+// "deck#n", or a guide's section that exists, "guide:<module id>#<section>" ("guide:<module id>" for the whole guide)
+const shown = new Set(), guides = {};
+for (const d of LN_COURSE.days) for (const m of d.modules || []) {
+  if (m.kind === 'guide') guides[m.id] = m;
+  if (m.kind === 'slides' && (CS_DECKS || {})[m.deck]) (m.pick || CS_DECKS[m.deck].slides.map((sl, i) => i + 1)).forEach((r) => { const g = /^([a-z0-9-]+)#(\d+)$/.exec(String(r)); shown.add(g ? `${g[1]}#${+g[2]}` : `${m.deck}#${+r}`); });
+}
+let srcs = 0;
+for (const [k, sim] of Object.entries(CS_PRACTICE || {})) for (const sc of sim.scenarios || []) for (const st of sc.steps || []) {
+  if (st.src == null) continue;
+  srcs++;
+  const g = /^guide:([a-z0-9-]+)(?:#(.+))?$/.exec(String(st.src)), sl = /^([a-z0-9-]+)#(\d+)$/.exec(String(st.src));
+  if (g) { if (!guides[g[1]] || (g[2] && !(guides[g[1]].sections || []).some((x) => x.h === g[2]))) fail.push(`js/cs-checks.js ${k}: "${st.q}" src ${st.src}: no such guide or guide section`); }
+  else if (!sl || !((CS_DECKS || {})[sl[1]] || { slides: [] }).slides[+sl[2] - 1]) fail.push(`js/cs-checks.js ${k}: "${st.q}" src ${st.src}: no such slide`);
+  else if (!shown.has(`${sl[1]}#${+sl[2]}`)) fail.push(`js/cs-checks.js ${k}: "${st.q}" src ${st.src}: no lesson shows that slide`);
+}
 // The Lien Desk's cases (js/ln-desk-cases.js): every case is complete, and its numbers hold together.
 const dctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'js/ln-desk-cases.js'), 'utf8'), dctx);
@@ -110,4 +126,4 @@ for (const c of CASES) {
 }
 if (/answer key/i.test(JSON.stringify(LN_COURSE).replace(/answer keys are not on this page/i, ''))) fail.push('js/cs-course.js mentions an answer key: keep answer keys off this public page');
 if (fail.length) { console.error(fail.join('\n')); process.exit(1); }
-console.log(`OK: scripts parse, index.html's files exist, ${LN_COURSE.days.length} days and ${n} modules embed, ${CASES.length} Lien Desk case(s) hold together.`);
+console.log(`OK: scripts parse, index.html's files exist, ${LN_COURSE.days.length} days and ${n} modules embed, ${srcs} question(s) link a real slide or guide, ${CASES.length} Lien Desk case(s) hold together.`);
