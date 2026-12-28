@@ -98,7 +98,7 @@
 .cl-sayrow .cl-tool{margin-left:0;}
 .cl-tool.on{background:#FEF3C7;border-color:var(--ac-amber,#F59E0B);}
 .cl-trans{display:flex;flex-direction:column;gap:8px;padding:4px 2px;}
-.cl-msg{max-width:78%;padding:8px 12px;border-radius:12px;font:500 15px/1.45 var(--ac-head);color:#0F172A;white-space:pre-wrap;}
+.cl-msg{max-width:78%;padding:8px 12px;border-radius:12px;font:500 15px/1.45 var(--ac-head);color:#0F172A;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;}
 .cl-msg small{display:block;font:800 11px var(--ac-mono);letter-spacing:.04em;color:#475569;margin-bottom:2px;}
 .cl-msg.them{align-self:flex-start;background:#EEF2F7;border-top-left-radius:4px;}
 .cl-msg.me{align-self:flex-end;background:#FEF3C7;border-top-right-radius:4px;}
@@ -121,14 +121,25 @@
 .cl-ring.ok{background:conic-gradient(#059669 calc(var(--p) * 1%),#E2E8F0 0);}
 .cl-ring span{width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 22px var(--ac-mono);color:#0F172A;}
 .cl-rub{width:100%;border-collapse:collapse;font:500 13.5px/1.35 var(--ac-head);color:#0F172A;}
-.cl-rub th,.cl-rub td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #E2E8F0;}
+.cl-rub th,.cl-rub td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #E2E8F0;overflow-wrap:anywhere;}
 .cl-rub thead th{font:800 11px var(--ac-mono);letter-spacing:.06em;text-transform:uppercase;color:#475569;background:#F8FAFC;}
 .cl-rub tbody th{font:800 13.5px var(--ac-head);white-space:nowrap;}
 .cl-rub td.mono{white-space:nowrap;font-weight:800;}
 .cl-rub tr.na{color:#475569;}
+.cl-rub tr.miss th{color:#991B1B;}
+.cl-mk{display:inline-block;width:1.1em;font-weight:900;}
+.cl-rub tr.met .cl-mk{color:#047857;}
+.cl-rub tr.miss .cl-mk{color:#B91C1C;}
+.cl-missed{color:#7F1D1D !important;}
+.cl-missed.ok{color:#065F46 !important;}
 .cl-next{margin:8px 0;font:600 14px/1.4 var(--ac-head);color:#0F172A;background:#FFFBF2;border-left:3px solid var(--ac-amber,#F59E0B);padding:6px 10px;border-radius:6px;}
 .cl-tr summary{cursor:pointer;font:800 13.5px var(--ac-head);color:var(--ac-navy,#0F172A);padding:4px 0;}
-.cl-tr p{margin:4px 0;font:500 13.5px/1.4 var(--ac-head);color:#0F172A;}
+.cl-tr p{margin:4px 0;font:500 13.5px/1.4 var(--ac-head);color:#0F172A;overflow-wrap:anywhere;}
+/* a call still going, on the hub and the category pages: resume it or end it */
+.cl-going{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;background:#ECFDF5;border:1px solid #10B981;border-radius:10px;padding:7px 14px;font:600 14px/1.4 var(--ac-head);color:#064E3B;}
+.cl-going span{flex:1;min-width:0;}
+.cl-left.none{background:#7F1D1D;color:#fff;}
+.cl-full{color:#1E3A8A;}
 
 /* 🧪 the Practice page: the day's calls */
 .pxd-calls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#FFFBF2;border:1px solid #FCD34D;border-radius:10px;padding:6px 12px;}
