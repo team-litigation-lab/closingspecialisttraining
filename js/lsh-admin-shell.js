@@ -10,7 +10,10 @@
                                👥 Trainees & Actions          every trainee: where they are now, lessons, days, Knowledge
                                                               Checks, Practice Labs, case work, review, and every action on
                                                               the row (View Detail, Answers, Lien Desk, Remove / Restore access)
-                             the last two under a navy banner with every batch button: the batch, Include archived,
+                               📋 Batch Sheet · 📈 Weekly Progress & Ranking  (js/cs-tracking.js)
+                               📊 Knowledge Checks            each day's check for the batch: taken, passed, average best, and
+                                                              the questions most missed on the trainees' last attempts
+                             Rankings, Trainees & Actions and Knowledge Checks under a navy banner with every batch button: the batch, Include archived,
                              🔄 Refresh, ⬇ Records (CSV), ⬇ Full backup (JSON), ⬇ Progress Report (CSV), 📦 Archive This Batch.
      🛡 Admin Master Control 🗂 Trainee files · 🎬 Videos · ⚙ Course links, each under the same navy banner.
    It reads what Admin already loads (state.admin: rows = trainee:<id>, progress = progress:<id>) and scores each trainee
@@ -176,7 +179,30 @@ async function archiveBatch(k, restore){
   toast(done === list.length ? (restore ? "Batch restored." : "Batch archived.") : `${done} of ${list.length} ${what}. ${err} Refresh and try again for the rest.`); render();
 }
 
-const SUBS = [["cards", "🏅 Scorecards"], ["ranks", "🏆 Rankings & Progress Report"], ["people", "👥 Trainees & Actions"], ["sheet", "📋 Batch Sheet"], ["weekly", "📈 Weekly Progress & Ranking"]];
+// 📊 Knowledge Checks: each day's check for the batch, from progress:<id>.practice[<module id>] ({ best, missed: [[index, question]] },
+// written by js/cs-practice.js): who took it, who passed (best at the pass mark or more), the average best, and the questions
+// most missed on the trainees' last attempts (the trainee's page wrote those words, so they're escaped)
+function kcsHtml(k){
+  const list = members(k, S().showArch), pass = (window.CSScore && window.CSScore.PASS) || 80;
+  const kcs = COURSE().days.flatMap((d) => d.modules.filter((m) => m.kind === "practice" && /knowledge check/i.test(m.title || "")).map((m) => Object.assign({ day: d.day }, m)));
+  if(!list.length) return `<div class="empty-note">No trainee in this batch yet.</div>`;
+  if(!kcs.length) return `<div class="empty-note">This course has no Knowledge Checks.</div>`;
+  return `<div class="eash-kcs">${kcs.map((m) => {
+    const sim = (window.CS_PRACTICE || {})[m.sim], nq = sim ? sim.scenarios.reduce((a, sc) => a + sc.steps.length, 0) : 0;
+    const recs = list.map((r) => (((S().progress || {})[r.id] || {}).practice || {})[m.id]).filter((x) => x && fin(x.best));
+    const passed = recs.filter((x) => x.best >= pass).length, best = avg(recs.map((x) => x.best));
+    const tally = new Map(), seen = recs.filter((x) => Array.isArray(x.missed));
+    seen.forEach((x) => new Set(x.missed.filter((y) => Array.isArray(y) && typeof y[1] === "string" && y[1]).map((y) => y[1].slice(0, 200))).forEach((q) => tally.set(q, (tally.get(q) || 0) + 1)));
+    const top = [...tally].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
+    const rate = recs.length ? Math.round(100 * passed / recs.length) : null;
+    return `<article class="eash-kc"><h4>Day ${m.day} · ${E(m.title)}${nq ? ` <small>${nq} questions · ${pass} to pass</small>` : ""}</h4>
+      <div class="eash-kc-stats"><span>Taken <b>${recs.length}</b> of ${list.length}</span><span class="${tone(rate)}">Passed <b>${passed}</b>${fin(rate) ? ` (${rate}%)` : ""}</span><span class="${tone(best)}">Average best <b>${fin(best) ? best : "—"}</b></span></div>
+      ${top.length ? `<p class="eash-kc-h">Most missed on the last attempt</p><ol class="eash-kc-miss">${top.map(([q, c]) => `<li><b title="Trainees who missed it on their last attempt">${c} of ${seen.length}</b> ${E(q)}</li>`).join("")}</ol>`
+        : `<p class="eash-kc-none">${!recs.length ? "Not taken yet." : seen.length ? "✅ No question missed on the trainees' last attempts." : "The most-missed questions fill in from each trainee's next attempt."}</p>`}
+    </article>`; }).join("")}</div>`;
+}
+
+const SUBS = [["cards", "🏅 Scorecards"], ["ranks", "🏆 Rankings & Progress Report"], ["people", "👥 Trainees & Actions"], ["sheet", "📋 Batch Sheet"], ["weekly", "📈 Weekly Progress & Ranking"], ["kcs", "📊 Knowledge Checks"]];
 const AMC = [["files", "🗂 Trainee Files"], ["videos", "🎬 Videos"], ["links", "⚙ Course Links"]];
 function pills(sec){
   return `<div class="eash-pills" role="tablist">
@@ -208,6 +234,7 @@ function scoreHtml(){
       : `<button class="btn btn-sm eash-o" onclick="LSHAdmin.archiveBatch('${kq}',true)">↩ Restore batch</button>`}`;
   const head = banner(`🏅 Scorecard · ${E(k)}`, `${live.length} trainee${live.length === 1 ? "" : "s"}${all.length > live.length ? ` · ${all.length - live.length} archived${S().showArch ? "" : " hidden"}` : ""}${S().loading ? " · refreshing…" : ""}`, acts);
   const body = sub === "ranks" ? part("progress", "📊 Progress Report", "Each trainee ranked in the batch, with a general summary of their strengths and challenges.", ranksHtml(k))
+    : sub === "kcs" ? part("kcs", "📊 Knowledge Checks", "Each day's Knowledge Check for the batch: who has taken it, who passed (their best score counts), the average best score, and the questions the trainees missed most on their last attempt, to go over with the batch.", kcsHtml(k))
     : part("people", "👥 Trainees & Actions", "Every trainee in the batch: where they are, their scores, and every action on their row: View Detail, ✍️ Answers, Revoke and ♻ Restore.", peopleHtml(k));
   return `<div class="eash-page">${head}${strip(SUBS, sub, "sub")}${body}</div>`;
 }
@@ -277,6 +304,20 @@ const st = document.createElement("style"); st.id = "lsh-admin-shell"; st.textCo
 .eash-rep td.eash-attr{min-width:210px;} .eash-rep td.eash-attr span{display:block;font-size:13px;color:#46508A;font-weight:700;} .eash-rep td.eash-attr b{display:block;color:#C77A1D;font-size:16px;letter-spacing:1px;margin-bottom:6px;}
 .eash-rep td.eash-attr b.eash-na{font-size:13px;letter-spacing:0;color:#5F6368;}
 .eash-rep td.eash-prog{white-space:nowrap;font-size:13.5px;}
+.eash-kcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px;}
+.eash-kc{border:1px solid #DCE0EA;border-radius:12px;padding:14px 16px;background:#FBFBFD;}
+.eash-kc h4{margin:0 0 10px;font-size:18px;font-weight:800;color:#1E2340;} .eash-kc h4 small{font-size:13.5px;font-weight:700;color:#3B4160;margin-left:6px;}
+.eash-kc-stats{display:flex;flex-wrap:wrap;gap:6px;}
+.eash-kc-stats > span{border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;background:#F1F3F4;color:#3B4160;}
+.eash-kc-stats > span b{font-weight:900;font-size:15px;}
+.eash-kc-stats .eash-hi{background:#E6F4EA;color:#0B5D1E;} .eash-kc-stats .eash-mid{background:#FFF4E0;color:#7A4B00;} .eash-kc-stats .eash-lo{background:#FCE8E6;color:#A50E0E;}
+.eash-kc-h{margin:12px 0 4px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#3B4160;}
+.eash-kc-miss{margin:0;padding-left:22px;}
+.eash-kc-miss li{padding:6px 0;border-top:1px solid #E4E7EF;font-size:14.5px;font-weight:600;color:#141A2E;line-height:1.4;}
+.eash-kc-miss li:first-child{border-top:0;}
+.eash-kc-miss li b{display:inline-block;margin-right:6px;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:800;background:#FCE8E6;color:#A50E0E;white-space:nowrap;}
+.eash-kc-none{margin:12px 0 0;font-size:14px;font-weight:700;color:#3B4160;}
+@media (max-width:560px){ .eash-kcs{grid-template-columns:1fr;} }
 .eash-amc-banner .eash-sub{max-width:90ch;font-size:14px;line-height:1.5;color:#D9DDEA;margin:4px 0 0;}
 .eash-amc-body{display:flex;flex-direction:column;gap:14px;}
 .eash-amc-body > .card,.eash-amc-body .card{background:#fff !important;color:#141A2E;box-shadow:none;border:0;margin:0;padding:0;}
