@@ -32,7 +32,7 @@ Object.assign(window.CS_PRACTICE, {
             { a: "No: without an ER visit, Medicare has nothing to recover", fb: "Medicare is the exception. The claim is submitted regardless of an ER visit." },
             { a: "Only if a hospital bill shows Medicare paid", fb: "Checking paid hospital bills is the health insurance step. For Medicare, submit the claim regardless." }
           ] },
-          { t: "choice", q: "John Doe was treated at a VA facility. How do you find out about the VA's claim?", options: [
+          { t: "choice", src: "erisa-key#38", q: "John Doe was treated at a VA facility. How do you find out about the VA's claim?", options: [
             { a: "The VA's national customer service line", fb: "Customer service doesn't handle recoveries. The VA Office of General Counsel's Revenue Law Group asserts the VA's claim: start with its Request for VA Billing form." },
             { a: "John Doe's treating doctor at the VA", fb: "Recoveries go through the VA Office of General Counsel's Revenue Law Group, not the doctor." },
             { a: "Send the VA Office of General Counsel's Revenue Law Group the Request for VA Billing form; the VA answers with a ledger of billed charges for the injury-related care, normally within 60 days", ok: true, fb: "Right. The Revenue Law Group asserts the VA's claim (the Federal Medical Care Recovery Act, 42 U.S.C. § 2651, and 38 U.S.C. § 1729). The Request for VA Billing starts it; the ledger normally takes about 60 days." }
@@ -513,7 +513,7 @@ Object.assign(window.CS_PRACTICE, {
         title: "Medicare, Medicaid & the VA",
         brief: ["Answer each question from the Medicare, Medicaid and VA slides and the Medicaid Lien Guide."],
         steps: [
-          { t: "choice", q: "Why is Medicare's lien letter so important to resolve before disbursing?", options: [
+          { t: "choice", src: "settlement-key#13", q: "Why is Medicare's lien letter so important to resolve before disbursing?", options: [
             { a: "If Medicare isn't repaid, it can recover its payments from anyone who received the settlement money, the law firm included, and double damages from the primary plan (the insurer)", ok: true, fb: "Right. Under 42 CFR 411.24(g) Medicare recovers the amount from any entity that received payment from the primary payer, including the attorney; the double damages of the Medicare Secondary Payer Act run against the primary plan that should have paid." },
             { a: "Medicare charges a late fee of 10% a month", fb: "The risk is Medicare recovering its payments from whoever received the settlement, the law firm included (and double damages from the primary plan)." },
             { a: "Medicare will cancel the client's coverage", fb: "The main risk is Medicare recovering its payments from whoever received the settlement, the law firm included (and double damages from the primary plan)." }
@@ -623,12 +623,12 @@ Object.assign(window.CS_PRACTICE, {
             { a: "DOE, JOHN - Closing Statement and Settlement Release Form/s", fb: "That's the Closing Statement email. The reduction request is Billing Reduction Request | DOE, JOHN." },
             { a: "Billing Reduction Request | DOE, JOHN", ok: true, fb: "Right. Type of Request | LAST NAME, FIRST NAME of the client." }
           ] },
-          { t: "choice", q: "In the Reduction Request email to the provider, how do you identify the client?", options: [
+          { t: "choice", src: "guide:d5-guide#First half: Initial Net Sheet Drafting and Medical Reduction Request", q: "In the Reduction Request email to the provider, how do you identify the client?", options: [
             { a: "By the client's last name, first name and date of loss (DOL)", ok: true, fb: "Right. The template thanks the provider for the care given to the client, LAST NAME, FIRST NAME - DOL mm/dd/yyyy, then asks for help reducing the bill." },
             { a: "By the claim number only", fb: "The template names the client, LAST NAME, FIRST NAME, and gives the DOL." },
             { a: "You don't: the attachment has the details", fb: "The email itself names the client and the DOL, so the provider can find the account." }
           ] },
-          { t: "choice", q: "How do you sign the Reduction Request email?", options: [
+          { t: "choice", src: "guide:d5-guide#First half: Initial Net Sheet Drafting and Medical Reduction Request", q: "How do you sign the Reduction Request email?", options: [
             { a: "With your first name only", fb: "Use the full signature: your complete name, Settlement and Liens Specialist, your work email and the office phone number." },
             { a: "With your complete name, Settlement and Liens Specialist, your work email and the office phone number", ok: true, fb: "Right. That's the Demo Guide's signature block." },
             { a: "With the attorney's name", fb: "You sign as yourself, the Settlement and Liens Specialist, with your work email and the office phone number." }
@@ -745,7 +745,7 @@ Object.assign(window.CS_PRACTICE, {
         title: "Process questions",
         brief: ["Put the closing workflow in order, and pick the next step."],
         steps: [
-          { t: "order", proc: true, q: "Put your Day 5 case work in order.", items: [
+          { t: "order", src: "closing-key#1", proc: true, q: "Put your Day 5 case work in order.", items: [
             "Request updated bills and payoffs where the file is out of date",
             "Get an answer on every Reduction Request (send any not yet sent)",
             "Finalize the Net Sheet with the agreed amounts and run ✓ Check final sheet",

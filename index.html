@@ -168,7 +168,7 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 .topic-list{margin:0;padding-left:22px;font-size:14px;}
 .topic-list li{padding:6px 0;border-bottom:1px solid var(--line);}
 .topic-list li span{font-size:12px;color:var(--ink-soft);font-weight:500;margin-left:4px;}
-.ad-missed{margin-top:4px;font-size:13px;}.ad-missed summary{cursor:pointer;font-weight:700;color:var(--navy);}.ad-missed ol{margin:4px 0 0;padding-left:20px;}.ad-missed li{border:0 !important;padding:2px 0 !important;}
+.ad-missed{margin-top:4px;font-size:13px;}.ad-gave{display:block;color:#8A1C12;font-weight:700;}.ad-missed summary{cursor:pointer;font-weight:700;color:var(--navy);}.ad-missed ol{margin:4px 0 0;padding-left:20px;}.ad-missed li{border:0 !important;padding:2px 0 !important;}
 .map-list{list-style:none;padding:0;}
 .map-list button{width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:8px;font-size:14px;color:var(--ink);}
 .map-list button.on{background:rgba(219,132,55,.16);}
@@ -2103,9 +2103,10 @@ function answersHtml(id){
   const num = (v) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? n : 0; };
   const prac = PRACTICE_MODULES.filter((m) => px[m.id]).map((m) => { const x = px[m.id] || {}, runs = num(x.runs);
     if(isJobRec(m, x)) return `<li><b>Day ${m.day} · ${esc(m.title)}</b>: ${x.submitted ? `submitted ${runs || 1}×, last submission ${num(CSScore.jobScore(m, x))}/100` : "worked on, not submitted yet"}</li>`;
-    // (📋 a Knowledge Check's or simulation's questions missed on the last attempt, by their words: the trainee's page wrote them, so they're escaped)
+    // (📋 a Knowledge Check's or simulation's questions missed on the last attempt, by their words, with the answer given where the record has it:
+    // the trainee's page wrote them, so they're escaped)
     const miss = (Array.isArray(x.missed) ? x.missed : []).filter((y) => Array.isArray(y) && typeof y[1] === "string").slice(0, 60);
-    return `<li><b>Day ${m.day} · ${esc(m.title)}</b>: best ${num(x.best)}/100, last ${num(x.last)}/100 · ${runs} run${runs === 1 ? "" : "s"}${miss.length ? `<details class="ad-missed"><summary>📋 Missed on the last attempt: ${miss.length}</summary><ol>${miss.map((y) => `<li>${esc(y[1])}</li>`).join("")}</ol></details>` : x.missed ? " · ✅ none missed on the last attempt" : ""}</li>`; }).join("");
+    return `<li><b>Day ${m.day} · ${esc(m.title)}</b>: best ${num(x.best)}/100, last ${num(x.last)}/100 · ${runs} run${runs === 1 ? "" : "s"}${miss.length ? `<details class="ad-missed"><summary>📋 Missed on the last attempt: ${miss.length}</summary><ol>${miss.map((y) => `<li>${esc(y[1])}${typeof y[2] === "string" && y[2].trim() ? `<small class="ad-gave">Answered: ${esc(y[2].trim().replace(/\s*\n\s*/g, " · "))}</small>` : ""}</li>`).join("")}</ol></details>` : x.missed ? " · ✅ none missed on the last attempt" : ""}</li>`; }).join("");
   return (prac ? `<h3 style="margin:4px 0 8px;color:var(--navy)">🎯 Practice sessions & simulations</h3><ul class="topic-list">${prac}</ul>` : "") + QUESTION_MODULES.map((m) => `<h3 style="margin:4px 0 8px;color:var(--navy)">Day ${m.day} · ${esc(m.title)}${p && p.answerGrades && p.answerGrades[m.id] ? ` · 🏅 ${num(p.answerGrades[m.id].score)}/100` : ""}</h3><ol class="topic-list">${m.questions.map((q, j) => `<li><b>${q.core ? "★ " : ""}${esc(q.q)}</b><div class="ans">${esc((answersOf(m.id, p)[j] || "").trim() || "(no answer)")}</div></li>`).join("")}</ol>`).join("");
 }
 function showAnswers(id){ openTrainee(id, "answers"); }

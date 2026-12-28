@@ -111,7 +111,7 @@
   window.csForCase = forCase;
   const P = window.CS_PRACTICE, GOV = P && P["gov-plans"];
   if(GOV){
-    const walk = (o, cl) => Array.isArray(o) ? o.map((x) => walk(x, cl)) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k === "re" || k === "url" ? v : walk(v, cl)])) : typeof o === "string" ? rename(o, cl) : o;
+    const walk = (o, cl) => Array.isArray(o) ? o.map((x) => walk(x, cl)) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k === "re" || k === "url" || k === "src" ? v : walk(v, cl)])) : typeof o === "string" ? rename(o, cl) : o;
     delete P["gov-plans"];
     Object.defineProperty(P, "gov-plans", { enumerable: true, configurable: true, get(){ const cl = client(); return cl && !cl.guardian ? walk(GOV, cl) : GOV; } });
   }

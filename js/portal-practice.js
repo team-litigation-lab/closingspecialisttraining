@@ -59,7 +59,7 @@
           "Intake questionnaire: John has had type 2 diabetes for years, treated by Valley Endocrinology. Nothing about his eyes was hurt in the crash."
         ],
         steps: [
-          { t: "fields", issues: { title: "Case acknowledgment letter", kind: "letter", lines: ["Medicare recovery contractor: Case acknowledgment letter · dated 10/05/2026", "Beneficiary: John Doe · MBI 1EG4-TE5-MK72 · date of injury 03/14/2026", "Medicare case ID: 20261005-0042117", "We have opened a recovery case. Upload a Proof of Representation so we can share conditional payment information with your firm."] }, page: "Report a Case", q: "Report John's injury case so the recovery contractor opens a Medicare recovery case. Enter what the file shows.", fields: [
+          { t: "fields", issues: { title: "Case acknowledgment letter", kind: "letter", lines: ["Medicare recovery contractor: Case acknowledgment letter · dated 10/05/2026", "Beneficiary: John Doe · MBI 1EG4-TE5-MK72 · date of injury 03/14/2026", "Medicare case ID: 20261005-0042117", "We have opened a recovery case. Upload a Proof of Representation so we can share conditional payment information with your firm."] }, page: "Report a Case", src: "erisa-key#23", q: "Report John's injury case so the recovery contractor opens a Medicare recovery case. Enter what the file shows.", fields: [
             { label: "Beneficiary last name", re: "^doe$", answer: "Doe" },
             { label: "Medicare Beneficiary Identifier (MBI)", re: "^1EG4\\W*TE5\\W*MK72$", answer: "1EG4-TE5-MK72" },
             { label: "Date of injury (MM/DD/YYYY)", re: "^0?3/14/(20)?26$", answer: "03/14/2026" }
@@ -78,7 +78,7 @@
               "03/2026 to 06/2026 · Riverton Orthopedics · cervical sprain follow-ups · $1,000.00",
               "01/10/2026 · Valley Endocrinology · diabetes management · $1,180.00",
               "05/22/2026 · Clear Vision Eye Care · routine eye exam · $620.00"],
-            q: "Select every claim to dispute as unrelated to the accident.", items: [
+            src: "erisa-key#23", q: "Select every claim to dispute as unrelated to the accident.", items: [
             { a: "03/14/2026 · Riverton General ER · $2,400.00" },
             { a: "04/09/2026 · Riverton Imaging MRI · $1,650.00" },
             { a: "04/2026 to 06/2026 · Riverton PT · $3,100.00" },
@@ -86,7 +86,7 @@
             { a: "01/10/2026 · Valley Endocrinology · $1,180.00", ok: true },
             { a: "05/22/2026 · Clear Vision Eye Care · $620.00", ok: true }
           ], fb: "The diabetes visit was before the accident, and the routine eye exam has nothing to do with it. Medicare only recovers for accident-related care, so dispute both." },
-          { t: "choice", page: "Dispute", q: "What do you send with the dispute?", options: [
+          { t: "choice", page: "Dispute", src: "erisa-key#24", q: "What do you send with the dispute?", options: [
             { a: "A short explanation for each claim, with the records that show it's unrelated (the diabetes history and the eye exam)", ok: true, fb: "Right. Name each claim, say why it's unrelated, and attach what proves it. Then watch the portal for the updated conditional payment amount." },
             { a: "The settlement release", fb: "The release says nothing about which care was for the accident. Send the records that show the claims are unrelated." },
             { a: "Nothing: Medicare removes unrelated claims by itself", fb: "It doesn't. Unless you dispute them with support, they stay in the amount Medicare recovers." }
@@ -104,20 +104,20 @@
           "Case costs ledger: records, filing fees and postage · $1,500.00"
         ],
         steps: [
-          { t: "fields", issues: { title: "Final Demand letter", kind: "letter", lines: ["Medicare recovery contractor: Final Demand letter · dated 10/01/2026", "Medicare case ID 20261005-0042117 · beneficiary John Doe", "Total conditional payments $8,150.00 · procurement costs reduction $2,920.42 · amount due $5,229.58", "Payment is due within 60 days of the date of this letter. Interest is charged from the date of this letter on any amount not paid within 60 days.", "Make the check payable to Medicare and write the Medicare case ID on it."] }, page: "Settlement", q: "Submit the settlement information so Medicare issues its Final Demand.", fields: [
+          { t: "fields", issues: { title: "Final Demand letter", kind: "letter", lines: ["Medicare recovery contractor: Final Demand letter · dated 10/01/2026", "Medicare case ID 20261005-0042117 · beneficiary John Doe", "Total conditional payments $8,150.00 · procurement costs reduction $2,920.42 · amount due $5,229.58", "Payment is due within 60 days of the date of this letter. Interest is charged from the date of this letter on any amount not paid within 60 days.", "Make the check payable to Medicare and write the Medicare case ID on it."] }, page: "Settlement", src: "hs-essentials#48", q: "Submit the settlement information so Medicare issues its Final Demand.", fields: [
             { label: "Settlement date (MM/DD/YYYY)", re: "^0?9/15/(20)?26$", answer: "09/15/2026" },
             { label: "Total settlement amount", re: "^\\$?\\s?60,?000(\\.00)?$", answer: "$60,000.00" },
             { label: "Attorney fees", re: "^\\$?\\s?20,?000(\\.00)?$", answer: "$20,000.00" },
-            { label: "Procurement costs", re: "^\\$?\\s?1,?500(\\.00)?$", answer: "$1,500.00" }
+            { label: "Other procurement costs (besides the attorney fee)", re: "^\\$?\\s?1,?500(\\.00)?$", answer: "$1,500.00" }
           ] },
-          demandStep({ related: 8150, fees: 20000, costs: 1500, settlement: 60000 }),
+          Object.assign(demandStep({ related: 8150, fees: 20000, costs: 1500, settlement: 60000 }), { src: "guide:d3-medicaid-guide#Medicaid vs. Medicare" }),
           { t: "choice", page: "Final Demand", screen: ["Final Demand · dated 10/01/2026 · Medicare case ID 20261005-0042117", "Total conditional payments $8,150.00 · procurement costs reduction $2,920.42 · amount due $5,229.58", "Payment is due within 60 days of the date of this letter"],
-            q: "When must the Final Demand be paid, and what happens if it isn't?", options: [
+            src: "guide:d3-medicaid-guide#Medicaid vs. Medicare", q: "When must the Final Demand be paid, and what happens if it isn't?", options: [
             { a: "Within 60 days of the letter (by 11/30/2026). After that, interest runs from the letter's date and the debt can be sent to the Treasury for collection", ok: true, fb: "Right. Pay inside the 60 days. Late, interest is charged from the date of the demand, and an unpaid debt can go to the Treasury. The firm can be liable too." },
             { a: "Whenever the case's other liens are settled", fb: "Medicare's clock doesn't wait for the other liens: 60 days from the Final Demand." },
             { a: "There's no deadline as long as the money is held in trust", fb: "Holding it isn't paying it. Interest starts after 60 days." }
           ] },
-          { t: "choice", page: "Final Demand", q: "John says he can't afford to lose $5,229.58 of his settlement. What can be done?", options: [
+          { t: "choice", page: "Final Demand", src: "settlement-key#21", q: "John says he can't afford to lose $5,229.58 of his settlement. What can be done?", options: [
             { a: "Tell the attorney: the attorney can ask Medicare for a waiver (hardship) or a compromise, and the demand is still paid or appealed on time", ok: true, fb: "Right. A waiver or compromise request goes through the attorney, with John's finances. It doesn't stop the 60-day clock, so pay or appeal on time." },
             { a: "Promise John you'll get it cut in half", fb: "Never promise an outcome. A waiver or compromise is the attorney's request, and Medicare decides." },
             { a: "Skip Medicare and pay John in full", fb: "Medicare's right to be repaid comes first. Paying John without resolving it can make the firm pay twice." }
@@ -127,7 +127,7 @@
             { label: "Amount", re: "^\\$?\\s?5,?229\\.58$", answer: "$5,229.58" },
             { label: "Medicare case ID (on the check or the payment)", re: "^20261005\\W*0042117$", answer: "20261005-0042117" }
           ] },
-          { t: "order", page: "Payment", q: "Put John's Medicare lien in order, from start to close.", items: [
+          { t: "order", page: "Payment", src: "erisa-key#24", q: "Put John's Medicare lien in order, from start to close.", items: [
             "Report the case and upload the Proof of Representation",
             "Review the Conditional Payment Letter and dispute unrelated claims",
             "Submit the settlement information",
@@ -170,12 +170,12 @@
               "Line 9a · plan funding arrangement: (4) General assets of the sponsor",
               "Line 9b · plan benefit arrangement: (4) General assets of the sponsor",
               "Schedule A (Insurance Information): none attached · Schedule C attached (service providers)"],
-            q: "Is John's plan self-funded or fully insured?", options: [
+            src: "erisa-key#4", q: "Is John's plan self-funded or fully insured?", options: [
             { a: "Self-funded: benefits are paid from the employer's general assets, and there's no Schedule A insurance contract", ok: true, fb: "Right. A self-funded ERISA plan's terms govern its reimbursement right, and state anti-subrogation and made-whole laws generally don't apply to it. Tell the attorney before any reduction talk." },
             { a: "Fully insured: Summit Benefit Administrators is the insurer", fb: "Summit only administers the plan. Funding code (4) and no Schedule A mean the employer pays the claims: self-funded." },
             { a: "You can't tell from a Form 5500", fb: "You usually can: the funding arrangement and whether a Schedule A insurance contract is attached." }
           ] },
-          { t: "pick", page: "Schedules", q: "On a filing, which of these point to a fully insured plan? Select all that apply.", items: [
+          { t: "pick", page: "Schedules", src: "erisa-key#4", q: "On a filing, which of these point to a fully insured plan? Select all that apply.", items: [
             { a: "A Schedule A showing a health insurance contract and its premiums", ok: true },
             { a: "Funding arrangement code (1): Insurance", ok: true },
             { a: "Funding arrangement code (4): General assets of the sponsor" },
@@ -198,13 +198,13 @@
             { label: "Member ID", re: "^MBR\\W*448210$", answer: "MBR-448210" },
             { label: "Date of loss (MM/DD/YYYY)", re: "^0?3/14/(20)?26$", answer: "03/14/2026" }
           ] },
-          { t: "pick", page: "Documents", q: "Upload what the recovery unit needs before it will talk to the firm about John's lien. Select all that apply.", items: [
+          { t: "pick", page: "Documents", src: "hs-essentials#17", q: "Upload what the recovery unit needs before it will talk to the firm about John's lien. Select all that apply.", items: [
             { a: "The Letter of Representation John signed", ok: true },
             { a: "The HIPAA Authorization John signed", ok: true },
             { a: "A copy of John's Social Security card" },
             { a: "John's complete medical chart from every provider" }
           ], fb: "The Letter of Representation and the HIPAA authorization let the plan discuss John's claims with the firm. Never send more personal data or records than the plan needs." },
-          { t: "choice", issues: { title: "Summary Plan Description: reimbursement provision", kind: "letter", lines: ["Summit Benefit Administrators: Summary Plan Description excerpt · Hartwell Logistics Employee Health Plan · dated 10/07/2026", "Section 9.4 Reimbursement: the Plan shall be reimbursed from any recovery a member receives from a third party for injuries the Plan paid benefits for, up to the benefits paid.", "The Plan's right applies whether or not the member is made whole.", "(The plan document says nothing about attorney fees or costs.)"] }, page: "Plan Documents", q: "Before you dispute or negotiate, what do you request from the plan?", options: [
+          { t: "choice", issues: { title: "Summary Plan Description: reimbursement provision", kind: "letter", lines: ["Summit Benefit Administrators: Summary Plan Description excerpt · Hartwell Logistics Employee Health Plan · dated 10/07/2026", "Section 9.4 Reimbursement: the Plan shall be reimbursed from any recovery a member receives from a third party for injuries the Plan paid benefits for, up to the benefits paid.", "The Plan's right applies whether or not the member is made whole.", "(The plan document says nothing about attorney fees or costs.)"] }, page: "Plan Documents", src: "erisa-key#14", q: "Before you dispute or negotiate, what do you request from the plan?", options: [
             { a: "The Summary Plan Description and the full plan document in effect on the date of loss", ok: true, fb: "Right. A self-funded plan's reimbursement right comes from its own terms, and the plan document controls. Check its reimbursement, common-fund and made-whole language before you ask for a reduction." },
             { a: "Only the health insurance card", fb: "The card doesn't show the plan's reimbursement terms. Ask for the SPD and the plan document." },
             { a: "Nothing: ERISA liens are always paid in full", fb: "Not always. What the plan can recover, and what you can argue, is in its plan document. Get it." }
@@ -216,7 +216,7 @@
               "04/2026 to 06/2026 · Riverton PT · physical therapy · $2,600.00",
               "02/02/2026 · Valley Dermatology · skin check · $410.00",
               "05/12/2026 · Valley Pharmacy · flu shot · $45.00"],
-            q: "Select every line to dispute as unrelated to the accident.", items: [
+            src: "guide:d2-plan-guide#Audit the lien before it's paid", q: "Select every line to dispute as unrelated to the accident.", items: [
             { a: "03/14/2026 · Riverton General ER · $3,200.00" },
             { a: "04/09/2026 · Riverton Imaging MRI · $1,900.00" },
             { a: "04/2026 to 06/2026 · Riverton PT · $2,600.00" },
@@ -224,19 +224,19 @@
             { a: "05/12/2026 · Valley Pharmacy flu shot · $45.00", ok: true }
           ], fb: "The skin check was before the accident and the flu shot isn't accident care. Only accident-related charges belong on the lien." },
           { t: "number", issues: { title: "Updated itemized lien", kind: "ledger", lines: ["Summit Benefit Administrators: Updated itemized lien · claim SBA-SUB-77341 · dated 10/12/2026", "03/14/2026 · Riverton General · emergency room · $3,200.00", "04/09/2026 · Riverton Imaging · MRI · $1,900.00", "04/2026 to 06/2026 · Riverton PT · physical therapy · $2,600.00", "Removed on dispute: Valley Dermatology $410.00 · Valley Pharmacy $45.00", "Lien total: $7,700.00"] }, page: "Itemized Lien", q: "After the dispute, what is the related lien?", answer: 7700, tol: 0.01, unit: "$", fb: "$3,200.00 + $1,900.00 + $2,600.00 = $7,700.00 ($8,155.00 − $410.00 − $45.00)." },
-          { t: "pick", page: "Reduction Request", q: "The plan document has no clause that overrides the common fund rule. Which grounds belong in your reduction request? Select all that apply.", items: [
+          { t: "pick", page: "Reduction Request", src: "erisa-key#18", q: "The plan document has no clause that overrides the common fund rule. Which grounds belong in your reduction request? Select all that apply.", items: [
             { a: "A pro-rata share of the procurement costs: the fees and costs it took to recover the money", ok: true },
             { a: "Limited policy limits and hardship: $60,000.00 was all the coverage there was, and John wasn't made whole", ok: true },
             { a: "The state's anti-subrogation statute bars the lien" },
             { a: "The made-whole doctrine applies to every plan automatically" }
           ], fb: "With a self-funded plan silent on the common fund, the plan shares the cost of recovery (US Airways v. McCutchen). Limited limits and hardship are fair negotiating points. State anti-subrogation law generally doesn't reach a self-funded plan, and made-whole applies only if the plan allows it." },
           { t: "choice", issues: { title: "Lien resolution agreement", kind: "letter", lines: ["Summit Benefit Administrators: Lien resolution agreement · claim SBA-SUB-77341 · dated 10/20/2026", "The Plan accepts $5,500.00 in full satisfaction of its lien for John Doe's 03/14/2026 injuries, if paid by 11/19/2026.", "Make the check payable to Summit Benefit Administrators and write the claim number on it."] }, page: "Reduction Request", who: "Summit recovery unit (portal message)", via: "email", line: "We've reviewed your request. The plan will accept $5,500.00 in full satisfaction of its lien if paid within 30 days.",
-            q: "The attorney's note gives you authority up to $6,000.00. What do you do?", options: [
+            src: "settlement-key#5", q: "The attorney's note gives you authority up to $6,000.00. What do you do?", options: [
             { a: "Accept $5,500.00 on the portal, within your authority, and ask for the agreement in writing", ok: true, fb: "Right. It's within the attorney's authority. Accept it, get the final amount and the payment deadline in writing, and note it on the file." },
             { a: "Counter at $3,000.00 without asking anyone", fb: "The offer is already within authority. Pushing on without the attorney risks the deal and the 30-day window." },
             { a: "Tell John the lien is settled at $5,500.00 before you have it in writing", fb: "Get the agreement in writing first. Then update the Net Sheet and tell the client." }
           ] },
-          { t: "order", issues: { title: "Lien release", kind: "letter", lines: ["Summit Benefit Administrators: Lien release · claim SBA-SUB-77341 · dated 11/12/2026", "Payment received: $5,500.00. The Plan's lien for John Doe's 03/14/2026 injuries is satisfied and released. Balance: $0.00."] }, page: "Payment & Release", q: "Close out the Summit lien in order.", items: [
+          { t: "order", issues: { title: "Lien release", kind: "letter", lines: ["Summit Benefit Administrators: Lien release · claim SBA-SUB-77341 · dated 11/12/2026", "Payment received: $5,500.00. The Plan's lien for John Doe's 03/14/2026 injuries is satisfied and released. Balance: $0.00."] }, page: "Payment & Release", src: "reductions-key#15", q: "Close out the Summit lien in order.", items: [
             "Get the agreed amount and deadline in writing",
             "Update the Net Sheet with the agreed amount",
             "Pay $5,500.00 from the trust account with the claim number",
@@ -266,7 +266,7 @@
             { label: "Medicaid ID", re: "^9904417231$", answer: "9904417231" },
             { label: "Date of loss (MM/DD/YYYY)", re: "^0?3/14/(20)?26$", answer: "03/14/2026" }
           ] },
-          { t: "choice", page: "Notice of Lien", q: "Why does the firm answer the state's Notice of Lien now, and not at closing?", options: [
+          { t: "choice", page: "Notice of Lien", src: "guide:d3-medicaid-guide#Where Medicaid's right comes from", q: "Why does the firm answer the state's Notice of Lien now, and not at closing?", options: [
             { a: "Medicaid has a right of recovery by statute: the state must be told about the claim and the settlement, and the firm can be liable if it pays out without resolving the lien", ok: true, fb: "Right. Federal law requires states to seek repayment from liable third parties, and state law gives Medicaid its lien. Acknowledge it, keep the state informed, and resolve it before you disburse." },
             { a: "It's a courtesy: Medicaid liens are optional", fb: "They aren't. Medicaid's recovery right is statutory." },
             { a: "So the state pays the client's medical bills going forward", fb: "The notice is about repaying what Medicaid already paid from the settlement." }
@@ -277,7 +277,7 @@
               "04/2026 · Riverton Rehab · inpatient rehabilitation · $7,600.00",
               "12/2025 · Valley Pharmacy · asthma inhaler refills · $480.00",
               "02/2026 · Valley Dental · dental cleaning · $320.00"],
-            q: "Select every claim to dispute as unrelated to the accident.", items: [
+            src: "guide:d3-medicaid-guide#The Medicaid lien, step by step", q: "Select every claim to dispute as unrelated to the accident.", items: [
             { a: "Riverton General · trauma surgery and stay · $39,800.00" },
             { a: "Riverton Rehab · inpatient rehab · $7,600.00" },
             { a: "Valley Pharmacy · asthma inhalers (12/2025) · $480.00", ok: true },
@@ -295,25 +295,25 @@
           "State recovery statute (Florida-style formula): attorney fees are deemed 25% of the recovery. After the fees and taxable costs, Medicaid recovers half of what remains, but never more than it paid."
         ],
         steps: [
-          { t: "fields", page: "Settlement", q: "Report the settlement to the state.", fields: [
+          { t: "fields", page: "Settlement", src: "guide:d3-medicaid-guide#The Medicaid lien, step by step", q: "Report the settlement to the state.", fields: [
             { label: "Settlement date (MM/DD/YYYY)", re: "^10/20/(20)?26$", answer: "10/20/2026" },
             { label: "Total recovery", re: "^\\$?\\s?90,?000(\\.00)?$", answer: "$90,000.00" },
             { label: "Taxable costs", re: "^\\$?\\s?1,?500(\\.00)?$", answer: "$1,500.00" }
           ] },
-          { t: "number", page: "Lien Calculator", q: "Step 1 of the formula: the deemed attorney fees (25% of the recovery).", answer: 22500, tol: 0.01, unit: "$", fb: "$90,000.00 × 25% = $22,500.00. The formula uses 25% whatever the real fee is." },
-          { t: "number", page: "Lien Calculator", q: "Step 2: what remains after the deemed fees and the taxable costs?", answer: 66000, tol: 0.01, unit: "$", fb: "$90,000.00 − $22,500.00 − $1,500.00 = $66,000.00." },
-          { t: "number", page: "Lien Calculator", q: "Step 3: Medicaid's half of what remains.", answer: 33000, tol: 0.01, unit: "$", fb: "$66,000.00 ÷ 2 = $33,000.00." },
-          { t: "choice", issues: { title: "Final lien letter", kind: "letter", lines: ["State Medicaid TPL Unit: Final lien letter · Medicaid ID 9904417231 · dated 11/02/2026", "Recovery $90,000.00 · deemed attorney fees (25%) $22,500.00 · taxable costs $1,500.00 · remaining $66,000.00", "The state's recovery is the lesser of half the remainder ($33,000.00) and its payments ($47,400.00): amount due $33,000.00.", "Pay within 60 days with the Medicaid ID on the check."] }, page: "Lien Calculator", q: "What does Medicaid recover?", options: [
+          { t: "number", page: "Lien Calculator", src: "guide:d3-medicaid-guide#State formulas: examples", q: "Step 1 of the formula: the deemed attorney fees (25% of the recovery).", answer: 22500, tol: 0.01, unit: "$", fb: "$90,000.00 × 25% = $22,500.00. The formula uses 25% whatever the real fee is." },
+          { t: "number", page: "Lien Calculator", src: "guide:d3-medicaid-guide#State formulas: examples", q: "Step 2: what remains after the deemed fees and the taxable costs?", answer: 66000, tol: 0.01, unit: "$", fb: "$90,000.00 − $22,500.00 − $1,500.00 = $66,000.00." },
+          { t: "number", page: "Lien Calculator", src: "guide:d3-medicaid-guide#State formulas: examples", q: "Step 3: Medicaid's half of what remains.", answer: 33000, tol: 0.01, unit: "$", fb: "$66,000.00 ÷ 2 = $33,000.00." },
+          { t: "choice", issues: { title: "Final lien letter", kind: "letter", lines: ["State Medicaid TPL Unit: Final lien letter · Medicaid ID 9904417231 · dated 11/02/2026", "Recovery $90,000.00 · deemed attorney fees (25%) $22,500.00 · taxable costs $1,500.00 · remaining $66,000.00", "The state's recovery is the lesser of half the remainder ($33,000.00) and its payments ($47,400.00): amount due $33,000.00.", "Pay within 60 days with the Medicaid ID on the check."] }, page: "Lien Calculator", src: "guide:d3-medicaid-guide#State formulas: examples", q: "What does Medicaid recover?", options: [
             { a: "$33,000.00: the formula's half, because it's less than the $47,400.00 Medicaid paid", ok: true, fb: "Right. Medicaid takes the lesser of the formula amount and what it actually paid." },
             { a: "$47,400.00: everything Medicaid paid", fb: "The formula caps it: half of what remains, $33,000.00, is less." },
             { a: "$48,200.00: the amount on the notice", fb: "The notice had unrelated claims, and the formula caps the recovery at $33,000.00." }
           ] },
-          { t: "choice", page: "Lien Calculator", q: "John's injuries were worth far more than the $90,000.00 policy limits. Can Medicaid's share come down below the formula?", options: [
+          { t: "choice", page: "Lien Calculator", src: "guide:d3-medicaid-guide#What the Supreme Court says", q: "John's injuries were worth far more than the $90,000.00 policy limits. Can Medicaid's share come down below the formula?", options: [
             { a: "Possibly, through the attorney: the Supreme Court (Ahlborn, Gallardo) limits Medicaid to the medical-expense part of the settlement, and the state's process (an administrative hearing, in Florida) lets the attorney prove a lower allocation", ok: true, fb: "Right. It's the attorney's call and the attorney's case to make, with evidence of the full value of the claim. Until it's decided, hold the disputed amount in trust." },
             { a: "No: the formula amount can never be challenged", fb: "It can be: the state may only take from the share that represents medical expenses. The attorney decides whether to challenge it." },
             { a: "Yes: just pay what you think is fair", fb: "Never pay less on your own. A lower amount comes from the state's agreement or a ruling, through the attorney." }
           ] },
-          { t: "order", issues: { title: "Satisfaction of lien", kind: "letter", lines: ["State Medicaid TPL Unit: Satisfaction of lien · Medicaid ID 9904417231 · dated 11/20/2026", "Payment received: $33,000.00. The state's lien against John Doe's recovery for the 03/14/2026 injuries is satisfied and released."] }, page: "Payment & Release", q: "Close out the Medicaid lien in order.", items: [
+          { t: "order", issues: { title: "Satisfaction of lien", kind: "letter", lines: ["State Medicaid TPL Unit: Satisfaction of lien · Medicaid ID 9904417231 · dated 11/20/2026", "Payment received: $33,000.00. The state's lien against John Doe's recovery for the 03/14/2026 injuries is satisfied and released."] }, page: "Payment & Release", src: "guide:d3-medicaid-guide#The Medicaid lien, step by step", q: "Close out the Medicaid lien in order.", items: [
             "Report the settlement on the portal",
             "Get the state's final lien amount in writing",
             "Pay it from the trust account with the Medicaid ID and case number",
@@ -364,7 +364,7 @@
       .replace(/⟦DOB⟧/g, p.dob || "")
       .replace(/\bJohn Doe\b/g, `${p.first} ${p.last}`).replace(/\bJohn\b/g, p.first).replace(/\bDoe\b/g, p.last)
       .replace(/\b(his|him|he|His|He|himself)\b/g, (w) => !she ? w : ({ his: "her", him: "her", he: "she", His: "Her", He: "She", himself: "herself" })[w]);
-    const walk = (o) => Array.isArray(o) ? o.map(walk) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([key, v]) => [key, key === "re" || key === "url" ? v : walk(v)])) : typeof o === "string" ? text(o) : o;
+    const walk = (o) => Array.isArray(o) ? o.map(walk) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([key, v]) => [key, key === "re" || key === "url" || key === "src" ? v : walk(v)])) : typeof o === "string" ? text(o) : o;
     const out = walk(b);
     // under 65 on Medicare: through Social Security disability
     const age = p.dob ? (dol - day(p.dob)) / (864e5 * 365.25) : 99;
