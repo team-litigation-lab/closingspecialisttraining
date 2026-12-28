@@ -318,6 +318,8 @@ const st = document.createElement("style"); st.id = "lsh-scorecard"; st.textCont
 .lsc-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center;}
 .lsc-tools button,.lsc-tools select{font:800 15px/1 'Inter',sans-serif;padding:9px 14px;border-radius:10px;border:0;background:#fff;color:#1E2340;cursor:pointer;}
 .lsc-pick{display:flex;align-items:center;gap:6px;font:800 15px/1 'Inter',sans-serif;color:#fff;}
+@media (max-width:560px){ .lsc-hero{padding:14px;} .lsc-hero > div{min-width:0;max-width:100%;} .lsc-hero .lsc-k{letter-spacing:.03em;overflow-wrap:anywhere;} .lsc-hero h2{font-size:22px;overflow-wrap:anywhere;}
+  .lsc-tools{min-width:0;} .lsc-pick{flex-wrap:wrap;min-width:0;max-width:100%;} .lsc-pick select{min-width:0;max-width:100%;} }
 .lsc-chips{display:flex;gap:8px;flex-wrap:wrap;} .lsc-chips span{padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);font:800 14px/1 'Inter',sans-serif;}
 .lsc-sec{background:#fff;border-radius:14px;box-shadow:0 10px 26px -18px rgba(20,24,48,.6);overflow:hidden;}
 .lsc-sec > h3{display:flex;align-items:baseline;gap:10px;margin:0;padding:10px 16px;background:#1E2340;color:#fff;font:900 20px/1.2 'Poppins','Inter',sans-serif;}
