@@ -164,6 +164,14 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   r = await call(env, '/api/ai-call', Object.assign(turn(lines), { kind: 'debrief', ticket: tkt.replace(/.$/, (ch) => ch === 'A' ? 'B' : 'A') }), me.token); assert.equal(r.status, 429, 'a forged ticket');
   r = await call(env, '/api/ai-call', Object.assign(turn(lines), { kind: 'debrief', ticket: tkt }), me.token); assert.equal(r.status, 200, 'the started call\'s debrief goes through (U1)'); assert.equal(r.j.left, 0);
   r = await call(env, '/api/ai-call', Object.assign(turn(lines), { kind: 'debrief', ticket: tkt }), me.token); assert.equal(r.status, 429, 'and only once past the limit');
+  // 🎟 tickets can't buy extra calls: opening many calls and keeping their tickets gets at most AI_CALL_TICKET_GRACE (2) debriefs a day past the limit
+  { const hoard = (await signIn(env, 'Hal', 'Hoarder')).token, hid = decodeURIComponent(hoard.split('.')[1]), tk = [];
+    for (let i = 0; i < 5; i++) { r = await call(env, '/api/ai-call', turn([]), hoard); assert.equal(r.status, 200); tk.push(r.j.ticket); }
+    store.set(`cs:aicall:${day()}:${hid}`, '20');
+    const got = [];
+    for (const t of tk) { r = await call(env, '/api/ai-call', Object.assign(turn(lines), { kind: 'debrief', ticket: t }), hoard); got.push(r.status); }
+    assert.deepEqual(got, [200, 200, 429, 429, 429], 'only 2 ticket debriefs past the day\'s limit: ' + got.join(','));
+    assert.equal(r.j.code, 'ai-limit'); }
   const other = (await signIn(env, 'Tia', 'Other')).token;
   r = await call(env, '/api/ai-call', Object.assign(turn(lines), { kind: 'debrief', ticket: tkt }), other); assert.equal(r.status, 200, '(another trainee, under the limit)');
   store.set(`cs:aicall:${day()}:${decodeURIComponent(other.split('.')[1])}`, '20');

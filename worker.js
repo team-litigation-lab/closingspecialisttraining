@@ -134,9 +134,12 @@ async function claudeReview(env, system, user) {
    writing review's: AI_CALL_DAILY_LIMIT debriefed calls a day for each trainee (aicall:<day>:<id>), and AI_CALL_TURN_LIMIT
    lines a day (aicallturn:<day>:<id>) so a page left talking can't run up the bill. Both count only an answer that came
    back; a call's lines never spend one of its calls (only its debrief does). A call's opening line returns its ticket, so a
-   call already going is debriefed even once the day's calls run out (aicalldone:<nonce> keeps that to once a call). */
+   call already going is debriefed even once the day's calls run out (aicalldone:<nonce> keeps that to once a call), up to
+   AI_CALL_TICKET_GRACE such debriefs a day (aicallgrace:<day>:<id>), so opening calls to keep their tickets buys no extra calls. */
 const AI_CALL_DAILY_LIMIT = 20;
 const AI_CALL_TURN_LIMIT = 400;
+// past the day's calls, a started call's ticket debriefs it, but at most this many a day: tickets can't be hoarded for extra calls
+const AI_CALL_TICKET_GRACE = 2;
 // The size of a call: the page stops a call at 80 lines (js/cs-calls.js MAX_LINES); a request with more than 90 is refused.
 // A line is cut at 600 characters and what the AI reads of the transcript at 20,000: a long call keeps its first 10 lines
 // (who, the account, the opening) and its last 50.
@@ -709,13 +712,13 @@ export default {
         const b = await bodyOf(request);
         const kind = ["status", "turn", "debrief"].includes(b.kind) ? b.kind : "";
         if (!kind) return json({ error: "Unknown request" }, 400);
-        let trainee = false, callKey = "", turnKey = "";
+        let trainee = false, callKey = "", turnKey = "", graceKey = "";
         if (tok.role === "t") {
           const me = JSON.parse((await kv.get(`trainee:${tok.id}`)) || "null");
           if (!me || me.approved !== true || me.archived || me.rejected) return json({ error: "Live calls are for trainees on the program." }, 403);
           trainee = true;
           const day = etNow(new Date()).date;
-          callKey = `aicall:${day}:${tok.id}`; turnKey = `aicallturn:${day}:${tok.id}`;
+          callKey = `aicall:${day}:${tok.id}`; turnKey = `aicallturn:${day}:${tok.id}`; graceKey = `aicallgrace:${day}:${tok.id}`;
         }
         const usedCalls = trainee ? Number(await kv.get(callKey)) || 0 : 0;
         const leftNow = (used) => trainee ? Math.max(0, AI_CALL_DAILY_LIMIT - used) : null;
@@ -736,7 +739,7 @@ export default {
           if (t.length === 3 && /^[a-z0-9]{6,24}$/.test(t[0]) && Number(t[1]) > Date.now() && safeEqual(await ticketSig(t[0], t[1]), t[2])) ticket = { nonce: t[0], doneKey: `aicalldone:${t[0]}` }; }
         if (trainee) {
           if (!lines.length && usedCalls >= AI_CALL_DAILY_LIMIT) return json({ error: `That's today's ${AI_CALL_DAILY_LIMIT} live calls used up. Practice again tomorrow.`, code: "ai-limit", left: 0 }, 429);
-          if (kind === "debrief" && usedCalls >= AI_CALL_DAILY_LIMIT && !(ticket && !(await kv.get(ticket.doneKey))))
+          if (kind === "debrief" && usedCalls >= AI_CALL_DAILY_LIMIT && !(ticket && !(await kv.get(ticket.doneKey)) && (Number(await kv.get(graceKey)) || 0) < AI_CALL_TICKET_GRACE))
             return json({ error: `That's today's ${AI_CALL_DAILY_LIMIT} live calls used up. Practice again tomorrow.`, code: "ai-limit", left: 0 }, 429);
           if (kind === "turn" && (Number(await kv.get(turnKey)) || 0) >= AI_CALL_TURN_LIMIT) return json({ error: "That's today's live-call time used up. End this call for its debrief, or practice again tomorrow.", code: "ai-limit", left: leftNow(usedCalls) }, 429);
         }
@@ -809,6 +812,8 @@ export default {
             res.ticket = `${nonce}.${exp}.${await ticketSig(nonce, exp)}`;
           }
           if (kind === "debrief" && ticket) await kv.put(ticket.doneKey, "1", { expirationTtl: 2 * 86400 });
+          // a debrief past the day's calls spends one of the day's few ticket debriefs
+          if (trainee && kind === "debrief" && usedCalls >= AI_CALL_DAILY_LIMIT) await kv.put(graceKey, String((Number(await kv.get(graceKey)) || 0) + 1), { expirationTtl: 2 * 86400 });
           return json(res);
         };
         let claudeErr = null;
