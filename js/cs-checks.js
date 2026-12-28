@@ -306,7 +306,7 @@ Object.assign(window.CS_PRACTICE, {
             { a: "It can be ignored until the client agrees to pay it", fb: "A statutory lien is set by law, and some payors can hold the firm liable for disbursing too early." },
             { a: "Its terms are whatever the plan document says", fb: "That's a contractual lien. A statutory lien's terms come from the law." }
           ] },
-          { t: "choice", src: "settlement-key#12", q: "John Doe's chiropractor treated him under a Letter of Protection. What does that LOP mean for the firm?", options: [
+          { t: "choice", src: "settlement-key#14", q: "John Doe's chiropractor treated him under a Letter of Protection. What does that LOP mean for the firm?", options: [
             { a: "Nothing: the client deals with the chiropractor directly", fb: "An LOP is a promise to pay from the settlement, and the firm must protect known third-party claims." },
             { a: "The chiropractor is paid only if there's money left after the client's net", fb: "Liens are paid from the settlement before the client receives the rest." },
             { a: "It's a promise to pay from the settlement, and the firm must protect known third-party claims", ok: true, fb: "Right. It's a medical provider lien, created by the LOP (or a state provider-lien statute)." }
@@ -382,7 +382,7 @@ Object.assign(window.CS_PRACTICE, {
             { a: "LOP prices are set by state law", fb: "LOP prices are not regulated and vary widely by provider and region." },
             { a: "Delayed payment risk, a higher default rate, and expected attorney negotiations: providers build in a margin for reductions", ok: true, fb: "Right. That margin is part of why a reduction request on an LOP bill is reasonable." }
           ] },
-          { t: "choice", q: "John Doe's medical bills are lien-free. Should you still ask for reductions?", options: [
+          { t: "choice", src: "reductions-key#20", q: "John Doe's medical bills are lien-free. Should you still ask for reductions?", options: [
             { a: "No: without a lien, there's nothing to negotiate", fb: "Even lien-free bills are worth negotiating, so the client keeps more of the settlement." },
             { a: "Yes: it's still wise to negotiate them lower and settle them from the total settlement", ok: true, fb: "Right. The goal is a higher net for the client, and no debt collector calls after the case closes." },
             { a: "Only if the bills are higher than the settlement", fb: "Negotiate them whatever their size: every reduction increases the client's net." }
@@ -397,7 +397,7 @@ Object.assign(window.CS_PRACTICE, {
             { a: "Only in person at the provider's office", fb: "The deck says email or snail mail is preferred." },
             { a: "By email or snail mail", ok: true, fb: "Right. Then negotiate until the goal is met, and follow up until a response is received." }
           ] },
-          { t: "choice", src: "reductions-key#21", q: "John Doe's medical bills add up to more than his settlement. What is your job?", options: [
+          { t: "choice", src: "reductions-key#22", q: "John Doe's medical bills add up to more than his settlement. What is your job?", options: [
             { a: "Tell John Doe he'll get nothing", fb: "Your job is to negotiate with the providers so the client still receives something." },
             { a: "Contact each provider and negotiate reductions so John Doe still receives something from the settlement", ok: true, fb: "Right. It's your job to ask providers for reductions, so he isn't left with nothing, or with debt collectors calling later." },
             { a: "Pay the bills in the order they arrived until the money runs out", fb: "That leaves unpaid bills and no net. Negotiate reductions first." }

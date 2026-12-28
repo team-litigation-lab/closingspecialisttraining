@@ -314,11 +314,11 @@ window.LN_COURSE = {
         ]
       },
       modules: [
-        { id: "d4-deck", kind: "slides", deck: "settlement-key", slides: 32, pick: [1, 2, 3, 4, 5, 6, 7, 8, 9, 15, 16, 17, 18, 20, 21, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 44, 45, 46, 47, 48], title: "Settlement Negotiation", group: "AM · Settlement Negotiation & Process Questions",
+        { id: "d4-deck", kind: "slides", deck: "settlement-key", slides: 33, pick: [1, 2, 3, 4, 5, 6, 7, 8, 9, 14, 15, 16, 17, 18, 20, 21, 28, 29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 44, 45, 46, 47, 48], title: "Settlement Negotiation", group: "AM · Settlement Negotiation & Process Questions",
           note: "Releases, settlement resistance, the net sheet and the closing statement." },
         { id: "d4-practice", kind: "practice", sim: "settlement", title: "Simulation: Settlement Negotiation", label: "Simulation", group: "AM · Settlement Negotiation & Process Questions",
           note: "An offer comes in: prepare what the attorney needs, handle a resistant client and review the release, within your role." },
-        { id: "d3-deck", kind: "slides", group: "PM · Lien Negotiation & Reductions", slides: 33, pick: ["liens-key#31", 1, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 21, 23, 24, "settlement-key#22", "settlement-key#23", "settlement-key#24", "settlement-key#25", "settlement-key#26", "settlement-key#27", "hs-essentials#56", "hs-essentials#57", "hs-essentials#58", "hs-essentials#59", "hs-essentials#60", "hs-essentials#61", "hs-essentials#62", 26, 28, 29, 33], deck: "reductions-key", title: "Reductions",
+        { id: "d3-deck", kind: "slides", group: "PM · Lien Negotiation & Reductions", slides: 35, pick: ["liens-key#31", 1, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, "settlement-key#22", "settlement-key#23", "settlement-key#24", "settlement-key#25", "settlement-key#26", "settlement-key#27", "hs-essentials#56", "hs-essentials#57", "hs-essentials#58", "hs-essentials#59", "hs-essentials#60", "hs-essentials#61", "hs-essentials#62", 26, 28, 29, 33], deck: "reductions-key", title: "Reductions",
           note: "The reduction lessons from the Lien Negotiator deck: when lien negotiation starts, subrogation vs. reduction, the eight steps from the third-party payors to close-out, and medical bill reductions." },
         { id: "d3-tools", kind: "tools", group: "PM · Lien Negotiation & Reductions", title: "Know Your Tools", label: "Know Your Tools",
           note: "Everything you use to work a settled case, before you start yours.",
