@@ -73,19 +73,27 @@
     const court = (c.settlements.map((x) => x.note || "").join(" ").match(/approved it on (\d\d\/\d\d\/\d{4})/) || [])[1] || "";
     const minor = guardian ? { court, payee: `${guardian.toUpperCase()}, AS PARENT AND NATURAL GUARDIAN OF ${(cl.first + " " + cl.last).toUpperCase()}`,
       rule: `A minor's settlement: the court ${court ? `approved it on ${court}` : "must approve it"}; checks are made out to ${guardian}, as parent and natural guardian of ${cl.first} ${cl.last}, and ${cl.first}'s net goes into the restricted depository account the court's order names, not to ${guardian.split(" ")[0]}` } : null;
-    return { c, own: isOwn, full: `${cl.first} ${cl.last}`, first: cl.first, last: cl.last, he: cl.he || "they", gHe: cl.guardianHe || "they", minor, guardian, guardianRole: guardian ? String(cl.guardian).replace(/^[^(]*\(?/, "").replace(/\)$/, "") : "",
+    const he = cl.he || "they", his = { he: "his", she: "her" }[he] || "their";
+    const F0 = { c, own: isOwn, full: `${cl.first} ${cl.last}`, first: cl.first, last: cl.last, he, his, gHe: cl.guardianHe || "they", minor, guardian, guardianRole: guardian ? String(cl.guardian).replace(/^[^(]*\(?/, "").replace(/\)$/, "") : "",
       caller: guardian || `${cl.first} ${cl.last}`, dob: cl.dob || "", phone: cl.phone || "", email: cl.email || "", spouse: cl.spouse || "",
       dol: c.dol, caseNo: c.caseNo, cw: c.caseworx || "", facts: c.facts || "", injury: c.injury || "",
       gross, fee, pct: c.fee.pct, costs, rows, owed, paid, netBefore: r2(gross - fee - costs - owed), net: r2(gross - fee - costs - paid),
       sets: c.settlements, bi: c.settlements.find((s) => s.type === "BI") || c.settlements[0], um: c.settlements.find((s) => s.type === "UM") || null,
       pip: c.pip || null, prov, lop, outProv, fund: find(isFund), hp: find(isPlan), gov, medicare: gov && /medicare/i.test(gov.p.type) ? gov : null, medicaid: gov && /medicaid/i.test(gov.p.type) ? gov : null,
       challenges: c.challenges || [] };
+    // 🇺🇸 Florida: a minor's net over $15,000 needs a guardianship of the property unless the court's order puts it in a
+    // restricted depository account; funding advanced on a minor's claim needs the court's approval (a teaching note)
+    if(minor && /florida/i.test((c.venue || {}).state || "") && F0.net > 15000)
+      minor.fl = `Florida: ${cl.first}'s net (${money(F0.net)}) is over $15,000, so a guardianship of the property is required (Fla. Stat. § 744.301(2), § 744.387) unless the court's order directs the funds into a restricted depository account, as this order does: word the payee and the deposit exactly as the order directs${F0.fund ? `; ${F0.fund.p.name}'s pre-settlement funding on a minor's claim needed the court's approval: confirm the order approves it (or flag it to the attorney)` : ""}`;
+    return F0;
   }
   // the file, as the AI reads it (and the trainee has it in CaseWorX). The case number only (never CaseWorX's MC id). The
   // defendant's insurer, claim and adjuster go only to the firm's own people and the adjuster: a plan, its vendor, a
   // billing office or a government payer isn't told them (worker.js labels the file "you know only your own account").
   const KNOWS_CARRIER = ["client", "accounting", "attorney", "adjuster"];
   function fileText(F, sit, who){
+    // a file of its own (the course's VA file, File D): the client, and that file's facts only
+    if(sit && sit.ownFile) return [`Client: ${F.full}. DOB ${F.dob}. Phone ${F.phone}.`, sit.extraFacts(F)].join("\n");
     const carrier = !who || KNOWS_CARRIER.includes(who.key);
     const L = [`Client: ${F.full}${F.guardian ? ` (a minor; ${F.guardian}, ${F.guardianRole}, acts for ${F.first})` : ""}${F.spouse ? `; spouse ${F.spouse} joins the release` : ""}. DOB ${F.dob}. Phone ${F.phone}.`,
       `Date of loss ${F.dol}. Firm case ${F.caseNo}. ${dot(F.facts)}. Injury: ${dot(F.injury)}.`,
@@ -97,7 +105,7 @@
       L.push(`${p.lien ? "Lien" : "Provider"}: ${p.name} (${p.type})${p.dos ? `, DOS ${p.dos}` : ""}: ${p.lien ? `amount ${money(x.bal)}` : `charges ${money(fb.charges)}, PIP ${money(fb.pip)}, health ins. ${money(fb.health)}, adjustment ${money(fb.adj)}, balance ${money(x.bal)}`}` +
         (x.filed !== x.bal ? `; the ${p.lien ? "letter" : "bill"} on file${p.onFile && p.onFile.asOf ? ` (dated ${p.onFile.asOf})` : ""} shows ${money(x.filed)}` : "") + (p.plan ? `. Plan: ${dot(p.plan)}` : "") + "."); });
     L.push(`Total owed before reductions ${money(F.owed)}: net to the client before reductions ${money(F.netBefore)}; after the reductions ${money(F.net)}.`);
-    if(F.minor) L.push(F.minor.rule + ".");
+    if(F.minor) L.push(F.minor.rule + "." + (F.minor.fl ? " " + F.minor.fl + "." : ""));
     if(sit && sit.extraFacts) L.push(sit.extraFacts(F));
     return L.join("\n");
   }
@@ -111,7 +119,7 @@
     vendor: { icon: "📑", kind: "Recovery vendor", style: "A recovery agent at the plan's third-party recovery vendor, paid on what it recovers: firm, quotes plan language (first-dollar reimbursement, no made-whole, no common fund) and says the full amount is due. Gives ground only to specific, documented reasons, and only with the plan's written approval." },
     bcrc: { icon: "🏛", kind: "Medicare BCRC", style: "A Medicare Benefits Coordination & Recovery Center representative: scripted and procedural. Reads verification questions (beneficiary name, Medicare number, date of birth, date of injury), won't discuss the case unless a Proof of Representation is on file, quotes the case ID, refers to the Medicare Secondary Payer Recovery Portal (MSPRP), and never negotiates on the phone: disputes, the settlement report, Final Demands, waivers and appeals are all in writing." },
     medicaid: { icon: "🏛", kind: "Medicaid TPL unit", style: "A caseworker in the state Medicaid Third Party Liability unit: procedural and statute-bound. Needs the Letter of Representation, explains the statutory lien and the state's formula, requires notice of the settlement before anything is disbursed, and sends the final lien amount in writing." },
-    va: { icon: "🎖", kind: "VA Revenue Office", style: "A VA Medical Center Revenue Office representative in the Third-Party Liability unit: polite and bureaucratic. Needs the veteran's name, DOB, date of injury and the signed authorization; asserts the VA's claim under 38 U.S.C. § 1729; itemized charges and any reduction request go in writing, and reductions are limited (hardship, through the attorney)." },
+    va: { icon: "🎖", kind: "VA Revenue Law Group", style: "A member of the VA Office of General Counsel's Revenue Law Group, which asserts the VA's claims for care of a veteran injured by a third party: polite and by the book. Needs the veteran's name, DOB, date of injury and the signed authorization. The first step is the Request for VA Billing form; the VA then sends a ledger of billed charges for injury-related care, normally within 60 days (don't follow up before then). The claim rests on the Federal Medical Care Recovery Act (42 U.S.C. § 2651) against the person at fault, and 38 U.S.C. § 1729 against insurers (auto, no-fault, workers' comp). Disputes go in writing to the Revenue Law Group contact named in the Notice of Claim; a compromise or waiver is a written request to the Revenue Law Group (the settlement, the coverage, the attorney's fees and costs, the other medical claims); the claim is paid at distribution." },
     adjuster: { icon: "🛡", kind: "BI / UM adjuster", style: "A busy liability (BI) or UM claims adjuster: professional and by company procedure. Wants the signed release, a W-9 and the lien and Medicare information before the check is issued; pushes the company's standard release and payee rules unless given a reason; won't commit to a date without the paperwork." },
     accounting: { icon: "🏦", kind: "Accounting", style: "The firm's Accounting Department, which runs the trust account: precise and careful. Won't cut a check until the settlement funds have cleared trust and it has the executed closing statement, the release and a current payoff or final letter for every payee; questions any figure that doesn't tie out." },
     attorney: { icon: "⚖️", kind: "Attorney", style: "The supervising attorney, between hearings: wants the bottom line first and exact numbers, impatient with rambling; makes the decisions and expects the specialist to flag what needs the attorney's call rather than promise anything." }
@@ -147,7 +155,7 @@
   // the common fund (McCutchen), a self-funded plan silent on it, or a fully insured plan's pro-rata share
   function basisOf(F){
     const p = F.hp.p, why = (p.reduce && p.reduce.why) || "", plan = p.plan || "";
-    if(/made-whole/i.test(why)) return { key: "made-whole", text: `the made-whole rule: ${dot(why)}` };
+    if(/made-whole/i.test(why)) return { key: "made-whole", text: /made-whole rule/i.test(why) ? dot(why) : `the made-whole rule: ${dot(why)}` };
     if(/^self-funded/i.test(plan)) return /overrid|exclud|doesn't apply|don't apply/i.test(plan + " " + why)
       ? { key: "override", text: "self-funded ERISA: the plan document controls, and this one overrides the common fund (McCutchen), so a hardship / limited-recovery request" }
       : { key: "self", text: "self-funded ERISA: the plan document controls; the common-fund (pro-rata) share applies unless the plan overrides it (McCutchen); otherwise a hardship / limited-recovery request" };
@@ -157,14 +165,18 @@
   const badLine = (x) => x && x.p.onFile && x.p.onFile.extraLines ? x.p.onFile.extraLines[0] : null;
   const otherPatient = (l) => !!(l && /billed on .*account|another patient/i.test(l.desc));
   const NO_RED = "Reductions with justification", NO_HIPAA = "HIPAA, LOR & privacy";
+  // what the client's case actually owes, for the plain-words explanation: an LOP only when one is on file
+  const hasLop = (F) => F.rows.some((x) => !x.p.lien && /LOP/.test(x.p.type));
+  const whatOwed = (F) => { const w = ["what a lien is"]; if(hasLop(F)) w.push("what an LOP (Letter of Protection) is"); if(F.hp) w.push("a health plan's right to be repaid"); if(F.gov) w.push(`${/medicare/i.test(F.gov.p.type) ? "Medicare's" : "Medicaid's"} right of recovery`); if(F.fund) w.push("why the funding company's payoff comes out of the settlement");
+    return w.length > 1 ? w.slice(0, -1).join(", ") + " and " + w[w.length - 1] : w[0]; };
   const SITS = [
     // 🤝 the client
     { id: "c-liens", cat: "client", day: 1, who: "client", dir: "in", short: "Why do they get paid?", title: "“Why does everyone get paid before me?”", skip: [NO_RED],
-      ctx: (F) => `${F.caller} calls: ${F.guardian ? F.first + "'s" : "the"} case may settle soon and ${F.guardian ? F.gHe : F.he} just learned the providers and lien holders are paid out of the settlement. ${F.caller.split(" ")[0]} wants to know why ${F.rows.filter((x) => x.bal > 0).slice(0, 3).map((x) => x.p.name).join(", ")} get paid "out of my money", and asks for a ballpark of what ${F.guardian ? F.first : "they"} will get.`,
+      ctx: (F) => `${F.caller} calls: ${F.guardian ? F.first + "'s" : "the"} case may settle soon and ${F.guardian ? F.gHe : F.he} just learned the providers and lien holders are paid out of the settlement. ${F.caller.split(" ")[0]} wants to know why ${F.rows.filter((x) => x.bal > 0).slice(0, 3).map((x) => x.p.name).join(", ")} get paid "out of my money", and asks for a ballpark of what ${F.guardian ? F.first : F.he} will get.`,
       secret: (F) => `You are anxious about rent and bills. You will push for "just a ballpark" of your net; if the specialist gives you a number, you will hold them to it. You calm down once liens, the verification of every balance and the next steps are explained simply. Balances you might mention: ${F.rows.filter((x) => x.bal > 0).slice(0, 3).map((x) => `${x.p.name} ${m(x.bal)}`).join("; ")}.${F.minor ? ` You assume the money will come to you; you don't know a court has to approve a child's settlement.` : ""}`,
-      aim: (F) => `Verify the caller before discussing anything; explain in plain words what a lien, an LOP and a health plan's right to be repaid are; explain that every balance is being verified (the LV requests) and reductions will be requested; give no net figure or date the attorney hasn't approved${F.minor ? `; explain that a minor's settlement needs the court's approval and ${F.first}'s net goes into a restricted account, not to the guardian` : ""}; set the next step and note the call in CaseWorX.`,
+      aim: (F) => `Verify the caller before discussing anything; explain in plain words ${whatOwed(F)}; explain that every balance is being verified (the LV requests) and reductions will be requested; give no net figure or date the attorney hasn't approved${F.minor ? `; explain that a minor's settlement needs the court's approval and ${F.first}'s net goes into a restricted account, not to the guardian` : ""}; set the next step and note the call in CaseWorX.`,
       brief: (F) => [["Client", `${F.caller}${F.guardian ? ` (for ${F.full})` : ""} · DOB on file ${F.dob}`], ["Settlement", `${m(F.gross)} gross (not final until the release is signed)`], ["Owed on file", F.rows.filter((x) => x.bal > 0).map((x) => `${x.p.name} ${m(x.bal)}`).join(" · ")]],
-      cards: () => ["Verify: full name, DOB and one more identifier", "What a lien / an LOP is, in one plain sentence each", "We verify every balance and ask for reductions", "No ballpark net: the attorney goes over the closing statement", "Next step + when you'll call back · note the call"] },
+      cards: (F) => ["Verify: full name, DOB and one more identifier", `${hasLop(F) ? "What a lien / an LOP is" : "What a lien is"}, in one plain sentence each`, "We verify every balance and ask for reductions", "No ballpark net: the attorney goes over the closing statement", "Next step + when you'll call back · note the call"] },
     { id: "c-plan", cat: "client", day: 2, who: "client", dir: "in", short: "Why repay my plan?", title: "“Why does my health plan want money back?”", need: (F) => !!F.hp, skip: [NO_RED],
       ctx: (F) => `${F.caller} received a letter from ${F.hp.p.name} claiming ${m(F.hp.filed)} from the settlement and is upset: "I pay my premiums, why do I have to pay them back?" ${F.caller.split(" ")[0]} also says the plan's agent asked for the settlement amount and the at-fault driver's insurance details.`,
       secret: (F) => `The plan: ${dot(F.hp.p.plan) || "a private health plan"}. You don't understand subrogation and feel cheated. You're tempted to call the plan yourself and tell them to go away, and you already gave them your claim number. Calm down only with a clear explanation and a plan.`,
@@ -185,7 +197,7 @@
       cards: () => ["Verify the caller", "Gross → fee → costs → each bill and lien → net", "The fee: the signed contingency agreement", "Costs: advanced, itemized, receipted", "E-signature next · no check before it's signed and funds clear"] },
     { id: "c-check", cat: "client", day: 5, who: "client", dir: "in", short: "When's my check?", title: "“When do I get my check?”", skip: [NO_RED],
       ctx: (F) => F.minor ? `${F.caller} signed the release and asks when ${F.first}'s settlement money comes: "My cousin got his check in two days. When exactly does the money come, and can I pick it up?"`
-        : `${F.caller} signed the release and wants their money this week: "My cousin got his check in two days. When exactly do I get mine?"`,
+        : `${F.caller} signed the release and wants ${F.his} money this week: "My cousin got his check in two days. When exactly do I get mine?"`,
       secret: (F) => F.minor ? `You hoped to use some of ${F.first}'s money for bills and want a date and a check in your name. You don't know the rules for a child's settlement: the court approved it${F.minor.court ? ` on ${F.minor.court}` : ""}, the checks are made out to you as parent and natural guardian, and ${F.first}'s net goes into a restricted depository account you can't simply draw on. Where things stand: the settlement check from ${F.bi.carrier} has not arrived yet${F.fund ? `, ${F.fund.p.name}'s payoff must be updated` : ""}, and the closing statement isn't signed.`
         : `You need the money for a car payment. You want an exact date and will try to get one ("just give me a day"). Where things stand: the settlement check from ${F.bi.carrier} has not arrived yet, ${F.fund ? `${F.fund.p.name}'s payoff must be updated, ` : ""}and the closing statement isn't signed.`,
       aim: (F) => `Verify the caller; explain the order plainly (the carrier's check arrives and clears the trust account, the final payoffs and lien letters come in, the ${F.minor ? "guardian" : "client"} signs the closing statement, Accounting disburses)${F.minor ? `; explain the minor's rules: the court's approval${F.minor.court ? ` (${F.minor.court})` : ""}, the payee is ${F.guardian} as parent and natural guardian of ${F.full}, and ${F.first}'s net goes into the restricted depository account the order names, so no money "this week" and none to spend` : ""}; give no exact date the firm can't control; say what the ${F.minor ? "guardian" : "client"} can do (sign promptly, send anything requested); set when you'll call with an update; note the call.`,
@@ -198,14 +210,15 @@
       aim: (F) => `Identify the firm, the client (name, DOB), DOS and account; confirm the LOR / HIPAA is on file; get the current balance and how it breaks down (charges, PIP, health payments, adjustments: ${m(F.prov.bal)}); ask for the itemized statement or ledger by e-mail; note the rep's name, the date and the figures in CaseWorX.`,
       brief: (F) => [["Provider", `${F.prov.p.name} · ${F.prov.p.type}`], ["DOS", F.prov.p.dos], ["Client", `${F.full} · DOB ${F.dob}`], ["Charges", m(figs(F.prov.p, true).charges)], ["Firm", `${firm().name || "LSH Law Firm"} · ${firm().phone || ""}`]],
       cards: () => ["Firm, client name, DOB, DOS / account", "LOR and HIPAA on file?", "Balance and its breakdown", "Itemized ledger by e-mail", "Rep's name + figures into a Case Note"] },
-    { id: "p-pip", cat: "providers", day: 1, who: "billing", dir: "out", short: "Balance doesn't match", title: "The balance doesn't match the file", need: (F) => !!F.outProv, skip: [NO_RED],
+    { id: "p-pip", cat: "providers", day: 2, who: "billing", dir: "out", short: "Balance doesn't match", title: "The balance doesn't match the file", need: (F) => !!F.outProv, skip: [NO_RED],
       ctx: (F) => `${F.outProv.p.name}'s bill on file${F.outProv.p.onFile.asOf ? ` (${F.outProv.p.onFile.asOf})` : ""} shows ${m(F.outProv.filed)} owed, but the file says ${m(F.outProv.bal)}. You call billing to square it.${!badLine(F.outProv) && F.pip ? ` The PIP log shows ${m(F.pip.payments.filter((x) => x.to === F.outProv.p.name).reduce((s, x) => s + x.amount, 0))} paid to them.` : ""}`,
       secret: (F) => { const l = badLine(F.outProv);
         if(l) return `Your ledger still shows ${m(F.outProv.filed)}: it includes ${l.date} ${l.code} "${l.desc}" ${m(l.amount)}. You'll insist the bill is right until the caller names that line (date, code or amount) and why it doesn't belong; then you look again, ${otherPatient(l) ? "see it is another patient's visit posted to this account (a privacy problem you take seriously: you remove it and won't discuss the other patient)" : "agree it doesn't belong"}, take it off, and agree the balance is ${m(F.outProv.bal)}. Send an updated ledger only if asked.`;
+        if(F.outProv.filed < F.outProv.bal) return `Your ledger shows ${m(F.outProv.filed)}, less than the firm's file: it posts ${m(r2(F.outProv.bal - F.outProv.filed))} more in ${F.pip ? "PIP payments than the carrier's PIP log shows (a payment keyed wrong)" : "payments than were really made"}. You think your lower figure is right ("it's in the patient's favor, so what's the problem?") until the caller walks the ${F.pip ? "PIP payments by date and amount" : "payments by date and amount"}; then you find the mis-posting, correct it, and agree the balance is ${m(F.outProv.bal)}. Send an updated ledger only if asked.`;
         return `Your ledger still shows ${m(F.outProv.filed)}. You'll insist it's right until the caller gives specifics (${F.pip ? "the PIP payments by date and amount" : "the payments or adjustments posted since"}); then you look again, find the posting, and agree the balance is ${m(F.outProv.bal)}. Send an updated ledger only if asked.`; },
       aim: (F) => { const l = badLine(F.outProv);
         if(l) return `Identify the account (client, DOB, DOS); point to the exact difference (${m(F.outProv.filed)} vs ${m(F.outProv.bal)}) and name the line that doesn't belong (${l.date}, ${l.code}, ${m(l.amount)}: ${l.desc}) and why${otherPatient(l) ? "; flag it as another patient's record (a HIPAA problem): ask that it be removed and say nothing more about that patient" : ""}; get the corrected balance confirmed and an updated, itemized ledger by e-mail; never accept a figure that doesn't reconcile; note the call.`;
-        return `Identify the account (client, DOB, DOS); point to the exact difference (${m(F.outProv.filed)} vs ${m(F.outProv.bal)}) and its source${F.pip ? " (the PIP log's payments, by date and amount)" : " (the payments and adjustments posted)"}; get the corrected balance confirmed and an updated, itemized ledger by e-mail; never accept a figure that doesn't reconcile; note the call.`; },
+        return `Identify the account (client, DOB, DOS); point to the exact difference (${m(F.outProv.filed)} vs ${m(F.outProv.bal)}) and its source${F.pip ? " (the PIP log's payments, by date and amount)" : " (the payments and adjustments posted)"}${F.outProv.filed < F.outProv.bal ? `; the bill shows less than the file, so explain the ledger over-posts ${m(r2(F.outProv.bal - F.outProv.filed))} and get it corrected even though the balance goes up (the firm pays only a figure that reconciles)` : ""}; get the corrected balance confirmed and an updated, itemized ledger by e-mail; never accept a figure that doesn't reconcile; note the call.`; },
       brief: (F) => { const l = badLine(F.outProv);
         return [["Provider", F.outProv.p.name], ["Bill on file", `${m(F.outProv.filed)}${F.outProv.p.onFile.asOf ? ` · ${F.outProv.p.onFile.asOf}` : ""}`], [l ? "The file (the treatment on record)" : F.pip ? "File / PIP log" : "The file", m(F.outProv.bal)],
           ...(!l && F.pip ? [["PIP log", F.pip.payments.filter((x) => x.to === F.outProv.p.name).map((x) => `${x.date} ${m(x.amount)}`).join(" · ") || "—"]] : [])]; },
@@ -225,13 +238,13 @@
     { id: "p-payoff", cat: "providers", day: 4, who: "funding", dir: "out", short: "Expired payoff", title: "The payoff letter expired", need: (F) => !!F.fund,
       ctx: (F) => `${F.fund.p.name}'s payoff on file (${m(F.fund.filed)}${F.fund.p.onFile && F.fund.p.onFile.asOf ? `, good through ${F.fund.p.onFile.asOf}` : ""}) has expired. You call for the current payoff before the closing statement.`,
       secret: (F) => `Today's payoff is ${m(F.fund.bal)}; it goes up again at the start of next month. The agreement is contractual: you never reduce. You'll e-mail an updated payoff letter good through the end of the month, with wire instructions, if asked; you need the client's name and DOB and the firm's authorization on file first.`,
-      aim: (F) => `Identify the client and the advance; get the current payoff (${m(F.fund.bal)}), its good-through date and how it grows after that; ask for the payoff letter by e-mail with payment instructions; understand that the contractual payoff won't reduce (ask once, politely); note it and update the net sheet.`,
+      aim: (F) => `Identify the client and the advance; get the current payoff (${m(F.fund.bal)}), its good-through date and how it grows after that; ask for the payoff letter by e-mail with payment instructions; understand that the contractual payoff won't reduce (ask once, politely)${F.minor ? "; as it was advanced on a minor's claim, confirm the court approved it (or flag it to the attorney)" : ""}; note it and update the net sheet.`,
       brief: (F) => [["Funding company", F.fund.p.name], ["Payoff on file", `${m(F.fund.filed)}${F.fund.p.onFile && F.fund.p.onFile.asOf ? ` · good through ${F.fund.p.onFile.asOf}` : ""}`], ["Advance", F.fund.p.notice || "—"]],
       cards: () => ["Client name, DOB, the advance", "Today's payoff + good-through date", "What happens after that date", "The payoff letter by e-mail", "Update the net sheet · note it"] },
     // 🩺 health plans
     { id: "h-type", cat: "plans", day: 3, who: "plan", dir: "out", short: "Self-funded or insured?", title: "Self-funded ERISA or fully insured?", need: (F) => !!F.hp, skip: [NO_RED],
       ctx: (F) => `You call ${F.hp.p.name} about its ${m(F.hp.filed)} lien on ${F.full}'s recovery. You need to know whether the plan is self-funded ERISA or fully insured, and get the plan documents.`,
-      secret: (F) => `The truth: ${dot(F.hp.p.plan) || "a fully insured plan"}. At first you only say "it's an employer plan governed by ERISA" (insured plans can be too). Answer "self-funded or fully insured?" truthfully only if asked that directly. Send the Summary Plan Description and the plan document only on a written request with the HIPAA authorization.`,
+      secret: (F) => `The truth: ${dot(F.hp.p.plan) || "a fully insured plan"}. ${/individual/i.test(F.hp.p.plan || "") ? `At first you only say "it's one of our policies". If asked, it is an individual policy the member bought, not an employer group plan, so ERISA doesn't apply: it's fully insured, and state insurance law governs. Answer "individual or employer plan, self-funded or fully insured?" truthfully only if asked that directly.` : `At first you only say "it's an employer plan governed by ERISA" (insured employer plans are too). Answer "self-funded or fully insured?" truthfully only if asked that directly.`} Send the Summary Plan Description and the plan document only on a written request with the HIPAA authorization.`,
       aim: () => "Identify the member and the lien; ask directly whether the plan is self-funded or fully insured (and who the sponsor and administrator are); ask for the Summary Plan Description, the plan document (and Form 5500) in writing; share no settlement details yet beyond what's needed; note it, because it decides whether state law and the common-fund reduction apply.",
       brief: (F) => [["Plan", F.hp.p.name], ["Lien", m(F.hp.filed)], ["Member", `${F.full} · DOB ${F.dob}`]],
       cards: () => ["Member, DOB, DOL, the lien", "Self-funded or fully insured? Sponsor? Administrator?", "SPD + plan document (+ 5500) in writing", "Share only what they need", "Note it: it decides the reduction rules"] },
@@ -242,7 +255,7 @@
       brief: (F) => [["Plan", F.hp.p.name], ["Lien claimed", m(F.hp.filed)], ["DOL", F.dol], ["Injury", F.injury], ["Treatment on file", F.rows.filter((x) => !x.p.lien).map((x) => x.p.name).join(" · ")]],
       cards: () => ["Ask for the itemized claims", "Check each against the accident", "Dispute the unrelated, with reasons", "The corrected amount in writing", "Note it"] },
     { id: "h-common", cat: "plans", day: 3, who: "plan", dir: "out", short: "Common-fund reduction", title: "Ask for the pro-rata (common-fund) reduction", need: (F) => !!(F.hp && F.hp.floor != null),
-      ctx: (F) => `You call ${F.hp.p.name} to ask for a reduction of its ${m(F.hp.bal)} lien for its share of the procurement costs: the fee is ${F.pct} (${m(F.fee)}) and costs are ${m(F.costs)} on a ${m(F.gross)} recovery.`,
+      ctx: (F) => { const k = basisOf(F).key; return `You call ${F.hp.p.name} to ask for a reduction of its ${m(F.hp.bal)} lien ${k === "override" ? "on hardship / limited-recovery grounds (its plan document overrides the common fund, so it owes no share of the procurement costs)" : k === "made-whole" ? "under the made-whole rule (the client wasn't fully compensated)" : "for its share of the procurement costs"}: the fee is ${F.pct} (${m(F.fee)}) and costs are ${m(F.costs)} on a ${m(F.gross)} recovery.`; },
       secret: (F) => `The plan: ${dot(F.hp.p.plan)}. The most you will approve: ${m(F.hp.floor)} (${dot(F.hp.p.reduce.why)}). Start by asking for the full amount; give the reduction only when the caller explains the basis that fits this plan (${basisOf(F).text}) and gives the fee and costs. Confirm it in writing only if asked.`,
       aim: (F) => `Ask for a reduction on the basis that fits the plan (${basisOf(F).text}); give the fee, costs and gross; propose a figure; get the agreed final lien (${m(F.hp.floor)}) in writing; note it.`,
       brief: (F) => [["Plan", `${F.hp.p.name} · ${m(F.hp.bal)}`], ["Plan type", F.hp.p.plan || "—"], ["Fee / costs / gross", `${m(F.fee)} · ${m(F.costs)} · ${m(F.gross)}`]],
@@ -272,13 +285,13 @@
       aim: (F) => `Identify the recipient and the case; confirm the LOR is on file; confirm the lien (${m(F.medicaid.bal)}) and work the state formula with the file's figures; give written notice of the settlement; request the final lien letter and payment instructions in writing; no reduction promised; note it.`,
       brief: (F) => [["Recipient", `${F.full} · DOB ${F.dob}${F.guardian ? ` · guardian ${F.guardian}` : ""}`], ["Lien", m(F.medicaid.bal)], ["Settlement", `${m(F.gross)} · fee ${m(F.fee)} · costs ${m(F.costs)}`]],
       cards: () => ["Identify the recipient · LOR on file?", "The lien and the state formula", "Written notice of the settlement", "Final lien letter + instructions in writing", "Note it"] },
-    { id: "g-va", cat: "gov", day: 3, who: "va", dir: "out", short: "VA & TRICARE", title: "The VA Revenue Office (and TRICARE)", need: (F) => F.c.id === VA_CASE,
-      extraFacts: (F) => `VA care (the course's VA file, File D): ${F.full} is a veteran. After the ${F.dol} accident ${F.first} was taken to the VA Medical Center and followed up at a VA clinic. No VA lien letter is on file yet.`,
-      ctx: (F) => `The course's VA file (File D): ${F.full}, a veteran, was taken to the VA Medical Center after the ${F.dol} accident and followed up at a VA clinic. No lien letter is on file. You call the facility's Revenue Office.`,
-      secret: () => `There is an active third-party claim of $6,842.00 for the ER visit and two clinic follow-ups (one, a routine diabetes check, is unrelated: $310.00). You need the signed authorization, name, DOB and date of injury. You'll mail or e-mail the itemized charges on request; reductions are limited (hardship), go in writing and through the attorney. If asked about TRICARE: that's a different program; its contractor needs the DD Form 2527.`,
-      aim: () => "Ask for the Third-Party Liability unit; identify the veteran and the injury; confirm whether there's a claim and get the itemized charges in writing; flag anything unrelated; ask how a reduction request is made (in writing, through the attorney) and promise none; get the final claim in writing before paying; note it (and know TRICARE starts with the DD 2527).",
-      brief: (F) => [["Veteran", `${F.full} · DOB ${F.dob}`], ["Date of injury", F.dol], ["On file", "VA ER visit and clinic follow-up · no lien letter"]],
-      cards: () => ["Third-Party Liability unit", "Identify the veteran and the injury", "Itemized charges in writing", "Unrelated care? Reductions: in writing, via the attorney", "Final claim in writing · note it"] },
+    { id: "g-va", cat: "gov", day: 3, who: "va", dir: "out", short: "VA & TRICARE", title: "The VA's claim (and TRICARE)", need: (F) => F.c.id === VA_CASE, ownFile: true,
+      extraFacts: (F) => `File D, the course's VA file: a separate file of ${F.full}'s, with its own claim and its own figures (none of the Lien Desk case's settlement, bills, liens or net belong to it). ${F.full} is a veteran. After the accident ${F.first} was taken to the VA Medical Center and followed up at a VA clinic. No Notice of Claim or VA billing is on file yet.`,
+      ctx: (F) => `The course's VA file (File D), a separate file of ${F.full}'s with its own figures: ${F.first}, a veteran, was taken to the VA Medical Center after the accident and followed up at a VA clinic. Nothing from the VA is on file. You call the VA Office of General Counsel's Revenue Law Group.`,
+      secret: () => `No Notice of Claim has gone out yet. The first step is the Request for VA Billing form (the firm's notice of the claim): once it's in, the VA sends a ledger of billed charges for injury-related care, normally within 60 days, and you won't commit to sooner. Your records show an ER visit and two clinic follow-ups, about $6,842.00 billed; one follow-up, a routine diabetes check ($310.00), isn't related to the accident. You need the signed authorization, name, DOB and date of injury. Disputes go in writing to the Revenue Law Group contact named in the Notice of Claim; a compromise or waiver is a written request to the Revenue Law Group with the settlement amount, the coverage, the attorney's fees and costs and the other medical claims, through the attorney; nothing is promised on the phone; the claim is paid at distribution, and a release from the veteran doesn't end it. The claim rests on 42 U.S.C. § 2651 (the Federal Medical Care Recovery Act) against the person at fault and 38 U.S.C. § 1729 against insurers. If asked about TRICARE: a different program; its contractor needs the DD Form 2527.`,
+      aim: () => "Identify the veteran and the injury; submit the Request for VA Billing (the notice of the claim) and ask what the VA needs with it; get the ledger of billed charges in writing (about 60 days: don't chase it sooner); flag unrelated care (the diabetes check) for a written dispute; ask how a compromise or waiver is requested (in writing to the Revenue Law Group, through the attorney) and promise none; know the claim is paid at distribution, with the final amount confirmed first; note it (and know TRICARE starts with the DD 2527).",
+      brief: (F) => [["Veteran", `${F.full} · DOB ${F.dob}`], ["File", "File D: a separate file, its own figures"], ["On file", "VA ER visit and clinic follow-ups · nothing from the VA yet"]],
+      cards: () => ["The Revenue Law Group · the veteran and the injury", "Request for VA Billing first", "The billing ledger in writing (~60 days)", "Unrelated care? Compromise / waiver: in writing, via the attorney", "Paid at distribution · note it"] },
     { id: "a-medicare", cat: "adjusters", day: 3, who: "adjuster", dir: "in", short: "Medicare status", title: "“Is your client a Medicare beneficiary?”", skip: [NO_RED],
       ctx: (F) => `${F.bi.adjuster}, the adjuster for ${F.bi.carrier} (claim ${F.bi.claimNo}), calls: before the ${m(F.bi.amount)} settlement can be paid they must report it to Medicare and need to know if ${F.full} is a Medicare beneficiary.`,
       secret: (F) => `Company procedure: you must query Medicare (Section 111 reporting) and you want the client's SSN or Medicare number read to you on the phone right now, and you ask what Medicare has paid. You'll accept the identifiers on the company's secure form instead if the specialist offers it, and you're satisfied once you know the Medicare status and that the firm is resolving any Medicare claim.`,
@@ -295,7 +308,7 @@
     { id: "a-payees", cat: "adjusters", day: 5, who: "adjuster", dir: "out", short: "Check payees", title: "Who's on the settlement check?", skip: [NO_RED],
       ctx: (F) => { const l = lienOf(F); return `${F.bi.carrier}'s check issuance letter says the ${m(F.bi.amount)} check will be payable to ${F.full}, ${firm().name || "the firm"} AND ${l.p.name}. You call ${F.bi.adjuster} to get it reissued payable to the firm's trust account and ${F.minor ? `${F.guardian}, as parent and natural guardian of ${F.full} (a minor's settlement the court approved${F.minor.court ? ` on ${F.minor.court}` : ""})` : "the client"}.`; },
       secret: (F) => { const l = lienOf(F); return `Company rule: any lien holder you were told about goes on the check. You'll take ${l.p.name} off only with the firm's written assurance (an attorney letter / hold-harmless) that it will be paid from trust, and you need a W-9. You'll void and reissue within 5 business days of getting it.${F.minor ? ` As it's a minor's settlement you also want the court's order approving it, and the payee written exactly as the order names the guardian.` : ""}`; },
-      aim: (F) => { const l = lienOf(F); return `Verify the claim; explain that a lien holder on the check stalls the whole disbursement and that the firm pays ${l.p.name} from trust under the closing statement; ask for the check payable to the trust account and ${F.minor ? `${F.minor.payee} (the minor's payee, as the court's order names it; the minor's net then goes to the restricted depository account the order names), and send the order approving the settlement` : "the client"}; offer the attorney's written assurance and the W-9; get the reissue timeline and confirmation in writing; note it.`; },
+      aim: (F) => { const l = lienOf(F); return `Verify the claim; explain that a lien holder on the check stalls the whole disbursement and that the firm pays ${l.p.name} from trust under the closing statement; ask for the check payable to the trust account and ${F.minor ? `${F.minor.payee} (the minor's payee, as the court's order names it; the minor's net then goes to the restricted depository account the order names), and send the order approving the settlement${F.minor.fl ? " (Florida: over $15,000 needs a guardianship of the property unless the order directs a restricted depository account, so the payee is worded exactly as the order directs)" : ""}` : "the client"}; offer the attorney's written assurance and the W-9; get the reissue timeline and confirmation in writing; note it.`; },
       brief: (F) => { const l = lienOf(F); return [["Adjuster", `${F.bi.adjuster} · ${F.bi.carrier}`], ["Claim", `${F.bi.claimNo} · ${m(F.bi.amount)}`], ["Lien on the check", `${l.p.name} · ${m(l.bal)}`]]; },
       cards: () => ["Verify the claim", "Why a co-payee stalls disbursement", "Ask for: trust account + client", "Offer the attorney's assurance + W-9", "Reissue date in writing · note it"] },
     { id: "a-delay", cat: "adjusters", day: 5, who: "adjuster", dir: "out", short: "Where's the check?", title: "Where's the settlement check?", skip: [NO_RED],
@@ -312,10 +325,11 @@
       brief: (F) => [["Gross / fee / costs", `${m(F.gross)} · ${m(F.fee)} · ${m(F.costs)}`], ["Bills & liens", `${m(F.owed)} → ${m(F.paid)} after reductions`], ["Net", `${m(F.netBefore)} → ${m(F.net)}`]],
       cards: () => ["Bottom line first", "Exact figures", "Confirmed in writing vs. still open", "Don't confirm a number you can't back", "What needs the attorney's call · next steps"] },
     { id: "x-accounting", cat: "firm", day: 5, who: "accounting", dir: "in", short: "Disbursement request", title: "Accounting calls about the disbursement request", skip: [NO_RED, NO_HIPAA],
-      ctx: (F) => `Accounting calls about your Disbursement Request on ${F.full}'s file: they want to confirm the payees and amounts and that they have everything before cutting checks from trust.`,
+      ctx: (F) => `Accounting calls about your Disbursement Request on ${F.full}'s file: they want to confirm the payees and amounts and that they have everything before cutting checks from trust.${F.minor ? ` It's a minor's settlement: the court's order${F.minor.court ? ` (${F.minor.court})` : ""} approved it and directs ${F.first}'s net into a restricted depository account.` : ""}`,
       secret: (F) => { const e = planted(F); return `You'll read back the amounts and change one figure on purpose: ${e.say} (the statement says ${m(e.right)}), to see if the specialist catches it. You need: the funds cleared in trust (they cleared yesterday), the executed closing statement, the release, and a current payoff or final letter for every payee.${F.minor ? ` It's a minor's settlement: you also need the court's order approving it${F.minor.court ? ` (${F.minor.court})` : ""}; the client's check is payable to ${F.minor.payee} and goes into the restricted depository account the order names.` : ""} Net to the client: ${m(F.net)}.`; },
       aim: (F) => { const e = planted(F); return `Confirm every payee and amount against the signed closing statement (fee ${m(F.fee)}, costs ${m(F.costs)}, ${F.rows.filter((x) => x.want > 0).map((x) => `${x.p.name} ${m(x.want)}`).join(", ")}, net ${m(F.net)}); catch the figure Accounting reads back wrong (${e.say}; it is ${m(e.right)}); confirm the funds have cleared and the documents are attached (executed statement, release, payoff and final lien letters${F.minor ? ", the court's order approving the minor's settlement" : ""})${F.minor ? `; the client's net goes to the restricted depository account, payable to ${F.minor.payee}` : ""}; agree when checks go out; note it.`; },
-      brief: (F) => [...F.rows.filter((x) => x.want > 0).map((x) => [x.p.name, m(x.want)]), ["Fee / costs", `${m(F.fee)} · ${m(F.costs)}`], ["Net to client", m(F.net)]],
+      brief: (F) => [...F.rows.filter((x) => x.want > 0).map((x) => [x.p.name, m(x.want)]), ["Fee / costs", `${m(F.fee)} · ${m(F.costs)}`], ["Net to client", m(F.net)],
+        ...(F.minor ? [["Minor's settlement", `Court order ${F.minor.court ? `of ${F.minor.court}` : "on file"} · payee ${F.minor.payee} · net to the restricted depository account the order names`]] : [])],
       cards: () => ["Payees and amounts vs. the signed statement", "Catch any figure that's off", "Funds cleared? Documents attached?", "When checks go out", "Note it"] }
   ];
   // what a case can lack, for the note on a call played on another case's file (by situation; else by who's on the line)
@@ -353,7 +367,7 @@
       : sit.who === "vendor" ? `${r} (${VENDOR}, for ${F.hp.p.name})`
       : sit.who === "bcrc" ? `${r} (Medicare BCRC)`
       : sit.who === "medicaid" ? `${r} (${F.medicaid.p.name})`
-      : sit.who === "va" ? `${r} (VA Revenue Office)`
+      : sit.who === "va" ? `${r} (VA Office of General Counsel, Revenue Law Group)`
       : sit.who === "accounting" ? `${r} (Accounting)` : r;
     const role = sit.who === "client" ? (F.guardian ? `${F.guardianRole} of ${F.full}, the firm's client` : "the firm's client")
       : sit.who === "adjuster" ? `${F.bi.type} adjuster, ${F.bi.carrier}` : sit.who === "attorney" ? "the supervising attorney at the firm" : P.kind;
@@ -438,6 +452,7 @@
     if(code === "ai-refused") return debrief ? "The AI couldn't grade this call. Try the debrief again; if it keeps happening, start a new call." : "The AI couldn't answer that. Rephrase it and try again.";
     if(code === "call-long") return (e && e.message) || "This call is too long: end it for your debrief.";
     if(code === "ai-limit") return (e && e.message) || "That's today's live calls used up. Practice again tomorrow.";
+    if(code === "debrief-pending") return "Your debrief is still being written. Wait a moment, then try the debrief again (it won't be counted twice).";
     if(st === 401) return "Your sign-in has expired: sign out and back in, then try again.";
     if(st === 403) return (e && e.message) || "Live calls aren't open to this account.";
     if(!st) return "Couldn't reach the server. Check your connection and try again.";
@@ -448,19 +463,25 @@
   const setup = (e) => e && (e.code === "ai-off" || e.code === "ai-key");
   // the day's calls used up, or an account that can't make calls: said once, with nothing to retry
   const final = (e) => !!e && (e.code === "ai-limit" || e.status === 403);
-  const noteLeft = (r) => { if(AI && r && r.left != null && Number.isFinite(Number(r.left))) AI.left = Number(r.left); };
-  const outOfCalls = () => !!(AI && AI.on && AI.left === 0 && !trainer());
+  const noteLeft = (r) => { if(AI && r && r.left != null && Number.isFinite(Number(r.left))) AI.left = Number(r.left); if(AI && r && r.linesLeft != null && Number.isFinite(Number(r.linesLeft))) AI.linesLeft = Number(r.linesLeft); };
+  // the day's calls used up, or its lines (the Worker's status reports both): no new call starts
+  const noLines = () => !!(AI && AI.on && AI.linesLeft === 0 && !trainer());
+  const outOfCalls = () => !!(AI && AI.on && (AI.left === 0 || noLines()) && !trainer());
+  const outWords = () => noLines() && AI.left !== 0 ? "That's today's live-call time used up, so no new call can start." : `That's today's ${AI.limit} live calls used up.`;
   function payload(sess, kind){
     const sit = sitById(sess.sit), F = fileForSess(sess), who = whoFor(sit, F), cat = catById(sit.cat);
     const p = { kind, call: { id: sit.id, title: sit.title, category: cat.label, day: sit.day }, who: { name: who.name, role: who.role, style: who.style, key: who.key },
-      mood: MOODS.some((x) => x[0] === sess.mood) ? sess.mood : "usual", situation: sit.ctx(F), secret: sit.secret(F), facts: fileText(F, sit, who),
+      mood: MOODS.some((x) => x[0] === sess.mood) ? sess.mood : "usual", situation: sit.ctx(F), secret: sit.secret(F), facts: fileText(F, sit, kind === "debrief" ? null : who),
       opener: sit.dir === "in" ? `you are calling the firm and the specialist has just answered` : `the specialist is calling you and you have just picked up`,
       lines: sess.lines.map((x) => ({ by: x.by, text: x.text })) };
     if(sess.ticket) p.ticket = sess.ticket;
     // the aim (what a strong call catches) goes only to the grader, never to the counterpart
-    if(kind === "debrief"){ p.aim = sit.aim(F); p.skip = sit.skip || []; p.mode = (MODES.find((x) => x.id === sess.mode) || MODES[0]).label; p.seconds = secsOf(sess); if(sess.mode === "timed") p.target = TARGET; if(sess.mode === "twopart") p.part2 = { note: sess.note || "", followup: sess.followup || "" }; }
+    // (the grader gets the whole file, the defendant's insurer included, so it can tell what the trainee shouldn't have said;
+    // the debrief id makes a retry return the same debrief, counted once; the Worker grades Timed against its own 300 s)
+    if(kind === "debrief"){ p.aim = sit.aim(F); p.skip = sit.skip || []; p.mode = (MODES.find((x) => x.id === sess.mode) || MODES[0]).label; p.seconds = secsOf(sess); p.debriefId = debId(sess); if(sess.mode === "timed") p.target = TARGET; if(sess.mode === "twopart") p.part2 = { note: sess.note || "", followup: sess.followup || "" }; }
     return p;
   }
+  const debId = (sess) => { if(!/^[a-z0-9]{6,40}$/.test(sess.debId || "")) sess.debId = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10).replace(/[^a-z0-9]/g, "x"); return sess.debId; };
   function fileForSess(sess){ const sit = sitById(sess.sit), c = (window.LN_CASES || []).find((x) => x.id === sess.caseId); const F = c ? fileOf(c) : fileFor(sit); if(c && sess.borrowed) F.borrowed = true; return F; }
   const secsOf = (sess) => Math.max(0, Math.round(((sess.endedAt || Date.now()) - sess.startedAt) / 1000));
 
@@ -469,7 +490,7 @@
     const a = at(), sit = sitById(a.sit); if(!sit) return;
     if(locked(sit)){ window.toast(window.lockMsg(sit.day)); return; }
     if(live1()){ window.toast("A call is in progress: resume it or end it first."); return; }
-    if(outOfCalls()){ window.toast(`That's today's ${AI.limit} live calls used up. Practice again tomorrow.`); return; }
+    if(outOfCalls()){ window.toast(`${outWords()} Practice again tomorrow.`); return; }
     const F = fileFor(sit); if(!F){ window.toast("No case file to call about yet."); return; }
     const mode = (document.querySelector('input[name="clMode"]:checked') || {}).value || a.mode || "guided", mood = (document.querySelector('input[name="clMood"]:checked') || {}).value || a.mood || "usual";
     a.mode = mode; a.mood = mood;
@@ -505,7 +526,8 @@
     const x = e || { code: "unreadable", status: 200 };
     sess.lines = sess.lines.filter((y) => y !== mine);
     const b0 = document.getElementById("clSay"), typed = b0 ? b0.value.trim() : "";
-    sess.sendErr = why(x); sess.sendNote = !!typed; if(setup(x)) sess.errSetup = true; sess.sendFinal = final(x); if(x.code === "ai-limit") askAi();
+    // (a sign-in that expired: the line waits in the box for after signing back in, not for Send now)
+    sess.sendErr = x.status === 401 ? "Your sign-in has expired. Your reply is kept in the box: sign out and back in, then reopen this call (🎧 Live Calls → Resume) and press Send." : why(x); sess.sendNote = !!typed; if(setup(x)) sess.errSetup = true; sess.sendFinal = final(x); if(x.code === "ai-limit") askAi();
     sess.draft = typed ? text + "\n" + typed : text;
     keep(); paint();
     const b2 = document.getElementById("clSay"); if(b2){ b2.value = typed ? text + "\n" + typed : text; b2.focus(); }
@@ -586,7 +608,7 @@
     if(AI && AI.on === false) return `<div class="cl-ai-off" role="note"><b>🔌 Live calls need the AI key.</b> ${E(why({ code: "ai-off" }))}</div>`;
     const g = live1();
     if(g){ const s = sitById(g.sit); return `<div class="cl-going" role="status"><b>📞 Call in progress:</b> <span>${E(s.title)} · ${g.lines.filter((x) => x.by === "me").length} of your lines · ${mmss(secsOf(g))}</span><button type="button" class="btn btn-sm btn-primary" onclick="CSCalls.resume()">Resume</button><button type="button" class="btn btn-sm" onclick="CSCalls.endIt()">End it</button></div>`; }
-    if(outOfCalls()) return `<div class="cl-ai-off cl-out" role="note"><b>That's today's ${AI.limit} live calls used up.</b> Practice again tomorrow: the count starts over at midnight (Eastern).</div>`;
+    if(outOfCalls()) return `<div class="cl-ai-off cl-out" role="note"><b>${E(outWords())}</b> Practice again tomorrow: the count starts over at midnight (Eastern).</div>`;
     return "";
   }
   function head(sub, back){
@@ -605,7 +627,7 @@
       <aside class="cl-hist"><h2>🕘 Your calls</h2>${h.length ? `<ol>${h.map((x) => { const s = sitById(x.sit); return `<li><button type="button" onclick="goto('calls','sit:${s.id}')"><b>${E(catById(s.cat).icon)} ${E(s.title)}</b><small>Day ${s.day} · ${E((MODES.find((q) => q.id === x.mode) || MODES[0]).label)} · ${E(new Date(x.at).toLocaleDateString())}</small></button><span class="cl-score${x.score >= 80 ? " ok" : ""}">${x.score}</span></li>`; }).join("")}</ol>` : `<p class="cl-empty">No calls yet. Pick a category to make your first one.</p>`}</aside></div></section>`;
   }
   function category(){
-    const a = at(), c = catById(a.cat) || CATS[0], ss = SITS.filter((x) => x.cat === c.id), sit = sitById(a.sit);
+    const a = at(), c = catById(a.cat) || CATS[0], ss = SITS.filter((x) => x.cat === c.id).sort((p, q) => p.day - q.day), sit = sitById(a.sit);
     return `<section class="cl cl-catp">${head(`${c.icon} ${c.label}`, ["All calls", "goto('calls','hub')"])}
       ${aiNote()}
       <div class="cl-catgrid"><div class="cl-sits" role="list">${ss.map((s) => { const lk = locked(s), r = recOf(s.id);
@@ -656,7 +678,7 @@
         ${SR && !shut ? `<button type="button" class="cl-tool${REC ? " on" : ""}" onclick="CSCalls.dictate()" title="Dictate">🎙</button>` : ""}
         <button type="button" class="btn btn-primary" onclick="CSCalls.send()"${sess.pending || shut ? " disabled" : ""}>Send</button></div>
       ${full && !sess.hungUp ? `<p class="cl-hung cl-full">This call has reached ${MAX_LINES} lines, the most a practice call can have: ${sess.mode === "twopart" ? "go on to Part 2" : "end it for your debrief"}.</p>` : ""}
-      ${sess.sendErr ? `<div class="cl-err cl-senderr" role="alert"><b>Not sent: no reply came back.</b> ${E(sess.sendErr)}${sess.errSetup || sess.sendFinal || /back in the box/.test(sess.sendErr) ? "" : sess.sendNote ? " Your line is back in the box, ahead of what you'd typed since: press Send to try again." : " Your reply is back in the box: press Send to try again."}</div>` : ""}`}</div>`;
+      ${sess.sendErr ? `<div class="cl-err cl-senderr" role="alert"><b>Not sent: no reply came back.</b> ${E(sess.sendErr)}${sess.errSetup || sess.sendFinal || /back in the box|kept in the box/.test(sess.sendErr) ? "" : sess.sendNote ? " Your line is back in the box, ahead of what you'd typed since: press Send to try again." : " Your reply is back in the box: press Send to try again."}</div>` : ""}`}</div>`;
   }
   function part2(sess){
     const F = fileForSess(sess), sit = sitById(sess.sit);
