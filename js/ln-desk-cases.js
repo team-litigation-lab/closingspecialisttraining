@@ -917,7 +917,7 @@ window.LN_CASES = [
           { date: "02/09/2026", code: "97163", desc: "Physical therapy evaluation", amount: 250 },
           { date: "02/11/2026 – 07/30/2026", code: "97110 ×30", desc: "Therapeutic exercise (30 visits × $160)", amount: 4800 }
         ],
-        onFile: { asOf: "09/01/2026", extraLines: [{ date: "08/31/2026 – 09/04/2026", code: "97110 ×3", desc: "Therapy, right ankle sprain (a soccer injury on 08/30/2026)", amount: 480 }] },
+        onFile: { asOf: "09/04/2026", extraLines: [{ date: "08/31/2026 – 09/04/2026", code: "97110 ×3", desc: "Therapy, right ankle sprain (a soccer injury on 08/30/2026)", amount: 480 }] },
         pip: 0, health: 1400, adj: 2100, reduce: { floor: 1100 } },
       { id: "cobalt", type: "Health subrogation lien", lien: true, name: "Cobalt Freight Employee Benefit Plan — Recovery", email: "recovery@cobaltfreightplan.example",
         address: "PO Box 105544, Atlanta, GA 30348", amount: 19400,
