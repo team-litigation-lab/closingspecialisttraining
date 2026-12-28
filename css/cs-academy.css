@@ -505,6 +505,8 @@ html body .topbar .nav .nav-dd-m button:hover,html body .topbar .nav .nav-dd-m a
 .pxd-chip{border:1px solid var(--ac-line);background:#fff;color:var(--ac-navy);border-radius:999px;padding:7px 14px;font:800 14px var(--ac-head);cursor:pointer;}
 .pxd-chip:hover{border-color:var(--ac-amber);background:#FFF7ED;}
 .pxd-chip span{color:#D97706;}
+/* ✉️ Email's hint: the case's documents are in its 📁 Case File tab (there is no Case File chip of its own) */
+.pxd-chip small,.pxd-tool small{font:700 12px var(--ac-head);color:#475569;}
 .pxd-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;}
 .pxd-tab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;min-width:0;border:1px solid var(--ac-line);background:#fff;border-radius:10px;padding:7px 12px;cursor:pointer;color:var(--ac-navy);}
 .pxd-tab b{font:800 16px var(--ac-head);}

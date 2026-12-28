@@ -1,5 +1,8 @@
 /* 🧪 The Practice page, laid out as the Case Management course's (its 🧪 Practice page):
-     · the title bar (the trainee's 🗂 CaseWorX case beside it), then an "Any day" row: the tools and pages any day uses;
+     · the title bar (the trainee's 🗂 CaseWorX case beside it: the case comes first), then an "Any day" row: the tools any
+       day uses (✉️ Email, ✍️ Drafting Tool, 📊 Net Sheet). As on the Practice Lab's 🧰 Your tools, there is no 📁 Case File
+       or 📇 Case Profile of its own: the case's documents are in ✉️ Email's 📁 Case File tab (Email says so), and the Case
+       Profile is in the top bar;
      · Day 1–5 tabs (each with the day's activities done), then the picked day only:
      · ONE "🛠 Tools for this session" row: each tool the day's activities are worked in, once, opening on the day's
        first activity worked in it (CM's practice-tools rule); a locked day offers no tools;
@@ -13,7 +16,7 @@
 (function(){
   if(typeof window.viewPracticeLab !== "function") return;
   const KEY = "cs:labDay";
-  const TOOL = { file: ["📁", "Case File"], mail: ["✉️", "Email"], drafts: ["✍️", "Drafting Tool"], sheet: ["📊", "Net Sheet"] };
+  const TOOL = { mail: ["✉️", "Email"], drafts: ["✍️", "Drafting Tool"], sheet: ["📊", "Net Sheet"] }, DOCS = "with the 📁 Case File tab";
   const days = () => COURSE.days.filter((d) => labMods(d).length);
   function current(){
     const ds = days(); if(!ds.length) return null;
@@ -26,12 +29,18 @@
   }
   function pick(n){ state.labDay = Number(n); try{ localStorage.setItem(KEY, String(n)); }catch(e){} if(state.view === "practice") render(); }
   const locked = (d) => typeof window.dayLocked === "function" ? !!window.dayLocked(d) : false;
-  // the tools a day's activities are worked in: a job's steps (its Lien Desk tabs), a simulation's apps
+  // the tools a day's activities are worked in: a job's steps (its Lien Desk tabs), a simulation's apps. As on the Practice
+  // Lab's 🧰 Your tools, a job's 📁 Case File step is worked in ✉️ Email's window (its 📁 Case File tab holds the case's
+  // documents), so it is not a tool of its own: ✉️ Email names the tab when one of the day's jobs opens the documents.
+  // (Documents read in any of the case's windows count for every job: the Lien Desk keeps them on the case.)
   function toolsOf(d){
     const out = [], seen = new Set();
     labMods(d).forEach((m) => {
       const j = JOB(m) && CSJobs.JOBS ? CSJobs.JOBS[m.sim] : null;
-      if(j) (j.steps || []).forEach((s) => { const t = TOOL[s.go]; if(t && !seen.has(s.go)){ seen.add(s.go); out.push({ ic: t[0], name: t[1], on: `CSJobs.open('${m.id}','${s.go}')` }); } });
+      if(j){ const docs = !!(CSJobs.brief(m) || {}).docs;
+        (j.steps || []).forEach((s) => { const go = s.go === "file" ? "mail" : s.go, t = TOOL[go]; if(!t) return;
+          if(!seen.has(go)){ seen.add(go); out.push({ go, ic: t[0], name: t[1], on: `CSJobs.open('${m.id}','${go}')` }); }
+          if(go === "mail" && docs) out.find((x) => x.go === "mail").docs = true; }); }
       else { const b = window.CSPractice && CSPractice.brief ? CSPractice.brief(m) : null;
         ((b && b.apps) || []).forEach((a) => { if(a && !seen.has(a)){ seen.add(a); out.push({ ic: "", name: a, on: `goto('lab','${m.id}')` }); } }); }
     });
@@ -53,18 +62,18 @@
   window.viewPracticeLab = function(){
     if(window.CSJobs) CSJobs.sync();
     const ds = days(), n = current(), d = ds.find((x) => x.day === n), desk = HAS_DESK();
-    const anyDay = desk ? [["📁", "Case File", "goto('desk');LNDesk.tab('file')"], ["✉️", "Email", "goto('desk');LNDesk.tab('mail')"], ["✍️", "Drafting Tool", "goto('desk');LNDesk.tab('drafts')"], ["📊", "Net Sheet", "goto('desk');LNDesk.tab('sheet')"]]
-      .concat(window.CSCaseProfile ? [["📇", "Case Profile", "goto('caseprofile')"]] : []) : [];
+    // (✉️ Email with the 📁 Case File tab: no Case File or Case Profile chip, as on the Practice Lab's 🧰 Your tools)
+    const anyDay = desk ? [["✉️", "Email", "goto('desk');LNDesk.tab('mail')", DOCS], ["✍️", "Drafting Tool", "goto('desk');LNDesk.tab('drafts')"], ["📊", "Net Sheet", "goto('desk');LNDesk.tab('sheet')"]] : [];
     const tabs = ds.map((x) => { const ms = labMods(x), done = ms.filter((m) => labStatus(m).cls === "st-done").length;
       return `<button type="button" class="pxd-tab${x.day === n ? " on" : ""}${locked(x) ? " pxd-locked" : ""}" role="tab" aria-selected="${x.day === n}" onclick="CSLabDay.pick(${x.day})"><b>${locked(x) ? "🔒 " : ""}Day ${x.day}</b><small>${esc(x.title)}</small><i>${state.isAdmin && !state.traineeView ? `${ms.length} activit${ms.length === 1 ? "y" : "ies"}` : `${done} / ${ms.length} done`}</i></button>`; }).join("");
     const mods = d ? labMods(d) : [], tools = d && !locked(d) ? toolsOf(d) : [];
     return `<section class="lab-hub pxd"><p class="eyebrow">Practice Lab</p><h1>🧪 ${desk ? "Practice · Work Your Case" : "Practice · Real-World Simulations"}</h1>${desk && window.CSJobs && CSJobs.cwChip ? CSJobs.cwChip() : ""}
       <p class="lab-lead">${desk ? `You're the ${esc(COURSE.role || "Specialist")} on your assigned case. Every activity is a work order from the attorney, done in the real tools and graded automatically from your work.` : `You're the ${esc(COURSE.role || "Specialist")}. Every activity is a real-world simulation on John Doe's file, graded automatically.`}</p>
-      ${anyDay.length ? `<div class="pxd-any"><span class="pxd-k">Any day</span>${anyDay.map(([ic, t, on]) => `<button type="button" class="pxd-chip" onclick="${on}">${ic} ${t} <span aria-hidden="true">↗</span></button>`).join("")}</div>` : ""}
+      ${anyDay.length ? `<div class="pxd-any"><span class="pxd-k">Any day</span>${anyDay.map(([ic, t, on, sub]) => `<button type="button" class="pxd-chip" onclick="${on}">${ic} ${t}${sub ? ` <small>${sub}</small>` : ""} <span aria-hidden="true">↗</span></button>`).join("")}</div>` : ""}
       <div class="pxd-tabs" role="tablist">${tabs}</div>
       ${d ? `<div class="pxd-day">
         <div class="pxd-head"><h2>Day ${d.day} · ${esc(d.title)}</h2><span class="pxd-n">${mods.length} activit${mods.length === 1 ? "y" : "ies"}</span></div>
-        ${tools.length ? `<div class="pxd-tools"><span class="pxd-k">🛠 Tools for this session</span>${tools.map((t) => `<button type="button" class="pxd-tool" onclick="${t.on}">${t.ic ? t.ic + " " : ""}${esc(t.name)}</button>`).join("")}</div>` : ""}
+        ${tools.length ? `<div class="pxd-tools"><span class="pxd-k">🛠 Tools for this session</span>${tools.map((t) => `<button type="button" class="pxd-tool" onclick="${t.on}">${t.ic ? t.ic + " " : ""}${esc(t.name)}${t.docs ? ` <small>${DOCS}</small>` : ""}</button>`).join("")}</div>` : ""}
         ${!locked(d) && window.CSCalls ? CSCalls.dayRow(d) : ""}
         ${locked(d) ? `<div class="pxd-lock" role="note">${esc(window.lockMsg(d))}<ul>${mods.map((m) => `<li>${esc(JOB(m) ? CSJobs.brief(m).title : labTitle(m))}</li>`).join("")}</ul></div>`
           : `<div class="lab-grid pxd-grid" style="--pxd-cols:${Math.max(3, mods.length)}">${mods.map((m) => card(d, m)).join("")}</div>`}
