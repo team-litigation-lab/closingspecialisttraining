@@ -513,22 +513,38 @@ window.CS_PRACTICE = {
   const sims = () => window.CS_PRACTICE;
   const runs = {};   // module id -> { at, got: [[earned, worth] per step], answered, input }
   function simOf(m){ return sims()[m.sim]; }
-  function steps(sim){ return sim.scenarios.flatMap((s, si) => s.steps.map((st, k) => ({ si, k, st }))); }
+  function steps(sim){ return sim.scenarios.flatMap((s, si) => s.steps.map((st, k) => ({ si, k, st }))).map((x, i) => Object.assign(x, { i })); }
+  /* 🔀 The questions a run asks, in its order (r.ord: indices into steps). A Knowledge Check taken again asks each part's
+     questions in a new order (the parts keep theirs, so the process questions stay last); a 🎯 practice round (r.drill)
+     asks only the questions missed. A run with no order (a first attempt, a simulation) asks them as they're written. */
+  function plan(sim, r){
+    const all = steps(sim), o = r && r.ord;
+    if(Array.isArray(o) && o.length && (r.drill || o.length === all.length) && new Set(o).size === o.length && o.every((i) => Number.isInteger(i) && i >= 0 && i < all.length)) return o.map((i) => all[i]);
+    return all;
+  }
+  function deal(sim){
+    const all = steps(sim), out = [];
+    sim.scenarios.forEach((sc, si) => { const ix = all.filter((x) => x.si === si).map((x) => x.i);
+      for(let a = ix.length - 1; a > 0; a--){ const b = Math.floor(Math.random() * (a + 1)); [ix[a], ix[b]] = [ix[b], ix[a]]; }
+      out.push(...ix); });
+    return out;
+  }
   function worth(st){ return st.t === "fields" ? st.fields.length : st.t === "order" || st.t === "pick" ? st.items.length : 1; }
   /* 💾 A run in progress (a Knowledge Check part-way through, a simulation's steps so far) is kept on the trainee's
      account, progress:<id> inProgress[<module id>], each time an answer is given or the run moves on: a reload, another
      window or another day comes back on the same question with the answers and the score so far. It goes once the run
      is graded (practice[<module id>] then holds the result). */
-  const KEEP = ["at", "got", "answered", "input", "raw", "started", "pick", "perm", "mix"];
+  const KEEP = ["at", "got", "answered", "input", "raw", "started", "pick", "perm", "mix", "ord", "drill", "ans"];
   function keep(id){
     const st = window.state, m = window.moduleById && window.moduleById(id); if(!st || st.isAdmin || !st.progress || !m) return;
-    const r = runs[id], o = { sim: m.sim, saved: new Date().toISOString() }; KEEP.forEach((k) => { if(r[k] != null) o[k] = r[k]; });
+    const r = runs[id], o = { sim: m.sim, rev: (simOf(m) || {}).rev || 0, saved: new Date().toISOString() }; KEEP.forEach((k) => { if(r[k] != null) o[k] = r[k]; });
     st.progress.inProgress = Object.assign({}, st.progress.inProgress || {}, { [id]: o });
     if(typeof window.saveProgress === "function") window.saveProgress();
   }
   function kept(id){
     const st = window.state, m = window.moduleById && window.moduleById(id), o = st && !st.isAdmin && st.progress && (st.progress.inProgress || {})[id];
-    if(!o || !m || o.sim !== m.sim || !simOf(m) || !(o.at >= 0 && o.at < steps(simOf(m)).length)) return null;
+    // (a run of an older version of the sim, before its questions changed (rev), starts over: its answers were to other questions)
+    if(!o || !m || o.sim !== m.sim || !simOf(m) || (o.rev || 0) !== (simOf(m).rev || 0) || !(o.at >= 0 && o.at < plan(simOf(m), o).length)) return null;
     const r = { at: 0, got: [], answered: false, input: null }; KEEP.forEach((k) => { if(o[k] != null) r[k] = o[k]; });
     r.got = Array.isArray(r.got) ? r.got : []; return r;
   }
@@ -626,7 +642,8 @@ window.CS_PRACTICE = {
     return ["desk", "🧭 Your desk", "Decide"];
   }
   function dots(sim, r){
-    return `<span class="px-dots" aria-hidden="true">${sim.scenarios.map((s, si) => `<span class="${si < steps(sim)[r.at].si ? "done" : si === steps(sim)[r.at].si ? "on" : ""}"></span>`).join("")}</span>`;
+    const at = plan(sim, r)[r.at].si;
+    return `<span class="px-dots" aria-hidden="true">${sim.scenarios.map((s, si) => `<span class="${si < at ? "done" : si === at ? "on" : ""}"></span>`).join("")}</span>`;
   }
 
   // ✍️ The standard LSH Knowledge Check sheet: a navy header card, then a white worksheet card, centered.
@@ -642,12 +659,12 @@ window.CS_PRACTICE = {
   function html(m){
     const sim = simOf(m);
     if(!sim) return `<div class="empty">This practice session isn't set up yet.</div>`;
-    const r = run(m.id), all = steps(sim), prev = saved(m.id), kc = isCheck(sim);
+    const r = run(m.id), all = plan(sim, r), prev = saved(m.id), kc = isCheck(sim);
     if(r.at >= all.length) return doneHtml(m, sim, r);
     if(r.at === 0 && !r.started && kc) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">0 of ${all.length} answered</span><span class="px-pill">Not started</span></span></div>
       <div class="px-kc-intro"><p>${E(sim.intro)}</p>
       <p class="px-meta">${all.filter((x) => !x.st.proc).length} questions + ${all.filter((x) => x.st.proc).length} process questions · graded automatically, out of 100${prev ? ` · your best so far: <b>${prev.best}</b>` : ""}</p>
-      <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">Start the Knowledge Check →</button></div>`);
+      <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">Start the Knowledge Check →</button>${drillBtn(m, missedIx(sim, r, prev).length, true)}</div>`);
     if(r.at === 0 && !r.started) return `<div class="px-card px-intro"><h3>${icon(sim)} ${E(sim.title)}</h3>
       ${kc ? "" : sitesOf(sim).length ? `<p class="px-desk">🌐 You're the <b>${E(role())}</b> on the file, working on ${sitesOf(sim).map((x) => `<b>${E(x.name)}</b>`).join(" and ")}: LSH's training replicas of the real portals, with the case file beside you. Each document you request is issued into your case file as you go. Nothing you enter leaves this page.</p>` : `<p class="px-desk">🗂 You're the <b>${E(role())}</b> on the file. Each scenario lands on your desk as it would at work: read the case file, take the call or the email, run the numbers, write the entries, and decide within your authority.</p>`}
       <p>${E(sim.intro)}</p>
@@ -660,7 +677,7 @@ window.CS_PRACTICE = {
         ${st.proc ? `<div class="px-tag">🧭 Process question</div>` : ""}<p class="px-q">${E(st.q)}</p>${stepHtml(m, r, st)}</div>`
       : `<div class="px-card px-step px-app px-app-${app[0]}"><div class="px-app-bar"><span class="px-tl"><i></i><i></i><i></i></span><b>${app[1]}</b><span>${E(app[2])}</span></div><div class="px-app-body">${st.who ? channelHtml(st) : ""}
         <div class="px-move">Your move</div><p class="px-q">${E(st.q)}</p>${stepHtml(m, r, st)}</div></div>`;
-    if(kc) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${r.at + (r.answered ? 1 : 0)} of ${all.length} answered</span><span class="px-pill px-pill-on">In progress</span><span class="px-kc-count">Score so far: ${scoreOf(r)}</span></span></div>
+    if(kc) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${r.at + (r.answered ? 1 : 0)} of ${all.length} answered</span>${r.drill ? `<span class="px-pill px-pill-drill">🎯 Practice round · not graded</span>` : `<span class="px-pill px-pill-on">In progress</span><span class="px-kc-count">Score so far: ${scoreOf(r)}</span>`}</span></div>
       <div class="px-kc-task"><span class="px-sq"></span>${st.proc ? "🧭 Process question" : "Question"} ${r.at + 1} <small>of ${all.length}</small></div>
       <div class="px-work px-work-kc">${task}</div>`);
     return `<div class="px-head"><span class="mono">🎯 Scenario ${cur.si + 1} of ${sim.scenarios.length} ${dots(sim, r)} Step ${r.at + 1} of ${all.length}</span><span class="mono">Score so far: ${scoreOf(r)}</span></div>
@@ -737,18 +754,69 @@ window.CS_PRACTICE = {
     try{ const v = Function(`"use strict";return (${t});`)(); return typeof v === "number" && isFinite(v) ? Math.round(v * 10000) / 10000 : NaN; }catch(e){ return NaN; }
   }
 
+  /* 📋 After a run: each question missed, the answer given (and why it isn't right), the right answer and why. A Knowledge
+     Check also offers a 🎯 practice round of just those questions, and keeps them (practice[<module id>].missed: index
+     and words) so the trainer's ✍️ Answers shows them and the next practice round can still find them. */
+  const PASS = () => (window.CSScore || {}).PASS || 80;
+  const qKey = (st) => tidy((st.who ? st.who + (st.line ? " · " + st.line : "") + " · " : "") + st.q).slice(0, 200);
+  function missedIx(sim, r, prev){
+    const all = plan(sim, r);
+    if(r && r.at >= all.length && Array.isArray(r.got) && r.got.length) return all.filter((x, j) => r.got[j] && r.got[j][0] < r.got[j][1]).map((x) => x.i).sort((a, b) => a - b);   // (just finished: this run's)
+    const each = steps(sim), out = [];   // (else the last graded attempt's: by index, or by the words where the check has changed since)
+    ((prev || {}).missed || []).forEach((x) => { if(!Array.isArray(x)) return; const k = each[x[0]] && qKey(each[x[0]].st) === x[1] ? x[0] : each.findIndex((y) => qKey(y.st) === x[1]); if(k >= 0 && !out.includes(k)) out.push(k); });
+    return out.sort((a, b) => a - b);
+  }
+  const noRight = (t) => String(t || "").replace(/^Right[.!:,]?\s*/, "");
+  function gave(st, a){
+    const v = a ? a.v : null; if(v == null) return "";
+    if(st.t === "choice") return st.options[v] ? st.options[v].a : "";
+    if(st.t === "number") return (a.raw != null && tidy(a.raw) !== String(v) ? tidy(a.raw) + " = " : "") + fmt(st, v);
+    if(st.t === "fields") return st.fields.map((f, i) => `${f.label}: ${tidy((v || [])[i]) || "(blank)"}`).join(" · ");
+    if(st.t === "order") return "\n" + (Array.isArray(v) ? v : []).map((x, n) => `${n + 1}. ${st.items[x]}`).join("\n");
+    if(st.t === "pick") return st.items.filter((x, i) => (v || [])[i]).map((x) => x.a).join(" · ") || "(none picked)";
+    return "";
+  }
+  function rightOf(st){
+    if(st.t === "choice") return (st.options.find((o) => o.ok) || {}).a || "";
+    if(st.t === "number") return fmt(st, st.answer);
+    if(st.t === "fields") return st.fields.map((f) => `${f.label}: ${f.answer}`).join(" · ");
+    if(st.t === "order") return "Right order:\n" + st.items.map((x, n) => `${n + 1}. ${x}`).join("\n");
+    if(st.t === "pick") return "Right picks: " + st.items.filter((x) => x.ok).map((x) => x.a).join(" · ");
+    return "";
+  }
+  function reviewHtml(m, sim, r){
+    const all = plan(sim, r), miss = all.map((x, j) => [x, j]).filter(([x, j]) => r.got[j] && r.got[j][0] < r.got[j][1]);
+    if(!miss.length) return "";
+    const items = miss.map(([x, j]) => { const st = x.st, a = (r.ans || [])[j], mine = st.t === "choice" && a && st.options[a.v] ? st.options[a.v] : null;
+      const why = st.t === "choice" ? noRight((st.options.find((o) => o.ok) || {}).fb) : st.fb || "";
+      return `<li>${st.who ? `<span class="px-rvw-who">${E(st.who)}${st.line ? ` · “${E(st.line)}”` : ""}</span>` : ""}<p class="px-rvw-q">${E(st.q)}</p>
+        ${a ? `<p class="px-rvw-you">✗ You answered: ${E(gave(st, a))}${mine && mine.fb ? `<small>${E(mine.fb)}</small>` : ""}</p>` : ""}
+        <p class="px-rvw-ok">✅ ${E(rightOf(st))}${why ? `<small>${E(why)}</small>` : ""}</p></li>`; }).join("");
+    return `<button class="btn btn-ghost px-rvw-open" type="button" onclick="CSPractice.review('${m.id}')">📋 Review the ${miss.length} you missed</button>
+      <dialog class="px-rvw-dlg" id="px-rvw-${m.id}" aria-label="Review the questions you missed" onclick="if(event.target === this) this.close()"><div class="px-rvw-h"><b>📋 Review: the ${miss.length} you missed <small>· ${all.length - miss.length} of ${all.length} right</small></b><button class="btn btn-sm px-rvw-x" type="button" onclick="this.closest('dialog').close()">✕ Close</button></div><ol class="px-rvw-list">${items}</ol></dialog>`;
+  }
+  const rightCount = (sim, r) => { const all = plan(sim, r); return `${all.filter((x, j) => r.got[j] && r.got[j][0] >= r.got[j][1]).length} of ${all.length} right`; };
+  const drillBtn = (m, n, last) => n ? `<button class="btn btn-ghost" type="button" onclick="CSPractice.drill('${m.id}')">🎯 Practice the ${n} you missed${last ? " last time" : ""}</button>` : "";
+
   // ↩ graded: back to the trainee's day, where they are (index.html: continueDay)
   function dayBtn(m){ const n = window.dayOfModule ? window.dayOfModule(m.id) : null; return n && window.continueDay ? `<button class="btn btn-primary" type="button" onclick="continueDay('${m.id}')">Continue Day ${n} →</button> ` : ""; }
   function doneHtml(m, sim, r){
-    const s = scoreOf(r), prev = saved(m.id), all = steps(sim);
+    const s = scoreOf(r), prev = saved(m.id), all = plan(sim, r), pass = PASS(), nMiss = missedIx(sim, r).length;
     const per = isCheck(sim) ? "" : `<div class="px-review">${sim.scenarios.map((sc, si) => { const g = all.map((x, i) => [x, r.got[i]]).filter(([x, g]) => x.si === si && g); const e = g.reduce((a, [, x]) => a + x[0], 0), w = g.reduce((a, [, x]) => a + x[1], 0); const p = w ? Math.round(100 * e / w) : 0;
       return `<div class="px-rv ${p >= 80 ? "ok" : "bad"}"><span>${E(sc.title)}</span><b>${p}</b></div>`; }).join("")}</div>`;
+    if(isCheck(sim) && r.drill){ const right = all.filter((x, j) => r.got[j] && r.got[j][0] >= r.got[j][1]).length;
+      return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${all.length} of ${all.length} answered</span><span class="px-pill px-pill-drill">🎯 Practice round · not graded</span></span></div>
+      <div class="px-done"><h3>🎯 Practice round: ${right} of ${all.length} right</h3><p>Not graded: your Knowledge Check result stays as it was${prev ? ` (best <b>${prev.best}</b>/100)` : ""}. When you're ready, take the whole check again.</p>
+      <p class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${drillBtn(m, nMiss)}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Take the whole check again</button></p></div>`); }
+    // (passed: the best score counts, so a lower retake still passes once the best has)
+    const passed = (prev ? prev.best : s) >= pass;
     if(isCheck(sim)) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${all.length} of ${all.length} answered</span><span class="px-pill px-pill-done">Submitted</span></span></div>
-      <div class="px-done"><h3>Score: ${s}/100</h3><p>${s >= 80 ? "Well done: you know today's lessons." : "Go back over the feedback, then try again: aim for 80 or more."}${prev ? ` Your best: <b>${prev.best}</b> (${prev.runs} run${prev.runs === 1 ? "" : "s"}).` : ""}</p>
-      <p class="px-done-go">${dayBtn(m)}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Try again</button></p></div>`);
+      <div class="px-done"><h3>Score: ${s}/100</h3><p class="px-pass ${passed ? "ok" : "bad"}">${passed ? `✅ Passed: ${pass} or more${s < pass && prev ? ` (your best, ${prev.best}, counts)` : ""}` : `✗ Not passed yet: ${pass} to pass`} · ${rightCount(sim, r)}</p>
+      <p>${s >= pass ? "Well done: you know today's lessons." : nMiss ? "Go over what you missed, practice those questions, then take the check again." : "Go back over the feedback, then try again."}${prev ? ` Your best: <b>${prev.best}</b> (${prev.runs} run${prev.runs === 1 ? "" : "s"}).` : ""}</p>
+      <p class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${drillBtn(m, nMiss)}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Try again</button></p></div>`);
     return `<div class="px-card px-done"><h3>${icon(sim)} ${E(sim.title)}: ${s}/100</h3>${per}
       <p>${s >= 80 ? (isCheck(sim) ? "Well done: you know today's lessons." : "Well done: you worked the file the way the job needs it.") : "Go back over the feedback, then try again: aim for 80 or more."}${prev ? ` Your best: <b>${prev.best}</b> (${prev.runs} run${prev.runs === 1 ? "" : "s"}).` : ""}</p>
-      <p class="px-done-go">${dayBtn(m)}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Try again</button></p></div>`;
+      <p class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Try again</button></p></div>`;
   }
 
   // 📐 One screen: on a laptop or larger the step fits the stage without scrolling; its type steps down until it does.
@@ -793,14 +861,18 @@ window.CS_PRACTICE = {
     if(f) f.focus({ preventScroll: true });
     if(innerWidth < 1000 || innerHeight < 480){ const after = el.querySelector(".px-next, .px-done") || el.querySelector(".px-step"); if(after && after.scrollIntoView) after.scrollIntoView({ block: "nearest" }); }
   }
-  function record(id, st, earned){ const r = run(id); r.got[r.at] = [earned, worth(st)]; r.answered = true; if(st.issues){ r.newDoc = true; if(window.toast) window.toast("📄 New document in your case file: " + st.issues.title); } keep(id); }
-  function current(id){ const m = window.moduleById(id), sim = simOf(m); return steps(sim)[run(id).at].st; }
+  function record(id, st, earned){ const r = run(id); r.got[r.at] = [earned, worth(st)]; r.ans = Array.isArray(r.ans) ? r.ans : []; r.ans[r.at] = r.raw != null ? { v: r.input, raw: r.raw } : { v: r.input }; r.answered = true; if(st.issues){ r.newDoc = true; if(window.toast) window.toast("📄 New document in your case file: " + st.issues.title); } keep(id); }
+  function current(id){ const m = window.moduleById(id), sim = simOf(m), r = run(id); return plan(sim, r)[r.at].st; }
   function finish(id){
     const m = window.moduleById(id), r = run(id), s = scoreOf(r), st = window.state;
     if(st.isAdmin || !st.progress) return;
+    const drop = () => { if(st.progress.inProgress && st.progress.inProgress[id]){ st.progress.inProgress = Object.assign({}, st.progress.inProgress); delete st.progress.inProgress[id]; } };
+    if(r.drill){ drop(); window.saveProgress(true); return; }   // 🎯 a practice round isn't graded: the check's result stays as it is
     st.progress.practice = st.progress.practice || {};
     const p = st.progress.practice[id] || { best: 0, runs: 0 };
-    st.progress.practice[id] = { best: Math.max(p.best || 0, s), last: s, runs: (p.runs || 0) + 1, at: new Date().toISOString(), sim: m.sim };
+    // (missed: each question not fully right this time, by its index and its words, for the trainer's ✍️ Answers and a 🎯 practice round)
+    const missed = plan(simOf(m), r).map((x, j) => [x, r.got[j]]).filter(([x, g]) => g && g[0] < g[1]).map(([x]) => [x.i, qKey(x.st)]);
+    st.progress.practice[id] = { best: Math.max(p.best || 0, s), last: s, runs: (p.runs || 0) + 1, at: new Date().toISOString(), sim: m.sim, missed };
     if(st.progress.inProgress && st.progress.inProgress[id]){ st.progress.inProgress = Object.assign({}, st.progress.inProgress); delete st.progress.inProgress[id]; }   // (graded: no run in progress)
     window.saveProgress(true);   // (a result is saved at once, not a moment later: a reload or Sign out right after keeps it)
   }
@@ -966,6 +1038,23 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
 .px-review{display:flex;flex-direction:column;gap:6px;max-width:720px;margin:0 auto 12px;}
 .px-rv{display:flex;justify-content:space-between;gap:12px;padding:6px 14px;border-radius:10px;font-weight:800;font-size:${K("17px")};}
 .px-rv.ok{background:#E3F3EA;color:#0E5A3A;} .px-rv.bad{background:#FBE4E1;color:#8A1C12;}
+.px-pill-drill{background:#E0E7FF;color:#3730A3;}
+.px-pass{display:inline-block;border-radius:9999px;padding:${K("4px")} ${K("14px")};font-weight:900 !important;font-size:${K("15px")} !important;}
+.px-pass.ok{background:#DCFCE7;color:#15803D;} .px-pass.bad{background:#FBE4E1;color:#8A1C12;}
+.px-done-go{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;}
+.px-rvw-dlg{width:min(940px, 94vw);max-height:88vh;border:0;border-radius:16px;padding:0;box-shadow:0 24px 64px rgba(15,23,42,.35);text-align:left;color:#1E293B;}
+.px-rvw-dlg::backdrop{background:rgba(15,23,42,.55);}
+.px-rvw-h{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:#1E2340;color:#fff;font-size:19px;font-weight:900;}
+.px-rvw-h small{font-weight:700;color:#CBD5E1;font-size:15px;}
+.px-rvw-x{background:#fff;color:#1E2340;font-weight:800;}
+.px-rvw-list{margin:0;padding:6px 26px 20px 50px;}
+.px-rvw-list li{margin:16px 0;padding-bottom:14px;border-bottom:1px solid #E2E8F0;font-size:17px;}
+.px-rvw-list li:last-child{border-bottom:0;}
+.px-rvw-list p{margin:5px 0;font-size:17px;font-weight:800;line-height:1.4;}
+.px-rvw-who{display:block;font-size:14px;font-weight:800;color:#475569;}
+.px-rvw-q{color:#1E2340;font-weight:900 !important;font-size:18px !important;}
+.px-rvw-you{color:#8A1C12;} .px-rvw-ok{color:#0E5A3A;} .px-rvw-you, .px-rvw-ok{white-space:pre-line;}
+.px-rvw-list small{display:block;margin-top:2px;font-weight:600;color:#334155;font-size:15.5px;}
 `;
   if(typeof document !== "undefined" && document.getElementById && document.createElement && !document.getElementById("px-style")){ const s = document.createElement("style"); s.id = "px-style"; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
 
@@ -979,7 +1068,7 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
     doc(id, i){ const r = run(id); r.doc = i; const el = document.getElementById("px-" + id); if(!el) return; el.querySelectorAll(".px-paper").forEach((x) => { x.hidden = i >= 0 && Number(x.dataset.i) !== i; }); const pp = el.querySelector(".px-papers"); if(pp) pp.classList.toggle("px-spread", i < 0); el.querySelectorAll(".px-tray button").forEach((b, j) => { b.classList.toggle("on", j === i + 1); b.setAttribute("aria-selected", String(j === i + 1)); }); fit(el); },
     sims: () => sims(), steps: (sim) => steps(sim), fieldOk, evalNum, fit,
     html: (m) => { setTimeout(() => fit(document.getElementById("px-" + m.id)), 0); return `<div class="px-box" id="px-${m.id}">${html(m)}</div>`; },
-    start(id){ const r = run(id); r.started = true; keep(id); redraw(id); },
+    start(id){ const r = run(id), sim = simOf(window.moduleById(id)); r.started = true; if(isCheck(sim) && saved(id) && !r.ord && !r.at) r.ord = deal(sim); keep(id); redraw(id); },
     choose(id, i){ const st = current(id), r = run(id); if(r.answered) return; r.input = i; record(id, st, st.options[i].ok ? 1 : 0); redraw(id); },
     checkFields(id){ const st = current(id), r = run(id); const v = st.fields.map((f, i) => (document.getElementById(`px-${id}-f${i}`) || {}).value || "");
       if(v.some((x) => !x.trim())){ window.toast("Fill in every box first."); return; }
@@ -996,12 +1085,16 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
       if(r.pick.length === st.items.length){ r.input = r.pick; record(id, st, r.pick.filter((x, j) => x === j).length); }
       redraw(id); },
     unpick(id){ const r = run(id); r.pick = (r.pick || []).slice(0, -1); redraw(id); },
-    next(id){ const r = run(id), m = window.moduleById(id), n = steps(simOf(m)).length;
+    next(id){ const r = run(id), m = window.moduleById(id), n = plan(simOf(m), r).length;
       r.at++; r.answered = false; r.input = null; r.raw = null; r.pick = null; r.perm = null; r.mix = null;
       if(r.at >= n) finish(id); else keep(id); redraw(id); },
-    reset(id){ runs[id] = { at: 0, got: [], answered: false, input: null, started: true }; keep(id); redraw(id); },
+    reset(id){ const sim = simOf(window.moduleById(id)); runs[id] = { at: 0, got: [], answered: false, input: null, started: true }; if(isCheck(sim)) runs[id].ord = deal(sim); keep(id); redraw(id); },
+    review(id){ const d = document.getElementById("px-rvw-" + id); if(d && d.showModal && !d.open) d.showModal(); },
+    // 🎯 Practise just the questions missed: not graded, so the check's result stays as it is
+    drill(id){ const sim = simOf(window.moduleById(id)), ix = missedIx(sim, run(id), saved(id)); if(!ix.length) return;
+      runs[id] = { at: 0, got: [], answered: false, input: null, started: true, ord: ix, drill: true }; keep(id); redraw(id); },
     score: (id) => scoreOf(run(id)),
     // Where a run is: the step index, how many steps, and the step itself (the checks play every sim with it).
-    where(id){ const m = window.moduleById(id), all = steps(simOf(m)), r = run(id); return { at: r.at, n: all.length, started: !!r.started, step: all[r.at] ? all[r.at].st : null }; }
+    where(id){ const m = window.moduleById(id), r = run(id), all = plan(simOf(m), r); return { at: r.at, n: all.length, started: !!r.started, drill: !!r.drill, step: all[r.at] ? all[r.at].st : null }; }
   };
 })();

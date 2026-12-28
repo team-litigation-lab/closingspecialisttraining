@@ -149,6 +149,7 @@ Object.assign(window.CS_PRACTICE, {
 
   "cs2-check": {
     title: "Day 2 Knowledge Check",
+    rev: 2,
     intro: "Check what you learned today about health insurance subrogation, the HI subro workflow and PIP.",
     scenarios: [
       {
@@ -184,6 +185,74 @@ Object.assign(window.CS_PRACTICE, {
             { a: "So the insurer doesn't notify the defendant about the health insurance, which could lead to a lien on the file", ok: true, fb: "Right. If the subrogation department insists on it, decide whether to release it; a Lien Protection Letter can stand in." },
             { a: "Because the health insurer already has them", fb: "It doesn't, and you keep it that way: sharing them can lead the insurer to notify the defendant." },
             { a: "Because sharing insurance details is illegal", fb: "It isn't illegal. It's avoided so the insurer doesn't go to the defendant, which can put a lien on the file." }
+          ] },
+          { t: "choice", q: "What is health insurance subrogation?", options: [
+            { a: "The health insurer's process for getting repaid, by the at-fault party or its insurance, for the medical expenses it paid for its insured's injury", ok: true, fb: "Right. When someone else is legally responsible for the injury, the health insurer has the right to recover what it paid." },
+            { a: "The client's right to have his health insurer pay the at-fault driver's share", fb: "It runs the other way: the health insurer recovers what it paid from the at-fault party or its insurance." },
+            { a: "A discount the hospital gives patients who have no insurance", fb: "Subrogation is the insurer's right to be repaid for the medical expenses it paid when another party is liable." }
+          ] },
+          { t: "choice", q: "Why do you make sure John Doe's hospital bills are submitted to his health insurance?", options: [
+            { a: "So the health insurer can deny the claims later", fb: "It's the opposite: the bills get paid, at a discount, so John isn't left with the whole expense." },
+            { a: "Health insurance usually pays a discounted amount, so John isn't left owing the full medical bills", ok: true, fb: "Right. What health insurance pays is usually a discounted amount compared with what John would owe on the full bills." },
+            { a: "It makes the hospital's lien bigger", fb: "Submitting the bills to health insurance means they're paid at a discount, instead of John owing them in full." }
+          ] },
+          { t: "choice", q: "John Doe was treated in the ER on the day of the accident. Why does his hospital bill need to reach his health insurance soon?", options: [
+            { a: "It doesn't: a claim can go to health insurance any time before the case settles", fb: "There's usually a limit. Providers often have 30 to 90 days from the date of loss to submit the claim." },
+            { a: "The health insurer needs the settlement amount before it pays", fb: "The bill is submitted for payment now. Providers often have only 30 to 90 days from the date of loss to submit it." },
+            { a: "Providers often have a limited time, typically 30 to 90 days from the date of loss, to submit a claim to the health insurance", ok: true, fb: "Right. Some plans allow more than 90 days, but the aim is the same: every hospital bill goes to health insurance, not to John." }
+          ] },
+          { t: "choice", q: "John Doe is represented. Who usually recovers his health plan's payments?", options: [
+            { a: "A subrogation company working for the health insurer, with the law firm", ok: true, fb: "Right. Subrogation companies recover the costs for the insurer: from the at-fault party's insurance directly, or with the law firm when the client is represented." },
+            { a: "John Doe's treating doctor", fb: "Providers bill; they don't recover the plan's payments. A subrogation company does, working with the law firm." },
+            { a: "Nobody: once John is represented, the plan loses its right", fb: "Representation doesn't end the plan's right. Its subrogation company works with the law firm to recover." }
+          ] },
+          { t: "choice", q: "How do you find out how to send the LOR and HIPAA, and whether John Doe's plan handles subrogation itself?", options: [
+            { a: "Ask the at-fault driver's insurer", fb: "Keep the defendant's insurer out of it. Call Member Services on the back of John's health insurance card." },
+            { a: "Call Member Services, on the number on the back of John's health insurance card", ok: true, fb: "Right. Ask how to send the LOR and HIPAA and whether they handle subrogation, and don't give out the defendant's insurance or claim number." },
+            { a: "Wait for the health plan to write to the firm", fb: "Don't wait. Call Member Services on the back of the HI card and get what you need to send the letter." }
+          ] },
+          { t: "choice", q: "What does the Letter of Representation do in a health insurance subrogation claim?", options: [
+            { a: "It asks the plan to confirm the lien balance", fb: "That's a balance verification. The LOR shows the firm represents John and sends all communication to the attorney." },
+            { a: "It releases the plan's lien", fb: "Only the plan can release its lien. The LOR establishes the representation and directs communication to the attorney." },
+            { a: "It shows the firm represents John Doe and directs all communication to the attorney", ok: true, fb: "Right. It goes to the subrogation department with a signed HIPAA form, and you make sure it was received." }
+          ] },
+          { t: "pick", q: "Which facts from John Doe's intake point to a health insurance subrogation claim? Select all that apply.", items: [
+            { a: "An ambulance (EMS) took him from the scene", ok: true },
+            { a: "He was treated in a hospital emergency room", ok: true },
+            { a: "X-rays and a CT scan were taken", ok: true },
+            { a: "His car was towed to a body shop" },
+            { a: "His health insurance paid for his treatment", ok: true }
+          ], fb: "EMS or an ambulance, the hospital, the treatments and procedures, and the health insurance are what you look for. The tow is property damage." },
+          { t: "choice", q: "You're editing the Letter of Subrogation. What must it say?", options: [
+            { a: "How you're sending it: by fax, first-class mail or email", ok: true, fb: "Right. State the method you're using, then attach the signed HIPAA (insert or combine it in Nitro)." },
+            { a: "The settlement amount", fb: "The settlement comes much later. The letter states how it's being sent, and goes with the signed HIPAA." },
+            { a: "The defendant's policy limits", fb: "Don't share the defendant's insurance details with the plan. State how you're sending the letter." }
+          ] },
+          { t: "choice", q: "A hospital bill shows John Doe's health plan paid $2,340.00 for his ER visit, but that claim isn't on the plan's lien. What do you send?", options: [
+            { a: "Wait a month, then request the lien again", fb: "Waiting is for a claim the plan is still processing. This bill shows the plan already paid: send an Abundance Letter with the medical bill." },
+            { a: "A Removal Request", fb: "A Removal Request takes an unrelated claim off. This claim is related and paid but missing: send an Abundance Letter." },
+            { a: "An Abundance Letter, with the medical bill", ok: true, fb: "Right. When a bill shows a health insurance payment that isn't on the lien, send the Abundance Letter with the medical bill." }
+          ] },
+          { t: "choice", q: "The health plan's lien includes a 2025 dermatology visit from before the accident. What do you do?", options: [
+            { a: "Send a Removal Request for the unrelated claim", ok: true, fb: "Right. Unrelated claims come off the lien with a Request for Removal." },
+            { a: "Send an Abundance Letter", fb: "An Abundance Letter is for a paid, related claim that's missing. An unrelated claim needs a Removal Request." },
+            { a: "Leave it: the plan decides what's on its lien", fb: "Check every claim against the accident. An unrelated one comes off with a Removal Request." }
+          ] },
+          { t: "number", unit: "$", tol: 0.01, answer: 6040, q: "John Doe's lien lists the hospital ($4,210.00), the ER physician ($650.00), radiology ($1,180.00) and a 2025 dermatology visit from before the accident ($295.00). The plan approves your Removal Request. What is the corrected lien?", fb: "$4,210.00 + $650.00 + $1,180.00 = $6,040.00: the unrelated $295.00 comes off. Update the lien amount in the Health Insurance tab." },
+          { t: "choice", q: "An unrelated $35.00 lab charge is on the lien, and getting it removed would take hours of calls and records requests. What does the lesson say?", options: [
+            { a: "Fight every unrelated charge, whatever it takes", fb: "Pick your battles. Weigh the bill's amount against the work it takes to remove it." },
+            { a: "Weigh the bill's amount against the work it takes to remove it: some bills aren't worth fighting", ok: true, fb: "Right. That's the cost-benefit analysis: pick your battles." },
+            { a: "Ask John Doe to call the plan about it", fb: "Removing charges is the firm's job, not the client's. Weigh the amount against the work, and pick your battles." }
+          ] },
+          { t: "choice", q: "Reviewing the subrogation lien ledger, what do you check?", options: [
+            { a: "Only the total at the bottom", fb: "Go line by line: the dates and services must link to the accident, and you check for missing bills." },
+            { a: "That the dates and services link to the accident, and whether any bills are missing", ok: true, fb: "Right. Research unfamiliar providers online to see if they're connected to the collision, and request bills and records when you need them (for the demand, for example)." },
+            { a: "John Doe's premium payments", fb: "Premiums aren't on the lien. Check that each date and service links to the accident, and look for missing bills." }
+          ] },
+          { t: "choice", q: "John Doe's health insurer paid his medical expenses, and he has UM/UIM coverage. What can the insurer do?", options: [
+            { a: "Nothing more: a health insurer can recover only from the at-fault driver's insurer", fb: "After paying, the health insurer can also assert its subrogation claim against any available UM/UIM coverage." },
+            { a: "Assert its subrogation claim to recover what it paid from the UM/UIM coverage", ok: true, fb: "Right. The health insurer looks to any UM/UIM coverage that might be available." },
+            { a: "Cancel John's policy", fb: "That isn't how it works. The insurer asserts its subrogation claim against any available UM/UIM coverage." }
           ] }
         ]
       },
@@ -200,6 +269,24 @@ Object.assign(window.CS_PRACTICE, {
             { a: "Request the final lien (some companies want the settlement information first), and update the disbursement sheet", ok: true, fb: "Right. Never issue settlement proceeds without the final payoff letter." },
             { a: "Pay the initial lien amount", fb: "The initial lien can change. Request the final lien before anything is paid." },
             { a: "Close the subrogation claim: the plan was notified", fb: "The claim stays open until the final lien is paid. Request the final lien now." }
+          ] },
+          { t: "order", proc: true, q: "Put the start of the HI subro workflow in order.", items: [
+            "Check the intake for the MVA questionnaire",
+            "Confirm whether John was transported to a hospital, and by which EMS",
+            "Call Member Services on the back of the HI card",
+            "Set up the health subro information in the CMS",
+            "Generate the Letter of Subrogation and attach the signed HIPAA",
+            "Send the letter with the HI card by fax, email or regular mail"
+          ] },
+          { t: "choice", proc: true, q: "The initial lien arrives from the subrogation company. What do you do first?", options: [
+            { a: "Pay it so the plan is satisfied", fb: "Don't pay from an initial lien: it can change. Save it, update the amount, and check every claim against the bills." },
+            { a: "Save it in the Health Insurance tab of the CMS, update the lien amount, and check every claim against the medical bills", ok: true, fb: "Right. Then send an Abundance Letter for a paid claim that's missing, or a Removal Request for an unrelated one." },
+            { a: "Forward it to John Doe to pay", fb: "Liens are paid from the settlement, and the firm reviews them first: save it, update the amount, check it against the bills." }
+          ] },
+          { t: "choice", proc: true, q: "Member Services tells you a separate subrogation company handles recoveries for John Doe's plan. What do you do next?", options: [
+            { a: "Get the subrogation company's details and send it the Letter of Subrogation, the signed HIPAA and the HI card", ok: true, fb: "Right. The letter goes to whoever handles the plan's subrogation. Then confirm receipt within 15 to 30 days." },
+            { a: "Send the letter to Member Services anyway", fb: "Member Services told you who handles it. Send the letter, HIPAA and HI card to that subrogation company." },
+            { a: "Stop: if the plan doesn't handle it, there's no lien", fb: "The lien still exists: a subrogation company handles it for the plan. Send your letter there." }
           ] }
         ]
       }
@@ -361,6 +448,7 @@ Object.assign(window.CS_PRACTICE, {
 
   "cs3e-check": {
     title: "Day 3 Knowledge Check",
+    rev: 2,
     intro: "Check what you learned today about ERISA plans, Medicare, Medicaid and VA liens.",
     scenarios: [
       {
@@ -402,11 +490,28 @@ Object.assign(window.CS_PRACTICE, {
             { a: "As a federal recovery claim: request the itemized charges, and resolve it with the VA before disbursing", ok: true, fb: "Right. Only accident-related care is reimbursed, negotiation is very limited, and the lien isn't closed until the release is confirmed." },
             { a: "John Doe handles it after the settlement", fb: "The claim is paid from the recovery. Resolve it before funds go out." },
           ] },
+          { t: "pick", q: "Which of these point to a self-funded ERISA plan? Select all that apply.", items: [
+            { a: "The employer is listed as the Plan Sponsor", ok: true },
+            { a: "The Summary Plan Description (SPD) says the plan is self-funded", ok: true },
+            { a: "Claims are paid from an employer benefit fund", ok: true },
+            { a: "The card has a BCBS logo" },
+            { a: "The insurance company pays the claims from its own funds" }
+          ], fb: "The employer as Plan Sponsor, an SPD that says self-funded, and claims paid from an employer benefit fund all point to a self-funded ERISA plan. A BCBS or UHC logo doesn't tell you either way, and when the insurance company pays the claims, the plan is fully insured: state law governs the reduction." },
+          { t: "choice", who: "EOB", line: "Claims administered by UMR · Group: Harbor Point Logistics Employee Benefit Plan", q: "What does UMR's name on this EOB tell you?", options: [
+            { a: "UMR is a primary ERISA third-party administrator (TPA): the plan is most likely self-funded ERISA, so request the plan documents to confirm", ok: true, fb: "Right. A TPA or ASO usually means ERISA. Meritain is another primary ERISA TPA." },
+            { a: "UMR is the recovery vendor, so it controls the lien", fb: "UMR administers the plan; it isn't a recovery vendor like Rawlings or Equian. And the plan's rights come from the plan document, not a vendor." },
+            { a: "UMR is an insurance company, so state law governs the reduction", fb: "UMR is a third-party administrator. A TPA or ASO usually means a self-funded ERISA plan: request the plan documents." }
+          ] },
+          { t: "choice", q: "John Doe's ERISA plan has a Summary Plan Description (SPD) that mentions a reimbursement right, but the full plan document is missing or doesn't match the SPD. How can that help John?", options: [
+            { a: "It can't: the SPD alone always decides the lien", fb: "Under ERISA, enforcement requires clear and consistent plan terms. A gap between the SPD and the plan document is a reason to ask for a reduction." },
+            { a: "Under ERISA, enforcement requires clear and consistent plan terms, so the gap can support a reduction", ok: true, fb: "Right. The administrator may agree to reduce the lien for lack of definitive language. Escalate to the attorney: never negotiate an ERISA lien without approval." },
+            { a: "The lien is void, so the settlement can be disbursed without paying it", fb: "It doesn't void the lien. It's a reason to ask for a reduction, with the attorney's approval, before anything is disbursed." }
+          ] }
         ]
       },
       {
         title: "Medicare, Medicaid & the VA",
-        brief: ["Answer each question from the Medicare, Medicaid and VA slides."],
+        brief: ["Answer each question from the Medicare, Medicaid and VA slides and the Medicaid Lien Guide."],
         steps: [
           { t: "choice", q: "Why is Medicare's lien letter so important to resolve before disbursing?", options: [
             { a: "If Medicare isn't repaid, it can recover its payments from anyone who received the settlement money, the law firm included, and double damages from the primary plan (the insurer)", ok: true, fb: "Right. Under 42 CFR 411.24(g) Medicare recovers the amount from any entity that received payment from the primary payer, including the attorney; the double damages of the Medicare Secondary Payer Act run against the primary plan that should have paid." },
@@ -442,12 +547,23 @@ Object.assign(window.CS_PRACTICE, {
             { a: "A new Letter of Representation", fb: "The LOR opened the claim. At settlement, Medicare asks for the Settlement Detail Document." },
             { a: "The Settlement Detail Document, so it can work out what it's owed and whether the case qualifies for a reduction", ok: true, fb: "Right. The settlement details (gross amount, fees and costs) drive Medicare's final demand." },
             { a: "An Abundance Letter", fb: "An Abundance Letter is for a paid claim missing from a lien. Medicare's final demand needs the Settlement Detail Document." }
+          ] },
+          { t: "choice", who: "Letter", line: "Benefits Coordination & Recovery Center · Final Demand · Medicare beneficiary: John Doe · Amount due: $3,184.50", q: "How long do you have to pay it?", options: [
+            { a: "60 days from the Final Demand", ok: true, fb: "Right. Medicare's deadline is 60 days from the Final Demand. Pay it, get the proof of satisfaction, and upload it to the case file." },
+            { a: "Until John Doe's share has gone out", fb: "Medicare is paid before John's share goes out, within 60 days of the Final Demand." },
+            { a: "The state's rules decide", fb: "That's Medicaid. Medicare is federal: 60 days from the Final Demand." }
+          ] },
+          { t: "number", unit: "$", tol: 0.01, answer: 14000, q: "John Doe's Florida case settles for $40,000.00, with $2,000.00 in taxable costs. Medicaid paid $15,000.00. Using the Florida formula in the Medicaid Lien Guide, how much does Medicaid take?", fb: "Fees are deemed 25%: $10,000.00. $40,000.00 − $10,000.00 − $2,000.00 = $28,000.00, and Medicaid takes half: $14,000.00, which is under its cap of what it paid ($15,000.00). The attorney can ask an administrative judge for a lower amount." },
+          { t: "choice", q: "John Doe's VA lien is large, and he's facing hardship. What can you expect from the VA?", options: [
+            { a: "The same room to negotiate as an ERISA plan", fb: "Negotiation with the VA is very limited compared with ERISA, and most reductions need attorney review." },
+            { a: "Maybe a reduction for hardship or under its statutory formulas, but negotiation is very limited and most reductions need attorney review", ok: true, fb: "Right. Only accident-related care is reimbursed, so review the itemized charges too." },
+            { a: "The VA has to waive its lien when a client is facing hardship", fb: "Nothing makes the VA waive it. It may allow a hardship reduction, but negotiation is very limited and most reductions need attorney review." }
           ] }
         ]
       },
       {
         title: "Process questions",
-        brief: ["Choose what you would do next on the job."],
+        brief: ["Put the day's workflows in order, and pick the next step."],
         steps: [
           { t: "order", proc: true, q: "Put Medicare's lien workflow in order.", items: [
             "Identify Medicare involvement: age 65+, SSDI, ESRD or ALS",
@@ -468,6 +584,16 @@ Object.assign(window.CS_PRACTICE, {
             { a: "Tell John Doe the plan won't budge", fb: "Don't share ERISA opinions with the client. Follow the escalation flow: supervisor review comes next." },
             { a: "Ask for a supervisor review", ok: true, fb: "Right. Phone call to the adjuster, then supervisor review, then a written justification, then attorney escalation." },
             { a: "Go straight to the attorney", fb: "The attorney is the last step. After the adjuster's no, ask for a supervisor review, then send a written justification." }
+          ] },
+          { t: "choice", proc: true, q: "The state Medicaid agency's final lien claims more than the medical part of John Doe's settlement. What do you do?", options: [
+            { a: "Flag it for the attorney, and hold the disputed amount in trust", ok: true, fb: "Right. Allocation arguments (Ahlborn, Wos, Gallardo) are the attorney's: you flag them, and hold the disputed amount in trust." },
+            { a: "Pay the full amount so the case can close", fb: "Medicaid's recovery is limited to the settlement's medical part. Flag it for the attorney, and hold the disputed amount in trust." },
+            { a: "Pay only the medical part yourself, and send the rest to John Doe", fb: "Don't decide the allocation yourself or release the disputed money: flag it for the attorney, and hold the disputed amount in trust." }
+          ] },
+          { t: "choice", proc: true, who: "VA itemized charges", line: "John Doe · Emergency care and MRI after the accident · Routine diabetes follow-up", q: "What do you do before the VA's lien is paid?", options: [
+            { a: "Pay it all: the VA decides what's related", fb: "Only accident-related treatment can be reimbursed. Ask the VA to take the diabetes follow-up off, with the documentation." },
+            { a: "Ask the VA to take off the diabetes follow-up, with the records that show it isn't accident-related", ok: true, fb: "Right. Only accident-related care can be reimbursed: review the itemized charges for accident relation, dates of service and services not covered, and keep the documentation." },
+            { a: "Have John Doe pay for the diabetes care out of his share", fb: "Unrelated care shouldn't be on the lien at all. Ask the VA to take it off, with the documentation." }
           ] }
         ]
       }
