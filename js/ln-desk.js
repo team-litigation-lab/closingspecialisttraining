@@ -52,6 +52,10 @@ const gross = (c) => r2(c.settlements.reduce((s, x) => s + x.amount, 0));
 const feeOf = (c) => r2(gross(c) * rate(c.fee.pct));
 const costsOf = (c) => r2(c.costs.reduce((s, x) => s + x.amount, 0));
 const reducible = (p) => p.reduce && p.reduce.floor != null;
+// a lien whose figure is set by a formula, not negotiated: Medicare's Final Demand (its procurement-cost reduction, once the
+// settlement is reported) and a workers' comp lien (the statute's share of the fees and costs). A Reduction Request to one
+// gets the formula figure back, whatever it asked for.
+const formulaLien = (p) => !!(p && p.lien && reducible(p) && (/medicare/i.test(p.type || "") || /workers' comp/i.test(p.type || "")));
 const outdated = (c) => c.payees.filter((p) => p.onFile);
 
 /* ---------- the trainee's desk ---------- */
@@ -330,7 +334,7 @@ function checkSheet(stage){
     if(!r && y.want === 0) return;
     items.push({ what: `${y.p.name}${stage === "initial" ? " · balance owed" : " · agreed reduction"}`, got, want: y.want, missing: !r,
       why: stage === "initial" ? (y.p.lien ? "The lien or payoff on the letter on file." : y.p.onFile && y.p.onFile.reconcile ? "Total charges less the PIP payments on the PIP log (the provider's ledger hasn't posted them all) and any adjustments." : "Total charges less the payments and adjustments on the bill on file.")
-        : (y.want === 0 ? "$0.00: waived, or nothing is owed." : reducible(y.p) && w.got.approved[y.p.id] != null ? "The amount the payee agreed to in writing (its reply)." : y.p.reduce && y.p.reduce.policy === "contract" ? "The updated payoff: funding companies don't reduce." : y.p.reduce && y.p.reduce.policy === "statute" ? "A statutory lien: paid in full." : "Its current balance (no reduction agreed).") });
+        : (y.want === 0 ? "$0.00: waived, or nothing is owed." : reducible(y.p) && w.got.approved[y.p.id] != null ? (formulaLien(y.p) ? (/medicare/i.test(y.p.type) ? "Medicare's Final Demand: its procurement-cost formula, not a negotiation." : "The statute's figure: the lien's share of the fees and costs.") : "The amount the payee agreed to in writing (its reply).") : y.p.reduce && y.p.reduce.policy === "contract" ? "The updated payoff: funding companies don't reduce." : y.p.reduce && y.p.reduce.policy === "statute" ? "A statutory lien: paid in full." : "Its current balance (no reduction agreed).") });
   });
   items.push({ what: stage === "initial" ? "Total balances owed (medical + non-medical)" : "Total agreed (medical + non-medical)", got: stage === "initial" ? r2(o.medBal + o.nonBal) : r2(o.medRed + o.nonRed), want: x.total, why: "The sum of the rows." });
   items.push({ what: x.netLabel, got: stage === "initial" ? o.netBefore : o.net, want: x.net, why: "Settlement – fees – expenses – medical – non-medical." });
@@ -428,6 +432,33 @@ function csIssues(c, w){
   const o = sheetCalc(w.sheet.cells);
   if(Math.abs(o.net - num(d.net)) >= 0.005) issues.push(`The net must match your Net Sheet exactly (your sheet: ${money(o.net)})`);
   return issues;
+}
+/* 🏛 a statutory lien's answer to a Reduction Request: by the kind of lien. Medicaid: the state statute's formula (Florida:
+   Fla. Stat. § 409.910(11)(f): fees deemed 25%, then half of what remains after fees and taxable costs, capped at what
+   Medicaid paid); child support: not reducible. */
+function statuteReply(c, p, bal){
+  if(/medicaid/i.test(p.type || "")){
+    const g = gross(c), cap = r2((g - g * 0.25 - costsOf(c)) / 2), fl = /florida/i.test((c.venue || {}).state || "");
+    return `Good day,\n\nThis is ${fl ? "Florida" : "the state's"} Medicaid's statutory lien${fl ? " (Fla. Stat. § 409.910)" : ""}. It isn't negotiated by reduction request: the statute's formula sets the recovery. Attorney's fees are deemed 25% of the recovery; Medicaid takes half of what remains after those fees and the taxable costs, capped at what Medicaid paid. On this settlement: (${money(g)} − ${money(g * 0.25)} − ${money(costsOf(c))}) ÷ 2 = ${money(cap)}${cap >= bal ? `, more than the ${money(bal)} Medicaid paid, so the lien is paid in full: please remit ${money(bal)}` : `, less than the ${money(bal)} Medicaid paid: please remit ${money(cap)}`} from the settlement proceeds, with written notice of the settlement, before anything is disbursed. Our final lien letter follows in writing.` + sig("Third Party Liability Unit", p.name);
+  }
+  return `Good day,\n\nThis is a statutory lien for unpaid child support. It is not subject to reduction. Please remit ${money(bal)} from the settlement proceeds, payable as stated on the notice.` + sig("Enforcement Unit", p.name);
+}
+/* 🏛 Medicare and a workers' comp lien answer a Reduction Request with their formula's figure (formulaLien): Medicare's Final
+   Demand once the settlement is reported (42 C.F.R. § 411.37), a WC lien its statutory share of the fees and costs. */
+function formulaReply(c, w, p, d, cur, re, lf, from){
+  const g = gross(c), fee = feeOf(c), costs = costsOf(c), floor = p.reduce.floor, ask = num(d.requested), mc = /medicare/i.test(p.type);
+  const pct = Math.round((fee + costs) / g * 10000) / 100, unrounded = r2(cur.balance * (1 - (fee + costs) / g));
+  const near = Math.abs(ask - floor) >= 0.005 && (Math.abs(ask - unrounded) < 0.005 || Math.abs(ask - floor) < 1);
+  w.got.approved[p.id] = floor; w.got.answered[p.id] = true;
+  const nv = /nevada/i.test((c.venue || {}).state || "");
+  const body = mc
+    ? `Good day,\n\nMedicare doesn't negotiate its recovery by reduction request. With the settlement reported (gross ${money(g)}, attorney's fees ${money(fee)}, costs ${money(costs)}), our Final Demand, attached, applies Medicare's procurement-cost reduction (42 C.F.R. § 411.37): (fees + costs) ÷ gross = ${pct.toFixed(2)}% off the related conditional payments of ${money(cur.balance)}, so ${money(floor)} is due.${near ? ` Your figure, ${money(ask)}, differs only by the rounding of the share; the Final Demand's amount is the one to pay.` : ""} Payment is due within 60 days of this demand; interest is waived if it's paid in full by then. Beyond the formula, a waiver or compromise is requested in writing after the demand, or the demand may be appealed.` + sig("Benefits Coordination & Recovery Center", p.name)
+    : `Good day,\n\nA workers' compensation lien isn't negotiated by reduction request: ${nv ? "under Nevada law (NRS 616C.215)" : "by statute"} the carrier's lien bears its share of the attorney's fees and costs: (${money(fee)} + ${money(costs)}) ÷ ${money(g)} = ${pct.toFixed(2)}% off the ${money(cur.balance)} lien, so ${money(floor)} is due from the settlement proceeds.${near ? ` Your figure, ${money(ask)}, differs only by rounding; ${money(floor)} is the amount to pay.` : ""} The carrier also takes its credit against future benefits as the statute provides.` + sig("Lien Unit", p.name);
+  const title = mc ? "Final Demand" : "Statutory Lien Amount";
+  const letter = wrap(title, `${org(p)}<h1>${title}</h1><table class="meta"><tr><td><b>${mc ? "Beneficiary" : "Claimant"}:</b> ${E(lf)}</td><td><b>Date of ${mc ? "injury" : "loss"}:</b> ${E(c.dol)}</td><td><b>Date:</b> ${E(todayStr())}</td></tr></table>
+    <table><tr><th>Item</th><th class="m">Amount</th></tr><tr><td>${mc ? "Related conditional payments" : "Lien (medical and wage benefits paid)"}</td><td class="m">${money(cur.balance)}</td></tr><tr><td>Gross settlement</td><td class="m">${money(g)}</td></tr><tr><td>Attorney's fees + costs</td><td class="m">${money(r2(fee + costs))}</td></tr><tr><td>Procurement-cost share (${pct.toFixed(2)}%)</td><td class="m">–${money(r2(cur.balance - floor)).slice(1)}</td></tr><tr class="tot"><td>AMOUNT DUE</td><td class="m">${money(floor)}</td></tr></table>
+    <p>${E(p.reduce.why || "")}</p>`);
+  deliver(w, Object.assign({ subject: re, body, att: [{ kind: "reply", ref: "approval-" + p.id, name: `${title} · ${p.name}`, html: letter }] }, from), 2600);
 }
 function tasks(stage){
   const c = CASE(), w = W(), sent = (w.mail || []).filter((m) => m.dir === "out"), inbox = (w.mail || []).filter((m) => m.dir === "in");
@@ -581,10 +612,11 @@ function respond(c, w, out){
     if(!p.reduce || p.reduce.floor == null){
       const zero = cur.balance <= 0;
       deliver(w, Object.assign({ subject: re, body: zero ? `Good day,\n\nThis account has a $0.00 balance: it was paid by the patient's health insurance with the contractual adjustment applied. Nothing is owed from the settlement.` + sig("Billing Department", p.name)
-        : p.reduce.policy === "statute" ? `Good day,\n\nThis is a statutory lien for unpaid child support. It is not subject to reduction. Please remit ${money(cur.balance)} from the settlement proceeds, payable as stated on the notice.` + sig("Enforcement Unit", p.name)
+        : p.reduce.policy === "statute" ? statuteReply(c, p, cur.balance)
         : `Good day,\n\nWe are unable to reduce this amount: our payoff is contractual under the funding agreement the client signed. The payoff of ${money(cur.balance)} is good for 30 days from today. Please remit from the settlement proceeds.` + sig("Payoff Department", p.name) }, from));
       return;
     }
+    if(formulaLien(p)){ formulaReply(c, w, p, d, cur, re, lf, from); return; }
     const ask = num(d.requested), floor = p.reduce.floor, approved = ask >= floor ? r2(Math.min(ask, cur.balance)) : floor;
     w.got.approved[p.id] = approved; w.got.answered[p.id] = true;
     const letter = wrap("Reduction approval", `${org(p)}<h1>${ask >= floor ? "Reduction Accepted" : "Counter-Offer"}</h1><table class="meta"><tr><td><b>Patient:</b> ${E(lf)}</td><td><b>Date of loss:</b> ${E(c.dol)}</td><td><b>Date:</b> ${E(todayStr())}</td></tr></table>
@@ -810,7 +842,7 @@ function vDrafts(c, w){
   } else {
     const p = cur.p, d = w.drafts.rr[p.id] = w.drafts.rr[p.id] || {};
     issues = d.file ? rrValid(c, w, p) : [];
-    form = `<p class="ld-muted">${p.reduce && p.reduce.floor == null ? (p.reduce.policy === "zero" ? "Check the bill first: is anything owed?" : p.reduce.policy === "statute" ? "A statutory lien: check the notice before you ask." : "Funding companies rarely reduce: their payoff is contractual. You can still ask.") : "Waive the balance (to $0.00) or reduce it."}</p>
+    form = `<p class="ld-muted">${formulaLien(p) ? (/medicare/i.test(p.type) ? "Medicare doesn't negotiate: the letter reports the settlement (gross, fees, costs) and asks for the Final Demand at its procurement-cost formula. Put the formula's figure as the amount." : "A statutory lien: it bears its share of the fees and costs by formula, not negotiation. Put the formula's figure as the amount.") : p.reduce && p.reduce.floor == null ? (p.reduce.policy === "zero" ? "Check the bill first: is anything owed?" : p.reduce.policy === "statute" ? "A statutory lien: check the notice before you ask." : "Funding companies rarely reduce: their payoff is contractual. You can still ask.") : "Waive the balance (to $0.00) or reduce it."}</p>
       ${fld(d, "file", "File name", `MED - ${p.name.split(" —")[0]} - Reduction Request (your first name)`)}${fld(d, "date", "Date", todayStr())}${fld(d, "via", "Via", "VIA EMAIL: " + p.email)}
       ${fld(d, "client", "Client/Patient", `${c.client.first} ${c.client.last}`.toUpperCase())}${p.lien ? "" : fld(d, "pip", "PIP Payment(s)", "from the PIP log")}${fld(d, "dob", "Date of Birth")}${fld(d, "dol", "Date of Loss", "mm/dd/yyyy")}
       ${fld(d, "balance", "Balance Due")}${fld(d, "requested", "Reduce the balance to (0.00 to waive)")}`;
