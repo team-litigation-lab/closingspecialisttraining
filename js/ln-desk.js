@@ -239,13 +239,13 @@ function govOf(c){
   return { mil,
     va: mil.va ? { name: "Dana Whitfield · VA Office of General Counsel, Revenue Law Group", short: "VA Revenue Law Group", contact: "Dana Whitfield, Paralegal Specialist",
       email: "dana.whitfield@va-rlg.example", claimNo: "VA-RLG-" + ref, visit: addDays(c.dol, 12), amount: 412, on, served: mil.served,
-      address: "Office of General Counsel · Revenue Law Group · 810 Vermont Avenue NW, Washington, DC 20420" } : null,
+      address: "Revenue Law Group · 810 Vermont Avenue NW, Washington, DC 20420" } : null,
     tri: mil.tri ? Object.assign({ name: "TRICARE East · Third Party Liability (contractor)", short: "TRICARE TPL", email: "tpl@tricare-east.example", claimNo: "TPL-" + ref,
       sent: on, due: addDays(on, 35), signer: c.client.guardian ? c.client.guardian.split(" (")[0] : `${c.client.first} ${c.client.last}` }, mil.tri) : null };
 }
 function docVaNotice(c){
   const g = govOf(c).va;
-  return wrap("VA Notice of Claim", `<div class="org">Department of Veterans Affairs · Office of General Counsel</div><div class="orgsub">Revenue Law Group · ${E(g.address)}</div><h1>Notice of Claim</h1>
+  return wrap("VA Notice of Claim", `<div class="org">Department of Veterans Affairs · Office of General Counsel</div><div class="orgsub">${E(g.address)}</div><h1>Notice of Claim</h1>
   <table class="meta"><tr><td><b>Veteran:</b> ${E(c.client.first)} ${E(c.client.last)}</td><td><b>VA claim no.:</b> ${E(g.claimNo)}</td></tr><tr><td><b>Date of injury:</b> ${E(c.dol)}</td><td><b>Date:</b> ${E(g.on)}</td></tr></table>
   <p>Our records show that the above veteran received VA care after the injury of ${E(c.dol)}. The United States has a right to recover the reasonable charges for care of a non-service-connected injury: under the Federal Medical Care Recovery Act (42 U.S.C. § 2651) from the person at fault, and under 38 U.S.C. § 1729 from insurers (auto liability, no-fault and PIP, workers' compensation).</p>
   <p><b>First step:</b> to meet your duty to notify the VA, complete and return the <b>Request for VA Billing</b>. We will then send a ledger of billed charges for the injury-related care, normally within 60 days. Please don't follow up before then.</p>
