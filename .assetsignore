@@ -5,6 +5,10 @@ wrangler.json
 .github
 .git
 cards/build_pages.py
+# course material no page loads (served to anyone before): the lesson cards, the research notes and reports
+cards
+research_notes
+reports
 plan
 *.whl
 # build-only files (the site never fetches them): deck sources, Canva links, build scripts

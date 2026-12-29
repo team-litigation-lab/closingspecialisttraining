@@ -8,7 +8,9 @@
        whose it was (put back if it is removed);
      • copy, cut, right-click, dragging and text selection are off outside form fields (typing, pasting and selecting in
        an input, a textarea or an editable box still work, and so does the course's own drag-and-drop: draggable="true");
-     • printing, Save Page and View Source are off (Ctrl/⌘+P, S, U; a printed page is blank);
+     • printing, Save Page and View Source are off (Ctrl/⌘+P, S, U; a printed page is blank), except a trainee's own
+       record (their scorecard, their performance page): its Print button calls  lshNoCopy.printOwn()  instead of
+       window.print(), which lets that one print through, watermark and all;
      • Print Screen and the screenshot shortcuts the page can see (Win+Shift+S, ⌘+Shift+3/4/5, Alt+Print Screen) blank
        the page for a moment, empty the clipboard and say screenshots aren't allowed.
    A web page can't stop the system's own screenshot tools or a camera; the watermark is what makes those traceable.
@@ -17,11 +19,12 @@
    document shown in an iframe's srcdoc). */
 (function () {
   if (window.lshNoCopy) return;
-  var on = false, who = "", markEl = null, styleEl = null, shadeEl = null, observer = null, shadeTimer = 0;
+  var on = false, printingOwn = 0, who = "", markEl = null, styleEl = null, shadeEl = null, observer = null, shadeTimer = 0;
   var MSG = "Screenshots, copying and printing aren't allowed for trainees: the course material stays in the course.";
 
   function editable(t) {
-    for (var el = t; el && el.nodeType === 1; el = el.parentElement) {
+    // a selection starts on the text itself, not on the box around it
+    for (var el = t && t.nodeType === 3 ? t.parentElement : t; el && el.nodeType === 1; el = el.parentElement) {
       var tag = el.tagName;
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || el.isContentEditable) return true;
     }
@@ -97,8 +100,11 @@
         "html.lsh-no-copy input,html.lsh-no-copy textarea,html.lsh-no-copy select,html.lsh-no-copy [contenteditable]," +
         "html.lsh-no-copy [contenteditable] *{-webkit-user-select:text;user-select:text}" +
         "html.lsh-no-copy img,html.lsh-no-copy video{-webkit-user-drag:none}" +
-        "@media print{html.lsh-no-copy body>*{display:none!important}" +
-        "html.lsh-no-copy body::before{content:'Printing is not available for trainees.';display:block;font:700 18px Arial,sans-serif;color:#1E2340;padding:40px}}";
+        "@media print{html.lsh-no-copy:not(.lsh-print-own) body>*{display:none!important}" +
+        "html.lsh-no-copy:not(.lsh-print-own) body::before{content:'Printing is not available for trainees.';display:block;font:700 18px Arial,sans-serif;color:#1E2340;padding:40px}" +
+        // 🖨 a trainee's own record (printOwn): it prints, with the watermark on every page and no notice or shade
+        "html.lsh-print-own #lsh-no-copy-mark{-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
+        "html.lsh-print-own #lsh-no-copy-toast,html.lsh-print-own #lsh-no-copy-shade{display:none!important}}";
     }
     if (!styleEl.parentNode) (document.head || document.documentElement).appendChild(styleEl);
   }
@@ -167,7 +173,7 @@
     if (e.type === "dragstart" && courseDrag(e.target)) return;
     e.preventDefault(); if (e.type === "contextmenu") notice();
   }
-  function onPrint() { if (on) notice(); }
+  function onPrint() { if (on && !printingOwn) notice(); }
 
   document.addEventListener("keydown", onKey, true);
   document.addEventListener("keyup", function (e) { if (on && ((e.key || "").toLowerCase() === "printscreen" || e.keyCode === 44)) shade(); }, true);
@@ -203,6 +209,26 @@
       on = role === "trainee" || role === "t";
       who = on ? String(user.name || "").trim().slice(0, 60) : "";
       apply();
+    },
+    // 🖨 print the trainee's OWN record (their scorecard, their performance page): call it from that page's Print button
+    // in place of window.print(). For a trainee it lifts the print blanking for this one print (the watermark still
+    // prints) and puts it back after; for anyone else it is just window.print(). Ctrl/⌘+P stays off.
+    printOwn: function () {
+      if (!on) { window.print(); return; }
+      var root = document.documentElement, done = false, timer = 0;
+      function end() {
+        if (done) return;
+        done = true; printingOwn = 0;
+        clearTimeout(timer);
+        window.removeEventListener("afterprint", end);
+        root.classList.remove("lsh-print-own");
+      }
+      printingOwn = 1;
+      root.classList.add("lsh-print-own");
+      placeMark();
+      window.addEventListener("afterprint", end);
+      timer = setTimeout(end, 60000);          // in case the browser never says the print is over
+      try { window.print(); } catch (e) { end(); }
     },
     get active() { return on; }
   };

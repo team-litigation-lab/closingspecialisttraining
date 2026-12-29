@@ -645,7 +645,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.22pg2"></script>
 <script src="/js/cs-course.js?v=2026.12.29q4"></script>
-<script src="/js/lsh-scorecard.js?v=2026.12.29bold"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
+<script src="/js/lsh-scorecard.js?v=2026.12.29bold-print"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
 <script src="/js/lsh-admin-shell.js?v=2026.12.29bold"></script>   <!-- 🛡 Admin in the EA / PA sections -->
 <script src="/js/cs-tracking.js?v=2026.12.29bold"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
 <script src="/js/cs-scorecard-setup.js?v=2026.12.22qa"></script>
@@ -1929,7 +1929,7 @@ function moduleBody(m){
   }
   if(m.kind === "files"){
     // the handouts as the Foundational Training presents them: what to do beside numbered cards, each opening in the
-    // pop-out viewer (Ctrl/Cmd-click opens it in a new tab)
+    // pop-out viewer (Ctrl/Cmd-click opens a Drive file in a new tab; a handout PDF, behind the sign-in, always opens in the viewer)
     const solo = !/group/i.test(m.note || "");
     const cards = m.items.map((x, j) => `<a class="ho-card viewer-link" data-kind="doc" data-title="${esc(x.title)}" href="${esc(/^\/[a-z0-9/_.-]+\.pdf$/i.test(x.link) ? x.link : fileSrc(x.link, true))}"><span>${j + 1}</span><b>${esc(x.title)}</b><i>Open</i></a>`).join("");
     return `<div class="ho-wrap">
@@ -2072,7 +2072,7 @@ function copyText(t){ try{ navigator.clipboard.writeText(t).then(() => toast("Co
 function copyAnswers(id){ const m = moduleById(id); copyText(answersText(m, answersOf(id))); }
 
 /* ---------- 📚 lesson decks kept on this site (kind "slides", js/cs-decks.js) ---------- */
-// A handout kept on this site ("/handouts/…pdf") opens as it is; a Drive file opens in Drive's viewer.
+// A handout kept on this site ("/handouts/…pdf", served to a signed-in session only: js/ln-viewer.js fetches it with the token); a Drive file opens in Drive's viewer.
 function fileSrc(link, page){ const l = String(link || ""); return /^\/[a-z0-9/_.-]+\.pdf$/i.test(l) ? l : page ? lnEmbed.page("video", l) : lnEmbed.video(l); }
 // A lesson deck, without its closing "Thank You" slide: the day isn't over when a deck ends.
 const DECK_CACHE = {};
@@ -2089,10 +2089,11 @@ function slideGo(id, delta){
   if(!t || t.type !== "module" || t.module.id !== id) return false;
   stepTo(j); return true;
 }
+// (the full deck it comes from, a handout PDF behind the sign-in, is linked for a trainer only)
 function slideText(id){
   const m = moduleById(id), deck = m && deckOf(m); if(!deck) return;
   const sl = deck.slides[slideAt(m)];
-  overlay(`<div class="mh-day">📝 Slide ${sl.n} of ${deck.slides.length}${sl.section ? " · " + esc(sl.section) : ""}</div><div class="mh-title">${esc(sl.title)}</div>`, (sl.text.length ? `<ul class="slide-text">${sl.text.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : `<p>This slide is a picture with no text of its own.</p>`) + (sl.from ? `<p style="margin-top:10px;font-size:13px">From <b>${esc(sl.from)}</b>${sl.handout ? ` · <a href="${esc(sl.handout)}" target="_blank" rel="noopener">open the full deck ↗</a>` : ""}</p>` : ""));
+  overlay(`<div class="mh-day">📝 Slide ${sl.n} of ${deck.slides.length}${sl.section ? " · " + esc(sl.section) : ""}</div><div class="mh-title">${esc(sl.title)}</div>`, (sl.text.length ? `<ul class="slide-text">${sl.text.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : `<p>This slide is a picture with no text of its own.</p>`) + (sl.from ? `<p style="margin-top:10px;font-size:13px">From <b>${esc(sl.from)}</b>${sl.handout && state.isAdmin ? ` · <a class="viewer-link" data-kind="doc" data-title="${esc(sl.from)}" href="${esc(sl.handout)}">open the full deck ↗</a>` : ""}</p>` : ""));
 }
 function curSlidesModule(){ const d = dayByNum(state.dayNum), s = d && stepsOf(d)[state.step || 0]; return s && s.type === "module" && s.module.kind === "slides" ? s.module : null; }
 
@@ -2316,7 +2317,7 @@ function render(){
   if(state.view !== "login") setTimeout(() => { [].forEach.call(document.documentElement.children, (el) => { if(el.tagName === "DIV" && el.style.zIndex === "2147483000") el.remove(); }); }, 150);
 })();
 </script>
-<script src="/js/ln-viewer.js?v=2026.11.12"></script>
+<script src="/js/ln-viewer.js?v=2026.12.29h"></script>
 <script src="/js/ln-deck.js?v=2026.11.26"></script>
 <script src="/js/ln-desk.js?v=2026.12.29q5m"></script>
 <script src="/js/cs-case-profile.js?v=2026.12.29q5m"></script>
@@ -2326,7 +2327,7 @@ function render(){
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js?v=2026.12.29bold"></script>
 <!-- 🛡 no copying, printing or screenshot shortcuts for a trainee, and a watermark with their name (a trainer or admin is unrestricted, 👁 Switch View too; the same file in every LSH course) -->
-<script src="/js/lsh-no-copy.js?v=2026.12.29q4"></script>
+<script src="/js/lsh-no-copy.js?v=2026.12.29-print"></script>
 <script src="/js/lsh-no-copy-wire.js?v=1"></script>
 <link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.29bold">
 <link rel="stylesheet" href="/css/cs-fit.css?v=2026.12.22nav">
