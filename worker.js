@@ -176,6 +176,23 @@ async function claudeReview(env, system, user, schema, usable) {
    back; a call's lines never spend one of its calls (only its debrief does). A call's opening line returns its ticket, so a
    call already going is debriefed even once the day's calls run out (aicalldone:<nonce> keeps that to once a call), up to
    AI_CALL_TICKET_GRACE such debriefs a day (aicallgrace:<day>:<id>), so opening calls to keep their tickets buys no extra calls. */
+/* 🚦 one AI request at a time for each trainee and endpoint (aibusy:review|call:<id>), so the day's limits hold: KV has no atomic count, so many
+   requests sent at once could all read the same count before any of them added one. The hold is written, read back after
+   a moment (the last of several writers wins, the others step aside) and cleared when the request ends; it lapses by
+   itself after AI_HOLD_SECS (longer than a Claude call and the gateway after it), so a lost clear never shuts anyone out
+   for long. Returns null when another request of the trainee's is running. */
+const AI_HOLD_SECS = 200;
+async function aiHold(kv, what, id) {
+  const k = `aibusy:${what}:${String(id).slice(0, 120)}`, now = Date.now();
+  const held = String((await kv.get(k)) || "").split(".");
+  if (held.length === 2 && Number(held[1]) > now) return null;
+  const mine = Array.from(crypto.getRandomValues(new Uint8Array(8)), (x) => (x % 36).toString(36)).join("") + "." + (now + AI_HOLD_SECS * 1000);
+  await kv.put(k, mine, { expirationTtl: AI_HOLD_SECS });
+  await new Promise((r) => setTimeout(r, 150));
+  if ((await kv.get(k)) !== mine) return null;
+  return { release: async () => { try { if ((await kv.get(k)) === mine) await kv.delete(k); } catch (e) {} } };
+}
+const AI_BUSY = (what) => json({ error: what, code: "ai-busy" }, 429);
 const AI_CALL_DAILY_LIMIT = 20;
 const AI_CALL_TURN_LIMIT = 400;
 // past the day's calls, a started call's ticket debriefs it, but at most this many a day: tickets can't be hoarded for extra calls
@@ -783,7 +800,7 @@ export default {
          review goes straight to the Claude API (claudeReview above); otherwise, or if that call fails, through the Training
          Portal's shared AI gateway (AI_GATEWAY_SECRET, the same value as the Portal's). With neither, the answer is 501 and
          the work order keeps its rule-based grade alone. */
-      if (path === "/api/ai-review") {
+      if (path === "/api/ai-review") { let hold = null; try {
         const hasClaude = !!String(env.ANTHROPIC_API_KEY || "").trim(), hasGateway = !!String(env.AI_GATEWAY_SECRET || "").trim();
         if (!hasClaude && !hasGateway) return json({ error: "AI review is not switched on for this program yet.", code: "ai-off" }, 501);
         // Billed per call: only a trainer or a trainee still on the program (not archived, rejected or unapproved).
@@ -794,6 +811,8 @@ export default {
           if (!me || me.approved !== true || me.archived || me.rejected) return json({ error: "AI review is for trainees on the program." }, 403);
           // 🧾 at most AI_DAILY_LIMIT reviews a day for each trainee (aiuse:<day>:<id>, kept 2 days): a page or a script
           // that submits over and over can't run up the bill. Seven work orders with a few resubmits fit easily.
+          hold = await aiHold(kv, "review", tok.id);
+          if (!hold) return AI_BUSY("Another AI review of yours is still running. Wait for it to finish, then submit again.");
           useKey = `aiuse:${etNow(new Date()).date}:${tok.id}`;
           const used = Number(await kv.get(useKey)) || 0;
           if (used >= AI_DAILY_LIMIT) return json({ error: "That's today's AI writing reviews used up. Your work is saved with its work grade; submit again tomorrow for a writing review.", code: "ai-limit" }, 429);
@@ -845,7 +864,7 @@ export default {
         try { const t = String(data.text || ""); out = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); } catch (e) {}
         if (!usable(out)) return json({ error: "The AI review came back unreadable. Submit again to retry." }, 502);
         return answer(out, data.model);
-      }
+      } finally { if (hold) await hold.release(); } }
 
       /* ---------- 🎧 Live Calls: the counterpart's next line, and the call's debrief (js/cs-calls.js) ----------
          kind "status": is the AI on, and how many debriefed calls are left today (no AI call, nothing counted).
@@ -862,7 +881,7 @@ export default {
          The trainee's words reach the AI fenced as data (CALL_FENCE). Claude first (claudeCall), else or then the Portal's
          gateway; 501 ai-off with neither. Only an answer that came back counts toward the day's quota (a turn toward
          AI_CALL_TURN_LIMIT, a debrief toward AI_CALL_DAILY_LIMIT). */
-      if (path === "/api/ai-call") {
+      if (path === "/api/ai-call") { let hold = null; try {
         const hasClaude = !!String(env.ANTHROPIC_API_KEY || "").trim(), hasGateway = !!String(env.AI_GATEWAY_SECRET || "").trim();
         const b = await bodyOf(request);
         const kind = ["status", "turn", "debrief"].includes(b.kind) ? b.kind : "";
@@ -874,6 +893,10 @@ export default {
           trainee = true;
           const day = etNow(new Date()).date;
           callKey = `aicall:${day}:${tok.id}`; turnKey = `aicallturn:${day}:${tok.id}`; graceKey = `aicallgrace:${day}:${tok.id}`;
+          if (kind !== "status" && (hasClaude || hasGateway)) {
+            hold = await aiHold(kv, "call", tok.id);
+            if (!hold) return AI_BUSY("Your last request is still being answered. Wait a moment, then try again.");
+          }
         }
         const usedCalls = trainee ? Number(await kv.get(callKey)) || 0 : 0;
         const leftNow = (used) => trainee ? Math.max(0, AI_CALL_DAILY_LIMIT - used) : null;
@@ -1035,7 +1058,7 @@ export default {
         try { const t = String(data.text || ""); out = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1)); } catch (e) {}
         if (!usable(out)) return fail({ error: "The AI's answer came back unreadable. Try again.", code: "ai-unreadable" }, 502);
         return answer(out, data.model);
-      }
+      } finally { if (hold) await hold.release(); } }
 
       /* ---------- 🕘 automatic Time In: a trainee's first visit today (see checkIn) ---------- */
       if (path === "/api/checkin") {
