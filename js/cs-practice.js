@@ -905,11 +905,12 @@ window.CS_PRACTICE = {
       return `<div class="px-card px-done"><h3>🎯 Practice round: ${right} of ${all.length} right</h3>${prog(false)}<p>Not graded: your simulation score stays as it was${prev ? ` (best <b>${prev.best}</b>/100)` : ""}. ${next(false)}</p>
       <div class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${again}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Run the whole simulation again</button></div></div>`; }
     const passed = (prev ? prev.best : s) >= pass;
-    // (each part of the check: its questions right, the same count as "X of Y right", in green when the part's points reach the pass
-    // mark, as the score counts them: so a check not passed always shows the part to go over)
+    // (each part of the check: its questions right, the same count as "X of Y right", and its share of the points, in green
+    // when that share reaches the pass mark, as the score counts them: so a check not passed always shows the part to go over)
     const parts = sim.scenarios.length > 1 ? `<p class="px-kc-parts">${sim.scenarios.map((sc, si) => { const g = all.map((x, j) => x.si === si && r.got[j]).filter(Boolean);
       const ok = g.filter((x) => x[0] >= x[1]).length, w = g.reduce((a, x) => a + x[1], 0), pc = w ? Math.round(100 * g.reduce((a, x) => a + x[0], 0) / w) : 0;
-      return g.length ? `<span class="px-kc-part ${pc >= pass ? "ok" : "bad"}" title="${pc}% of this part's points">${E(sc.title)} <b>${ok}/${g.length}</b></span>` : ""; }).join("")}</p>` : "";
+      // (the colour follows the part's points, so the chip shows them too: 4/5 right can be 70% of the points on one day and 90% on another)
+      return g.length ? `<span class="px-kc-part ${pc >= pass ? "ok" : "bad"}" title="${ok} of ${g.length} right · ${pc}% of this part's points (green from ${pass}%)">${E(sc.title)} <b>${ok}/${g.length}</b> · <b class="px-kc-pc">${pc}%</b></span>` : ""; }).join("")}</p>` : "";
     if(isCheck(sim)) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${all.length} of ${all.length} answered</span><span class="px-pill px-pill-done">Submitted</span></span></div>
       <div class="px-done"><h3>Score: ${s}/100</h3><p class="px-pass ${passed ? "ok" : "bad"}">${passed ? `✅ Passed: ${pass} or more${s < pass && prev ? ` (your best, ${prev.best}, counts)` : ""}` : `✗ Not passed yet: ${pass} to pass`} · ${rightCount(sim, r)}</p>${parts}
       <p>${s >= pass ? "Well done: you know today's lessons." : nMiss ? "Go over what you missed, practice those questions, then take the check again." : "Go back over the feedback, then try again."}${prev ? ` Your best: <b>${prev.best}</b> (${prev.runs} run${prev.runs === 1 ? "" : "s"}).` : ""}</p>
@@ -1290,8 +1291,9 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
       r.at++; r.answered = false; r.input = null; r.raw = null; r.pick = null; r.perm = null; r.mix = null;
       if(r.at >= n) finish(id); else keep(id); redraw(id); },
     reset(id){ const sim = simOf(window.moduleById(id)); runs[id] = { at: 0, got: [], answered: false, input: null, started: true }; if(isCheck(sim)) runs[id].ord = deal(sim); keep(id); redraw(id); },
-    review(id){ const d = document.getElementById("px-rvw-" + id); if(d && d.showModal && !d.open) d.showModal(); },
-    look(id){ const d = document.getElementById("px-look-" + id); if(d && d.showModal && !d.open) d.showModal(); },
+    // (index.html dialogOpened: Back closes the dialog, not the Knowledge Check)
+    review(id){ const d = document.getElementById("px-rvw-" + id); if(d && d.showModal && !d.open){ d.showModal(); if(window.dialogOpened) window.dialogOpened(d); } },
+    look(id){ const d = document.getElementById("px-look-" + id); if(d && d.showModal && !d.open){ d.showModal(); if(window.dialogOpened) window.dialogOpened(d); } },
     // 🎯 Practise just the questions missed: not graded, so the check's result stays as it is
     // (the ones already right in an earlier practice round sit it out, unless every one has been, or all is asked: then every question missed)
     drill(id, all){ const sim = simOf(window.moduleById(id)), prev = saved(id), r0 = run(id), miss = r0.drill && prev ? missedIx(sim, null, prev) : missedIx(sim, r0, prev), left = leftIx(sim, miss, prev), ix = all || !left.length ? miss : left; if(!ix.length) return;

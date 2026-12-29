@@ -195,11 +195,20 @@ function docHipaa(c){
   return wrap("HIPAA Authorization", `${letterhead()}<h1>HIPAA Authorization (signed)</h1><p>I, <b>${E(c.client.first)} ${E(c.client.last)}</b>, authorize my health plan and medical providers to release my billing, claims and payment information related to the accident of ${E(c.dol)} to ${E(F.name)}, my attorneys.</p>
   <div class="box">Signed: ${E(c.client.first)} ${E(c.client.last)} · on file with the retainer</div>`);
 }
-/* 🎖 VA and TRICARE (a course with the "gov-plans" job, from its day on): two government letters land on the file. The VA
-   facility's Revenue Office sends its itemized charges on request; the trainee disputes the visit that wasn't accident-related
-   and gets the VA's No Claim letter. TRICARE's contractor wants the DD Form 2527: the client completes and signs it, it goes
-   back to TRICARE, and TRICARE's determination comes back in writing. Both end at $0.00 in writing, so the Net Sheet and
-   the Case Activity rounds are unchanged; nothing is disbursed on a government payer's silence. */
+/* 🎖 VA and TRICARE (a course with the "gov-plans" job, from its day on): who the client is to each, from the case (milOf),
+   and the two government letters that land on the file when they apply.
+   · VA, as the course teaches it: the claim is asserted by the VA Office of General Counsel's Revenue Law Group (the Federal
+     Medical Care Recovery Act, 42 U.S.C. § 2651, against the person at fault; 38 U.S.C. § 1729 against insurers). Its Notice
+     of Claim names the trainee's Revenue Law Group contact. The firm first sends the Request for VA Billing; the VA answers
+     that its ledger of billed charges follows, normally within 60 days (don't follow up before then: an early follow-up is
+     marked). The ledger arrives "about 60 days later": a few minutes on, or sooner, with the trainee's next TRICARE step. The
+     trainee disputes the visit that wasn't accident-related, in writing, to the contact, and gets the No Claim letter.
+   · TRICARE (10 U.S.C. § 1095b and the FMCRA): its contractor wants the DD Form 2527 within 35 calendar days and suspends
+     the beneficiary's claims until it arrives. The client completes and signs it; it goes back to TRICARE, whose
+     determination comes back in writing ($0.00: the other health insurance on the form was primary).
+   Both end at $0.00 in writing, so the Net Sheet and the Case Activity rounds are unchanged. A case where neither applies
+   (Mia Ortiz: a child, so not a veteran, with Medicaid and no military sponsor) gets no letters: its job checks in writing
+   with the guardian that no TRICARE coverage exists (js/cs-jobs.js "gov-none"). */
 const GOV_SIM = "gov-plans";
 function govDay(){ const m = ((window.LN_COURSE || {}).days || []).find((d) => d.modules.some((x) => x.sim === GOV_SIM)); return m ? m.day : null; }
 function govOn(){
@@ -209,47 +218,82 @@ function govOn(){
   return n == null || n >= d;
 }
 const addDays = (mdy, n) => { const [m, d, y] = String(mdy).split("/").map(Number), t = new Date(y, m - 1, d + n); return `${String(t.getMonth() + 1).padStart(2, "0")}/${String(t.getDate()).padStart(2, "0")}/${t.getFullYear()}`; };
+// how long the VA's ledger takes here: "about 60 days" is a few minutes (or the next TRICARE step, whichever comes first)
+const VA_LEDGER_MS = 3 * 60 * 1000;
+/* 🎖 who the client is to the VA and TRICARE, from the case (no relative is invented): a minor is no veteran and has no
+   sponsor on file; a client with a spouse on the file is a veteran whose spouse is the active-duty sponsor (John Doe, as in
+   the course's File E); a Medicare client is a military retiree on TRICARE For Life (Medicare pays first); anyone else is a
+   veteran (a tour of active duty) now in the Selected Reserve, their own sponsor on TRICARE Reserve Select. The other
+   health insurance (DD 2527 item 7) is the client's own plan, or Medicare. */
+const BRANCHES = ["U.S. Army", "U.S. Navy", "U.S. Air Force", "U.S. Marine Corps"];
+function milOf(c){
+  if(c.client.guardian) return { va: false, tri: false, why: `${c.client.first} is a child: VA health care is for veterans, and ${c.client.first}'s care was paid by ${gvOf(c) ? gvOf(c).payer : "the family's coverage"}, with no military sponsor on file` };
+  const br = BRANCHES[[...String(c.id)].reduce((t, ch) => t + ch.charCodeAt(0), 0) % BRANCHES.length], full = `${c.client.first} ${c.client.last}`;
+  const g = gvOf(c), h = hiOf(c), ohi = h ? `${h.insurer} (primary)` : g && g.medicare ? "Medicare, Part A and Part B (primary)" : "None";
+  if(c.client.spouse) return { va: true, served: `served in the ${br} (a tour of active duty)`, tri: { relation: "Spouse", sponsor: `${c.client.spouse}, ${c.client.first}'s spouse (active duty, U.S. Army)`, plan: "TRICARE Select (family member of an active-duty sponsor)", ohi, mine: `My spouse's (${c.client.spouse.split(" ")[0]}'s) service details are on it.` } };
+  if(g && g.medicare) return { va: true, served: `retired from the ${br}`, tri: { relation: "Self (retired sponsor)", sponsor: `${full} (retired, ${br})`, plan: "TRICARE For Life (Medicare pays first)", ohi, mine: "My retiree details are on it: I'm the sponsor." } };
+  return { va: true, served: `served in the ${br} (a tour of active duty) and is now in the ${br.replace("U.S. ", "")} Reserve`, tri: { relation: "Self (sponsor)", sponsor: `${full} (Selected Reserve, ${br})`, plan: "TRICARE Reserve Select", ohi, mine: "My own service details are on it: I'm the sponsor." } };
+}
 function govOf(c){
-  const ref = String(c.caseNo || "").replace(/\D/g, "").slice(-6) || "000000";
-  return {
-    va: { name: "VA Medical Center · Revenue Office (Third-Party Liability Unit)", short: "VA Revenue Office", email: "tpl.revenue@va-medcenter.example", claimNo: "VA-TPL-" + ref,
-      visit: addDays(c.dol, 12), amount: 412, address: "Revenue Office, 1201 Veterans Way, Building 4" },
-    tri: { name: "TRICARE East · Third Party Liability (contractor)", short: "TRICARE TPL", email: "tpl@tricare-east.example", claimNo: "TPL-" + ref,
-      sponsor: "The beneficiary's spouse (active duty, U.S. Army)", sent: addDays(c.dol, 30) }
-  };
+  const ref = String(c.caseNo || "").replace(/\D/g, "").slice(-6) || "000000", mil = milOf(c), w = curW(), on = (w && w.got && w.got.govOn) || todayStr();
+  return { mil,
+    va: mil.va ? { name: "Dana Whitfield · VA Office of General Counsel, Revenue Law Group", short: "VA Revenue Law Group", contact: "Dana Whitfield, Paralegal Specialist",
+      email: "dana.whitfield@va-rlg.example", claimNo: "VA-RLG-" + ref, visit: addDays(c.dol, 12), amount: 412, on, served: mil.served,
+      address: "Revenue Law Group · 810 Vermont Avenue NW, Washington, DC 20420" } : null,
+    tri: mil.tri ? Object.assign({ name: "TRICARE East · Third Party Liability (contractor)", short: "TRICARE TPL", email: "tpl@tricare-east.example", claimNo: "TPL-" + ref,
+      sent: on, due: addDays(on, 35), signer: c.client.guardian ? c.client.guardian.split(" (")[0] : `${c.client.first} ${c.client.last}` }, mil.tri) : null };
 }
 function docVaNotice(c){
   const g = govOf(c).va;
-  return wrap("VA notice", `<div class="org">Department of Veterans Affairs · VA Medical Center</div><div class="orgsub">${E(g.address)} · ${E(g.email)}</div><h1>Notice of Third-Party Claim (38 U.S.C. § 1729)</h1>
-  <table class="meta"><tr><td><b>Veteran:</b> ${E(c.client.first)} ${E(c.client.last)}</td><td><b>VA claim no.:</b> ${E(g.claimNo)}</td></tr><tr><td><b>Date of injury:</b> ${E(c.dol)}</td><td><b>Date:</b> ${E(addDays(c.dol, 40))}</td></tr></table>
-  <p>Our records show that the above veteran received care at a VA facility after the injury of ${E(c.dol)}. The United States has a right to recover the reasonable charges for care furnished for a non-service-connected injury caused by a third party.</p>
-  <p>Please contact the Revenue Office, Third-Party Liability Unit, with the veteran's full name and the date of injury to confirm the claim and obtain the itemized charges. <b>No settlement proceeds should be disbursed until this claim is resolved in writing.</b></p>
-  <p class="note">Intake note (firm): the client says they saw their VA clinic "a couple of weeks after the accident". No VA bill is on file.</p>`);
+  return wrap("VA Notice of Claim", `<div class="org">Department of Veterans Affairs · Office of General Counsel</div><div class="orgsub">${E(g.address)}</div><h1>Notice of Claim</h1>
+  <table class="meta"><tr><td><b>Veteran:</b> ${E(c.client.first)} ${E(c.client.last)}</td><td><b>VA claim no.:</b> ${E(g.claimNo)}</td></tr><tr><td><b>Date of injury:</b> ${E(c.dol)}</td><td><b>Date:</b> ${E(g.on)}</td></tr></table>
+  <p>Our records show that the above veteran received VA care after the injury of ${E(c.dol)}. The United States has a right to recover the reasonable charges for care of a non-service-connected injury: under the Federal Medical Care Recovery Act (42 U.S.C. § 2651) from the person at fault, and under 38 U.S.C. § 1729 from insurers (auto liability, no-fault and PIP, workers' compensation).</p>
+  <p><b>First step:</b> to meet your duty to notify the VA, complete and return the <b>Request for VA Billing</b>. We will then send a ledger of billed charges for the injury-related care, normally within 60 days. Please don't follow up before then.</p>
+  <p><b>Your Revenue Law Group contact:</b> ${E(g.contact)}, ${E(g.email)}. Send any dispute of a charge to your contact, in writing, with the date of service and why it isn't related to the injury. (We don't accept disputes from records-retrieval or lien-resolution companies.)</p>
+  <p><b>The claim is paid at distribution. No settlement proceeds should be disbursed until it is resolved in writing.</b></p>
+  <p class="note">Intake note (firm): ${E(c.client.first)} ${E(g.served)}, and gets care at a VA clinic: they say they went "a couple of weeks after the accident".</p>`);
+}
+function docVaBilling(c){
+  const g = govOf(c).va;
+  return wrap("Request for VA Billing", `${letterhead()}<h1>Request for VA Billing (completed)</h1>
+  <table class="meta"><tr><td><b>To:</b> ${E(g.contact)}, Revenue Law Group</td><td><b>VA claim no.:</b> ${E(g.claimNo)}</td></tr></table>
+  <table><tr><th>Item</th><th>Answer</th></tr>
+  <tr><td>Veteran's name</td><td>${E(c.client.first)} ${E(c.client.last)}</td></tr><tr><td>Date of birth</td><td>${E(c.client.dob || "")}</td></tr>
+  <tr><td>Date of injury</td><td>${E(c.dol)}</td></tr><tr><td>How the injury happened</td><td>${E(c.facts || "Motor vehicle accident")}</td></tr>
+  <tr><td>Attorney</td><td>${E(F.attorney)}, ${E(F.name)}</td></tr><tr><td>Request</td><td>The ledger of billed charges for the care of this injury</td></tr></table>
+  <div class="box">Signed authorization: ${E(c.client.first)} ${E(c.client.last)} · on file with the retainer</div>`);
 }
 function docTriLetter(c){
   const g = govOf(c).tri;
   return wrap("TRICARE letter", `<div class="org">TRICARE East · Third Party Liability</div><div class="orgsub">Recovery contractor for the Defense Health Agency · ${E(g.email)}</div><h1>Request for Injury Information</h1>
-  <table class="meta"><tr><td><b>Beneficiary:</b> ${E(c.client.first)} ${E(c.client.last)}</td><td><b>TPL file:</b> ${E(g.claimNo)}</td></tr><tr><td><b>Sponsor:</b> ${E(g.sponsor)}</td><td><b>Date:</b> ${E(g.sent)}</td></tr></table>
-  <p>We processed a claim for this beneficiary with an injury diagnosis. Federal law (10 U.S.C. § 1095 and the Federal Medical Care Recovery Act) gives the government a right to recover the cost of care for injuries caused by a third party.</p>
-  <p>Please have the beneficiary complete and sign the enclosed <b>DD Form 2527, Statement of Personal Injury: Possible Third Party Liability</b>, and return it to this office with the beneficiary's full name and date of injury. We will then send our determination and, if TRICARE paid for accident-related care, an itemized statement of our claim.</p>
+  <table class="meta"><tr><td><b>Beneficiary:</b> ${E(c.client.first)} ${E(c.client.last)} · ${E(g.plan)}</td><td><b>TPL file:</b> ${E(g.claimNo)}</td></tr><tr><td><b>Sponsor:</b> ${E(g.sponsor)}</td><td><b>Date:</b> ${E(g.sent)}</td></tr></table>
+  <p>We processed a claim for this beneficiary with an injury diagnosis. Federal law (10 U.S.C. § 1095b and the Federal Medical Care Recovery Act, 42 U.S.C. §§ 2651–2653) gives the government a right to recover the cost of care for injuries caused by a third party.</p>
+  <p>Please have the beneficiary complete and sign the enclosed <b>DD Form 2527, Statement of Personal Injury: Possible Third Party Liability</b>, and return it to this office <b>within 35 calendar days (by ${E(g.due)})</b>. <b>Until we receive it, the beneficiary's TRICARE claims are suspended</b> (not processed). We will then send our determination and, if TRICARE paid for accident-related care, an itemized statement of our claim.</p>
   <div class="box">Enclosure: DD Form 2527 (blank) · it is in the case file, ready to send to the client.</div>`);
 }
 function docDD(c, signed){
   const g = govOf(c).tri, s = (v) => signed ? `<b>${E(v)}</b>` : "______________________";
-  return wrap("DD Form 2527", `<div class="org">DD FORM 2527 · Statement of Personal Injury: Possible Third Party Liability</div><div class="orgsub">TRICARE · return to ${E(g.name)}</div><h1>DD Form 2527${signed ? " (completed and signed)" : " (blank)"}</h1>
+  return wrap("DD Form 2527", `<div class="org">DD FORM 2527 · Statement of Personal Injury: Possible Third Party Liability</div><div class="orgsub">TRICARE · return within 35 calendar days to ${E(g.name)}</div><h1>DD Form 2527${signed ? " (completed and signed)" : " (blank)"}</h1>
   <table><tr><th>Item</th><th>Answer</th></tr>
   <tr><td>1. Injured person's name</td><td>${s(c.client.first + " " + c.client.last)}</td></tr>
-  <tr><td>2. Sponsor</td><td>${s(g.sponsor)}</td></tr>
-  <tr><td>3. Date of injury</td><td>${s(c.dol)}</td></tr>
-  <tr><td>4. How did the injury happen?</td><td>${s(c.facts || "Motor vehicle accident")}</td></tr>
-  <tr><td>5. Attorney representing you</td><td>${s(F.attorney + ", " + F.name)}</td></tr>
-  <tr><td>6. Other health insurance</td><td>${s(hiOf(c) ? hiOf(c).insurer + " (primary)" : "None")}</td></tr>
-  <tr><td>7. Signature and date</td><td>${signed ? `<span class="signed" style="font-size:18px">${E(c.client.first)} ${E(c.client.last)}</span> · ${E(todayStr())}` : "______________________"}</td></tr></table>`);
+  <tr><td>2. Sponsor's name and status</td><td>${s(g.sponsor)}</td></tr>
+  <tr><td>3. Injured person's relationship to the sponsor</td><td>${s(g.relation)}</td></tr>
+  <tr><td>4. Date of injury</td><td>${s(c.dol)}</td></tr>
+  <tr><td>5. How did the injury happen?</td><td>${s(c.facts || "Motor vehicle accident")}</td></tr>
+  <tr><td>6. Attorney representing you</td><td>${s(F.attorney + ", " + F.name)}</td></tr>
+  <tr><td>7. Other health insurance</td><td>${s(g.ohi)}</td></tr>
+  <tr><td>8. Signature (the injured person, or a parent or guardian for a minor) and date</td><td>${signed ? `<span class="signed" style="font-size:18px">${E(g.signer)}</span> · ${E(todayStr())}` : "______________________"}</td></tr></table>`);
 }
-function govDocs(c){
-  return govOn() ? [{ id: "gov-va", group: "Government benefits", title: "VA Notice of Third-Party Claim", html: () => docVaNotice(c) },
-    { id: "gov-tri", group: "Government benefits", title: "TRICARE Request for Injury Information", html: () => docTriLetter(c) },
-    { id: "dd2527", group: "Government benefits", title: "DD Form 2527 (blank, for the client)", html: () => docDD(c, false) }] : [];
+function govDocs(c, w){
+  if(!govOn()) return [];
+  const G = govOf(c), out = [];
+  // (the day the letters land, kept with the work: TRICARE's 35 days run from it)
+  if((G.va || G.tri) && w && w.got && !w.got.govOn) w.got.govOn = todayStr();
+  if(G.va) out.push({ id: "gov-va", group: "Government benefits", title: "VA Notice of Claim (Revenue Law Group)", html: () => docVaNotice(c) },
+    { id: "vabill", group: "Government benefits", title: "Request for VA Billing (completed, ready to send)", html: () => docVaBilling(c) });
+  if(G.tri) out.push({ id: "gov-tri", group: "Government benefits", title: "TRICARE Request for Injury Information", html: () => docTriLetter(c) },
+    { id: "dd2527", group: "Government benefits", title: "DD Form 2527 (blank, for the client)", html: () => docDD(c, false) });
+  return out;
 }
 // every document in the case file, the ones that came by email included
 function docs(c, w){
@@ -267,7 +311,7 @@ function docs(c, w){
   if(c.pip) out.push({ id: "pip", group: "Bills & payments", title: `PIP Payment Log · ${c.pip.carrier}`, html: () => docPip(c) });
   c.payees.forEach((p) => out.push({ id: "bill-" + p.id, group: p.lien ? "Liens" : "Bills & payments", title: p.lien ? `${/funding/i.test(p.type) ? "Payoff Letter" : "Lien Notice"} · ${p.name}` : `Itemized Statement · ${p.name}`, html: () => p.lien ? docLien(c, p, false) : docBill(c, p, false) }));
   out.push({ id: "costs", group: "Settlement", title: "Case Cost Ledger", html: () => docCosts(c) });
-  out.push(...govDocs(c));
+  out.push(...govDocs(c, w));
   // received by email
   (w.mail || []).filter((m) => m.dir === "in").forEach((m) => (m.att || []).forEach((a) => { const d = attDoc(c, w, a); if(d) out.push(Object.assign({}, d, { id: "in-" + m.id + "-" + a.ref, group: "Received by email", title: a.name })); }));
   return out;
@@ -549,7 +593,8 @@ function book(c){
   const h = hiOf(c);
   return [{ who: "trainer", name: F.trainer.name, email: F.trainer.email }, { who: "client", name: `${c.client.first} ${c.client.last} (client)`, email: c.client.email }, { who: "accounting", name: ACCT.name, email: ACCT.email }]
     .concat(h ? [{ who: "hi", name: `${h.insurer} · Member Services`, email: h.email }] : [])
-    .concat(govOn() ? [{ who: "va", name: govOf(c).va.name, email: govOf(c).va.email }, { who: "tri", name: govOf(c).tri.name, email: govOf(c).tri.email }] : [])
+    .concat(govOn() && govOf(c).va ? [{ who: "va", name: govOf(c).va.name, email: govOf(c).va.email }] : [])
+    .concat(govOn() && govOf(c).tri ? [{ who: "tri", name: govOf(c).tri.name, email: govOf(c).tri.email }] : [])
     .concat(c.payees.map((p) => ({ who: "payee", id: p.id, name: `${p.name} (${p.lien ? "lienholder" : "billing"})`, email: p.email })));
 }
 function attachables(c, w){
@@ -561,7 +606,8 @@ function attachables(c, w){
   if(hiOf(c)) [["los", "Letter of Subrogation"], ["hipaa", "HIPAA Authorization (signed)"], ["hicard", "Health Insurance Card"]].forEach(([ref, name]) => out.push({ kind: "doc", ref, name }));
   if(gvOf(c)) out.push({ kind: "doc", ref: "por", name: `${gvOf(c).rep} (signed)` });
   out.push({ kind: "doc", ref: "costs", name: "Case Cost Ledger" });
-  if(govOn()){ out.push({ kind: "doc", ref: "dd2527", name: "DD Form 2527 (blank)" });
+  if(govOn() && govOf(c).va) out.push({ kind: "doc", ref: "vabill", name: "Request for VA Billing (completed)" });
+  if(govOn() && govOf(c).tri){ out.push({ kind: "doc", ref: "dd2527", name: "DD Form 2527 (blank)" });
     if(w.got.ddSigned) out.push({ kind: "doc", ref: "dd2527s", name: `DD Form 2527 · ${c.client.first} ${c.client.last} (signed)` }); }
   return out;
 }
@@ -642,42 +688,65 @@ function respond(c, w, out){
     deliver(w, Object.assign({ subject: re, body: `Hello,\n\nThank you for contacting ${h.insurer}. Recovery and subrogation for this plan are handled by:\n\n${h.p.name}\n${h.p.address || ""}\n${h.p.email}\n\nPlease send them your Letter of Subrogation with the member's signed HIPAA authorization and a copy of the card. We can't discuss claims details by phone without the HIPAA.` + sig("Member Services", h.insurer) }, ms));
     return;
   }
-  // 🎖 the VA facility's Revenue Office: confirm the claim and get the itemized charges, then dispute the unrelated visit
+  // 🎖 the VA's Revenue Law Group contact (named in its Notice of Claim) and TRICARE's contractor
   if(to.who === "va" || to.who === "tri"){
     const G = govOf(c), g = to.who === "va" ? G.va : G.tri, fr = { from: g.name, fromEmail: g.email };
     const dolOk = all.includes(c.dol) || all.includes(c.dol.replace(/\/20(\d\d)$/, "/$1"));
-    if(!hasClient || !dolOk){ deliver(w, Object.assign({ subject: re, body: `Good day,\n\nWe were unable to locate this account. Please include the ${to.who === "va" ? "veteran's" : "beneficiary's"} full name and the date of injury so we can route your request.` + sig(to.who === "va" ? "Third-Party Liability Unit" : "Third Party Liability", g.name) }, fr)); return; }
-    const vaHead = (t) => `<div class="org">Department of Veterans Affairs · VA Medical Center</div><div class="orgsub">${E(G.va.address)} · ${E(G.va.email)}</div><h1>${t}</h1><table class="meta"><tr><td><b>Veteran:</b> ${E(lf)}</td><td><b>Claim:</b> ${E(G.va.claimNo)}</td><td><b>Date of injury:</b> ${E(c.dol)}</td></tr></table>`;
+    const ref = (out.att || []).map((a) => a.ref);
+    if(!hasClient || !dolOk){ deliver(w, Object.assign({ subject: re, body: `Good day,\n\nWe were unable to locate this account. Please include the ${to.who === "va" ? "veteran's" : "beneficiary's"} full name and the date of injury so we can route your request.` + sig(to.who === "va" ? "Revenue Law Group" : "Third Party Liability", g.name) }, fr)); return; }
+    const vaHead = (t, on) => `<div class="org">Department of Veterans Affairs · Office of General Counsel · Revenue Law Group</div><div class="orgsub">${E(G.va.contact)} · ${E(G.va.email)}</div><h1>${t}</h1><table class="meta"><tr><td><b>Veteran:</b> ${E(lf)}</td><td><b>Claim:</b> ${E(G.va.claimNo)}</td><td><b>Date of injury:</b> ${E(c.dol)}</td><td><b>Date:</b> ${E(on || todayStr())}</td></tr></table>`;
+    const vs = sig(G.va.contact, "Revenue Law Group, VA Office of General Counsel");
     if(to.who === "va"){
-      const disputes = /unrelated|not related|not accident|dispute|remove|withdraw/.test(all), names = all.includes(G.va.visit) || /annual|routine|physical|preventive/.test(all);
-      if(w.got.vaItem && disputes && names){
-        w.got.vaClear = true;
-        deliver(w, Object.assign({ subject: re, body: `Good day,\n\nWe reviewed the treatment record for ${lf}. The visit of ${G.va.visit} was a scheduled annual examination with no injury diagnosis: it is not related to the injury of ${c.dol}. We have withdrawn the claim.\n\nThe VA asserts no claim against this settlement. Our No Claim letter is attached for your file.` + sig("Third-Party Liability Unit", G.va.name),
-          att: [{ kind: "reply", ref: "va-noclaim", name: `VA No Claim Letter · ${lf}`, html: wrap("VA No Claim", `${vaHead("No Claim Letter")}<p>After review of the itemized charges and the treatment record, the Department of Veterans Affairs asserts <b>no claim</b> for care related to the injury of ${E(c.dol)}.</p><table><tr><th>Item</th><th class="m">Amount</th></tr><tr><td>Charges billed (${E(G.va.visit)}, annual examination)</td><td class="m">${money(G.va.amount)}</td></tr><tr><td>Withdrawn: not related to the injury</td><td class="m">−${money(G.va.amount)}</td></tr><tr class="tot"><td>VA CLAIM AGAINST THE SETTLEMENT</td><td class="m">$0.00</td></tr></table><p>Keep this letter in the case file.</p>`) }] }, fr), 2200);
+      // (an older record's itemized charges stand for the request and the ledger)
+      const hasLedger = !!(w.got.vaLedger || w.got.vaItem);
+      if(!w.got.vaReq && !w.got.vaItem){
+        if(!ref.includes("vabill")){ deliver(w, Object.assign({ subject: re, body: `Good day,\n\nThe first step on this claim is the Request for VA Billing: it meets the firm's duty to notify the VA. Please complete it and send it to me, attached, with the veteran's full name and the date of injury. Our ledger of billed charges follows once it is in.` + vs }, fr)); return; }
+        w.got.vaReq = true;
+        const due = addDays(todayStr(), 60);
+        deliver(w, Object.assign({ subject: re, body: `Good day,\n\nThank you: we have the Request for VA Billing for ${lf} (date of injury ${c.dol}), claim ${G.va.claimNo}. The ledger of billed charges for the injury-related care normally takes about 60 days (expect it by ${due}). Please don't follow up before then: it will come to you from this office.\n\nThe claim is paid at distribution. Please don't disburse until you have our final figure in writing.` + vs }, fr));
+        // ⏩ about 60 days later: the ledger (sooner if the trainee's next TRICARE step comes first)
+        deliver(w, Object.assign({ subject: `Ledger of Billed Charges | ${lf} | ${G.va.claimNo}`, vaLedger: true, onArrive: "vaLedger",
+          body: `Good day,\n\n(About 60 days after your Request for VA Billing.) The ledger of billed charges for ${lf} (date of injury ${c.dol}) is attached: ${money(G.va.amount)} for one visit on ${G.va.visit}.\n\nThe United States recovers only the reasonable charges for care of the injury. If a service listed isn't related to it, send me a written dispute with the date of service and the reason, and we will review it.` + vs,
+          att: [{ kind: "reply", ref: "va-ledger", name: `VA Ledger of Billed Charges · ${lf}`, html: wrap("VA ledger of billed charges", `${vaHead("Ledger of Billed Charges", due)}<table><tr><th>Account ID</th><th>Date of service</th><th>Provider / clinic</th><th>Primary diagnosis</th><th>CPT</th><th class="m">Billed charge</th></tr><tr><td>${E(G.va.claimNo)}-01</td><td>${E(G.va.visit)}</td><td>VA clinic · Primary Care</td><td>Z00.00 · routine general adult exam</td><td>99396</td><td class="m">${money(G.va.amount)}</td></tr><tr class="tot"><td colspan="5">TOTAL BILLED</td><td class="m">${money(G.va.amount)}</td></tr></table><p class="note">Charges billed at the VA's rates (38 C.F.R. § 17.101). Claim asserted under 42 U.S.C. § 2651 and 38 U.S.C. § 1729.</p>`) }] }, fr), VA_LEDGER_MS);
         return;
       }
-      if(w.got.vaItem && disputes){ deliver(w, Object.assign({ subject: re, body: `Good day,\n\nTo review a disputed charge we need you to identify it: the date of service and why it isn't related to the injury. Please reply with that.` + sig("Third-Party Liability Unit", G.va.name) }, fr)); return; }
-      w.got.vaItem = true;
-      deliver(w, Object.assign({ subject: re, body: `Good day,\n\nWe have a third-party claim open for ${lf} (date of injury ${c.dol}), claim ${G.va.claimNo}. The itemized charges are attached: ${money(G.va.amount)} for one visit on ${G.va.visit}.\n\nThe United States recovers only the reasonable charges for care of the injury. If any service listed is not related to it, reply identifying the date of service and the reason, and we will review it. Please do not disburse until you have our final figure in writing.` + sig("Third-Party Liability Unit", G.va.name),
-        att: [{ kind: "reply", ref: "va-item", name: `VA Itemized Charges · ${lf}`, html: wrap("VA itemized charges", `${vaHead("Itemized Charges")}<table><tr><th>Date of service</th><th>Clinic / service</th><th>Diagnosis</th><th class="m">Charge</th></tr><tr><td>${E(G.va.visit)}</td><td>Primary Care · annual physical examination</td><td>Z00.00 · routine general adult exam</td><td class="m">${money(G.va.amount)}</td></tr><tr class="tot"><td colspan="3">TOTAL CLAIMED</td><td class="m">${money(G.va.amount)}</td></tr></table><p class="note">Charges at the VA's reasonable-charge rates. Claim asserted under 38 U.S.C. § 1729.</p>`) }] }, fr), 2200);
+      if(!hasLedger){ w.got.vaEarly = true; deliver(w, Object.assign({ subject: re, body: `Good day,\n\nWe have your Request for VA Billing. Billing normally takes 60 days, and we ask that you don't follow up before then: the ledger of billed charges will come to you from this office as soon as it is ready.` + vs }, fr)); return; }
+      const disputes = /unrelated|not related|not accident|dispute|remove|withdraw/.test(all), names = all.includes(G.va.visit) || /annual|routine|physical|preventive/.test(all);
+      if(disputes && names){
+        w.got.vaClear = true;
+        deliver(w, Object.assign({ subject: re, body: `Good day,\n\nWe reviewed the treatment record for ${lf}. The visit of ${G.va.visit} was a scheduled annual examination with no injury diagnosis: it is not related to the injury of ${c.dol}. We have withdrawn the charge.\n\nThe VA asserts no claim against this settlement. Our No Claim letter is attached for your file.` + vs,
+          att: [{ kind: "reply", ref: "va-noclaim", name: `VA No Claim Letter · ${lf}`, html: wrap("VA No Claim", `${vaHead("No Claim Letter")}<p>After review of the ledger of billed charges and the treatment record, the Department of Veterans Affairs asserts <b>no claim</b> for care related to the injury of ${E(c.dol)}.</p><table><tr><th>Item</th><th class="m">Amount</th></tr><tr><td>Billed (${E(G.va.visit)}, annual examination)</td><td class="m">${money(G.va.amount)}</td></tr><tr><td>Withdrawn: not related to the injury</td><td class="m">−${money(G.va.amount)}</td></tr><tr class="tot"><td>VA CLAIM AGAINST THE SETTLEMENT</td><td class="m">$0.00</td></tr></table><p>Keep this letter in the case file.</p>`) }] }, fr), 2200);
+        return;
+      }
+      if(disputes){ deliver(w, Object.assign({ subject: re, body: `Good day,\n\nTo review a disputed charge I need you to identify it in writing: the date of service and why it isn't related to the injury.` + vs }, fr)); return; }
+      deliver(w, Object.assign({ subject: re, body: `Good day,\n\nThe ledger of billed charges for ${lf} is with you (${money(G.va.amount)}, ${G.va.visit}). If a charge isn't related to the injury, send me a written dispute with its date of service and the reason; otherwise the claim is paid at distribution.` + vs }, fr));
       return;
     }
     // TRICARE's contractor: the signed DD Form 2527 opens its determination
-    const ref = (out.att || []).map((a) => a.ref);
     if(ref.includes("dd2527s")){
-      w.got.triDone = true;
-      deliver(w, Object.assign({ subject: re, body: `Good day,\n\nThank you for the completed DD Form 2527 for ${lf} (date of injury ${c.dol}). ${hiOf(c) ? `${hiOf(c).insurer} was primary for this care, and` : "On review,"} TRICARE paid $0.00 for care related to this injury.\n\nTRICARE asserts no claim against this settlement. Our determination letter is attached for your file.` + sig("Third Party Liability", G.tri.name),
-        att: [{ kind: "reply", ref: "tri-det", name: `TRICARE Determination · ${lf}`, html: wrap("TRICARE determination", `<div class="org">TRICARE East · Third Party Liability</div><div class="orgsub">${E(G.tri.email)}</div><h1>Determination: No Claim</h1><table class="meta"><tr><td><b>Beneficiary:</b> ${E(lf)}</td><td><b>TPL file:</b> ${E(G.tri.claimNo)}</td><td><b>Date of injury:</b> ${E(c.dol)}</td></tr></table><table><tr><th>Item</th><th class="m">Amount</th></tr><tr><td>TRICARE payments for injury-related care</td><td class="m">$0.00</td></tr><tr class="tot"><td>TRICARE CLAIM AGAINST THE SETTLEMENT</td><td class="m">$0.00</td></tr></table><p>Based on the beneficiary's DD Form 2527, the government asserts no recovery claim for this injury. This file is closed.</p>`) }] }, fr), 2200);
+      w.got.triDone = true; soonLedger(w);
+      const why = hiOf(c) ? `${hiOf(c).insurer}, the other health insurance on the form, was primary for this care (TRICARE pays after other health insurance), so TRICARE paid $0.00 for care related to this injury.`
+        : gvOf(c) && gvOf(c).medicare ? "Medicare paid this care as primary, and TRICARE For Life, which pays after Medicare, paid $0.00 for care related to this injury." : "TRICARE paid $0.00 for care related to this injury.";
+      deliver(w, Object.assign({ subject: re, body: `Good day,\n\nThank you for the completed DD Form 2527 for ${lf} (date of injury ${c.dol}), received within the 35 calendar days: the beneficiary's suspended TRICARE claims are released for processing. ${why}\n\nTRICARE asserts no claim against this settlement. Our determination letter is attached for your file.` + sig("Third Party Liability", G.tri.name),
+        att: [{ kind: "reply", ref: "tri-det", name: `TRICARE Determination · ${lf}`, html: wrap("TRICARE determination", `<div class="org">TRICARE East · Third Party Liability</div><div class="orgsub">${E(G.tri.email)}</div><h1>Determination: No Claim</h1><table class="meta"><tr><td><b>Beneficiary:</b> ${E(lf)}</td><td><b>TPL file:</b> ${E(G.tri.claimNo)}</td><td><b>Date of injury:</b> ${E(c.dol)}</td></tr></table><table><tr><th>Item</th><th class="m">Amount</th></tr><tr><td>TRICARE payments for injury-related care</td><td class="m">$0.00</td></tr><tr class="tot"><td>TRICARE CLAIM AGAINST THE SETTLEMENT</td><td class="m">$0.00</td></tr></table><p>${E(why)} Based on the beneficiary's DD Form 2527, the government asserts no recovery claim for this injury. This file is closed.</p>`) }] }, fr), 2200);
       return;
     }
-    if(ref.includes("dd2527")){ deliver(w, Object.assign({ subject: re, body: `Good day,\n\nThe DD Form 2527 you attached is blank. The beneficiary must complete and sign it: please have ${c.client.first} fill it in and send us the signed form.` + sig("Third Party Liability", G.tri.name) }, fr)); return; }
-    deliver(w, Object.assign({ subject: re, body: `Good day,\n\nWe can't make a determination for ${lf} without the beneficiary's completed and signed DD Form 2527. Please attach it.` + sig("Third Party Liability", G.tri.name) }, fr));
+    if(ref.includes("dd2527")){ deliver(w, Object.assign({ subject: re, body: `Good day,\n\nThe DD Form 2527 you attached is blank. ${c.client.guardian ? `${G.tri.signer}, as ${c.client.first}'s parent or guardian,` : "The beneficiary"} must complete and sign it: please send us the signed form within the 35 calendar days (by ${G.tri.due}). The beneficiary's TRICARE claims stay suspended until it arrives.` + sig("Third Party Liability", G.tri.name) }, fr)); return; }
+    deliver(w, Object.assign({ subject: re, body: `Good day,\n\nWe can't make a determination for ${lf} without the completed and signed DD Form 2527, due within 35 calendar days of our letter (by ${G.tri.due}); the beneficiary's TRICARE claims stay suspended until it arrives. Please attach it.` + sig("Third Party Liability", G.tri.name) }, fr));
     return;
   }
-  if(to.who === "client" && (out.att || []).some((a) => a.ref === "dd2527")){
-    w.got.ddSent = true;
-    deliver(w, { from: `${c.client.first} ${c.client.last}`, fromEmail: c.client.email, subject: re, body: `Hello,\n\nI filled in the TRICARE form (the DD 2527), signed it and attached it here. My spouse's service details are on it.\n\nThank you,\n${c.client.first}`,
+  if(to.who === "client" && govOf(c).tri && (out.att || []).some((a) => a.ref === "dd2527")){
+    const G = govOf(c);
+    w.got.ddSent = true; soonLedger(w);
+    deliver(w, { from: `${c.client.first} ${c.client.last}`, fromEmail: c.client.email, subject: re, body: `Hello,\n\nI filled in the TRICARE form (the DD 2527), signed it and attached it here. ${G.tri.mine}\n\nThank you,\n${c.client.first}`,
       att: [{ kind: "doc", ref: "dd2527s", name: `DD Form 2527 · ${c.client.first} ${c.client.last} (signed)` }], onArrive: "dd" }, 2400);
+    return;
+  }
+  // 🧒 a case with no VA or TRICARE claim (a minor on Medicaid): the guardian confirms in writing there is no TRICARE
+  if(to.who === "client" && govOn() && !govOf(c).va && !govOf(c).tri && !(out.att || []).some((a) => a.kind === "cs") && /tricare|military|serv(e|es|ed|ice)|veteran|\bva\b|sponsor/.test(all)){
+    const who = c.client.guardian ? c.client.guardian.split(" (")[0] : `${c.client.first} ${c.client.last}`;
+    w.got.milAsked = true;
+    deliver(w, { from: who, fromEmail: c.client.email, subject: re, body: `Hello,\n\nNo: nobody in our family serves or has served in the military, so ${c.client.first} has no TRICARE, and no VA care. ${gvOf(c) ? gvOf(c).payer : "Our plan"} is ${c.client.first}'s only coverage.\n\nThank you,\n${who.split(" ")[0]}`, onArrive: "mil" }, 2000);
     return;
   }
   if(to.who === "client"){
@@ -761,7 +830,9 @@ function respond(c, w, out){
   }
   deliver(w, Object.assign({ subject: re, body: `Good day,\n\nThank you for your email. How can we help with ${lf}'s account? If you need an updated statement or payoff, or are requesting a reduction, please say so and attach your letter.` + sig("Billing Department", p.name) }, from));
 }
-function arrived(w){ (w.mail || []).forEach((m) => { if(m.dir !== "in" || m.done) return; if(m.onArrive === "exec") w.got.exec = true; if(m.onArrive === "signed") w.got.signed = true; if(m.onArrive === "acct") w.got.acctDone = true; if(m.onArrive === "dd") w.got.ddSigned = true; m.done = true; }); }
+function arrived(w){ (w.mail || []).forEach((m) => { if(m.dir !== "in" || m.done) return; if(m.onArrive === "exec") w.got.exec = true; if(m.onArrive === "signed") w.got.signed = true; if(m.onArrive === "acct") w.got.acctDone = true; if(m.onArrive === "dd") w.got.ddSigned = true; if(m.onArrive === "vaLedger") w.got.vaLedger = true; if(m.onArrive === "mil") w.got.milNone = true; m.done = true; }); }
+// ⏩ the trainee's next TRICARE step brings the VA's ledger, if it is still on its way ("about 60 days later")
+function soonLedger(w){ const x = (w.pending || []).find((y) => y && y.m && y.m.vaLedger); if(x && x.due > Date.now() + 4000){ x.due = Date.now() + 4000; } }
 
 /* ---------- the trainer's real release (Admin upload) ---------- */
 function mergeUpload(){
@@ -974,7 +1045,9 @@ window.LNDesk = {
   // 🧰 for the Practice Lab's hands-on jobs (js/cs-jobs.js): the trainee's own work on their case, read-only
   // (a reply that came in before its flags were kept, in an older record, still counts: arrived() is idempotent)
   job: () => { const c = CASE(), w = W(); arrived(w); return { c, w, docs: docs(c, w), outdated: outdated(c), reducible: c.payees.filter(reducible), rrIssues: (p) => rrValid(c, w, p), csIssues: () => csIssues(c, w), refusal: REFUSAL }; },
-  view, tasks, cases: CASES, caseOf: () => CASE(), gov: (c) => gvOf(c || CASE()), hiOf: (c) => hiOf(c || CASE()), expected: (stage) => expected(CASE(), W(), stage),
+  view, tasks, cases: CASES, caseOf: () => CASE(), gov: (c) => gvOf(c || CASE()),
+  // 🎖 the VA and TRICARE on a case: who the client is to each (null where it doesn't apply), and the letters' contacts
+  govPlans: (c) => govOf(c || CASE()), hiOf: (c) => hiOf(c || CASE()), expected: (stage) => expected(CASE(), W(), stage),
   // 📞 the Day 5 call (js/call-practice.js): a payee's true balance (the bill squared with the PIP log and the plan's payments)
   balanceOf: (p) => figures(p, true).balance,
   stageDone: (stage) => tasks(stage).every((t) => t.ok),
@@ -1117,6 +1190,7 @@ css.textContent = `.ld{display:flex;flex-direction:column;gap:12px}
 .gs-fx{display:flex;align-items:center;border-top:1px solid #E1E3E1;border-bottom:1px solid #E1E3E1;font-size:13px;min-height:26px;}
 .gs-ref{width:80px;padding:3px 8px;border-right:1px solid #E1E3E1;color:#202124;} .gs-fxi{padding:0 10px;color:#5F6368;font-style:italic;border-right:1px solid #E1E3E1;} .gs-val{padding:3px 10px;font-family:inherit;}
 .gs-panes{overflow:hidden;}
+@media (max-width:760px){ .gs{overflow-x:auto !important;} .gs-panes{overflow:visible;} }
 .gs-grid{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;}
 .gs-grid col.gs-rn{width:40px;}
 .gs-grid th{background:#F8F9FA;color:#5F6368;font-weight:400;font-size:11.5px;border:1px solid #E1E3E1;text-align:center;padding:1px 0;}

@@ -97,7 +97,7 @@ const cents = (s) => Number(String(s).replace(/[$,]/g, ''));
     globalThis.fetch = async (url, init) => {
       if (!String(url).startsWith('http://claude.test')) return real(url, init);
       if (!claudeUp) return new Response(JSON.stringify({ type: 'error', error: { type: 'overloaded_error', message: 'Overloaded' } }), { status: 529, headers: { 'Content-Type': 'application/json' } });
-      return new Response(JSON.stringify({ id: 'm', type: 'message', role: 'assistant', stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify({ score: 70, summary: 'ok', items: [] }) }] }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      return new Response(JSON.stringify({ id: 'm', type: 'message', role: 'assistant', stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify({ summary: 'ok', items: [{ label: 'E-mail 1', score: 70, good: 'g', fix: '' }] }) }] }), { status: 200, headers: { 'Content-Type': 'application/json' } });
     };
     try {
       const body = { sim: 'lv1-sim', title: 'T', ask: 'A', facts: 'F', pieces: [{ label: 'E-mail 1', text: 'Good day, please verify.' }] };

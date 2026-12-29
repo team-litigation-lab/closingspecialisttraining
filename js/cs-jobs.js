@@ -21,7 +21,7 @@
   const low = (v) => String(v || "").trim().toLowerCase();
   const firm = (x) => { const F = window.LN_FIRM || {}; return [F.trainer && F.trainer.email, F.accounting && F.accounting.email, "accounting@lshlawfirm.example", x.c.client && x.c.client.email].filter(Boolean).map(low); };
   // (the VA and TRICARE contacts are Day 3's government letters, not Day 1's lien verification)
-  const GOV_MAIL = /@(va-medcenter|tricare-east)\.example$/i;
+  const GOV_MAIL = /@(va-rlg|va-medcenter|tricare-east)\.example$/i;
   const lvOut = (x) => { const f = firm(x); return out(x).filter((m) => !f.includes(low(m.to)) && !GOV_MAIL.test(low(m.to)) && !(m.att || []).some((a) => a.kind === "rr" || a.kind === "cs")); };
   const lvRefused = (x) => { const sent = lvOut(x);
     return (x.w.mail || []).filter((m) => m.dir === "in" && x.refusal.test(m.body || "") && sent.some((o) => low(m.subject) === low("RE: " + (o.subject || "")) && low(m.fromEmail) === low(o.to) || low(m.subject) === low("Undeliverable: " + (o.subject || "")) && /mailer-daemon/i.test(m.fromEmail || ""))); };
@@ -60,7 +60,7 @@
     "lv1-sim": ["Add a Case Note listing who you contacted for lien verification today, and how (e-mail or call)."],
     lv: ["In 🗂 CaseWorX, open the Liens tab and update each lien's amount to the confirmed balance, with its status (Confirmed or Final lien received).", "Add a Case Note with each confirmed balance and the date it was confirmed."],
     plans: ["In 🗂 CaseWorX, open the health plan's lien on the Liens tab: enter the subrogation company, its file number and the lien amount, and set it to Confirmed (lien letter received).", "Add a Case Note naming the subrogation company and the date you sent the Letter of Subrogation and HIPAA authorization."],
-    "gov-plans": ["In 🗂 CaseWorX, on the Liens tab, add the VA and TRICARE claims and set each to Closed · No claim, with $0.00 as the final amount.", "File the VA No Claim letter, the signed DD Form 2527 and TRICARE's determination in the Doc Hub, and add a Case Note with the date each government payer confirmed $0.00 in writing."],
+    "gov-plans": ["In 🗂 CaseWorX, on the Liens tab, add the VA and TRICARE claims and set each to Closed · No claim, with $0.00 as the final amount.", "File the VA's ledger and No Claim letter, the signed DD Form 2527 and TRICARE's determination in the Doc Hub, and add a Case Note with the date each government payer confirmed $0.00 in writing."],
     "hs5-sim": ["In 🗂 CaseWorX, set each lien or bill you asked to reduce to Reduction requested on the Liens tab.", "Save each Reduction Request in the Doc Hub, and add a Case Note with the date each one was sent."],
     settlement: ["In 🗂 CaseWorX, file each fully executed Settlement Release in the Doc Hub.", "Add a Case Note that the releases are executed, and update the Settlement tab with each settlement amount."],
     negotiation: ["In 🗂 CaseWorX, set each lien or bill to Negotiated (or Waived) on the Liens tab, with the final agreed amount.", "Add a Case Note with each provider's answer and the agreed figure."],
@@ -105,15 +105,20 @@
         { go: "mail", w: 40, t: "Send each Reduction Request, attached, and billing accepts it (subject line, current balance)", got: (x) => share(x.reducible, (p) => !!x.w.got.answered[p.id]) }
       ] },
     "gov-plans": { title: "Work the VA and TRICARE Letters", when: "Day 3",
-      ask: (c) => `Two government letters just landed on ${name(c)}'s file: one from the VA and one from TRICARE. Nothing goes out of trust until each one is resolved in writing. Work them both.`,
-      todo: ["In the 📁 Case File, under Government benefits, read the VA Notice of Third-Party Claim and TRICARE's Request for Injury Information.", "VA: in ✉️ Email, write to the VA Revenue Office (Third-Party Liability Unit) with the client's full name and date of loss. Ask it to confirm the claim and send the itemized charges.", "Review every line of the itemized charges against the date of loss and the injuries. Reply disputing any visit that isn't accident-related: name the date of service and say why.", "Keep the VA's final answer in writing (its No Claim letter or its final figure).", "TRICARE: email the client the blank DD Form 2527 from the Case File and ask them to complete and sign it.", "When the signed form comes back, send it to TRICARE's Third Party Liability contractor with the client's full name and date of loss, and keep its determination on file."],
-      output: "The VA's claim and TRICARE's claim each resolved in writing (the VA No Claim letter and TRICARE's determination), with the client's signed DD Form 2527 on file.",
+      ask: (c) => `Two government letters just landed on ${name(c)}'s file: the VA's Notice of Claim and TRICARE's request for the DD Form 2527. Nothing goes out of trust until each one is resolved in writing. Work them both.`,
+      todo: ["In the 📁 Case File, under Government benefits, read the VA's Notice of Claim (from the Office of General Counsel's Revenue Law Group: it names your contact) and TRICARE's letter.",
+        "VA, first step: in ✉️ Email, send your Revenue Law Group contact the Request for VA Billing, attached, with the client's full name and date of loss. The ledger of billed charges follows in about 60 days: don't follow up before it comes.",
+        "When the ledger arrives, check every line against the date of loss and the injuries. Dispute any visit that isn't accident-related, in writing, to your contact: the date of service and why. Keep the VA's final answer (its No Claim letter).",
+        (c) => `TRICARE: the DD Form 2527 is due within 35 calendar days of its letter, and the client's TRICARE claims are suspended until it arrives. Email ${c.client.guardian ? "the guardian" : "the client"} the blank form from the Case File to complete and sign.`,
+        "Send the signed form to TRICARE's Third Party Liability contractor with the client's full name and date of loss, and keep its determination on file."],
+      output: "The VA's claim and TRICARE's claim each resolved in writing (the VA's No Claim letter and TRICARE's determination), with the client's signed DD Form 2527 on file.",
       steps: [
-        { go: "file", w: 10, t: "Read the VA notice and TRICARE's letter in the Case File", got: (x) => share(["gov-va", "gov-tri"], (id) => x.w.viewed[id]) },
-        { go: "mail", w: 20, t: "VA: the Revenue Office confirms the claim and sends its itemized charges (client's full name and DOL)", got: (x) => x.w.got.vaItem ? 1 : 0 },
-        { go: "mail", w: 25, t: "VA: dispute the visit that isn't accident-related, and get the VA's No Claim letter", got: (x) => x.w.got.vaClear ? 1 : 0 },
-        { go: "mail", w: 20, t: "TRICARE: the DD Form 2527 sent to the client, and the signed form back", got: (x) => x.w.got.ddSigned ? 1 : x.w.got.ddSent ? 0.5 : 0 },
-        { go: "mail", w: 25, t: "TRICARE: the signed DD Form 2527 sent to its contractor, and its determination in writing", got: (x) => x.w.got.triDone ? 1 : 0 }
+        { go: "file", w: 10, t: "Read the VA's Notice of Claim and TRICARE's letter in the Case File", got: (x) => share(["gov-va", "gov-tri"].filter((id) => x.docs.some((d) => d.id === id)), (id) => x.w.viewed[id]) },
+        { go: "mail", w: 15, t: "VA: send the Revenue Law Group the Request for VA Billing (client's full name and DOL)", got: (x) => govPlans(x).va ? (x.w.got.vaReq || x.w.got.vaItem ? 1 : 0) : null },
+        { go: "mail", w: 10, t: "VA: wait for the ledger of billed charges (about 60 days): no follow-up before it comes", got: (x) => govPlans(x).va ? ((x.w.got.vaLedger || x.w.got.vaItem) && !x.w.got.vaEarly ? 1 : 0) : null },
+        { go: "mail", w: 20, t: "VA: dispute the visit that isn't accident-related, in writing to your contact, and get the No Claim letter", got: (x) => govPlans(x).va ? (x.w.got.vaClear ? 1 : 0) : null },
+        { go: "mail", w: 20, t: "TRICARE: the DD Form 2527 sent to the client, and the signed form back", got: (x) => govPlans(x).tri ? (x.w.got.ddSigned ? 1 : x.w.got.ddSent ? 0.5 : 0) : null },
+        { go: "mail", w: 25, t: "TRICARE: the signed DD Form 2527 to its contractor within the 35 days, and its determination in writing", got: (x) => govPlans(x).tri ? (x.w.got.triDone ? 1 : 0) : null }
       ] },
     "settlement": { title: "The Settlement Release Round-Trip", when: "Day 4",
       ask: (c) => `${name(c)}'s settlement needs its paperwork. Take care of the release.`,
@@ -149,6 +154,8 @@
      a private plan (Member Services, Letter of Subrogation, HIPAA) but as Day 3's MediTrak™ / StateClaim™ teach it: the
      signed Proof (Letter) of Representation to the payer, and its Conditional Payment Letter (Notice of Lien) back. */
   const gv = (c) => (window.LNDesk && window.LNDesk.gov ? window.LNDesk.gov(c) : null);
+  // 🎖 the VA and TRICARE on the case (js/ln-desk.js milOf): { va, tri, mil }, each null where it doesn't apply
+  const govPlans = (x) => (window.LNDesk && window.LNDesk.govPlans ? window.LNDesk.govPlans(x.c) : { va: null, tri: null, mil: {} });
   const GOV_PLANS = {
     title: JOBS.plans.title, when: "Day 2", key: "plans-gov",
     ask: (c) => { const g = gv(c); return `${name(c)}'s accident care was paid by ${g.payer}, a government payer, not a private health plan: there is no Member Services to call and no subrogation company to find. Get ${g.payer} what it needs to deal with us, and confirm in writing what it claims.`; },
@@ -164,7 +171,25 @@
     ] };
   CMS["plans-gov"] = ["In 🗂 CaseWorX, open the government payer's lien on the Liens tab: enter the payer (Medicare or Medicaid), its case or claim number if it gave one, and the amount it claims, and set it to Confirmed (lien letter received).", "Add a Case Note with the date you sent the Proof (Letter) of Representation and the amount on the payer's letter."];
   CW_TODAY["plans-gov"] = "Enter the government payer's lien";
-  const jobFor = (j, c) => (j === JOBS.plans && c && !(window.LNDesk.hiOf && window.LNDesk.hiOf(c)) && gv(c) ? GOV_PLANS : j);
+  /* 🧒 Day 3's VA and TRICARE job on a case where neither applies (a minor on Medicaid, no military sponsor): no letters
+     land, and the job is the check the course asks for before disbursing: confirm in writing that there is no TRICARE. */
+  const GOV_NONE = {
+    title: "Check for VA and TRICARE Claims", when: "Day 3", key: "gov-none",
+    ask: (c) => { const g = gv(c); return `No VA or TRICARE letter has landed on ${name(c)}'s file. ${c.client.first} is a child, so no VA claim applies (VA health care is for veterans), and ${g ? g.payer : "the family's plan"} paid ${c.client.first}'s care. Before anything goes out of trust, confirm in writing that no TRICARE claim applies either.`; },
+    todo: [(c) => `In the 📁 Case File, open the Contingency Fee Agreement and ${gv(c) ? gv(c).payer + "'s lien letter" : "the lien letters"}: who signs for ${c.client.first}, and who paid the care.`,
+      (c) => `No VA claim: VA health care is for veterans, and ${c.client.first} is a child. Nothing goes to the VA.`,
+      (c) => `TRICARE covers a service member's children. In ✉️ Email, ask ${c.client.guardian ? c.client.guardian.split(" (")[0] + " (the guardian)" : "the client"} whether anyone in the family serves in the military, and whether ${c.client.first} has TRICARE or any coverage besides ${gv(c) ? gv(c).payer : "the plan on file"}.`,
+      "Keep the answer in writing: with no TRICARE there is no DD Form 2527 and no TRICARE claim."],
+    output: "A written confirmation from the guardian that there is no TRICARE coverage (and no VA claim: the client is a child).",
+    steps: [
+      { go: "file", w: 20, t: "Open the Contingency Fee Agreement and the government payer's lien letter in the Case File", got: (x) => share(["retainer"].concat(gv(x.c) ? ["bill-" + gv(x.c).p.id] : []), (id) => x.w.viewed[id]) },
+      { go: "mail", w: 40, t: "Ask the guardian in writing whether the child has TRICARE (a parent in the military) or other coverage", got: (x) => x.w.got.milAsked ? 1 : 0 },
+      { go: "mail", w: 40, t: "The guardian confirms in writing: no TRICARE, no VA", got: (x) => x.w.got.milNone ? 1 : 0 }
+    ] };
+  CMS["gov-none"] = ["In 🗂 CaseWorX, add a Case Note: no VA claim (the client is a child, not a veteran) and no TRICARE coverage, as the guardian confirmed in writing, with the date."];
+  CW_TODAY["gov-none"] = "Note: no VA or TRICARE claim";
+  const noGov = (c) => { const G = window.LNDesk && window.LNDesk.govPlans ? window.LNDesk.govPlans(c) : null; return !!G && !G.va && !G.tri; };
+  const jobFor = (j, c) => (j === JOBS.plans && c && !(window.LNDesk.hiOf && window.LNDesk.hiOf(c)) && gv(c) ? GOV_PLANS : j === JOBS["gov-plans"] && c && noGov(c) ? GOV_NONE : j);
   const jobOf = (m) => m && window.LNDesk && JOBS[m.sim] ? JOBS[m.sim] : null;
   const mods = () => (course().days || []).flatMap((d) => d.modules.filter((m) => m.kind === "practice" && JOBS[m.sim]));
   function result(m){
@@ -238,6 +263,19 @@
     return out.map((x, i) => ({ label: `E-mail ${i + 1} · to ${x.to || "?"} · ${x.subject || "(no subject)"}`,
       text: `To: ${x.to || ""}\nSubject: ${x.subject || ""}\n${(x.att || []).length ? "Attached: " + x.att.map((a) => a.name).join(", ") + "\n" : ""}\n${x.body || ""}` }));
   }
+  // 🧮 the job's figures, for the reviewer to check the e-mails' amounts against (the Worker fences them as data): the
+  // settlement, the fee and the costs; each bill's or lien's balance on file and today, the lowest it accepts, what it
+  // agreed in writing and the amount it is paid; the net before and after the reductions
+  const $ = (n) => (n < 0 ? "-" : "") + "$" + Math.abs(Number(n) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function figuresOf(x){
+    const D = window.LNDesk; if(!D || !D.expected) return "";
+    try{
+      const ini = D.expected("initial"), fin = D.expected("final"), appr = (x.w.got && x.w.got.approved) || {};
+      const rows = x.c.payees.map((p) => { const i0 = ini.rows.find((y) => y.p.id === p.id), f0 = fin.rows.find((y) => y.p.id === p.id), fl = p.reduce && p.reduce.floor;
+        return `- ${p.name}: balance on file ${$(i0 ? i0.want : 0)}; current balance ${$(D.balanceOf ? D.balanceOf(p) : (i0 ? i0.want : 0))}; lowest it accepts ${fl != null ? $(fl) : "no reduction (" + ((p.reduce && p.reduce.policy) || "pay the balance") + ")"}; agreed in writing ${appr[p.id] != null ? $(appr[p.id]) : "nothing yet"}; paid from the settlement ${$(f0 ? f0.want : 0)}`; });
+      return [`Gross settlement ${$(fin.gross)}; attorney fees ${$(fin.fee)}; costs ${$(fin.costs)}`].concat(rows, [`Net to the client before reductions ${$(ini.net)}; total net settlement (with what is agreed so far) ${$(fin.net)}`]).join("\n");
+    }catch(e){ return ""; }
+  }
   // the reply as the page keeps it: scores 0–100, items a list of {label, score, good, fix}; anything else is no review
   const clamp = (v) => { const n = typeof v === "string" && v.trim() !== "" ? Number(v) : v; return typeof n === "number" && Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : null; };
   const txt = (v) => (v == null || typeof v === "object" ? "" : String(v));
@@ -266,7 +304,7 @@
     if(!mine()) return;
     mine().review.ai = { pending: true, at: new Date().toISOString() }; if(window.render) window.render();
     let ai = null, err = "";
-    try{ ai = await window.api("/api/ai-review", { sim: m.sim, title: r.j.title, ask: r.j.ask(c), pieces: ps,
+    try{ ai = await window.api("/api/ai-review", { sim: m.sim, title: r.j.title, ask: r.j.ask(c), pieces: ps, figures: figuresOf(r.x),
       facts: `Client ${name(c)}, date of loss ${c.dol}, case ${c.caseNo}. Lien holders and providers: ${c.payees.map((p) => p.name).join("; ")}.` }); }
     catch(e){ err = /not switched on/i.test(e.message) ? "off" : (e.message || "unavailable"); }
     const p = mine(); if(!p) return;

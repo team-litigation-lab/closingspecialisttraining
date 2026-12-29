@@ -287,10 +287,10 @@
       cards: () => ["Identify the recipient · LOR on file?", "The lien and the state formula", "Written notice of the settlement", "Final lien letter + instructions in writing", "Note it"] },
     { id: "g-va", cat: "gov", day: 3, who: "va", dir: "out", short: "VA & TRICARE", title: "The VA's claim (and TRICARE)", need: (F) => F.c.id === VA_CASE, ownFile: true,
       extraFacts: (F) => `File D, the course's VA file: a separate file of ${F.full}'s, with its own claim and its own figures (none of the Lien Desk case's settlement, bills, liens or net belong to it). ${F.full} is a veteran. After the accident ${F.first} was taken to the VA Medical Center and followed up at a VA clinic. No Notice of Claim or VA billing is on file yet.`,
-      ctx: (F) => `The course's VA file (File D), a separate file of ${F.full}'s with its own figures: ${F.first}, a veteran, was taken to the VA Medical Center after the accident and followed up at a VA clinic. Nothing from the VA is on file. You call the VA Office of General Counsel's Revenue Law Group.`,
+      ctx: (F) => `File D, the course's VA practice file: a separate file of ${F.full}'s with its own figures, used by this call and the Day 3 Knowledge Check (not your Lien Desk case, and not the VA & TRICARE Letters job): ${F.first}, a veteran, was taken to the VA Medical Center after the accident and followed up at a VA clinic. Nothing from the VA is on file. You call the VA Office of General Counsel's Revenue Law Group.`,
       secret: () => `No Notice of Claim has gone out yet. The first step is the Request for VA Billing form (the firm's notice of the claim): once it's in, the VA sends a ledger of billed charges for injury-related care, normally within 60 days, and you won't commit to sooner. Your records show an ER visit and two clinic follow-ups, about $6,842.00 billed; one follow-up, a routine diabetes check ($310.00), isn't related to the accident. You need the signed authorization, name, DOB and date of injury. Disputes go in writing to the Revenue Law Group contact named in the Notice of Claim; a compromise or waiver is a written request to the Revenue Law Group with the settlement amount, the coverage, the attorney's fees and costs and the other medical claims, through the attorney; nothing is promised on the phone; the claim is paid at distribution, and a release from the veteran doesn't end it. The claim rests on 42 U.S.C. § 2651 (the Federal Medical Care Recovery Act) against the person at fault and 38 U.S.C. § 1729 against insurers. If asked about TRICARE: a different program; its contractor needs the DD Form 2527.`,
       aim: () => "Identify the veteran and the injury; submit the Request for VA Billing (the notice of the claim) and ask what the VA needs with it; get the ledger of billed charges in writing (about 60 days: don't chase it sooner); flag unrelated care (the diabetes check) for a written dispute; ask how a compromise or waiver is requested (in writing to the Revenue Law Group, through the attorney) and promise none; know the claim is paid at distribution, with the final amount confirmed first; note it (and know TRICARE starts with the DD 2527).",
-      brief: (F) => [["Veteran", `${F.full} · DOB ${F.dob}`], ["File", "File D: a separate file, its own figures"], ["On file", "VA ER visit and clinic follow-ups · nothing from the VA yet"]],
+      brief: (F) => [["Veteran", `${F.full} · DOB ${F.dob}`], ["File", "File D: a separate VA practice file, its own figures"], ["On file", "VA ER visit and clinic follow-ups · nothing from the VA yet"]],
       cards: () => ["The Revenue Law Group · the veteran and the injury", "Request for VA Billing first", "The billing ledger in writing (~60 days)", "Unrelated care? Compromise / waiver: in writing, via the attorney", "Paid at distribution · note it"] },
     { id: "a-medicare", cat: "adjusters", day: 3, who: "adjuster", dir: "in", short: "Medicare status", title: "“Is your client a Medicare beneficiary?”", skip: [NO_RED],
       ctx: (F) => `${F.bi.adjuster}, the adjuster for ${F.bi.carrier} (claim ${F.bi.claimNo}), calls: before the ${m(F.bi.amount)} settlement can be paid they must report it to Medicare and need to know if ${F.full} is a Medicare beneficiary.`,
@@ -345,7 +345,10 @@
     if(any) return { say: `${any.p.name} at ${m(r2(any.want + 100))}`, right: any.want };
     return { say: `the costs at ${m(r2(F.costs + 100))}`, right: F.costs };
   }
-  const VA_CASE = "johndoe";   // g-va plays the course's VA file: John Doe (js/cs-practice.js gov-plans, File D)
+  // g-va plays File D, the course's VA practice file: John Doe, a veteran, with its own figures. It is a separate practice
+  // file, used by this call and the Day 3 Knowledge Check: not the trainee's Lien Desk case, and not Day 3's VA & TRICARE
+  // Letters job (js/cs-jobs.js gov-plans, which works the VA's claim on the trainee's own case)
+  const VA_CASE = "johndoe";
   const sitById = (id) => SITS.find((x) => x.id === id) || null;
   const catById = (id) => CATS.find((x) => x.id === id) || null;
 
@@ -507,7 +510,8 @@
     if(SESS !== sess || leaving) return;
     sess.pending = false; noteLeft(r || (e && e.body));
     if(r && typeof r.say === "string" && r.say.trim()){ sess.lines.push({ by: "caller", text: r.say }); sess.startedAt = Date.now(); if(r.ticket) sess.ticket = String(r.ticket); if(r.hangup) sess.hungUp = true; speak(r.say); }
-    else { const x = e || { code: "unreadable", status: 200 }; sess.err = why(x); sess.errSetup = setup(x); sess.errFinal = final(x); if(x.code === "ai-limit") askAi(); if(x.code === "ai-off" && AI) AI.on = false; }
+    // (a sign-in that expired can't be tried again from here: no Try again, the note says to sign out and back in)
+    else { const x = e || { code: "unreadable", status: 200 }; sess.err = x.status === 401 ? "Your sign-in has expired: sign out and back in, then start the call again from 🎧 Live Calls." : why(x); sess.errSetup = setup(x); sess.errFinal = final(x) || x.status === 401; if(x.code === "ai-limit") askAi(); if(x.code === "ai-off" && AI) AI.on = false; }
     keep(); paint();
   }
   async function send(){
@@ -527,7 +531,11 @@
     sess.lines = sess.lines.filter((y) => y !== mine);
     const b0 = document.getElementById("clSay"), typed = b0 ? b0.value.trim() : "";
     // (a sign-in that expired: the line waits in the box for after signing back in, not for Send now)
-    sess.sendErr = x.status === 401 ? "Your sign-in has expired. Your reply is kept in the box: sign out and back in, then reopen this call (🎧 Live Calls → Resume) and press Send." : why(x); sess.sendNote = !!typed; if(setup(x)) sess.errSetup = true; sess.sendFinal = final(x); if(x.code === "ai-limit") askAi();
+    // (the day's lines used up before any line of the trainee's went through: there is nothing to debrief, so End stays off)
+    const noneMine = !sess.lines.some((y) => y.by === "me");
+    sess.sendErr = x.status === 401 ? "Your sign-in has expired. Your reply is kept in the box: sign out and back in, then reopen this call (🎧 Live Calls → Resume) and press Send."
+      : x.code === "ai-limit" && noneMine ? "That's today's live-call time used up. No line of yours went through, so this call can't be debriefed: close it and practice again tomorrow."
+      : why(x); sess.sendNone = x.code === "ai-limit" && noneMine; sess.sendNote = !!typed; if(setup(x)) sess.errSetup = true; sess.sendFinal = final(x); if(x.code === "ai-limit") askAi();
     sess.draft = typed ? text + "\n" + typed : text;
     keep(); paint();
     const b2 = document.getElementById("clSay"); if(b2){ b2.value = typed ? text + "\n" + typed : text; b2.focus(); }
@@ -613,7 +621,9 @@
   }
   function head(sub, back){
     const F = (() => { try{ const c = own(); return c ? fileOf(c) : null; }catch(e){ return null; } })();
-    const left = AI && AI.on && AI.left != null ? `<span class="cl-left${AI.left === 0 ? " none" : ""}" title="Debriefed calls left today">${AI.left} of ${AI.limit} calls left today</span>` : "";
+    // (the day's lines used up stops calls as surely as the day's calls: the pill says so, not "20 of 20 calls left")
+    const left = AI && AI.on && AI.left != null ? (noLines() ? `<span class="cl-left none" title="Today's live-call lines are used up">Today's live-call time used up</span>`
+      : `<span class="cl-left${AI.left === 0 ? " none" : ""}" title="Debriefed calls left today">${AI.left} of ${AI.limit} calls left today</span>`) : "";
     return `<div class="cl-head">${back ? `<button type="button" class="cl-back" onclick="${back[1]}">← ${E(back[0])}</button>` : ""}<h1>🎧 Live Calls${sub ? ` <span>· ${E(sub)}</span>` : ""}</h1>
       ${F ? `<span class="cl-case" title="Your assigned case">🗂 ${E(F.caseNo)} · ${E(F.full)}</span>` : ""}${left}</div>`;
   }
@@ -670,7 +680,8 @@
     const stop = sess.errSetup || sess.errFinal;
     const err = sess.err ? `<div class="cl-err" role="alert"><b>${stop ? "Live calls can't start" : "The call didn't connect"}</b><p>${E(sess.err)}</p>${stop ? `<button type="button" class="btn btn-sm" onclick="CSCalls.endIt()">Close</button>` : `<button type="button" class="btn btn-sm" onclick="CSCalls.retryOpening()">Try again</button>`}</div>` : "";
     const ended = sess.hungUp ? `<p class="cl-hung">📴 ${E(who.name)} has ended the call. ${sess.mode === "twopart" ? "Go on to Part 2." : "Get your debrief."}</p>` : "";
-    const full = sess.lines.length >= MAX_LINES, shut = sess.hungUp || full || (sess.pending && !sess.lines.length);
+    // (a refusal that can't change today, the day's lines or calls used up, shuts Send: every send would be refused)
+    const full = sess.lines.length >= MAX_LINES, shut = sess.hungUp || full || (sess.pending && !sess.lines.length) || !!sess.sendFinal;
     return `<div class="cl-phone"><div class="cl-who cl-who-s"><span class="cl-ic">${who.icon}</span><div><b>${E(who.name)}</b><small>${E(who.role)}</small></div>
         <button type="button" class="cl-tool${voiceOn() ? " on" : ""}" onclick="CSCalls.voice()" aria-pressed="${voiceOn()}" title="Read their lines aloud">🔊</button></div>
       <div class="cl-trans" id="clTrans" aria-live="polite">${lines}${wait}${err}${ended}</div>
@@ -678,7 +689,7 @@
         ${SR && !shut ? `<button type="button" class="cl-tool${REC ? " on" : ""}" onclick="CSCalls.dictate()" title="Dictate">🎙</button>` : ""}
         <button type="button" class="btn btn-primary" onclick="CSCalls.send()"${sess.pending || shut ? " disabled" : ""}>Send</button></div>
       ${full && !sess.hungUp ? `<p class="cl-hung cl-full">This call has reached ${MAX_LINES} lines, the most a practice call can have: ${sess.mode === "twopart" ? "go on to Part 2" : "end it for your debrief"}.</p>` : ""}
-      ${sess.sendErr ? `<div class="cl-err cl-senderr" role="alert"><b>Not sent: no reply came back.</b> ${E(sess.sendErr)}${sess.errSetup || sess.sendFinal || /back in the box|kept in the box/.test(sess.sendErr) ? "" : sess.sendNote ? " Your line is back in the box, ahead of what you'd typed since: press Send to try again." : " Your reply is back in the box: press Send to try again."}</div>` : ""}`}</div>`;
+      ${sess.sendErr ? `<div class="cl-err cl-senderr" role="alert"><b>Not sent: no reply came back.</b> ${E(sess.sendErr)}${sess.errSetup || sess.sendFinal || /back in the box|kept in the box/.test(sess.sendErr) ? "" : sess.sendNote ? " Your line is back in the box, ahead of what you'd typed since: press Send to try again." : " Your reply is back in the box: press Send to try again."}${sess.sendNone ? ` <button type="button" class="btn btn-sm" onclick="CSCalls.endIt()">Close this call</button>` : ""}</div>` : ""}`}</div>`;
   }
   function part2(sess){
     const F = fileForSess(sess), sit = sitById(sess.sit);

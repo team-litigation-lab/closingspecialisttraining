@@ -763,7 +763,7 @@ Object.assign(window.CS_PRACTICE, {
           ] },
           { t: "choice", q: "If Medicare's lien isn't paid, what can Medicare claim, and from whom?", options: [
             { a: "Only the lien amount, from the client", fb: "It's more, and from more parties." },
-            { a: "Up to double the lien amount (double damages), from any responsible party, including the defendant's insurer, the client's insurer or the law firm", ok: true, fb: "Right. Double damages come from the Medicare Secondary Payer Act. That's why adjusters require a Medicare letter before settling." },
+            { a: "Its payments back from anyone who received the settlement money (the law firm included), and double damages from the primary plan (the insurer that should have paid)", ok: true, fb: "Right. Under 42 C.F.R. 411.24(g) Medicare recovers from any entity that received payment from the primary payer, the attorney included; the Medicare Secondary Payer Act's double damages run against the primary plan. That's why adjusters require a Medicare letter before settling." },
             { a: "Nothing, once the case is closed", fb: "An unpaid Medicare lien is a risk to the firm, not just the client." }
           ] },
           { t: "choice", q: "A Medicare case settles for $10,000 or less. What option may apply?", options: [
@@ -937,13 +937,13 @@ Object.assign(window.CS_PRACTICE, {
             { label: "Attorney's fees", re: "^33\\.33% - \\$?19,?998(\\.00)?$", answer: "33.33% - $19,998.00" },
             { label: "Member's injuries", re: "^(?=.*neck)(?=.*shoulder).*$", answer: "Neck sprain, left shoulder" }
           ] },
-          { t: "number", q: "Estimate Medicare's demand. Under the procurement-cost rule (42 C.F.R. 411.37), Medicare's payments are reduced by the share of procurement costs (fees + costs) ÷ settlement. What should the demand be?", answer: 2812.09, tol: 0.05, unit: "$", fb: "Procurement costs: $19,998.00 + $1,802.00 = $21,800.00. Ratio: $21,800.00 ÷ $60,000.00 = 36.33%. Medicare's share: $4,416.90 × 36.33% = $1,604.81. Demand: $4,416.90 − $1,604.81 = $2,812.09. Medicare does the calculation; you check it." },
+          { t: "number", q: "Estimate Medicare's demand. Under the procurement-cost rule (42 C.F.R. 411.37), Medicare's payments are reduced by the share of procurement costs (fees + costs) ÷ settlement. What should the demand be?", answer: 2812.09, tol: 0.16, unit: "$", fb: "Procurement costs: $19,998.00 + $1,802.00 = $21,800.00. Ratio: $21,800.00 ÷ $60,000.00 = 36.333…% (36.33% rounded). Medicare's share: $4,416.90 × 21,800 ÷ 60,000 = $1,604.81 (with the rounded 36.33%: $4,416.90 × 36.33% = $1,604.66, a demand of $2,812.24, which is also accepted). Demand: $4,416.90 − $1,604.81 = $2,812.09. Medicare does the calculation; you check it." },
           { t: "choice", q: "The Case Information now shows a Demand Amount of $2,812.09. What goes on the disbursement sheet for Medicare?", options: [
             { a: "$4,416.90, the conditional payment", fb: "That was Medicare's running picture before the final demand." },
             { a: "Nothing: once the case settles, Medicare is paid by the defendant", fb: "Medicare's demand is paid from the settlement through our office." },
             { a: "$2,812.09, the demand amount", ok: true, fb: "Right. It matches your estimate, so the settlement detail was read the way you sent it." }
           ] },
-          { t: "number", q: "If that $2,812.09 went unpaid, how much could Medicare claim under double damages?", answer: 5624.18, tol: 0.01, unit: "$", fb: "2 × $2,812.09 = $5,624.18, from any responsible party, the law firm included." },
+          { t: "number", q: "If that $2,812.09 went unpaid, how much could Medicare claim under double damages?", answer: 5624.18, tol: 0.01, unit: "$", fb: "2 × $2,812.09 = $5,624.18: double damages, claimed from the primary plan (the insurer that should have paid). From anyone who received the settlement money, the law firm included, Medicare recovers the $2,812.09 itself." },
           { t: "number", q: "On another Medicare file, the case settles for $4,800.00 and Medicare's lien is $6,200.00. What would Medicare accept under the Fixed % option?", answer: 1200, tol: 0.01, unit: "$", fb: "The settlement is $10,000 or less (the ceiling since 10/02/2023), so Medicare accepts 25% of the settlement: $4,800.00 × 25% = $1,200.00, regardless of the $6,200.00 lien. Raise it with the attorney." }
         ]
       },
