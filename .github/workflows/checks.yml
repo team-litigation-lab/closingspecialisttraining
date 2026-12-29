@@ -1,6 +1,5 @@
-# The quick checks: every pull request and every push to main, a minute or two each. Nothing here deploys.
-# The long browser checks run once a day, in full-checks.yml: this repository is private, so its checks use the
-# account's free GitHub minutes (2,000 a month), and running everything on every push used them up.
+# Runs on every pull request and every push to main. A failure shows as a red
+# "Checks" status on the PR/commit with a readable log. Nothing here deploys.
 name: Checks
 
 on:
@@ -20,7 +19,7 @@ jobs:
   checks:
     name: Syntax, files and build
     runs-on: ubuntu-24.04   # Playwright cannot install Chromium on ubuntu-latest (now 26.04)
-    timeout-minutes: 10
+    timeout-minutes: 35   # two link walks (links.cjs, links-pages.cjs) and every browser check, with the QA-crawl checks
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -38,3 +37,44 @@ jobs:
         run: node .github/scripts/ai-call.cjs
       - name: The Worker builds (nothing is deployed)
         run: npx --yes wrangler@4 deploy --dry-run --outdir=/tmp/wrangler-out
+      - name: Smoke test in a browser, every step fits on one screen, every link and button resolves, the Lien Desk plays a case end to end, every practice session plays, colour contrast clears WCAG AA, the simulators' QA-crawl fixes hold (qa3, qa4, qa5), and a trainee can't copy the course (and the handout PDFs are served to a signed-in session only; the speaker's notes to a trainer only, canva/ only with its import key)
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+          MASTER_ADMIN_PASSWORD=ci-admin PORTAL_SSO_SECRET=ci-portal CANVA_IMPORT_KEY=ci-canva node .github/scripts/server.mjs 8787 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:8787/ && break; sleep 1; done
+          node .github/scripts/smoke.cjs http://localhost:8787/
+          node .github/scripts/staff-walk.cjs http://localhost:8787/
+          node .github/scripts/fit.cjs http://localhost:8787/
+          node .github/scripts/fit-pages.cjs http://localhost:8787/
+          node .github/scripts/guide-type.cjs http://localhost:8787/
+          node .github/scripts/bold-pages.cjs http://localhost:8787/
+          node .github/scripts/links.cjs http://localhost:8787/
+          node .github/scripts/links-pages.cjs http://localhost:8787/
+          node .github/scripts/desk.cjs http://localhost:8787/
+          node .github/scripts/practice.cjs http://localhost:8787/
+          node .github/scripts/jobs.cjs http://localhost:8787/
+          node .github/scripts/scorecard.cjs http://localhost:8787/
+          node .github/scripts/scorecard-new-trainees.cjs http://localhost:8787/
+          node .github/scripts/contrast.cjs http://localhost:8787/
+          node .github/scripts/liens-sims.cjs http://localhost:8787/
+          node .github/scripts/locks.cjs http://localhost:8787/
+          node .github/scripts/kc-pass.cjs http://localhost:8787/
+          node .github/scripts/kc-resume.cjs http://localhost:8787/
+          node .github/scripts/kc-save.cjs http://localhost:8787/
+          node .github/scripts/practice-rounds.cjs http://localhost:8787/
+          node .github/scripts/review-hub.cjs http://localhost:8787/
+          node .github/scripts/batch-sheet.cjs http://localhost:8787/
+          node .github/scripts/scorecard-key.cjs http://localhost:8787/
+          node .github/scripts/job-scope.cjs http://localhost:8787/
+          node .github/scripts/nav.cjs http://localhost:8787/
+          node .github/scripts/switch-view.cjs http://localhost:8787/
+          node .github/scripts/case-names.cjs http://localhost:8787/
+          node .github/scripts/live-calls.cjs http://localhost:8787/
+          node .github/scripts/qa3-flow.cjs http://localhost:8787/
+          node .github/scripts/qa4.cjs http://localhost:8787/
+          node .github/scripts/qa5.cjs http://localhost:8787/
+          node .github/scripts/no-copy.cjs http://localhost:8787/
+          node .github/scripts/handouts-lock.cjs http://localhost:8787/
+          node .github/scripts/notes-lock.cjs http://localhost:8787/
+          node .github/scripts/ai-review.cjs
