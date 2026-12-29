@@ -74,6 +74,7 @@
     return `<section class="lab-hub pxd"><p class="eyebrow">Practice Lab</p><h1>🧪 ${desk ? "Practice · Work Your Case" : "Practice · Real-World Simulations"}</h1>${desk && window.CSJobs && CSJobs.cwChip ? CSJobs.cwChip() : ""}
       <p class="lab-lead">${desk ? `You're the ${esc(COURSE.role || "Specialist")} on your assigned case. Every activity is a work order from the attorney, done in the real tools and graded automatically from your work.` : `You're the ${esc(COURSE.role || "Specialist")}. Every activity is a real-world simulation on John Doe's file, graded automatically.`}</p>
       ${anyDay.length ? `<div class="pxd-any"><span class="pxd-k">Any day</span>${anyDay.map(([ic, t, on, sub]) => `<button type="button" class="pxd-chip" onclick="${on}">${ic} ${t}${sub ? ` <small>${sub}</small>` : ""} <span aria-hidden="true">↗</span></button>`).join("")}</div>` : ""}
+      ${window.CSPractice && CSPractice.reviewPanel ? CSPractice.reviewPanel() : ""}
       <div class="pxd-tabs" role="tablist">${tabs}</div>
       ${d ? `<div class="pxd-day">
         <div class="pxd-head"><h2>Day ${d.day} · ${esc(d.title)}</h2><span class="pxd-n">${mods.length} activit${mods.length === 1 ? "y" : "ies"}</span></div>

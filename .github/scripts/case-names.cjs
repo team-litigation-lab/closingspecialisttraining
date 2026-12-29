@@ -4,7 +4,8 @@
 //   · the 🧪 Practice page and the activity name the trainee's client where the activity is worked on their case: Day 3's
 //     ERISA plan card ("Classify <client>'s plan …") and the VA & TRICARE letters ("… that land on <client>'s files"),
 //     never John Doe's (an 8-year-old client keeps the sample file, whose letters are about an adult).
-// Every case is opened through the trainer's "Preview a case" picker; the Practice page as a trainee with an adult client.
+// Every case is opened through the trainer's "Preview a case" picker; the Practice page as a trainee with an adult client other
+// than John Doe (on his own case the page can't show that it names the trainee's client rather than the sample's).
 // Usage: node .github/scripts/case-names.cjs http://localhost:8787/   (server.mjs with MASTER_ADMIN_PASSWORD=ci-admin PORTAL_SSO_SECRET=ci-portal)
 const { chromium } = require('playwright');
 const crypto = require('node:crypto');
@@ -36,9 +37,10 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     await t.goto(BASE + '?ticket=' + encodeURIComponent(ticket({ first: 'Names', last: 'Check' + i + (Date.now() % 1000), b: 'B100926', exp: Date.now() + 300000 })));
     await t.waitForSelector('.day-card');
     const c = await t.evaluate(() => LNDesk.caseOf().client);
-    if (c.guardian) await t.close(); else { cl = c; await t.evaluate(() => { COURSE.days.forEach((d) => { state.trainee.dayProgress[d.day] = Object.assign({}, state.trainee.dayProgress[d.day], { opened: true }); }); saveTrainee(); render(); }); }   // every day open (day locks)
+    // (a minor keeps the sample file; John Doe's own case can't show his name apart from the sample's: both are skipped)
+    if (c.guardian || (c.first === 'John' && c.last === 'Doe')) await t.close(); else { cl = c; await t.evaluate(() => { COURSE.days.forEach((d) => { state.trainee.dayProgress[d.day] = Object.assign({}, state.trainee.dayProgress[d.day], { opened: true }); }); saveTrainee(); render(); }); }   // every day open (day locks)
   }
-  if (!cl) fail.push('no trainee with an adult client found');
+  if (!cl) fail.push('no trainee with an adult client (other than John Doe) found');
   else {
     const got = await t.evaluate(() => {
       goto('practice'); CSLabDay.pick(3);

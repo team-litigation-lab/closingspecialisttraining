@@ -203,10 +203,18 @@ function kcsHtml(k){
     const wrong = (q, c) => { const g = [...(gave.get(q) || new Map())].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
       return !g ? "" : g[1] >= 2 ? `<small class="eash-kc-gave">Wrong answer given most (${g[1]}): “${E(g[0])}”</small>` : c === 1 ? `<small class="eash-kc-gave">Answered: “${E(g[0])}”</small>` : ""; };
     const rate = recs.length ? Math.round(100 * passed / recs.length) : null;
+    // 🚩 the questions trainees reported from their review (progress:<id> reports, one a trainee a question): most reported first,
+    // with who sent each, what they said is wrong and their note
+    const reasons = (window.CSPractice && window.CSPractice.reasons) || {}, reps = new Map(), why = (v) => Object.prototype.hasOwnProperty.call(reasons, String(v || "")) ? reasons[v] : "Something else";
+    list.forEach((r) => { const l = ((S().progress || {})[r.id] || {}).reports; if(!Array.isArray(l)) return;
+      l.filter((x) => x && x.m === m.id && typeof x.q === "string" && x.q).forEach((x) => { const q = x.q.slice(0, 200), e = reps.get(q) || [];
+        e.push({ who: nameOf(r), why: x.why, note: typeof x.note === "string" ? x.note.slice(0, 300) : "", at: typeof x.at === "string" ? x.at.slice(0, 10) : "" }); reps.set(q, e); }); });
+    const repList = reps.size ? `<p class="eash-kc-h">🚩 Reported by trainees</p><ol class="eash-kc-miss eash-kc-rep">${[...reps].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+      .map(([q, e]) => `<li><b>${e.length} report${e.length === 1 ? "" : "s"}</b> ${E(q)}${e.map((x) => `<small class="eash-kc-gave">${E(x.who)}${x.at ? ` (${E(x.at)})` : ""}: ${E(why(x.why))}${x.note ? ` · “${E(x.note)}”` : ""}</small>`).join("")}</li>`).join("")}</ol>` : "";
     return `<article class="eash-kc${kc ? "" : " eash-kc-sim"}"><h4>${kc ? "✍️" : "🎯"} Day ${m.day} · ${E(m.title)}${nq ? ` <small>${nq} ${kc ? "questions" : "steps"} · ${pass} to pass</small>` : ""}</h4>
       <div class="eash-kc-stats"><span>Taken <b>${recs.length}</b> of ${list.length}</span><span class="${tone(rate)}">${kc ? "Passed" : "Scored 80+"} <b>${passed}</b>${fin(rate) ? ` (${rate}%)` : ""}</span><span class="${tone(best)}">Average best <b>${fin(best) ? best : "—"}</b></span></div>
       ${top.length ? `<p class="eash-kc-h">Most missed on the last attempt</p><ol class="eash-kc-miss">${top.map(([q, c]) => `<li><b title="Trainees who missed it on their last attempt">${c} of ${seen.length}</b> ${E(q)}${wrong(q, c)}</li>`).join("")}</ol>`
-        : `<p class="eash-kc-none">${!recs.length ? "Not taken yet." : seen.length ? `✅ No ${kc ? "question" : "step"} missed on the trainees' last attempts.` : `The most-missed ${kc ? "questions" : "steps"} fill in from each trainee's next attempt.`}</p>`}
+        : `<p class="eash-kc-none">${!recs.length ? "Not taken yet." : seen.length ? `✅ No ${kc ? "question" : "step"} missed on the trainees' last attempts.` : `The most-missed ${kc ? "questions" : "steps"} fill in from each trainee's next attempt.`}</p>`}${repList}
     </article>`; }).join("")}</div>`;
 }
 
