@@ -716,15 +716,30 @@ main.main-lab{max-width:1600px;margin:0 auto;padding:12px 20px 10px;}
   main.main-lab > .lab-stage > .stage-body{flex:1;min-height:0;display:flex;flex-direction:column;}
 }
 /* 📘 The Guide in boxes: every section in its own card, side by side, the whole Guide on one screen (desktop) */
+/* 🔠 Bold, dark words: the steps and notes at 700, their labels at 800 in the site's navy (not grey), the letters at 600 */
+.guide-sec p,.guide-rows td{font-weight:700;color:#0F172A;}
+.guide-rows th{font-family:var(--font-ui);font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:#1A2238;}
+.guide-pre pre{font-weight:600;color:#0F172A;}
+.guide-pre-h b{font-weight:800;color:#1A2238;}
 @media (min-width:1000px) and (min-height:480px){
-  .guide{columns:3 340px;column-gap:12px;background:transparent !important;padding:2px !important;overflow:hidden !important;--gk:1;}
-  .guide-sec{break-inside:avoid;display:inline-block;width:100%;background:#fff;border:1.5px solid #E2E8F0;border-top:3px solid #E8B84B;border-radius:12px;padding:8px 10px !important;margin:0 0 10px !important;box-shadow:0 4px 14px rgba(26,34,56,.06);}
-  .guide-sec h3{font-size:calc(var(--gk) * 16px) !important;background:#1A2238;color:#fff !important;border-radius:8px;border-left:4px solid #E8B84B;padding:5px 10px;margin:0 0 6px !important;}
-  .guide-sec p,.guide-rows td,.guide-pre pre{font-size:calc(var(--gk) * 14.5px) !important;font-weight:600;}
-  .guide-rows th{font-size:calc(var(--gk) * 12.5px) !important;width:34% !important;padding:3px 6px !important;}
-  .guide-rows td{padding:3px 6px !important;}
+  .guide{background:transparent !important;padding:2px !important;overflow:hidden !important;--gk:1;}
+  .guide-cols{columns:3 340px;column-gap:12px;orphans:1;widows:1;}
+  #overlay .guide-cols{columns:auto;}   /* (a locked day's Guide, in the pop-up that scrolls: its boxes one under another) */
+  .guide-sec{break-inside:avoid;display:block;width:100%;background:#fff;border:1.5px solid #E2E8F0;border-top:3px solid #E8B84B;border-radius:12px;padding:8px 10px !important;margin:0 0 10px !important;box-shadow:0 4px 14px rgba(26,34,56,.06);-webkit-box-decoration-break:clone;box-decoration-break:clone;}
+  /* a numbered list of 5 steps or more (guide-steps: the HI Subro workflow, the Medicaid lien steps) goes on at the top of the
+     next column, a whole step at a time, in a card of its own, rather than leaving the columns beside it empty; its numbers
+     carry the reader on. Every other box stays whole, with its title (a letter never leaves its box) */
+  .guide-sec.guide-steps{break-inside:auto;}
+  .guide-sec h3{break-after:avoid;}
+  .guide-sec p,.guide-links,.guide-pre,.guide-rows tr{break-inside:avoid;}
+  /* (sizes at --gk 1, the smallest the fit below goes: the words 16px, the letters 14.5px, the labels 13.5px, the titles 17px) */
+  .guide-sec h3{font-size:calc(var(--gk) * 17px) !important;background:#1A2238;color:#fff !important;border-radius:8px;border-left:4px solid #E8B84B;padding:5px 10px;margin:0 0 6px !important;}
+  .guide-sec p,.guide-rows td{font-size:calc(var(--gk) * 16px) !important;line-height:1.45;}
+  .guide-pre pre{font-size:calc(var(--gk) * 14.5px) !important;}
+  .guide-rows th{font-size:calc(var(--gk) * 13.5px) !important;line-height:1.35;width:30% !important;padding:4px 6px !important;}
+  .guide-rows td{padding:4px 8px !important;}
   .guide-pre{margin:4px 0 !important;} .guide-pre pre{padding:6px 10px !important;}
-  .guide-pre-h{padding:3px 8px !important;font-size:calc(var(--gk) * 12.5px) !important;}
+  .guide-pre-h{padding:3px 8px !important;font-size:calc(var(--gk) * 13.5px) !important;}
   .guide-pre pre.guide-pre-scroll{overflow-y:auto;scrollbar-gutter:stable;}
   .guide.guide-scroll{overflow-y:auto !important;}
 }
@@ -732,32 +747,38 @@ main.main-lab{max-width:1600px;margin:0 auto;padding:12px 20px 10px;}
 <script>
 // 📘 One screen: the Guide's type steps down until every box fits its stage (desktop only).
 (function(){
-  // 🔠 the Guide as big as the screen allows (up to 1.6×, down to 0.62× when it's long), then centred in the space left
-  // A box taller than a column even at the smallest type (the Demo Guide's letter template with its Example) keeps its
-  // place: its letters get a scroll of their own (the box's height shared between them, the scrollbar shown), at full-size
-  // type; and if even that doesn't fit, the Guide scrolls (guide-scroll). Nothing is ever cut off out of reach.
+  // 🔠 the Guide as big as the screen allows (up to 1.45×: the words 23px), then centred in the space left. Its type never goes below 1×
+  // (the words 16px, the labels 13.5px): a Guide too long for one screen at that size scrolls instead (guide-scroll), its
+  // boxes in balanced columns (.guide-cols), so nothing goes out of reach to the side. At 1×, a letter template taller than
+  // a column (the Demo Guide's, with its Example) first gets a scroll of its own (the scrollbar shown). Nothing is ever cut
+  // off out of reach.
+  var FLOOR = 1, SOFT = 0.94;
   function fitGuide(g){
     g.style.setProperty("--gk", "1"); g.style.removeProperty("padding-top"); g.classList.remove("guide-scroll");
     [].forEach.call(g.querySelectorAll(".guide-pre pre"), function(x){ x.style.removeProperty("max-height"); x.classList.remove("guide-pre-scroll"); });
     if(innerWidth < 1000 || innerHeight < 480) return;
+    if(g.closest("#overlay")) return;   // (a locked day's Guide, in the pop-up that scrolls: the 1× type, nothing to fit)
     var k, over = function(){
       if(g.scrollHeight > g.clientHeight + 1 || g.scrollWidth > g.clientWidth + 1) return true;
       var gb = g.getBoundingClientRect().bottom;
       return [].some.call(g.querySelectorAll(".guide-sec"), function(x){ return x.getBoundingClientRect().bottom > gb + 1; });
     };
-    var shrink = function(){ k = 1.6; g.style.setProperty("--gk", String(k)); while(over() && k > 0.62){ k = Math.round((k - 0.04) * 100) / 100; g.style.setProperty("--gk", String(k)); } };
+    var shrink = function(){ k = 1.45; g.style.setProperty("--gk", String(k)); while(over() && k > FLOOR){ k = Math.max(FLOOR, Math.round((k - 0.04) * 100) / 100); g.style.setProperty("--gk", String(k)); } };
     shrink();
+    // (a letter taller than a column, its card's edges included, scrolls inside its own box)
     var sizePres = function(){
-      [].forEach.call(g.querySelectorAll(".guide-sec"), function(sec){
-        var pres = sec.querySelectorAll(".guide-pre pre"), room = g.clientHeight - 14;
-        [].forEach.call(pres, function(x){ x.style.removeProperty("max-height"); x.classList.remove("guide-pre-scroll"); });
-        if(!pres.length || sec.offsetHeight <= room) return;
-        var rest = sec.offsetHeight - [].reduce.call(pres, function(a, x){ return a + x.offsetHeight; }, 0);
-        var each = Math.max(72, Math.floor((room - rest) / pres.length));
-        [].forEach.call(pres, function(x){ if(x.offsetHeight > each){ x.style.setProperty("max-height", each + "px"); x.classList.add("guide-pre-scroll"); } });
+      var room = g.clientHeight - 40;
+      [].forEach.call(g.querySelectorAll(".guide-pre"), function(box){
+        var x = box.querySelector("pre"); if(!x) return;
+        x.style.removeProperty("max-height"); x.classList.remove("guide-pre-scroll");
+        if(box.offsetHeight <= room) return;
+        x.style.setProperty("max-height", Math.max(72, room - (box.offsetHeight - x.offsetHeight)) + "px"); x.classList.add("guide-pre-scroll");
       });
     };
-    if(over()) for(k = 1; k >= 0.62; k = Math.round((k - 0.04) * 100) / 100){ g.style.setProperty("--gk", String(k)); sizePres(); if(!over()) break; }
+    // (just over at 1×: a little smaller, down to 0.94× (the words 15px), rather than a scroll for a line or two)
+    if(over()){ while(over() && k > SOFT){ k = Math.max(SOFT, Math.round((k - 0.02) * 100) / 100); g.style.setProperty("--gk", String(k)); }
+      if(over()){ k = FLOOR; g.style.setProperty("--gk", String(k)); } }
+    if(over()) sizePres();
     if(over()){ g.classList.add("guide-scroll"); return; }
     var r = g.getBoundingClientRect(), b = r.top;
     [].forEach.call(g.querySelectorAll(".guide-sec"), function(x){ b = Math.max(b, x.getBoundingClientRect().bottom); });
@@ -767,7 +788,9 @@ main.main-lab{max-width:1600px;margin:0 auto;padding:12px 20px 10px;}
   var q = false;
   function all(){ q = false; document.querySelectorAll(".guide").forEach(function(g){ if(!g.dataset.fitW || g.dataset.fitW !== innerWidth + "x" + innerHeight || !g.dataset.fitDone){ g.dataset.fitW = innerWidth + "x" + innerHeight; g.dataset.fitDone = "1"; fitGuide(g); } }); }
   function soon(){ if(!q){ q = true; requestAnimationFrame(all); } }
-  function start(){ new MutationObserver(soon).observe(document.body, {childList:true, subtree:true}); window.addEventListener("resize", soon); soon(); }
+  // (and again once a web font arrives: the words take a different room in it)
+  function again(){ document.querySelectorAll(".guide").forEach(function(g){ delete g.dataset.fitDone; }); soon(); }
+  function start(){ new MutationObserver(soon).observe(document.body, {childList:true, subtree:true}); window.addEventListener("resize", soon); if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", again); soon(); }
   if(document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
 </script>
@@ -896,7 +919,7 @@ main.main-cp, main.main-wide{max-width:none !important;padding-left:24px !import
    repo) expects of an engine: state, render(), goto(), authStatus(), logout(), setAdminToken(),
    setTraineeToken(), submitLogin() and resumeWhereLeftOff().
    ============================================================ */
-const APP_BUILD = "2026.12.29-q4m";
+const APP_BUILD = "2026.12.29-gf";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/js/lsh-logo-dark.png";
 const COURSE = window.LN_COURSE;
@@ -1925,13 +1948,15 @@ function moduleBody(m){
       <ol class="qa-list" id="qa-${m.id}">${m.questions.map((q, j) => `<li value="${j + 1}" data-p="${Math.floor(j / QA_PER)}"${Math.floor(j / QA_PER) !== qaPg(m) ? " hidden" : ""}><p>${q.core ? '<span class="core-tag">★ Core</span> ' : ""}${esc(q.q)}</p>${qaFeedback(m, j)}${state.isAdmin ? "" : `<textarea rows="3" aria-label="Your answer to question ${j + 1}" oninput="saveAnswer('${m.id}',${j},this.value)">${esc(a[j] || "")}</textarea>`}</li>`).join("")}</ol>`;
   }
   if(m.kind === "guide"){
-    return `<div class="guide">${m.sections.map((g, gi) => `<section class="guide-sec"><h3>${esc(g.h)}</h3>
+    // (a numbered list of 5 steps or more is marked guide-steps: on a laptop or larger it may go on in the next column)
+    const steps = (g) => Array.isArray(g.rows) && g.rows.length >= 5 && g.rows.every((r) => /^\d/.test(String(r[0]).trim()));
+    return `<div class="guide"><div class="guide-cols">${m.sections.map((g, gi) => `<section class="guide-sec${steps(g) ? " guide-steps" : ""}"><h3>${esc(g.h)}</h3>
       ${g.p ? `<p>${esc(g.p)}</p>` : ""}
       ${g.links ? `<div class="guide-links">${g.links.map((l) => `<a class="btn btn-sm btn-ghost" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join("")}</div>` : ""}
       ${g.rows ? `<table class="guide-rows">${g.rows.map((r) => `<tr><th>${esc(r[0])}</th><td class="mono">${esc(r[1])}</td></tr>`).join("")}</table>` : ""}
       ${g.pre ? `<div class="guide-pre"><div class="guide-pre-h"><b>${esc(g.preLabel || "Letter body template")}</b><button class="btn btn-sm btn-ghost" onclick="copyText(this.parentNode.nextElementSibling.textContent)">⧉ Copy</button></div><pre>${esc(g.pre)}</pre></div>` : ""}
       ${g.example ? `<div class="guide-pre"><div class="guide-pre-h"><b>Example</b><button class="btn btn-sm btn-ghost" onclick="copyText(this.parentNode.nextElementSibling.textContent)">⧉ Copy</button></div><pre>${esc(g.example)}</pre></div>` : ""}
-    </section>`).join("")}</div>`;
+    </section>`).join("")}</div></div>`;
   }
   return "";
 }

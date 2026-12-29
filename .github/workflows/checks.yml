@@ -47,6 +47,7 @@ jobs:
           node .github/scripts/staff-walk.cjs http://localhost:8787/
           node .github/scripts/fit.cjs http://localhost:8787/
           node .github/scripts/fit-pages.cjs http://localhost:8787/
+          node .github/scripts/guide-type.cjs http://localhost:8787/
           node .github/scripts/links.cjs http://localhost:8787/
           node .github/scripts/links-pages.cjs http://localhost:8787/
           node .github/scripts/desk.cjs http://localhost:8787/
