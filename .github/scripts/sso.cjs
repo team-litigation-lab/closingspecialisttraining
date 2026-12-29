@@ -238,6 +238,7 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
     }
     store.set('cs:' + key, JSON.stringify(Object.assign(cur(), { archived: false, rejected: true })));
     q = await call(base, '/api/auth/refresh', {}, pTok); assert.equal(q.status, 403, 'a rejected trainee\'s session isn\'t renewed');
+    q = await call(base, '/api/auth/trainee', { name: 'Pia Protect', batch: 'B100926' }, pTok); assert.equal(q.status, 403, 'nor by name + batch'); assert.equal(q.j.code, 'access-paused');
     const back = cur(); delete back.archived; delete back.rejected; store.set('cs:' + key, JSON.stringify(back));
     q = await call(base, '/api/storage/get', { key: 'progress:pia-protect--b100926' }, pTok); assert.equal(q.status, 200, 'Restore access lets them back in');
     q = await call(base, '/api/auth/refresh', {}, pTok); assert.equal(q.status, 200);
