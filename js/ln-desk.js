@@ -221,8 +221,9 @@ const addDays = (mdy, n) => { const [m, d, y] = String(mdy).split("/").map(Numbe
 // how long the VA's ledger takes here: "about 60 days" is a few minutes (or the next TRICARE step, whichever comes first)
 const VA_LEDGER_MS = 3 * 60 * 1000;
 /* 🎖 who the client is to the VA and TRICARE, from the case (no relative is invented): a minor is no veteran and has no
-   sponsor on file; a client with a spouse on the file is a veteran whose spouse is the active-duty sponsor (John Doe, as in
-   the course's File E); a Medicare client is a military retiree on TRICARE For Life (Medicare pays first); anyone else is a
+   sponsor on file; a client with a spouse on the file is a veteran whose spouse is the sponsor, in the Selected Reserve on
+   TRICARE Reserve Select (John Doe: Mary works a civilian job, and her employer's group plan is the family's primary
+   health plan, so she is a Reservist, not on active duty); a Medicare client is a military retiree on TRICARE For Life (Medicare pays first); anyone else is a
    veteran (a tour of active duty) now in the Selected Reserve, their own sponsor on TRICARE Reserve Select. The other
    health insurance (DD 2527 item 7) is the client's own plan, or Medicare. */
 const BRANCHES = ["U.S. Army", "U.S. Navy", "U.S. Air Force", "U.S. Marine Corps"];
@@ -230,7 +231,7 @@ function milOf(c){
   if(c.client.guardian) return { va: false, tri: false, why: `${c.client.first} is a child: VA health care is for veterans, and ${c.client.first}'s care was paid by ${gvOf(c) ? gvOf(c).payer : "the family's coverage"}, with no military sponsor on file` };
   const br = BRANCHES[[...String(c.id)].reduce((t, ch) => t + ch.charCodeAt(0), 0) % BRANCHES.length], full = `${c.client.first} ${c.client.last}`;
   const g = gvOf(c), h = hiOf(c), ohi = h ? `${h.insurer} (primary)` : g && g.medicare ? "Medicare, Part A and Part B (primary)" : "None";
-  if(c.client.spouse) return { va: true, served: `served in the ${br} (a tour of active duty)`, tri: { relation: "Spouse", sponsor: `${c.client.spouse}, ${c.client.first}'s spouse (active duty, U.S. Army)`, plan: "TRICARE Select (family member of an active-duty sponsor)", ohi, mine: `My spouse's (${c.client.spouse.split(" ")[0]}'s) service details are on it.` } };
+  if(c.client.spouse) return { va: true, served: `served in the ${br} (a tour of active duty)`, tri: { relation: "Spouse", sponsor: `${c.client.spouse}, ${c.client.first}'s spouse (Selected Reserve, U.S. Army)`, plan: "TRICARE Reserve Select (family member of a Selected Reserve sponsor)", ohi, mine: `My spouse's (${c.client.spouse.split(" ")[0]}'s) service details are on it.` } };
   if(g && g.medicare) return { va: true, served: `retired from the ${br}`, tri: { relation: "Self (retired sponsor)", sponsor: `${full} (retired, ${br})`, plan: "TRICARE For Life (Medicare pays first)", ohi, mine: "My retiree details are on it: I'm the sponsor." } };
   return { va: true, served: `served in the ${br} (a tour of active duty) and is now in the ${br.replace("U.S. ", "")} Reserve`, tri: { relation: "Self (sponsor)", sponsor: `${full} (Selected Reserve, ${br})`, plan: "TRICARE Reserve Select", ohi, mine: "My own service details are on it: I'm the sponsor." } };
 }

@@ -2,7 +2,8 @@
    LSH staff open the course from its Staff card on the LSH Training Portal. The Worker signs them in to the course's staff
    records (worker.js, "staff edition") with a token whose signature starts "staff-"; this file sees that and takes out
    everything a trainer runs, because nobody runs this edition:
-     • every recorded video is open (no waiting for a trainer to unlock it);
+     • every recorded video is open (no waiting for a trainer to unlock it), and every day is open (no day waits for the one
+       before: the course's dayLocked says no for staff, so its day cards, Practice tabs and live calls open too);
      • no rankings, Batch Sheet, Presenter view, trainer notes, trainer feedback box or Unlock videos (attendance is off in the Worker);
      • the wording says staff / admin / group instead of trainee / trainer / batch.
    Slides, handouts, Knowledge Checks, practice and their scores are the course's own, unchanged.
@@ -13,7 +14,7 @@ var S = function(){ return window.state || {}; };
 function on(){ var p = String(S().adminToken || S().authToken || "").split("."); return p.length === 4 && p[3].indexOf("staff-") === 0; }
 
 var css = document.createElement("style");
-css.textContent = ["#bla-rank", ".bla-upd", ".lsc-fb", ".trainer-notes", ".pb-pres", "[onclick*='openPresenter']", "[title*='Presenter view']", "[onclick*=\"LSHAdmin.sub('weekly')\"]", ".eash-rep tr > :first-child", "#vl-admin", ".lsh-staff-off"]
+css.textContent = ["#bla-rank", ".bla-upd", ".lsc-fb", ".trainer-notes", ".pb-pres", "[onclick*='openPresenter']", "[title*='Presenter view']", "[onclick*=\"LSHAdmin.sub('weekly')\"]", "[onclick*=\"LSHAdmin.sub('sheet')\"]", ".eash-rep tr > :first-child", "#vl-admin", ".lsh-staff-off"]
   .map(function(s){ return "html.lsh-staff " + s; }).join(",") + "{display:none !important}";
 document.head.appendChild(css);
 
@@ -26,7 +27,7 @@ var WORDS = [
   [/a Knowledge Check that opens the next day/g, "a Knowledge Check. Every day is open: go at your own pace"],
   [/Trainer · trainee view/g, "Admin · staff view"], [/exactly as a trainee does/g, "exactly as staff do"],
   [/Each trainee ranked in the batch, with/g, "Each person's progress, with"],
-  [/\b(?:tell|contact) your trainer\b/gi, "tell a training administrator"], [/\byour trainer\b/g, "a training administrator"], [/\bYour trainer\b/g, "A training administrator"],
+  [/\b(?:tell|contact) your trainer\b/gi, "tell a training administrator"], [/\b(?:your|my) trainer\b/g, "a training administrator"], [/\bYour trainer\b/g, "A training administrator"],
   [/\bno trainees? in this batch yet/gi, "Nobody in this group yet"],
   [/\btrainee\(s\)/g, "staff"], [/\bTrainees\b/g, "Staff"], [/\btrainees\b/g, "staff"], [/\bTrainee\b/g, "Staff member"], [/\btrainee\b/g, "staff member"],
   [/\bTrainers\b/g, "Admins"], [/\btrainers\b/g, "admins"], [/\ba trainer\b/g, "an admin"], [/\bTrainer\b/g, "Admin"], [/\btrainer\b/g, "admin"]
@@ -51,7 +52,7 @@ function words(root){
 // the dashboard's Ranking and Batch Sheet tiles are the person's own average and scorecard here; Unlock videos goes
 function tiles(root){
   [].forEach.call(root.querySelectorAll("[class*=kpi] span, [class*=tile] span, [class*=kpi] small, [class*=tile] small, .kpi-lbl"), function(s){
-    var admin = S().isAdmin && !S().adminPreview, t = s.textContent.trim(), b = s.parentElement.querySelector("b,strong,.kpi-num");
+    var admin = S().isAdmin && !S().adminPreview && !S().traineeView, t = s.textContent.trim(), b = s.parentElement.querySelector("b,strong,.kpi-num");
     if(t === "Ranking"){ s.textContent = admin ? "Progress Report" : "Average score";
       var c = null; try{ c = window.CSScore.compute(S().isAdmin ? {dayProgress: {}} : S().trainee, S().isAdmin ? {} : S().progress); }catch(e){}
       if(!admin && b) b.textContent = c && typeof c.average === "number" ? c.average + "%" : "—"; }
@@ -65,10 +66,16 @@ function names(yes){
   if(C._own.track) C.track = yes ? C._own.track.replace(/\s*Track$/i, "") + " (Staff)" : C._own.track;
 }
 function apply(){
+  days();
   var yes = on(), root = document.documentElement;
   if(root.classList.contains("lsh-staff") !== yes){ root.classList.toggle("lsh-staff", yes); names(yes); }
   if(yes && document.body){ tiles(document.body); words(document.body); }
 }
+// every day open: the course's dayLocked (a global, defined after this file loads) says no for staff
+function days(){ var f = window.dayLocked; if(typeof f !== "function" || f._staff) return; var g = function(){ return !on() && f.apply(this, arguments); }; g._staff = true; window.dayLocked = g;
+  // (a page drawn before this took hold, with a day shown locked: drawn again)
+  if(on() && typeof window.render === "function" && document.querySelector(".mc-locked, .pxd-locked, .cl-sit.locked")) setTimeout(function(){ window.render(); }, 0); }
+document.addEventListener("DOMContentLoaded", days);
 if(window.CSVideos){ var open0 = window.CSVideos.unlocked; window.CSVideos.unlocked = function(m){ return on() || open0.apply(this, arguments); }; }
 window.lshStaff = {on: on, apply: apply};
 // right after each render (before the page is painted), and after anything drawn later

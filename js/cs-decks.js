@@ -812,7 +812,7 @@ window.CS_DECKS = {
     "text": [
      "VA may allow:",
      "Reductions based on Hardship",
-     "Adjustments according to Statutory Formulas"
+     "A written compromise or waiver (38 U.S.C. § 1729(c)(1)); nothing off by formula"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf"
@@ -1814,7 +1814,7 @@ window.CS_DECKS = {
     "title": "Medicare",
     "section": "How to Identify Liens",
     "text": [
-     "If the Client qualifies for Medicare, contact the Medicare Hotline to submit the Subrogation Claim, regardless of whether they were transported to the Emergency Room or not."
+     "If the Client qualifies for Medicare, open the Subrogation Claim with Medicare's BCRC (the signed Proof of Representation or a Consent to Release, or the MSPRP), regardless of whether they were transported to the Emergency Room or not."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 7",
     "handout": "/handouts/std-ln1.pdf"

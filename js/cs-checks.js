@@ -28,7 +28,7 @@ Object.assign(window.CS_PRACTICE, {
             { a: "A waiver of the lien", fb: "The lien is still paid, just at a lower, agreed amount. That's a reduction." }
           ] },
           { t: "choice", src: "liens-key#14", q: "John Doe qualifies for Medicare, but he wasn't transported to the emergency room. Do you submit a subrogation claim?", options: [
-            { a: "Yes: contact the Medicare hotline and submit it, whether or not he went to the ER", ok: true, fb: "Right. For a Medicare client, submit the subrogation claim regardless of whether they were transported to the ER." },
+            { a: "Yes: send Medicare's BCRC the Proof of Representation he signed (or his Consent to Release), or open the case on the Medicare portal (MSPRP), whether or not he went to the ER", ok: true, fb: "Right. For a Medicare client, open the claim regardless of whether they were transported to the ER: the Proof of Representation (or Consent to Release) to the Benefits Coordination & Recovery Center, or the case opened on the MSPRP." },
             { a: "No: without an ER visit, Medicare has nothing to recover", fb: "Medicare is the exception. The claim is submitted regardless of an ER visit." },
             { a: "Only if a hospital bill shows Medicare paid", fb: "Checking paid hospital bills is the health insurance step. For Medicare, submit the claim regardless." }
           ] },

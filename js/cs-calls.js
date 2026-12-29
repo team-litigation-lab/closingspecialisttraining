@@ -535,7 +535,9 @@
     const noneMine = !sess.lines.some((y) => y.by === "me");
     sess.sendErr = x.status === 401 ? "Your sign-in has expired. Your reply is kept in the box: sign out and back in, then reopen this call (🎧 Live Calls → Resume) and press Send."
       : x.code === "ai-limit" && noneMine ? "That's today's live-call time used up. No line of yours went through, so this call can't be debriefed: close it and practice again tomorrow."
-      : why(x); sess.sendNone = x.code === "ai-limit" && noneMine; sess.sendNote = !!typed; if(setup(x)) sess.errSetup = true; sess.sendFinal = final(x); if(x.code === "ai-limit") askAi();
+      : why(x); sess.sendNone = x.code === "ai-limit" && noneMine || x.status === 403; sess.sendNote = !!typed; if(setup(x)) sess.errSetup = true; sess.sendFinal = final(x); if(x.code === "ai-limit") askAi();
+    // (an account that can't make calls (403): the call is over, not in progress: Close this call, no debrief to ask for)
+    if(x.status === 403) sess.dead = true;
     sess.draft = typed ? text + "\n" + typed : text;
     keep(); paint();
     const b2 = document.getElementById("clSay"); if(b2){ b2.value = typed ? text + "\n" + typed : text; b2.focus(); }
@@ -562,7 +564,7 @@
     if(d){
       sess.debrief = d; record(sess, d);
       if(AI && AI.left != null && !(r && r.left != null)) AI.left = Math.max(0, AI.left - 1);
-    } else { const x = e || { code: "unreadable", status: 200 }; sess.dErr = why(x, true); if(setup(x)) sess.errSetup = true; sess.dFinal = final(x); if(x.code === "ai-limit") askAi(); }
+    } else { const x = e || { code: "unreadable", status: 200 }; sess.dErr = why(x, true); if(setup(x)) sess.errSetup = true; sess.dFinal = final(x); if(x.status === 403) sess.dead = true; if(x.code === "ai-limit") askAi(); }
     keep(); paint();
   }
   // a debrief is a score (a number, not null or text) and the skills with theirs; anything less is unreadable, never a 0
@@ -574,13 +576,14 @@
     return { score: Math.max(0, Math.min(100, Math.round(r.score))), summary: String(r.summary || ""), next: String(r.next || ""), items };
   }
   // the call in progress, if one is still going (not yet debriefed)
-  const live1 = () => { const s = restore(); return s && !s.debrief ? s : null; };
-  function endIt(){ if(!SESS) return; if(SESS.lines.some((x) => x.by === "me") && !SESS.debrief && !confirm("End this call without a debrief? It won't be scored.")) return; SESS = null; keep(); hush(); stopTimer(); paint(); }
+  // (a call the server refused for this account (403) is over: never "in progress")
+  const live1 = () => { const s = restore(); return s && !s.debrief && !s.dead ? s : null; };
+  function endIt(){ if(!SESS) return; if(SESS.lines.some((x) => x.by === "me") && !SESS.debrief && !SESS.dead && !confirm("End this call without a debrief? It won't be scored.")) return; SESS = null; keep(); hush(); stopTimer(); paint(); }
   function again(){ const s = SESS; if(!s) return; const a = at(); a.mode = s.mode; a.mood = s.mood; SESS = null; keep(); hush(); stopTimer(); start(); }
   function resume(){ if(live1()) window.goto("calls", "live"); }
   // leaving the call page: a finished (or never begun) call is cleared; one still going stays, and the hub and the
   // situation offer to resume or end it
-  function leave(to){ if(SESS && (SESS.debrief || !SESS.lines.some((x) => x.by === "me"))){ SESS = null; keep(); } hush(); stopTimer(); window.goto("calls", to || (at().sit ? "sit:" + at().sit : "hub")); }
+  function leave(to){ if(SESS && (SESS.debrief || SESS.dead || !SESS.lines.some((x) => x.by === "me"))){ SESS = null; keep(); } hush(); stopTimer(); window.goto("calls", to || (at().sit ? "sit:" + at().sit : "hub")); }
   function retryOpening(){ if(SESS && !SESS.lines.length && !SESS.errFinal) opening(); }
   function card(i){ if(!SESS) return; SESS.cards[i] = !SESS.cards[i]; keep(); paint(); }
 
@@ -664,7 +667,7 @@
     const bar = `<div class="cl-bar"><button type="button" class="cl-back" onclick="CSCalls.leave()">← ${E(cat.label)}</button>
       <div class="cl-bar-t"><span>${cat.icon} Day ${sit.day} · ${md.icon} ${E(md.label)} · ${E(MOODS.find((x) => x[0] === sess.mood)[1])}</span><b>${E(sit.title)}</b></div>
       <span class="cl-timer${secsOf(sess) > TARGET && sess.mode === "timed" ? " over" : ""}" id="clTimer">${clock(sess)}</span>
-      ${sess.part === 1 && !sess.errSetup ? `<button type="button" class="btn btn-primary cl-end" onclick="CSCalls.endCall()"${sess.pending || !sess.lines.some((x) => x.by === "me") ? " disabled" : ""}>${sess.mode === "twopart" ? "Part 1 done → Part 2" : "End & get debrief"}</button>` : ""}</div>`;
+      ${sess.part === 1 && !sess.errSetup && !sess.dead ? `<button type="button" class="btn btn-primary cl-end" onclick="CSCalls.endCall()"${sess.pending || !sess.lines.some((x) => x.by === "me") ? " disabled" : ""}>${sess.mode === "twopart" ? "Part 1 done → Part 2" : "End & get debrief"}</button>` : ""}</div>`;
     const file = `<aside class="cl-file"><h2>${F.borrowed ? `📁 Practice file: ${E(F.full)}` : "📁 From your file"}</h2>${brief(sit, F)}<p class="cl-ctx">${E(sit.ctx(F))}</p>${F.borrowed ? `<p class="cl-borrow">A Lien Desk practice case (${E(F.caseNo)}): your case has no ${E(lackOf(sit))}.</p>` : ""}</aside>`;
     let mid;
     if(sess.part === 1) mid = phone(sess, who);
@@ -702,7 +705,7 @@
   function report(sess){
     const d = sess.debrief, sit = sitById(sess.sit), F = fileForSess(sess), who = whoFor(sit, F);
     const tr = `<details class="cl-tr"><summary>📝 Transcript (${sess.lines.length} lines · ${mmss(secsOf(sess))})</summary>${sess.lines.map((x) => `<p><b>${x.by === "caller" ? E(who.name) : "You"}:</b> ${E(x.text)}</p>`).join("")}${sess.mode === "twopart" ? `<p><b>Case Note:</b> ${E(sess.note)}</p><p><b>Follow-up:</b> ${E(sess.followup)}</p>` : ""}</details>`;
-    if(!d) return `<div class="cl-phone cl-report">${sess.pending ? `<div class="cl-wait">Reviewing your call against the rubric…</div>` : `<div class="cl-err" role="alert"><b>No debrief yet</b><p>${E(sess.dErr || "")}</p>${sess.errSetup || sess.dFinal ? "" : `<button type="button" class="btn btn-sm" onclick="CSCalls.debrief()">Try the debrief again</button>`}</div>`}${tr}</div>`;
+    if(!d) return `<div class="cl-phone cl-report">${sess.pending ? `<div class="cl-wait">Reviewing your call against the rubric…</div>` : `<div class="cl-err" role="alert"><b>No debrief yet</b><p>${E(sess.dErr || "")}</p>${sess.dead ? `<button type="button" class="btn btn-sm" onclick="CSCalls.endIt()">Close this call</button>` : sess.errSetup || sess.dFinal ? "" : `<button type="button" class="btn btn-sm" onclick="CSCalls.debrief()">Try the debrief again</button>`}</div>`}${tr}</div>`;
     const items = d.items.filter((x) => x.label), missed = items.filter((x) => x.applies && x.score < MISSED);
     return `<div class="cl-phone cl-report"><div class="cl-rhead"><div class="cl-ring${d.score >= 80 ? " ok" : ""}" style="--p:${d.score}"><span>${d.score}</span></div>
         <div><h2>Call debrief</h2><p>${E(d.summary)}</p>${missed.length ? `<p class="cl-missed"><b>✗ Missed:</b> ${missed.map((x) => E(x.label)).join(" · ")}</p>` : `<p class="cl-missed ok"><b>✓</b> Every skill that applied was met.</p>`}<small>${trainer() ? "Trainer view: this debrief isn't saved (a trainee's is saved to their call history); not part of a day or the Scorecard." : "Practice: saved to your call history; not part of a day or the Scorecard."}</small></div></div>

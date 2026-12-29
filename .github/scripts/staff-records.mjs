@@ -40,4 +40,11 @@ store.set(SP + 'access:blocked', JSON.stringify({ ids: { [t.id]: { why: 'offboar
 assert.equal((await call('/api/auth/portal', { ticket: ticket({ ...who, p: ST }) })).s, 403); assert.equal((await call('/api/auth/portal', { ticket: ticket({ ...who, p: T }) })).s, 200);
 assert.equal((await call('/api/storage/get', { key }, t.token)).s, 200); assert.ok((await call('/api/storage/get', { key: 'progress:' + t.id }, s.token)).s >= 401);
 assert.ok([...store.keys()].every((k) => k.startsWith(P) || k.startsWith(SP)));
+// 🔑 CaseWorX's ticket from a staff session says so (edition "staff"); a trainee's and a trainer's don't
+const tool = async (tok) => { const x = (await call('/api/auth/tool-ticket', {}, tok)).j.ticket; assert.ok(x, 'a tool ticket'); return JSON.parse(Buffer.from(x.split('.')[0], 'base64url').toString()); };
+await call('/api/storage/set', { key, value: JSON.stringify(Object.assign(JSON.parse((await call('/api/storage/get', { key }, t.token)).j.value), { approved: true })) }, aT);
+assert.equal((await tool(aS)).edition, 'staff', 'an admin on the staff card: edition staff'); assert.equal((await tool(aT)).edition, undefined, 'an admin on the course card: no mark');
+assert.equal((await tool(t.token)).edition, undefined, 'a trainee: no mark');
+const s2 = (await call('/api/auth/portal', { ticket: ticket({ first: 'Sue', last: 'Staffer', b: 'B100926', p: ST }) })).j.token;
+const tk2 = await tool(s2); assert.equal(tk2.edition, 'staff', 'a staff member: edition staff'); assert.equal(tk2.p, 'tool'); assert.equal(tk2.first, 'Sue');
 console.log('OK: the staff edition and the trainees keep separate records, sessions and access.');

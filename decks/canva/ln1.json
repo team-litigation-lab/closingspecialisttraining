@@ -287,9 +287,9 @@
    "kicker": "How to Identify Liens",
    "title": "Medicare",
    "bullets": [
-    "If the Client qualifies for Medicare, contact the Medicare Hotline to submit the Subrogation Claim, regardless of whether they were transported to the Emergency Room or not."
+    "If the Client qualifies for Medicare, open the Subrogation Claim with Medicare's BCRC (the signed Proof of Representation or a Consent to Release, or the MSPRP), regardless of whether they were transported to the Emergency Room or not."
    ],
-   "notes": "Medicare works a little differently from private health insurance. If the client qualifies for Medicare, you contact the Medicare hotline to submit the subrogation claim. And you do that whether or not they were taken to the emergency room. That's the part to hold on to. With Medicare, the ER visit isn't the trigger. Qualifying for Medicare is enough to start the claim. Next, we'll walk through opening it.",
+   "notes": "Medicare works a little differently from private health insurance. If the client qualifies for Medicare, you open the claim with Medicare's Benefits Coordination and Recovery Center: send the Proof of Representation the client signed, or the Consent to Release, or open the case on the Medicare portal, the MSPRP. And you do that whether or not they were taken to the emergency room. That's the part to hold on to. With Medicare, the ER visit isn't the trigger. Qualifying for Medicare is enough to start the claim. Next, we'll walk through opening it.",
    "src": [
     "ln1",
     7

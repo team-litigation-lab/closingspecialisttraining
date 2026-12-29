@@ -12,6 +12,8 @@ const BAD = /\btrainers?\b|\btrainees?\b|\bbatch sheet\b|\branking|\bpresenter\b
 
 (async () => {
   const browser = await chromium.launch(), errors = [], bad = [];
+  // the fifth QA crawl's staff checks: each on its own, so a run lists every one that fails
+  const soft = async (name, f) => { try { await f(); console.log('  ✓ ' + name); } catch (e) { bad.push(name + ': ' + String(e.message || e).split('\n')[0].slice(0, 300)); console.log('  ✗ ' + name); } };
   const open = async (t) => {
     const ctx = await browser.newContext({ viewport: { width: 1366, height: 768 } });
     await ctx.route(/fonts\.(googleapis|gstatic)\.com|cm-training-activity/, (r) => r.fulfill({ status: 200, body: '' }));
@@ -27,7 +29,20 @@ const BAD = /\btrainers?\b|\btrainees?\b|\bbatch sheet\b|\branking|\bpresenter\b
   };
   const p = await open({ first: 'Sam', last: 'Staff', b: 'B100926', exp: Date.now() + 3e5 });
   await look(p, 'dashboard');
-  assert.equal(await p.locator('.day-card .module-start-btn:not([disabled])').count(), await p.evaluate(() => [...document.querySelectorAll('.day-card')].filter((c) => c.querySelector('.module-start-btn')).length), 'every day opens from the start');
+  // (a locked day's button isn't disabled: it reads "🔒 Locked" and its card is .mc-locked; the course's dayLocked says why)
+  const shut = () => p.evaluate(() => ({ cards: [...document.querySelectorAll('.day-card')].filter((c) => c.classList.contains('mc-locked') || /locked/i.test((c.querySelector('.module-start-btn') || {}).textContent || '') || (c.querySelector('.module-start-btn') || {}).disabled).map((c) => c.id),
+    days: typeof window.dayLocked === 'function' ? (window.LN_COURSE || window.COURSE).days.filter((d) => window.dayLocked(d.day)).map((d) => d.day) : [] }));
+  await soft('S1 every day opens from the start, and stays open with nothing done; every live call is open', async () => {
+    assert.deepEqual(await shut(), { cards: [], days: [] }, 'every day opens from the start');
+    // …and stays open: a fresh record with nothing done, Day 1 not complete (the trainee's lock would close Days 2-5)
+    await p.evaluate(() => { const t = state.trainee; if (t && t.dayProgress) { Object.keys(t.dayProgress).forEach((k) => { t.dayProgress[k] = {}; }); render(); } });
+    assert.deepEqual(await shut(), { cards: [], days: [] }, 'every day stays open with nothing done (self-paced)');
+    if (await p.evaluate(() => !!window.CSCalls)) {   // 🎧 every live call open, each day's included
+      await p.evaluate(() => goto('calls', 'cat:providers')); await p.waitForSelector('.cl-sit');
+      assert.equal(await p.locator('.cl-sit.locked').count(), 0, 'every live call situation is open');
+      await p.evaluate(() => goto('dashboard'));
+    }
+  });
   let steps = 0;
   for (const n of await p.evaluate(() => LN_COURSE.days.map((d) => d.day))) {
     await p.evaluate((d) => goto('day', d), n); await look(p, `day ${n}`);
@@ -61,13 +76,33 @@ const BAD = /\btrainers?\b|\btrainees?\b|\bbatch sheet\b|\branking|\bpresenter\b
   await take(false); const two = await p.evaluate((id) => state.progress.practice[id], kc);
   assert.equal(two.runs, 2, 'a Knowledge Check can be taken again'); assert.equal(two.best, Math.max(one.last, two.last), 'the best score stands');
   }
+  // 🚩 a report's button and its thank-you say the same: a training administrator
+  const said = await p.evaluate(async () => { const d = document.createElement('div'); d.innerHTML = '<button>🚩 Send to my trainer</button><p>🚩 Sent to your trainer: a wrong answer. Thank you!</p>';
+    document.getElementById('app').appendChild(d); await new Promise((r) => setTimeout(r, 50)); const t = d.innerText; d.remove(); return t; });
+  await soft('S4 a report\'s button and its thank-you name the same person', async () => assert.match(said, /Send to a training administrator[\s\S]*Sent to a training administrator/, 'the report\'s wording: ' + said.replace(/\n/g, ' ¦ ')));
   await p.evaluate(() => goto('scorecard')); await p.waitForTimeout(1200); await look(p, 'My Scorecard');
   await p.waitForTimeout(1500);
 
   const a = await open({ r: 'a', n: 'Admin', exp: Date.now() + 3e5 });
   await look(a, 'admin dashboard');
-  if (await a.evaluate(() => !!(window.BLA && BLA.switchView))) { await a.evaluate(() => BLA.switchView()); await look(a, 'admin staff view'); await a.evaluate(() => BLA.switchView()); }
+  // 👁 Switch View (BLA's, or this course's switchView()): the dashboard's tiles are the person's own, as staff see them
+  const sw = () => a.evaluate(() => { if (window.BLA && BLA.switchView) BLA.switchView(); else window.switchView(); });
+  if (await a.evaluate(() => !!(window.BLA && BLA.switchView) || typeof window.switchView === 'function')) {
+    await sw(); await a.evaluate(() => goto('dashboard')); await a.waitForTimeout(300); await look(a, 'admin staff view');
+    const tiles = await a.evaluate(() => document.getElementById('app').innerText);
+    if (await a.evaluate(() => typeof window.switchView === 'function')) await soft('S3 Switch View: the tiles are the staff member\'s own (Average score, My Scorecard)', async () => {
+      assert.match(tiles, /average score/i, 'staff view: the Ranking tile is "Average score"'); assert.match(tiles, /my scorecard/i, 'staff view: the Batch sheet tile is "My Scorecard"');
+      assert.doesNotMatch(tiles, /progress report\s*\n\s*from your graded work/i, 'not the admin\'s Progress Report tile');
+    });
+    await sw(); await a.evaluate(() => goto('dashboard'));
+  }
   await a.click('.nav button:has-text("Admin")'); await a.waitForFunction(() => /sam staff/i.test(document.getElementById('app').innerText)); await look(a, 'admin scorecards');
+  // the admin's tabs: each name once, and no Batch Sheet (attendance and the weekly rating aren't run in this edition)
+  await soft('S2 the admin\'s tabs: each name once, no Batch Sheet or weekly rating', async () => {
+    const tabs = await a.evaluate(() => [...document.querySelectorAll('.eash-subs button, .sub-tabs button, [role=tablist] button')].filter((b) => b.offsetParent).map((b) => b.textContent.replace(/[^A-Za-z&' ]/g, '').trim()));   // (the names, without their emoji)
+    assert.equal(new Set(tabs).size, tabs.length, 'no two tabs share a name: ' + tabs.join(' | '));
+    assert.equal(await a.locator('[onclick*="sub(\'sheet\')"]:visible, [onclick*="sub(\'weekly\')"]:visible').count(), 0, 'no Batch Sheet or weekly rating tab');
+  });
   await a.evaluate(() => { const r = document.querySelector('.lsc-sheet tbody tr'); if (r) r.click(); }); await look(a, 'admin card');
   assert.equal(await a.locator('.lsc-fb:visible').count(), 0, 'no trainer feedback box');
   if (await a.evaluate(() => !!window.LSHAdmin)) {
