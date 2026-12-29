@@ -268,7 +268,7 @@ window.LN_COURSE = {
               ["Request it in writing", "Request the corrected or final lien in writing, and keep it with the file"]
             ] }
           ] },
-        { id: "d3-gov-lab", kind: "practice", sim: "gov-plans", title: "Simulation: VA & TRICARE Letters", label: "Simulation", note: "The VA and TRICARE letters land on your case: get the VA's itemized charges and dispute what isn't accident-related, get the client's signed DD Form 2527 to TRICARE, and resolve both in writing." },
+        { id: "d3-gov-lab", kind: "practice", sim: "gov-plans", title: "Simulation: VA & TRICARE Letters", label: "Simulation", note: "The VA and TRICARE letters land on your case: send the VA's Revenue Law Group the Request for VA Billing, dispute what its ledger shows that isn't accident-related, get the client's signed DD Form 2527 to TRICARE within its 35 days, and resolve both in writing." },
         { id: "d3-erisa-check", kind: "practice", sim: "cs3e-check", title: "Knowledge Check", label: "Knowledge Check", note: "Questions on today's lesson, scored out of 100, with feedback on every answer." },
       ]
     },
