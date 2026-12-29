@@ -632,20 +632,20 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/portal-gate.js?v=2026.12.28qa3"></script>
 <script src="/js/lsh-session.js?v=1"></script>   <!-- 🔓 signed in until 8 hours with no activity (before the page reads its tokens) -->
 <script src="/js/lsh-tool-links.js?v=2026.12.22sim"></script>   <!-- 🔑 CaseWorX opens signed in: every link to it carries a fresh ticket, as in the CM course -->
-<script src="/js/cs-decks.js?v=2026.12.28d4"></script>
-<script src="/js/cs-practice.js?v=2026.12.29r3"></script>
-<script src="/js/hs-practice.js?v=2026.12.22ct"></script>
+<script src="/js/cs-decks.js?v=2026.12.29q4"></script>
+<script src="/js/cs-practice.js?v=2026.12.29q4"></script>
+<script src="/js/hs-practice.js?v=2026.12.29q4"></script>
 <script src="/js/lv-practice.js?v=2026.12.03kc"></script>
 <script src="/js/portal-practice.js?v=2026.12.29r3"></script>
 <script src="/js/call-practice.js?v=2026.12.29r3"></script>
-<script src="/js/cs-checks.js?v=2026.12.29r3"></script>
+<script src="/js/cs-checks.js?v=2026.12.29q4"></script>
 <script src="/js/cs-presenter.js?v=2026.12.04ls"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.22pg2"></script>
-<script src="/js/cs-course.js?v=2026.12.28gov"></script>
+<script src="/js/cs-course.js?v=2026.12.29q4"></script>
 <script src="/js/lsh-scorecard.js?v=2026.12.28qa3"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
 <script src="/js/lsh-admin-shell.js?v=2026.12.29r3"></script>   <!-- 🛡 Admin in the EA / PA sections -->
-<script src="/js/cs-tracking.js?v=2026.12.22qa"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
+<script src="/js/cs-tracking.js?v=2026.12.29q4"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
 <script src="/js/cs-scorecard-setup.js?v=2026.12.22qa"></script>
 <script src="/js/ln-desk-cases.js?v=2026.12.28qa3"></script>
 <style>html.lsh-booting #app{visibility:hidden;}
@@ -895,7 +895,7 @@ main.main-cp, main.main-wide{max-width:none !important;padding-left:24px !import
    repo) expects of an engine: state, render(), goto(), authStatus(), logout(), setAdminToken(),
    setTraineeToken(), submitLogin() and resumeWhereLeftOff().
    ============================================================ */
-const APP_BUILD = "2026.12.29-1";
+const APP_BUILD = "2026.12.29-q4";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/js/lsh-logo-dark.png";
 const COURSE = window.LN_COURSE;
@@ -1053,6 +1053,7 @@ function navApply(s){
 }
 window.addEventListener("popstate", (e) => {
   if(ovBack){ ovBack = false; return; }   // (Close took the panel's own entry off: the page stays as it is)
+  { const d = document.querySelector("dialog[open]"); if(d){ d._lshPopped = true; d.close(); return; } }   // Back with a dialog open (a Knowledge Check's 📋 Review, 📖 See the slide): just the dialog closes
   { const o = document.getElementById("overlay"); if(o){ o.remove(); return; } }   // Back with a panel open: just the panel closes
   const s = e.state && e.state.lsh;
   if(!s || POP || !(state.isAdmin || state.traineeId) || /^(boot|login|pendingApproval)$/.test(state.view)) return;
@@ -1682,6 +1683,17 @@ function closeOverlay(){ const o = document.getElementById("overlay"); if(!o) re
 // another page leaves its entry: Back from there comes to this page as it was.)
 let ovBack = false;
 function dismissOverlay(){ const o = document.getElementById("overlay"); if(!o) return; o.remove(); if(history.state && history.state.ov){ ovBack = true; try{ history.back(); }catch(e){ ovBack = false; } } }
+// 📋 a <dialog> opened over a page (a Knowledge Check's Review, See the slide) works as a panel does: it adds a history
+// entry, Back closes only the dialog, and closing it any other way (Close, Esc, a click outside) takes the entry back off
+function dialogOpened(d){
+  if(!d || d._lshHist) return;
+  if(!navLock && history.state && history.state.lsh && !history.state.ov){ try{ history.pushState(Object.assign({}, history.state, { ov: 1 }), ""); d._lshHist = true; }catch(e){} }
+  d.addEventListener("close", () => {
+    const had = d._lshHist, popped = d._lshPopped; d._lshHist = false; d._lshPopped = false;
+    if(had && !popped && history.state && history.state.ov){ ovBack = true; try{ history.back(); }catch(e){ ovBack = false; } }
+  }, { once: true });
+}
+window.dialogOpened = dialogOpened;
 function overlay(head, body){
   const was = document.getElementById("overlay"), had = !!was;
   if(was) was.remove();   // (a panel swapped for another keeps its history entry)
@@ -2277,19 +2289,19 @@ function render(){
 </script>
 <script src="/js/ln-viewer.js?v=2026.11.12"></script>
 <script src="/js/ln-deck.js?v=2026.11.26"></script>
-<script src="/js/ln-desk.js?v=2026.12.28gov"></script>
-<script src="/js/cs-case-profile.js?v=2026.12.28qa3"></script>
-<script src="/js/cs-jobs.js?v=2026.12.29r3"></script>
+<script src="/js/ln-desk.js?v=2026.12.29q4"></script>
+<script src="/js/cs-case-profile.js?v=2026.12.29q4"></script>
+<script src="/js/cs-jobs.js?v=2026.12.29q4"></script>
 <script src="/js/cs-practice-days.js?v=2026.12.29r3"></script>
-<script src="/js/cs-calls.js?v=2026.12.28qa3"></script>   <!-- 🎧 Live Calls: AI practice calls with every counterpart, on the trainee's case (worker.js /api/ai-call) -->
+<script src="/js/cs-calls.js?v=2026.12.29q4"></script>   <!-- 🎧 Live Calls: AI practice calls with every counterpart, on the trainee's case (worker.js /api/ai-call) -->
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js"></script>
 <!-- 🛡 no copying, printing or screenshot shortcuts for a trainee, and a watermark with their name (a trainer or admin is unrestricted, 👁 Switch View too; the same file in every LSH course) -->
-<script src="/js/lsh-no-copy.js?v=1"></script>
+<script src="/js/lsh-no-copy.js?v=2026.12.29q4"></script>
 <script src="/js/lsh-no-copy-wire.js?v=1"></script>
-<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.28px">
+<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.29q4">
 <link rel="stylesheet" href="/css/cs-fit.css?v=2026.12.22nav">
-<link rel="stylesheet" href="/css/cs-calls.css?v=2026.12.28qa3">
+<link rel="stylesheet" href="/css/cs-calls.css?v=2026.12.29q4">
 <script src="/js/lsh-fit-text.js?v=2026.12.17"></script>
     <!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an LSH admin presses it in the Portal -->
     <script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>

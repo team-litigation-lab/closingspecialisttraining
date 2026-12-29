@@ -192,6 +192,7 @@
 .cp-hl{color:#B45309;font-weight:700;}
 .cp-kv{display:grid;grid-template-columns:minmax(140px, max-content) 1fr;gap:4px 18px;margin:0 0 10px;}
 .cp-kv dt{color:#64748B;font-weight:700;font-size:13.5px;} .cp-kv dd{margin:0;font-weight:600;}
+@media (max-width:600px){ .cp-kv{grid-template-columns:minmax(0,1fr);gap:0;} .cp-kv dd{margin:0 0 8px;overflow-wrap:anywhere;} }
 .cp-list{margin:0 0 10px;padding-left:20px;} .cp-list li{margin:3px 0;}
 .cp-note{background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:8px 12px;font-size:14px;}
 .cp-key{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:8px 12px;margin-top:8px;font-size:14px;}

@@ -70,11 +70,19 @@ async function loadWeek(k, n){
 /* ---------- dates and weeks: a Batch ID is B + MMDDYY, its first training day ---------- */
 const iso = (d) => d.toISOString().slice(0, 10);
 function todayET(){ const p = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); return p; }
+// (a Batch ID that isn't a real MMDDYY date, B200926 say, never breaks the page: the weeks count from the batch's first
+// Time In, or today, and startNote says so)
+const realDay = (y, m, d) => { const t = new Date(Date.UTC(y, m - 1, d)); return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d; };
 function startOf(k){
   const m = /^B?(\d{2})(\d{2})(\d{2})$/i.exec(k || "");
-  if(m) return `20${m[3]}-${m[1]}-${m[2]}`;
-  const ids = new Set(H.members(k, true).map((r) => r.id)), ds = T().checkins.filter((c) => ids.has(c.id)).map((c) => c.date).sort();
+  if(m && realDay(2000 + Number(m[3]), Number(m[1]), Number(m[2]))) return `20${m[3]}-${m[1]}-${m[2]}`;
+  const ids = new Set(H.members(k, true).map((r) => r.id)), ds = ((T().checkins) || []).filter((c) => ids.has(c.id) && /^\d{4}-\d{2}-\d{2}$/.test(c.date)).map((c) => c.date).sort();
   return ds[0] || todayET();
+}
+function startNote(k){
+  const m = /^B?(\d{2})(\d{2})(\d{2})$/i.exec(k || "");
+  if(m && realDay(2000 + Number(m[3]), Number(m[1]), Number(m[2]))) return "";
+  return `The Batch ID ${k} isn't a date (B + MMDDYY), so the weeks count from ${startOf(k)} (the batch's first Time In, or today).`;
 }
 const addDays = (s, n) => { const d = new Date(s + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
 const weekday = (s) => new Date(s + "T12:00:00Z").getUTCDay();
@@ -230,7 +238,7 @@ function weeklyHtml(k){
     <button class="btn btn-sm cst-b" onclick="CSTrack.weeklyCsv('${Q(k)}')">⬇ Download</button>
     <button class="btn btn-sm cst-b" onclick="CSTrack.refresh()">↻ Refresh</button>
     <button class="btn btn-sm cst-gold" onclick="CSTrack.saveWeek('${Q(k)}')">💾 Save the week${dirty ? " •" : ""}</button>`;
-  const sub = `Week ${n} · ${days.length ? `${E(days[0])} to ${E(days[days.length - 1])} · ${days.length} training day${days.length === 1 ? "" : "s"} so far` : "not started yet"}${w.at ? ` · Saved ${E(new Date(w.at).toLocaleString())}` : " · Not saved yet"}`;
+  const sub = (startNote(k) ? `<span class="cst-datenote" style="color:#FDE68A;font-weight:700">⚠ ${E(startNote(k))}</span><br>` : "") + `Week ${n} · ${days.length ? `${E(days[0])} to ${E(days[days.length - 1])} · ${days.length} training day${days.length === 1 ? "" : "s"} so far` : "not started yet"}${w.at ? ` · Saved ${E(new Date(w.at).toLocaleString())}` : " · Not saved yet"}`;
   const matrix = `<div class="eash-tw cst-mx-w"><table class="cst-t cst-mx"><thead><tr><th>Trainee</th>${COMP.map(([id, l, s]) => `<th title="${E(l)}${AUTO_NOTE[id] ? " · filled from " + AUTO_NOTE[id] : " · trainer's rating"}">${E(l)}</th>`).join("")}<th>Overall</th></tr></thead>
     <tbody>${rows.map(({ r, rt, auto }) => `<tr><th scope="row">${E(nameOf(r))}</th>${COMP.map(([id, l]) => `<td class="cst-${grade(rt[id])}"><input class="cst-rate" type="number" min="0" max="100" aria-label="${E(nameOf(r))} · ${E(l)}" value="${fin(rt[id]) ? rt[id] : ""}" placeholder="${fin(auto[id]) ? auto[id] : "—"}" onchange="CSTrack.rate('${Q(r.id)}','${id}',this.value)"></td>`).join("")}<td class="cst-ov cst-${grade(rt.overall)}"><b>${fin(rt.overall) ? rt.overall : "—"}</b></td></tr>`).join("")}</tbody></table>
     <p class="cst-note">Filled in for you: Attendance & Alert (Time In), Timely Submissions and Accountability (daily compliance), Digital Proficiency (Practice Labs), Task Mastery (course score). Type over any of them; Disposition, Professional Development and Multitasking are yours to rate. 85+ green · 70–84 amber · below 70 red.</p></div>`;

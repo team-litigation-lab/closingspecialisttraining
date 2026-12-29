@@ -11,7 +11,10 @@
      • printing, Save Page and View Source are off (Ctrl/⌘+P, S, U; a printed page is blank);
      • Print Screen and the screenshot shortcuts the page can see (Win+Shift+S, ⌘+Shift+3/4/5, Alt+Print Screen) blank
        the page for a moment, empty the clipboard and say screenshots aren't allowed.
-   A web page can't stop the system's own screenshot tools or a camera; the watermark is what makes those traceable. */
+   A web page can't stop the system's own screenshot tools or a camera; the watermark is what makes those traceable.
+   The watermark is also inside whatever sits above the page: an open <dialog> (the browser's top layer) and the element
+   shown full screen (a lesson player); and the copy guard reaches the page's own documents in iframes (same origin: a
+   document shown in an iframe's srcdoc). */
 (function () {
   if (window.lshNoCopy) return;
   var on = false, who = "", markEl = null, styleEl = null, shadeEl = null, observer = null, shadeTimer = 0;
@@ -33,8 +36,48 @@
       ' font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#1E2340" fill-opacity="0.09">' + text + '</text></svg>';
     return 'url("data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) + '")';
   }
+  // where the page-wide watermark goes: the element shown full screen (above everything else), or else the body
+  function markHost() {
+    var f = document.fullscreenElement || document.webkitFullscreenElement;
+    return f && f.nodeType === 1 && !/^(IFRAME|VIDEO|IMG|CANVAS|SVG|OBJECT|EMBED)$/i.test(f.tagName) ? f : document.body;
+  }
+  // an open <dialog> is in the top layer, above the page's watermark: each carries its own
+  function markDialogs() {
+    var ds = document.querySelectorAll("dialog");
+    for (var i = 0; i < ds.length; i++) {
+      var d = ds[i], m = null;
+      for (var j = 0; j < d.children.length; j++) if (d.children[j].className === "lsh-no-copy-dmark") m = d.children[j];
+      if (!on || !d.open) { if (m) d.removeChild(m); continue; }
+      // (its style is set once: setting it on every change would wake the observer again)
+      if (!m || m.style.display === "none" || m.style.opacity === "0") { m = m || document.createElement("div"); m.className = "lsh-no-copy-dmark"; m.setAttribute("aria-hidden", "true");
+        m.style.cssText = "position:fixed;inset:0;z-index:2147483646;pointer-events:none;background-repeat:repeat;background-image:" + markImage() + ";display:block;opacity:1;visibility:visible"; }
+      if (m.parentNode !== d || d.lastElementChild !== m) d.appendChild(m);
+    }
+  }
+  // 🖼 the page's own documents in iframes (same origin): the same guard inside them, while it is on
+  function guardFrames() {
+    var fs = document.querySelectorAll("iframe");
+    for (var i = 0; i < fs.length; i++) guardFrame(fs[i]);
+  }
+  function guardFrame(f) {
+    var d = null; try { d = f.contentDocument; } catch (e) { d = null; }
+    if (!d || !d.documentElement) return;
+    if (!d.__lshNoCopy) {
+      d.__lshNoCopy = true;
+      d.addEventListener("keydown", onKey, true);
+      d.addEventListener("copy", onCopy, true);
+      d.addEventListener("cut", onCopy, true);
+      d.addEventListener("contextmenu", onBlock, true);
+      d.addEventListener("dragstart", onBlock, true);
+      d.addEventListener("selectstart", onBlock, true);
+    }
+    var st = d.getElementById("lsh-no-copy-style");
+    if (!st && d.head) { st = d.createElement("style"); st.id = "lsh-no-copy-style"; st.textContent = "html.lsh-no-copy body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html.lsh-no-copy input,html.lsh-no-copy textarea{-webkit-user-select:text;user-select:text}@media print{html.lsh-no-copy body>*{display:none!important}}"; d.head.appendChild(st); }
+    d.documentElement.classList.toggle("lsh-no-copy", on);
+  }
   function placeMark() {
     if (!on || !document.body) return;
+    markDialogs();
     if (!markEl) {
       markEl = document.createElement("div");
       markEl.id = "lsh-no-copy-mark";
@@ -42,7 +85,8 @@
     }
     markEl.style.cssText = "position:fixed;inset:0;z-index:2147483646;pointer-events:none;background-repeat:repeat;" +
       "background-image:" + markImage() + ";display:block;opacity:1;visibility:visible";
-    if (markEl.parentNode !== document.body) document.body.appendChild(markEl);
+    var host = markHost();
+    if (markEl.parentNode !== host || host.lastElementChild !== markEl) host.appendChild(markEl);
   }
   function placeStyle() {
     if (!styleEl) {
@@ -62,11 +106,13 @@
     if (observer || !window.MutationObserver || !document.body) return;
     observer = new MutationObserver(function () {
       if (!on) return;
-      if (!markEl || markEl.parentNode !== document.body || markEl.style.display === "none" || markEl.style.opacity === "0") placeMark();
+      if (!markEl || markEl.parentNode !== markHost() || markEl.style.display === "none" || markEl.style.opacity === "0") placeMark();
+      else markDialogs();
+      guardFrames();
       if (!styleEl || !styleEl.parentNode) placeStyle();
       if (!document.documentElement.classList.contains("lsh-no-copy")) document.documentElement.classList.add("lsh-no-copy");
     });
-    observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class"] });
+    observer.observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["style", "class", "open"] });
   }
 
   function notice() {
@@ -131,16 +177,21 @@
   document.addEventListener("dragstart", onBlock, true);
   document.addEventListener("selectstart", onBlock, true);
   window.addEventListener("beforeprint", onPrint);
+  // the watermark follows the element shown full screen; an iframe's document is guarded once it has loaded
+  document.addEventListener("fullscreenchange", function () { if (on) placeMark(); });
+  document.addEventListener("webkitfullscreenchange", function () { if (on) placeMark(); });
+  document.addEventListener("load", function (e) { if (e.target && e.target.tagName === "IFRAME") guardFrame(e.target); }, true);
 
   function apply() {
     if (on) {
       document.documentElement.classList.add("lsh-no-copy");
       placeStyle();
-      if (document.body) { placeMark(); watch(); }
-      else document.addEventListener("DOMContentLoaded", function () { placeMark(); watch(); }, { once: true });
+      if (document.body) { placeMark(); watch(); guardFrames(); }
+      else document.addEventListener("DOMContentLoaded", function () { placeMark(); watch(); guardFrames(); }, { once: true });
     } else {
       document.documentElement.classList.remove("lsh-no-copy");
       if (markEl && markEl.parentNode) markEl.parentNode.removeChild(markEl);
+      if (document.body) { markDialogs(); guardFrames(); }
       if (observer) { observer.disconnect(); observer = null; }
     }
   }

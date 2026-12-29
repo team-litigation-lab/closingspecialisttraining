@@ -126,6 +126,9 @@ button.kpi{cursor:pointer;} button.kpi:hover{border-color:var(--ac-amber);}
 .ac-foot.ac-split .dc-foot + .dc-foot{border-left:1px solid var(--ac-line);}
 .ac-foot button.dc-foot:hover{background:#FEF3C7;}
 .ac-foot .dc-foot span{color:#64748B;}
+/* a phone: the day card's foot buttons (📹 Video · N, 🧪 Practice Lab · N) stack, never clipped */
+@media (max-width:600px){ .ac-foot{flex-wrap:wrap;} .ac-foot .dc-foot{flex:1 1 100%;white-space:normal;} .ac-foot.ac-split .dc-foot + .dc-foot{border-left:0;border-top:1px solid var(--ac-line);}
+  .dc-foot-row{flex-wrap:wrap;} .dc-foot-row > .dc-foot{flex:1 1 100%;white-space:normal;} .dc-foot-row > .dc-foot + .dc-foot{border-left:0;border-top:1px solid rgba(30,35,64,.12);} }
 .mc-done .ac-act{background:#065F46;}
 .ac-atlas .ac-body{justify-content:center;}
 .atlas-pills{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;}

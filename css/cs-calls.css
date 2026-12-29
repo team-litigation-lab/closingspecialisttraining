@@ -189,6 +189,10 @@
 }
 @media (max-width:600px){
   .cl-cats,.cl-modes{grid-template-columns:minmax(0,1fr);}
+  /* the call bar in rows: ← back, the timer and End on one, the call's title on a row of its own */
+  .cl-bar{flex-wrap:wrap;row-gap:6px;}
+  .cl-bar-t{flex:1 1 100%;order:3;}
+  .cl-bar .cl-end{margin-left:auto;}
   .cl-head h1{font-size:20px;}
   .cl-case{margin-left:0;}
   .cl-msg{max-width:92%;}
