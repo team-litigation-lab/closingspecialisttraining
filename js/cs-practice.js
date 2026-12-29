@@ -664,12 +664,12 @@ window.CS_PRACTICE = {
     if(r.at === 0 && !r.started && kc) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">0 of ${all.length} answered</span>${!prev ? `<span class="px-pill">Not started</span>` : prev.best >= PASS() ? `<span class="px-pill px-pill-done">✅ Passed · best ${Number(prev.best) || 0}</span>` : `<span class="px-pill px-pill-on">Not passed yet · best ${Number(prev.best) || 0}</span>`}</span></div>
       <div class="px-kc-intro"><p>${E(sim.intro)}</p>
       <p class="px-meta">${all.filter((x) => !x.st.proc).length} questions + ${all.filter((x) => x.st.proc).length} process questions · graded automatically, out of 100${prev ? ` · your best so far: <b>${prev.best}</b>` : ""}</p>
-      <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">${prev ? "Take the Knowledge Check again" : "Start the Knowledge Check"} →</button>${lastReviewHtml(m, sim, prev)}${drillBtn(m, missedIx(sim, r, prev).length, true)}${KEYS_TIP}</div>`);
+      <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">${prev ? "Take the Knowledge Check again" : "Start the Knowledge Check"} →</button>${lastReviewHtml(m, sim, prev)}${drillBtn(m, missedIx(sim, r, prev).length, true, leftIx(sim, missedIx(sim, r, prev), prev).length)}${KEYS_TIP}</div>`);
     if(r.at === 0 && !r.started) return `<div class="px-card px-intro"><h3>${icon(sim)} ${E(sim.title)}</h3>
       ${kc ? "" : sitesOf(sim).length ? `<p class="px-desk">🌐 You're the <b>${E(role())}</b> on the file, working on ${sitesOf(sim).map((x) => `<b>${E(x.name)}</b>`).join(" and ")}: LSH's training replicas of the real portals, with the case file beside you. Each document you request is issued into your case file as you go. Nothing you enter leaves this page.</p>` : `<p class="px-desk">🗂 You're the <b>${E(role())}</b> on the file. Each scenario lands on your desk as it would at work: read the case file, take the call or the email, run the numbers, write the entries, and decide within your authority.</p>`}
       <p>${E(sim.intro)}</p>
       <p class="px-meta">${kc ? `${all.filter((x) => !x.st.proc).length} questions + ${all.filter((x) => x.st.proc).length} process questions` : `${sim.scenarios.length} scenario${sim.scenarios.length === 1 ? "" : "s"} · ${all.length} step${all.length === 1 ? "" : "s"}`} · scored out of 100${prev ? ` · your best so far: <b>${prev.best}</b>` : ""}</p>
-      <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">${prev ? "Run the simulation again" : "Start the simulation"} →</button>${lastReviewHtml(m, sim, prev)}${drillBtn(m, missedIx(sim, r, prev).length, true)}${KEYS_TIP}</div>`;
+      <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">${prev ? "Run the simulation again" : "Start the simulation"} →</button>${lastReviewHtml(m, sim, prev)}${drillBtn(m, missedIx(sim, r, prev).length, true, leftIx(sim, missedIx(sim, r, prev), prev).length)}${KEYS_TIP}</div>`;
     const cur = all[r.at], sc = sim.scenarios[cur.si], st = cur.st;
     const app = kc ? null : appOf(st), site = kc ? null : sc.site || sim.site;
     const phone = kc || site ? null : sc.phone;
@@ -766,6 +766,29 @@ window.CS_PRACTICE = {
     ((prev || {}).missed || []).forEach((x) => { if(!Array.isArray(x)) return; const k = each[x[0]] && qKey(each[x[0]].st) === x[1] ? x[0] : each.findIndex((y) => qKey(y.st) === x[1]); if(k >= 0 && !out.includes(k)) out.push(k); });
     return out.sort((a, b) => a - b);
   }
+  // ✓ What a 🎯 practice round got right: a question missed on the last graded attempt and answered right in practice is kept
+  // on the result (practice[<module id>].practiced, by its words) until the next graded attempt, so the next round offers what's
+  // left. One missed again in practice goes back on the list.
+  const doneSet = (prev) => new Set(Array.isArray((prev || {}).practiced) ? prev.practiced : []);
+  function leftIx(sim, ix, prev){ const each = steps(sim), done = doneSet(prev); return ix.filter((k) => each[k] && !done.has(qKey(each[k].st))); }
+  function markPracticed(id, st, right){
+    const S = window.state, p = S && !S.isAdmin && S.progress && (S.progress.practice || {})[id]; if(!p) return;
+    const k = qKey(st), have = Array.isArray(p.practiced) ? p.practiced : [], has = have.includes(k);
+    if(right === has) return;
+    S.progress.practice = Object.assign({}, S.progress.practice, { [id]: Object.assign({}, p, { practiced: right ? have.concat(k) : have.filter((x) => x !== k) }) });
+  }
+  // 🚩 What a trainee can report about a question, from the review (progress:<id> reports; their trainer sees it under 📊 Checks & Simulations)
+  const REP = { wrong: "The right answer looks wrong", unclear: "The question is unclear", two: "More than one answer fits", typo: "A typo, or a wrong name or figure" };
+  const repOf = (id, st) => { const S = window.state, l = S && S.progress && Array.isArray(S.progress.reports) ? S.progress.reports : [], q = qKey(st); return l.find((x) => x && x.m === id && x.q === q) || null; };
+  function repHtml(m, st, k){
+    const S = window.state; if(!S || S.isAdmin || !S.progress || !(k >= 0)) return "";
+    const had = repOf(m.id, st);
+    if(had) return `<p class="px-rep-sent">🚩 Reported to your trainer: ${E(Object.prototype.hasOwnProperty.call(REP, had.why || "") ? REP[had.why] : "Something else")}${had.note ? ` · “${E(had.note)}”` : ""}</p>`;
+    return `<details class="px-rep"><summary>🚩 Something wrong with this question?</summary><div class="px-rep-b" data-id="${E(m.id)}" data-k="${k}" onchange="const e = this.querySelector('.px-rep-err'); if(e) e.hidden = true"><p class="px-rep-h">Tell your trainer what's wrong with it:</p>
+      ${Object.entries(REP).map(([v, t]) => `<label><input type="radio" name="px-rep-${E(m.id)}-${k}" value="${v}"> ${E(t)}</label>`).join("")}
+      <textarea maxlength="300" rows="2" aria-label="What you noticed (optional)" placeholder="What did you notice? (optional)"></textarea>
+      <p class="px-rep-err" role="alert" hidden></p><button class="btn btn-primary" type="button" onclick="CSPractice.report(this)">🚩 Send to my trainer</button></div></details>`;
+  }
   const noRight = (t) => String(t || "").replace(/^Right[.!:,]?\s*/, "");
   function gave(st, a){
     const v = a ? a.v : null; if(v == null) return "";
@@ -792,6 +815,7 @@ window.CS_PRACTICE = {
     // (as index.html's deckOf: the module's pick, or the whole deck, less any Thank-you slide)
     return (x.pick ? x.pick.map(at).filter(Boolean) : d.slides).filter((sl) => !/^thank you\b/i.test(sl.title || "")); };
   // (what a src points at: { what: "slide" | "guide", where: the day, lesson and place that show it, body: the slide's picture or the guide's words })
+  const modOrd = (id) => { let n = 0, at = -1; (((window.LN_COURSE || {}).days) || []).forEach((d) => d.modules.forEach((x) => { if(at < 0 && x.id === id) at = n; n++; })); return at < 0 ? 1e6 : at; };
   function taughtOf(st, m){
     const ref = st && st.src, days = ((window.LN_COURSE || {}).days) || [];
     if(!ref) return null;
@@ -803,13 +827,13 @@ window.CS_PRACTICE = {
       // (a section's email template too: where the client is named and how the email is signed)
       const body = g[2] ? secs.map((sc) => `${sc.p ? `<p>${E(sc.p)}</p>` : ""}${sc.rows ? `<table>${sc.rows.map((row) => `<tr><th>${E(row[0])}</th><td>${E(row[1])}</td></tr>`).join("")}</table>` : ""}${sc.pre ? `<p class="px-rvw-pre-h">✉️ The template</p><pre class="px-rvw-pre">${E(sc.pre)}</pre>` : ""}`).join("")
         : `<ul>${secs.map((sc) => `<li>${E(sc.h)}</li>`).join("")}</ul>`;
-      return { what: "guide", where: `Day ${day} · ${mod.title}${g[2] ? ` · ${g[2]}` : ""}`, body: `<div class="px-rvw-guide">${body}</div>` }; }
+      return { what: "guide", where: `Day ${day} · ${mod.title}${g[2] ? ` · ${g[2]}` : ""}`, body: `<div class="px-rvw-guide">${body}</div>`, day, ord: modOrd(mod.id) * 1000 + Math.max(0, (mod.sections || []).findIndex((sc) => sc.h === g[2])) }; }
     const n = /^([a-z0-9-]+)#(\d+)$/.exec(ref), dk = n && (window.CS_DECKS || {})[n[1]], sl = dk && dk.slides[+n[2] - 1];
     if(!sl || !sl.img) return null;
     let at = null;
     days.forEach((d) => d.modules.forEach((x) => { if(x.kind !== "slides") return; const k = lessonSlides(x).indexOf(sl);
-      if(k >= 0 && (!at || (d.day === (m || {}).day && at.day !== d.day))) at = { day: d.day, title: x.title, k: k + 1 }; }));
-    return { what: "slide", where: at ? `Day ${at.day} · ${at.title} · slide ${at.k}` : sl.title, body: `<img loading="lazy" src="${E(sl.img)}" alt="${E("Slide: " + sl.title)}">` };
+      if(k >= 0 && (!at || (d.day === (m || {}).day && at.day !== d.day))) at = { day: d.day, title: x.title, k: k + 1, id: x.id }; }));
+    return { what: "slide", where: at ? `Day ${at.day} · ${at.title} · slide ${at.k}` : sl.title, body: `<img loading="lazy" src="${E(sl.img)}" alt="${E("Slide: " + sl.title)}">`, day: at ? at.day : 0, ord: at ? modOrd(at.id) * 1000 + at.k : 1e9 };
   }
   function taughtHtml(st, m){ const t = taughtOf(st, m); return t ? `<details class="px-rvw-src"><summary>📖 See the ${t.what} <small>${E(t.where)}</small></summary>${t.body}</details>` : ""; }
   // 📖 In a 🎯 practice round (not graded) the lesson that teaches the question is a click away, before and after answering
@@ -819,32 +843,46 @@ window.CS_PRACTICE = {
       <dialog class="px-rvw-dlg px-look-dlg" id="px-look-${m.id}" aria-label="${E("The " + t.what + " that teaches this")}" onclick="if(event.target === this) this.close()"><div class="px-rvw-h"><b>📖 ${E(t.where)}</b><button class="btn btn-sm px-rvw-x" type="button" onclick="this.closest('dialog').close()">✕ Close</button></div><div class="px-look-b">${t.body}</div></dialog>`;
   }
   // One question missed, as the review shows it: the question, the answer given (and why it isn't right), the right answer and why, and 📖 where it's taught
-  function missItem(m, st, said, mine){
+  function missItem(m, st, said, mine, k, done){
     const why = st.t === "choice" ? noRight((st.options.find((o) => o.ok) || {}).fb) : st.fb || "";
-    return `<li>${st.who ? `<span class="px-rvw-who">${E(st.who)}${st.line ? ` · “${E(st.line)}”` : ""}</span>` : ""}<p class="px-rvw-q">${E(st.q)}</p>
+    return `<li>${done ? `<span class="px-rvw-done">✓ Right in practice</span>` : ""}${st.who ? `<span class="px-rvw-who">${E(st.who)}${st.line ? ` · “${E(st.line)}”` : ""}</span>` : ""}<p class="px-rvw-q">${E(st.q)}</p>
         ${said ? `<p class="px-rvw-you">✗ You answered: ${E(said)}${mine && mine.fb ? `<small>${E(mine.fb)}</small>` : ""}</p>` : ""}
-        <p class="px-rvw-ok">✅ ${E(rightOf(st))}${why ? `<small>${E(why)}</small>` : ""}</p>${taughtHtml(st, m)}</li>`;
+        <p class="px-rvw-ok">✅ ${E(rightOf(st))}${why ? `<small>${E(why)}</small>` : ""}</p>${taughtHtml(st, m)}${repHtml(m, st, k)}</li>`;
   }
-  const reviewDlg = (m, label, head, items) => `<button class="btn btn-ghost px-rvw-open" type="button" onclick="CSPractice.review('${m.id}')">📋 ${label}</button>
+  const reviewDlg = (m, label, head, items) => `<button class="btn btn-ghost px-rvw-open" type="button" onclick="CSPractice.review('${m.id}')">${/^📋/.test(label) ? "" : "📋 "}${label}</button>
       <dialog class="px-rvw-dlg" id="px-rvw-${m.id}" aria-label="Review the questions you missed" onclick="if(event.target === this) this.close()"><div class="px-rvw-h"><b>${head}</b><button class="btn btn-sm px-rvw-x" type="button" onclick="this.closest('dialog').close()">✕ Close</button></div><ol class="px-rvw-list">${items}</ol></dialog>`;
   function reviewHtml(m, sim, r){
     const all = plan(sim, r), miss = all.map((x, j) => [x, j]).filter(([x, j]) => r.got[j] && r.got[j][0] < r.got[j][1]);
     if(!miss.length) return "";
-    const items = miss.map(([x, j]) => { const st = x.st, a = (r.ans || [])[j]; return missItem(m, st, a ? gave(st, a) : "", st.t === "choice" && a && st.options[a.v] ? st.options[a.v] : null); }).join("");
+    const items = miss.map(([x, j]) => { const st = x.st, a = (r.ans || [])[j]; return missItem(m, st, a ? gave(st, a) : "", st.t === "choice" && a && st.options[a.v] ? st.options[a.v] : null, x.i); }).join("");
     return reviewDlg(m, `Review the ${miss.length} you missed`, `📋 Review: the ${miss.length} you missed <small>· ${all.length - miss.length} of ${all.length} right</small>`, items);
   }
   // 📋 The last graded attempt's misses, from the trainee's record (practice[<module id>].missed: [index, words, the answer given]), so the
   // review is there after a reload or on another day too. (A question since reworded is found by its words; one gone is left out.)
-  function lastReviewHtml(m, sim, prev){
-    const each = steps(sim), seen = new Set(), items = [];
+  function lastReviewHtml(m, sim, prev, label){
+    const each = steps(sim), seen = new Set(), items = [], done = doneSet(prev);
     ((prev || {}).missed || []).forEach((x) => { if(!Array.isArray(x)) return; const k = each[x[0]] && qKey(each[x[0]].st) === x[1] ? x[0] : each.findIndex((y) => qKey(y.st) === x[1]);
       if(k < 0 || seen.has(k)) return; seen.add(k); const st = each[k].st, said = typeof x[2] === "string" ? x[2] : "";
-      items.push(missItem(m, st, said, st.t === "choice" && said ? st.options.find((o) => tidy(o.a) === tidy(said)) : null)); });
-    return items.length ? reviewDlg(m, `Review the ${items.length} you missed last time`, `📋 Your last attempt: the ${items.length} you missed <small>· scored ${Number(prev.last) || 0}/100</small>`, items.join("")) : "";
+      items.push(missItem(m, st, said, st.t === "choice" && said ? st.options.find((o) => tidy(o.a) === tidy(said)) : null, k, done.has(qKey(st)))); });
+    const nd = [...seen].filter((k) => done.has(qKey(each[k].st))).length;
+    return items.length ? reviewDlg(m, label || `Review the ${items.length} you missed last time`, `📋 Your last attempt: the ${items.length} you missed <small>· scored ${Number(prev.last) || 0}/100${nd ? ` · ✓ ${nd} now right in practice` : ""}</small>`, items.join("")) : "";
   }
   const KEYS_TIP = `<p class="px-meta px-keys-tip">⌨️ Keys: press an answer's number (1, 2, 3…) to pick it, and Enter to go on.</p>`;
   const rightCount = (sim, r) => { const all = plan(sim, r); return `${all.filter((x, j) => r.got[j] && r.got[j][0] >= r.got[j][1]).length} of ${all.length} right`; };
-  const drillBtn = (m, n, last) => n ? `<button class="btn btn-ghost" type="button" onclick="CSPractice.drill('${m.id}')">🎯 Practice the ${n} you missed${last ? " last time" : ""}</button>` : "";
+  // (left: how many of them are still to get right in practice; none left, every one can be practised again)
+  const drillBtn = (m, n, last, left) => !n ? "" : left === 0 ? `<button class="btn btn-ghost" type="button" onclick="CSPractice.drill('${m.id}', true)">🎯 Practice all ${n} again <small>(✓ each one right in practice)</small></button>`
+    : left != null && left < n ? `<button class="btn btn-ghost" type="button" onclick="CSPractice.drill('${m.id}')">🎯 Practice the ${left} still to get right <small>(✓ ${n - left} of ${n} done)</small></button>`
+    : `<button class="btn btn-ghost" type="button" onclick="CSPractice.drill('${m.id}')">🎯 Practice the ${n} you missed${last ? " last time" : ""}</button>`;
+  // 📖 The lessons behind the questions missed, once each in the order they're taught; a click opens each beside the page
+  const dayOf = (m) => (m && m.day) || (m && window.dayOfModule ? window.dayOfModule(m.id) : 0) || 0;
+  function lessonsOf(m, sim, ix){
+    const each = steps(sim), out = new Map(), mm = Object.assign({ day: dayOf(m) }, m);
+    ix.forEach((k) => { const st = each[k] && each[k].st, t = st && st.src && !out.has(st.src) ? taughtOf(st, mm) : null; if(t) out.set(st.src, Object.assign({ src: st.src }, t)); });
+    return [...out.values()];
+  }
+  const lessonBtn = (l) => `<button type="button" class="px-go-b" data-src="${E(l.src)}" data-day="${Number(l.day) || 0}" onclick="CSPractice.lesson(this.dataset.src, +this.dataset.day)">${l.what === "guide" ? "📘" : "🖼"} ${E(l.where)}</button>`;
+  const lessonsHtml = (list, head) => list.length ? `<div class="px-go"><p class="px-go-h">${head}</p><div class="px-go-list">${list.slice().sort((a, b) => a.ord - b.ord).map(lessonBtn).join("")}</div></div>` : "";
+  const goHtml = (m, sim, ix, passed) => lessonsHtml(lessonsOf(m, sim, ix), passed ? "📖 The lessons behind what you missed" : "📖 Go over these lessons, then try again");
 
   // ↩ graded: back to the trainee's day, where they are (index.html: continueDay)
   function dayBtn(m){ const n = window.dayOfModule ? window.dayOfModule(m.id) : null; return n && window.continueDay ? `<button class="btn btn-primary" type="button" onclick="continueDay('${m.id}')">Continue Day ${n} →</button> ` : ""; }
@@ -852,14 +890,20 @@ window.CS_PRACTICE = {
     const s = scoreOf(r), prev = saved(m.id), all = plan(sim, r), pass = PASS(), nMiss = missedIx(sim, r).length;
     const per = isCheck(sim) ? "" : `<div class="px-review">${sim.scenarios.map((sc, si) => { const g = all.map((x, i) => [x, r.got[i]]).filter(([x, g]) => x.si === si && g); const e = g.reduce((a, [, x]) => a + x[0], 0), w = g.reduce((a, [, x]) => a + x[1], 0); const p = w ? Math.round(100 * e / w) : 0;
       return `<div class="px-rv ${p >= 80 ? "ok" : "bad"}"><span>${E(sc.title)}</span><b>${p}</b></div>`; }).join("")}</div>`;
+    // (a 🎯 practice round: how many of the last graded attempt's misses are now right in practice, and the next round: what's left)
+    const gm = r.drill && prev ? missedIx(sim, null, prev) : [], left = gm.length ? leftIx(sim, gm, prev) : [];
+    const prog = (kc) => { const got = gm.length - left.length, last = `you missed on your last ${kc ? "attempt" : "run"}`; if(!got) return "";
+      return `<p class="px-done-prog">✓ ${left.length ? `<b>${got} of ${gm.length}</b> ${last} ${got === 1 ? "is" : "are"}` : gm.length === 1 ? `The one ${last} is` : `All <b>${gm.length}</b> ${last} are`} now right in practice</p>`; };
+    const next = (kc) => `${left.length || !gm.length ? "When you're ready, " : "You've got every one right in practice: "}${kc ? "take the whole check again" : "run the whole simulation again"}${left.length || !gm.length ? "." : " to raise your score."}`;
+    const again = gm.length ? drillBtn(m, gm.length, false, left.length) : drillBtn(m, nMiss);
     if(isCheck(sim) && r.drill){ const right = all.filter((x, j) => r.got[j] && r.got[j][0] >= r.got[j][1]).length;
       return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${all.length} of ${all.length} answered</span><span class="px-pill px-pill-drill">🎯 Practice round · not graded</span></span></div>
-      <div class="px-done"><h3>🎯 Practice round: ${right} of ${all.length} right</h3><p>Not graded: your Knowledge Check result stays as it was${prev ? ` (best <b>${prev.best}</b>/100)` : ""}. When you're ready, take the whole check again.</p>
-      <div class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${drillBtn(m, nMiss)}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Take the whole check again</button></div></div>`); }
+      <div class="px-done"><h3>🎯 Practice round: ${right} of ${all.length} right</h3>${prog(true)}<p>Not graded: your Knowledge Check result stays as it was${prev ? ` (best <b>${prev.best}</b>/100)` : ""}. ${next(true)}</p>
+      <div class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${again}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Take the whole check again</button></div></div>`); }
     // (passed: the best score counts, so a lower retake still passes once the best has)
     if(r.drill){ const right = all.filter((x, j) => r.got[j] && r.got[j][0] >= r.got[j][1]).length;
-      return `<div class="px-card px-done"><h3>🎯 Practice round: ${right} of ${all.length} right</h3><p>Not graded: your simulation score stays as it was${prev ? ` (best <b>${prev.best}</b>/100)` : ""}. When you're ready, run the whole simulation again.</p>
-      <div class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${drillBtn(m, nMiss)}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Run the whole simulation again</button></div></div>`; }
+      return `<div class="px-card px-done"><h3>🎯 Practice round: ${right} of ${all.length} right</h3>${prog(false)}<p>Not graded: your simulation score stays as it was${prev ? ` (best <b>${prev.best}</b>/100)` : ""}. ${next(false)}</p>
+      <div class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${again}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Run the whole simulation again</button></div></div>`; }
     const passed = (prev ? prev.best : s) >= pass;
     // (each part of the check: its questions right, the same count as "X of Y right", in green when the part's points reach the pass
     // mark, as the score counts them: so a check not passed always shows the part to go over)
@@ -869,10 +913,10 @@ window.CS_PRACTICE = {
     if(isCheck(sim)) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${all.length} of ${all.length} answered</span><span class="px-pill px-pill-done">Submitted</span></span></div>
       <div class="px-done"><h3>Score: ${s}/100</h3><p class="px-pass ${passed ? "ok" : "bad"}">${passed ? `✅ Passed: ${pass} or more${s < pass && prev ? ` (your best, ${prev.best}, counts)` : ""}` : `✗ Not passed yet: ${pass} to pass`} · ${rightCount(sim, r)}</p>${parts}
       <p>${s >= pass ? "Well done: you know today's lessons." : nMiss ? "Go over what you missed, practice those questions, then take the check again." : "Go back over the feedback, then try again."}${prev ? ` Your best: <b>${prev.best}</b> (${prev.runs} run${prev.runs === 1 ? "" : "s"}).` : ""}</p>
-      <div class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${drillBtn(m, nMiss)}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Try again</button></div></div>`);
+      ${goHtml(m, sim, missedIx(sim, r), passed)}<div class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${drillBtn(m, nMiss)}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Try again</button></div></div>`);
     return `<div class="px-card px-done"><h3>${icon(sim)} ${E(sim.title)}: ${s}/100</h3>${per}
       <p>${s >= 80 ? (isCheck(sim) ? "Well done: you know today's lessons." : "Well done: you worked the file the way the job needs it.") : "Go back over the feedback, then try again: aim for 80 or more."}${prev ? ` Your best: <b>${prev.best}</b> (${prev.runs} run${prev.runs === 1 ? "" : "s"}).` : ""}</p>
-      <div class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${drillBtn(m, nMiss)}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Try again</button></div></div>`;
+      ${goHtml(m, sim, missedIx(sim, r), s >= pass)}<div class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${drillBtn(m, nMiss)}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Try again</button></div></div>`;
   }
 
   // 📐 One screen: on a laptop or larger the step fits the stage without scrolling; its type steps down until it does.
@@ -910,14 +954,39 @@ window.CS_PRACTICE = {
   if(typeof window.addEventListener === "function") window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fitAll, 80); });
   if(typeof document !== "undefined" && typeof document.addEventListener === "function") document.addEventListener("fullscreenchange", () => setTimeout(fitAll, 120));
 
+  // ♿ What a screen reader says after an answer (right or not, the right answer and why) and on the result: one live region,
+  // outside the redrawn box, so it is read even as the box is redrawn
+  const spoken = (t) => String(t || "").replace(/^[^\p{L}\p{N}]+/u, "").replace(/\s+/g, " ").trim();
+  let liveT = null;   // (a message still to come gives way to a newer one: only the latest is read)
+  function announce(m, r, el){
+    if(!r || typeof document === "undefined" || !document.body) return;
+    let msg = "";
+    const x = r.answered ? plan(simOf(m), r)[r.at] : null;
+    if(x && r.said !== r.at){ r.said = r.at;
+      const st = x.st, g = r.got[r.at] || [0, 1], ok = g[0] >= g[1], fb = spoken(st.t === "choice" ? (st.options[r.input] || {}).fb : st.fb);
+      const rt = st.t === "order" ? "The right order: " + st.items.map((y, n) => `${n + 1}. ${y}`).join(", ")
+        : st.t === "pick" ? "The right picks: " + st.items.filter((y) => y.ok).map((y) => y.a).join(", ")
+        : st.t === "number" ? "The answer is " + fmt(st, st.answer)
+        : st.t === "fields" ? "The right answers: " + st.fields.map((f) => `${f.label}: ${f.answer}`).join(", ")
+        : "The right answer: " + rightOf(st);
+      msg = ok ? "Right. " + noRight(fb) : `Not quite${g[1] > 1 ? `: ${g[0]} of ${g[1]} right` : ""}. ${rt}. ${fb}`; }
+    else if(!r.answered && r.said !== "done" && el.querySelector(".px-done h3")){ r.said = "done";
+      msg = [...el.querySelectorAll(".px-done h3, .px-done .px-pass, .px-done .px-done-prog")].map((y) => spoken(y.textContent)).filter(Boolean).join(". "); }
+    if(!msg) return;
+    let live = document.getElementById("px-live");
+    if(!live){ live = document.createElement("div"); live.id = "px-live"; live.className = "px-sr"; live.setAttribute("role", "status"); live.setAttribute("aria-live", "polite"); document.body.appendChild(live); }
+    clearTimeout(liveT); live.textContent = ""; liveT = setTimeout(() => { live.textContent = msg.slice(0, 700); }, 40);
+  }
   function redraw(id){
     const el = document.getElementById("px-" + id), m = window.moduleById(id); if(!el || !m) return;
     el.innerHTML = html(m); fit(el);
-    const f = el.querySelector("input:not([disabled])");
+    const f = el.querySelector("input:not([disabled])"), r = runs[id];
     if(f) f.focus({ preventScroll: true });
+    else if(r && r.answered){ const nb = el.querySelector(".px-next .btn"); if(nb) nb.focus({ preventScroll: true }); }   // ♿ answered: Next is in focus (Enter goes on)
+    announce(m, r, el);
     if(innerWidth < 1000 || innerHeight < 480){ const after = el.querySelector(".px-next, .px-done") || el.querySelector(".px-step"); if(after && after.scrollIntoView) after.scrollIntoView({ block: "nearest" }); }
   }
-  function record(id, st, earned){ const r = run(id); r.got[r.at] = [earned, worth(st)]; r.ans = Array.isArray(r.ans) ? r.ans : []; r.ans[r.at] = r.raw != null ? { v: r.input, raw: r.raw } : { v: r.input }; r.answered = true; if(st.issues){ r.newDoc = true; if(window.toast) window.toast("📄 New document in your case file: " + st.issues.title); } keep(id); }
+  function record(id, st, earned){ const r = run(id); r.got[r.at] = [earned, worth(st)]; r.ans = Array.isArray(r.ans) ? r.ans : []; r.ans[r.at] = r.raw != null ? { v: r.input, raw: r.raw } : { v: r.input }; r.answered = true; if(r.drill) markPracticed(id, st, earned >= worth(st)); if(st.issues){ r.newDoc = true; if(window.toast) window.toast("📄 New document in your case file: " + st.issues.title); } keep(id); }
   function current(id){ const m = window.moduleById(id), sim = simOf(m), r = run(id); return plan(sim, r)[r.at].st; }
   function finish(id){
     const m = window.moduleById(id), r = run(id), s = scoreOf(r), st = window.state;
@@ -1141,6 +1210,44 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
 .px-rvw-guide th, .px-rvw-guide td{padding:7px 8px;border-top:1px solid #E2E8F0;text-align:left;vertical-align:top;font-size:16px;line-height:1.4;}
 .px-rvw-guide tr:first-child th, .px-rvw-guide tr:first-child td{border-top:0;}
 .px-rvw-guide th{width:30%;font-weight:900;color:#1E2340;} .px-rvw-guide td{font-weight:700;color:#1E293B;}
+/* ✓ a miss now right in practice, 🚩 a report, 📖 the lessons behind the misses */
+.px-rvw-done{display:inline-block;margin-bottom:4px;padding:2px 10px;border-radius:999px;background:#DCFCE7;color:#15803D;font-size:14px;font-weight:900;}
+.px-rep{margin:8px 0 0;}
+.px-rep > summary{cursor:pointer;display:inline-block;font-size:15px;font-weight:800;color:#8A1C12;}
+.px-rep-b{margin-top:6px;padding:10px 12px;border:1px solid #F3C4BE;border-radius:10px;background:#FFF7F6;display:grid;gap:6px;}
+.px-rep-b label{display:flex;gap:8px;align-items:center;font-size:15.5px;font-weight:700;color:#1E293B;cursor:pointer;}
+.px-rep-b textarea{width:100%;box-sizing:border-box;font:inherit;font-size:15px;font-weight:600;padding:6px 8px;border:1px solid #CBD5E1;border-radius:8px;resize:vertical;}
+.px-rep-b .btn{justify-self:start;min-height:0;padding:8px 18px;font-size:15.5px;font-weight:900;}
+.px-rvw-list .px-rep-err{margin:0;font-size:15px;color:#8A1C12;}
+.px-rep-sent:focus{outline:2px solid #B6762B;outline-offset:3px;border-radius:6px;}
+.px-rvw-list .px-rep-h{margin:0;font-size:15.5px;}
+.px-rvw-list .px-rep-sent{margin:8px 0 0;font-size:15px;color:#8A1C12;}
+.px-done-prog{margin:${K("4px")} 0 !important;font-weight:900 !important;color:#15803D;}
+.px-go{margin:${K("10px")} auto 0;max-width:900px;text-align:center;}
+.px-go-h{margin:0 0 6px !important;font-weight:900 !important;font-size:${K("16px")} !important;color:#1E2340;}
+.px-go-list{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;}
+.px-go-b{border:1.5px dashed #B6762B;border-radius:999px;background:#FFF8EE;color:#7A4A0E;font:inherit;font-weight:800;font-size:${K("14.5px")};padding:5px 12px;cursor:pointer;text-align:left;line-height:1.3;}
+.px-go-b:hover{background:#FDEBD3;}
+.px-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;}
+/* 🔁 the Practice page's "Go over what you missed": a line on the page, the list in a window */
+.pxr{margin:0 0 12px;}
+.pxr-strip{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;width:100%;padding:12px 16px;border:1px solid #CBD5E1;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.06);font:inherit;font-size:18px;color:#1E2340;text-align:left;cursor:pointer;}
+.pxr-strip:hover{border-color:#B6762B;background:#FFFBF5;}
+.pxr-strip b{font-weight:900;}
+.pxr-sum{font-weight:700;color:#475569;font-size:16px;}
+.pxr-open{margin-left:auto;align-self:center;border-radius:999px;padding:4px 14px;background:#1E2340;color:#fff;font-weight:900;font-size:15px;}
+.pxr-dlg{width:min(1120px, 96vw);}
+.pxr-b{padding:14px 18px 18px;}
+.pxr-list{margin:0;padding:0;list-style:none;display:grid;gap:8px;}
+.pxr-row{display:grid;grid-template-columns:minmax(0, 1.3fr) minmax(0, 1fr) auto;gap:6px 14px;align-items:center;padding:10px 12px;border:1px solid #E2E8F0;border-radius:10px;background:#F8FAFC;}
+.pxr-what{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:16.5px;color:#1E2340;}
+.pxr-what .px-pill{font-size:12px;}
+.pxr-n{font-size:15.5px;font-weight:700;color:#334155;}
+.pxr-ok{color:#15803D;}
+.pxr-go{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;}
+.pxr-go .btn{min-height:0;padding:7px 14px;font-size:15px;font-weight:900;}
+.pxr .px-go{margin-top:14px;}
+@media (max-width:800px){ .pxr-row{grid-template-columns:minmax(0, 1fr);} .pxr-go{justify-content:flex-start;} }
 `;
   if(typeof document !== "undefined" && document.getElementById && document.createElement && !document.getElementById("px-style")){ const s = document.createElement("style"); s.id = "px-style"; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
 
@@ -1186,9 +1293,67 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
     review(id){ const d = document.getElementById("px-rvw-" + id); if(d && d.showModal && !d.open) d.showModal(); },
     look(id){ const d = document.getElementById("px-look-" + id); if(d && d.showModal && !d.open) d.showModal(); },
     // 🎯 Practise just the questions missed: not graded, so the check's result stays as it is
-    drill(id){ const sim = simOf(window.moduleById(id)), ix = missedIx(sim, run(id), saved(id)); if(!ix.length) return;
+    // (the ones already right in an earlier practice round sit it out, unless every one has been, or all is asked: then every question missed)
+    drill(id, all){ const sim = simOf(window.moduleById(id)), prev = saved(id), r0 = run(id), miss = r0.drill && prev ? missedIx(sim, null, prev) : missedIx(sim, r0, prev), left = leftIx(sim, miss, prev), ix = all || !left.length ? miss : left; if(!ix.length) return;
       runs[id] = { at: 0, got: [], answered: false, input: null, started: true, ord: ix, drill: true }; keep(id); redraw(id); },
+    // 📖 A lesson ("deck#n" or "guide:<module id>#<section>") in a window beside the page (one window, kept outside the redrawn page)
+    lesson(src, day){ const t = taughtOf({ src }, { day }); if(!t || typeof document === "undefined") return;
+      let d = document.getElementById("px-lesson");
+      if(!d){ d = document.createElement("dialog"); d.id = "px-lesson"; d.className = "px-rvw-dlg px-look-dlg"; d.addEventListener("click", (e) => { if(e.target === d) d.close(); }); document.body.appendChild(d); }
+      d.setAttribute("aria-label", "The " + t.what + " that teaches this");
+      d.innerHTML = `<div class="px-rvw-h"><b>📖 ${E(t.where)}</b><button class="btn btn-sm px-rvw-x" type="button" onclick="this.closest('dialog').close()">✕ Close</button></div><div class="px-look-b">${t.body}</div>`;
+      if(d.open) d.close(); if(d.showModal) d.showModal(); },
+    // 🚩 Report a question to the trainer (one report a question: a new one replaces the trainee's last)
+    report(b){ const box = b && b.closest && b.closest(".px-rep-b"), S = window.state; if(!box || !S || S.isAdmin || !S.progress) return;
+      const id = box.dataset.id, k = Number(box.dataset.k), m = window.moduleById(id), sim = m && simOf(m), x = sim && steps(sim)[k]; if(!x) return;
+      // (said in the form: a toast would sit under the review's window)
+      const why = (box.querySelector("input[type=radio]:checked") || {}).value, err = box.querySelector(".px-rep-err");
+      if(!Object.prototype.hasOwnProperty.call(REP, why || "")){ if(err){ err.textContent = "Pick what's wrong with it first."; err.hidden = false; } const f = box.querySelector("input[type=radio]"); if(f) f.focus(); return; }
+      const note = tidy((box.querySelector("textarea") || {}).value || "").slice(0, 300), q = qKey(x.st);
+      S.progress.reports = (Array.isArray(S.progress.reports) ? S.progress.reports : []).filter((y) => !(y && y.m === id && y.q === q)).concat({ m: id, k, q, why, note, at: new Date().toISOString() }).slice(-60);
+      if(typeof window.saveProgress === "function") window.saveProgress(true);
+      const d = box.closest(".px-rep"), li = d && d.parentNode; if(!d) return;
+      d.outerHTML = `<p class="px-rep-sent" role="status" tabindex="-1">🚩 Sent to your trainer: ${E(REP[why])}. Thank you!</p>`;
+      const sent = li && li.querySelector(".px-rep-sent"); if(sent) sent.focus(); },
+    // 🔁 From the Practice page: an activity's practice round (what's left to get right), or the activity itself. A retake
+    // already under way is never replaced by a practice round: the activity opens on it.
+    hub(){ const d = document.getElementById("px-hub"); if(d && d.showModal && !d.open) d.showModal(); },
+    practise(id){ const r = run(id), m = window.moduleById(id), sim = m && simOf(m); if(!sim) return;
+      if(!(r.started && !r.drill && (r.at > 0 || r.answered) && r.at < plan(sim, r).length)) window.CSPractice.drill(id);
+      window.CSPractice.open(id); },
+    open(id){ const h = document.getElementById("px-hub"); if(h && h.open) h.close(); if(window.openModule) window.openModule(window.dayOfModule ? window.dayOfModule(id) : 0, id); },
+    // 🔁 The Practice page's "Go over what you missed": every Knowledge Check and question-by-question simulation whose last graded
+    // attempt left questions missed, in day order, with how many are now right in practice, the review and the practice round a
+    // click away, and the lessons behind what's still to get right (once each, in the order they're taught). Trainees only.
+    reviewPanel(){
+      const S = window.state; if(!S || S.isAdmin || !S.progress) return "";
+      const rows = [], lessons = new Map(), pass = PASS();
+      (course().days || []).forEach((d) => d.modules.forEach((m0) => {
+        if(m0.kind !== "practice" || (window.CSJobs && CSJobs.has && CSJobs.has(m0))) return;
+        const m = Object.assign({ day: d.day }, m0), sim = simOf(m), prev = saved(m.id); if(!sim || !prev) return;
+        const miss = missedIx(sim, null, prev); if(!miss.length) return;
+        const left = leftIx(sim, miss, prev), r = runs[m.id] || kept(m.id), busy = !!(r && r.started && !r.drill && (r.at > 0 || r.answered) && r.at < plan(sim, r).length);
+        rows.push({ d, m, sim, prev, miss, left, busy });
+        lessonsOf(m, sim, left).forEach((l) => { if(!lessons.has(l.src)) lessons.set(l.src, l); });
+      }));
+      if(!rows.length) return "";
+      const n = rows.reduce((a, x) => a + x.left.length, 0);
+      const row = (x) => { const kc = isCheck(x.sim), got = x.miss.length - x.left.length, best = Number(x.prev.best) || 0;
+        const pill = kc ? (best >= pass ? `<span class="px-pill px-pill-done">✅ Passed · best ${best}</span>` : `<span class="px-pill">Not passed yet · best ${best}</span>`) : `<span class="px-pill">Best ${best}/100</span>`;
+        const go = x.busy ? `<button class="btn btn-sm btn-primary" type="button" onclick="CSPractice.open('${x.m.id}')">▶ Continue your ${kc ? "check" : "run"}</button>`
+          : x.left.length ? `<button class="btn btn-sm btn-primary" type="button" onclick="CSPractice.practise('${x.m.id}')">🎯 Practice the ${x.left.length}</button>`
+          : `<button class="btn btn-sm btn-primary" type="button" onclick="CSPractice.open('${x.m.id}')">↻ ${kc ? "Take the check again" : "Run it again"}</button>`;
+        return `<li class="pxr-row" data-id="${E(x.m.id)}"><div class="pxr-what"><b>Day ${x.d.day} · ${E(kc ? "Knowledge Check" : x.m.title)}</b>${pill}</div>
+          <div class="pxr-n">${x.miss.length} missed on your last ${kc ? "attempt" : "run"}${got ? ` · <span class="pxr-ok">✓ ${got} now right in practice</span>` : ""}</div>
+          <div class="pxr-go">${lastReviewHtml(x.m, x.sim, x.prev, "📋 Review")}${go}</div></li>`; };
+      // (one line on the page, which keeps to one screen: the list opens in a window over it, as the review and the lessons do)
+      const sum = n ? `${n} question${n === 1 ? "" : "s"} still to get right · ${rows.length} activit${rows.length === 1 ? "y" : "ies"}` : "✓ Every miss is now right in practice: take them again to raise your scores";
+      return `<div class="pxr"><button type="button" class="pxr-strip" aria-haspopup="dialog" onclick="CSPractice.hub()"><b>🔁 Go over what you missed</b><span class="pxr-sum">${sum}</span><span class="pxr-open">Open <span aria-hidden="true">↗</span></span></button>
+        <dialog class="px-rvw-dlg pxr-dlg" id="px-hub" aria-label="Go over what you missed" onclick="if(event.target === this) this.close()"><div class="px-rvw-h"><b>🔁 Go over what you missed <small>· ${sum}</small></b><button class="btn btn-sm px-rvw-x" type="button" onclick="this.closest('dialog').close()">✕ Close</button></div>
+        <div class="pxr-b"><ol class="pxr-list">${rows.map(row).join("")}</ol>${lessonsHtml([...lessons.values()], "📖 The lessons behind what's still to get right")}</div></dialog></div>`;
+    },
     score: (id) => scoreOf(run(id)),
+    reasons: REP,
     // Where a run is: the step index, how many steps, and the step itself (the checks play every sim with it).
     where(id){ const m = window.moduleById(id), r = run(id), all = plan(simOf(m), r); return { at: r.at, n: all.length, started: !!r.started, drill: !!r.drill, step: all[r.at] ? all[r.at].st : null }; }
   };

@@ -103,7 +103,8 @@ const LAST = 'Rnd' + Math.random().toString(36).slice(2, 7), BATCH = 'B' + Strin
   if (SHOTS) await p.screenshot({ path: SHOTS + 'r3-sim-practice-done.png' });
   await p.reload(); await p.waitForSelector('#app main'); await p.waitForFunction(() => window.state && state.progress && state.progress.practice); await openSim(SIM);
   const intro = await p.textContent(`#px-${SIM} .px-intro`);
-  assert.match(intro, /Run the simulation again/); assert.match(intro, /Review the \d+ you missed last time/); assert.match(intro, /Practice the \d+ you missed last time/);
+  // (every step answered right in that practice round: the intro offers them all again)
+  assert.match(intro, /Run the simulation again/); assert.match(intro, /Review the \d+ you missed last time/); assert.match(intro, /Practice all \d+ again/);
 
   // ⏳ 4b) a desk job's review that comes back once the trainee has moved on to a simulation doesn't redraw it: the figure
   // typed there, not yet checked, stays (the job's grade is saved, for its page and the Practice page)
