@@ -333,8 +333,11 @@ window.CS_PRACTICE = {
       {
         title: "The offer: $40,000.00",
         brief: ["Client: John Doe · BI claim · Fee agreement: 33⅓%",
-          "The adjuster e-mails a $40,000.00 offer on the BI claim, below the demand.",
-          "Case costs: $486.75 · Health lien (agreed): $1,240.00 · Provider payoffs (agreed): $4,580.00"],
+          "Email from the adjuster: \"We've reviewed your demand. We can offer $40,000.00 to resolve the claim. Let me know.\"",
+          "Figures for the Net Sheet, John Doe's case:",
+          "Case costs · $486.75",
+          "Agreed health lien · $1,240.00",
+          "Agreed provider payoffs · $4,580.00"],
         steps: [
           { t: "choice", who: "Adjuster", line: "We can offer $40,000.00 to resolve the claim. Let me know.", q: "What do you do?", options: [
             { a: "Log the offer, prepare the Net Sheet at $40,000.00, and send both to the attorney for the decision", ok: true, fb: "Right. You prepare the figures; accepting, rejecting or countering is the attorney's call, with the client." },
@@ -361,7 +364,13 @@ window.CS_PRACTICE = {
       },
       {
         title: "Settlement resistance",
-        brief: ["John has seen the Net Sheet at $40,000.00: net $20,359.92."],
+        brief: ["Net Sheet at $40,000.00, reviewed with John:",
+          "Gross settlement · $40,000.00",
+          "Attorney fee · −$13,333.33",
+          "Case costs · −$486.75",
+          "Health lien · −$1,240.00",
+          "Provider payoffs · −$4,580.00",
+          "John's net · $20,359.92"],
         steps: [
           { t: "choice", who: "John Doe", line: "My cousin got $100,000 for his accident. Why am I only getting $20,000?", q: "How do you respond?", options: [
             { a: "Walk him through the Net Sheet line by line, and tell him the attorney will discuss the offer and the decision with him", ok: true, fb: "Right. Be transparent about every deduction, and leave the advice and the decision to the attorney and the client." },
@@ -387,10 +396,11 @@ window.CS_PRACTICE = {
       },
       {
         title: "The release",
-        brief: ["John accepted $45,000.00, confirmed in writing by the attorney. The defense sends its release. It reads, in part:",
+        brief: ["Client: John Doe · Settlement accepted: $45,000.00 · Confirmed in writing by the attorney",
+          "Settlement release from the defense, in part:",
           "\"Releasor shall indemnify and hold Releasee harmless from all liens and claims for medical expenses arising from the accident.\"",
           "\"…releases Releasee and all other persons, firms, corporations and insurers, including any claim for uninsured or underinsured motorist benefits.\"",
-          "John's UM claim with his own carrier is still open."],
+          "CMS note, UM claim: John's UM claim with his own carrier is still open."],
         steps: [
           { t: "choice", q: "What do you do with the indemnity clause?", options: [
             { a: "Flag it for attorney review, and make sure it's explained to John before he signs", ok: true, fb: "Right. An indemnity clause makes the client responsible for any lien left unpaid. The attorney approves it, and the client must understand it." },
@@ -424,9 +434,13 @@ window.CS_PRACTICE = {
       {
         title: "Square the final figures",
         brief: ["Client: John Doe · BI settlement: $40,000.00 · Fee (33⅓%): $13,333.33",
-          "Cost ledger: medical records $311.75 · police report $25.00 · filing fee $150.00",
+          "Cost ledger, John Doe's case:",
+          "Medical records · $311.75",
+          "Police report · $25.00",
+          "Filing fee · $150.00",
           "Final lien letter, Global Health Blue-Shield: $1,240.00",
-          "Payoff letter: Riverton Spine & Rehab $3,100.00 · Reduction agreed in writing: Metro Imaging $1,480.00"],
+          "Payoff letter, Riverton Spine & Rehab: $3,100.00",
+          "Email from Metro Imaging: \"We agree to reduce John Doe's balance to $1,480.00. Our final payoff letter will follow.\""],
         steps: [
           { t: "number", q: "What are the case costs for the Net Sheet?", answer: 486.75, tol: 0.01, unit: "$", fb: "$311.75 + $25.00 + $150.00 = $486.75. Itemize each cost on the Closing Statement too." },
           { t: "number", q: "What do the medical bills and liens come to, at the agreed amounts?", answer: 5820, tol: 0.01, unit: "$", fb: "$1,240.00 + $3,100.00 + $1,480.00 = $5,820.00." },
@@ -440,11 +454,17 @@ window.CS_PRACTICE = {
       },
       {
         title: "Check the Closing Statement",
-        brief: ["Your draft Closing Statement for John Doe:",
-          "Gross settlement $40,000.00 · Attorney fee $13,333.33 · Case costs $486.75",
-          "Global Health Blue-Shield $1,240.00 · Riverton Spine & Rehab $3,100.00 · Metro Imaging $1,840.00",
-          "Client net $19,999.92",
-          "Riverton's payoff letter is dated 11/02/2026 and is good for 30 days."],
+        brief: ["Your draft Closing Statement, John Doe:",
+          "Gross settlement · $40,000.00",
+          "Attorney fee · −$13,333.33",
+          "Case costs · −$486.75",
+          "Global Health Blue-Shield · −$1,240.00",
+          "Riverton Spine & Rehab · −$3,100.00",
+          "Metro Imaging · −$1,840.00",
+          "Client net · $19,999.92",
+          "Final lien letter, Global Health Blue-Shield: $1,240.00",
+          "Payoff letter, Riverton Spine & Rehab, dated 11/02/2026: $3,100.00, good for 30 days",
+          "Email from Metro Imaging: \"We agree to reduce John Doe's balance to $1,480.00. Our final payoff letter will follow.\""],
         steps: [
           { t: "choice", q: "Check the draft against the letters on file. What's wrong?", options: [
             { a: "Metro Imaging is $1,840.00, but its written reduction agreement says $1,480.00: correct it to the agreement before John signs", ok: true, fb: "Right. The Closing Statement must match the Net Sheet and the written agreements and payoffs exactly. Fix any mismatch before the client signs." },
@@ -471,8 +491,9 @@ window.CS_PRACTICE = {
       },
       {
         title: "Disburse and close",
-        brief: ["John has signed the corrected Closing Statement. The funds have cleared in trust: $40,000.00.",
-          "Riverton's updated payoff letter confirms $3,100.00. Metro Imaging agreed $1,480.00 in writing, but its final payoff letter hasn't arrived yet."],
+        brief: ["Client: John Doe · Corrected Closing Statement: signed · Funds cleared in trust: $40,000.00",
+          "Updated payoff letter, Riverton Spine & Rehab: $3,100.00 confirmed",
+          "CMS note, Metro Imaging: Metro agreed $1,480.00 in writing, but its final payoff letter hasn't arrived yet."],
         steps: [
           { t: "order", q: "Put the closing steps in order.", items: [
             "The settlement funds clear in the trust account",
@@ -596,6 +617,7 @@ window.CS_PRACTICE = {
   // (a fax, an email, a letter or notice, a ledger, a release, an intake form, a CMS note), each drawn as it looks at work.
   const DATE = /\b\d{2}\/\d{2}\/\d{4}\b/;
   function docKind(t){
+    if(/^cms note\b/i.test(t)) return "note";   // ("CMS note, <subject>: …" is a CMS note whatever it mentions, shown without the label)
     if(/\bfax/i.test(t)) return "fax";
     if(/e-?mail|inbox|subject:/i.test(t)) return "email";
     if(/releas(e|or)|indemnif|hold harmless/i.test(t)) return "release";
@@ -611,7 +633,7 @@ window.CS_PRACTICE = {
     sc.brief.forEach((b) => {
       const t = String(b);
       if(/^(new file\.\s*)?client:|^today:/i.test(t) || (/^client\b/i.test(t) && !docs.length)) return head.push(t);
-      const cont = docs.length && (/^\d{2}\/\d{2}\/\d{4}\s/.test(t) || /^["“…]/.test(t) || /^[A-Z][\w &'.]+\s·\s.*\$/.test(t) && docs[docs.length - 1].kind === "ledger");
+      const cont = docs.length && (/^\d{2}\/\d{2}\/\d{4}\s/.test(t) || /^["“…]/.test(t) || /^[A-Z][\w &'.-]+\s·\s.*\$/.test(t) && docs[docs.length - 1].kind === "ledger");
       if(cont) return docs[docs.length - 1].lines.push(t);
       const kind = docKind(t), m = /^(.{3,70}?)(:|\s·\s|,\s(?=dated))/.exec(t);
       docs.push({ kind, title: (m && !/^\d{2}\/\d{2}\/\d{4}$/.test(m[1].trim()) ? m[1] : t.slice(0, 48) + (t.length > 48 ? "…" : "")).replace(/^(fax|email|e-mail|letter|notice) from /i, "").replace(/^\w/, (c) => c.toUpperCase()), lines: [t] });
@@ -630,7 +652,7 @@ window.CS_PRACTICE = {
     if(d.kind === "fax") return `<div class="pp pp-fax"><div class="pp-faxh"><b>FAX TRANSMITTAL</b><span>From: ${E(from)}</span><span>Date: ${E(date || "—")}</span><span>Pages: 1 of 1</span></div><div class="pp-b">${body}</div></div>`;
     if(d.kind === "release") return `<div class="pp pp-release"><div class="pp-rh">SETTLEMENT AND RELEASE AGREEMENT</div><div class="pp-b">${body}</div><div class="pp-sig"><span>Releasor</span><span>Date</span></div></div>`;
     if(d.kind === "form") return `<div class="pp pp-form"><div class="pp-fh">${E(d.title)}</div><div class="pp-b">${body}</div></div>`;
-    if(d.kind === "note" || d.kind === "call") return `<div class="pp pp-note"><div class="pp-nh">🗂 CMS · Notes · ${E(date || "today")}</div><div class="pp-b">${body}</div></div>`;
+    if(d.kind === "note" || d.kind === "call") return `<div class="pp pp-note"><div class="pp-nh">🗂 CMS · Notes · ${E(date || "today")}</div><div class="pp-b">${d.lines.map((l, i) => i ? l : l.replace(/^cms note[^:]*:\s*/i, "")).map(fileLine).join("")}</div></div>`;
     return `<div class="pp pp-letter"><div class="pp-lh"><b>${E(from)}</b><span>${E(date)}</span></div><div class="pp-b">${body}</div></div>`;
   }
   function trayHtml(id, sc, r, issued){
@@ -1530,7 +1552,7 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
 
   // 🎯 What a Skill Activity slide shows: the papers in its case file and the apps its tasks are done in.
   function brief(m){ const sim = simOf(m); if(!sim) return null; const docs = [], apps = [];
-    sim.scenarios.forEach((sc) => docsOf(sc).docs.forEach((d) => docs.push(KIND[d.kind][0] + " " + d.title)));
+    sim.scenarios.forEach((sc) => docsOf(sc).docs.forEach((d) => { const x = KIND[d.kind][0] + " " + d.title; if(!docs.includes(x)) docs.push(x); }));   // (a paper in two scenarios is listed once)
     steps(sim).forEach((x) => { const site = sim.scenarios[x.si].site || sim.site, a = site ? [0, "🌐 " + site.name] : appOf(x.st); if(!apps.includes(a[1])) apps.push(a[1]); });
     return { title: sim.title, intro: sim.intro, scenarios: sim.scenarios.map((sc) => ({ title: sc.title, n: sc.steps.length })), docs, apps, best: (saved(m.id) || {}).best }; }
   if(typeof document !== "undefined" && document.addEventListener) document.addEventListener("keydown", (e) => {
