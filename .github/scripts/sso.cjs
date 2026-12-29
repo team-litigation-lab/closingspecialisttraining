@@ -19,6 +19,8 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
     list: async ({ prefix = '' } = {}) => ({ keys: [...store.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })), list_complete: true }) };
   const ASSETS = { fetch: async () => new Response('<html>APP_BUILD = "test"</html>', { headers: { 'Content-Type': 'text/html' } }) };
   const base = { LSH_KV: KV, ASSETS, MASTER_ADMIN_PASSWORD: 'admin-pass', PORTAL_SSO_SECRET: SECRET };
+  // 📄 a handout PDF (worker.js /handouts/*) asked for with a session's token: its status
+  const handout = async (tok) => (await worker.fetch(new Request('http://x/handouts/std-closing.pdf', { headers: tok ? { Authorization: 'Bearer ' + tok } : {} }), base)).status;
   const call = async (env, p, body, tok) => {
     const r = await worker.fetch(new Request('http://x' + p, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, tok ? { Authorization: 'Bearer ' + tok } : {}), body: JSON.stringify(body || {}) }), env);
     return { status: r.status, j: await r.json() };
@@ -206,6 +208,7 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
       q = await call(base, p, body, bTok);
       assert.equal(q.status, 403, `${p} for a blocked trainee`); assert.equal(q.j.code, 'access-offboarded', p);
     }
+    assert.equal(await handout(bTok), 403, 'a blocked trainee gets no handout PDF');
     q = await call(base, '/api/storage/list', { prefix: '' }, aTok);
     assert.ok(!q.j.keys.some((k) => k.endsWith('bo-blocked--b100926')), 'a blocked trainee leaves every list: ' + q.j.keys.join(' '));
     assert.ok(q.j.keys.includes('trainee:jane-doe--b100926'), 'everyone else stays listed');
@@ -236,11 +239,13 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
     for (const [p, b] of [['/api/storage/get', { key: 'progress:pia-protect--b100926' }], ['/api/storage/get-many', { keys: [key] }], ['/api/storage/get', { key: 'settings:course' }], ['/api/auth/refresh', {}], ['/api/checkin', {}]]) {
       q = await call(base, p, b, pTok); assert.equal(q.status, 403, `${p} ${JSON.stringify(b)}: a removed trainee is refused`); assert.equal(q.j.code, 'access-paused');
     }
+    assert.equal(await handout(pTok), 403, 'a removed trainee gets no handout PDF');
     store.set('cs:' + key, JSON.stringify(Object.assign(cur(), { archived: false, rejected: true })));
     q = await call(base, '/api/auth/refresh', {}, pTok); assert.equal(q.status, 403, 'a rejected trainee\'s session isn\'t renewed');
     q = await call(base, '/api/auth/trainee', { name: 'Pia Protect', batch: 'B100926' }, pTok); assert.equal(q.status, 403, 'nor by name + batch'); assert.equal(q.j.code, 'access-paused');
     const back = cur(); delete back.archived; delete back.rejected; store.set('cs:' + key, JSON.stringify(back));
     q = await call(base, '/api/storage/get', { key: 'progress:pia-protect--b100926' }, pTok); assert.equal(q.status, 200, 'Restore access lets them back in');
+    assert.equal(await handout(pTok), 200, 'and to the handouts');
     q = await call(base, '/api/auth/refresh', {}, pTok); assert.equal(q.status, 200);
     store.set('cs:' + key, JSON.stringify(Object.assign(cur(), { archived: true })));
     for (const p of ['/api/auth/portal', '/api/auth/admin', '/api/auth/trainee', '/api/checkin', '/api/storage/get', '/api/storage/set', '/api/ai-review']) {
