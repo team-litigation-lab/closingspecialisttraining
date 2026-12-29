@@ -49,10 +49,12 @@ body::before{
              radial-gradient(900px 520px at 0% 0%, rgba(60,66,104,.35), transparent 60%),#F4F5FA;
 }
 #app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;}
-h1,h2,h3,h4,.display{font-family:'Fraunces',Georgia,serif;letter-spacing:-0.005em;font-weight:600;}
+h1,h2,h3,h4,.display{font-family:'Fraunces',Georgia,serif;letter-spacing:-0.005em;font-weight:700;}
 .mono{font-family:'IBM Plex Mono',monospace;letter-spacing:.02em;}
 a{color:inherit;}
-button{font-family:inherit;cursor:pointer;}
+button{font-family:inherit;font-weight:700;cursor:pointer;}
+/* 🔠 Bold everywhere: a button or field with no weight of its own would show the browser's thin default; what you type stays at 600 */
+input,textarea,select{font-weight:600;}
 ::selection{background:var(--orange-soft);}
 
 /* ---------- top bar ---------- */
@@ -65,11 +67,11 @@ button{font-family:inherit;cursor:pointer;}
 .brand-text b{font-weight:900 !important;letter-spacing:.09em;background:linear-gradient(180deg,#ffffff 0%,#fde7b0 45%,#f5c451 75%,#e0a43a 100%);-webkit-background-clip:text;background-clip:text;color:#f5c451 !important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(245,196,81,.30)) drop-shadow(0 2px 2px rgba(0,0,0,.45));}
 .topbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;min-width:0;}
 .nav{display:flex;gap:2px;background:rgba(255,255,255,.06);padding:4px;border-radius:10px;flex-wrap:wrap;}
-.nav button,.nav a{background:transparent;border:none;color:#D7DAEC;font-size:13px;font-weight:600;padding:8px 10px;border-radius:7px;white-space:nowrap;text-decoration:none;}
+.nav button,.nav a{background:transparent;border:none;color:#D7DAEC;font-size:13px;font-weight:700;padding:8px 10px;border-radius:7px;white-space:nowrap;text-decoration:none;}
 .nav button.active{background:var(--btn-gold);color:var(--btn-gold-ink);}
 .nav button:not(.active):hover,.nav a:hover{background:rgba(255,255,255,.09);color:#fff;}
 .nav a.nav-out{border:1px solid rgba(255,255,255,.35);margin-left:4px;}
-.who{font-size:12.5px;color:#C9CDE3;font-weight:600;white-space:nowrap;}
+.who{font-size:12.5px;color:#C9CDE3;font-weight:700;white-space:nowrap;}
 
 main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 .footer-note{text-align:center;font-size:var(--font-sub);color:var(--ink-soft);padding:20px 24px 32px;}
@@ -77,7 +79,7 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 /* ---------- building blocks ---------- */
 .eyebrow{font-size:var(--font-sub);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-deep);margin:0 0 8px;}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;border:1px solid transparent;font-weight:600;font-size:var(--font-body);padding:10px 18px;transition:transform .12s ease, background .15s ease, color .15s ease, box-shadow .15s ease;text-decoration:none;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;border:1px solid transparent;font-weight:700;font-size:var(--font-body);padding:10px 18px;transition:transform .12s ease, background .15s ease, color .15s ease, box-shadow .15s ease;text-decoration:none;}
 .btn:not([disabled]):hover{transform:translateY(-1px);}
 .btn-primary{background:var(--btn-gold);color:var(--btn-gold-ink);}
 .btn-primary:hover{background:var(--btn-gold-hover);color:var(--btn-gold-ink);}
@@ -107,7 +109,7 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 .page-hero > *{position:relative;z-index:1;}
 .page-hero .eyebrow{display:inline-block;margin:0 0 12px;padding:5px 12px;border-radius:999px;background:rgba(219,132,55,.16);border:1px solid rgba(240,192,138,.45);color:#F5C99A;font-size:11.5px;letter-spacing:.14em;}
 .page-hero h1{color:#fff;font-size:clamp(24px, 2.6vw, 36px);line-height:1.18;margin:0 0 10px;font-weight:700;}
-.page-hero p.lead{color:#C9CDE3;font-size:15px;line-height:1.6;max-width:72ch;margin:0;font-weight:500;}
+.page-hero p.lead{color:#C9CDE3;font-size:15px;line-height:1.6;max-width:72ch;margin:0;font-weight:700;}
 
 
 /* ---------- the dashboard banner (the CM course's: the completion ribbon, the eyebrow and title, Continue where you left off) ---------- */
@@ -132,7 +134,7 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 @media (prefers-reduced-motion: reduce){.hero-spark{animation:none;}}
 .dash-hero-row{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0 2px;margin-top:10px;border-top:1px solid rgba(255,255,255,.12);}
 .dash-resume-btn{display:flex;align-items:baseline;gap:8px;min-width:0;max-width:100%;border:0;border-radius:999px;background:var(--btn-gold);color:var(--btn-gold-ink);padding:7px 16px;font:inherit;font-size:13.5px;font-weight:800;box-shadow:0 4px 12px var(--btn-gold-glow);white-space:nowrap;}
-.dash-resume-btn span{font-size:12px;font-weight:600;opacity:.92;overflow:hidden;text-overflow:ellipsis;min-width:0;}
+.dash-resume-btn span{font-size:12px;font-weight:700;opacity:.92;overflow:hidden;text-overflow:ellipsis;min-width:0;}
 .dash-resume-btn span::before{content:"· ";}
 .dash-resume-btn:hover{background:var(--btn-gold-hover);}
 @media(max-width:760px){.dash-top{padding:16px 16px 10px;border-radius:16px;} .dash-hero{grid-template-columns:1fr;gap:10px;text-align:center;} .dash-resume-btn{white-space:normal;}}
@@ -147,14 +149,14 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 .mh-day{font-family:'IBM Plex Mono';font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--success);font-weight:700;}
 .module-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px 14px;}
 .module-icon{font-size:34px;line-height:1;}
-.module-theme{font-family:'Fraunces',Georgia,serif;font-size:14.5px;font-weight:600;color:#3A2410;text-align:center;line-height:1.3;background:rgba(240,192,138,.38);border:1px solid rgba(219,132,55,.55);border-radius:10px;padding:9px 16px;}
+.module-theme{font-family:'Fraunces',Georgia,serif;font-size:14.5px;font-weight:700;color:#3A2410;text-align:center;line-height:1.3;background:rgba(240,192,138,.38);border:1px solid rgba(219,132,55,.55);border-radius:10px;padding:9px 16px;}
 .module-start-btn{border:0;border-top:1px solid rgba(38,43,69,.18);border-bottom:1px solid rgba(38,43,69,.18);background:transparent;padding:11px;font-size:15px;font-weight:700;color:var(--navy);}
 .module-start-btn:hover{background:rgba(38,43,69,.06);}
 .mc-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px 4px;}
-.module-topics-btn{border:0;background:transparent;font-size:12.5px;font-weight:600;color:var(--navy);padding:4px 6px;border-radius:6px;}
+.module-topics-btn{border:0;background:transparent;font-size:12.5px;font-weight:700;color:var(--navy);padding:4px 6px;border-radius:6px;}
 .module-topics-btn span{color:var(--ink-soft);}
 .module-topics-btn:hover{background:rgba(38,43,69,.06);}
-.mc-count{font-size:12px;font-weight:600;color:var(--ink-soft);}
+.mc-count{font-size:12px;font-weight:700;color:var(--ink-soft);}
 .mc-done .module-head{background:rgba(231,241,234,.5);}
 
 /* ---------- pop-ups (Topics, Slide Map) ---------- */
@@ -167,7 +169,7 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 .overlay-foot{padding:10px 18px 14px;text-align:right;}
 .topic-list{margin:0;padding-left:22px;font-size:14px;}
 .topic-list li{padding:6px 0;border-bottom:1px solid var(--line);}
-.topic-list li span{font-size:12px;color:var(--ink-soft);font-weight:500;margin-left:4px;}
+.topic-list li span{font-size:12px;color:var(--ink-soft);font-weight:700;margin-left:4px;}
 .ad-missed{margin-top:4px;font-size:13px;}.ad-gave{display:block;color:#8A1C12;font-weight:700;}.ad-missed summary{cursor:pointer;font-weight:700;color:var(--navy);}.ad-missed ol{margin:4px 0 0;padding-left:20px;}.ad-missed li{border:0 !important;padding:2px 0 !important;}
 .map-list{list-style:none;padding:0;}
 .map-list button{width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:8px;font-size:14px;color:var(--ink);}
@@ -176,7 +178,7 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 
 /* ---------- a day's Objectives page (the CM course's day page) ---------- */
 .day-headline{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:0 4px 10px;margin-bottom:12px;border-bottom:1px solid rgba(38,43,69,.15);}
-.day-headline .mono{color:var(--orange-deep);font-size:13px;font-weight:600;}
+.day-headline .mono{color:var(--orange-deep);font-size:13px;font-weight:700;}
 .day-headline h1{margin:0;font-size:20px;color:var(--navy);}
 .stage-shell{background:linear-gradient(135deg,#1F2440 0%,#2B3158 55%,#353C68 100%);border-radius:22px;padding:12px 14px 12px;box-shadow:0 18px 40px -22px rgba(20,24,48,.65);}
 .obj-wrap{background:rgba(255,255,255,.72);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:10px;max-height:max(320px, calc(100vh - 220px));overflow-y:auto;border-top:4px solid var(--orange-deep);}
@@ -190,7 +192,7 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 @media(max-width:860px){.obj-cols{grid-template-columns:1fr;}}
 .outline{list-style:none;margin:0;padding:0;font-size:13px;}
 .outline li{padding:2px 0;}
-.outline li span{font-size:12px;color:var(--ink-soft);font-weight:500;}
+.outline li span{font-size:12px;color:var(--ink-soft);font-weight:700;}
 .stage-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap;}
 .stage-bar .mono{color:#C9CDE3;font-size:12.5px;}
 .btn-white{background:#fff;color:var(--navy);border-color:#fff;padding:10px 20px;font-size:15px;}
@@ -217,37 +219,37 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 /* A slide or the session is 16:9 and as large as the window allows, so the Previous / Next bar stays on the screen (as in the CM course). */
 .stage .frame{position:relative;width:min(100%, calc((100vh - 400px) * 16 / 9));min-width:min(100%, 420px);aspect-ratio:16/9;margin:0 auto;border-radius:12px;overflow:hidden;background:#0f1324;}
 .stage .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
-.stage .frame-note{font-size:12.5px;color:#C9CDE3;margin:8px 2px 0;font-weight:500;}
+.stage .frame-note{font-size:12.5px;color:#C9CDE3;margin:8px 2px 0;font-weight:700;}
 .stage .frame-note a{color:#F5C99A;font-weight:700;}
 .stage .empty{background:rgba(255,255,255,.08);border-radius:12px;padding:30px;text-align:center;color:#fff;}
 .agenda-theme{background:#FFFDF8;color:var(--ink);border:1px solid var(--orange-soft);border-radius:12px;padding:8px 14px;text-align:center;}
 .theme-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#7A3F0C;background:rgba(240,192,138,.5);border-radius:4px;padding:2px 8px;margin-bottom:6px;}
-.agenda-theme p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0;font-size:12.5px;font-weight:600;text-align:left;line-height:1.5;}
+.agenda-theme p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0;font-size:12.5px;font-weight:700;text-align:left;line-height:1.5;}
 .agenda-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;margin-top:8px;}
 .agenda-item{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:4px 10px;}
 .agenda-n{width:28px;height:28px;border-radius:50%;background:var(--orange);color:#241304;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex:0 0 auto;}
 .agenda-item b{display:block;font-size:12.5px;line-height:1.25;}
-.agenda-item small{font-size:11px;color:#C9CDE3;font-weight:500;}
+.agenda-item small{font-size:11px;color:#C9CDE3;font-weight:700;}
 .agenda-mods{display:inline-flex;gap:8px;flex-wrap:wrap;vertical-align:middle;margin-left:8px;}
 .agenda-mod{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:700;}
 .done-box{background:#fff;color:var(--ink);border-radius:14px;padding:26px;text-align:center;}
 .done-icon{font-size:40px;}
 .done-box h2{margin:6px 0 6px;color:var(--navy);font-size:22px;}
-.done-box p{margin:0 auto 12px;max-width:60ch;font-size:14px;font-weight:500;color:var(--ink-soft);}
+.done-box p{margin:0 auto 12px;max-width:60ch;font-size:14px;font-weight:700;color:var(--ink-soft);}
 .done-box .outline{display:inline-block;text-align:left;margin-bottom:14px;}
 .done-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
 .player-bar{display:flex;align-items:center;gap:12px;margin-top:12px;background:rgba(255,255,255,.82);backdrop-filter:var(--surface-blur);-webkit-backdrop-filter:var(--surface-blur);border-radius:14px;padding:10px 12px;flex-wrap:wrap;}
 .player-bar .btn{padding:11px 18px;font-size:15px;}
 .btn-orange{background:var(--btn-gold);color:var(--btn-gold-ink);}
 .btn-orange:hover{background:var(--btn-gold-hover);}
-.step-count{flex:1;text-align:center;font-size:13px;color:var(--ink);font-weight:600;}
+.step-count{flex:1;text-align:center;font-size:13px;color:var(--ink);font-weight:700;}
 .player-side{display:flex;flex-direction:column;gap:10px;padding-top:4px;}
-.side-day{color:var(--orange-deep);font-size:12.5px;font-weight:600;}
+.side-day{color:var(--orange-deep);font-size:12.5px;font-weight:700;}
 .player-side h2{margin:0 0 4px;font-size:19px;color:var(--navy);line-height:1.25;}
-.side-btn{border:1px solid rgba(38,43,69,.12);background:rgba(255,255,255,.55);border-radius:8px;padding:9px 12px;font-size:14px;font-weight:600;color:var(--ink);}
+.side-btn{border:1px solid rgba(38,43,69,.12);background:rgba(255,255,255,.55);border-radius:8px;padding:9px 12px;font-size:14px;font-weight:700;color:var(--ink);}
 .side-btn:hover{background:rgba(255,255,255,.85);}
 .side-btn.side-dark{background:var(--navy);color:#fff;border-color:var(--navy);}
-.side-tip{font-size:12.5px;color:var(--ink-soft);font-weight:600;margin:2px 0 0;}
+.side-tip{font-size:12.5px;color:var(--ink-soft);font-weight:700;margin:2px 0 0;}
 @media(max-width:600px){.stage{padding:16px 14px;} .player-bar .btn{padding:9px 12px;font-size:13.5px;} .step-count{order:-1;flex-basis:100%;}}
 
 /* ---------- Day 3's kinds of module: handouts, process questions, the guide, the wrap-up ---------- */
@@ -256,7 +258,7 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 .doc-tabs button.on{background:var(--btn-gold);border-color:#e0a43a;color:var(--btn-gold-ink);}
 .doc-frame{position:relative;height:max(260px, calc(100vh - 500px));border-radius:12px;overflow:hidden;background:#fff;}
 .doc-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
-.qa-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:600;color:#C9CDE3;margin-bottom:8px;}
+.qa-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;color:#C9CDE3;margin-bottom:8px;}
 .qa-head > span:first-child{flex:1 1 300px;}
 .qa-head b{color:#F5C99A;}
 .qa-count{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#fff;}
@@ -264,19 +266,19 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 .guide{padding:12px 14px;}
 .qa-list li{padding:6px 0 10px;border-bottom:1px solid var(--line);}
 .qa-list li p{margin:0 0 6px;font-size:14px;line-height:1.45;}
-.qa-list textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:500 13.5px var(--font-ui);resize:vertical;background:#fff;}
+.qa-list textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:600 13.5px var(--font-ui);resize:vertical;background:#fff;}
 .qa-list textarea:focus{outline:2px solid var(--orange-soft);border-color:var(--orange);}
 .core-tag{display:inline-block;font-size:11px;font-weight:800;color:#7A3F0C;background:rgba(240,192,138,.55);border-radius:4px;padding:1px 6px;}
 .guide-sec{padding:4px 0 12px;border-bottom:1px solid var(--line);margin-bottom:8px;}
 .guide-sec h3{margin:0 0 6px;font-size:16px;color:var(--navy);font-family:var(--font-ui);font-weight:800;}
-.guide-sec p{margin:0 0 8px;font-size:13.5px;font-weight:500;}
+.guide-sec p{margin:0 0 8px;font-size:13.5px;font-weight:700;}
 .guide-links{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;}
 .guide-rows{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:8px;}
 .guide-rows th{text-align:left;width:190px;padding:5px 8px;color:var(--ink-soft);font-size:12px;vertical-align:top;}
 .guide-rows td{padding:5px 8px;font-size:12.5px;background:rgba(38,43,69,.04);border-radius:4px;}
 .guide-pre{border:1px solid var(--line);border-radius:10px;margin:8px 0;overflow:hidden;}
 .guide-pre-h{display:flex;align-items:center;justify-content:space-between;padding:6px 10px;background:rgba(38,43,69,.05);font-size:13px;}
-.guide-pre pre{margin:0;padding:10px 12px;font:500 12.5px/1.5 'IBM Plex Mono',monospace;white-space:pre-wrap;}
+.guide-pre pre{margin:0;padding:10px 12px;font:600 12.5px/1.5 'IBM Plex Mono',monospace;white-space:pre-wrap;}
 .stage-done .done-box{max-height:max(300px, calc(100vh - 380px));overflow-y:auto;}
 .done-count{font-weight:700 !important;color:var(--navy) !important;}
 /* 🔒 a day not open yet (dayLocked): its card, its Open Lessons entry and its Practice page tab */
@@ -284,26 +286,26 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 .mc-locked .module-start-btn{background:#475569 !important;color:#fff !important;}
 .ol-day h3 em.ol-lock{background:#334155;}
 .pxd-lock{margin:10px 0;padding:14px 18px;border:1px solid #CBD5E1;border-left:5px solid #334155;border-radius:12px;background:#F8FAFC;color:#1E293B;font:700 16px/1.45 'Inter',sans-serif;}
-.pxd-lock ul{margin:8px 0 0;padding-left:20px;font-weight:600;color:#334155;}
+.pxd-lock ul{margin:8px 0 0;padding-left:20px;font-weight:700;color:#334155;}
 .wrap-box{text-align:left;background:#FFFDF8;border:1px solid var(--orange-soft);border-radius:12px;padding:12px 16px;margin:6px auto 14px;max-width:720px;}
 .wrap-box h3{margin:0 0 6px;color:var(--navy);font-size:17px;}
 .wrap-box p{margin:0 0 8px !important;max-width:none !important;}
 .wrap-box ol{margin:0 0 8px;padding-left:20px;font-size:13.5px;}
 .wrap-box li{padding:2px 0;}
 .wrap-note{font-weight:700 !important;color:var(--orange-deep) !important;}
-.side-note-box{background:#FFFDF8;border:1px solid var(--orange-soft);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:600;line-height:1.45;color:var(--ink);}
+.side-note-box{background:#FFFDF8;border:1px solid var(--orange-soft);border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;line-height:1.45;color:var(--ink);}
 .trainer-notes{margin-top:6px;background:rgba(255,255,255,.7);border:1px dashed var(--navy-soft);border-radius:10px;padding:10px 12px;font-size:12.5px;}
 .trainer-notes b{color:var(--navy);}
 .trainer-notes ul{margin:6px 0 0;padding-left:16px;}
-.trainer-notes li{padding:2px 0;font-weight:500;overflow-wrap:anywhere;}
+.trainer-notes li{padding:2px 0;font-weight:700;overflow-wrap:anywhere;}
 .trainer-notes a{color:var(--orange-deep);font-weight:700;}
-.ans{white-space:pre-wrap;font-weight:500;font-size:13.5px;background:#F6F7FB;border-radius:6px;padding:6px 8px;margin-top:4px;}
+.ans{white-space:pre-wrap;font-weight:700;font-size:13.5px;background:#F6F7FB;border-radius:6px;padding:6px 8px;margin-top:4px;}
 
 /* ---------- the Lien Desk's step in a day, and its page ---------- */
 main.main-wide{max-width:1600px;}
 .lab-box{background:#FFFDF8;color:var(--ink);border-radius:12px;padding:14px 18px;max-height:max(300px, calc(100vh - 420px));overflow-y:auto;}
-.lab-case .mono{color:var(--orange-deep);font-size:12px}.lab-case h3{margin:2px 0;font-size:18px;color:var(--navy);font-family:var(--font-ui);font-weight:800}.lab-case p{margin:0 0 8px;font-size:13px;font-weight:500;color:var(--ink-soft)}
-.lab-note{font-size:13.5px;font-weight:600;margin:0 0 6px}
+.lab-case .mono{color:var(--orange-deep);font-size:12px}.lab-case h3{margin:2px 0;font-size:18px;color:var(--navy);font-family:var(--font-ui);font-weight:800}.lab-case p{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--ink-soft)}
+.lab-note{font-size:13.5px;font-weight:700;margin:0 0 6px}
 .lab-tasks{list-style:none;margin:0 0 10px;padding:0;font-size:14px}.lab-tasks li{padding:5px 0;border-bottom:1px solid var(--line)}.lab-tasks li.ok{color:var(--success)}
 .lab-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 
@@ -345,11 +347,11 @@ main.main-wide{max-width:1600px;}
 .px-order li.ok{color:#0E5A3A;} .px-order li.bad{color:#8A1C12;}
 .px-should{font-size:13px;color:#4A5160;}
 .px-next{display:flex;justify-content:flex-end;margin-top:10px;}
-.frame-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:#C9CDE3;font-weight:600;}
+.frame-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:#C9CDE3;font-weight:700;}
 .frame-btns{display:flex;gap:6px;flex-wrap:wrap;}
 .frame-actions .btn-ghost{background:rgba(255,255,255,.92);color:var(--navy);border-color:transparent;}
 .frame:fullscreen{border-radius:0;}
-.vc-note{color:#C9CDE3;font-size:13.5px;font-weight:600;margin:0 0 10px;}
+.vc-note{color:#C9CDE3;font-size:13.5px;font-weight:700;margin:0 0 10px;}
 .vcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-content:start;}
 .vcard{display:flex;flex-direction:column;gap:6px;min-width:0;padding:8px 8px 10px;border:1px solid #E3E6EE;border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 1px 3px rgba(30,35,64,.08);transition:box-shadow .15s,transform .15s;}
 .vcard:hover{box-shadow:0 6px 18px rgba(30,35,64,.16);transform:translateY(-2px);}
@@ -409,11 +411,11 @@ main.main-wide{max-width:1600px;}
 .tool-card:nth-child(2n){border-top-color:var(--navy);}
 .tool-ic{font-size:30px;line-height:1;}
 .tool-card b{display:block;font-size:18px;color:var(--navy);margin-bottom:4px;}
-.tool-card p{margin:0 0 6px;font-size:15px;font-weight:600;line-height:1.45;}
+.tool-card p{margin:0 0 6px;font-size:15px;font-weight:700;line-height:1.45;}
 .tool-card small{display:block;font-size:13.5px;color:var(--orange-text);font-weight:700;margin-bottom:8px;}
 .stage-module:has(.tools-grid) .stage-body,.stage-module:has(.ns-embed) .stage-body{overflow-y:auto;}
 /* the Net Sheet embedded in a step */
-.ns-embed-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#E3E6F2;font-size:15px;font-weight:600;margin-bottom:10px;}
+.ns-embed-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#E3E6F2;font-size:15px;font-weight:700;margin-bottom:10px;}
 .ns-embed-head > span:first-child{flex:1 1 400px;}
 .ns-embed-head .btn-ghost{background:#fff;color:var(--navy);}
 .ns-embed .ld-sheet{margin:0;}
@@ -434,14 +436,14 @@ main.main-wide{max-width:1600px;}
 /* ---------- admin ---------- */
 .admin-table{width:100%;border-collapse:collapse;font-size:13.5px;}
 .admin-table th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:10px 12px;border-bottom:1px solid var(--line);}
-.admin-table td{padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;vertical-align:middle;}
+.admin-table td{padding:10px 12px;border-bottom:1px solid var(--line);font-weight:700;vertical-align:middle;}
 .table-wrap{overflow-x:auto;}
 .field{display:block;margin:0 0 14px;}
 .field span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px;}
-.field input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);font:500 13px 'IBM Plex Mono',monospace;background:#fff;}
+.field input{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--line);font:600 13px 'IBM Plex Mono',monospace;background:#fff;}
 .sec{padding:20px 22px;margin-bottom:18px;}
 .sec h2{margin:0 0 4px;font-size:20px;color:var(--navy);}
-.sec > p{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft);font-weight:500;}
+.sec > p{margin:0 0 14px;font-size:13.5px;color:var(--ink-soft);font-weight:700;}
 @media(max-width:760px){.page-hero{padding:20px 16px;border-radius:16px;} main{padding:20px 16px 40px;}}
 /* ============================================================================
    The LSH standard page style — the see-through surfaces every LSH site shares.
@@ -560,7 +562,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 .ag-focus-line{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding-bottom:16px;border-bottom:1px solid #E2E5EE;font-size:22px;font-weight:700;}
 .ag-sq{flex:none;width:14px;height:14px;border-radius:3px;background:#2B4C9B;}
 .ag-focus h4{margin:4px 0 8px;font-size:15px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A4501A;}
-.ag-obj{margin:0 0 18px;font-size:21px;line-height:1.45;font-weight:600;}
+.ag-obj{margin:0 0 18px;font-size:21px;line-height:1.45;font-weight:700;}
 .ag-keys{margin:0;padding-left:22px;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:8px;font-size:18px;font-weight:700;line-height:1.3;}
 /* 🔠 the Training Agenda, bigger (the one-screen fitter shrinks it only where a screen runs out of room) */
 .ag h3{font-size:21px;margin-bottom:18px;}
@@ -583,7 +585,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 .sa-card{background:#fff;color:#1A2238;border-radius:16px;border-top:4px solid #E8B84B;box-shadow:0 18px 40px -24px rgba(0,0,0,.6);padding:40px 56px;text-align:center;max-width:820px;width:100%;}
 .sa-eye{margin:0 0 10px;font-size:16px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#A4501A;}
 .sa-card h3{margin:0 0 12px;font-size:36px;line-height:1.2;color:#1A2238;font-family:'League Spartan','Plus Jakarta Sans',sans-serif;font-weight:800;}
-.sa-line{margin:0 0 24px;font-size:20px;font-weight:600;color:#334155;}
+.sa-line{margin:0 0 24px;font-size:20px;font-weight:700;color:#334155;}
 .sa-go{font-size:20px !important;padding:14px 30px !important;}
 .sa-card .sa-status{margin:16px 0 0;font-size:16px;font-weight:700;color:#475569;}
 .ai-call{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 12px;padding:12px 16px;border-radius:12px;background:#ecfdf5;border:1px solid #6ee7b7;color:#064e3b;font-size:16px;}
@@ -624,28 +626,28 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
   if(document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
 </script>
-<link rel="stylesheet" href="/css/ln-deck.css?v=2026.11.26">
-<link rel="stylesheet" href="/css/cs-elite.css?v=2026.11.27b">
-<link rel="stylesheet" href="/css/cs-dash.css?v=2026.11.27i-gold">
-<link rel="stylesheet" href="/css/cs-player.css?v=2026.11.27i">
+<link rel="stylesheet" href="/css/ln-deck.css?v=2026.12.29bold">
+<link rel="stylesheet" href="/css/cs-elite.css?v=2026.12.29bold">
+<link rel="stylesheet" href="/css/cs-dash.css?v=2026.12.29bold">
+<link rel="stylesheet" href="/css/cs-player.css?v=2026.12.29bold">
 <link rel="stylesheet" href="/css/lsh-nexus.css?v=2026.12.04b">
-<script src="/js/portal-gate.js?v=2026.12.28qa3"></script>
+<script src="/js/portal-gate.js?v=2026.12.29bold"></script>
 <script src="/js/lsh-session.js?v=1"></script>   <!-- 🔓 signed in until 8 hours with no activity (before the page reads its tokens) -->
 <script src="/js/lsh-tool-links.js?v=2026.12.22sim"></script>   <!-- 🔑 CaseWorX opens signed in: every link to it carries a fresh ticket, as in the CM course -->
 <script src="/js/cs-decks.js?v=2026.12.29q4m"></script>
-<script src="/js/cs-practice.js?v=2026.12.29q4m"></script>
+<script src="/js/cs-practice.js?v=2026.12.29bold"></script>
 <script src="/js/hs-practice.js?v=2026.12.29q4m"></script>
 <script src="/js/lv-practice.js?v=2026.12.03kc"></script>
 <script src="/js/portal-practice.js?v=2026.12.29r3"></script>
 <script src="/js/call-practice.js?v=2026.12.29r3"></script>
 <script src="/js/cs-checks.js?v=2026.12.29q4"></script>
-<script src="/js/cs-presenter.js?v=2026.12.04ls"></script>
+<script src="/js/cs-presenter.js?v=2026.12.29bold"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.22pg2"></script>
 <script src="/js/cs-course.js?v=2026.12.29q4"></script>
-<script src="/js/lsh-scorecard.js?v=2026.12.29-print"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
-<script src="/js/lsh-admin-shell.js?v=2026.12.29q4m"></script>   <!-- 🛡 Admin in the EA / PA sections -->
-<script src="/js/cs-tracking.js?v=2026.12.29q4m"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
+<script src="/js/lsh-scorecard.js?v=2026.12.29bold-print"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
+<script src="/js/lsh-admin-shell.js?v=2026.12.29bold"></script>   <!-- 🛡 Admin in the EA / PA sections -->
+<script src="/js/cs-tracking.js?v=2026.12.29bold"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
 <script src="/js/cs-scorecard-setup.js?v=2026.12.22qa"></script>
 <script src="/js/ln-desk-cases.js?v=2026.12.28qa3"></script>
 <script src="/js/lsh-staff.js?v=2026.12.29a"></script>   <!-- 🧑‍💼 the self-paced staff edition: does nothing for a trainee or a trainer -->
@@ -690,7 +692,7 @@ body:has(.stage .slide-frame) .player-bar .btn{padding-top:7px;padding-bottom:7p
 .dc-foot-row{display:flex;gap:0;} .dc-foot-row > .dc-foot{flex:1 1 0;min-width:0;white-space:nowrap;font-size:clamp(12px, .95vw, 15px) !important;padding-left:4px !important;padding-right:4px !important;} .dc-foot-row > .dc-foot + .dc-foot{border-left:1px solid rgba(30,35,64,.12);}
 .lab-hub{max-width:1400px;margin:0 auto;padding:6px 4px 20px;}
 .lab-hub h1{color:var(--navy);font-size:clamp(26px, 2vw, 34px);font-weight:900;margin:4px 0 8px;}
-.lab-lead{font-size:16px;font-weight:600;color:#37394A;max-width:90ch;margin:0 0 18px;}
+.lab-lead{font-size:16px;font-weight:700;color:#37394A;max-width:90ch;margin:0 0 18px;}
 .lab-grid{display:grid;grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));gap:16px;}
 .lab-card{overflow:hidden;display:flex;flex-direction:column;cursor:pointer;padding:0 !important;border-radius:16px;border:1px solid #E1E4EE;background:#fff;box-shadow:0 10px 26px -18px rgba(20,24,48,.5);transition:transform .15s;}
 .lab-card:hover{transform:translateY(-2px);}
@@ -700,7 +702,7 @@ body:has(.stage .slide-frame) .player-bar .btn{padding-top:7px;padding-bottom:7p
 .lab-card-h .mh-title{color:#fff !important;font-size:19px;font-weight:900;line-height:1.25;margin-top:4px;}
 .lab-card-b{padding:12px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1;}
 .lab-card-b .module-icon{font-size:34px;text-align:center;}
-.lab-desc{font-size:14.5px;font-weight:600;color:#37394A;margin:0;flex:1;}
+.lab-desc{font-size:14.5px;font-weight:700;color:#37394A;margin:0;flex:1;}
 .lab-meta{font-size:12.5px;font-weight:800;color:#6A6F82;margin:0;letter-spacing:.02em;}
 .lab-status{font-size:13.5px;font-weight:800;padding:6px 10px;border-radius:8px;background:#F1F3F8;color:#4A5160;}
 .lab-status.st-done{background:#E3F3EA;color:#0E5A3A;} .lab-status.st-inprogress{background:#FFF3E3;color:#8A5410;}
@@ -870,13 +872,13 @@ main.main-lab{max-width:1600px;margin:0 auto;padding:12px 20px 10px;}
 <script>document.documentElement.classList.add("lsh-booting");setTimeout(function(){document.documentElement.classList.remove("lsh-booting");},4000);</script>
 <style>
 /* 💻 readable on a laptop: the Practice Lab page, the Skill Activity and Knowledge Base cards, in bigger, bolder type */
-.lab-lead{font-size:18px !important;font-weight:600;}
+.lab-lead{font-size:18px !important;font-weight:700;}
 .lab-card-h .mh-title{font-size:20px !important;font-weight:800;}
-.lab-desc{font-size:16.5px !important;font-weight:600;line-height:1.45;-webkit-line-clamp:4 !important;}
+.lab-desc{font-size:16.5px !important;font-weight:700;line-height:1.45;-webkit-line-clamp:4 !important;}
 .lab-meta{font-size:14.5px !important;} .lab-status{font-size:15px !important;}
 .lab-open{font-size:16px !important;font-weight:800 !important;}
 .lab-tool b{font-size:17px;} .lab-tool small{font-size:14px;} .lab-tool .lt-go{font-size:14px;}
-.sa-line{font-size:22px;} .sa-hint{font-size:19px !important;font-weight:600;color:#334155 !important;}
+.sa-line{font-size:22px;} .sa-hint{font-size:19px !important;font-weight:700;color:#334155 !important;}
 .player-bar .kb-btn{font-weight:800;}
 </style>
 <style>
@@ -904,9 +906,9 @@ main.main-cp, main.main-wide{max-width:none !important;padding-left:24px !import
 @media (min-width:1200px){
   main.main-cp > *{zoom:1.18;max-width:none !important;}
   main.main-wide > *{zoom:1.15;}
-  main.main-cp .cp-card, main.main-cp .cp-card p, main.main-cp .cp-card li, main.main-cp .cp-card dd, main.main-cp .cp-t td{font-weight:600;}
+  main.main-cp .cp-card, main.main-cp .cp-card p, main.main-cp .cp-card li, main.main-cp .cp-card dd, main.main-cp .cp-t td{font-weight:700;}
   main.main-cp .cp-card h2{font-weight:800;}
-  main.main-wide .ld-sheet, main.main-wide .ld-mail, main.main-wide .ld-file{font-weight:600;}
+  main.main-wide .ld-sheet, main.main-wide .ld-mail, main.main-wide .ld-file{font-weight:700;}
 }
 </style>
 </head>
@@ -920,7 +922,7 @@ main.main-cp, main.main-wide{max-width:none !important;padding-left:24px !import
    repo) expects of an engine: state, render(), goto(), authStatus(), logout(), setAdminToken(),
    setTraineeToken(), submitLogin() and resumeWhereLeftOff().
    ============================================================ */
-const APP_BUILD = "2026.12.29-gf";
+const APP_BUILD = "2026.12.29-bold";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/js/lsh-logo-dark.png";
 const COURSE = window.LN_COURSE;
@@ -2251,7 +2253,7 @@ function viewPending(){
   const revoked = !!(state.trainee && (state.trainee.rejected || state.trainee.portalRevoked));
   return `<div class="login-shell"><div class="login-card"><img src="${LOGO_FULL_SRC}" alt="Legal Support Help" style="width:150px;height:auto;margin-bottom:18px">
     <h1 style="font-size:22px;color:var(--navy);margin:0 0 8px">${revoked ? "Access revoked" : "Access paused"}</h1>
-    <p style="font-size:14px;color:var(--ink-soft);font-weight:500">${revoked
+    <p style="font-size:14px;color:var(--ink-soft);font-weight:700">${revoked
       ? "Your access to this program has been revoked. Contact your trainer if you believe this is a mistake."
       : "Your access to this course has been paused by a trainer. Please contact your trainer, or go back to the LSH Training Portal."}</p>
     <p><a class="btn btn-primary" href="${PORTAL_HOME}">Go to the LSH Training Portal</a></p>
@@ -2316,19 +2318,19 @@ function render(){
 </script>
 <script src="/js/ln-viewer.js?v=2026.11.12"></script>
 <script src="/js/ln-deck.js?v=2026.11.26"></script>
-<script src="/js/ln-desk.js?v=2026.12.29q4m"></script>
-<script src="/js/cs-case-profile.js?v=2026.12.29q4m"></script>
-<script src="/js/cs-jobs.js?v=2026.12.29q4m"></script>
+<script src="/js/ln-desk.js?v=2026.12.29bold"></script>
+<script src="/js/cs-case-profile.js?v=2026.12.29bold"></script>
+<script src="/js/cs-jobs.js?v=2026.12.29bold"></script>
 <script src="/js/cs-practice-days.js?v=2026.12.29q4m"></script>
 <script src="/js/cs-calls.js?v=2026.12.29q4m"></script>   <!-- 🎧 Live Calls: AI practice calls with every counterpart, on the trainee's case (worker.js /api/ai-call) -->
 <script src="/js/lsh-hero-logo.js?v=2"></script>
-<script src="/js/lsh-nexus-design.js"></script>
+<script src="/js/lsh-nexus-design.js?v=2026.12.29bold"></script>
 <!-- 🛡 no copying, printing or screenshot shortcuts for a trainee, and a watermark with their name (a trainer or admin is unrestricted, 👁 Switch View too; the same file in every LSH course) -->
 <script src="/js/lsh-no-copy.js?v=2026.12.29-print"></script>
 <script src="/js/lsh-no-copy-wire.js?v=1"></script>
-<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.29q4">
+<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.29bold">
 <link rel="stylesheet" href="/css/cs-fit.css?v=2026.12.22nav">
-<link rel="stylesheet" href="/css/cs-calls.css?v=2026.12.29q4">
+<link rel="stylesheet" href="/css/cs-calls.css?v=2026.12.29bold">
 <script src="/js/lsh-fit-text.js?v=2026.12.17"></script>
     <!-- 🔄 Refresh everyone's Portal and programs: this page reloads the latest version when an LSH admin presses it in the Portal -->
     <script src="https://cm-training-activity.pages.dev/lsh-refresh.js" defer></script>

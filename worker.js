@@ -561,7 +561,9 @@ export default {
         return json({ token: await makeToken(env, "a", "admin", SESSION_IDLE_HOURS) });
       }
       // The trainee's session for a name + batch: their record id (new or legacy form) and token.
-      const traineeSession = async (name, batch, id) => {
+      // renew: a name + batch renewal (/api/auth/trainee), which a trainee a trainer here removed doesn't get (a Portal
+      // sign-in still opens their page, which shows "Access paused")
+      const traineeSession = async (name, batch, id, renew) => {
         const { newId, rawId, legacyId } = candidateIds(name, batch);
         let chosen = newId, existing = await kv.get(`trainee:${newId}`);
         // a record made before Batch IDs were read in one form: keyed by the batch exactly as it was typed
@@ -577,6 +579,8 @@ export default {
         if (id && id !== chosen && id !== newId && id !== rawId && id !== legacyId) return json({ error: "Name/batch don't match this session" }, 403);
         if (id && id !== chosen && (id === newId || id === rawId || id === legacyId)) { chosen = id; existing = await kv.get(`trainee:${id}`); }
         if ((await blockedIds(env, true))[chosen]) return json({ error: BLOCK_MSG, code: "access-offboarded" }, 403);
+        if (renew) { let rec = null; try { rec = existing ? JSON.parse(existing) : null; } catch (e) { rec = null; }
+          if (rec && (rec.archived || rec.rejected)) return json({ error: PAUSE_MSG, code: "access-paused" }, 403); }
         return json({ id: chosen, token: await makeToken(env, "t", chosen, SESSION_IDLE_HOURS), existing: existing ? JSON.parse(existing) : null, batch: canonicalBatch(batch) || String(batch || "").trim() });
       };
       if (path === "/api/auth/trainee") {
@@ -599,7 +603,7 @@ export default {
         }
         // Under single sign-on the renewal is for the record the trainee is already signed in to, never a
         // same-named trainee's: the id in the body is ignored.
-        return traineeSession(name, batch, portalOnly(env) ? own.id : id);
+        return traineeSession(name, batch, portalOnly(env) ? own.id : id, true);
       }
       if (path === "/api/auth/portal") {
         // The Main Portal's sign-in: a signed ticket carries who the trainee is (their name and batch as registered there).

@@ -296,13 +296,13 @@ const st = document.createElement("style"); st.id = "lsh-admin-shell"; st.textCo
 .eash-sub-b.on{color:#1E2340;border-bottom-color:#DB8437;}
 .eash-part{background:#fff;color:#141A2E;border:1px solid #DCE0EA;border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(30,35,64,.06);}
 .eash-h{margin:0 0 4px;font-size:19px;font-weight:800;color:#1E2340;}
-.eash-note{margin:10px 0 12px;font-size:14px;font-weight:600;color:#3B4160;max-width:110ch;}
+.eash-note{margin:10px 0 12px;font-size:14px;font-weight:700;color:#3B4160;max-width:110ch;}
 .eash-page .empty-note{background:#fff;color:#3B4160;border-radius:12px;padding:20px;font-weight:700;}
 .eash-tw{overflow-x:auto;border:1px solid #DCE0EA;border-radius:10px;}
-.eash-t{width:100%;min-width:980px;border-collapse:collapse;font:600 14px/1.35 'Inter',system-ui,sans-serif;color:#141A2E;background:#fff;}
+.eash-t{width:100%;min-width:980px;border-collapse:collapse;font:700 14px/1.35 'Inter',system-ui,sans-serif;color:#141A2E;background:#fff;}
 .eash-t thead th{background:#262B45;color:#fff;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;text-align:left;padding:10px 12px;border-left:1px solid rgba(255,255,255,.14);border-bottom:2px solid #DB8437;}
 .eash-t td,.eash-t tbody th{padding:10px 12px;border-top:1px solid #E4E7EF;text-align:left;vertical-align:top;}
-.eash-t tbody th{font-weight:800;color:#1E2340;white-space:nowrap;} .eash-t tbody th small,.eash-t td small{display:block;font-size:12.5px;font-weight:600;color:#3B4160;margin-top:3px;}
+.eash-t tbody th{font-weight:800;color:#1E2340;white-space:nowrap;} .eash-t tbody th small,.eash-t td small{display:block;font-size:12.5px;font-weight:700;color:#3B4160;margin-top:3px;}
 .eash-t tbody tr:hover td,.eash-t tbody tr:hover th{background:#F8F9FC;}
 .eash-t tr.eash-arch th,.eash-t tr.eash-arch td{background:#F6F6F8;color:#5F6368;} .eash-tagx{color:#A50E0E !important;font-weight:800 !important;}
 .eash-t td.eash-n{text-align:center;white-space:nowrap;}
@@ -329,7 +329,7 @@ const st = document.createElement("style"); st.id = "lsh-admin-shell"; st.textCo
 .eash-kc-stats .eash-hi{background:#E6F4EA;color:#0B5D1E;} .eash-kc-stats .eash-mid{background:#FFF4E0;color:#7A4B00;} .eash-kc-stats .eash-lo{background:#FCE8E6;color:#A50E0E;}
 .eash-kc-h{margin:12px 0 4px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#3B4160;}
 .eash-kc-miss{margin:0;padding-left:22px;}
-.eash-kc-miss li{padding:6px 0;border-top:1px solid #E4E7EF;font-size:14.5px;font-weight:600;color:#141A2E;line-height:1.4;}
+.eash-kc-miss li{padding:6px 0;border-top:1px solid #E4E7EF;font-size:14.5px;font-weight:700;color:#141A2E;line-height:1.4;}
 .eash-kc-miss li:first-child{border-top:0;}
 .eash-kc-miss li b{display:inline-block;margin-right:6px;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:800;background:#FCE8E6;color:#A50E0E;white-space:nowrap;}
 .eash-kc-none{margin:12px 0 0;font-size:14px;font-weight:700;color:#3B4160;}
