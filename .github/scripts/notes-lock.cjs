@@ -69,6 +69,13 @@ const leaked = (text) => { const out = []; for (const d of DECKS) PROBES[d].forE
       const r = await get(rel + q, h);
       if (r.s !== 404) fail.push(`/${rel} with ${what} answered ${r.s} (should be 404)`);
     }
+    // by a roundabout address (Cloudflare redirects it to the plain one), or by HEAD: still 404
+    for (const raw of [`/%63anva/${canvaPage}`, `/canva%2F${canvaPage}`, `//canva/${canvaPage}`]) {
+      const r = await fetch(new URL(BASE).origin + raw); await r.arrayBuffer();
+      if (r.status !== 404) fail.push(`${raw} with no key answered ${r.status} (should be 404)`);
+    }
+    const hd = await fetch(new URL(rel, BASE), { method: 'HEAD' });
+    if (hd.status !== 404) fail.push(`HEAD /${rel} with no key answered ${hd.status} (should be 404)`);
     const ok = await get(`${rel}?k=${encodeURIComponent(CANVA_KEY)}`);
     if (ok.s !== 200 || !/html/i.test(ok.t) || !/<html|<!doctype/i.test(ok.body)) fail.push(`/${rel} with the right key answered ${ok.s} ${ok.t}`);
     // the images the pages load by their absolute address while Canva imports them
