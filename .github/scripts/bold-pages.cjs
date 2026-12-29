@@ -1,5 +1,7 @@
-// 🔠 Bold everywhere: every word on every page is bold (700 or heavier), as the 📘 Guides are. What you type (fields and
-// the Net Sheet's cells) and the monospace letters and case numbers are 600 (that font's heaviest), and nothing is lighter.
+// 🔠 Bold, dark text everywhere: every word on every page is bold (700 or heavier), as the 📘 Guides are. What you type
+// (fields and the Net Sheet's cells) and the monospace letters and case numbers are 600 (that font's heaviest), and nothing is
+// lighter. And no word on a light background is grey or faded: dark ink or the site's navy (light text stays on dark panels,
+// colours such as gold, green and red stay; a disabled button, such as a check's answers once answered, may stay faded).
 // Walked: the sign-in page; as a trainee, every step of every day and inside every practice (a question, then its answer),
 // a Knowledge Check to its result card, the Practice Lab, the Case Profile, the Lien Desk and its pop-up windows, the
 // Scorecard and Live Calls; as a trainer, the dashboard, every step, the Scorecards, every Admin tab and the Case Profile.
@@ -10,9 +12,23 @@ const BASE = process.argv[2] || 'http://localhost:8787/';
 const b64u = (b) => Buffer.from(b).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(crypto.createHmac('sha256', 'portal-sso:ci-portal').update(p).digest())}`; };
 
-// (in the page) every visible word lighter than it should be, and every field lighter than 600
+// (in the page) every visible word lighter than it should be or grey on a light background, and every field lighter than 600
 const SCAN = () => {
+  document.getAnimations().forEach((a) => { try { a.finish(); } catch (e) {} });   // (a card mid fade-in is not faded text)
   const bad = [], seen = new Set(); let chars = 0;
+  const rgba = (s) => { const m = String(s).match(/rgba?\(([^)]+)\)/); if (!m) return null; const v = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return [v[0], v[1], v[2], v.length > 3 ? v[3] : 1]; };
+  const mix = (f, b, a) => [0, 1, 2].map((i) => f[i] * a + b[i] * (1 - a));
+  const lum = (c) => { const t = c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * t[0] + 0.7152 * t[1] + 0.0722 * t[2]; };
+  const hex = (c) => '#' + c.slice(0, 3).map((v) => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase();
+  // what is behind an element: its own and its ancestors' backgrounds, layered (a gradient lies over its element's colour)
+  const behind = (el) => { const layers = []; let op = 1;
+    for (let a = el; a && a.nodeType === 1; a = a.parentElement) { const cs = getComputedStyle(a); op *= +cs.opacity;
+      const c = rgba(cs.backgroundColor), gi = cs.backgroundImage;
+      if (gi && gi !== 'none' && /gradient/.test(gi)) { const cols = (gi.match(/rgba?\([^)]+\)/g) || []).map(rgba).filter(Boolean);
+        if (cols.length) { const avg = [0, 1, 2].map((i) => cols.reduce((t, x) => t + x[i], 0) / cols.length), al = cols.reduce((t, x) => t + x[3], 0) / cols.length; if (al > 0.02) layers.push([...avg, al]); if (al > 0.95) break; } }
+      if (c && c[3] > 0.02) { layers.push(c); if (c[3] > 0.95) break; } }
+    let bg = [255, 255, 255]; for (let i = layers.length - 1; i >= 0; i--) bg = mix(layers[i], bg, layers[i][3]);
+    return { bg, op }; };
   const vis = (el) => { const r = el.getBoundingClientRect(), cs = getComputedStyle(el); return r.width > 1 && r.height > 1 && cs.visibility !== 'hidden' && +cs.opacity > 0.05; };
   const name = (el) => { const c = [...el.classList].find((x) => !/^(on|active|sel|done|open|is-|btn$)/.test(x)); return el.tagName.toLowerCase() + (c ? '.' + c : el.id ? '#' + el.id : ''); };
   const where = (el) => { const p = el.parentElement; return (p && p !== document.body ? name(p) + ' > ' : '') + name(el); };
@@ -24,6 +40,10 @@ const SCAN = () => {
     const cs = getComputedStyle(el), wt = +cs.fontWeight, need = /mono/i.test(cs.fontFamily) || el.closest('textarea,select,option,output') ? 600 : 700;
     chars += t.length;
     if (wt < need && !seen.has(where(el) + wt)) { seen.add(where(el) + wt); bad.push(`${where(el)} at ${wt} (${fam(cs)} ${cs.fontSize}): "${t.slice(0, 40)}"`); }
+    // grey (or faded) on a light background: lighter than dark ink, not a colour, not light text
+    const raw = rgba(cs.color); if (!raw || el.closest(':disabled,[aria-disabled="true"]')) continue;
+    const { bg, op } = behind(el), c = mix(raw, bg, raw[3] * op), L = lum(c), chroma = Math.max(...c) - Math.min(...c);
+    if (lum(bg) >= 0.45 && chroma <= 50 && L > 0.045 && L <= 0.6 && !seen.has(where(el) + 'grey')) { seen.add(where(el) + 'grey'); bad.push(`${where(el)} grey ${hex(c)} (${cs.color}) on ${hex(bg)}: "${t.slice(0, 40)}"`); }
   }
   for (const el of document.querySelectorAll('input,textarea,select')) {
     if (/^(checkbox|radio|range|color|file|hidden|submit|button|image|reset)$/.test(el.type) || !vis(el)) continue;
@@ -125,6 +145,6 @@ const SCAN = () => {
   }
   await browser.close();
   if (errors.length) fail.push(...errors.map((e) => 'page error: ' + e));
-  if (fail.length) { console.error(fail.join('\n')); console.error(`${fail.length} problem(s): text lighter than bold.`); process.exit(1); }
-  console.log(`OK: every word bold (700+; typed text and monospace 600) on ${pages} pages and states, ${chars} characters checked.`);
+  if (fail.length) { console.error(fail.join('\n')); console.error(`${fail.length} problem(s): text lighter than bold, or grey on a light background.`); process.exit(1); }
+  console.log(`OK: every word bold (700+; typed text and monospace 600) and none grey on a light background, on ${pages} pages and states, ${chars} characters checked.`);
 })().catch((e) => { console.error(e); process.exit(1); });

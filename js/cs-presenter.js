@@ -33,7 +33,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.55fr) min
 .notes h2{margin:0 0 8px;font-size:22px;text-align:center;color:#1E2340;}
 .notes .t{font-size:19px;font-weight:800;color:#8A4A12;text-align:center;margin:0 0 12px;}
 .notes ul{margin:8px 0 0;padding-left:24px;font-size:21px;font-weight:700;} .notes li{margin:0 0 8px;}
-.notes .empty{color:#5A6078;font-style:italic;text-align:center;}
+.notes .empty{color:#1A2238;font-style:italic;text-align:center;}
 footer{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 18px;background:#1A1F38;border-top:1px solid rgba(255,255,255,.12);}
 footer button{font:inherit;font-weight:800;font-size:16px;border-radius:999px;padding:10px 26px;cursor:pointer;border:1.5px solid rgba(240,192,138,.75);background:rgba(219,132,55,.18);color:#fff;}
 footer button.go{background:linear-gradient(180deg, #fde7b0 0%, #f5c451 50%, #e0a43a 100%);border-color:#e0a43a;color:#1E2340;}

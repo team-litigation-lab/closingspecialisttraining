@@ -53,7 +53,7 @@ var css = `
   --lshx-white:#FFFFFF; --lshx-canvas:#F4F6F9;
   --lshx-orange:#D97724; --lshx-gold:#E8B84B; --lshx-gold2:#E5A93B;
   --lshx-gold-grad:linear-gradient(135deg,#E8B84B 0%,#D49A2A 100%);
-  --lshx-ink:#1A2238; --lshx-copy:#1E293B; --lshx-muted:#64748B; --lshx-on-dark:#CBD5E1; --lshx-amber:#B45309;
+  --lshx-ink:#1A2238; --lshx-copy:#1E293B; --lshx-muted:#1A2238; --lshx-on-dark:#CBD5E1; --lshx-amber:#B45309;
   --lshx-line:#E2E8F0; --lshx-line2:#CBD5E1;
   --lshx-shadow:0 4px 20px rgba(26,34,56,.06);
   --lshx-r-outer:14px; --lshx-r-card:12px; --lshx-r-tab:10px; --lshx-r-bar:8px; --lshx-r-pill:9999px;
@@ -233,7 +233,7 @@ html body .lsc-hero .lsc-k{color:var(--lshx-gold) !important;}
 /* ---------- status pills, ready for any page that tags a module or a lesson */
 .lshx-pill{display:inline-flex;align-items:center;gap:6px;border-radius:var(--lshx-r-pill);padding:3px 10px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;}
 .lshx-pill.available{background:#DCFCE7;color:#15803D;}
-.lshx-pill.soon{background:#F1F5F9;color:#64748B;}
+.lshx-pill.soon{background:#F1F5F9;color:#1A2238;}
 .lshx-pill.free{background:#FEF3C7;color:#B45309;}
 .lshx-pill.online{background:#064E3B;color:#FFFFFF;text-transform:none;letter-spacing:0;}
 .lshx-pill.online::before{content:"";width:7px;height:7px;border-radius:50%;background:#34D399;box-shadow:0 0 6px #34D399;}
