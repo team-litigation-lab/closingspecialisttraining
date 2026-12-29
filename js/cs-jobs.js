@@ -12,15 +12,17 @@
   // a share of the items done; with nothing to do on this case, the step doesn't apply (null) and drops out of the score
   const share = (list, f) => list.length ? list.reduce((a, x) => a + (f(x) ? 1 : 0), 0) / list.length : null;
   const verified = (x, p) => !!((x.w.got.verified || {})[p.id] || x.w.got.corrected[p.id]);
-  const fileDocs = (x) => x.docs.filter((d) => d.group !== "Received by email");
+  const fileDocs = (x) => x.docs.filter((d) => d.group !== "Received by email" && d.group !== "Government benefits");
   const out = (x) => (x.w.mail || []).filter((m) => m.dir === "out");
   /* 📨 Day 1's e-mails (the lien-verification jobs): the requests to a provider or lien holder (or to an address that isn't
      in the case's contacts), never a later day's: a Reduction Request (Day 4), the release to the trainer, the Closing
-     Statement to the client or the disbursement request to Accounting (Day 5). Only a refusal answering one of these costs
+     Statement to the client, the disbursement request to Accounting (Day 5) or the VA and TRICARE letters (Day 3). Only a refusal answering one of these costs
      Day 1's routing step, so a later day's work never changes an earlier day's job. */
   const low = (v) => String(v || "").trim().toLowerCase();
   const firm = (x) => { const F = window.LN_FIRM || {}; return [F.trainer && F.trainer.email, F.accounting && F.accounting.email, "accounting@lshlawfirm.example", x.c.client && x.c.client.email].filter(Boolean).map(low); };
-  const lvOut = (x) => { const f = firm(x); return out(x).filter((m) => !f.includes(low(m.to)) && !(m.att || []).some((a) => a.kind === "rr" || a.kind === "cs")); };
+  // (the VA and TRICARE contacts are Day 3's government letters, not Day 1's lien verification)
+  const GOV_MAIL = /@(va-medcenter|tricare-east)\.example$/i;
+  const lvOut = (x) => { const f = firm(x); return out(x).filter((m) => !f.includes(low(m.to)) && !GOV_MAIL.test(low(m.to)) && !(m.att || []).some((a) => a.kind === "rr" || a.kind === "cs")); };
   const lvRefused = (x) => { const sent = lvOut(x);
     return (x.w.mail || []).filter((m) => m.dir === "in" && x.refusal.test(m.body || "") && sent.some((o) => low(m.subject) === low("RE: " + (o.subject || "")) && low(m.fromEmail) === low(o.to) || low(m.subject) === low("Undeliverable: " + (o.subject || "")) && /mailer-daemon/i.test(m.fromEmail || ""))); };
   const lvRouting = (x) => { const n = lvOut(x).length, r = lvRefused(x).length; return n ? Math.max(0, 1 - r / 5) : 0; };
@@ -44,7 +46,7 @@
   // A trainee knows a CaseWorX file by its case number (the Lien Desk's own, the same in CaseWorX); admins also see its MC id.
   const cwRef = (c) => c.caseNo + (st().isAdmin && c.caseworx ? ` · ${c.caseworx}` : "");
   // what each job changes on the file in CaseWorX, in a few words (the rail's 🗂 CaseWorX card)
-  const CW_TODAY = { "lv1-sim": "Search the client and open the file", lv: "Update each lien's confirmed balance", plans: "Enter the health plan's lien", "hs5-sim": "Mark each reduction requested", settlement: "File the executed releases", negotiation: "Record each negotiated amount", disbursement: "Check the Settlement tab, file the Closing Statement" };
+  const CW_TODAY = { "lv1-sim": "Search the client and open the file", lv: "Update each lien's confirmed balance", plans: "Enter the health plan's lien", "hs5-sim": "Mark each reduction requested", settlement: "File the executed releases", negotiation: "Record each negotiated amount", "gov-plans": "Close the VA and TRICARE claims at $0.00", disbursement: "Check the Settlement tab, file the Closing Statement" };
   // 🧪 the Practice Lab page: the trainee's file in CaseWorX, by its case number, with Open my case
   function cwChip(){
     const c = window.LNDesk && window.LNDesk.caseOf ? window.LNDesk.caseOf() : null; if(!c || !c.caseworx) return "";
@@ -58,6 +60,7 @@
     "lv1-sim": ["Add a Case Note listing who you contacted for lien verification today, and how (e-mail or call)."],
     lv: ["In 🗂 CaseWorX, open the Liens tab and update each lien's amount to the confirmed balance, with its status (Confirmed or Final lien received).", "Add a Case Note with each confirmed balance and the date it was confirmed."],
     plans: ["In 🗂 CaseWorX, open the health plan's lien on the Liens tab: enter the subrogation company, its file number and the lien amount, and set it to Confirmed (lien letter received).", "Add a Case Note naming the subrogation company and the date you sent the Letter of Subrogation and HIPAA authorization."],
+    "gov-plans": ["In 🗂 CaseWorX, on the Liens tab, add the VA and TRICARE claims and set each to Closed · No claim, with $0.00 as the final amount.", "File the VA No Claim letter, the signed DD Form 2527 and TRICARE's determination in the Doc Hub, and add a Case Note with the date each government payer confirmed $0.00 in writing."],
     "hs5-sim": ["In 🗂 CaseWorX, set each lien or bill you asked to reduce to Reduction requested on the Liens tab.", "Save each Reduction Request in the Doc Hub, and add a Case Note with the date each one was sent."],
     settlement: ["In 🗂 CaseWorX, file each fully executed Settlement Release in the Doc Hub.", "Add a Case Note that the releases are executed, and update the Settlement tab with each settlement amount."],
     negotiation: ["In 🗂 CaseWorX, set each lien or bill to Negotiated (or Waived) on the Liens tab, with the final agreed amount.", "Add a Case Note with each provider's answer and the agreed figure."],
@@ -100,6 +103,17 @@
       steps: [
         { go: "drafts", w: 60, t: "Draft each Reduction Request correctly in Email's Drafts", got: (x) => x.reducible.length ? x.reducible.reduce((a, p) => a + (x.w.drafts.rr[p.id] && x.w.drafts.rr[p.id].file ? Math.max(0, 1 - x.rrIssues(p).length / 4) : 0), 0) / x.reducible.length : null },
         { go: "mail", w: 40, t: "Send each Reduction Request, attached, and billing accepts it (subject line, current balance)", got: (x) => share(x.reducible, (p) => !!x.w.got.answered[p.id]) }
+      ] },
+    "gov-plans": { title: "Work the VA and TRICARE Letters", when: "Day 3",
+      ask: (c) => `Two government letters just landed on ${name(c)}'s file: one from the VA and one from TRICARE. Nothing goes out of trust until each one is resolved in writing. Work them both.`,
+      todo: ["In the 📁 Case File, under Government benefits, read the VA Notice of Third-Party Claim and TRICARE's Request for Injury Information.", "VA: in ✉️ Email, write to the VA Revenue Office (Third-Party Liability Unit) with the client's full name and date of loss. Ask it to confirm the claim and send the itemized charges.", "Review every line of the itemized charges against the date of loss and the injuries. Reply disputing any visit that isn't accident-related: name the date of service and say why.", "Keep the VA's final answer in writing (its No Claim letter or its final figure).", "TRICARE: email the client the blank DD Form 2527 from the Case File and ask them to complete and sign it.", "When the signed form comes back, send it to TRICARE's Third Party Liability contractor with the client's full name and date of loss, and keep its determination on file."],
+      output: "The VA's claim and TRICARE's claim each resolved in writing (the VA No Claim letter and TRICARE's determination), with the client's signed DD Form 2527 on file.",
+      steps: [
+        { go: "file", w: 10, t: "Read the VA notice and TRICARE's letter in the Case File", got: (x) => share(["gov-va", "gov-tri"], (id) => x.w.viewed[id]) },
+        { go: "mail", w: 20, t: "VA: the Revenue Office confirms the claim and sends its itemized charges (client's full name and DOL)", got: (x) => x.w.got.vaItem ? 1 : 0 },
+        { go: "mail", w: 25, t: "VA: dispute the visit that isn't accident-related, and get the VA's No Claim letter", got: (x) => x.w.got.vaClear ? 1 : 0 },
+        { go: "mail", w: 20, t: "TRICARE: the DD Form 2527 sent to the client, and the signed form back", got: (x) => x.w.got.ddSigned ? 1 : x.w.got.ddSent ? 0.5 : 0 },
+        { go: "mail", w: 25, t: "TRICARE: the signed DD Form 2527 sent to its contractor, and its determination in writing", got: (x) => x.w.got.triDone ? 1 : 0 }
       ] },
     "settlement": { title: "The Settlement Release Round-Trip", when: "Day 4",
       ask: (c) => `${name(c)}'s settlement needs its paperwork. Take care of the release.`,
