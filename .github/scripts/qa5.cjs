@@ -107,7 +107,10 @@ async function open(browser, vp, who, opts = {}) {
       assert.doesNotMatch(t, /statutory formula/i, n + ': no "statutory formulas"');
       assert.ok(has(t, 'A written compromise or waiver (38 U.S.C. § 1729(c)(1)); nothing off by formula') || n === 'erisa-key' && /written compromise or waiver/.test(t), n + ': the compromise or waiver');
     }
-    assert.match(decks, /"n": 41,[\s\S]{0,400}A written compromise or waiver \(38 U\.S\.C\. § 1729\(c\)\(1\)\); nothing off by formula[\s\S]{0,400}"notes": "[^"]*compromise or waiver of its claim, under 38 U\.S\.C\. section 1729\(c\)\(1\)/, 'slide 41 and its notes');
+    assert.match(decks, /"n": 41,[\s\S]{0,400}A written compromise or waiver \(38 U\.S\.C\. § 1729\(c\)\(1\)\); nothing off by formula/, 'slide 41');
+    // the speaker's notes are kept out of cs-decks.js (trainers get them from /api/deck-notes): slide 41's note is in deck-notes.mjs
+    const dn = src('decks/deck-notes.mjs'), at = dn.indexOf('"erisa-key"');
+    assert.ok(at >= 0 && /compromise or waiver of its claim, under 38 U\.S\.C\. section 1729\(c\)\(1\)/.test(dn.slice(at)), 'slide 41\'s notes');
   });
   const OLD8 = ['Not ERISA (state‑regulated)', 'Handle as Traditional Insurance Lien', 'it is fully insured, not ERISA', 'the plan is fully insured, and it is not ERISA', '❌ Non‑ERISA Plan', 'A non-ERISA plan is fully insured',
     'Fully Insured Plans are not ERISA', 'When it is a fully insured Cigna plan, it is not ERISA', 'NOT ERISA if fully Insured Aetna Policy', 'A fully insured Aetna policy is not ERISA', 'Fully Insured BCBS = State-regulated',
