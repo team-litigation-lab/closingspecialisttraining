@@ -349,10 +349,10 @@
    "big": "3B",
    "bullets": [
     "If YES → ASO/Self‑Funded: ✅ ERISA applies ➡️ Treat Carrier as TPA‑equivalent",
-    "If NO → Fully Insured: ❌ Not ERISA (state‑regulated) ➡️ Handle as Traditional Insurance Lien",
+    "If NO → Fully Insured: ✅ Still the Employer’s ERISA Plan ➡️ State Insurance Law governs the Reduction",
     "⚠️ If unclear: ➡️ Call Carrier and ask: “Is this an ASO/ Self‑funded Employer Plan?”"
    ],
-   "notes": "If the answer is yes, it is ASO or self-funded, so ERISA applies and you treat the carrier like a TPA. If the answer is no, it is fully insured, not ERISA, and state-regulated, so you handle it as a traditional insurance lien. If it is unclear, do not guess. Call the carrier and ask the exact question on the slide: is this an ASO or self-funded employer plan?",
+   "notes": "If the answer is yes, it is ASO or self-funded, so ERISA applies and you treat the carrier like a TPA. If the answer is no, it is fully insured. It is still the employer's ERISA plan, but the insurance policy is regulated by the state, so state insurance law governs the reduction. If it is unclear, do not guess. Call the carrier and ask the exact question on the slide: is this an ASO or self-funded employer plan?",
    "src": [
     "ln2",
     15
@@ -404,11 +404,11 @@
     "rows": [
      [
       "✅ ERISA Plan",
-      "❌ Not ERISA"
+      "✅ Still ERISA · State Law governs the Reduction"
      ]
     ]
    },
-   "notes": "Step four is identifying the plan sponsor, and it comes down to one question: who pays the claims? If the employer pays, the plan is self-funded, and it is an ERISA plan. If an insurance company pays, the plan is fully insured, and it is not ERISA. This is the same rule you will keep hearing: follow the money to find out who carries the risk.",
+   "notes": "Step four is identifying the plan sponsor, and it comes down to one question: who pays the claims? If the employer pays, the plan is self-funded, and it is an ERISA plan. If an insurance company pays, the plan is fully insured: it is still the employer's ERISA plan, but state insurance law governs the reduction. This is the same rule you will keep hearing: follow the money to find out who carries the risk.",
    "src": [
     "ln2",
     17
@@ -436,7 +436,7 @@
      ]
     ]
    },
-   "notes": "Step five is confirming the ERISA language. Look for phrases like this plan is governed by ERISA, employer-sponsored health plan, or a reference to a Summary Plan Description. If that language is present, ERISA is confirmed. If it is absent, that does not settle it. Request the plan documents for confirmation before you treat the lien as non-ERISA.",
+   "notes": "Step five is confirming the ERISA language. Look for phrases like this plan is governed by ERISA, employer-sponsored health plan, or a reference to a Summary Plan Description. If that language is present, ERISA is confirmed. If it is absent, that does not settle it. Request the plan documents for confirmation before you treat the lien as anything other than ERISA.",
    "src": [
     "ln2",
     18
@@ -446,15 +446,15 @@
    "type": "content",
    "kicker": "ERISA Verification Flowchart (Step-by-Step)",
    "title": "Step 6: Final Classification",
-   "notes": "Step six is the final classification. An ERISA plan is self-funded, the employer is the plan sponsor, and it is administered by a TPA or an ASO carrier. Next you request the plan documents, analyze the reimbursement and subrogation rights, and apply ERISA preemption rules. A non-ERISA plan is fully insured, the insurance company bears the risk, and you apply state law with standard lien negotiation.",
+   "notes": "Step six is the final classification. A self-funded ERISA plan is paid by the employer, the plan sponsor, and administered by a TPA or an ASO carrier. Next you request the plan documents, analyze the reimbursement and subrogation rights, and apply ERISA preemption rules. A fully insured plan is still the employer's ERISA plan, but the insurance company bears the risk, so state insurance law governs the reduction: you apply state law with standard lien negotiation.",
    "src": [
     "ln2",
     19
    ],
    "table": {
     "head": [
-     "✅ ERISA Plan",
-     "❌ Non‑ERISA Plan"
+     "✅ Self‑funded ERISA Plan",
+     "✅ Fully Insured ERISA Plan"
     ],
     "rows": [
      [
@@ -480,20 +480,20 @@
    "type": "content",
    "kicker": "ERISA Verification Flowchart (Step-by-Step)",
    "title": "Step 6: Final Classification",
-   "notes": "Step six is the final classification. An ERISA plan is self-funded, the employer is the plan sponsor, and it is administered by a TPA or an ASO carrier. Next you request the plan documents, analyze the reimbursement and subrogation rights, and apply ERISA preemption rules. A non-ERISA plan is fully insured, the insurance company bears the risk, and you apply state law with standard lien negotiation.",
+   "notes": "Step six is the final classification. A self-funded ERISA plan is paid by the employer, the plan sponsor, and administered by a TPA or an ASO carrier. Next you request the plan documents, analyze the reimbursement and subrogation rights, and apply ERISA preemption rules. A fully insured plan is still the employer's ERISA plan, but the insurance company bears the risk, so state insurance law governs the reduction: you apply state law with standard lien negotiation.",
    "src": [
     "ln2",
     19
    ],
    "table": {
     "head": [
-     "✅ ERISA Plan",
-     "❌ Non‑ERISA Plan"
+     "✅ Self‑funded ERISA Plan",
+     "✅ Fully Insured ERISA Plan"
     ],
     "rows": [
      [
       "Request SPD & Plan Document",
-      "Apply State Law"
+      "Apply State Insurance Law to the Reduction"
      ],
      [
       "Analyze Reimbursement & Subrogation Rights",
@@ -588,7 +588,7 @@
    "type": "content",
    "kicker": "How These Entities Appear on EOBs, Liens, & Subrogation Letters",
    "title": "Insurance Carriers Acting as ASO: Aetna (ASO/Self-Funded)",
-   "notes": "Now carriers acting as ASO, starting with Aetna. The EOB may show Aetna, or administrative services only. Key indicators are the employer listed as plan sponsor and self-funded wording. Treat it as ERISA only if it is ASO. A fully insured Aetna policy is not ERISA. Because the name alone does not tell you, always confirm by asking: is this an ASO or self-funded ERISA plan?",
+   "notes": "Now carriers acting as ASO, starting with Aetna. The EOB may show Aetna, or administrative services only. Key indicators are the employer listed as plan sponsor and self-funded wording. Treat it as ERISA only if it is ASO. A fully insured Aetna policy is still the employer's ERISA plan, but state insurance law governs the reduction. Because the name alone does not tell you, always confirm by asking: is this an ASO or self-funded ERISA plan?",
    "src": [
     "ln2",
     24
@@ -602,13 +602,13 @@
    "type": "content",
    "kicker": "How These Entities Appear on EOBs, Liens, & Subrogation Letters",
    "title": "Insurance Carriers Acting as ASO: Aetna (ASO/Self-Funded)",
-   "notes": "Now carriers acting as ASO, starting with Aetna. The EOB may show Aetna, or administrative services only. Key indicators are the employer listed as plan sponsor and self-funded wording. Treat it as ERISA only if it is ASO. A fully insured Aetna policy is not ERISA. Because the name alone does not tell you, always confirm by asking: is this an ASO or self-funded ERISA plan?",
+   "notes": "Now carriers acting as ASO, starting with Aetna. The EOB may show Aetna, or administrative services only. Key indicators are the employer listed as plan sponsor and self-funded wording. Treat it as ERISA only if it is ASO. A fully insured Aetna policy is still the employer's ERISA plan, but state insurance law governs the reduction. Because the name alone does not tell you, always confirm by asking: is this an ASO or self-funded ERISA plan?",
    "src": [
     "ln2",
     24
    ],
    "bullets": [
-    "How to treat: ✅ ERISA only if ASO · ❌ NOT ERISA if fully Insured Aetna Policy",
+    "How to treat: ✅ ASO: Self-funded ERISA · ⚠️ Fully Insured Aetna Policy: still ERISA, State Insurance Law governs",
     "⚠️ Always confirm: “Is this an ASO/Self-funded ERISA Plan?”"
    ]
   },
@@ -618,9 +618,9 @@
    "title": "Insurance Carriers Acting as ASO: Cigna / Cigna Healthcare",
    "bullets": [
     "EOB may show: “Cigna” · “Cigna ASO” · “Self-Insured Employer Plan”",
-    "How to treat: ✅ ERISA when ASO · ❌ Fully Insured Plans are not ERISA"
+    "How to treat: ✅ ASO: Self-funded ERISA · ⚠️ Fully Insured: still ERISA, State Insurance Law governs"
    ],
-   "notes": "Cigna works the same way. The EOB may show Cigna, Cigna ASO, or self-insured employer plan. When it is an ASO arrangement, it is ERISA. When it is a fully insured Cigna plan, it is not ERISA. As with Aetna, the carrier's name only tells you who processed the claim, so look for the ASO or self-insured wording before you classify the lien.",
+   "notes": "Cigna works the same way. The EOB may show Cigna, Cigna ASO, or self-insured employer plan. When it is an ASO arrangement, it is ERISA. When it is a fully insured Cigna plan, it is still the employer's ERISA plan, but state insurance law governs the reduction. As with Aetna, the carrier's name only tells you who processed the claim, so look for the ASO or self-insured wording before you classify the lien.",
    "src": [
     "ln2",
     25
@@ -633,9 +633,9 @@
    "bullets": [
     "EOB may show: “BCBS of [State]” · “Administered by BCBS”",
     "Key Indicators: Employer is Plan Sponsor · ASO / Self-funded Language",
-    "How to treat: ✅ ERISA only if ASO/Self-funded · ❌ Fully Insured BCBS = State-regulated"
+    "How to treat: ✅ ASO/Self-funded: Federal ERISA governs · ⚠️ Fully Insured BCBS: still ERISA, State Insurance Law governs"
    ],
-   "notes": "Blue Cross Blue Shield is the third carrier. The EOB may say BCBS of a particular state, or administered by BCBS. Key indicators are the employer as plan sponsor and ASO or self-funded language. It is ERISA only if it is ASO or self-funded. A fully insured BCBS plan is state-regulated, so state lien rules apply instead.",
+   "notes": "Blue Cross Blue Shield is the third carrier. The EOB may say BCBS of a particular state, or administered by BCBS. Key indicators are the employer as plan sponsor and ASO or self-funded language. If it is ASO or self-funded, federal ERISA governs. A fully insured BCBS plan is still the employer's ERISA plan, but it is state-regulated insurance, so state law governs the reduction.",
    "src": [
     "ln2",
     26
@@ -1006,11 +1006,11 @@
      ],
      [
       "Many Hospitals willing to negotiate",
-      "Fully Insured Plans follow Florida’s Subrogation Laws, NOT ERISA Federal Rules"
+      "Fully Insured Plans: still ERISA, but Florida’s Insurance and Subrogation Laws govern the Reduction"
      ]
     ]
    },
-   "notes": "Here are two states side by side. In South Carolina, letters of protection are common, which makes reductions easier, state doctrine favors the made whole interpretation, subrogation depends on strict plan wording, and many hospitals will negotiate. In Florida, the strong PIP system affects billing, LOP providers may overcharge, which means room for reductions, Medicaid lien rules are strict, and fully insured plans follow Florida subrogation law.",
+   "notes": "Here are two states side by side. In South Carolina, letters of protection are common, which makes reductions easier, state doctrine favors the made whole interpretation, subrogation depends on strict plan wording, and many hospitals will negotiate. In Florida, the strong PIP system affects billing, LOP providers may overcharge, which means room for reductions, Medicaid lien rules are strict, and fully insured plans, though still ERISA, are reduced under Florida's insurance and subrogation law.",
    "src": [
     "ln2",
     37
@@ -2111,25 +2111,25 @@
     "head": [
      "Category",
      "Plan Types",
-     "Receptionist/VA Action",
+     "Specialist Action",
      "Notes"
     ],
     "rows": [
      [
       "Priority (Chase Immediately)",
       "ERISA (Private), Medicare, VA, Tricare",
-      "Send Letter of Representation automatically, regardless of whether a Lien Notice is received",
-      "These Plans have Absolute Rights to recover. Early Action prevents Settlement Delays."
+      "Open the claim right away, Lien Notice or not: ERISA, the Letter of Representation; Medicare, the Proof of Representation (or Consent to Release) to the BCRC, or the MSPRP; VA, the Request for VA Billing; TRICARE, the DD Form 2527",
+      "These Plans have strong Federal Rights to recover. Early Action prevents Settlement Delays."
      ],
      [
       "Non-Priority (Wait & Review)",
       "Medicaid, PEBA (SC), Marketplace (Ambetter)",
-      "Do not proactively Chase. Wait for a Lien Notice from the Plan",
-      "These Plans may send Notices late. If no Notice is received, generally not liable to pay. PEBA is SC-specific. Minor Settlements may require Early Attention"
+      "Medicaid: once it shows up (a card, an EOB, a bill it paid), notify the State Medicaid Recovery Unit and request the Lien Amount. PEBA, Marketplace: wait for a Lien Notice, and check before Disbursement",
+      "Medicaid has a Statutory Right to be repaid: get its Final Amount in Writing before Disbursement. PEBA is SC-specific. Minor Settlements may require Early Attention"
      ]
     ]
    },
-   "notes": "This slide tells you which plans to chase. The big four, private ERISA, Medicare, the VA and TRICARE, are priority: send a letter of representation automatically, whether or not a lien notice arrives, because they have absolute recovery rights. Medicaid, PEBA in South Carolina and Marketplace plans like Ambetter are non-priority: wait for a lien notice. Minor settlements may still need early attention.",
+   "notes": "This slide tells you which plans to chase. The big four, private ERISA, Medicare, the VA and TRICARE, are priority: open the claim right away, whether or not a lien notice arrives. For ERISA that's the letter of representation; for Medicare, the Proof of Representation or the Consent to Release to the BCRC, or the case opened on the MSPRP; for the VA, the Request for VA Billing; for TRICARE, the DD Form 2527. Medicaid is different from the other two non-priority plans: as soon as you see it on the file, notify the state Medicaid recovery unit and ask for the lien amount, because it has a statutory right to be repaid. PEBA in South Carolina and Marketplace plans like Ambetter: wait for a lien notice, but check before you disburse. Minor settlements may still need early attention.",
    "src": [
     "ln2",
     60
@@ -2607,7 +2607,7 @@
    "type": "content",
    "kicker": "VA Health Care Lien Workflow – Step By Step",
    "title": "Limited Negotiation",
-   "notes": "Step four with the VA is negotiation, and it's limited from the start. The VA may allow two kinds of relief. One is a reduction based on hardship. The other is an adjustment according to statutory formulas. Listen to that word \"may.\" Neither one is guaranteed. So don't present either one as something the client can count on.",
+   "notes": "Step four with the VA is negotiation, and it's limited from the start. The VA may allow relief one way only: a written compromise or waiver of its claim, under 38 U.S.C. section 1729(c)(1), on a request that shows the hardship. Nothing comes off by formula: the VA doesn't take off procurement costs by itself. Listen to that word \"may.\" None of it is guaranteed. So don't present it as something the client can count on.",
    "src": [
     "ln2",
     64
@@ -2615,7 +2615,7 @@
    "lead": "VA may allow:",
    "bullets": [
     "Reductions based on Hardship",
-    "Adjustments according to Statutory Formulas"
+    "A written compromise or waiver (38 U.S.C. § 1729(c)(1)); nothing off by formula"
    ],
    "big": "4"
   },

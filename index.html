@@ -634,14 +634,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/portal-gate.js?v=2026.12.29bold"></script>
 <script src="/js/lsh-session.js?v=1"></script>   <!-- 🔓 signed in until 8 hours with no activity (before the page reads its tokens) -->
 <script src="/js/lsh-tool-links.js?v=2026.12.22sim"></script>   <!-- 🔑 CaseWorX opens signed in: every link to it carries a fresh ticket, as in the CM course -->
-<script src="/js/cs-decks.js?v=2026.12.29q4m"></script>
-<script src="/js/cs-practice.js?v=2026.12.29bold"></script>
+<script src="/js/cs-decks.js?v=2026.12.29q5m"></script>
+<script src="/js/cs-practice.js?v=2026.12.29q5m"></script>
 <script src="/js/hs-practice.js?v=2026.12.29q4m"></script>
 <script src="/js/lv-practice.js?v=2026.12.03kc"></script>
 <script src="/js/portal-practice.js?v=2026.12.29r3"></script>
 <script src="/js/call-practice.js?v=2026.12.29r3"></script>
-<script src="/js/cs-checks.js?v=2026.12.29q4"></script>
-<script src="/js/cs-presenter.js?v=2026.12.29bold"></script>
+<script src="/js/cs-checks.js?v=2026.12.29q5m"></script>
+<script src="/js/cs-presenter.js?v=2026.12.29q5m"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.22pg2"></script>
 <script src="/js/cs-course.js?v=2026.12.29q4"></script>
@@ -650,7 +650,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/cs-tracking.js?v=2026.12.29bold"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
 <script src="/js/cs-scorecard-setup.js?v=2026.12.22qa"></script>
 <script src="/js/ln-desk-cases.js?v=2026.12.28qa3"></script>
-<script src="/js/lsh-staff.js?v=2026.12.29a"></script>   <!-- 🧑‍💼 the self-paced staff edition: does nothing for a trainee or a trainer -->
+<script src="/js/lsh-staff.js?v=2026.12.29q5"></script>   <!-- 🧑‍💼 the self-paced staff edition: does nothing for a trainee or a trainer -->
 <script src="/js/lsh-staff-demos.js?v=2026.12.29a"></script>   <!-- 🧑‍💼 no demos in the staff edition -->
 <style>html.lsh-booting #app{visibility:hidden;}
 /* 🎯 the day's Objectives (the standard in every LSH linear course): the card fills the page, everything centered,
@@ -922,7 +922,7 @@ main.main-cp, main.main-wide{max-width:none !important;padding-left:24px !import
    repo) expects of an engine: state, render(), goto(), authStatus(), logout(), setAdminToken(),
    setTraineeToken(), submitLogin() and resumeWhereLeftOff().
    ============================================================ */
-const APP_BUILD = "2026.12.29-bold";
+const APP_BUILD = "2026.12.29-q5m";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/js/lsh-logo-dark.png";
 const COURSE = window.LN_COURSE;
@@ -1567,7 +1567,7 @@ function viewDashboard(){
   const extra = [];
   if(HAS_DESK()) extra.push(`<article class="module-card acad-card ac-tool" id="card-desk">
     <div class="ac-head"><div class="mh-title">Your Case · Lien Desk</div></div>
-    <div class="ac-body"><div class="module-icon" aria-hidden="true">🗂</div><p class="ac-theme">The Case File, Email (with its Drafts) and the Net Sheet</p></div>
+    <div class="ac-body"><div class="module-icon" aria-hidden="true">🗂</div><p class="ac-theme" title="The Case File, Email (with its Drafts) and the Net Sheet">The Case File, Email (with its Drafts) and the Net Sheet</p></div>
     <div class="ac-act"><button class="module-start-btn" onclick="goto('desk')">Start</button></div>
     <div class="ac-foot ac-split">${window.CSCaseProfile ? `<button class="dc-foot" onclick="goto('caseprofile')">📁 Case Profile</button>` : ""}<button class="dc-foot" onclick="goto('desk');LNDesk.tab('mail')">✉️ Email</button></div></article>`);
   const cats = ["Liens", "Lien Verification", "Health Subro", "ERISA & Gov Plans", "Settlement", "Reductions", "Disbursement"];
@@ -2319,11 +2319,11 @@ function render(){
 </script>
 <script src="/js/ln-viewer.js?v=2026.12.29h"></script>
 <script src="/js/ln-deck.js?v=2026.11.26"></script>
-<script src="/js/ln-desk.js?v=2026.12.29bold"></script>
-<script src="/js/cs-case-profile.js?v=2026.12.29bold"></script>
-<script src="/js/cs-jobs.js?v=2026.12.29bold"></script>
-<script src="/js/cs-practice-days.js?v=2026.12.29q4m"></script>
-<script src="/js/cs-calls.js?v=2026.12.29q4m"></script>   <!-- 🎧 Live Calls: AI practice calls with every counterpart, on the trainee's case (worker.js /api/ai-call) -->
+<script src="/js/ln-desk.js?v=2026.12.29q5m"></script>
+<script src="/js/cs-case-profile.js?v=2026.12.29q5m"></script>
+<script src="/js/cs-jobs.js?v=2026.12.29q5m"></script>
+<script src="/js/cs-practice-days.js?v=2026.12.29q5m"></script>
+<script src="/js/cs-calls.js?v=2026.12.29q5m"></script>   <!-- 🎧 Live Calls: AI practice calls with every counterpart, on the trainee's case (worker.js /api/ai-call) -->
 <script src="/js/lsh-hero-logo.js?v=2"></script>
 <script src="/js/lsh-nexus-design.js?v=2026.12.29bold"></script>
 <!-- 🛡 no copying, printing or screenshot shortcuts for a trainee, and a watermark with their name (a trainer or admin is unrestricted, 👁 Switch View too; the same file in every LSH course) -->

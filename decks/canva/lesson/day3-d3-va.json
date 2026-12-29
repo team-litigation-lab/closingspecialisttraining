@@ -124,7 +124,7 @@
    "type": "content",
    "kicker": "VA Health Care Lien Workflow – Step By Step",
    "title": "Limited Negotiation",
-   "notes": "Step four with the VA is negotiation, and it's limited from the start. The VA may allow two kinds of relief. One is a reduction based on hardship. The other is an adjustment according to statutory formulas. Listen to that word \"may.\" Neither one is guaranteed. So don't present either one as something the client can count on.",
+   "notes": "Step four with the VA is negotiation, and it's limited from the start. The VA may allow relief one way only: a written compromise or waiver of its claim, under 38 U.S.C. section 1729(c)(1), on a request that shows the hardship. Nothing comes off by formula: the VA doesn't take off procurement costs by itself. Listen to that word \"may.\" None of it is guaranteed. So don't present it as something the client can count on.",
    "src": [
     "ln2",
     64
@@ -132,7 +132,7 @@
    "lead": "VA may allow:",
    "bullets": [
     "Reductions based on Hardship",
-    "Adjustments according to Statutory Formulas"
+    "A written compromise or waiver (38 U.S.C. § 1729(c)(1)); nothing off by formula"
    ],
    "big": "4"
   },
