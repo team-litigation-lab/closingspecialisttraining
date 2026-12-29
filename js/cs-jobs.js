@@ -238,6 +238,19 @@
     return out.map((x, i) => ({ label: `E-mail ${i + 1} · to ${x.to || "?"} · ${x.subject || "(no subject)"}`,
       text: `To: ${x.to || ""}\nSubject: ${x.subject || ""}\n${(x.att || []).length ? "Attached: " + x.att.map((a) => a.name).join(", ") + "\n" : ""}\n${x.body || ""}` }));
   }
+  // 🧮 the job's figures, for the reviewer to check the e-mails' amounts against (the Worker fences them as data): the
+  // settlement, the fee and the costs; each bill's or lien's balance on file and today, the lowest it accepts, what it
+  // agreed in writing and the amount it is paid; the net before and after the reductions
+  const $ = (n) => (n < 0 ? "-" : "") + "$" + Math.abs(Number(n) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  function figuresOf(x){
+    const D = window.LNDesk; if(!D || !D.expected) return "";
+    try{
+      const ini = D.expected("initial"), fin = D.expected("final"), appr = (x.w.got && x.w.got.approved) || {};
+      const rows = x.c.payees.map((p) => { const i0 = ini.rows.find((y) => y.p.id === p.id), f0 = fin.rows.find((y) => y.p.id === p.id), fl = p.reduce && p.reduce.floor;
+        return `- ${p.name}: balance on file ${$(i0 ? i0.want : 0)}; current balance ${$(D.balanceOf ? D.balanceOf(p) : (i0 ? i0.want : 0))}; lowest it accepts ${fl != null ? $(fl) : "no reduction (" + ((p.reduce && p.reduce.policy) || "pay the balance") + ")"}; agreed in writing ${appr[p.id] != null ? $(appr[p.id]) : "nothing yet"}; paid from the settlement ${$(f0 ? f0.want : 0)}`; });
+      return [`Gross settlement ${$(fin.gross)}; attorney fees ${$(fin.fee)}; costs ${$(fin.costs)}`].concat(rows, [`Net to the client before reductions ${$(ini.net)}; total net settlement (with what is agreed so far) ${$(fin.net)}`]).join("\n");
+    }catch(e){ return ""; }
+  }
   // the reply as the page keeps it: scores 0–100, items a list of {label, score, good, fix}; anything else is no review
   const clamp = (v) => { const n = typeof v === "string" && v.trim() !== "" ? Number(v) : v; return typeof n === "number" && Number.isFinite(n) ? Math.max(0, Math.min(100, Math.round(n))) : null; };
   const txt = (v) => (v == null || typeof v === "object" ? "" : String(v));
@@ -266,7 +279,7 @@
     if(!mine()) return;
     mine().review.ai = { pending: true, at: new Date().toISOString() }; if(window.render) window.render();
     let ai = null, err = "";
-    try{ ai = await window.api("/api/ai-review", { sim: m.sim, title: r.j.title, ask: r.j.ask(c), pieces: ps,
+    try{ ai = await window.api("/api/ai-review", { sim: m.sim, title: r.j.title, ask: r.j.ask(c), pieces: ps, figures: figuresOf(r.x),
       facts: `Client ${name(c)}, date of loss ${c.dol}, case ${c.caseNo}. Lien holders and providers: ${c.payees.map((p) => p.name).join("; ")}.` }); }
     catch(e){ err = /not switched on/i.test(e.message) ? "off" : (e.message || "unavailable"); }
     const p = mine(); if(!p) return;
