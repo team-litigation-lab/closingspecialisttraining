@@ -58,6 +58,19 @@
       : word(x) === "reduced" ? `${n} still had ${money(x.bal)} owing after insurance and PIP paid. We asked them to reduce it, and they agreed to ${money(x.want)}: the difference stays with you.`
       : `That's what's still owed to ${n} after insurance and PIP paid their part. If we didn't pay it from the settlement, they would bill you for it.`;
   }
+  // the lesson slide that teaches why this kind of payee is paid from the settlement (a practice round's and the review's "See the slide")
+  function whySrc(x) {
+    const t = x.p.type || "";
+    if (/funding/i.test(t)) return "liens-key#22";
+    if (/child support/i.test(t)) return "liens-key#20";
+    if (/medicare/i.test(t)) return "erisa-key#24";
+    if (/medicaid/i.test(t)) return "liens-key#15";
+    if (/workers/i.test(t)) return "liens-key#18";
+    if (/health subro|subrogation/i.test(t)) return "hs-essentials#2";
+    if (/LOP/.test(t)) return "settlement-key#14";
+    if (/lien filed/i.test(t)) return "settlement-key#12";
+    return "reductions-key#20";
+  }
   function build() {
     const d = data(), c = d.c, cl = c.client || {}, first = cl.first || "the client", full = `${cl.first} ${cl.last}`, he = cl.he || "they";
     const who = cl.guardian ? cl.guardian.split(" (")[0] : full;
@@ -86,26 +99,26 @@
            { a: "Email the statement again and end the call", fb: "They asked for a walk-through. Verify them, then go through it line by line." }]) },
       { t: "number", who, via: "call", line: "Okay. So first, what did my case settle for in total?", q: "What is the total gross settlement?", answer: d.gross, tol: 0.5, unit: "$",
         fb: `Every settlement (${(c.settlements || []).map((s) => s.type).join(" and ")}) added together: ${money(d.gross)}. Everything else comes out of this figure.` },
-      { t: "choice", who, via: "call", line: `And the attorney fee, ${money(d.fee)}? That seems like a lot.`, q: "How do you explain the fee?", options: opts(k++, { a: `It's the ${pct} of the gross settlement in the contingency fee agreement ${he} signed: the firm is paid only because the case recovered money`, ok: true, fb: "Right. Point to the signed retainer: the percentage and what it's taken from." },
+      { t: "choice", who, via: "call", line: `And the attorney fee, ${money(d.fee)}? That seems like a lot.`, src: "closing-key#5", q: "How do you explain the fee?", options: opts(k++, { a: `It's the ${pct} of the gross settlement in the contingency fee agreement ${he} signed: the firm is paid only because the case recovered money`, ok: true, fb: "Right. Point to the signed retainer: the percentage and what it's taken from." },
           [{ a: "It's what the attorney charges by the hour on this case", fb: "Personal injury fees are contingent: a percentage in the signed agreement, not hourly." },
            { a: "It's a standard fee set by the state bar", fb: "The fee is what the client agreed to in the retainer. Explain it from that agreement." },
            { a: "Tell them the attorney will call to discuss the fee", fb: "You can explain it: the percentage is in the agreement they signed. Offer the attorney if they still have concerns." }]) },
-      { t: "choice", who, via: "call", line: `What are the costs, ${money(d.costs)}? ${costLabels ? `I see ${costLabels}. ` : ""}I thought the firm paid for those.`, q: "How do you explain the costs?", options: opts(k++, { a: "The firm advanced those costs to work the case, and the agreement has them repaid from the settlement. Each one is itemized, with a receipt you can see", ok: true, fb: "Right. Costs are advanced and reimbursed, itemized, and the receipts are available." },
+      { t: "choice", who, via: "call", line: `What are the costs, ${money(d.costs)}? ${costLabels ? `I see ${costLabels}. ` : ""}I thought the firm paid for those.`, src: "closing-key#5", q: "How do you explain the costs?", options: opts(k++, { a: "The firm advanced those costs to work the case, and the agreement has them repaid from the settlement. Each one is itemized, with a receipt you can see", ok: true, fb: "Right. Costs are advanced and reimbursed, itemized, and the receipts are available." },
           [{ a: "They're the firm's office expenses, split between all clients", fb: "Only case costs actually spent on this case are charged, itemized." },
            { a: "They're part of the attorney fee", fb: "Costs are separate from the fee, listed on their own line." },
            { a: "Costs are paid by the insurance company, so they don't affect you", fb: "They come out of the settlement. Explain what they are, and that they're itemized." }]) },
       ...ask.map((x, i) => ({ t: "choice", who, via: "call", line: x.p.lien ? `And why does ${x.p.name} get ${money(x.want)}? I didn't think I owed them anything.` : `Why does ${x.p.name} get ${money(x.want)}?`,
-        q: `How do you explain the ${x.p.name} line?`, options: opts(k++, { a: why(x), ok: true, fb: `Right. Name who it is, why they're owed from the settlement, and how the figure was ${word(x) === "paid" ? "confirmed" : word(x)}.` },
+        src: whySrc(x), q: `How do you explain the ${x.p.name} line?`, options: opts(k++, { a: why(x), ok: true, fb: `Right. Name who it is, why they're owed from the settlement, and how the figure was ${word(x) === "paid" ? "confirmed" : word(x)}.` },
           [{ a: "That's what the insurance company decided to pay them", fb: "The firm pays them from the settlement, under the bill, lien or agreement. Explain that basis." },
            { a: `They're paid first because they're ${x.p.lien ? "the biggest bill" : "a doctor"}`, fb: "The order isn't the reason. Explain why the settlement owes them and how the figure was confirmed." },
            { a: "Tell them not to worry about it, it's all standard", fb: "The client has a right to understand every line before signing. Explain it." }]) })),
       { t: "number", who, via: "call", line: "So after all that, what do I actually get?", q: "What is the client's total net settlement?", answer: d.net, tol: 0.5, unit: "$",
         fb: `The gross, less the fee, the costs and every bill and lien: ${money(d.gross)} − ${money(d.fee)} − ${money(d.costs)} − ${money(r2(d.rows.reduce((s, x) => s + x.want, 0)))} = ${money(d.net)}.` },
-      { t: "choice", who, via: "call", line: "Great. Can I pick up my check today and sign then?", q: "What do you tell them?", options: opts(k++, { a: "Not yet: the closing statement has to be signed first, and the settlement funds must clear the trust account before any check is written. Then we pay the bills and liens and issue your check", ok: true, fb: "Right. Signed closing statement and cleared funds first, then disbursement." },
+      { t: "choice", who, via: "call", line: "Great. Can I pick up my check today and sign then?", src: "closing-key#14", q: "What do you tell them?", options: opts(k++, { a: "Not yet: the closing statement has to be signed first, and the settlement funds must clear the trust account before any check is written. Then we pay the bills and liens and issue your check", ok: true, fb: "Right. Signed closing statement and cleared funds first, then disbursement." },
           [{ a: "Yes, come in and we'll write the check now", fb: "Never disburse before the statement is signed and the funds have cleared trust." },
            { a: "The check will come from the insurance company directly", fb: "The settlement goes into the firm's trust account and the firm disburses it under the signed statement." },
            { a: "Only after every provider has signed the statement", fb: "Providers don't sign the closing statement. The client does, and the funds must clear." }]) },
-      { t: "choice", who, via: "call", line: "Okay, that all makes sense. What do I do now?", q: "How do you close the call?", options: opts(k++, { a: `Tell ${who.split(" ")[0]} the Closing Statement is coming by email for e-signature${c.client.spouse ? ", for both of them to sign" : ""}, to read it and call with any question before signing, and note the call on the file`, ok: true, fb: "Right. Say what's coming and what to do with it, invite questions, and document the call." },
+      { t: "choice", who, via: "call", line: "Okay, that all makes sense. What do I do now?", src: "settlement-key#43", q: "How do you close the call?", options: opts(k++, { a: `Tell ${who.split(" ")[0]} the Closing Statement is coming by email for e-signature${c.client.spouse ? ", for both of them to sign" : ""}, to read it and call with any question before signing, and note the call on the file`, ok: true, fb: "Right. Say what's coming and what to do with it, invite questions, and document the call." },
           [{ a: "Tell them to sign whatever comes and not to read it", fb: "They should read it and ask questions. It's their money." },
            { a: "Hang up: the email explains everything", fb: "Close the call: what's next, an invitation to ask, and a note on the file." },
            { a: "Tell them the attorney will sign it for them", fb: "The client signs their own Closing Statement." }]) }
@@ -116,26 +129,26 @@
     signers.push({ a: "The at-fault driver's insurance adjuster", ok: false }, { a: "Each medical provider on the statement", ok: false });
     const sent = new Date(), dt = `${String(sent.getMonth() + 1).padStart(2, "0")}/${String(sent.getDate()).padStart(2, "0")}/${sent.getFullYear()}`;
     const steps2 = [
-      { t: "pick", page: "Prepare", screen: ["Envelope: new · Documents on the file"], q: "Select every document to send for signature.", items: [
+      { t: "pick", page: "Prepare", screen: ["Envelope: new · Documents on the file"], src: "closing-key#8", q: "Select every document to send for signature.", items: [
           { a: "Closing Statement (final, matching the Net Sheet)", ok: true }, { a: "Settlement Release Form(s) still unsigned", ok: true },
           { a: "Your Net Sheet worksheet", ok: false }, { a: "The providers' reduction emails", ok: false }],
         fb: "Send what the client signs: the Closing Statement (and any release still unsigned). Your working papers stay on the file." },
-      { t: "pick", page: "Recipients", q: "Who signs the Closing Statement?", items: signers.slice(0, 4),
+      { t: "pick", page: "Recipients", src: cl.guardian ? "closing-key#19" : "closing-key#6", q: "Who signs the Closing Statement?", items: signers.slice(0, 4),
         fb: cl.guardian ? "A minor can't sign: the parent and natural guardian signs for them (and the court approves the settlement where the state requires it)." : `The client signs${c.client.spouse ? ", with the spouse who joined the release" : ""}. Adjusters and providers never sign the client's closing statement.` },
-      { t: "fields", page: "Message", q: "Fill in the envelope as the firm sends it.", fields: [
+      { t: "fields", page: "Message", src: "closing-key#8", q: "Fill in the envelope as the firm sends it.", fields: [
           { label: "Signer's email", re: `^${esc(cl.email || "john.doe@mail.example")}$`, answer: cl.email || "john.doe@mail.example" },
           { label: "Subject", re: `^${esc(String(cl.last || "").toUpperCase())},\\s*${esc(String(cl.first || "").toUpperCase())}\\s*[-–]\\s*closing statement`, answer: subj + " and Settlement Release Form/s" }] },
-      { t: "choice", page: "Status", screen: [`Envelope sent ${dt} · ${full}`, "Status: Delivered · Viewed 2 days ago · Not signed"], q: "Two days later the client has viewed it but not signed. What do you do?",
+      { t: "choice", page: "Status", screen: [`Envelope sent ${dt} · ${full}`, "Status: Delivered · Viewed 2 days ago · Not signed"], src: "settlement-key#43", q: "Two days later the client has viewed it but not signed. What do you do?",
         options: opts(k++, { a: "Call the client: ask if there are questions, explain anything unclear, and resend a reminder from SignDesk", ok: true, fb: "Right. A viewed-but-unsigned statement usually means a question. Call, then remind." },
           [{ a: "Sign it for them so the file can close", fb: "Never. Only the client signs." }, { a: "Disburse anyway: they've seen it", fb: "No disbursement without the signed statement." }, { a: "Void the envelope and wait for them to call", fb: "Follow up. A call usually clears it up." }]) },
       { t: "choice", page: "Completed", issues: { title: "Executed Closing Statement", kind: "release", lines: [`LSH SignDesk™: Certificate of completion · ${full} · signed ${dt}`, ...statement.slice(1), `Signed: ${who}${c.client.spouse ? " and " + c.client.spouse : ""} · audit trail attached`] },
-        screen: ["Status: Completed · All signers signed", "Executed Closing Statement and certificate of completion are ready"], q: "The signed copy is back. What do you check before you disburse?",
+        screen: ["Status: Completed · All signers signed", "Executed Closing Statement and certificate of completion are ready"], src: "closing-key#7", q: "The signed copy is back. What do you check before you disburse?",
         options: opts(k++, { a: "Every signature and date is there, and every figure matches the final Net Sheet to the cent: then save it to the file", ok: true, fb: "Right. Check it, then file it: it's the authority to disburse." },
           [{ a: "Nothing: SignDesk checked it", fb: "The service records signatures; you check what was signed." }, { a: "Only that the net amount is right", fb: "Check every figure and every signature." }, { a: "Send it to the adjuster first", fb: "The closing statement is between the firm and the client." }]) }
     ];
     const steps3 = [
-      { t: "order", q: "Put the disbursement in order.", items: ["Confirm the settlement funds have cleared the trust account", "Get the final payoff letters for every bill and lien on the statement", "Send Accounting the Disbursement Request with the executed Closing Statement and release(s)", "Accounting pays the fee, the costs, every provider and lien holder, and the client's net, as the statement shows", "Get Accounting's confirmation that the trust ledger is at $0.00, file the paid-in-full confirmations, and close the file in CaseWorX"] },
-      { t: "choice", q: `What does the file in CaseWorX${c.caseworx ? " (" + c.caseworx + ")" : ""} show when you close it?`, options: opts(k++, { a: "Every lien Paid, the Settlement tab matching the signed statement, the executed statement and Accounting's disbursement confirmation in the Doc Hub, and a Case Note that the funds were disbursed", ok: true, fb: "Right. The file tells the whole story to whoever opens it next." },
+      { t: "order", src: "settlement-key#10", q: "Put the disbursement in order.", items: ["Confirm the settlement funds have cleared the trust account", "Get the final payoff letters for every bill and lien on the statement", "Send Accounting the Disbursement Request with the executed Closing Statement and release(s)", "Accounting pays the fee, the costs, every provider and lien holder, and the client's net, as the statement shows", "Get Accounting's confirmation that the trust ledger is at $0.00, file the paid-in-full confirmations, and close the file in CaseWorX"] },
+      { t: "choice", src: "reductions-key#16", q: `What does the file in CaseWorX${c.caseworx ? " (" + c.caseworx + ")" : ""} show when you close it?`, options: opts(k++, { a: "Every lien Paid, the Settlement tab matching the signed statement, the executed statement and Accounting's disbursement confirmation in the Doc Hub, and a Case Note that the funds were disbursed", ok: true, fb: "Right. The file tells the whole story to whoever opens it next." },
           [{ a: "Just a note saying 'closed'", fb: "Update the liens, the settlement figures and the documents too." }, { a: "Nothing: Accounting's trust ledger is enough", fb: "The case file must show it as well." }, { a: "The net sheet only", fb: "Liens, settlement, the executed statement and a note." }]) }
     ];
     return {

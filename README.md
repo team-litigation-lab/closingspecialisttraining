@@ -80,6 +80,14 @@ Every day has a scored practice session, played on the stage as one of the day's
 - The best score, the last score and the number of runs are saved to the trainee's account (`progress:<id>` → `practice`). Admin → Trainees shows the best per day (🎯 D1 90 · D3 100), and **✍️ Answers** lists them.
 - **A run in progress is kept** on the trainee's account (`progress:<id>` `inProgress[<module id>]`, written as each answer is given): a reload part-way through a Knowledge Check comes back on the same question with the answers and the score so far; it is cleared once the run is graded. `.github/scripts/kc-resume.cjs` checks it.
 - Step kinds: `choice` (with a line someone says to you, for the calls), `fields` (typed answers checked by a rule), `number` (a figure to work out) and `order` (steps to put in order). The checks refuse a sim with a question without exactly one right answer or feedback on every option, and `.github/scripts/practice.cjs` plays every sim end to end.
+- **Learning from the misses** (Knowledge Checks and question-by-question simulations alike, `js/cs-practice.js`):
+  - **📋 Review the N you missed**: each missed question with the answer given, the right answer and why. A question or step with a `src` links the lesson that teaches it: **📖 See the slide** (`"<deck>#<n>"`, a slide a lesson shows) or **See the guide** (`"guide:<module id>#<section>"`, with the section's email template where it has one). The checks refuse a `src` that no lesson or guide has. The closing call picks its lesson by the kind of payee, so every trainee's own case links the right slide.
+  - **🎯 Practice the N you missed**: an ungraded round of just those questions, the lesson a click away under each one. A simulation's step keeps its scenario's case file and call as they were. The score stays as it was.
+  - **Kept for later**: each miss is saved with the answer given (`practice[<id>].missed`), so after a reload or on another day the activity offers **Review the N you missed last time** and the practice round, and a check's pill reads ✅ Passed · best N or Not passed yet · best N.
+  - **Keys**: an answer's number (1–9, shown on each option) picks it and Enter goes on.
+  - **The trainer** sees, under 📊 Checks & Simulations, every check and simulation with its pass rate, the most-missed questions and the wrong answer given most; ✍️ Answers shows what the trainee answered under each miss.
+  - **An answer in progress stays put**: a desk job's writing review that comes back after the trainee has moved on (a second after submitting with the AI off, several seconds with it on) doesn't redraw a question-by-question activity or a field being typed in. It shows on the next page they open (`redrawLate` in `js/cs-jobs.js`).
+  - `.github/scripts/practice-rounds.cjs` checks all of this in a browser.
 
 ## 🔒 Day locks, as in the Property Damage course
 

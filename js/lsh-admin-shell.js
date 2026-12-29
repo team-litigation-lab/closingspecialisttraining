@@ -11,9 +11,10 @@
                                                               Checks, Practice Labs, case work, review, and every action on
                                                               the row (View Detail, Answers, Lien Desk, Remove / Restore access)
                                📋 Batch Sheet · 📈 Weekly Progress & Ranking  (js/cs-tracking.js)
-                               📊 Knowledge Checks            each day's check for the batch: taken, passed, average best, and
-                                                              the questions most missed on the trainees' last attempts
-                             Rankings, Trainees & Actions and Knowledge Checks under a navy banner with every batch button: the batch, Include archived,
+                               📊 Checks & Simulations        each day's Knowledge Check and simulations for the batch: taken,
+                                                              passed (80+), average best, the questions most missed on the
+                                                              trainees' last attempts and the wrong answer given most
+                             Rankings, Trainees & Actions and Checks & Simulations under a navy banner with every batch button: the batch, Include archived,
                              🔄 Refresh, ⬇ Records (CSV), ⬇ Full backup (JSON), ⬇ Progress Report (CSV), 📦 Archive This Batch.
      🛡 Admin Master Control 🗂 Trainee files · 🎬 Videos · ⚙ Course links, each under the same navy banner.
    It reads what Admin already loads (state.admin: rows = trainee:<id>, progress = progress:<id>) and scores each trainee
@@ -179,30 +180,37 @@ async function archiveBatch(k, restore){
   toast(done === list.length ? (restore ? "Batch restored." : "Batch archived.") : `${done} of ${list.length} ${what}. ${err} Refresh and try again for the rest.`); render();
 }
 
-// 📊 Knowledge Checks: each day's check for the batch, from progress:<id>.practice[<module id>] ({ best, missed: [[index, question]] },
-// written by js/cs-practice.js): who took it, who passed (best at the pass mark or more), the average best, and the questions
-// most missed on the trainees' last attempts (the trainee's page wrote those words, so they're escaped)
+// 📊 Checks & Simulations: each day's simulations and Knowledge Check for the batch, from progress:<id>.practice[<module id>]
+// ({ best, missed: [[index, question, the answer given]] }, written by js/cs-practice.js): who took it, who passed (best at the pass
+// mark or more), the average best, the questions most missed on the trainees' last attempts and, for each, the wrong answer given
+// most (the trainee's page wrote those words, so they're escaped). A Practice Lab job (js/cs-jobs.js) is scored apart, so it isn't here.
 function kcsHtml(k){
   const list = members(k, S().showArch), pass = (window.CSScore && window.CSScore.PASS) || 80;
-  const kcs = COURSE().days.flatMap((d) => d.modules.filter((m) => m.kind === "practice" && /knowledge check/i.test(m.title || "")).map((m) => Object.assign({ day: d.day }, m)));
+  const isKc = (m) => /knowledge check/i.test(m.title || "");
+  const mods = COURSE().days.flatMap((d) => d.modules.filter((m) => m.kind === "practice" && !(window.CSJobs && window.CSJobs.has && window.CSJobs.has(m))).map((m) => Object.assign({ day: d.day }, m)));
   if(!list.length) return `<div class="empty-note">No trainee in this batch yet.</div>`;
-  if(!kcs.length) return `<div class="empty-note">This course has no Knowledge Checks.</div>`;
-  return `<div class="eash-kcs">${kcs.map((m) => {
-    const sim = (window.CS_PRACTICE || {})[m.sim], nq = sim ? sim.scenarios.reduce((a, sc) => a + sc.steps.length, 0) : 0;
+  if(!mods.length) return `<div class="empty-note">This course has no Knowledge Checks or simulations.</div>`;
+  const said = (t) => { const v = String(t || "").replace(/\s*\n\s*/g, " · ").replace(/^ · /, "").trim(); return v.length > 160 ? v.slice(0, 157) + "…" : v; };
+  return `<div class="eash-kcs">${mods.map((m) => {
+    const kc = isKc(m), sim = (window.CS_PRACTICE || {})[m.sim], nq = sim ? sim.scenarios.reduce((a, sc) => a + sc.steps.length, 0) : 0;
     const recs = list.map((r) => (((S().progress || {})[r.id] || {}).practice || {})[m.id]).filter((x) => x && fin(x.best));
     const passed = recs.filter((x) => x.best >= pass).length, best = avg(recs.map((x) => x.best));
-    const tally = new Map(), seen = recs.filter((x) => Array.isArray(x.missed));
-    seen.forEach((x) => new Set(x.missed.filter((y) => Array.isArray(y) && typeof y[1] === "string" && y[1]).map((y) => y[1].slice(0, 200))).forEach((q) => tally.set(q, (tally.get(q) || 0) + 1)));
+    const tally = new Map(), gave = new Map(), seen = recs.filter((x) => Array.isArray(x.missed));
+    seen.forEach((x) => { const mine = new Map(); x.missed.filter((y) => Array.isArray(y) && typeof y[1] === "string" && y[1]).forEach((y) => { const q = y[1].slice(0, 200); if(!mine.has(q)) mine.set(q, typeof y[2] === "string" ? said(y[2]) : ""); });
+      mine.forEach((a, q) => { tally.set(q, (tally.get(q) || 0) + 1); if(a){ const g = gave.get(q) || new Map(); g.set(a, (g.get(a) || 0) + 1); gave.set(q, g); } }); });
     const top = [...tally].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
+    // (the wrong answer given most: shown once two trainees gave it, or when the one trainee who missed it gave it)
+    const wrong = (q, c) => { const g = [...(gave.get(q) || new Map())].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+      return !g ? "" : g[1] >= 2 ? `<small class="eash-kc-gave">Wrong answer given most (${g[1]}): “${E(g[0])}”</small>` : c === 1 ? `<small class="eash-kc-gave">Answered: “${E(g[0])}”</small>` : ""; };
     const rate = recs.length ? Math.round(100 * passed / recs.length) : null;
-    return `<article class="eash-kc"><h4>Day ${m.day} · ${E(m.title)}${nq ? ` <small>${nq} questions · ${pass} to pass</small>` : ""}</h4>
-      <div class="eash-kc-stats"><span>Taken <b>${recs.length}</b> of ${list.length}</span><span class="${tone(rate)}">Passed <b>${passed}</b>${fin(rate) ? ` (${rate}%)` : ""}</span><span class="${tone(best)}">Average best <b>${fin(best) ? best : "—"}</b></span></div>
-      ${top.length ? `<p class="eash-kc-h">Most missed on the last attempt</p><ol class="eash-kc-miss">${top.map(([q, c]) => `<li><b title="Trainees who missed it on their last attempt">${c} of ${seen.length}</b> ${E(q)}</li>`).join("")}</ol>`
-        : `<p class="eash-kc-none">${!recs.length ? "Not taken yet." : seen.length ? "✅ No question missed on the trainees' last attempts." : "The most-missed questions fill in from each trainee's next attempt."}</p>`}
+    return `<article class="eash-kc${kc ? "" : " eash-kc-sim"}"><h4>${kc ? "✍️" : "🎯"} Day ${m.day} · ${E(m.title)}${nq ? ` <small>${nq} ${kc ? "questions" : "steps"} · ${pass} to pass</small>` : ""}</h4>
+      <div class="eash-kc-stats"><span>Taken <b>${recs.length}</b> of ${list.length}</span><span class="${tone(rate)}">${kc ? "Passed" : "Scored 80+"} <b>${passed}</b>${fin(rate) ? ` (${rate}%)` : ""}</span><span class="${tone(best)}">Average best <b>${fin(best) ? best : "—"}</b></span></div>
+      ${top.length ? `<p class="eash-kc-h">Most missed on the last attempt</p><ol class="eash-kc-miss">${top.map(([q, c]) => `<li><b title="Trainees who missed it on their last attempt">${c} of ${seen.length}</b> ${E(q)}${wrong(q, c)}</li>`).join("")}</ol>`
+        : `<p class="eash-kc-none">${!recs.length ? "Not taken yet." : seen.length ? `✅ No ${kc ? "question" : "step"} missed on the trainees' last attempts.` : `The most-missed ${kc ? "questions" : "steps"} fill in from each trainee's next attempt.`}</p>`}
     </article>`; }).join("")}</div>`;
 }
 
-const SUBS = [["cards", "🏅 Scorecards"], ["ranks", "🏆 Rankings & Progress Report"], ["people", "👥 Trainees & Actions"], ["sheet", "📋 Batch Sheet"], ["weekly", "📈 Weekly Progress & Ranking"], ["kcs", "📊 Knowledge Checks"]];
+const SUBS = [["cards", "🏅 Scorecards"], ["ranks", "🏆 Rankings & Progress Report"], ["people", "👥 Trainees & Actions"], ["sheet", "📋 Batch Sheet"], ["weekly", "📈 Weekly Progress & Ranking"], ["kcs", "📊 Checks & Simulations"]];
 const AMC = [["files", "🗂 Trainee Files"], ["videos", "🎬 Videos"], ["links", "⚙ Course Links"]];
 function pills(sec){
   return `<div class="eash-pills" role="tablist">
@@ -234,7 +242,7 @@ function scoreHtml(){
       : `<button class="btn btn-sm eash-o" onclick="LSHAdmin.archiveBatch('${kq}',true)">↩ Restore batch</button>`}`;
   const head = banner(`🏅 Scorecard · ${E(k)}`, `${live.length} trainee${live.length === 1 ? "" : "s"}${all.length > live.length ? ` · ${all.length - live.length} archived${S().showArch ? "" : " hidden"}` : ""}${S().loading ? " · refreshing…" : ""}`, acts);
   const body = sub === "ranks" ? part("progress", "📊 Progress Report", "Each trainee ranked in the batch, with a general summary of their strengths and challenges.", ranksHtml(k))
-    : sub === "kcs" ? part("kcs", "📊 Knowledge Checks", "Each day's Knowledge Check for the batch: who has taken it, who passed (their best score counts), the average best score, and the questions the trainees missed most on their last attempt, to go over with the batch.", kcsHtml(k))
+    : sub === "kcs" ? part("kcs", "📊 Checks & Simulations", "Each day's simulations (🎯) and Knowledge Check (✍️) for the batch: who has taken it, who passed (their best score counts), the average best score, and the questions the trainees missed most on their last attempt, with the wrong answer given most, to go over with the batch.", kcsHtml(k))
     : part("people", "👥 Trainees & Actions", "Every trainee in the batch: where they are, their scores, and every action on their row: View Detail, ✍️ Answers, Revoke and ♻ Restore.", peopleHtml(k));
   return `<div class="eash-page">${head}${strip(SUBS, sub, "sub")}${body}</div>`;
 }
@@ -317,6 +325,8 @@ const st = document.createElement("style"); st.id = "lsh-admin-shell"; st.textCo
 .eash-kc-miss li:first-child{border-top:0;}
 .eash-kc-miss li b{display:inline-block;margin-right:6px;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:800;background:#FCE8E6;color:#A50E0E;white-space:nowrap;}
 .eash-kc-none{margin:12px 0 0;font-size:14px;font-weight:700;color:#3B4160;}
+.eash-kc-gave{display:block;margin-top:3px;font-size:13.5px;font-weight:700;color:#7A4B00;}
+.eash-kc-sim{background:#FCFCFE;}
 @media (max-width:560px){ .eash-kcs{grid-template-columns:1fr;} }
 .eash-amc-banner .eash-sub{max-width:90ch;font-size:14px;line-height:1.5;color:#D9DDEA;margin:4px 0 0;}
 .eash-amc-body{display:flex;flex-direction:column;gap:14px;}
