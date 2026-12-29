@@ -19,3 +19,6 @@ decks/canva/*.json
 decks/canva/*.cjs
 decks/canva/lesson
 decks/canva/icons
+# the presenter's speaker notes: worker.js serves them to a trainer only (/api/deck-notes); js/cs-decks.js has none
+decks/*/notes.json
+decks/deck-notes.mjs
