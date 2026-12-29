@@ -7,7 +7,7 @@
   --btn-gold:linear-gradient(135deg, #E8B84B 0%, #D49A2A 100%);
   --btn-gold-hover:linear-gradient(135deg, #EFC664 0%, #DCA536 100%);
   --btn-gold-ink:#1A2238; --btn-gold-glow:rgba(232,184,75,.45);
-  --bg:#F4F6F9; --paper:#FFFFFF; --ink:#1E293B; --ink-soft:#334155; --line:#E2E8F0;
+  --bg:#F4F6F9; --paper:#FFFFFF; --ink:#1E293B; --ink-soft:#1A2238; --line:#E2E8F0;
   --font-ui:'Plus Jakarta Sans', Inter, system-ui, sans-serif;
   --g-navy:linear-gradient(135deg, #1A2238 0%, #1E2742 60%, #253052 100%);
 }

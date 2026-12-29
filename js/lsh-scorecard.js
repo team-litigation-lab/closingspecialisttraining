@@ -334,16 +334,16 @@ const st = document.createElement("style"); st.id = "lsh-scorecard"; st.textCont
 .lsc-t tbody tr[tabindex]{cursor:pointer;} .lsc-t tbody tr[tabindex]:hover td:not(.lsc-c),.lsc-t tbody tr.on td:not(.lsc-c){background:#FFF7EE;} .lsc-t tbody tr.on td.lsc-name{box-shadow:inset 4px 0 0 #DB8437;}
 .lsc-n{text-align:center;white-space:nowrap;}
 /* 🏅 Scores as a spreadsheet (Case Management's sheet): lettered columns, the name fixed on the side, each score's cell toned */
-.lsc-sheet .lsc-letters th{background:#F8F9FA;color:#5F6368;font:700 13px/1 'Inter',sans-serif;padding:4px 6px;}
+.lsc-sheet .lsc-letters th{background:#F8F9FA;color:#1A2238;font:700 13px/1 'Inter',sans-serif;padding:4px 6px;}
 .lsc-sheet .lsc-head th{white-space:normal;min-width:84px;vertical-align:middle;}
 .lsc-sheet td,.lsc-sheet th{border-color:#C9CED8;} .lsc-sheet .lsc-name{border-right:3px solid #C9CED8;}
 .lsc-sheet td.lsc-c{font:800 17px 'Inter',sans-serif;} .lsc-sheet td.lsc-resc{white-space:nowrap;}
-.lsc-c.lsc-v-ok{background:#E6F4EA;color:#0B5D1E;} .lsc-c.lsc-v-mid{background:#FFF4E0;color:#7A4B00;} .lsc-c.lsc-v-bad{background:#FDE8E8;color:#A50E0E;} .lsc-c.lsc-v-none{color:#5F6368;}
+.lsc-c.lsc-v-ok{background:#E6F4EA;color:#0B5D1E;} .lsc-c.lsc-v-mid{background:#FFF4E0;color:#7A4B00;} .lsc-c.lsc-v-bad{background:#FDE8E8;color:#A50E0E;} .lsc-c.lsc-v-none{color:#1A2238;}
 .lsc-t tbody tr[tabindex]:hover td.lsc-name,.lsc-t tbody tr.on td.lsc-name{background:#FFF7EE;}
 .lsc-key{margin:0 16px 14px;font:700 15px/1.45 'Inter',sans-serif;color:#1E2340;}
-.lsc-t-ok{color:#166534;} .lsc-t-mid{color:#92400E;} .lsc-t-bad{color:#B42318;} .lsc-t-none{color:#8A90A6;}
+.lsc-t-ok{color:#166534;} .lsc-t-mid{color:#92400E;} .lsc-t-bad{color:#B42318;} .lsc-t-none{color:#1A2238;}
 .lsc-res{display:inline-block;padding:3px 10px;border-radius:999px;font:800 13px/1.3 'Inter',sans-serif;white-space:nowrap;}
-.lsc-res.lsc-ok{background:#DCFCE7;color:#166534;} .lsc-res.lsc-bad{background:#FDECEC;color:#B42318;} .lsc-res.lsc-mid{background:#FEF3C7;color:#92400E;} .lsc-res.lsc-none{background:#EEF0F6;color:#4A5170;}
+.lsc-res.lsc-ok{background:#DCFCE7;color:#166534;} .lsc-res.lsc-bad{background:#FDECEC;color:#B42318;} .lsc-res.lsc-mid{background:#FEF3C7;color:#92400E;} .lsc-res.lsc-none{background:#EEF0F6;color:#1A2238;}
 td.lsc-none{text-align:center;font-style:italic;}
 /* the trainee card: the standard LSH card (Foundational's Batch Sheet card) — a navy band, then wide label · score · how tables */
 .lsc-card{border:1px solid #DDE1EC;}
@@ -357,16 +357,16 @@ td.lsc-none{text-align:center;font-style:italic;}
 .lsc-pt-t col.lsc-c1{width:250px;} .lsc-pt-t col.lsc-c2{width:120px;}
 .lsc-pt-sec th{background:#1E2340;color:#fff;font:800 17px 'Poppins','Inter',Arial,sans-serif;}
 .lsc-pt-m{font-weight:800;color:#1E2340;vertical-align:middle !important;} .lsc-pt-m .lsc-res{margin-top:6px;}
-.lsc-pt-m .lsc-dn{display:inline-block;} .lsc-pt-m .lsc-dt{display:block;margin:4px 0 0;font:700 14px/1.35 'Inter',sans-serif;color:#475569;}
+.lsc-pt-m .lsc-dn{display:inline-block;} .lsc-pt-m .lsc-dt{display:block;margin:4px 0 0;font:700 14px/1.35 'Inter',sans-serif;color:#1A2238;}
 .lsc-pt-v{font-weight:800;font-size:20px;text-align:center !important;vertical-align:middle !important;}
-.lsc-pt-v.lsc-v-ok{background:#E6F4EA;color:#0B5D1E;} .lsc-pt-v.lsc-v-mid{background:#FFF4E0;color:#7A4B00;} .lsc-pt-v.lsc-v-bad{background:#FDE8E8;color:#A50E0E;} .lsc-pt-v.lsc-v-none{background:#F1F3F4;color:#5F6368;}
+.lsc-pt-v.lsc-v-ok{background:#E6F4EA;color:#0B5D1E;} .lsc-pt-v.lsc-v-mid{background:#FFF4E0;color:#7A4B00;} .lsc-pt-v.lsc-v-bad{background:#FDE8E8;color:#A50E0E;} .lsc-pt-v.lsc-v-none{background:#F1F3F4;color:#1A2238;}
 .lsc-pt-k.lsc-v-ok b{color:#137333;} .lsc-pt-k.lsc-v-mid b{color:#B06000;} .lsc-pt-k.lsc-v-bad b{color:#C5221F;}
 .lsc-pt-f{font-weight:700;font-size:15.5px;} .lsc-pt-f .lsc-dayline{margin:0 0 6px;} .lsc-pt-f .lsc-remark{margin:4px 0 8px;}
 .lsc-pt-all td{border-bottom:3px solid #1E2340 !important;}
 .lsc-parts{width:100%;border-collapse:collapse;font:700 14.5px/1.4 'Inter',Arial,sans-serif;color:#1E2340;}
 .lsc-parts th{background:#E8ECF6;color:#1E2340;font:800 14px 'Inter',sans-serif;text-align:left;padding:6px 8px;border:1px solid #AEB6C6;}
 .lsc-parts td{border:1px solid #AEB6C6;padding:6px 8px;vertical-align:top;}
-.lsc-parts-n{width:30%;} .lsc-parts-n small{display:block;font:700 13px/1.3 'Inter',sans-serif;color:#5F6368;} .lsc-parts-v{width:90px;text-align:center;white-space:nowrap;}
+.lsc-parts-n{width:30%;} .lsc-parts-n small{display:block;font:700 13px/1.3 'Inter',sans-serif;color:#1A2238;} .lsc-parts-v{width:90px;text-align:center;white-space:nowrap;}
 .lsc-sbox{display:inline-block;min-width:44px;text-align:center;border:1px solid #DADCE0;border-radius:6px;padding:2px 6px;font:800 15px 'Inter',Arial,sans-serif;background:#F8F9FA;color:#202124;}
 .lsc-sbox.lsc-v-ok{background:#E6F4EA;border-color:#B7DFC2;color:#137333;} .lsc-sbox.lsc-v-mid{background:#FEF7E0;border-color:#F3DC8F;color:#8A5A00;} .lsc-sbox.lsc-v-bad{background:#FCE8E6;border-color:#F5C2BC;color:#B3261E;}
 .lsc-dn{padding:3px 10px;border-radius:8px;background:#1E2340;color:#fff;font:800 14px/1.3 'Inter',sans-serif;white-space:nowrap;}
@@ -377,7 +377,7 @@ td.lsc-none{text-align:center;font-style:italic;}
 .lsc-day-why > td{padding:4px 10px 12px !important;background:#FBFCFE;}
 .lsc-why-sw{overflow-x:auto;} .lsc-why-t{min-width:960px;table-layout:fixed;}
 .lsc-why-t th[scope=row]{text-align:left;background:#fff;font-weight:800;} .lsc-why-t thead th:nth-child(1){width:17%;} .lsc-why-t thead th:nth-child(2){width:80px;}
-.lsc-why-t ul{margin:0;padding-left:18px;} .lsc-why-t li{margin:2px 0;} .lsc-why-t i{color:#4A4F5C;font-weight:700;}
+.lsc-why-t ul{margin:0;padding-left:18px;} .lsc-why-t li{margin:2px 0;} .lsc-why-t i{color:#1A2238;font-weight:700;}
 .lsc-w-great{background:#F3FAF5;} .lsc-w-wrong{background:#FDF5F4;} .lsc-w-better{background:#FFFAF0;}
 .lsc-fb-row-t > td{background:#fff;padding:2px 8px 8px !important;}
 .lsc-fb-row-t .lsc-fb:not(.lsc-fb-read){flex-direction:row;flex-wrap:wrap;align-items:center;margin:4px 0;padding:6px 10px;} .lsc-fb-row-t .lsc-fb:not(.lsc-fb-read) textarea{flex:1 1 380px;min-height:40px;height:40px;} .lsc-fb-row-t .lsc-fb-row{flex:0 0 auto;}
@@ -395,8 +395,8 @@ td.lsc-none{text-align:center;font-style:italic;}
 .lsc-fb b{font:800 14px/1.3 'Inter',sans-serif;color:#8E3A0B;} .lsc-fb p{margin:0;font:700 15px/1.45 'Inter',sans-serif;color:#1E2340;white-space:pre-wrap;}
 .lsc-fb textarea{width:100%;box-sizing:border-box;font:700 15px/1.4 'Inter',sans-serif;padding:8px 10px;border:1.5px solid #E2C9A6;border-radius:8px;resize:vertical;}
 .lsc-fb-row{display:flex;align-items:center;gap:10px;} .lsc-fb button{font:800 14px/1 'Inter',sans-serif;padding:8px 12px;border:0;border-radius:8px;background:#1E2340;color:#fff;cursor:pointer;}
-.lsc-fb small{font:700 13px/1.3 'Inter',sans-serif;color:#5F6368;}
-.lsc-pieces{margin:0 0 4px;} .lsc-pieces td small{display:block;font:700 13px/1.3 'Inter',sans-serif;color:#5F6368;}
+.lsc-fb small{font:700 13px/1.3 'Inter',sans-serif;color:#1A2238;}
+.lsc-pieces{margin:0 0 4px;} .lsc-pieces td small{display:block;font:700 13px/1.3 'Inter',sans-serif;color:#1A2238;}
 .lsc-why > div{margin:2px 0 6px;} .lsc-why b{font:800 14px/1.3 'Inter',sans-serif;} .lsc-why ul{margin:2px 0 0 18px;padding:0;font:700 14px/1.4 'Inter',sans-serif;}
 @media print{ .lsc-tools{display:none;} .lsc-day{break-inside:avoid;} .lsc-pt-h,.lsc-pt-k,.lsc-pt-sec th,.lsc-pt-v,.lsc-sbox{-webkit-print-color-adjust:exact;print-color-adjust:exact;} }
 `;

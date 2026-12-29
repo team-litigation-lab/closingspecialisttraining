@@ -55,7 +55,7 @@
 /* 🔒 a recorded video before the trainer opens it (js/cs-videos.js) */
 .vl-lock{margin:auto;max-width:760px;text-align:center;background:#fff;color:#1E2340;border-radius:18px;padding:40px 44px;border-top:6px solid #DB8437;box-shadow:0 24px 50px -24px rgba(0,0,0,.55);}
 .vl-lock .vl-ic{font-size:54px;line-height:1;} .vl-lock h3{margin:12px 0 8px;font-size:26px;color:#1E2340;}
-.vl-lock p{margin:0 0 6px;font-size:18px;font-weight:700;color:#2A3048;} .vl-lock .vl-sub{font-size:15px;color:#5A6078;font-weight:700;}
+.vl-lock p{margin:0 0 6px;font-size:18px;font-weight:700;color:#2A3048;} .vl-lock .vl-sub{font-size:15px;color:#1A2238;font-weight:700;}
 .stage-module:has(.vl-lock) .stage-body{display:flex;align-items:center;justify-content:center;}
 
 /* 📄 the handouts, as the Foundational Training presents them */

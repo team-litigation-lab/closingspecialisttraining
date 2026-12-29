@@ -168,12 +168,12 @@
 .cp-assign select{padding:5px 8px;border-radius:8px;border:1px solid #CBD5E1;font:inherit;min-width:240px;}
 .cp-assign-btn{background:#B45309;color:#fff;border:0;border-radius:9999px;padding:7px 16px;font:inherit;font-weight:800;cursor:pointer;}
 .cp-assign-btn:hover{background:#92400E;}
-.cp-assign-who{color:#475569;font-weight:700;min-width:0;overflow-wrap:anywhere;}
+.cp-assign-who{color:#1A2238;font-weight:700;min-width:0;overflow-wrap:anywhere;}
 @media (max-width:560px){ .cp-assign{margin-left:0;padding-left:0;border-left:0;width:100%;min-width:0;} .cp-assign select{min-width:0;width:100%;max-width:100%;} .cp-admin{min-width:0;} .cp-admin > *{min-width:0;max-width:100%;} }
 .cp-unassign{border:0;background:none;color:#B91C1C;cursor:pointer;font-weight:800;padding:0 2px;}
 .cp-foot{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:6px 0 4px;}
 .cp-back{font-size:17px !important;padding:11px 26px !important;}
-.cp-foot span{color:#475569;font-size:14px;font-weight:700;}
+.cp-foot span{color:#1A2238;font-size:14px;font-weight:700;}
 .cp-admin select{margin-left:6px;padding:4px 8px;border-radius:8px;border:1px solid #CBD5E1;font:inherit;}
 .cp-hero{display:flex;gap:20px;align-items:center;background:#1A2238;border-radius:14px;padding:18px 24px;color:#fff;box-shadow:0 10px 30px -18px rgba(26,34,56,.7);background-image:radial-gradient(circle at 100% 50%, rgba(217,119,36,.25), transparent 45%);}
 .cp-emblem{width:88px;height:88px;flex:none;border-radius:10px;border:1.5px solid #E8B84B;background:#1E2742;display:grid;place-items:center;font-size:44px;}
@@ -191,7 +191,7 @@
 .cp-card p{margin:0 0 10px;}
 .cp-hl{color:#B45309;font-weight:700;}
 .cp-kv{display:grid;grid-template-columns:minmax(140px, max-content) 1fr;gap:4px 18px;margin:0 0 10px;}
-.cp-kv dt{color:#64748B;font-weight:700;font-size:13.5px;} .cp-kv dd{margin:0;font-weight:700;}
+.cp-kv dt{color:#1A2238;font-weight:700;font-size:13.5px;} .cp-kv dd{margin:0;font-weight:700;}
 @media (max-width:600px){ .cp-kv{grid-template-columns:minmax(0,1fr);gap:0;} .cp-kv dd{margin:0 0 8px;overflow-wrap:anywhere;} }
 .cp-list{margin:0 0 10px;padding-left:20px;} .cp-list li{margin:3px 0;}
 .cp-note{background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:8px 12px;font-size:14px;}

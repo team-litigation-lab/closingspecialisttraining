@@ -42,7 +42,7 @@ main.main-dash .module-card.dc-cm:hover{transform:none;filter:saturate(1.08);}
 .dc-cm .mc-grid > button:not(.module-start-btn){padding:10px 6px;font-size:12.5px;font-weight:700;background:#fff;color:var(--cm-ink2);border-top:1px solid var(--cm-line);}
 .dc-cm .mc-grid > button:not(.module-start-btn):first-of-type,.dc-cm .mc-grid > .module-topics-btn{border-right:1px solid var(--cm-line);}
 .dc-cm .mc-grid > button:not(.module-start-btn):hover{background:#F3F4F8;color:var(--cm-ink);}
-.dc-cm .mc-grid .module-topics-btn span{color:#4A5070;}
+.dc-cm .mc-grid .module-topics-btn span{color:#1A2238;}
 .dc-cm .dc-foot{display:block;width:100%;margin:0;padding:12px 10px;border:0;border-top:1px solid var(--cm-line);border-radius:0;background:#FFF5E8;
   color:var(--cm-ink);font:800 15px 'Poppins','Inter',sans-serif;cursor:pointer;}
 .dc-cm .dc-foot:hover{background:#FBE6CF;}
@@ -195,13 +195,13 @@ main.main-player ~ .footer-note.lsh-foot{margin-top:0;padding:5px 24px 7px;font-
 /* Admin: the batch scorecard (one row per trainee) and the trainee panel */
 .ad-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px;}
 .ad-tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1.5px solid #D6DAE5;border-radius:14px;background:#fff;padding:12px 16px;font:inherit;cursor:pointer;text-align:left;}
-.ad-tile b{font:800 28px 'Poppins','Inter',sans-serif;color:#1E2340;} .ad-tile span{font-size:13px;font-weight:700;color:#4A5160;}
+.ad-tile b{font:800 28px 'Poppins','Inter',sans-serif;color:#1E2340;} .ad-tile span{font-size:13px;font-weight:700;color:#1A2238;}
 .ad-tile.on{border-color:#DB8437;box-shadow:0 0 0 3px rgba(219,132,55,.2);background:#FFFBF5;}
 .ad-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;} .ad-bar h2{margin:0;flex:1;}
 .ad-bar .ad-q,.ad-bar select{font:inherit;font-size:14px;padding:8px 12px;border:1.5px solid #D6DAE5;border-radius:10px;background:#fff;}
 .ad-bar .ad-q{min-width:220px;}
 .ad-table td{vertical-align:middle;}
-.ad-name b{display:block;color:#1E2340;} .ad-name small,.ad-day small{display:block;font-size:12px;font-weight:700;color:#5A6078;margin-top:2px;}
+.ad-name b{display:block;color:#1E2340;} .ad-name small,.ad-day small{display:block;font-size:12px;font-weight:700;color:#1A2238;margin-top:2px;}
 .ad-day{text-align:center;} .ad-table th{text-align:center;} .ad-table th:first-child,.ad-table th:nth-last-child(2){text-align:left;}
 .ad-next{font-size:13px;font-weight:700;color:#2A3048;max-width:300px;}
 .ad-off td{opacity:.55;}
@@ -212,7 +212,7 @@ main.main-player ~ .footer-note.lsh-foot{margin-top:0;padding:5px 24px 7px;font-
 .overlay-card.ad-panel{width:min(1240px,96vw);max-width:none;}
 .ad-desk select{font:inherit;padding:8px 12px;border-radius:10px;border:1.5px solid #D6DAE5;}
 @media (max-width:900px){ .ad-tiles{grid-template-columns:repeat(2,minmax(0,1fr));} }
-.dc-cm .dc-foot.dc-locked{background:#F1F2F7;color:#5A6078;cursor:help;}
+.dc-cm .dc-foot.dc-locked{background:#F1F2F7;color:#1A2238;cursor:help;}
 /* Admin → 🎬 Unlock videos */
 .vl-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;}
 .vl-day h4{margin:0 0 8px;font-size:15px;color:#1E2340;}
