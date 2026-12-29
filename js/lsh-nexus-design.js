@@ -112,8 +112,8 @@ html body .cf-file-head::before{content:"⚖️";flex:0 0 88px;width:88px;height
   background:radial-gradient(circle at 70% 30%, rgba(217,119,36,.35), rgba(217,119,36,0) 60%), var(--lshx-navy2);
   display:flex;align-items:center;justify-content:center;font-size:42px;line-height:1;}
 html body .cf-file-who h1${X}{color:#FFFFFF !important;font-weight:700 !important;font-size:clamp(22px,2vw,28px) !important;}
-html body .cf-file-hero .lshx-sub{color:#E2E8F0;font-weight:600;font-size:14.5px;margin:4px 0 0;}
-html body .cf-file-hero .lshx-epi{color:var(--lshx-gold);font-weight:600;font-style:italic;font-size:13px;margin:2px 0 0;}
+html body .cf-file-hero .lshx-sub{color:#E2E8F0;font-weight:700;font-size:14.5px;margin:4px 0 0;}
+html body .cf-file-hero .lshx-epi{color:var(--lshx-gold);font-weight:700;font-style:italic;font-size:13px;margin:2px 0 0;}
 /* the case's facts (date of loss … SOL) on one line, every chip whole (nothing cut short); below 1100px they wrap */
 html body .cf-file-hero .cpx-head{flex-wrap:wrap;min-width:0;}
 html body .cf-file-hero .cpx-facts > div{padding:3px 9px !important;}

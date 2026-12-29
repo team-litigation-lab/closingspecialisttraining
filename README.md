@@ -53,6 +53,10 @@ A deck is a folder: `decks/<deck>/NN.webp` (1280×720), `text.json` (each slide'
 
 The player wears the Training Portal's elevated look (`css/ln-deck.css`, the same file as the Lien Negotiator Track, with `js/ln-deck.js` drawing the progress track under Previous / Next), and `css/cs-elite.css` carries that language onto every module: the dashboard's Day cards (the navy-to-gold top rule, the dark-navy Start button with its gold keel), the lesson decks, the practice sessions, the guides, tools, handouts, process questions and the case activity: one card surface with the gold keel, one radius, pill buttons and tabs, mono tags, the orange focus ring. Design only; the checks hold every text to WCAG AA and every step to one screen.
 
+## 🔠 Bold text on every page
+
+Every word on every page is bold, as the 📘 Guides are: body text, notes, lists, table cells, buttons and tabs at 700, headings and labels at 800–900. What a trainee types (a field, an e-mail, the 📊 Net Sheet's cells) is 600, as are the Guide's letter templates and other monospace text (600 is that font's heaviest); a field's placeholder keeps its lighter grey. Nothing on the site is lighter (`input,textarea,select` and `button` get those weights by default in `index.html`, so a new field or button can't fall back to the browser's thin 400). `.github/scripts/bold-pages.cjs` (CI) walks the sign-in page and, as a trainee and as a trainer, every step of every day, a question and its answer in every practice, a Knowledge Check to its result card, the Practice page and every Practice Lab activity, the 📁 Case Profile, the 🗂 Lien Desk and its pop-up windows, the 🏅 Scorecard(s), every 🛡 Admin tab and 🎧 Live Calls, and fails on any visible word or field lighter than that. The lesson slides are pictures of the Canva decks, so neither they nor the Canva decks change.
+
 ## 🏅 The Scorecard
 
 Every graded piece of the course in one place, against a pass mark of **80** (`js/cs-scorecard.js`):

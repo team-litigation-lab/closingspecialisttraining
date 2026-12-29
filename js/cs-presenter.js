@@ -17,7 +17,7 @@ const CSS = `
 body{font-family:'League Spartan','Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;background:linear-gradient(135deg,#1E2340 0%,#2B3158 60%,#353C68 100%);color:#fff;display:flex;flex-direction:column;}
 header{display:flex;align-items:center;gap:14px;padding:10px 18px;border-bottom:3px solid #DB8437;background:#1A1F38;}
 header b{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#F5C99A;}
-header .where{flex:1;min-width:0;font-size:14px;font-weight:600;color:#D9DCEA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+header .where{flex:1;min-width:0;font-size:14px;font-weight:700;color:#D9DCEA;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .pill{border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;background:rgba(219,132,55,.18);border:1.5px solid rgba(240,192,138,.75);color:#fff;}
 .clock{font-family:'IBM Plex Mono',monospace;}
 main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;padding:16px 18px;}

@@ -163,35 +163,35 @@
 
   const CSS = `
 .cp{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:12px;font-family:'Plus Jakarta Sans', Inter, system-ui, sans-serif;}
-.cp-admin{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:8px 14px;font-size:13.5px;color:#1E293B;font-weight:600;}
+.cp-admin{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:8px 14px;font-size:13.5px;color:#1E293B;font-weight:700;}
 .cp-assign{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-left:auto;padding-left:14px;border-left:1px solid #BFDBFE;font-size:13.5px;color:#1E293B;}
 .cp-assign select{padding:5px 8px;border-radius:8px;border:1px solid #CBD5E1;font:inherit;min-width:240px;}
 .cp-assign-btn{background:#B45309;color:#fff;border:0;border-radius:9999px;padding:7px 16px;font:inherit;font-weight:800;cursor:pointer;}
 .cp-assign-btn:hover{background:#92400E;}
-.cp-assign-who{color:#475569;font-weight:600;min-width:0;overflow-wrap:anywhere;}
+.cp-assign-who{color:#475569;font-weight:700;min-width:0;overflow-wrap:anywhere;}
 @media (max-width:560px){ .cp-assign{margin-left:0;padding-left:0;border-left:0;width:100%;min-width:0;} .cp-assign select{min-width:0;width:100%;max-width:100%;} .cp-admin{min-width:0;} .cp-admin > *{min-width:0;max-width:100%;} }
 .cp-unassign{border:0;background:none;color:#B91C1C;cursor:pointer;font-weight:800;padding:0 2px;}
 .cp-foot{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:6px 0 4px;}
 .cp-back{font-size:17px !important;padding:11px 26px !important;}
-.cp-foot span{color:#475569;font-size:14px;font-weight:600;}
+.cp-foot span{color:#475569;font-size:14px;font-weight:700;}
 .cp-admin select{margin-left:6px;padding:4px 8px;border-radius:8px;border:1px solid #CBD5E1;font:inherit;}
 .cp-hero{display:flex;gap:20px;align-items:center;background:#1A2238;border-radius:14px;padding:18px 24px;color:#fff;box-shadow:0 10px 30px -18px rgba(26,34,56,.7);background-image:radial-gradient(circle at 100% 50%, rgba(217,119,36,.25), transparent 45%);}
 .cp-emblem{width:88px;height:88px;flex:none;border-radius:10px;border:1.5px solid #E8B84B;background:#1E2742;display:grid;place-items:center;font-size:44px;}
 .cp-hero h1{font-family:Merriweather, Georgia, serif;font-weight:700;font-size:clamp(22px, 2vw, 28px);color:#fff;margin:0 0 4px;}
-.cp-sub{margin:0 0 4px;color:#E2E8F0;font-size:14.5px;font-weight:600;}
-.cp-epi{margin:0;color:#E8B84B;font-size:13px;font-weight:600;font-style:italic;}
+.cp-sub{margin:0 0 4px;color:#E2E8F0;font-size:14.5px;font-weight:700;}
+.cp-epi{margin:0;color:#E8B84B;font-size:13px;font-weight:700;font-style:italic;}
 .cp-tabs{display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:10px;}
 .cp-tabs button{height:40px;border-radius:10px;border:1px solid #E2E8F0;background:#fff;color:#1A2238;font:700 12.5px 'Plus Jakarta Sans', Inter, sans-serif;cursor:pointer;padding:0 6px;line-height:1.15;}
 .cp-tabs button:hover{border-color:#E8B84B;}
 .cp-tabs button.on{background:#1A2238;color:#fff;border-color:#1A2238;}
-.cp-card{background:#fff;border-radius:14px;border:1px solid #E2E8F0;border-top:3px solid #E8B84B;box-shadow:0 4px 20px rgba(26,34,56,.06);padding:20px 28px;color:#1E293B;font-size:15px;line-height:1.6;font-weight:500;}
+.cp-card{background:#fff;border-radius:14px;border:1px solid #E2E8F0;border-top:3px solid #E8B84B;box-shadow:0 4px 20px rgba(26,34,56,.06);padding:20px 28px;color:#1E293B;font-size:15px;line-height:1.6;font-weight:700;}
 .cp-eye{font-size:12px;font-weight:700;color:#B45309;}
 .cp-card h2{font-family:Merriweather, Georgia, serif;font-weight:700;font-size:21px;color:#1A2238;margin:4px 0 12px;}
 .cp-card h4{margin:12px 0 4px;color:#1A2238;font-size:15px;}
 .cp-card p{margin:0 0 10px;}
 .cp-hl{color:#B45309;font-weight:700;}
 .cp-kv{display:grid;grid-template-columns:minmax(140px, max-content) 1fr;gap:4px 18px;margin:0 0 10px;}
-.cp-kv dt{color:#64748B;font-weight:700;font-size:13.5px;} .cp-kv dd{margin:0;font-weight:600;}
+.cp-kv dt{color:#64748B;font-weight:700;font-size:13.5px;} .cp-kv dd{margin:0;font-weight:700;}
 @media (max-width:600px){ .cp-kv{grid-template-columns:minmax(0,1fr);gap:0;} .cp-kv dd{margin:0 0 8px;overflow-wrap:anywhere;} }
 .cp-list{margin:0 0 10px;padding-left:20px;} .cp-list li{margin:3px 0;}
 .cp-note{background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:8px 12px;font-size:14px;}
