@@ -97,6 +97,20 @@ Every day has a scored practice session, played on the stage as one of the day's
   - **The trainer** sees, under 📊 Checks & Simulations, every check and simulation with its pass rate, the most-missed questions, the wrong answer given most and **🚩 Reported by trainees** (who sent each report, when, what's wrong and their note). ✍️ Answers shows what the trainee answered under each miss.
   - **An answer in progress stays put**: a desk job's writing review that comes back after the trainee has moved on (a second after submitting with the AI off, several seconds with it on) doesn't redraw a question-by-question activity or a field being typed in. It shows on the next page they open (`redrawLate` in `js/cs-jobs.js`).
   - `.github/scripts/practice-rounds.cjs` and `.github/scripts/review-hub.cjs` check all of this in a browser.
+- **🧮 Number drills: the job's sums on fresh figures** (`js/cs-practice.js`, not graded). From the Practice page's **Any day** row, a window over the page offers six drills. Each is the calculation a lesson teaches, and opens on that lesson's day:
+
+  | Drill | Opens | What the trainee works out | 📖 The slide |
+  |---|---|---|---|
+  | 🧾 Square a lien ledger | Day 1 | the charges, the balance from the ledger's credits and the PIP log, and how far the ledger's Balance due is off | `lv-essentials#19` |
+  | 🩺 Audit a health plan's lien | Day 2 | the itemization's total, the corrected lien without the unrelated charge (one from before the date of loss, or a visit that has nothing to do with the injuries), and the lien with a claim added | `hs-essentials#40` |
+  | 🏛 Medicare's final demand | Day 3 | the related conditional payments once the unrelated claims are disputed, the procurement share, and the Final Demand estimate, worked as in the MediTrak™ portal simulation (`CS_PRACTICE.demandStep`) | `erisa-key#23`, the Medicaid guide's *Medicaid vs. Medicare* |
+  | ➗ A pro-rata reduction | Day 4 | the procurement share (fee + costs ÷ gross), the pro-rata ask, and a percentage counter | `settlement-key#26`, `reductions-key#7` |
+  | 📊 The Net Sheet | Day 4 | the fee at 33⅓%, the client's net, and the net at a new offer | `settlement-key#35` |
+  | 🏦 Final sheet and trust | Day 5 | the costs, the bills and liens, the client's net, and what the trust ledger holds while a payoff letter is outstanding | `closing-key#5`, `#7`, `#16` |
+
+  A round is two cases (or **🎲 Any**: two drills the trainee has opened), each with its papers in the case file beside the questions, drawn from a seed, so the figures are new every round. The papers read as they do at work: each dated after its last entry, the care in the order it was given, an email showing its sender once, and each amount on its own line. The review shows the math, and the lessons behind the misses open over the window. **New figures** deals another round. Results are kept by drill on the trainee's account (`progress.drills`). A trainer opens every drill.
+- **🎲 Mixed review: questions across days** (`js/cs-practice.js`, not graded): ten questions from the Knowledge Checks the trainee has taken, in a new mix. Up to half are the misses still to get right on those checks, and each question says which day's check it is from. A miss answered right is ticked off on its own check, as a 🎯 practice round does, so 🔁 Go over what you missed counts it. A question reported (🚩) from the mix's review goes against its own check. It opens from the **Any day** row and from 🔁 Go over what you missed (`progress.mix`).
+  - Both windows take the keys (an answer's number, Enter) when nothing is open over them. A screen reader hears them in the window, and an empty figure is flagged in the step itself. The trainer sees both under 📊 Checks & Simulations (who drilled, the rounds, the mixed reviews, the misses put right and % right by calculation for the batch) and in each trainee's ✍️ Answers. `.github/scripts/drills-mix.cjs` checks it all in a browser, the figures of every drill over 300 seeds included.
 
 ## 🔒 Day locks, as in the Property Damage course
 
@@ -106,7 +120,7 @@ A trainee's **Day N+1 opens once Day N is complete**: its lessons, its Practice 
 
 The 🧪 **Practice** page is laid out as the Case Management course's (`js/cs-practice-days.js`, styles under "The Practice page, as CM's" in `css/cs-academy.css`):
 
-- the title bar with your 🗂 CaseWorX case and **Open my case** (the case comes first), then an **Any day** row: ✉️ Email (*with ✍️ Drafts and the 📁 Case File tab*) and 📊 Net Sheet. As on the Practice Lab's 🧰 Your tools, there is no ✍️ Drafting Tool, 📁 Case File or 📇 Case Profile chip of its own: ✍️ Drafts are inside ✉️ Email, the case's documents are in the 📁 Case File tab beside it, and the Case Profile is in the top bar;
+- the title bar with your 🗂 CaseWorX case and **Open my case** (the case comes first), then an **Any day** row: ✉️ Email (*with ✍️ Drafts and the 📁 Case File tab*), 📊 Net Sheet, 🧮 Number drills and 🎲 Mixed review (each in a window; see *Practice sessions and simulations* above). As on the Practice Lab's 🧰 Your tools, there is no ✍️ Drafting Tool, 📁 Case File or 📇 Case Profile chip of its own: ✍️ Drafts are inside ✉️ Email, the case's documents are in the 📁 Case File tab beside it, and the Case Profile is in the top bar;
 - once a Knowledge Check or simulation has misses, a one-line **🔁 Go over what you missed** strip (see *Learning from the misses* above). Its **Open** shows each activity's misses, review and practice round, and the lessons behind them, in a window over the page;
 - **Day 1–5 tabs** (each says how many of the day's activities are done); the page shows one day at a time, starting on the trainee's current day (the first day not finished), and remembers the day picked in this browser;
 - for the picked day, **one 🛠 Tools for this session row**: each tool the day's activities are worked in, once, opening on the first of the day's activities worked in it (a job's Lien Desk tab, or a simulation's portal). A job's ✍️ Drafts and 📁 Case File steps are worked in ✉️ Email's window, so Email says *with ✍️ Drafts* when one of the day's jobs drafts a letter and *the 📁 Case File tab* when one opens the documents (documents read in any of the case's windows count for every job);
@@ -221,7 +235,7 @@ Everything is in `LSH_KV` under the **`cs:`** prefix, so it never mixes with Lie
 - `trainee:<id>`: the trainee (name + Batch ID), `approved`, `lastActive`, and **`dayProgress`**, one entry per day, which the Portal's progress and attendance pages read.
 - `checkin:<date>:<id>`: the automatic Time In on a trainee's first visit of the day.
 - `settings:course`: the admin's replacement addresses, by module id (Admin → Course links).
-- `progress:<id>`: the trainee's work (answers, practice, the Lien Desk) and `calls`, each 🎧 Live Call's debriefs: `{ <situation>: { n, best, last, at, runs: [the last 5] } }`.
+- `progress:<id>`: the trainee's work (answers, practice, the Lien Desk) and `calls`, each 🎧 Live Call's debriefs: `{ <situation>: { n, best, last, at, runs: [the last 5] } }`. Ungraded practice is kept there too: `drills` (`{ runs, at, last: [right, of], types: { <drill>: [right, tried] } }`) and `mix` (`{ runs, at, last, fixed }`).
 - `aiuse:<date>:<id>` (AI writing reviews), `aicall:<date>:<id>` and `aicallturn:<date>:<id>` (🎧 Live Calls' debriefs and lines): the day's AI use, kept 2 days.
 - `aicalldeb:<id>:<debrief id>`: a 🎧 Live Calls debrief, kept 6 hours so its retry returns the same answer, counted once.
 

@@ -215,7 +215,20 @@ function kcsHtml(k){
       <div class="eash-kc-stats"><span>Taken <b>${recs.length}</b> of ${list.length}</span><span class="${tone(rate)}">${kc ? "Passed" : "Scored 80+"} <b>${passed}</b>${fin(rate) ? ` (${rate}%)` : ""}</span><span class="${tone(best)}">Average best <b>${fin(best) ? best : "—"}</b></span></div>
       ${top.length ? `<p class="eash-kc-h">Most missed on the last attempt</p><ol class="eash-kc-miss">${top.map(([q, c]) => `<li><b title="Trainees who missed it on their last attempt">${c} of ${seen.length}</b> ${E(q)}${wrong(q, c)}</li>`).join("")}</ol>`
         : `<p class="eash-kc-none">${!recs.length ? "Not taken yet." : seen.length ? `✅ No ${kc ? "question" : "step"} missed on the trainees' last attempts.` : `The most-missed ${kc ? "questions" : "steps"} fill in from each trainee's next attempt.`}</p>`}${repList}
-    </article>`; }).join("")}</div>`;
+    </article>`; }).join("")}${drillsHtml(list)}</div>`;
+}
+// 🧮 Number drills and 🎲 mixed reviews (js/cs-practice.js, not graded): who practised, how often, and what's right in each
+// calculation across the batch (progress:<id> drills: { runs, types: { <drill>: [right, tried] } } and mix: { runs, fixed })
+function drillsHtml(list){
+  const kinds = window.CSPractice && window.CSPractice.kinds ? window.CSPractice.kinds() : [];
+  if(!kinds.length) return "";
+  const P = (r) => (S().progress || {})[r.id] || {}, ok = (x) => x && typeof x === "object" && fin(Number(x.runs)) && Number(x.runs) > 0;
+  const dr = list.map((r) => P(r).drills).filter(ok), mx = list.map((r) => P(r).mix).filter(ok), tot = (a, f) => a.reduce((n, x) => n + (fin(Number(x[f])) ? Number(x[f]) : 0), 0);
+  return `<article class="eash-kc eash-kc-dr"><h4>🧮 Number drills &amp; 🎲 mixed reviews <small>fresh figures, and questions across days · not graded</small></h4>
+    <div class="eash-kc-stats"><span>Drilled <b>${dr.length}</b> of ${list.length}</span><span>Drill rounds <b>${tot(dr, "runs")}</b></span><span>Mixed reviews <b>${tot(mx, "runs")}</b> by ${mx.length}</span><span>Misses put right in a mix <b>${tot(mx, "fixed")}</b></span></div>
+    <p class="eash-kc-h">Right, by calculation (every round in the batch)</p><ol class="eash-kc-miss eash-kc-drl">${kinds.map((x) => {
+      const g = dr.map((d) => (d.types || {})[x.k]).filter((t) => Array.isArray(t) && fin(t[0]) && fin(t[1]) && t[1] > 0), right = g.reduce((a, t) => a + t[0], 0), n = g.reduce((a, t) => a + t[1], 0), pc = n ? Math.round(100 * right / n) : null;
+      return `<li data-k="${E(x.k)}"><span class="eash-drl-pc ${tone(pc)}">${fin(pc) ? pc + "%" : "—"}</span> ${E(x.icon + " " + x.name)} <small class="eash-kc-gave">Day ${x.day} lesson · ${n ? `${right} of ${n} right · ${g.length} trainee${g.length === 1 ? "" : "s"}` : "not drilled yet"}</small></li>`; }).join("")}</ol></article>`;
 }
 
 const SUBS = [["cards", "🏅 Scorecards"], ["ranks", "🏆 Rankings & Progress Report"], ["people", "👥 Trainees & Actions"], ["sheet", "📋 Batch Sheet"], ["weekly", "📈 Weekly Progress & Ranking"], ["kcs", "📊 Checks & Simulations"]];
@@ -331,6 +344,8 @@ const st = document.createElement("style"); st.id = "lsh-admin-shell"; st.textCo
 .eash-kc-miss{margin:0;padding-left:22px;}
 .eash-kc-miss li{padding:6px 0;border-top:1px solid #E4E7EF;font-size:14.5px;font-weight:700;color:#141A2E;line-height:1.4;}
 .eash-kc-miss li:first-child{border-top:0;}
+.eash-kc-drl{list-style:none;padding-left:0;} .eash-drl-pc{display:inline-block;min-width:54px;margin-right:6px;padding:2px 8px;border-radius:999px;text-align:center;font-weight:900;background:#F1F3F4;color:#1A2238;}
+.eash-drl-pc.eash-hi{background:#E6F4EA;color:#0B5D1E;} .eash-drl-pc.eash-mid{background:#FFF4E0;color:#7A4B00;} .eash-drl-pc.eash-lo{background:#FCE8E6;color:#A50E0E;}
 .eash-kc-miss li b{display:inline-block;margin-right:6px;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:800;background:#FCE8E6;color:#A50E0E;white-space:nowrap;}
 .eash-kc-none{margin:12px 0 0;font-size:14px;font-weight:700;color:#1A2238;}
 .eash-kc-gave{display:block;margin-top:3px;font-size:13.5px;font-weight:700;color:#7A4B00;}

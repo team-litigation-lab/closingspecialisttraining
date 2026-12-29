@@ -512,7 +512,11 @@ window.CS_PRACTICE = {
   const tidy = (t) => String(t == null ? "" : t).replace(/[‐-―−]/g, "-").replace(/\s+/g, " ").trim();
   const sims = () => window.CS_PRACTICE;
   const runs = {};   // module id -> { at, got: [[earned, worth] per step], answered, input }
-  function simOf(m){ return sims()[m.sim]; }
+  // 🧮 / 🎲 Practice in a window that isn't one of a day's steps (number drills, a mixed review: see below): VIRT[id] = { m: the
+  // activity, sim: its questions (drawn when it opens), intro, done, save }. Each is played by this same engine, never graded.
+  const VIRT = {};
+  const mod = (id) => (VIRT[id] && VIRT[id].m) || (window.moduleById && window.moduleById(id));
+  function simOf(m){ return (m && VIRT[m.id] && VIRT[m.id].sim) || sims()[m.sim]; }
   function steps(sim){ return sim.scenarios.flatMap((s, si) => s.steps.map((st, k) => ({ si, k, st }))).map((x, i) => Object.assign(x, { i })); }
   /* 🔀 The questions a run asks, in its order (r.ord: indices into steps). A Knowledge Check taken again asks each part's
      questions in a new order (the parts keep theirs, so the process questions stay last); a 🎯 practice round (r.drill)
@@ -536,13 +540,15 @@ window.CS_PRACTICE = {
      is graded (practice[<module id>] then holds the result). */
   const KEEP = ["at", "got", "answered", "input", "raw", "started", "pick", "perm", "mix", "ord", "drill", "ans"];
   function keep(id){
-    const st = window.state, m = window.moduleById && window.moduleById(id); if(!st || st.isAdmin || !st.progress || !m) return;
+    if(VIRT[id]) return;   // (🧮 / 🎲 a round of a few questions, played in one go: not kept)
+    const st = window.state, m = mod(id); if(!st || st.isAdmin || !st.progress || !m) return;
     const r = runs[id], o = { sim: m.sim, rev: (simOf(m) || {}).rev || 0, saved: new Date().toISOString() }; KEEP.forEach((k) => { if(r[k] != null) o[k] = r[k]; });
     st.progress.inProgress = Object.assign({}, st.progress.inProgress || {}, { [id]: o });
     if(typeof window.saveProgress === "function") window.saveProgress();
   }
   function kept(id){
-    const st = window.state, m = window.moduleById && window.moduleById(id), o = st && !st.isAdmin && st.progress && (st.progress.inProgress || {})[id];
+    if(VIRT[id]) return null;
+    const st = window.state, m = mod(id), o = st && !st.isAdmin && st.progress && (st.progress.inProgress || {})[id];
     // (a run of an older version of the sim, before its questions changed (rev), starts over: its answers were to other questions)
     if(!o || !m || o.sim !== m.sim || !simOf(m) || (o.rev || 0) !== (simOf(m).rev || 0) || !(o.at >= 0 && o.at < plan(simOf(m), o).length)) return null;
     const r = { at: 0, got: [], answered: false, input: null }; KEEP.forEach((k) => { if(o[k] != null) r[k] = o[k]; });
@@ -608,7 +614,7 @@ window.CS_PRACTICE = {
       const cont = docs.length && (/^\d{2}\/\d{2}\/\d{4}\s/.test(t) || /^["“…]/.test(t) || /^[A-Z][\w &'.]+\s·\s.*\$/.test(t) && docs[docs.length - 1].kind === "ledger");
       if(cont) return docs[docs.length - 1].lines.push(t);
       const kind = docKind(t), m = /^(.{3,70}?)(:|\s·\s|,\s(?=dated))/.exec(t);
-      docs.push({ kind, title: (m && !/^\d{2}\/\d{2}\/\d{4}$/.test(m[1].trim()) ? m[1] : t.slice(0, 48) + (t.length > 48 ? "…" : "")).replace(/^(fax|email|e-mail|letter|notice) from /i, ""), lines: [t] });
+      docs.push({ kind, title: (m && !/^\d{2}\/\d{2}\/\d{4}$/.test(m[1].trim()) ? m[1] : t.slice(0, 48) + (t.length > 48 ? "…" : "")).replace(/^(fax|email|e-mail|letter|notice) from /i, "").replace(/^\w/, (c) => c.toUpperCase()), lines: [t] });
     });
     return { head, docs };
   }
@@ -616,7 +622,11 @@ window.CS_PRACTICE = {
     const [ic, label] = KIND[d.kind], date = (d.lines.join(" ").match(DATE) || [""])[0];
     const from = (/from ([^,:·"]+)/i.exec(d.lines[0]) || /^([^:·,']+?)(?:'s|:| ·)/.exec(d.lines[0]) || ["", d.title])[1].trim();
     const body = d.lines.map(fileLine).join("");
-    if(d.kind === "email") return `<div class="pp pp-email"><div class="pp-mailh"><b>${E(from)}</b><span>${E(date || "Today")}</span><div class="pp-subj">${E(d.title)}</div><small>to me ▾</small></div><div class="pp-b">${body}</div></div>`;
+    // (an email shows its sender once: the body is the message itself, and a subject that only repeats the sender isn't shown)
+    if(d.kind === "email"){
+      const msg = d.lines.map((l, i) => i ? l : l.replace(/^e-?mail from [^:"]+:\s*/i, "").replace(/^["“]([^"”]*)["”]$/, "$1")).filter((l) => l.trim()), who = from.charAt(0).toUpperCase() + from.slice(1);
+      return `<div class="pp pp-email"><div class="pp-mailh"><b>${E(who)}</b><span>${E(date || "Today")}</span>${d.title.toLowerCase() === from.toLowerCase() ? "" : `<div class="pp-subj">${E(d.title)}</div>`}<small>to me ▾</small></div><div class="pp-b">${msg.map(fileLine).join("")}</div></div>`;
+    }
     if(d.kind === "fax") return `<div class="pp pp-fax"><div class="pp-faxh"><b>FAX TRANSMITTAL</b><span>From: ${E(from)}</span><span>Date: ${E(date || "—")}</span><span>Pages: 1 of 1</span></div><div class="pp-b">${body}</div></div>`;
     if(d.kind === "release") return `<div class="pp pp-release"><div class="pp-rh">SETTLEMENT AND RELEASE AGREEMENT</div><div class="pp-b">${body}</div><div class="pp-sig"><span>Releasor</span><span>Date</span></div></div>`;
     if(d.kind === "form") return `<div class="pp pp-form"><div class="pp-fh">${E(d.title)}</div><div class="pp-b">${body}</div></div>`;
@@ -652,15 +662,17 @@ window.CS_PRACTICE = {
   function kcSheet(m, inner){
     const track = course().track || course().title || "Training";
     return `<div class="px-kcsheet"><header class="px-kc-hero"><span class="px-kc-eye">LSH NEXUS · ${E(String(track).toUpperCase())}</span>
-      <h2>✍️ ${E(kcName(m))}</h2><p>Answer every question; each one is graded as you go and your score saves to your account automatically. Finish it with ${E(String((window.CSScore || {}).PASS || 80))} or more before you end the module.</p></header>
+      <h2>${VIRT[m.id] ? E(VIRT[m.id].head) : `✍️ ${E(kcName(m))}`}</h2><p>${VIRT[m.id] ? E(VIRT[m.id].sub) : `Answer every question; each one is graded as you go and your score saves to your account automatically. Finish it with ${E(String((window.CSScore || {}).PASS || 80))} or more before you end the module.`}</p></header>
       <div class="px-kc-card">${inner}</div></div>`;
   }
   const sitesOf = (sim) => [sim.site, ...sim.scenarios.map((x) => x.site)].filter((x, i, a) => x && a.indexOf(x) === i);
   function html(m){
+    const v = VIRT[m.id];
+    if(v && (!v.sim || !run(m.id).started)) return v.intro(m);   // (🧮 / 🎲 what's in it, before a round starts)
     const sim = simOf(m);
     if(!sim) return `<div class="empty">This practice session isn't set up yet.</div>`;
     const r = run(m.id), all = plan(sim, r), prev = saved(m.id), kc = isCheck(sim);
-    if(r.at >= all.length) return doneHtml(m, sim, r);
+    if(r.at >= all.length) return v ? v.done(m, sim, r) : doneHtml(m, sim, r);
     if(r.at === 0 && !r.started && kc) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">0 of ${all.length} answered</span>${!prev ? `<span class="px-pill">Not started</span>` : prev.best >= PASS() ? `<span class="px-pill px-pill-done">✅ Passed · best ${Number(prev.best) || 0}</span>` : `<span class="px-pill px-pill-on">Not passed yet · best ${Number(prev.best) || 0}</span>`}</span></div>
       <div class="px-kc-intro"><p>${E(sim.intro)}</p>
       <p class="px-meta">${all.filter((x) => !x.st.proc).length} questions + ${all.filter((x) => x.st.proc).length} process questions · graded automatically, out of 100${prev ? ` · your best so far: <b>${prev.best}</b>` : ""}</p>
@@ -677,10 +689,10 @@ window.CS_PRACTICE = {
         ${st.proc ? `<div class="px-tag">🧭 Process question</div>` : ""}<p class="px-q">${E(st.q)}</p>${lookHtml(m, r, st)}${stepHtml(m, r, st)}</div>`
       : `<div class="px-card px-step px-app px-app-${app[0]}"><div class="px-app-bar"><span class="px-tl"><i></i><i></i><i></i></span><b>${app[1]}</b><span>${E(app[2])}</span></div><div class="px-app-body">${st.who ? channelHtml(st) : ""}
         <div class="px-move">Your move</div><p class="px-q">${E(st.q)}</p>${lookHtml(m, r, st)}${stepHtml(m, r, st)}</div></div>`;
-    if(kc) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${r.at + (r.answered ? 1 : 0)} of ${all.length} answered</span>${r.drill ? `<span class="px-pill px-pill-drill">🎯 Practice round · not graded</span>` : `<span class="px-pill px-pill-on">In progress</span><span class="px-kc-count">Score so far: ${scoreOf(r)}</span>`}</span></div>
-      <div class="px-kc-task"><span class="px-sq"></span>${st.proc ? "🧭 Process question" : "Question"} ${r.at + 1} <small>of ${all.length}</small></div>
+    if(kc) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${r.at + (r.answered ? 1 : 0)} of ${all.length} answered</span>${v || r.drill ? `<span class="px-pill px-pill-drill">${v ? v.pill : "🎯 Practice round · not graded"}</span>` : `<span class="px-pill px-pill-on">In progress</span><span class="px-kc-count">Score so far: ${scoreOf(r)}</span>`}</span></div>
+      <div class="px-kc-task"><span class="px-sq"></span>${st.proc ? "🧭 Process question" : "Question"} ${r.at + 1} <small>of ${all.length}</small>${st.fromDay ? ` <small class="px-from">· from Day ${Number(st.fromDay)}'s Knowledge Check</small>` : ""}</div>
       <div class="px-work px-work-kc">${task}</div>`);
-    return `<div class="px-head"><span class="mono">🎯 Scenario ${cur.si + 1} of ${sim.scenarios.length} ${dots(sim, r)} ${r.drill ? "Practice step" : "Step"} ${r.at + 1} of ${all.length}</span>${r.drill ? `<span class="px-pill px-pill-drill">🎯 Practice round · not graded</span>` : `<span class="mono">Score so far: ${scoreOf(r)}</span>`}</div>
+    return `<div class="px-head"><span class="mono">${v ? `${v.icon} Case` : "🎯 Scenario"} ${cur.si + 1} of ${sim.scenarios.length} ${dots(sim, r)} ${r.drill ? "Practice step" : "Step"} ${r.at + 1} of ${all.length}</span>${v || r.drill ? `<span class="px-pill px-pill-drill">${v ? v.pill : "🎯 Practice round · not graded"}</span>` : `<span class="mono">Score so far: ${scoreOf(r)}</span>`}</div>
       <div class="px-work${site ? " px-work-site" : ""}"><section class="px-file" aria-label="Case file"><div class="px-file-h">📂 Case file · <b>${E(sc.title)}</b></div>
         <div class="px-doc px-brief">${trayHtml(m.id, sc, r, steps(sim).filter((x) => x.st.issues && (x.i < cur.i || (x.i === cur.i && r.answered))).map((x) => x.st.issues))}</div></section>${task}</div>`;
   }
@@ -782,6 +794,7 @@ window.CS_PRACTICE = {
   const repOf = (id, st) => { const S = window.state, l = S && S.progress && Array.isArray(S.progress.reports) ? S.progress.reports : [], q = qKey(st); return l.find((x) => x && x.m === id && x.q === q) || null; };
   function repHtml(m, st, k){
     const S = window.state; if(!S || S.isAdmin || !S.progress || !(k >= 0)) return "";
+    if(VIRT[m.id]){ if(!st.from) return ""; m = { id: st.from }; k = st.fromK; }   // (🎲 on its own check; 🧮 a drill's figures are drawn fresh: nothing to report)
     const had = repOf(m.id, st);
     if(had) return `<p class="px-rep-sent">🚩 Reported to your trainer: ${E(Object.prototype.hasOwnProperty.call(REP, had.why || "") ? REP[had.why] : "Something else")}${had.note ? ` · “${E(had.note)}”` : ""}</p>`;
     return `<details class="px-rep"><summary>🚩 Something wrong with this question?</summary><div class="px-rep-b" data-id="${E(m.id)}" data-k="${k}" onchange="const e = this.querySelector('.px-rep-err'); if(e) e.hidden = true"><p class="px-rep-h">Tell your trainer what's wrong with it:</p>
@@ -838,7 +851,7 @@ window.CS_PRACTICE = {
   function taughtHtml(st, m){ const t = taughtOf(st, m); return t ? `<details class="px-rvw-src"><summary>📖 See the ${t.what} <small>${E(t.where)}</small></summary>${t.body}</details>` : ""; }
   // 📖 In a 🎯 practice round (not graded) the lesson that teaches the question is a click away, before and after answering
   function lookHtml(m, r, st){
-    const t = r && r.drill ? taughtOf(st, m) : null; if(!t) return "";
+    const t = r && (r.drill || VIRT[m.id]) ? taughtOf(st, m) : null; if(!t) return "";
     return `<p class="px-look"><button class="btn btn-sm btn-ghost" type="button" onclick="CSPractice.look('${m.id}')">📖 See the ${t.what} <small>${E(t.where)}</small></button></p>
       <dialog class="px-rvw-dlg px-look-dlg" id="px-look-${m.id}" aria-label="${E("The " + t.what + " that teaches this")}" onclick="if(event.target === this) this.close()"><div class="px-rvw-h"><b>📖 ${E(t.where)}</b><button class="btn btn-sm px-rvw-x" type="button" onclick="this.closest('dialog').close()">✕ Close</button></div><div class="px-look-b">${t.body}</div></dialog>`;
   }
@@ -920,6 +933,240 @@ window.CS_PRACTICE = {
       ${goHtml(m, sim, missedIx(sim, r), s >= pass)}<div class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${drillBtn(m, nMiss)}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Try again</button></div></div>`;
   }
 
+  /* 🧮 Number drills: the sums the job asks for, on fresh figures every round (not graded). Each drill is the calculation a
+     lesson teaches, and opens on that lesson's day: squaring a Final Lien Ledger (Day 1), auditing a health plan's lien (Day 2),
+     a pro-rata reduction and the Net Sheet (Day 4), the final sheet and the trust ledger (Day 5). A round is two cases, each
+     with its papers in the case file beside the questions; the review shows the math, and 📖 the slide that teaches it. The
+     figures come from a seed (drillCase(kind, seed)), so a case can be drawn again; the check plays them against their math.
+     What a trainee got right, by drill, is kept on their account (progress:<id> drills), for their trainer's 📊 view. */
+  const c2 = (x) => Math.round(x * 100) / 100;
+  const sumOf = (a) => c2(a.reduce((x, y) => x + y, 0));
+  const plus = (a) => a.map(money).join(" + ");
+  function rng(seed){ let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function dice(R){
+    const int = (lo, hi) => lo + Math.floor(R() * (hi - lo + 1));
+    const day0 = Date.UTC(2026, 0, 5) + int(0, 120) * 864e5;   // (a date of loss in 2026)
+    const at = (n) => { const d = new Date(day0 + n * 864e5); return `${String(d.getUTCMonth() + 1).padStart(2, "0")}/${String(d.getUTCDate()).padStart(2, "0")}/${d.getUTCFullYear()}`; };
+    return { int, at, one: (a) => a[int(0, a.length - 1)], amt: (lo, hi, step) => int(Math.ceil(lo / step), Math.floor(hi / step)) * step, cents: (lo, hi) => int(lo * 100, hi * 100) / 100,
+      mix: (a) => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = int(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; } };
+  }
+  // (each provider's services in the order a patient has them: the first is the first visit)
+  const PROVS = [["Riverton Spine & Rehab", ["Initial evaluation", "Physical therapy", "Therapeutic exercise", "Spinal decompression", "Re-evaluation"]],
+    ["Lakeside Chiropractic", ["Initial exam", "X-ray, cervical", "Chiropractic adjustment", "Therapeutic massage", "Re-exam"]],
+    ["Coastal Pain Center", ["Consult", "Lumbar ESI", "Trigger point injections", "Nerve block", "Follow-up"]],
+    ["Riverside Orthopedics", ["New patient consult", "Bracing", "Knee injection", "Follow-up visit", "Referral visit"]],
+    ["Metro Imaging", ["X-ray, lumbar", "CT head", "MRI lumbar spine", "MRI cervical spine"]]];
+  const PLANS = ["Global Health Blue-Shield", "Peach State Health Plan"];
+  const num = (q, answer, src, fb, x) => Object.assign({ t: "number", unit: "$", tol: 0.01, q, answer: c2(answer), src, fb }, x || {});
+  const CASE = {
+    // 🧾 Day 1 · lv-essentials#19: the Final Lien Ledger's charges, credits and balance, and a balance line that's off
+    square(T){
+      const [prov, serv] = T.one(PROVS), lines = [serv[0]].concat(T.mix(serv.slice(1)).slice(0, T.int(2, 3)).sort((x, y) => serv.indexOf(x) - serv.indexOf(y)));
+      let d = T.int(2, 12); const ch = lines.map((s) => { const x = { s, n: d, at: T.at(d), v: T.amt(150, 2400, 5) }; d += T.int(9, 28); return x; });
+      const total = sumOf(ch.map((x) => x.v)), two = T.int(0, 1) === 1;
+      const pip = [T.cents(total * 0.22, total * 0.34)].concat(two ? [T.cents(total * 0.06, total * 0.14)] : []), adj = T.amt(total * 0.04, total * 0.1, 5);
+      // (paid after the care it pays for: the first PIP payment after the first visit, a second after the last; the ledger runs by date)
+      const first = ch[0].n, last = ch[ch.length - 1].n, p0 = first + T.int(14, 30), p1 = Math.max(p0, last) + T.int(5, 30), a0 = first + T.int(20, 45);
+      const pipAt = [T.at(p0), T.at(p1)], adjAt = T.at(a0), bal = c2(total - sumOf(pip) - adj);
+      // (the ledger's Balance due: it leaves out the adjustment it lists, or a PIP payment it never posted)
+      const shown = two ? c2(total - pip[0] - adj) : c2(total - pip[0]), off = c2(shown - bal);
+      const rows = ch.map((x) => [x.n, `${x.at} · ${x.s} · ${money(x.v)}`]).concat([[p0 + 0.1, `${pipAt[0]} · PIP payment · −${money(pip[0])}`], [a0 + 0.2, `${adjAt} · Contractual adjustment · −${money(adj)}`]]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+      const printed = T.at(Math.max(last, p0, a0) + T.int(3, 20));
+      return { title: `John Doe · ${prov}'s Final Lien Ledger`, brief: [`Client: John Doe · DOL ${T.at(0)}`, `Final Lien Ledger, ${prov}, dated ${printed}:`, ...rows, `Balance due · ${money(shown)}`,
+          `PIP payment log, John Doe's auto carrier:`, ...pip.map((p, i) => `${pipAt[i]} · Paid ${prov} · ${money(p)}`)],
+        steps: [num(`Add up the charges on ${prov}'s Final Lien Ledger. What do they come to?`, total, "lv-essentials#19", `${plus(ch.map((x) => x.v))} = ${money(total)} in charges.`),
+          num(`Work the balance yourself: the charges, less every PIP payment in the PIP log and the contractual adjustment. What should it be?`, bal, "lv-essentials#19",
+            `${money(total)} − ${pip.map((p) => money(p) + " PIP").join(" − ")} − ${money(adj)} adjustment = ${money(bal)}.`),
+          num(`The ledger's Balance due says ${money(shown)}. How far off is it?`, off, "lv-essentials#19",
+            `${money(shown)} − ${money(bal)} = ${money(off)}: ${two ? `the ${pipAt[1]} PIP payment of ${money(pip[1])} in the PIP log isn't posted on the ledger` : `its Balance due leaves out the ${money(adj)} contractual adjustment it lists`}. Raise the ${money(off)} discrepancy with ${prov}, and ask for a corrected, signed and dated ledger.`)] };
+    },
+    // 🩺 Day 2 · hs-essentials#40: the health plan's itemization, what's unrelated to the accident, and the corrected lien
+    audit(T){
+      // (the ER or the ambulance on the date of loss, then the follow-up care)
+      const plan = T.one(PLANS), rel = [T.one(["Emergency department", "Ambulance"])].concat(T.mix(["Orthopedic visit", "Physical therapy", "MRI lumbar spine", "Pain management consult"]).slice(0, T.int(2, 3)));
+      let d = 0; const items = rel.map((s, i) => { const x = { s, n: d, at: T.at(d), v: i === 0 ? T.amt(900, 4800, 5) : T.amt(160, 1900, 5) }; d += i ? T.int(6, 24) : T.int(3, 14); return x; });
+      const before = T.int(0, 1) === 1, pre = before ? { s: T.one(["Annual physical", "Dermatology visit", "Allergy consult", "Eye exam"]), n: -T.int(20, 200) }
+        : { s: T.one(["Routine eye exam", "Allergy consult", "Annual physical", "Flu shot"]), n: T.int(2, d - 1) + 0.5 };
+      pre.at = T.at(Math.floor(pre.n)); pre.v = T.amt(95, 460, 5);
+      const lines = items.concat([pre]).sort((x, y) => x.n - y.n), dated = T.at(d + T.int(10, 40));
+      const total = sumOf(lines.map((x) => x.v)), fixed = c2(total - pre.v), add = { s: T.one(["Orthopedic follow-up", "Physical therapy", "Pain management visit", "X-ray, lumbar"]), at: T.at(d + T.int(45, 70)), v: T.amt(180, 1600, 5) };
+      return { title: `John Doe · ${plan}'s lien`, brief: [`Client: John Doe · Date of loss: ${T.at(0)} · Injuries: neck and low back`, `${plan}'s itemization, dated ${dated}, asserts a lien for these dates of service:`, ...lines.map((x) => `${x.at} · ${x.s} · ${money(x.v)}`)],
+        steps: [num(`Add up ${plan}'s itemization. What does the lien come to, as asserted?`, total, "hs-essentials#40", `${plus(lines.map((x) => x.v))} = ${money(total)}.`),
+          num(`Audit it against the date of loss, ${T.at(0)}, and John's injuries. What should ${plan}'s corrected lien be?`, fixed, "hs-essentials#40",
+            `The ${pre.at} ${pre.s.toLowerCase()} (${money(pre.v)}) ${before ? "is before the accident" : "has nothing to do with John's neck and back"}, so it's unrelated. ${money(total)} − ${money(pre.v)} = ${money(fixed)}. Send a Request for Removal, and get the corrected lien in writing.`),
+          num(`${plan}'s corrected ledger takes off the ${pre.s.toLowerCase()} and adds a ${add.s.toLowerCase()} claim of ${money(add.v)} (${add.at}). What is the lien now?`, fixed + add.v, "hs-essentials#40",
+            `${money(fixed)} + ${money(add.v)} = ${money(fixed + add.v)}. Save the corrected ledger and update the lien amount.`)] };
+    },
+    // 🏛 Day 3 · erisa-key#23 and the Medicaid guide's "Medicaid vs. Medicare": Medicare's related conditional payments after the
+    // dispute, the procurement share, and the Final Demand estimate, worked as MediTrak's (js/portal-practice.js: CS_PRACTICE.demandStep)
+    medicare(T){
+      // (the ER on the date of loss, then the follow-up care)
+      const rel = [["Metro General ER", "neck strain"]].concat(T.mix([["Metro Imaging", "MRI, cervical spine"], ["Riverton Spine & Rehab", "physical therapy"], ["Riverside Orthopedics", "cervical sprain follow-up"], ["Coastal Pain Center", "lumbar ESI"], ["Lakeside Chiropractic", "chiropractic care"]]).slice(0, T.int(2, 3)));
+      let d = 0; const care = rel.map((x, i) => { const y = { who: x[0], what: x[1], n: d, at: T.at(d), v: i === 0 ? T.amt(1200, 4800, 5) : T.amt(400, 3600, 5) }; d += T.int(8, 30); return y; });
+      const pre = Object.assign({ n: -T.int(30, 200), v: T.amt(150, 1400, 5) }, T.one([{ who: "Valley Endocrinology", what: "diabetes management" }, { who: "Harbor Cardiology", what: "blood pressure follow-up" }]));
+      const off = Object.assign({ n: T.int(10, d + 20), v: T.amt(150, 900, 5) }, T.one([{ who: "Clear Vision Eye Care", what: "routine eye exam" }, { who: "Lakeview Dermatology", what: "skin rash" }, { who: "Metro Family Practice", what: "flu shot" }]));
+      pre.at = T.at(pre.n); off.at = T.at(off.n);
+      const lines = care.concat([pre, off]).sort((x, y) => x.n - y.n), total = sumOf(lines.map((x) => x.v)), related = sumOf(care.map((x) => x.v)), cpl = T.at(Math.max(d, off.n) + T.int(15, 45));
+      const S = T.amt(25000, 90000, 500), fee = c2(S / 3), costs = T.cents(300, 2500), bp = Math.round((fee + costs) / S * 10000);
+      const guide = "guide:d3-medicaid-guide#Medicaid vs. Medicare", demand = (window.CS_PRACTICE || {}).demandStep;
+      return { title: `John Doe · Medicare's Final Demand`, brief: [`Client: John Doe · DOL ${T.at(0)} · Injuries: neck and back`, `Conditional Payment Letter, Medicare, dated ${cpl}: total conditional payments ${money(total)}`,
+          ...lines.map((x) => `${x.at} · ${x.who}: ${x.what} · ${money(x.v)}`), `Settlement release: total settlement ${money(S)}`, `Retainer: attorney fee 33⅓% · ${money(fee)}`, `Case costs ledger: records, filing fees and postage · ${money(costs)}`],
+        steps: [num(`Dispute what's unrelated to the accident. After the dispute, what are Medicare's related conditional payments?`, related, "erisa-key#23",
+            `The ${pre.at} ${pre.what} was before the accident, and the ${off.at} ${off.what} has nothing to do with John's neck and back. ${plus(care.map((x) => x.v))} = ${money(related)} (${money(total)} − ${money(pre.v)} − ${money(off.v)}).`),
+          num(`What share of the settlement went to procurement costs, the attorney fee plus the case costs? Answer as a percentage, to two decimals.`, bp / 100, guide,
+            `(${money(fee)} + ${money(costs)}) ÷ ${money(S)} = ${(bp / 100).toFixed(2)}%.`, { unit: "%", tol: 0.02 }),
+          demand ? Object.assign(demand({ related, fees: fee, costs, settlement: S }), { src: guide })
+            : num(`Before the letter arrives, estimate the Final Demand. Medicare takes off its share of the procurement costs: related payments × (1 − (fees + costs) ÷ settlement).`, Math.round(Math.round(related * 100) * (10000 - bp) / 10000) / 100, guide,
+              `${money(related)} × (1 − ${(bp / 10000).toFixed(4)}) = ${money(Math.round(Math.round(related * 100) * (10000 - bp) / 10000) / 100)}.`, { tol: c2(Math.max(0.5, related * 0.0001)) })] };
+    },
+    // ➗ Day 4 · settlement-key#26: the procurement share, the pro-rata ask, and a percentage counter (reductions-key#7)
+    prorata(T){
+      const S = T.amt(15000, 60000, 500), fee = c2(S / 3), costs = T.cents(250, 1400), B = T.amt(1500, 9000, 5), prov = T.one(PROVS)[0], pc = T.one([20, 25, 30, 35, 40]);
+      const net = c2(S - fee - costs), share = Math.round((fee + costs) / S * 10000) / 100, ask = c2(B * net / S), cut = c2(B * (1 - pc / 100));
+      return { title: `John Doe · ${prov}'s reduction`, brief: [`Client: John Doe · BI settlement: ${money(S)} · Fee (33⅓%): ${money(fee)}`, `Case costs: ${money(costs)}`, `Balance letter, ${prov}: ${money(B)} for John Doe's treatment, asked in full`],
+        steps: [num(`What share of the settlement goes to procurement costs, the fee plus the case costs? Answer as a percentage, to two decimals.`, share, "settlement-key#26",
+            `(${money(fee)} + ${money(costs)}) ÷ ${money(S)} = ${share.toFixed(2)}%.`, { unit: "%", tol: 0.02 }),
+          num(`What payoff do you ask ${prov} for, pro rata?`, ask, "settlement-key#26", `${money(S)} − ${money(fee)} − ${money(costs)} = ${money(net)}. ${money(B)} × ${money(net)} ÷ ${money(S)} = ${money(ask)}: the ask, with the math in writing.`, { tol: 0.5 }),
+          num(`${prov} won't go pro rata, but offers a ${pc}% reduction of its ${money(B)} instead. What would the bill be?`, cut, "reductions-key#7", `${money(B)} × (1 − ${pc / 100}) = ${money(cut)}. Get the agreed figure in writing before it goes on the final sheet.`)] };
+    },
+    // 📊 Day 4 · settlement-key#35: the Net Sheet: the fee, the client's net, and the net at a new offer
+    net(T){
+      const S = T.amt(20000, 75000, 500), costs = T.cents(250, 1200), lien = T.cents(600, 4000), pay = T.cents(1500, 9000), S2 = S + T.amt(2500, 10000, 500);
+      const fee = c2(S / 3), fee2 = c2(S2 / 3), n1 = c2(S - fee - costs - lien - pay), n2 = c2(S2 - fee2 - costs - lien - pay);
+      return { title: `John Doe · the offer: ${money(S)}`, brief: [`Client: John Doe · BI claim · Fee agreement: 33⅓%`, `Email from the adjuster: "We can offer ${money(S)} to settle John Doe's bodily injury claim."`,
+          `Figures for the Net Sheet, John Doe's case:`, `Case costs · ${money(costs)}`, `Agreed health lien · ${money(lien)}`, `Agreed provider payoffs · ${money(pay)}`],
+        steps: [num(`Start the Net Sheet: what is the attorney fee at ${money(S)}?`, fee, "settlement-key#35", `${money(S)} × 33⅓% = ${money(fee)}.`),
+          num(`What would John net at ${money(S)}?`, n1, "settlement-key#35", `${money(S)} − ${money(fee)} − ${money(costs)} − ${money(lien)} − ${money(pay)} = ${money(n1)}.`),
+          num(`The attorney counters, and the adjuster comes back at ${money(S2)}. Prepare the Net Sheet at the new figure: what would John net?`, n2, "settlement-key#35",
+            `Fee: ${money(S2)} × 33⅓% = ${money(fee2)}. ${money(S2)} − ${money(fee2)} − ${money(costs)} − ${money(lien)} − ${money(pay)} = ${money(n2)}.`)] };
+    },
+    // 🏦 Day 5 · closing-key#5, #7 and #16: the final sheet's costs, bills and liens, the client's net, and what the trust ledger holds
+    trust(T){
+      const S = T.amt(20000, 75000, 500), fee = c2(S / 3), plan = T.one(PLANS), [p1, p2] = T.mix(PROVS.map((x) => x[0])).slice(0, 2);
+      const cost = T.mix([["medical records", T.cents(80, 420)], ["police report", T.one([10, 15, 25])], ["filing fee", T.one([150, 225, 350])], ["postage", T.cents(8, 40)]]).slice(0, 3);
+      const C = sumOf(cost.map((x) => x[1])), L = T.cents(600, 4000), P1 = T.cents(1200, 6000), P2 = T.cents(600, 3000), bills = sumOf([L, P1, P2]), net = c2(S - fee - C - bills);
+      // (each paper on its own: the cost ledger's lines, the plan's final lien letter, one provider's payoff letter, and the other's
+      // reduction agreed by email, its payoff letter still to come)
+      return { title: `John Doe · the final figures`, brief: [`Client: John Doe · BI settlement: ${money(S)} · Fee (33⅓%): ${money(fee)}`, `Cost ledger, John Doe's case:`,
+          ...cost.map((x) => `${x[0][0].toUpperCase() + x[0].slice(1)} · ${money(x[1])}`), `Final lien letter, ${plan}: ${money(L)}`, `Payoff letter, ${p1}: ${money(P1)}`,
+          `Email from ${p2}: "We agree to reduce John Doe's balance to ${money(P2)}. Our final payoff letter will follow."`],
+        steps: [num(`What are the case costs for the Net Sheet?`, C, "closing-key#5", `${plus(cost.map((x) => x[1]))} = ${money(C)}. Itemize each cost on the Closing Statement too.`),
+          num(`What do the medical bills and liens come to, at the agreed amounts?`, bills, "closing-key#5", `${plus([L, P1, P2])} = ${money(bills)}.`),
+          num(`What is John's net on the final Net Sheet?`, net, "closing-key#7", `${money(S)} − ${money(fee)} − ${money(C)} − ${money(bills)} = ${money(net)}.`),
+          num(`The funds clear in trust and John signs. Accounting pays the fee, the costs, ${plan}, ${p1} and John's net, but ${p2}'s final payoff letter hasn't arrived. What does the trust ledger show for John's case?`, P2, "closing-key#16",
+            `${money(S)} − ${money(fee)} − ${money(C)} − ${money(L)} − ${money(P1)} − ${money(net)} = ${money(P2)}: ${p2}'s amount, held until its payoff letter arrives.`)] };
+    }
+  };
+  const KINDS = [{ k: "square", day: 1, icon: "🧾", name: "Square a lien ledger", what: "Charges, PIP payments, adjustments: the balance" },
+    { k: "audit", day: 2, icon: "🩺", name: "Audit a health plan's lien", what: "The itemization, what's unrelated, the corrected lien" },
+    { k: "medicare", day: 3, icon: "🏛", name: "Medicare's final demand", what: "Related payments, the procurement share, the estimate" },
+    { k: "prorata", day: 4, icon: "➗", name: "A pro-rata reduction", what: "The procurement share, the ask, a counter" },
+    { k: "net", day: 4, icon: "📊", name: "The Net Sheet", what: "The fee, the client's net, a new offer" },
+    { k: "trust", day: 5, icon: "🏦", name: "Final sheet and trust", what: "Costs, bills and liens, the net, the trust ledger" }];
+  function drillCase(k, seed){ const x = KINDS.find((y) => y.k === k); if(!x) return null; return Object.assign(CASE[k](dice(rng(seed))), { kind: k, seed: seed >>> 0 }); }
+  // (a drill opens on the day its lesson is taught: a trainee's day not locked; a trainer opens every one)
+  const kindOpen = (x) => !(window.dayLocked && window.dayLocked(x.day));
+  const newSeed = () => (Math.floor(Math.random() * 4294967295) ^ Date.now()) >>> 0;
+  const DRILL = "cs-drills", MIX = "cs-mix", MIX_N = 10;
+  const rightIn = (r, j) => !!(r.got[j] && r.got[j][0] >= r.got[j][1]);
+  VIRT[DRILL] = { m: { id: DRILL, title: "🧮 Number drills", kind: "practice" }, icon: "🧮", pill: "🧮 Number drills · not graded", sim: null, kind: "",
+    head: "🧮 Number drills", sub: "Fresh figures every round · not graded",
+    intro(m){
+      const S = window.state, t = (S && S.progress && S.progress.drills && S.progress.drills.types) || {}, open = KINDS.filter(kindOpen);
+      return `<div class="px-card px-intro px-dr"><h3>🧮 Number drills</h3>
+        <p>The sums the job asks for, on fresh figures every round: two cases of the drill you pick, each with its papers in the case file beside the questions. The review shows the math, and 📖 the slide that teaches it. Not graded: nothing here changes a score.</p>
+        <div class="px-dr-grid">${KINDS.map((x) => { const ok = kindOpen(x), g = Array.isArray(t[x.k]) ? t[x.k] : null;
+          return `<button type="button" class="px-dr-k" data-k="${x.k}"${ok ? ` onclick="CSPractice.drills('${x.k}')"` : ` disabled aria-disabled="true"`}><b>${x.icon} ${E(x.name)}</b><span>${E(x.what)}</span><small>${ok ? `Day ${x.day} lesson${g && g[1] ? ` · ${g[0]} of ${g[1]} right so far` : ""}` : `🔒 Opens on Day ${x.day}`}</small></button>`; }).join("")}
+          <button type="button" class="px-dr-k px-dr-any" data-k="any"${open.length ? ` onclick="CSPractice.drills('any')"` : " disabled"}><b>🎲 Any</b><span>Two cases from different drills you've opened</span><small>${open.length} of ${KINDS.length} open</small></button></div>${KEYS_TIP}</div>`;
+    },
+    done(m, sim, r){
+      const all = plan(sim, r), right = all.filter((x, j) => rightIn(r, j)).length, miss = all.filter((x, j) => r.got[j] && !rightIn(r, j)).map((x) => x.i);
+      const per = sim.scenarios.map((sc, si) => { const js = all.map((x, j) => x.si === si ? j : -1).filter((j) => j >= 0), ok = js.filter((j) => rightIn(r, j)).length;
+        return `<div class="px-rv ${ok === js.length ? "ok" : "bad"}"><span>${E(sc.title)}</span><b>${ok}/${js.length}</b></div>`; }).join("");
+      return `<div class="px-card px-done px-dr-done"><h3>🧮 Number drills: ${right} of ${all.length} right</h3><div class="px-review">${per}</div>
+        <p>${right === all.length ? "Every figure right. Try new figures, or another drill." : "Go over the math in the review, then try the same drill on new figures."} Not graded: nothing here changes a score.</p>
+        ${lessonsHtml(lessonsOf(m, sim, miss), "📖 The lessons behind what you missed")}
+        <div class="px-done-go">${reviewHtml(m, sim, r)}<button class="btn btn-primary" type="button" onclick="CSPractice.drills('${E(this.kind)}')">🧮 New figures</button><button class="btn btn-ghost" type="button" onclick="CSPractice.drills('')">Pick another drill</button></div></div>`;
+    },
+    save(p, r){
+      const sim = this.sim, all = plan(sim, r), d = p.drills && typeof p.drills === "object" ? p.drills : {}, types = Object.assign({}, d.types);
+      all.forEach((x, j) => { const k = sim.scenarios[x.si].kind; if(!k || !r.got[j]) return; const g = Array.isArray(types[k]) ? types[k].slice() : [0, 0]; g[0] += rightIn(r, j) ? 1 : 0; g[1] += 1; types[k] = g; });
+      p.drills = { runs: (Number(d.runs) || 0) + 1, at: new Date().toISOString(), last: [all.filter((x, j) => rightIn(r, j)).length, all.length], types };
+    } };
+
+  /* 🎲 A mixed review: questions from the Knowledge Checks the trainee has taken, across days, in a new mix (not graded). Up to
+     half are the ones still to get right on those checks (their last graded attempt's misses, less what's been put right in a
+     🎯 practice round); the rest come from each check in turn. A miss answered right here is ticked off on its own check, as a
+     practice round does, so 🔁 Go over what you missed counts it; a question reported (🚩) goes against its own check. */
+  function mixPool(){
+    const S = window.state, all = !S || S.isAdmin, out = [];
+    (course().days || []).forEach((d) => d.modules.forEach((m0) => {
+      const sim = m0.kind === "practice" ? sims()[m0.sim] : null; if(!sim || !isCheck(sim)) return;
+      const prev = saved(m0.id); if(!all && !prev) return;
+      out.push({ id: m0.id, day: d.day, each: steps(sim), miss: prev ? leftIx(sim, missedIx(sim, null, prev), prev) : [] });
+    }));
+    return out;
+  }
+  function buildMix(){
+    const pool = mixPool(); if(!pool.length) return null;
+    const shuffle = (a) => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const out = [], seen = new Set(), half = Math.ceil(MIX_N / 2);
+    const add = (c, k) => { seen.add(c.id + "#" + k); out.push(Object.assign({}, c.each[k].st, { from: c.id, fromK: k, fromDay: c.day, miss: c.miss.includes(k) })); };
+    // (round robin: one from each check in turn, first from what's still to get right, then from the rest)
+    const deal = (lists, cap) => { for(let more = true; more && out.length < cap;){ more = false; lists.forEach((l, i) => { while(l.length && seen.has(pool[i].id + "#" + l[0])) l.shift(); if(out.length < cap && l.length){ add(pool[i], l.shift()); more = true; } }); } };
+    deal(pool.map((c) => shuffle(c.miss)), half);
+    deal(pool.map((c) => shuffle(c.each.map((x) => x.i))), MIX_N);
+    return { title: "🎲 Mixed review of your Knowledge Checks", intro: "", scenarios: [{ title: "Mixed review", brief: [], steps: shuffle(out) }] };
+  }
+  VIRT[MIX] = { m: { id: MIX, title: "🎲 Mixed review", kind: "practice" }, icon: "🎲", pill: "🎲 Mixed review · not graded", sim: null,
+    head: "🎲 Mixed review", sub: "Questions from the Knowledge Checks you've taken, across days, in a new mix · not graded",
+    intro(m){
+      const sim = this.sim;
+      if(!sim) return kcSheet(m, `<div class="px-kc-intro px-mx-none"><p>🎲 The mixed review draws on the Knowledge Checks you've taken. Take Day 1's Knowledge Check first, then come back here.</p></div>`);
+      const all = steps(sim), miss = all.filter((x) => x.st.miss).length, days = [...new Set(all.map((x) => x.st.fromDay))].sort((a, b) => a - b);
+      return kcSheet(m, `<div class="px-kc-row"><b>🎲 Mixed review</b><span><span class="px-kc-count">0 of ${all.length} answered</span><span class="px-pill px-pill-drill">${this.pill}</span></span></div>
+        <div class="px-kc-intro"><p>${all.length} questions from ${days.length === 1 ? `Day ${days[0]}'s Knowledge Check` : `your Knowledge Checks for ${days.map((d) => `Day ${d}`).join(", ").replace(/, (?=[^,]*$)/, " and ")}`}, in a new mix${miss ? `, with the ${miss === 1 ? "one" : miss} you've still to get right` : ""}.</p>
+        <p class="px-meta">Not graded: your check results stay as they are.${miss ? " Each one you'd missed and now get right is ticked off in 🔁 Go over what you missed." : ""}</p>
+        <button class="btn btn-primary" type="button" onclick="CSPractice.start('${MIX}')">Start the mixed review →</button>${KEYS_TIP}</div>`);
+    },
+    done(m, sim, r){
+      const all = plan(sim, r), right = all.filter((x, j) => rightIn(r, j)).length, was = all.filter((x) => x.st.miss).length, fixed = all.filter((x, j) => x.st.miss && rightIn(r, j)).length;
+      const days = [...new Set(all.map((x) => x.st.fromDay))].sort((a, b) => a - b);
+      const per = days.map((d) => { const js = all.map((x, j) => x.st.fromDay === d ? j : -1).filter((j) => j >= 0), ok = js.filter((j) => rightIn(r, j)).length;
+        return `<div class="px-rv ${ok === js.length ? "ok" : "bad"}"><span>Day ${d}'s Knowledge Check</span><b>${ok}/${js.length}</b></div>`; }).join("");
+      const ls = new Map(); all.forEach((x, j) => { const st = x.st, t = r.got[j] && !rightIn(r, j) && st.src && !ls.has(st.src) ? taughtOf(st, { day: st.fromDay }) : null; if(t) ls.set(st.src, Object.assign({ src: st.src }, t)); });
+      const prog = !was ? "" : fixed ? `<p class="px-done-prog">✓ <b>${fixed} of ${was}</b> you'd missed on a check ${fixed === 1 ? "is" : "are"} now right: ticked off in 🔁 Go over what you missed</p>`
+        : `<p class="px-done-prog">The ${was === 1 ? "one" : was} you'd missed on a check ${was === 1 ? "is" : "are"} still to get right: the review shows why.</p>`;
+      return kcSheet(m, `<div class="px-kc-row"><b>🎲 Mixed review</b><span><span class="px-kc-count">${all.length} of ${all.length} answered</span><span class="px-pill px-pill-drill">${this.pill}</span></span></div>
+        <div class="px-done"><h3>🎲 Mixed review: ${right} of ${all.length} right</h3>${prog}<div class="px-review">${per}</div><p>Not graded: your Knowledge Check results stay as they are.</p>
+        ${lessonsHtml([...ls.values()], "📖 The lessons behind what you missed")}
+        <div class="px-done-go">${reviewHtml(m, sim, r)}<button class="btn btn-primary" type="button" onclick="CSPractice.mix(true)">🎲 Another mix</button></div></div>`);
+    },
+    save(p, r){
+      const all = plan(this.sim, r), o = p.mix && typeof p.mix === "object" ? p.mix : {};
+      p.mix = { runs: (Number(o.runs) || 0) + 1, at: new Date().toISOString(), last: [all.filter((x, j) => rightIn(r, j)).length, all.length], fixed: (Number(o.fixed) || 0) + all.filter((x, j) => x.st.miss && rightIn(r, j)).length };
+    } };
+  // 🪟 The window both are played in, over the Practice page (one window, kept outside the redrawn page; Back closes it)
+  function win(id){
+    if(typeof document === "undefined" || !document.body) return;
+    const v = VIRT[id]; let d = document.getElementById("px-win");
+    if(!d){ d = document.createElement("dialog"); d.id = "px-win"; d.className = "px-rvw-dlg px-win-dlg"; d.addEventListener("click", (e) => { if(e.target === d) d.close(); });
+      d.addEventListener("close", () => { if(typeof window.render === "function" && document.querySelector(".pxd")) window.render(); }); document.body.appendChild(d); }
+    d.setAttribute("aria-label", v.m.title);
+    const again = id === DRILL ? `<button class="btn btn-sm px-rvw-x" type="button" onclick="CSPractice.drills('')">↺ Pick a drill</button>` : "";
+    d.innerHTML = `<div class="px-rvw-h"><b>${E(v.m.title)} <small>· not graded</small></b><span class="px-win-x">${again}<button class="btn btn-sm px-rvw-x" type="button" onclick="this.closest('dialog').close()">✕ Close</button></span></div><div class="px-win-b">${window.CSPractice.html(v.m)}</div>`;
+    if(!d.open && d.showModal){ d.showModal(); if(window.dialogOpened) window.dialogOpened(d); }
+    const box = document.getElementById("px-" + id); fit(box);
+    const f = box && (box.querySelector("input:not([disabled])") || box.querySelector(".px-next .btn, .px-dr-k:not([disabled]), .px-kc-intro .btn-primary, .px-done-go .btn-primary")); if(f) f.focus({ preventScroll: true });
+  }
+  // (a nudge before an answer is checked: a toast on the page; in a window, said in the step, as a toast would sit under the window)
+  function hint(id, t){
+    const box = typeof document !== "undefined" && document.getElementById("px-" + id), dlg = box && box.closest("dialog");
+    if(!dlg) return window.toast(t);
+    let el = box.querySelector(".px-hint"); if(!el){ el = document.createElement("p"); el.className = "px-hint"; el.setAttribute("role", "alert"); (box.querySelector(".px-step .px-q") || box).insertAdjacentElement("afterend", el); }
+    el.textContent = t;
+  }
+
   // 📐 One screen: on a laptop or larger the step fits the stage without scrolling; its type steps down until it does.
   function fit(el){
     if(!el || !el.isConnected) return;
@@ -975,11 +1222,12 @@ window.CS_PRACTICE = {
       msg = [...el.querySelectorAll(".px-done h3, .px-done .px-pass, .px-done .px-done-prog")].map((y) => spoken(y.textContent)).filter(Boolean).join(". "); }
     if(!msg) return;
     let live = document.getElementById("px-live");
-    if(!live){ live = document.createElement("div"); live.id = "px-live"; live.className = "px-sr"; live.setAttribute("role", "status"); live.setAttribute("aria-live", "polite"); document.body.appendChild(live); }
+    if(!live){ live = document.createElement("div"); live.id = "px-live"; live.className = "px-sr"; live.setAttribute("role", "status"); live.setAttribute("aria-live", "polite"); }
+    const host = (el && el.closest && el.closest("dialog[open]")) || document.body; if(live.parentNode !== host) host.appendChild(live);   // (in a window (🧮 / 🎲), in it: the page under it is out of reach)
     clearTimeout(liveT); live.textContent = ""; liveT = setTimeout(() => { live.textContent = msg.slice(0, 700); }, 40);
   }
   function redraw(id){
-    const el = document.getElementById("px-" + id), m = window.moduleById(id); if(!el || !m) return;
+    const el = document.getElementById("px-" + id), m = mod(id); if(!el || !m) return;
     el.innerHTML = html(m); fit(el);
     const f = el.querySelector("input:not([disabled])"), r = runs[id];
     if(f) f.focus({ preventScroll: true });
@@ -987,12 +1235,13 @@ window.CS_PRACTICE = {
     announce(m, r, el);
     if(innerWidth < 1000 || innerHeight < 480){ const after = el.querySelector(".px-next, .px-done") || el.querySelector(".px-step"); if(after && after.scrollIntoView) after.scrollIntoView({ block: "nearest" }); }
   }
-  function record(id, st, earned){ const r = run(id); r.got[r.at] = [earned, worth(st)]; r.ans = Array.isArray(r.ans) ? r.ans : []; r.ans[r.at] = r.raw != null ? { v: r.input, raw: r.raw } : { v: r.input }; r.answered = true; if(r.drill) markPracticed(id, st, earned >= worth(st)); if(st.issues){ r.newDoc = true; if(window.toast) window.toast("📄 New document in your case file: " + st.issues.title); } keep(id); }
-  function current(id){ const m = window.moduleById(id), sim = simOf(m), r = run(id); return plan(sim, r)[r.at].st; }
+  function record(id, st, earned){ const r = run(id); r.got[r.at] = [earned, worth(st)]; r.ans = Array.isArray(r.ans) ? r.ans : []; r.ans[r.at] = r.raw != null ? { v: r.input, raw: r.raw } : { v: r.input }; r.answered = true; if(r.drill) markPracticed(id, st, earned >= worth(st)); else if(st.from && st.miss){ markPracticed(st.from, st, earned >= worth(st)); if(typeof window.saveProgress === "function") window.saveProgress(); } if(st.issues){ r.newDoc = true; if(window.toast) window.toast("📄 New document in your case file: " + st.issues.title); } keep(id); }
+  function current(id){ const m = mod(id), sim = simOf(m), r = run(id); return plan(sim, r)[r.at].st; }
   function finish(id){
-    const m = window.moduleById(id), r = run(id), s = scoreOf(r), st = window.state;
+    const m = mod(id), r = run(id), s = scoreOf(r), st = window.state;
     if(st.isAdmin || !st.progress) return;
     const drop = () => { if(st.progress.inProgress && st.progress.inProgress[id]){ st.progress.inProgress = Object.assign({}, st.progress.inProgress); delete st.progress.inProgress[id]; } };
+    if(VIRT[id]){ if(VIRT[id].save) VIRT[id].save(st.progress, r); window.saveProgress(true); return; }   // 🧮 / 🎲 not graded: progress.drills / progress.mix
     if(r.drill){ drop(); window.saveProgress(true); return; }   // 🎯 a practice round isn't graded: the check's result stays as it is
     st.progress.practice = st.progress.practice || {};
     const p = st.progress.practice[id] || { best: 0, runs: 0 };
@@ -1249,6 +1498,33 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
 .pxr-go .btn{min-height:0;padding:7px 14px;font-size:15px;font-weight:900;}
 .pxr .px-go{margin-top:14px;}
 @media (max-width:800px){ .pxr-row{grid-template-columns:minmax(0, 1fr);} .pxr-go{justify-content:flex-start;} }
+.pxr-mix{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 12px;padding:10px 12px;border:1.5px dashed #B6762B;border-radius:10px;background:#FFFBF5;font-size:15.5px;font-weight:700;color:#1A2238;}
+.pxr-mix .btn{min-height:0;padding:7px 14px;font-size:15px;font-weight:900;}
+/* 🧮 / 🎲 the practice window over the Practice page: the step fits its body as it fits a day's stage */
+.px-win-dlg{width:min(1240px, 96vw);height:min(860px, 92vh);max-height:92vh;overflow:hidden;}
+.px-win-dlg[open]{display:flex;flex-direction:column;}
+.px-win-x{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+.px-win-b{flex:1;min-height:0;overflow:auto;padding:14px 18px 18px;background:#F4F6FB;}
+/* a case-file line in the window keeps its amount on the line: the words between wrap instead */
+.px-win-b .px-row{flex-wrap:nowrap;}
+.px-win-b .px-row>span{min-width:0;}
+.px-win-b .px-row>span:not(.px-c0):not(.px-amt){flex:1 1 auto;}
+.px-win-b .px-row .px-c0,.px-win-b .px-row .px-amt{flex:none;white-space:nowrap;}
+.px-win-b > .px-box{min-height:100%;}
+.px-dr p{color:#1A2238;}
+.px-dr-grid{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:10px;margin:14px 0 8px;text-align:left;}
+.px-dr-k{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1.5px solid #CBD5E1;border-radius:12px;background:#fff;font:inherit;color:#1A2238;cursor:pointer;text-align:left;}
+.px-dr-k:hover:not([disabled]){border-color:#B6762B;background:#FFFBF5;}
+.px-dr-k b{font-size:${K("18px")};font-weight:900;color:#1E2340;}
+.px-dr-k span{font-size:${K("15px")};font-weight:700;color:#1A2238;line-height:1.35;}
+.px-dr-k small{font-size:${K("13.5px")};font-weight:800;color:#0E5A3A;}
+.px-dr-k[disabled]{cursor:not-allowed;background:#F1F5F9;border-style:dashed;}
+.px-dr-k[disabled] small{color:#8A1C12;}
+.px-dr-any{border-color:#B6762B;background:#FFF8EE;}
+.px-hint{margin:6px 0 0;padding:6px 10px;border-radius:8px;background:#FBE4E1;color:#8A1C12;font-weight:800;font-size:${K("15px")};}
+.px-from{font-weight:800;color:#1A2238;}
+.px-mx-none p{font-size:18px;font-weight:800;color:#1A2238;text-align:center;}
+@media (max-width:800px){ .px-dr-grid{grid-template-columns:minmax(0, 1fr);} }
 `;
   if(typeof document !== "undefined" && document.getElementById && document.createElement && !document.getElementById("px-style")){ const s = document.createElement("style"); s.id = "px-style"; s.textContent = CSS; (document.head || document.documentElement).appendChild(s); }
 
@@ -1260,8 +1536,10 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
   if(typeof document !== "undefined" && document.addEventListener) document.addEventListener("keydown", (e) => {
     if(e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return;
     const t = e.target, tag = (t && t.tagName) || "";
-    if(/INPUT|TEXTAREA|SELECT/.test(tag) || (t && t.isContentEditable) || document.querySelector("dialog[open]") || document.getElementById("overlay")) return;
-    const box = [...document.querySelectorAll(".px-box")].find((b) => b.offsetParent !== null); if(!box) return;
+    if(/INPUT|TEXTAREA|SELECT/.test(tag) || (t && t.isContentEditable) || document.getElementById("overlay")) return;
+    // (a window over the page takes the keys only when it is the practice window (🧮 / 🎲), with nothing open over it)
+    const open = [...document.querySelectorAll("dialog[open]")];
+    const box = open.length ? (open.length === 1 && open[0].id === "px-win" ? open[0].querySelector(".px-box") : null) : [...document.querySelectorAll(".px-box")].find((b) => b.offsetParent !== null); if(!box) return;
     if(/^[1-9]$/.test(e.key)){ const o = box.querySelector(`.px-opt[data-k="${e.key}"]:not([disabled])`); if(o){ e.preventDefault(); o.click(); } return; }
     if(e.key === "Enter" && !/BUTTON|A|SUMMARY/.test(tag)){ const b = box.querySelector(".px-next .btn") || box.querySelector(".px-picks + .btn"); if(b){ e.preventDefault(); b.click(); } }
   });
@@ -1270,16 +1548,16 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
     doc(id, i){ const r = run(id); r.doc = i; const el = document.getElementById("px-" + id); if(!el) return; el.querySelectorAll(".px-paper").forEach((x) => { x.hidden = i >= 0 && Number(x.dataset.i) !== i; }); const pp = el.querySelector(".px-papers"); if(pp) pp.classList.toggle("px-spread", i < 0); el.querySelectorAll(".px-tray button").forEach((b, j) => { b.classList.toggle("on", j === i + 1); b.setAttribute("aria-selected", String(j === i + 1)); }); fit(el); },
     sims: () => sims(), steps: (sim) => steps(sim), fieldOk, evalNum, fit,
     html: (m) => { setTimeout(() => fit(document.getElementById("px-" + m.id)), 0); return `<div class="px-box" id="px-${m.id}">${html(m)}</div>`; },
-    start(id){ const r = run(id), sim = simOf(window.moduleById(id)); r.started = true; if(isCheck(sim) && saved(id) && !r.ord && !r.at) r.ord = deal(sim); keep(id); redraw(id); },
+    start(id){ const r = run(id), sim = simOf(mod(id)); r.started = true; if(isCheck(sim) && saved(id) && !r.ord && !r.at) r.ord = deal(sim); keep(id); redraw(id); },
     choose(id, i){ const st = current(id), r = run(id); if(r.answered) return; r.input = i; record(id, st, st.options[i].ok ? 1 : 0); redraw(id); },
     checkFields(id){ const st = current(id), r = run(id); const v = st.fields.map((f, i) => (document.getElementById(`px-${id}-f${i}`) || {}).value || "");
-      if(v.some((x) => !x.trim())){ window.toast("Fill in every box first."); return; }
+      if(v.some((x) => !x.trim())){ hint(id, "Fill in every box first."); return; }
       r.input = v; record(id, st, st.fields.filter((f, i) => fieldOk(f, v[i])).length); redraw(id); },
     preview(id){ const st = current(id), raw = (document.getElementById(`px-${id}-n`) || {}).value || "", out = document.getElementById(`px-${id}-calc`); if(!out) return;
       const v = evalNum(raw, st.unit); out.textContent = /[+\-*/×÷()%]/.test(raw.replace(/^-/, "").replace(st.unit === "%" ? /%$/ : /$^/, "")) && !isNaN(v) ? "= " + fmt(st, v) : ""; },
     say(t){ try{ const u = new SpeechSynthesisUtterance(String(t || "").trim()); u.rate = 1; speechSynthesis.cancel(); speechSynthesis.speak(u); }catch(e){} },
     checkNumber(id){ const st = current(id), r = run(id); if(r.answered) return; const raw = ((document.getElementById(`px-${id}-n`) || {}).value || "").trim(), v = evalNum(raw, st.unit);
-      if(raw === "" || isNaN(v)){ window.toast("Enter a number, or the math (e.g. 4200 + 850)."); return; }
+      if(raw === "" || isNaN(v)){ hint(id, "Enter a number, or the math (e.g. 4200 + 850)."); return; }
       r.raw = raw; r.input = v; record(id, st, Math.abs(v - st.answer) <= st.tol ? 1 : 0); redraw(id); },
     checkPick(id){ const st = current(id), r = run(id); if(r.answered) return; const v = st.items.map((x, i) => !!(document.getElementById(`px-${id}-p${i}`) || {}).checked);
       r.input = v; record(id, st, st.items.filter((x, i) => !!x.ok === v[i]).length); redraw(id); },
@@ -1287,16 +1565,16 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
       if(r.pick.length === st.items.length){ r.input = r.pick; record(id, st, r.pick.filter((x, j) => x === j).length); }
       redraw(id); },
     unpick(id){ const r = run(id); r.pick = (r.pick || []).slice(0, -1); redraw(id); },
-    next(id){ const r = run(id), m = window.moduleById(id), n = plan(simOf(m), r).length;
+    next(id){ const r = run(id), m = mod(id), n = plan(simOf(m), r).length;
       r.at++; r.answered = false; r.input = null; r.raw = null; r.pick = null; r.perm = null; r.mix = null;
       if(r.at >= n) finish(id); else keep(id); redraw(id); },
-    reset(id){ const sim = simOf(window.moduleById(id)); runs[id] = { at: 0, got: [], answered: false, input: null, started: true }; if(isCheck(sim)) runs[id].ord = deal(sim); keep(id); redraw(id); },
+    reset(id){ const sim = simOf(mod(id)); runs[id] = { at: 0, got: [], answered: false, input: null, started: true }; if(isCheck(sim)) runs[id].ord = deal(sim); keep(id); redraw(id); },
     // (index.html dialogOpened: Back closes the dialog, not the Knowledge Check)
     review(id){ const d = document.getElementById("px-rvw-" + id); if(d && d.showModal && !d.open){ d.showModal(); if(window.dialogOpened) window.dialogOpened(d); } },
     look(id){ const d = document.getElementById("px-look-" + id); if(d && d.showModal && !d.open){ d.showModal(); if(window.dialogOpened) window.dialogOpened(d); } },
     // 🎯 Practise just the questions missed: not graded, so the check's result stays as it is
     // (the ones already right in an earlier practice round sit it out, unless every one has been, or all is asked: then every question missed)
-    drill(id, all){ const sim = simOf(window.moduleById(id)), prev = saved(id), r0 = run(id), miss = r0.drill && prev ? missedIx(sim, null, prev) : missedIx(sim, r0, prev), left = leftIx(sim, miss, prev), ix = all || !left.length ? miss : left; if(!ix.length) return;
+    drill(id, all){ const sim = simOf(mod(id)), prev = saved(id), r0 = run(id), miss = r0.drill && prev ? missedIx(sim, null, prev) : missedIx(sim, r0, prev), left = leftIx(sim, miss, prev), ix = all || !left.length ? miss : left; if(!ix.length) return;
       runs[id] = { at: 0, got: [], answered: false, input: null, started: true, ord: ix, drill: true }; keep(id); redraw(id); },
     // 📖 A lesson ("deck#n" or "guide:<module id>#<section>") in a window beside the page (one window, kept outside the redrawn page)
     lesson(src, day){ const t = taughtOf({ src }, { day }); if(!t || typeof document === "undefined") return;
@@ -1320,7 +1598,7 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
     // 🔁 From the Practice page: an activity's practice round (what's left to get right), or the activity itself. A retake
     // already under way is never replaced by a practice round: the activity opens on it.
     hub(){ const d = document.getElementById("px-hub"); if(d && d.showModal && !d.open) d.showModal(); },
-    practise(id){ const r = run(id), m = window.moduleById(id), sim = m && simOf(m); if(!sim) return;
+    practise(id){ const r = run(id), m = mod(id), sim = m && simOf(m); if(!sim) return;
       if(!(r.started && !r.drill && (r.at > 0 || r.answered) && r.at < plan(sim, r).length)) window.CSPractice.drill(id);
       window.CSPractice.open(id); },
     open(id){ const h = document.getElementById("px-hub"); if(h && h.open) h.close(); if(window.openModule) window.openModule(window.dayOfModule ? window.dayOfModule(id) : 0, id); },
@@ -1352,11 +1630,28 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
       const sum = n ? `${n} question${n === 1 ? "" : "s"} still to get right · ${rows.length} activit${rows.length === 1 ? "y" : "ies"}` : "✓ Every miss is now right in practice: take them again to raise your scores";
       return `<div class="pxr"><button type="button" class="pxr-strip" aria-haspopup="dialog" onclick="CSPractice.hub()"><b>🔁 Go over what you missed</b><span class="pxr-sum">${sum}</span><span class="pxr-open">Open <span aria-hidden="true">↗</span></span></button>
         <dialog class="px-rvw-dlg pxr-dlg" id="px-hub" aria-label="Go over what you missed" onclick="if(event.target === this) this.close()"><div class="px-rvw-h"><b>🔁 Go over what you missed <small>· ${sum}</small></b><button class="btn btn-sm px-rvw-x" type="button" onclick="this.closest('dialog').close()">✕ Close</button></div>
-        <div class="pxr-b"><ol class="pxr-list">${rows.map(row).join("")}</ol>${lessonsHtml([...lessons.values()], "📖 The lessons behind what's still to get right")}</div></dialog></div>`;
+        <div class="pxr-b">${mixPool().length ? `<p class="pxr-mix"><button class="btn btn-sm btn-primary" type="button" onclick="CSPractice.mix(true)">🎲 Mixed review</button><span>${MIX_N} questions from the Knowledge Checks you've taken, across days, the ones still to get right first: each one you get right is ticked off here too.</span></p>` : ""}<ol class="pxr-list">${rows.map(row).join("")}</ol>${lessonsHtml([...lessons.values()], "📖 The lessons behind what's still to get right")}</div></dialog></div>`;
     },
+    // 🧮 Number drills in their window: drills() picks up a round under way, or the drills; drills("") the drills; drills(kind | "any") a new round
+    drills(k){
+      const v = VIRT[DRILL], r = runs[DRILL];
+      if(k === undefined){ if(!(v.sim && r && r.started && r.at < plan(v.sim, r).length)){ v.sim = null; runs[DRILL] = { at: 0, got: [], answered: false, input: null }; } return win(DRILL); }
+      const open = KINDS.filter(kindOpen), x = open.find((y) => y.k === k);
+      if(!x && !(k === "any" && open.length)){ v.sim = null; runs[DRILL] = { at: 0, got: [], answered: false, input: null }; return win(DRILL); }
+      const two = x ? [x, x] : open.length === 1 ? [open[0], open[0]] : dice(rng(newSeed())).mix(open).slice(0, 2);
+      v.kind = k; v.sim = { title: "🧮 Number drills", intro: "", scenarios: two.map((y) => drillCase(y.k, newSeed())) };
+      runs[DRILL] = { at: 0, got: [], answered: false, input: null, started: true }; win(DRILL);
+    },
+    // 🎲 A mixed review in the window: mix() picks up one under way, or draws a new one; mix(true) always a new one
+    mix(fresh){
+      const v = VIRT[MIX], r = runs[MIX], h = typeof document !== "undefined" && document.getElementById("px-hub"); if(h && h.open) h.close();
+      if(fresh || !(v.sim && r && r.started && r.at < plan(v.sim, r).length)){ v.sim = buildMix(); runs[MIX] = { at: 0, got: [], answered: false, input: null }; }
+      win(MIX);
+    },
+    drillCase, kinds: () => KINDS.map((x) => ({ k: x.k, day: x.day, icon: x.icon, name: x.name, open: kindOpen(x) })),
     score: (id) => scoreOf(run(id)),
     reasons: REP,
     // Where a run is: the step index, how many steps, and the step itself (the checks play every sim with it).
-    where(id){ const m = window.moduleById(id), r = run(id), all = plan(simOf(m), r); return { at: r.at, n: all.length, started: !!r.started, drill: !!r.drill, step: all[r.at] ? all[r.at].st : null }; }
+    where(id){ const m = mod(id), r = run(id), all = plan(simOf(m), r); return { at: r.at, n: all.length, started: !!r.started, drill: !!r.drill, step: all[r.at] ? all[r.at].st : null }; }
   };
 })();
