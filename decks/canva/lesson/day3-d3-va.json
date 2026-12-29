@@ -17,13 +17,13 @@
    "type": "content",
    "kicker": "How to Identify Liens",
    "title": "Veterans Affairs",
-   "lead": "Each VA Facility has a Revenue Office responsible for Third-party Recoveries. Call and ask for:",
+   "lead": "The VA Office of General Counsel's Revenue Law Group asserts the VA's Third-party Recoveries. Send its Request for VA Billing, then expect:",
    "bullets": [
-    "The Third-Party Liability Unit",
+    "A Notice of Claim naming your Revenue Law Group Contact",
     "Confirmation of any Active Lien or Subrogation Claim",
-    "A Copy of the Lien or Billing Statement"
+    "The Ledger of Billed Charges (normally within 60 days)"
    ],
-   "notes": "When a client has been treated by Veterans Affairs, start with the facility itself. Every VA facility has a Revenue Office, and that office is responsible for third-party recoveries. Call and ask for the Third-Party Liability Unit. Once you're through, ask them to confirm whether there's any active lien or subrogation claim. Then ask for a copy of the lien or the billing statement. That's the one not to forget, because the statement is what goes into the file, and later into the Net Sheet.",
+   "notes": "When a client has been treated by Veterans Affairs, the claim is asserted by the VA Office of General Counsel's Revenue Law Group, not the facility. The first step is its Request for VA Billing form: that meets the firm's duty to notify the VA. The VA confirms whether there's an active claim, and its Notice of Claim names your Revenue Law Group contact, who takes any dispute in writing. Then it sends the ledger of billed charges for the injury-related care, normally within 60 days; don't follow up before then. That ledger is the one not to forget, because it is what goes into the file, and later into the Net Sheet.",
    "src": [
     "ln1",
     7

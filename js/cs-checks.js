@@ -486,8 +486,8 @@ Object.assign(window.CS_PRACTICE, {
             { a: "Confirm the plan's funding and terms: request the plan documents (SPD) and an itemized lien", ok: true, fb: "Right. Equian is a recovery vendor, not the administrator. The plan's rights come from the plan document, so check it." },
           ] },
           { t: "choice", src: "erisa-key#37", who: "Letter", line: "Department of Veterans Affairs · Office of General Counsel · Notice of claim for medical care provided", q: "How is this claim handled?", options: [
-            { a: "Under state law, like a fully insured plan", fb: "The VA asserts its lien under federal law, 38 U.S.C. §1729, not state insurance law." },
-            { a: "As a federal recovery claim: request the itemized charges, and resolve it with the VA before disbursing", ok: true, fb: "Right. Only accident-related care is reimbursed, negotiation is very limited, and the lien isn't closed until the release is confirmed." },
+            { a: "Under state law, like a fully insured plan", fb: "The VA's claim is federal: the Federal Medical Care Recovery Act (42 U.S.C. § 2651) against the person at fault, and 38 U.S.C. § 1729 against insurers (auto, no-fault, workers' comp). State insurance law doesn't govern it." },
+            { a: "As a federal recovery claim: send the Revenue Law Group the Request for VA Billing, wait for its ledger of billed charges (about 60 days), and resolve it with the VA before disbursing", ok: true, fb: "Right. The VA's Office of General Counsel's Revenue Law Group asserts it, under 42 U.S.C. § 2651 (the person at fault) and 38 U.S.C. § 1729 (insurers). Don't follow up before the ledger's 60 days; dispute unrelated care in writing to the Revenue Law Group contact named in the Notice of Claim; negotiation is very limited (a written compromise or waiver), and the claim is paid at distribution." },
             { a: "John Doe handles it after the settlement", fb: "The claim is paid from the recovery. Resolve it before funds go out." },
           ] },
           { t: "pick", src: "erisa-key#5", q: "Which of these point to a self-funded ERISA plan? Select all that apply.", items: [
@@ -540,11 +540,11 @@ Object.assign(window.CS_PRACTICE, {
           ] },
           { t: "choice", src: "hs-essentials#44", q: "John Doe is a Medicare member. How do you open Medicare subrogation?", options: [
             { a: "Wait until the case settles, then call Medicare", fb: "Medicare subrogation is opened as soon as the case is set up, whether or not he was treated under Medicare." },
-            { a: "Ask the treating hospital to notify Medicare", fb: "The firm opens it: send the LOR and HIPAA to the BCRC, or open a claim in the Medicare portal." },
-            { a: "Send a Letter of Representation and HIPAA to Medicare's Benefits Coordination & Recovery Center, or open a claim in the Medicare portal", ok: true, fb: "Right. Do it as soon as the case is set up: Medicare clients are the exception to waiting for paid bills." }
+            { a: "Ask the treating hospital to notify Medicare", fb: "The firm opens it: send Medicare's BCRC the Proof of Representation John signed (or his Consent to Release), or open the case on the Medicare portal (MSPRP)." },
+            { a: "Send Medicare's Benefits Coordination & Recovery Center the Proof of Representation John Doe signed (or his Consent to Release), or open the case on the Medicare Secondary Payer Recovery Portal (MSPRP)", ok: true, fb: "Right. Do it as soon as the case is set up: Medicare clients are the exception to waiting for paid bills. The Proof of Representation lets the firm act for John; a Consent to Release only lets the BCRC share his information with the firm." }
           ] },
           { t: "choice", src: "hs-essentials#48", q: "John Doe's case has settled and you've requested Medicare's final lien. What will Medicare ask you to complete?", options: [
-            { a: "A new Letter of Representation", fb: "The LOR opened the claim. At settlement, Medicare asks for the Settlement Detail Document." },
+            { a: "A new Proof of Representation", fb: "The Proof of Representation is already on file from when the case was opened. At settlement, Medicare asks for the Settlement Detail Document." },
             { a: "The Settlement Detail Document, so it can work out what it's owed and whether the case qualifies for a reduction", ok: true, fb: "Right. The settlement details (gross amount, fees and costs) drive Medicare's final demand." },
             { a: "An Abundance Letter", fb: "An Abundance Letter is for a paid claim missing from a lien. Medicare's final demand needs the Settlement Detail Document." }
           ] },
@@ -554,9 +554,9 @@ Object.assign(window.CS_PRACTICE, {
             { a: "The state's rules decide", fb: "That's Medicaid. Medicare is federal: 60 days from the Final Demand." }
           ] },
           { t: "number", src: "guide:d3-medicaid-guide#State formulas: examples", unit: "$", tol: 0.01, answer: 14000, q: "John Doe's Florida case settles for $40,000.00, with $2,000.00 in taxable costs. Medicaid paid $15,000.00. Using the Florida formula in the Medicaid Lien Guide, how much does Medicaid take?", fb: "Fees are deemed 25%: $10,000.00. $40,000.00 − $10,000.00 − $2,000.00 = $28,000.00, and Medicaid takes half: $14,000.00, which is under its cap of what it paid ($15,000.00). The attorney can ask an administrative judge for a lower amount." },
-          { t: "choice", src: "erisa-key#41", q: "John Doe's VA lien is large, and he's facing hardship. What can you expect from the VA?", options: [
+          { t: "choice", src: "erisa-key#41", q: "On File D (the course's VA practice file), John Doe's VA claim is large, and he's facing hardship. What can you expect from the VA?", options: [
             { a: "The same room to negotiate as an ERISA plan", fb: "Negotiation with the VA is very limited compared with ERISA, and most reductions need attorney review." },
-            { a: "Maybe a reduction for hardship or under its statutory formulas, but negotiation is very limited and most reductions need attorney review", ok: true, fb: "Right. Only accident-related care is reimbursed, so review the itemized charges too." },
+            { a: "Maybe a written compromise or waiver under 38 U.S.C. § 1729(c)(1), requested from the Revenue Law Group through the attorney; negotiation is very limited", ok: true, fb: "Right. The VA takes nothing off by formula: a hardship reduction is a compromise or waiver the Revenue Law Group approves in writing (§ 1729(c)(1); larger ones need the Department of Justice). Only accident-related care is reimbursed, so review the ledger of billed charges too." },
             { a: "The VA has to waive its lien when a client is facing hardship", fb: "Nothing makes the VA waive it. It may allow a hardship reduction, but negotiation is very limited and most reductions need attorney review." }
           ] }
         ]

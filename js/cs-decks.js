@@ -355,7 +355,7 @@ window.CS_DECKS = {
      "Note: Logos like BCBS or UHC do not automatically mean non-ERISA.",
      "Plan Type | Who Pays | Governing Law | Lien Difficulty",
      "Self-Funded (ERISA) | Employer directly | Federal ERISA | Hardest",
-     "Fully Insured (Non-ERISA) | Insurance Company | State Law | Easier"
+     "Fully insured (still ERISA; state insurance law governs the reduction) | Insurance Company | State Law | Easier"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 7",
     "handout": "/handouts/std-ln2.pdf",
@@ -438,11 +438,11 @@ window.CS_DECKS = {
     "section": "ERISA Verification",
     "text": [
      "Employer pays = ERISA",
-     "Carrier pays = not ERISA"
+     "Carrier pays = state law governs"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 20",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "And then there's the simplest test of all. If the employer pays, it's ERISA. If the carrier pays, it's not. That's the same who-pays question we started with on self-funded versus fully insured plans. One caution, though. These are starting rules, not final answers. You still confirm with the plan documents before you decide."
+    "notes": "And then there's the simplest test of all. If the employer pays, it's ERISA. If the carrier pays, it's still the employer's ERISA plan, but state insurance law governs the reduction. That's the same who-pays question we started with on self-funded versus fully insured plans. One caution, though. These are starting rules, not final answers. You still confirm with the plan documents before you decide."
    },
    {
     "n": 11,
@@ -1471,11 +1471,11 @@ window.CS_DECKS = {
     "title": "Opening Medicare Subrogation",
     "section": "Medicare",
     "text": [
-     "To open Subrogation, you will need to send a Letter of Representation and HIPAA to Medicare's Benefits Coordination & Recovery Center (BCRC) or open a Claim in the Medicare Portal."
+     "To open Subrogation, send Medicare's Benefits Coordination & Recovery Center (BCRC) a Proof of Representation signed by the beneficiary (or a Consent to Release), or open the case on the Medicare Secondary Payer Recovery Portal (MSPRP)."
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 12",
     "handout": "/handouts/std-hs4.pdf",
-    "notes": "There are two ways to open Medicare subrogation. You can send a letter of representation and a HIPAA authorization to Medicare's Benefits Coordination & Recovery Center, the BCRC. Or you can open a claim in the Medicare portal. Either way, you'll need the client's Medicare information, which is why the sample card is back up. And don't wait to open the claim. That's a common mistake. Now take a look at the card. Where do you find the Medicare number? (Let them point it out.)"
+    "notes": "There are two ways to open Medicare subrogation. You can send Medicare's Benefits Coordination & Recovery Center, the BCRC, a Proof of Representation the client signed. A Consent to Release also works, but it only lets the BCRC share information with us; it doesn't let us act for the client. Or you can open the case on the Medicare portal, the MSPRP. Either way, you'll need the client's Medicare information, which is why the sample card is back up. And don't wait to open the claim. That's a common mistake. Now take a look at the card. Where do you find the Medicare number? (Let them point it out.)"
    },
    {
     "n": 45,
@@ -2000,14 +2000,14 @@ window.CS_DECKS = {
     "title": "Veterans Affairs",
     "section": "How to Identify Liens",
     "text": [
-     "Each VA Facility has a Revenue Office responsible for Third-party Recoveries. Call and ask for:",
-     "The Third-Party Liability Unit",
+     "The VA Office of General Counsel's Revenue Law Group asserts the VA's Third-party Recoveries. Send its Request for VA Billing, then expect:",
+     "A Notice of Claim naming your Revenue Law Group Contact",
      "Confirmation of any Active Lien or Subrogation Claim",
-     "A Copy of the Lien or Billing Statement"
+     "The Ledger of Billed Charges (normally within 60 days)"
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 7",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "When a client has been treated by Veterans Affairs, start with the facility itself. Every VA facility has a Revenue Office, and that office is responsible for third-party recoveries. Call and ask for the Third-Party Liability Unit. Once you're through, ask them to confirm whether there's any active lien or subrogation claim. Then ask for a copy of the lien or the billing statement. That's the one not to forget, because the statement is what goes into the file, and later into the Net Sheet."
+    "notes": "When a client has been treated by Veterans Affairs, the claim is asserted by the VA Office of General Counsel's Revenue Law Group, not the facility. The first step is its Request for VA Billing form: that meets the firm's duty to notify the VA. The VA confirms whether there's an active claim, and its Notice of Claim names your Revenue Law Group contact, who takes any dispute in writing. Then it sends the ledger of billed charges for the injury-related care, normally within 60 days; don't follow up before then. That ledger is the one not to forget, because it is what goes into the file, and later into the Net Sheet."
    },
    {
     "n": 18,
@@ -2940,12 +2940,12 @@ window.CS_DECKS = {
     "title": "Why Reductions Matter",
     "section": "Medical Bill Reductions",
     "text": [
-     "The Last Thing he/she and his/her Attorney want is to still be getting Phone Calls from Debt Collectors for these Bills after the Case has been closed.",
-     "It is the VA's Job to communicate with the Client's Different Medical Providers and ask for these Reductions."
+     "The Last Thing the Client and their Attorney want is to still be getting Phone Calls from Debt Collectors for these Bills after the Case has been closed.",
+     "It is your Job, as the Specialist, to communicate with the Client's Different Medical Providers and ask for these Reductions."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 29",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Reductions matter to the client for a very practical reason. The last thing they want, or their attorney wants, is debt collectors calling about these bills after the case has closed. It's also the VA's job, and VA here means the person handling the file, to contact each of the client's medical providers and ask for those reductions. Every provider on the file. Quick check: what happens to the client if a bill gets missed? (Listen for: collectors calling after the case has closed.)"
+    "notes": "Reductions matter to the client for a very practical reason. The last thing they want, or their attorney wants, is debt collectors calling about these bills after the case has closed. It's also your job, as the specialist handling the file, to contact each of the client's medical providers and ask for those reductions. Every provider on the file. Quick check: what happens to the client if a bill gets missed? (Listen for: collectors calling after the case has closed.)"
    },
    {
     "n": 22,

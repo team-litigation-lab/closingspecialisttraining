@@ -142,7 +142,7 @@
       "Hardest"
      ],
      [
-      "Fully Insured (Non-ERISA)",
+      "Fully insured (still ERISA; state insurance law governs the reduction)",
       "Insurance Company",
       "State Law",
       "Easier"
@@ -525,14 +525,14 @@
    "type": "content",
    "kicker": "ERISA Verification",
    "title": "Quick Decision Rules",
-   "notes": "And then there's the simplest test of all. If the employer pays, it's ERISA. If the carrier pays, it's not. That's the same who-pays question we started with on self-funded versus fully insured plans. One caution, though. These are starting rules, not final answers. You still confirm with the plan documents before you decide.",
+   "notes": "And then there's the simplest test of all. If the employer pays, it's ERISA. If the carrier pays, it's still the employer's ERISA plan, but state insurance law governs the reduction. That's the same who-pays question we started with on self-funded versus fully insured plans. One caution, though. These are starting rules, not final answers. You still confirm with the plan documents before you decide.",
    "src": [
     "ln2",
     20
    ],
    "bullets": [
     "Employer pays = ERISA",
-    "Carrier pays = not ERISA"
+    "Carrier pays = state law governs"
    ]
   },
   {
