@@ -276,3 +276,7 @@ python3 cards/build_pages.py
 
 - Standalone Lien Verification and Health Subro decks: the `LienVerificationTraining` and `HealthSubroTraining` repos are empty, so Days 1–2 use the Lien Negotiator and Foundational Training material. Add a dedicated deck with Admin → Course links or in `js/cs-course.js`.
 - Named trainer and sign-off owner for the course.
+
+## 🧑‍💼 Staff edition (self-paced)
+
+LSH staff take this same course from its Staff card on the LSH Training Portal: same site, nothing a trainer runs. The Portal's ticket names the topic `STAFF SETTLEMENTS CLOSING`; `worker.js` (`editionEnv`) then keeps their records under `csstaff:`, apart from the trainees', and `js/lsh-staff.js` opens every video, hides rankings, Batch Sheet, Presenter view and trainer feedback, and says staff / admin instead of trainee / trainer. Nothing changes for trainees and trainers. Checked by `.github/scripts/staff-records.mjs` and `staff-walk.cjs`.
