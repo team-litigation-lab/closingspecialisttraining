@@ -86,6 +86,7 @@ Every day has a scored practice session, played on the stage as one of the day's
   - **Kept for later**: each miss is saved with the answer given (`practice[<id>].missed`), so after a reload or on another day the activity offers **Review the N you missed last time** and the practice round, and a check's pill reads ✅ Passed · best N or Not passed yet · best N.
   - **Keys**: an answer's number (1–9, shown on each option) picks it and Enter goes on.
   - **The trainer** sees, under 📊 Checks & Simulations, every check and simulation with its pass rate, the most-missed questions and the wrong answer given most; ✍️ Answers shows what the trainee answered under each miss.
+  - **An answer in progress stays put**: a desk job's writing review that comes back after the trainee has moved on (a second after submitting with the AI off, several seconds with it on) doesn't redraw a question-by-question activity or a field being typed in. It shows on the next page they open (`redrawLate` in `js/cs-jobs.js`).
   - `.github/scripts/practice-rounds.cjs` checks all of this in a browser.
 
 ## 🔒 Day locks, as in the Property Damage course

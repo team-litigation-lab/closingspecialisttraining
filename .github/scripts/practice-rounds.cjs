@@ -1,9 +1,10 @@
-// 🎯 Practice rounds, the last attempt's review and the trainer's view of both (js/cs-practice.js, js/lsh-admin-shell.js):
+// 🎯 Practice rounds, the last attempt's review and the trainer's view of both (js/cs-practice.js, js/lsh-admin-shell.js, js/cs-jobs.js):
 //   1) a Knowledge Check answered partly by keys (an answer's number, then Enter); each miss keeps the answer given
 //   2) its practice round: the questions missed, ungraded, each with its lesson a click away (📖 See the slide / guide)
 //   3) after a reload: the pill gives the best score, and 📋 Review the N you missed last time shows the answers given
 //   4) a simulation (Day 5's closing call, on the trainee's own case): a step missed in each scenario, then its practice
 //      round, where each step keeps its scenario's case file and call as they were; and every simulation's lesson links resolve
+//   4b) a desk job's review that comes back late (the trainee is in a simulation by then) leaves the answer being typed there
 //   5) the trainer: 📊 Checks & Simulations (every question-by-question simulation too, with the answer given) and ✍️ Answers
 const { chromium } = require('playwright');
 const crypto = require('node:crypto');
@@ -103,6 +104,21 @@ const LAST = 'Rnd' + Math.random().toString(36).slice(2, 7), BATCH = 'B' + Strin
   await p.reload(); await p.waitForSelector('#app main'); await p.waitForFunction(() => window.state && state.progress && state.progress.practice); await openSim(SIM);
   const intro = await p.textContent(`#px-${SIM} .px-intro`);
   assert.match(intro, /Run the simulation again/); assert.match(intro, /Review the \d+ you missed last time/); assert.match(intro, /Practice the \d+ you missed last time/);
+
+  // ⏳ 4b) a desk job's review that comes back once the trainee has moved on to a simulation doesn't redraw it: the figure
+  // typed there, not yet checked, stays (the job's grade is saved, for its page and the Practice page)
+  await p.click(`#px-${SIM} .px-intro button.btn-primary`);
+  for (;;) {
+    const w = await p.evaluate((id) => CSPractice.where(id), SIM); if (w.step.t === 'number') break;
+    assert.equal(w.step.t, 'choice', 'the call opens with choices, then a figure');
+    await p.locator(`#px-${SIM} .px-opt[data-i="${w.step.options.findIndex((o) => o.ok)}"]`).click(); await p.click(`#px-${SIM} .px-next button`);
+  }
+  const job = await p.evaluate(() => COURSE.days.flatMap((d) => d.modules).find((m) => CSJobs.has(m)).id);
+  await p.evaluate((id) => CSJobs.submit(id), job);   // (its review comes back a moment later)
+  await p.fill(`#px-${SIM}-n`, '12345'); await p.click(`#px-${SIM} .px-q`);   // typed; then the trainee reads the question again (the field isn't in focus)
+  await p.evaluate((id) => { document.getElementById('px-' + id).dataset.mark = '1'; }, SIM);
+  await p.waitForFunction((id) => (state.progress.practice[id] || {}).submitted, job); await p.waitForTimeout(1800);
+  assert.deepEqual(await p.evaluate((id) => [document.getElementById('px-' + id).dataset.mark, document.getElementById('px-' + id + '-n').value], SIM), ['1', '12345'], 'a job review that comes back late leaves the simulation, and the figure typed in it, as they are');
 
   const bad = await p.evaluate(() => {
     const out = [], n = {}, guides = {};

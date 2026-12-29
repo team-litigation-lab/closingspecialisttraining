@@ -225,7 +225,7 @@
     S.progress.practice[id] = { best: Math.max(prevBest, r.score), last: r.score, runs: (p.submitted ? p.runs || 0 : 0) + 1, at: new Date().toISOString(), sim: m.sim, job: true, submitted: true, title: r.j.title, steps: stepsRec(r), review: { score: r.score, steps: stepsRec(r), at: new Date().toISOString(), sub } };
     if(typeof window.saveProgress === "function") window.saveProgress();
     const t0 = sending[id] = Date.now();
-    aiReview(m, r, prevBest, sub).catch(() => {}).then(() => setTimeout(() => { delete sending[id]; if(window.render) window.render(); }, Math.max(0, 1000 - (Date.now() - t0))));
+    aiReview(m, r, prevBest, sub).catch(() => {}).then(() => setTimeout(() => { delete sending[id]; redrawLate(); }, Math.max(0, 1000 - (Date.now() - t0))));
     window.toast(r.score >= 80 ? `✅ Submitted to ${(window.LN_FIRM || {}).attorney || "your attorney"}: ${r.score}/100.` : `Submitted: ${r.score}/100. Passing is 80: read the review, finish the job and submit again.`);
     if(window.render) window.render();
   }
@@ -248,6 +248,15 @@
       .map((x) => ({ label: txt(x.label), score: clamp(x.score), good: txt(x.good), fix: txt(x.fix) }));
     return { score, summary: txt(ai.summary), items };
   }
+  // 🖼 A review that comes back once the trainee has moved on to another activity (a simulation, a Knowledge Check) waits
+  // for their next page: redrawing now would wipe what they are in the middle of there (a figure typed, boxes ticked, a
+  // line being written). The grade is already saved, so the job's page, the Practice page and the dashboard show it next.
+  function redrawLate(){
+    if(!window.render) return;
+    const a = document.activeElement, typing = !!a && (/INPUT|TEXTAREA|SELECT/.test(a.tagName || "") || a.isContentEditable);
+    if(typing || [...document.querySelectorAll(".px-box")].some((b) => b.offsetParent !== null)) return;
+    window.render();
+  }
   async function aiReview(m, r, prevBest, sub){
     const S = st(), id = m.id, ps = pieces(r), rec = () => (S.progress.practice || {})[id];
     // (the record now in the page may be a newer submission, from this window or another one: then this one is stale)
@@ -269,7 +278,7 @@
       p.review.work = r.score; p.review.score = total; p.last = total; p.best = Math.max(prevBest, total);
     } else p.review.ai = { error: err || "unavailable" };
     if(typeof window.saveProgress === "function") window.saveProgress();
-    if(window.render) window.render();
+    redrawLate();
   }
   function aiHtml(rv){
     const a = rv && rv.ai; if(!a || typeof a !== "object") return "";
