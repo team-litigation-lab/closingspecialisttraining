@@ -112,6 +112,17 @@ const SCAN = () => {
 
       for (const [label, code] of await p.evaluate(() => COURSE.days.filter((d) => labMods(d).length).flatMap((d) => [['Practice › Day ' + d.day, `goto('practice');CSLabDay.pick(${d.day})`]].concat(labMods(d).map((m) => ['Practice Lab › ' + m.id, `goto('lab','${m.id}')`])))))
         await run(p, `Trainee › ${label}`, code);
+      // 🧮 / 🎲 the practice windows over the Practice page (js/cs-practice.js): the drills, a case missed and its result, a mixed review
+      await run(p, 'Trainee › 🧮 Number drills', "goto('practice');CSPractice.drills('')");
+      await run(p, 'Trainee › 🧮 a drill case', () => CSPractice.drills('trust'));
+      for (let k = 0; k < 12; k++) { const w = await p.evaluate(() => CSPractice.where('cs-drills')); if (!w || w.at >= w.n) break;
+        await p.fill('#px-cs-drills-n', String(k ? w.step.answer : w.step.answer + 1)); await p.locator('#px-cs-drills button', { hasText: 'Check' }).first().click();
+        if (!k) await look(p, 'Trainee › 🧮 a drill figure missed');
+        await p.click('#px-cs-drills .px-next button'); }
+      await look(p, 'Trainee › 🧮 a drill result');
+      await run(p, 'Trainee › 🎲 Mixed review', () => CSPractice.mix(true));
+      if (await p.$('#px-cs-mix .px-kc-intro .btn-primary')) { await p.click('#px-cs-mix .px-kc-intro .btn-primary'); await look(p, 'Trainee › 🎲 a mixed question'); }
+      await p.evaluate(() => { const d = document.getElementById('px-win'); if (d && d.open) d.close(); });
       await run(p, 'Trainee › Scorecard', () => goto('scorecard'), 900);
       await run(p, 'Trainee › Live Calls', () => goto('calls', 'hub'));
       for (const id of await p.evaluate(() => (window.CSCalls ? CSCalls.CATS.map((c) => c.id) : [])))
