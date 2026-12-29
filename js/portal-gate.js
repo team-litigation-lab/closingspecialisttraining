@@ -39,7 +39,7 @@ function uncover(delay){
 if(ticket){
   try{
     cover = document.createElement("div");
-    cover.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:#eef1f6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:600 15px Arial,Helvetica,sans-serif;color:#0f2148";
+    cover.style.cssText = "position:fixed;inset:0;z-index:2147483000;background:#eef1f6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font:700 15px Arial,Helvetica,sans-serif;color:#0f2148";
     // A spinner and a line that moves on, so a slow sign-in reads as "working"
     // rather than a frozen grey screen. The program is a large page and the
     // sign-in is a few calls to the server, so this can be a few seconds on a
@@ -180,7 +180,7 @@ window.portalGate = {
       + '#gate-box .tab.on{background:var(--acc);color:#0f2148}'
       + '#gate-box .pane{display:none}#gate-box .pane.on{display:block}'
       + '#gate-box h1{font-family:inherit;color:#fff}'
-      + '#gate-box p{font-size:13px;line-height:1.5;color:#cbd5e1;margin:0 0 16px;font-weight:400;font-family:inherit}'
+      + '#gate-box p{font-size:13px;line-height:1.5;color:#cbd5e1;margin:0 0 16px;font-weight:700;font-family:inherit}'
       + '#gate-box .err{color:#fca5a5;font-weight:700}'
       + '#gate-box label{display:block;color:#94a3b8;font-size:9.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}'
       + '#gate-box input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:6px;border:1px solid #1e2c4d;background:#0d1c3d;color:#fff;font-family:"IBM Plex Mono","Courier New",monospace;font-size:13px;outline:none;margin-bottom:12px}'

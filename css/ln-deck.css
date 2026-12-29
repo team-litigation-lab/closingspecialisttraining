@@ -42,7 +42,7 @@
 .stage .corner{display:none;}   /* the old orange corner brackets: the frame takes their place */
 /* the module's tag (DAY 1 · MODULE 1 · SLIDE DECK) sits above the title, in the Portal's mono */
 .stage-banner{order:-1;align-self:flex-start;max-width:100%;background:none;border:0;border-radius:0;padding:0;margin:0 0 6px;text-align:left;
-  font-family:var(--dk-mono);font-size:13.5px;font-weight:600;letter-spacing:.12em;color:var(--dk-gold-soft);
+  font-family:var(--dk-mono);font-size:13.5px;font-weight:700;letter-spacing:.12em;color:var(--dk-gold-soft);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .stage-banner::before{content:"";display:inline-block;width:18px;height:2px;margin-right:10px;vertical-align:.3em;border-radius:2px;background:var(--dk-gold);}
 .stage-title{font-family:var(--font-ui);font-weight:900;color:#fff;text-shadow:none;letter-spacing:-.02em;line-height:1.15;
@@ -91,7 +91,7 @@
 .player-bar .btn-primary,.player-bar .btn-primary:not([disabled]):hover{background:linear-gradient(180deg,#2a3058 0%,var(--dk-navy) 100%);color:#fff;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -3px 0 var(--dk-gold),0 10px 18px -10px rgba(30,35,64,.85);}
 .player-bar .btn-primary:not([disabled]):hover{background:linear-gradient(180deg,#343b6b 0%,#262c52 100%);}
-.step-count{font-family:var(--dk-mono);font-size:13.5px;font-weight:600;letter-spacing:.08em;color:var(--dk-navy);}
+.step-count{font-family:var(--dk-mono);font-size:13.5px;font-weight:700;letter-spacing:.08em;color:var(--dk-navy);}
 /* the progress track along the bar's foot (js/ln-deck.js sets --deck-progress from Step n of N) */
 .player-bar::after{content:"";position:absolute;left:18px;right:18px;bottom:7px;height:3px;border-radius:3px;pointer-events:none;
   background:linear-gradient(90deg,var(--dk-navy) 0%,var(--dk-gold) 100%) left/calc(var(--deck-progress,0) * 100%) 100% no-repeat,rgba(30,35,64,.1);
