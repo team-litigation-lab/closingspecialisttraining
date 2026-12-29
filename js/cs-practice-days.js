@@ -112,7 +112,8 @@
   window.csForCase = forCase;
   const P = window.CS_PRACTICE, GOV = P && P["gov-plans"];
   if(GOV){
-    const walk = (o, cl) => Array.isArray(o) ? o.map((x) => walk(x, cl)) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k === "re" || k === "url" || k === "src" ? v : walk(v, cl)])) : typeof o === "string" ? rename(o, cl) : o;
+    // (File E's line stays John Doe's: his spouse is the sponsor, and the trainee's client may have no spouse at all)
+    const walk = (o, cl) => Array.isArray(o) ? o.map((x) => walk(x, cl)) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k === "re" || k === "url" || k === "src" ? v : walk(v, cl)])) : typeof o === "string" ? (/^File E · /.test(o) ? o : rename(o, cl)) : o;
     delete P["gov-plans"];
     Object.defineProperty(P, "gov-plans", { enumerable: true, configurable: true, get(){ const cl = client(); return cl && !cl.guardian ? walk(GOV, cl) : GOV; } });
   }

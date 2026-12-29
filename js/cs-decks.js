@@ -873,11 +873,11 @@ window.CS_DECKS = {
     "text": [
      "VA may allow:",
      "Reductions based on Hardship",
-     "Adjustments according to Statutory Formulas"
+     "A written compromise or waiver (38 U.S.C. § 1729(c)(1)); nothing off by formula"
     ],
     "from": "The Lien Negotiator Role · Part 2: ERISA & Government Plans, slide 64",
     "handout": "/handouts/std-ln2.pdf",
-    "notes": "Step four with the VA is negotiation, and it's limited from the start. The VA may allow two kinds of relief. One is a reduction based on hardship. The other is an adjustment according to statutory formulas. Listen to that word \"may.\" Neither one is guaranteed. So don't present either one as something the client can count on."
+    "notes": "Step four with the VA is negotiation, and it's limited from the start. The VA may allow relief one way only: a written compromise or waiver of its claim, under 38 U.S.C. section 1729(c)(1), on a request that shows the hardship. Nothing comes off by formula: the VA doesn't take off procurement costs by itself. Listen to that word \"may.\" None of it is guaranteed. So don't present it as something the client can count on."
    },
    {
     "n": 42,
@@ -1958,11 +1958,11 @@ window.CS_DECKS = {
     "title": "Medicare",
     "section": "How to Identify Liens",
     "text": [
-     "If the Client qualifies for Medicare, contact the Medicare Hotline to submit the Subrogation Claim, regardless of whether they were transported to the Emergency Room or not."
+     "If the Client qualifies for Medicare, open the Subrogation Claim with Medicare's BCRC (the signed Proof of Representation or a Consent to Release, or the MSPRP), regardless of whether they were transported to the Emergency Room or not."
     ],
     "from": "The Lien Negotiator Role · Part 1, slide 7",
     "handout": "/handouts/std-ln1.pdf",
-    "notes": "Medicare works a little differently from private health insurance. If the client qualifies for Medicare, you contact the Medicare hotline to submit the subrogation claim. And you do that whether or not they were taken to the emergency room. That's the part to hold on to. With Medicare, the ER visit isn't the trigger. Qualifying for Medicare is enough to start the claim. Next, we'll walk through opening it."
+    "notes": "Medicare works a little differently from private health insurance. If the client qualifies for Medicare, you open the claim with Medicare's Benefits Coordination and Recovery Center: send the Proof of Representation the client signed, or the Consent to Release, or open the case on the Medicare portal, the MSPRP. And you do that whether or not they were taken to the emergency room. That's the part to hold on to. With Medicare, the ER visit isn't the trigger. Qualifying for Medicare is enough to start the claim. Next, we'll walk through opening it."
    },
    {
     "n": 15,
