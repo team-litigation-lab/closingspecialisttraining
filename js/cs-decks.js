@@ -1510,11 +1510,11 @@ window.CS_DECKS = {
     "section": "Medicare",
     "text": [
      "Double Damages",
-     "If Medicare’s Lien is not paid, they can claim up to Double the Lien Amount from any Responsible Party, which includes the Defendant’s Insurer, the Client’s Insurer, or the Law Firm."
+     "If Medicare’s Lien is not paid, it can claim up to Double the Lien Amount from the Primary Plan (the Insurer that should have paid), and recover its Payments from anyone who received the Settlement, which includes the Law Firm."
     ],
     "from": "Health Insurance Subrogation Training · Day 4, slide 20",
     "handout": "/handouts/std-hs4.pdf",
-    "notes": "Double damages is why Medicare lien letters get so much attention. Under the Medicare Secondary Payer Act, it means up to twice the lien amount. If Medicare's lien isn't paid, Medicare can claim that from any responsible party. Here's one for you. Who can Medicare go after if the lien goes unpaid? (Wait for a couple of answers.) That can be the defendant's insurer, the client's insurer, or the law firm. That last one is us. An unpaid Medicare lien isn't just the client's problem. It's a risk to the firm."
+    "notes": "Double damages is why Medicare lien letters get so much attention. Under the Medicare Secondary Payer Act, it means up to twice the lien amount. If Medicare's lien isn't paid, Medicare can claim that from the primary plan, the insurer that should have paid. Here's one for you. Who else can Medicare go after if the lien goes unpaid? (Wait for a couple of answers.) Anyone who received the settlement money: Medicare can recover its payments from them, and that includes the law firm. That last one is us. An unpaid Medicare lien isn't just the client's problem. It's a risk to the firm."
    },
    {
     "n": 48,

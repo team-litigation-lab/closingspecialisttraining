@@ -85,6 +85,9 @@ const WIDE = (sels) => { const W = innerWidth, out = []; if (document.scrollingE
   await fix('C12 Medicare\'s double damages run against the primary plan; no "Medicare cancellation for the client"', async () => {
     assert.doesNotMatch(hs, /from any responsible party, including the defendant's insurer, the client's insurer or the law firm|from any responsible party, the law firm included/);
     for (const f of ['canva/hs4.html', 'decks/canva/hs4.json']) assert.doesNotMatch(src(f), /Medicare cancellation for the client|Medicare Cancellation for the Client/i, f);
+    // (the deck's Double Damages slide and its notes, in every copy: double damages from the primary plan; the payments from whoever received the settlement)
+    for (const f of ['canva/hs4.html', 'canva/day3-d3-medicare.html', 'decks/canva/hs4.json', 'decks/canva/lesson/day3-d3-medicare.json', 'decks/hs-essentials/text.json', 'decks/hs-essentials/notes.json', 'js/cs-decks.js']) {
+      const t = src(f); assert.doesNotMatch(t, /from any Responsible Party, which includes|claim that from any responsible party|letter of representation and HIPAA, or open the claim/, f); }
   });
   await fix('C13 the Day 4 deck: "VA" is no Virtual Assistant, and no he/she, his/her', async () => {
     for (const f of ['decks/canva/lesson/day4-d3-deck.json', 'canva/day4-d3-deck.html', 'js/cs-decks.js']) { const t = src(f); assert.doesNotMatch(t, /the VA(&#x27;|')s [Jj]ob|VA here means|he\/she|his\/her/, f); }
