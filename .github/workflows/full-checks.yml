@@ -1,0 +1,99 @@
+# Every check, the long browser ones too: once a day on main, and by hand (Actions → Full checks → Run workflow).
+# A day when nothing changed since the last full run that passed is skipped, to save the account's free minutes.
+# The quick checks run on every pull request and push (checks.yml). Nothing here deploys.
+name: Full checks
+
+on:
+  schedule:
+    - cron: "17 9 * * *"   # 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read   # reads its own past runs, to see what was checked last
+
+concurrency:
+  group: full-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  full:
+    name: Every check, in a browser
+    runs-on: ubuntu-24.04   # Playwright cannot install Chromium on ubuntu-latest (now 26.04)
+    timeout-minutes: 35   # two link walks (links.cjs, links-pages.cjs) and every browser check, with the QA-crawl checks
+    steps:
+      - name: Has anything changed since the last full run that passed?
+        id: changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          last=""
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/full-checks.yml/runs?branch=$GITHUB_REF_NAME&status=success&per_page=1" --jq '.workflow_runs[0].head_sha // ""' || true)
+          fi
+          if [ "$last" = "$GITHUB_SHA" ]; then echo "Nothing changed since the last full run that passed."; echo "run=no" >> "$GITHUB_OUTPUT"; else echo "run=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v5
+        if: steps.changed.outputs.run == 'yes'
+      - uses: actions/setup-node@v5
+        if: steps.changed.outputs.run == 'yes'
+        with:
+          node-version: 22
+      - name: JavaScript syntax, local files, every module's deck and video embed
+        if: steps.changed.outputs.run == 'yes'
+        run: node .github/scripts/check-site.mjs
+      - name: Single sign-on and storage rules (the Portal is the only way a trainee gets in; a trainee touches only their own records)
+        if: steps.changed.outputs.run == 'yes'
+        run: node .github/scripts/sso.cjs
+      - name: The staff edition keeps its own records, sessions and access (worker.js, editionEnv)
+        if: steps.changed.outputs.run == 'yes'
+        run: node .github/scripts/staff-records.mjs
+      - name: The liens figures (MediTrak's Final Demand estimate on every case, PIP logs within their limits) and the AI quota
+        if: steps.changed.outputs.run == 'yes'
+        run: node .github/scripts/liens-data.cjs
+      - name: 🎧 Live Calls' Worker endpoint (sign-in, the Claude request, the gateway fallback, the quota counted on answers only)
+        if: steps.changed.outputs.run == 'yes'
+        run: node .github/scripts/ai-call.cjs
+      - name: The Worker builds (nothing is deployed)
+        if: steps.changed.outputs.run == 'yes'
+        run: npx --yes wrangler@4 deploy --dry-run --outdir=/tmp/wrangler-out
+      - name: Smoke test in a browser, every step fits on one screen, every link and button resolves, the Lien Desk plays a case end to end, every practice session plays, colour contrast clears WCAG AA, the simulators' QA-crawl fixes hold (qa3, qa4, qa5), and a trainee can't copy the course (and the handout PDFs are served to a signed-in session only)
+        if: steps.changed.outputs.run == 'yes'
+        run: |
+          npm install --no-save playwright@1
+          npx playwright install --with-deps chromium
+          MASTER_ADMIN_PASSWORD=ci-admin PORTAL_SSO_SECRET=ci-portal node .github/scripts/server.mjs 8787 &
+          for i in $(seq 1 30); do curl -sf -o /dev/null http://localhost:8787/ && break; sleep 1; done
+          node .github/scripts/smoke.cjs http://localhost:8787/
+          node .github/scripts/staff-walk.cjs http://localhost:8787/
+          node .github/scripts/fit.cjs http://localhost:8787/
+          node .github/scripts/fit-pages.cjs http://localhost:8787/
+          node .github/scripts/guide-type.cjs http://localhost:8787/
+          node .github/scripts/bold-pages.cjs http://localhost:8787/
+          node .github/scripts/links.cjs http://localhost:8787/
+          node .github/scripts/links-pages.cjs http://localhost:8787/
+          node .github/scripts/desk.cjs http://localhost:8787/
+          node .github/scripts/practice.cjs http://localhost:8787/
+          node .github/scripts/jobs.cjs http://localhost:8787/
+          node .github/scripts/scorecard.cjs http://localhost:8787/
+          node .github/scripts/scorecard-new-trainees.cjs http://localhost:8787/
+          node .github/scripts/contrast.cjs http://localhost:8787/
+          node .github/scripts/liens-sims.cjs http://localhost:8787/
+          node .github/scripts/locks.cjs http://localhost:8787/
+          node .github/scripts/kc-pass.cjs http://localhost:8787/
+          node .github/scripts/kc-resume.cjs http://localhost:8787/
+          node .github/scripts/kc-save.cjs http://localhost:8787/
+          node .github/scripts/practice-rounds.cjs http://localhost:8787/
+          node .github/scripts/review-hub.cjs http://localhost:8787/
+          node .github/scripts/batch-sheet.cjs http://localhost:8787/
+          node .github/scripts/scorecard-key.cjs http://localhost:8787/
+          node .github/scripts/job-scope.cjs http://localhost:8787/
+          node .github/scripts/nav.cjs http://localhost:8787/
+          node .github/scripts/switch-view.cjs http://localhost:8787/
+          node .github/scripts/case-names.cjs http://localhost:8787/
+          node .github/scripts/live-calls.cjs http://localhost:8787/
+          node .github/scripts/qa3-flow.cjs http://localhost:8787/
+          node .github/scripts/qa4.cjs http://localhost:8787/
+          node .github/scripts/qa5.cjs http://localhost:8787/
+          node .github/scripts/no-copy.cjs http://localhost:8787/
+          node .github/scripts/handouts-lock.cjs http://localhost:8787/
+          node .github/scripts/ai-review.cjs
