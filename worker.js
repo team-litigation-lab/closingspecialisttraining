@@ -690,10 +690,12 @@ export default {
          A fresh Portal-style ticket for the person signed in here, so CaseWorX (which takes the Portal's ticket, signed
          with the same PORTAL_SSO_SECRET) opens without its log-in page: a trainee as themselves, a trainer as a trainer
          ({r: "a"}, a fresh one for every tool opened: CaseWorX takes an administrator's ticket once). Good for 5 minutes;
-         p "tool" marks it as a tool's ticket, which no training program takes. */
+         p "tool" marks it as a tool's ticket, which no training program takes. A staff session's ticket also says
+         edition "staff" (CaseWorX's readPortalTicket reads only the fields it knows, so the mark is safe to add). */
       if (path === "/api/auth/tool-ticket") {
         if (!portalSecret(env)) return json({ error: "not-available" }, 501);
         const sign = async (t) => { t.j = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(6)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+          if (env.LSH_STAFF) t.edition = "staff";
           const payload = btoa(String.fromCharCode(...enc.encode(JSON.stringify(t)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
           return `${payload}.${await hmac("portal-sso:" + portalSecret(env), payload)}`; };
         if (tok.role === "a") return json({ ticket: await sign({ r: "a", n: "", p: "tool", exp: Date.now() + 5 * 60 * 1000 }), admin: true });
