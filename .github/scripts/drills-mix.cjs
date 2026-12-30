@@ -1,8 +1,8 @@
 // 🧮 Number drills and 🎲 mixed reviews (js/cs-practice.js, js/cs-practice-days.js, js/lsh-admin-shell.js, index.html):
 //   1) the figures: every drill over 300 seeds, against the papers its case file shows (the ledger's charges and credits, the PIP
-//      log, the plan's itemization, Medicare's conditional payments, the settlement, the costs and the letters): each answer, the
-//      math its feedback shows, papers that run by date, Medicare's Final Demand as MediTrak works it, and a seed that draws the
-//      same case again
+//      log, the plan's itemization, Medicare's conditional payments, Medicaid's claims, the settlement, the costs and the letters):
+//      each answer, the math its feedback shows, papers that run by date, Medicare's Final Demand as MediTrak works it, Medicaid's
+//      formula with its cap (both ways in the 300), and a seed that draws the same case again
 //   2) a new trainee's Practice page: 🧮 Number drills and 🎲 Mixed review in its Any day row, on one screen; the drills open in a
 //      window: Day 1's open, the rest locked until their day; the mixed review asks for a Knowledge Check first
 //   3) a round: two cases with their papers in the case file and 📖 the slide that teaches each sum; a figure left empty is said in
@@ -14,6 +14,8 @@
 //      first, each tagged with its day; keys answer in the window (a number picks, Enter goes on), not under a window over it;
 //      a miss answered right is ticked off on its own check, so 🔁 Go over what you missed has none left when the window
 //      closes; a question reported from the mix's review goes against its own check; progress.mix keeps the round
+//   5b) 🗓 second looks: a miss put right today isn't one yet; put right two days ago, it is: 🔁 and the 🎲 chip say how many,
+//      the mix deals them, each says it's a second look, one got right again is kept and one missed goes back on the list
 //   6) the trainer: 📊 Checks & Simulations shows the batch's drills and mixed reviews, ✍️ Answers the trainee's
 const { chromium } = require('playwright');
 const crypto = require('node:crypto');
@@ -50,7 +52,7 @@ const D = 'cs-drills', M = 'cs-mix';
   const fig = await p.evaluate(() => {
     const $ = (t) => Number(String(t).replace(/[$,]/g, '')), c2 = (x) => Math.round(x * 100) / 100, amts = (t) => (String(t).match(/−?\$[\d,]+\.\d\d/g) || []).map((x) => $(x.replace('−', '')));
     const dd = (l) => { const [m, x, y] = l.slice(0, 10).split('/'); return Date.UTC(+y, +m - 1, +x); }, money = (v) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    let n = 0; const bad = [], ok = (c, msg) => { n++; if (!c && bad.length < 20) bad.push(msg); };
+    let n = 0; const bad = [], ok = (c, msg) => { n++; if (!c && bad.length < 20) bad.push(msg); }, capped = [0, 0];
     for (const { k } of CSPractice.kinds()) for (let i = 1; i <= 300; i++) {
       const seed = (i * 2654435761) >>> 0, sc = CSPractice.drillCase(k, seed), b = sc.brief, a = sc.steps.map((s) => s.answer), tag = `${k}@${seed}`;
       ok(JSON.stringify(CSPractice.drillCase(k, seed)) === JSON.stringify(sc), tag + ': the same seed draws the same case');
@@ -79,6 +81,14 @@ const D = 'cs-drills', M = 'cs-mix';
         const bp = Math.round((fee + costs) / S * 10000); ok(a[1] === bp / 100, tag + ': the procurement share');
         ok(a[2] === Math.round(Math.round(a[0] * 100) * (10000 - bp) / 10000) / 100 && Math.abs(a[2] - a[0] * (1 - (fee + costs) / S)) <= sc.steps[2].tol, tag + ': the Final Demand, the unrounded share in tolerance');
         ok(sc.steps[2].q === (CSPractice.sims().demandStep ? CSPractice.sims().demandStep({ related: 1, fees: 1, costs: 0, settlement: 3 }).q : sc.steps[2].q), tag + ': worded as MediTrak\'s'); }
+      if (k === 'medicaid') { const dol = /DOL (\S+)/.exec(b[0])[1], total = amts(b[1])[0], lines = b.filter((l) => /^\d\d\/\d\d\/\d{4} · /.test(l)), S = amts(b.find((l) => /^Settlement release/.test(l)))[0];
+        const costs = amts(b.find((l) => /^Case costs ledger/.test(l)))[0], off = lines.filter((l) => /dental cleaning|annual checkup|eye exam|allergy|skin rash/.test(l));
+        ok(lines.every((l, j) => !j || dd(lines[j - 1]) <= dd(l)) && dd(lines[lines.length - 1]) < dd(/dated (\S+):/.exec(b[1])[1]), tag + ': the notice runs by date, dated after it'); ok(c2(lines.reduce((x, l) => x + amts(l)[0], 0)) === total, tag + ': the notice\'s total');
+        ok(off.length === 1 && lines.every((l) => l === off[0] || dd(l) >= dd(dol)), tag + ': one unrelated claim, the rest on or after the date of loss');
+        ok(new RegExp(dd(off[0]) < dd(dol) ? 'was before the accident' : 'has nothing to do with the accident').test(sc.steps[0].fb), tag + ': the feedback says why it is unrelated');
+        ok(c2(total - amts(off[0])[0]) === a[0], tag + ': the related payments'); ok(a[1] === c2(S / 4), tag + ': the deemed fees, 25%');
+        ok(a[2] === c2((S - a[1] - costs) / 2), tag + ': half of what remains'); ok(a[3] === Math.min(a[2], a[0]), tag + ': never more than Medicaid paid'); capped[a[3] < a[2] ? 1 : 0]++;
+        ok(b.some((l) => /deemed 25% of the recovery/.test(l)) && b.some((l) => /half of what remains, but never more than it paid/.test(l)), tag + ': the statute in the case file'); }
       if (k === 'prorata') { const [S, fee] = amts(b[0]), costs = amts(b[1])[0], B = amts(b[2])[0], pc = +/(\d+)% reduction/.exec(sc.steps[2].q)[1];
         ok(fee === c2(S / 3), tag + ': the fee, 33⅓%'); ok(Math.abs(a[0] - (fee + costs) / S * 100) <= 0.005 + 1e-9, tag + ': the procurement share');
         ok(Math.abs(a[1] - B * (S - fee - costs) / S) <= 0.006, tag + ': the pro-rata ask'); ok(Math.abs(B * (1 - a[0] / 100) - a[1]) <= sc.steps[1].tol, tag + ': the ask from the rounded share is in tolerance');
@@ -90,6 +100,7 @@ const D = 'cs-drills', M = 'cs-mix';
         ok(fee === c2(S / 3), tag + ': the fee'); ok(a[0] === c2(costs.reduce((x, y) => x + y, 0)), tag + ': the costs'); ok(a[1] === c2(L + P1 + P2), tag + ': the bills and liens');
         ok(a[2] === c2(S - fee - a[0] - a[1]) && a[2] > 0, tag + ': the net'); ok(a[3] === P2 && c2(S - fee - a[0] - L - P1 - a[2]) === P2, tag + ': what the trust ledger holds'); }
     }
+    ok(capped[0] > 30 && capped[1] > 30, `Medicaid's half and its cap each come up (${capped[0]} half, ${capped[1]} capped)`);
     return { n, bad };
   });
   console.log(`figures: ${fig.n} checks`); assert.deepEqual(fig.bad, [], 'every drill\'s figures add up');
@@ -213,6 +224,48 @@ const D = 'cs-drills', M = 'cs-mix';
   assert.match(await p.textContent(`#px-${M} .px-kc-intro`), /^\s*10 questions/);
   await p.keyboard.press('Escape'); await p.waitForTimeout(1500);   // (saved a moment later)
 
+  // 🗓 5b) second looks: the five put right today aren't ready yet; two days on, they are
+  assert.equal(await p.evaluate(() => CSPractice.looks()), 0, 'a miss put right today is not ready for a second look');
+  assert.doesNotMatch(await p.textContent('.pxr-sum'), /second look/);
+  const two = await p.evaluate(() => { const t = new Date(Date.now() - 2 * 864e5).toISOString(), pr = Object.assign({}, state.progress.practice);
+    ['d1-check', 'd2-check'].forEach((id) => { const x = pr[id], at = {}; Object.keys(x.fixedAt || {}).forEach((k) => { at[k] = t; }); pr[id] = Object.assign({}, x, { fixedAt: at }); });
+    state.progress.practice = pr; saveProgress(true); return ['d1-check', 'd2-check'].map((id) => Object.keys(pr[id].fixedAt).length); });
+  assert.deepEqual(two, [3, 2], 'each miss put right has its date');
+  await practicePage();
+  assert.equal(await p.textContent('.pxr-sum'), '✓ Every miss is now right in practice · 🗓 5 ready for a second look');
+  assert.match((await p.textContent('.pxd-chip:has-text("Mixed review")')).replace(/\s+/g, ' '), /🎲 Mixed review 🗓 5 second looks/, 'the chip says so');
+  await p.click('.pxr-strip'); await p.waitForSelector('#px-hub[open]');
+  const hubRows = await p.$$eval('#px-hub .pxr-n', (x) => x.map((y) => y.textContent.replace(/\s+/g, ' ').trim()));
+  console.log('hub:', JSON.stringify(hubRows)); assert.deepEqual(hubRows.map((t) => /🗓 (\d) ready for a second look/.exec(t)[1]).sort(), ['2', '3']);
+  assert.match(await p.textContent('#px-hub .pxr-mix span'), /then your 🗓 second looks/);
+  await p.click('#px-hub .pxr-mix .btn'); await p.waitForSelector(`#px-win[open] #px-${M} .px-kc-intro`);
+  const intro2 = (await p.textContent(`#px-${M} .px-kc-intro`)).replace(/\s+/g, ' ');
+  console.log('mix 2:', intro2.slice(0, 260)); assert.match(intro2, /^10 questions from your Knowledge Checks for Day 1 and Day 2, in a new mix, with 5 for a second look\. Not graded: your check results stay as they are\. 🗓 A second look is a miss you put right a day or more ago/);
+  await p.click(`#px-${M} .px-kc-intro .btn-primary`); await p.waitForSelector(`#px-${M} .px-q`);
+  let looks = 0, missedLook = null;
+  for (;;) { const w = await where(M); if (w.at >= w.n) break; const st = w.step;
+    assert.equal(/🗓 Second look/.test(await p.textContent(`#px-${M} .px-kc-task`)), !!st.look, 'a second look says so, and only a second look');
+    assert.ok(!st.miss, 'nothing left to get right, so no misses in this mix');
+    if (st.look) looks++;
+    const wrong = !!st.look && !missedLook && st.t === 'choice'; if (wrong) missedLook = st;
+    await answer(M, wrong);
+  }
+  assert.equal(looks, 5, 'the five second looks are in it'); assert.ok(missedLook, 'one second look missed on purpose');
+  await p.waitForSelector(`#px-${M} .px-done`);
+  assert.equal(await p.textContent(`#px-${M} .px-done h3`), '🎲 Mixed review: 9 of 10 right');
+  assert.equal((await p.textContent(`#px-${M} .px-done-look`)).replace(/\s+/g, ' ').trim(), '🗓 4 of 5 second looks right again: kept · one goes back on your list to get right');
+  if (SHOTS) await p.screenshot({ path: SHOTS + 'r6-look-done.png' });
+  const after = await p.evaluate(() => ['d1-check', 'd2-check'].map((id) => { const x = state.progress.practice[id]; return { practiced: (x.practiced || []).length, looked: (x.looked || []).length, dated: Object.keys(x.fixedAt || {}).length }; }));
+  console.log('after the second looks:', JSON.stringify(after));
+  assert.equal(after.reduce((a, x) => a + x.looked, 0), 4, 'four kept'); assert.equal(after.reduce((a, x) => a + x.practiced, 0), 4, 'the one missed is back on the list');
+  assert.ok(after.every((x) => x.dated === x.practiced), 'its date goes with it');
+  const mx2 = await p.evaluate(() => state.progress.mix); console.log('progress.mix:', JSON.stringify(mx2));
+  assert.equal(mx2.runs, 2); assert.equal(mx2.fixed, 5); assert.equal(mx2.looks, 5); assert.equal(mx2.kept, 4);
+  await p.click('#px-win .px-rvw-h .px-rvw-x:has-text("Close")'); await p.waitForTimeout(500);
+  assert.equal(await p.textContent('.pxr-sum'), '1 question still to get right · 2 activities', '🔁 the second look missed is back to get right, and none is ready');
+  assert.equal(await p.evaluate(() => CSPractice.looks()), 0);
+  await p.waitForTimeout(1500);   // (saved a moment later)
+
   // 📊 6) the trainer
   const a = await browser.newPage({ viewport: { width: 1366, height: 900 } });
   a.on('pageerror', (e) => errors.push('admin: ' + e.message));
@@ -223,9 +276,10 @@ const D = 'cs-drills', M = 'cs-mix';
   await a.evaluate((b) => LSHAdmin.batch(b), BATCH); await a.waitForSelector('.eash-kc-dr');
   const card = await a.evaluate(() => { const c = document.querySelector('.eash-kc-dr'); return { stats: [...c.querySelectorAll('.eash-kc-stats > span')].map((s) => s.textContent), rows: [...c.querySelectorAll('.eash-kc-drl li')].map((l) => ({ k: l.dataset.k, t: l.textContent.replace(/\s+/g, ' ').trim() })) }; });
   console.log('trainer sees:', JSON.stringify(card));
-  assert.deepEqual(card.stats, ['Drilled 1 of 1', `Drill rounds ${1 + all.length}`, 'Mixed reviews 1 by 1', 'Misses put right in a mix 5']);
+  assert.deepEqual(card.stats, ['Drilled 1 of 1', `Drill rounds ${1 + all.length}`, 'Mixed reviews 2 by 1', 'Misses put right in a mix 5', 'Second looks kept 4 of 5']);
   const sq = card.rows.find((r) => r.k === 'square'); assert.match(sq.t, /^\d+% 🧾 Square a lien ledger Day 1 lesson · \d+ of \d+ right · 1 trainee$/);
   assert.match(card.rows.find((r) => r.k === 'medicare').t, /^100% 🏛 Medicare's final demand Day 3 lesson · 6 of 6 right · 1 trainee$/);
+  assert.match(card.rows.find((r) => r.k === 'medicaid').t, /^100% 🏥 Medicaid's recovery formula Day 3 lesson · 8 of 8 right · 1 trainee$/);
   assert.equal(card.rows.length, all.length, 'each drill has its row');
   await a.evaluate(() => document.querySelector('.eash-kc-dr').scrollIntoView({ block: 'center' })); if (SHOTS) await a.screenshot({ path: SHOTS + 'r5-admin.png' });
   const id = await a.evaluate((last) => (state.admin.rows.find((r) => String(r.name || '').includes(last)) || {}).id, LAST);
@@ -233,7 +287,7 @@ const D = 'cs-drills', M = 'cs-mix';
   const lines = await a.evaluate(() => [...document.querySelectorAll('.topic-list > li')].map((x) => x.textContent.replace(/\s+/g, ' ')).filter((t) => /^(🧮|🎲)/.test(t)));
   console.log('answers tab:', JSON.stringify(lines));
   assert.match(lines[0] || '', new RegExp(`^🧮 Number drills \\(not graded\\): ${1 + all.length} rounds · last round \\d+ of \\d+ right · Square a lien ledger: \\d+ of \\d+ right`));
-  assert.equal(lines[1], '🎲 Mixed reviews (not graded): 1 · last round 9 of 10 right · 5 of their check misses put right');
+  assert.equal(lines[1], '🎲 Mixed reviews (not graded): 2 · last round 9 of 10 right · 5 of their check misses put right · 🗓 4 of 5 second looks kept');
   assert.deepEqual(errors, [], 'no page errors');
   await browser.close(); console.log('OK');
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -591,7 +591,7 @@ window.CS_PRACTICE = {
      account, progress:<id> inProgress[<module id>], each time an answer is given or the run moves on: a reload, another
      window or another day comes back on the same question with the answers and the score so far. It goes once the run
      is graded (practice[<module id>] then holds the result). */
-  const KEEP = ["at", "got", "answered", "input", "raw", "started", "pick", "perm", "mix", "ord", "drill", "ans"];
+  const KEEP = ["at", "got", "answered", "input", "raw", "started", "pick", "perm", "mix", "ord", "drill", "ans", "part"];
   function keep(id){
     if(VIRT[id]) return;   // (🧮 / 🎲 a round of a few questions, played in one go: not kept)
     const st = window.state, m = mod(id); if(!st || st.isAdmin || !st.progress || !m) return;
@@ -730,6 +730,14 @@ window.CS_PRACTICE = {
       <div class="px-kc-card">${inner}</div></div>`;
   }
   const sitesOf = (sim) => [sim.site, ...sim.scenarios.map((x) => x.site)].filter((x, i, a) => x && a.indexOf(x) === i);
+  // 🎯 On a check's intro, once it's been taken: the last attempt by part (its questions right), each part a chip that practises
+  // it, as on the result card (every question in the part, in a new order, not graded)
+  function lastParts(m, sim, prev){
+    if(!prev || !Array.isArray(prev.missed) || sim.scenarios.length < 2) return "";
+    const each = steps(sim), miss = new Set(missedIx(sim, null, prev)), pass = PASS();
+    return `<p class="px-kc-parts px-kc-last"><span class="px-kc-lab">Your last attempt, by part:</span>${sim.scenarios.map((sc, si) => { const ix = each.filter((x) => x.si === si), ok = ix.filter((x) => !miss.has(x.i)).length, pc = ix.length ? Math.round(100 * ok / ix.length) : 0;
+      return `<button type="button" class="px-kc-part ${pc >= pass ? "ok" : "bad"}" data-si="${si}" title="${ok} of ${ix.length} right on your last attempt. Practice every question in this part, not graded" onclick="CSPractice.part('${m.id}', ${si})">${E(sc.title)} <b>${ok}/${ix.length}</b> <span class="px-kc-go">🎯 Practice</span></button>`; }).join("")}</p>`;
+  }
   function html(m){
     const v = VIRT[m.id];
     if(v && (!v.sim || !run(m.id).started)) return v.intro(m);   // (🧮 / 🎲 what's in it, before a round starts)
@@ -739,7 +747,7 @@ window.CS_PRACTICE = {
     if(r.at >= all.length) return v ? v.done(m, sim, r) : doneHtml(m, sim, r);
     if(r.at === 0 && !r.started && kc) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">0 of ${all.length} answered</span>${!prev ? `<span class="px-pill">Not started</span>` : prev.best >= PASS() ? `<span class="px-pill px-pill-done">✅ Passed · best ${Number(prev.best) || 0}</span>` : `<span class="px-pill px-pill-on">Not passed yet · best ${Number(prev.best) || 0}</span>`}</span></div>
       <div class="px-kc-intro"><p>${E(sim.intro)}</p>
-      <p class="px-meta">${all.filter((x) => !x.st.proc).length} questions + ${all.filter((x) => x.st.proc).length} process questions · graded automatically, out of 100${prev ? ` · your best so far: <b>${prev.best}</b>` : ""}</p>
+      <p class="px-meta">${all.filter((x) => !x.st.proc).length} questions + ${all.filter((x) => x.st.proc).length} process questions · graded automatically, out of 100${prev ? ` · your best so far: <b>${prev.best}</b>` : ""}</p>${lastParts(m, sim, prev)}
       <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">${prev ? "Take the Knowledge Check again" : "Start the Knowledge Check"} →</button>${lastReviewHtml(m, sim, prev)}${drillBtn(m, missedIx(sim, r, prev).length, true, leftIx(sim, missedIx(sim, r, prev), prev).length)}${KEYS_TIP}</div>`);
     if(r.at === 0 && !r.started) return `<div class="px-card px-intro"><h3>${icon(sim)} ${E(sim.title)}</h3>
       ${kc ? "" : sitesOf(sim).length ? `<p class="px-desk">🌐 You're the <b>${E(role())}</b> on the file, working on ${sitesOf(sim).map((x) => `<b>${E(x.name)}</b>`).join(" and ")}: LSH's training replicas of the real portals, with the case file beside you. Each document you request is issued into your case file as you go. Nothing you enter leaves this page.</p>` : `<p class="px-desk">🗂 You're the <b>${E(role())}</b> on the file. Each scenario lands on your desk as it would at work: read the case file, take the call or the email, run the numbers, write the entries, and decide within your authority.</p>`}
@@ -753,8 +761,8 @@ window.CS_PRACTICE = {
         ${st.proc ? `<div class="px-tag">🧭 Process question</div>` : ""}<p class="px-q">${E(st.q)}</p>${lookHtml(m, r, st)}${stepHtml(m, r, st)}</div>`
       : `<div class="px-card px-step px-app px-app-${app[0]}"><div class="px-app-bar"><span class="px-tl"><i></i><i></i><i></i></span><b>${app[1]}</b><span>${E(app[2])}</span></div><div class="px-app-body">${st.who ? channelHtml(st) : ""}
         <div class="px-move">Your move</div><p class="px-q">${E(st.q)}</p>${lookHtml(m, r, st)}${stepHtml(m, r, st)}</div></div>`;
-    if(kc) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${r.at + (r.answered ? 1 : 0)} of ${all.length} answered</span>${v || r.drill ? `<span class="px-pill px-pill-drill">${v ? v.pill : "🎯 Practice round · not graded"}</span>` : `<span class="px-pill px-pill-on">In progress</span><span class="px-kc-count">Score so far: ${scoreOf(r)}</span>`}</span></div>
-      <div class="px-kc-task"><span class="px-sq"></span>${st.proc ? "🧭 Process question" : "Question"} ${r.at + 1} <small>of ${all.length}</small>${st.fromDay ? ` <small class="px-from">· from Day ${Number(st.fromDay)}'s Knowledge Check</small>` : ""}</div>
+    if(kc) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${r.at + (r.answered ? 1 : 0)} of ${all.length} answered</span>${v || r.drill ? `<span class="px-pill px-pill-drill">${v ? v.pill : partOf(sim, r) ? `🎯 ${E(partOf(sim, r))} · not graded` : "🎯 Practice round · not graded"}</span>` : `<span class="px-pill px-pill-on">In progress</span><span class="px-kc-count">Score so far: ${scoreOf(r)}</span>`}</span></div>
+      <div class="px-kc-task"><span class="px-sq"></span>${st.proc ? "🧭 Process question" : "Question"} ${r.at + 1} <small>of ${all.length}</small>${st.fromDay ? ` <small class="px-from">· from Day ${Number(st.fromDay)}'s Knowledge Check</small>` : ""}${st.look ? ` <small class="px-from px-from-look">· 🗓 Second look</small>` : ""}</div>
       <div class="px-work px-work-kc">${task}</div>`);
     return `<div class="px-head"><span class="mono">${v ? `${v.icon} Case` : "🎯 Scenario"} ${cur.si + 1} of ${sim.scenarios.length} ${dots(sim, r)} ${r.drill ? "Practice step" : "Step"} ${r.at + 1} of ${all.length}</span>${v || r.drill ? `<span class="px-pill px-pill-drill">${v ? v.pill : "🎯 Practice round · not graded"}</span>` : `<span class="mono">Score so far: ${scoreOf(r)}</span>`}</div>
       <div class="px-work${site ? " px-work-site" : ""}"><section class="px-file" aria-label="Case file"><div class="px-file-h">📂 Case file · <b>${E(sc.title)}</b></div>
@@ -845,13 +853,28 @@ window.CS_PRACTICE = {
   // ✓ What a 🎯 practice round got right: a question missed on the last graded attempt and answered right in practice is kept
   // on the result (practice[<module id>].practiced, by its words) until the next graded attempt, so the next round offers what's
   // left. One missed again in practice goes back on the list.
+  // 🗓 And a second look: a miss put right comes back a day or more later (in the 🎲 mixed review), to see that it stuck.
+  // (fixedAt: when each miss was put right, by its words; looked: the misses got right again a day or more after that. Missed on
+  // its second look, it goes back on the list. A miss put right before second looks began has no date: it's ready for one.)
   const doneSet = (prev) => new Set(Array.isArray((prev || {}).practiced) ? prev.practiced : []);
   function leftIx(sim, ix, prev){ const each = steps(sim), done = doneSet(prev); return ix.filter((k) => each[k] && !done.has(qKey(each[k].st))); }
+  const day0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const fixedOn = (prev, k) => { const at = prev && prev.fixedAt && typeof prev.fixedAt === "object" ? prev.fixedAt[k] : null; return at ? Date.parse(at) : 0; };
+  function dueIx(sim, prev){
+    if(!prev) return [];
+    const each = steps(sim), done = doneSet(prev), looked = new Set(Array.isArray(prev.looked) ? prev.looked : []), t0 = day0();
+    return missedIx(sim, null, prev).filter((k) => { const q = each[k] && qKey(each[k].st); return !!q && done.has(q) && !looked.has(q) && fixedOn(prev, q) < t0; });
+  }
   function markPracticed(id, st, right){
     const S = window.state, p = S && !S.isAdmin && S.progress && (S.progress.practice || {})[id]; if(!p) return;
-    const k = qKey(st), have = Array.isArray(p.practiced) ? p.practiced : [], has = have.includes(k);
+    const k = qKey(st), have = Array.isArray(p.practiced) ? p.practiced : [], has = have.includes(k), looked = Array.isArray(p.looked) ? p.looked : [];
+    const miss = (p.missed || []).some((x) => Array.isArray(x) && x[1] === k), put = (o) => { S.progress.practice = Object.assign({}, S.progress.practice, { [id]: Object.assign({}, p, o) }); };
+    // (right again a day or more after it was put right: its second look, kept)
+    if(right && has){ if(miss && !looked.includes(k) && fixedOn(p, k) < day0()) put({ looked: looked.concat(k) }); return; }
     if(right === has) return;
-    S.progress.practice = Object.assign({}, S.progress.practice, { [id]: Object.assign({}, p, { practiced: right ? have.concat(k) : have.filter((x) => x !== k) }) });
+    const at = Object.assign({}, p.fixedAt && typeof p.fixedAt === "object" ? p.fixedAt : {});
+    if(right){ if(miss) at[k] = new Date().toISOString(); } else delete at[k];
+    put({ practiced: right ? have.concat(k) : have.filter((x) => x !== k), fixedAt: at, looked: looked.filter((x) => x !== k) });
   }
   // 🚩 What a trainee can report about a question, from the review (progress:<id> reports; their trainer sees it under 📊 Checks & Simulations)
   const REP = { wrong: "The right answer looks wrong", unclear: "The question is unclear", two: "More than one answer fits", typo: "A typo, or a wrong name or figure" };
@@ -963,6 +986,7 @@ window.CS_PRACTICE = {
 
   // ↩ graded: back to the trainee's day, where they are (index.html: continueDay)
   function dayBtn(m){ const n = window.dayOfModule ? window.dayOfModule(m.id) : null; return n && window.continueDay ? `<button class="btn btn-primary" type="button" onclick="continueDay('${m.id}')">Continue Day ${n} →</button> ` : ""; }
+  const partOf = (sim, r) => r && r.drill && Number.isInteger(r.part) && sim && sim.scenarios[r.part] ? sim.scenarios[r.part].title : "";
   function doneHtml(m, sim, r){
     const s = scoreOf(r), prev = saved(m.id), all = plan(sim, r), pass = PASS(), nMiss = missedIx(sim, r).length;
     const per = isCheck(sim) ? "" : `<div class="px-review">${sim.scenarios.map((sc, si) => { const g = all.map((x, i) => [x, r.got[i]]).filter(([x, g]) => x.si === si && g); const e = g.reduce((a, [, x]) => a + x[0], 0), w = g.reduce((a, [, x]) => a + x[1], 0); const p = w ? Math.round(100 * e / w) : 0;
@@ -973,10 +997,12 @@ window.CS_PRACTICE = {
       return `<p class="px-done-prog">✓ ${left.length ? `<b>${got} of ${gm.length}</b> ${last} ${got === 1 ? "is" : "are"}` : gm.length === 1 ? `The one ${last} is` : `All <b>${gm.length}</b> ${last} are`} now right in practice</p>`; };
     const next = (kc) => `${left.length || !gm.length ? "When you're ready, " : "You've got every one right in practice: "}${kc ? "take the whole check again" : "run the whole simulation again"}${left.length || !gm.length ? "." : " to raise your score."}`;
     const again = gm.length ? drillBtn(m, gm.length, false, left.length) : drillBtn(m, nMiss);
-    if(isCheck(sim) && r.drill){ const right = all.filter((x, j) => r.got[j] && r.got[j][0] >= r.got[j][1]).length;
-      return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${all.length} of ${all.length} answered</span><span class="px-pill px-pill-drill">🎯 Practice round · not graded</span></span></div>
-      <div class="px-done"><h3>🎯 Practice round: ${right} of ${all.length} right</h3>${prog(true)}<p>Not graded: your Knowledge Check result stays as it was${prev ? ` (best <b>${prev.best}</b>/100)` : ""}. ${next(true)}</p>
-      <div class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${again}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Take the whole check again</button></div></div>`); }
+    if(isCheck(sim) && r.drill){ const right = all.filter((x, j) => r.got[j] && r.got[j][0] >= r.got[j][1]).length, pt = partOf(sim, r);
+      // (a 🎯 part round: every question of one part; the misses still to get right can be practised after it, as after any round)
+      const more = pt ? `<button class="btn btn-ghost" type="button" onclick="CSPractice.part('${m.id}', ${Number(r.part)})">🎯 ${E(pt)} again</button>` : "";
+      return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${all.length} of ${all.length} answered</span><span class="px-pill px-pill-drill">${pt ? `🎯 ${E(pt)} · not graded` : "🎯 Practice round · not graded"}</span></span></div>
+      <div class="px-done"><h3>🎯 ${pt ? E(pt) : "Practice round"}: ${right} of ${all.length} right</h3>${prog(true)}<p>Not graded: your Knowledge Check result stays as it was${prev ? ` (best <b>${prev.best}</b>/100)` : ""}. ${next(true)}</p>
+      <div class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${more}${again}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Take the whole check again</button></div></div>`); }
     // (passed: the best score counts, so a lower retake still passes once the best has)
     if(r.drill){ const right = all.filter((x, j) => r.got[j] && r.got[j][0] >= r.got[j][1]).length;
       return `<div class="px-card px-done"><h3>🎯 Practice round: ${right} of ${all.length} right</h3>${prog(false)}<p>Not graded: your simulation score stays as it was${prev ? ` (best <b>${prev.best}</b>/100)` : ""}. ${next(false)}</p>
@@ -987,7 +1013,8 @@ window.CS_PRACTICE = {
     const parts = sim.scenarios.length > 1 ? `<p class="px-kc-parts">${sim.scenarios.map((sc, si) => { const g = all.map((x, j) => x.si === si && r.got[j]).filter(Boolean);
       const ok = g.filter((x) => x[0] >= x[1]).length, w = g.reduce((a, x) => a + x[1], 0), pc = w ? Math.round(100 * g.reduce((a, x) => a + x[0], 0) / w) : 0;
       // (the colour follows the part's points, so the chip shows them too: 4/5 right can be 70% of the points on one day and 90% on another)
-      return g.length ? `<span class="px-kc-part ${pc >= pass ? "ok" : "bad"}" title="${ok} of ${g.length} right · ${pc}% of this part's points (green from ${pass}%)">${E(sc.title)} <b>${ok}/${g.length}</b> · <b class="px-kc-pc">${pc}%</b></span>` : ""; }).join("")}</p>` : "";
+      // (and each chip practises its part: every question in it, in a new order, not graded)
+      return g.length ? `<button type="button" class="px-kc-part ${pc >= pass ? "ok" : "bad"}" data-si="${si}" title="${ok} of ${g.length} right · ${pc}% of this part's points (green from ${pass}%). Practice every question in this part, not graded" onclick="CSPractice.part('${m.id}', ${si})">${E(sc.title)} <b>${ok}/${g.length}</b> · <b class="px-kc-pc">${pc}%</b> <span class="px-kc-go">🎯 Practice</span></button>` : ""; }).join("")}</p>` : "";
     if(isCheck(sim)) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${all.length} of ${all.length} answered</span><span class="px-pill px-pill-done">Submitted</span></span></div>
       <div class="px-done"><h3>Score: ${s}/100</h3><p class="px-pass ${passed ? "ok" : "bad"}">${passed ? `✅ Passed: ${pass} or more${s < pass && prev ? ` (your best, ${prev.best}, counts)` : ""}` : `✗ Not passed yet: ${pass} to pass`} · ${rightCount(sim, r)}</p>${parts}
       <p>${s >= pass ? "Well done: you know today's lessons." : nMiss ? "Go over what you missed, practice those questions, then take the check again." : "Go back over the feedback, then try again."}${prev ? ` Your best: <b>${prev.best}</b> (${prev.runs} run${prev.runs === 1 ? "" : "s"}).` : ""}</p>
@@ -1083,6 +1110,30 @@ window.CS_PRACTICE = {
             : num(`Before the letter arrives, estimate the Final Demand. Medicare takes off its share of the procurement costs: related payments × (1 − (fees + costs) ÷ settlement).`, Math.round(Math.round(related * 100) * (10000 - bp) / 10000) / 100, guide,
               `${money(related)} × (1 − ${(bp / 10000).toFixed(4)}) = ${money(Math.round(Math.round(related * 100) * (10000 - bp) / 10000) / 100)}.`, { tol: c2(Math.max(0.5, related * 0.0001)) })] };
     },
+    // 🏥 Day 3 · guide:d3-medicaid-guide: the state's claims history, the claim that isn't the accident's, and the recovery formula
+    // the guide teaches (Florida-style: fees deemed 25%, half of what remains after the fees and the taxable costs, never more than
+    // Medicaid paid). The figures are even cents, so the half is exact; about two rounds in five, the half is more than it paid.
+    medicaid(T){
+      const rel = [["Metro General ER", "emergency care"]].concat(T.mix([["Metro Imaging", "MRI, lumbar spine"], ["Riverside Orthopedics", "orthopedic follow-up"], ["Riverton Spine & Rehab", "physical therapy"], ["Valley Pharmacy", "pain medication"], ["Coastal Pain Center", "lumbar ESI"]]).slice(0, T.int(2, 3)));
+      let d = 0; const care = rel.map((x, i) => { const y = { who: x[0], what: x[1], n: d, at: T.at(d), v: i === 0 ? T.amt(2500, 7500, 5) : T.amt(600, 5200, 5) }; d += T.int(7, 28); return y; });
+      const before = T.int(0, 1) === 1, off = Object.assign(before ? T.one([{ who: "Valley Dental", what: "dental cleaning" }, { who: "Metro Family Practice", what: "annual checkup" }])
+        : T.one([{ who: "Clear Vision Eye Care", what: "routine eye exam" }, { who: "Valley Pharmacy", what: "allergy medication" }, { who: "Lakeview Dermatology", what: "skin rash" }]), { n: before ? -T.int(20, 200) : T.int(5, d + 15), v: T.amt(120, 900, 5) });
+      off.at = T.at(off.n);
+      const lines = care.concat([off]).sort((x, y) => x.n - y.n), total = sumOf(lines.map((x) => x.v)), R = sumOf(care.map((x) => x.v)), sent = T.at(Math.max(d, off.n) + T.int(15, 45));
+      // (top: the settlement at which half of what remains is just what Medicaid paid; above it, the cap applies)
+      const costs = T.int(20000, 125000) * 2 / 100, capped = T.int(1, 5) <= 2, top = (2 * R + costs) / 0.75;
+      const S = capped ? T.amt(top * 1.2, top * 2.6, 500) : T.amt(top * 0.55, top * 0.92, 500), fee = c2(S / 4), left = c2(S - fee - costs), half = c2(left / 2), owed = Math.min(half, R);
+      const guide = "guide:d3-medicaid-guide#State formulas: examples";
+      return { title: `John Doe · Medicaid's lien`, brief: [`Client: John Doe · DOL ${T.at(0)} · Medicaid ID 9904417231`, `Notice of Lien, State Medicaid TPL Unit, dated ${sent}: claims paid ${money(total)}`,
+          ...lines.map((x) => `${x.at} · ${x.who}: ${x.what} · ${money(x.v)}`), `Settlement release: total settlement ${money(S)}`, `Case costs ledger: taxable costs · ${money(costs)}`,
+          "State recovery statute, Florida-style formula:", "· Attorney fees are deemed 25% of the recovery.", "· After the fees and taxable costs, Medicaid recovers half of what remains, but never more than it paid."],
+        steps: [num(`Dispute the claim that isn't related to the accident. After the dispute, what has Medicaid paid for John's accident care?`, R, "guide:d3-medicaid-guide#The Medicaid lien, step by step",
+            `The ${off.at} ${off.what} ${before ? "was before the accident" : "has nothing to do with the accident"}. ${plus(care.map((x) => x.v))} = ${money(R)} (${money(total)} − ${money(off.v)}).`),
+          num(`Work the formula. Step 1: the deemed attorney fees.`, fee, guide, `The formula deems the fees 25% of the recovery: 25% of ${money(S)} = ${money(fee)}.`),
+          num(`Step 2: Medicaid's half of what remains after the deemed fees and the taxable costs.`, half, guide, `${money(S)} − ${money(fee)} − ${money(costs)} = ${money(left)}. Half of it: ${money(half)}.`),
+          num(`What does Medicaid recover?`, owed, guide, owed < half ? `Its half, ${money(half)}, is more than it paid for the accident, ${money(R)}: Medicaid recovers ${money(R)}, never more than it paid.`
+            : `The lesser of its half, ${money(half)}, and what it paid for the accident, ${money(R)}: Medicaid recovers ${money(half)}.`)] };
+    },
     // ➗ Day 4 · settlement-key#26: the procurement share, the pro-rata ask, and a percentage counter (reductions-key#7)
     prorata(T){
       const S = T.amt(15000, 60000, 500), fee = c2(S / 3), costs = T.cents(250, 1400), B = T.amt(1500, 9000, 5), prov = T.one(PROVS)[0], pc = T.one([20, 25, 30, 35, 40]);
@@ -1124,6 +1175,7 @@ window.CS_PRACTICE = {
   const KINDS = [{ k: "square", day: 1, icon: "🧾", name: "Square a lien ledger", what: "Charges, PIP payments, adjustments: the balance" },
     { k: "audit", day: 2, icon: "🩺", name: "Audit a health plan's lien", what: "The itemization, what's unrelated, the corrected lien" },
     { k: "medicare", day: 3, icon: "🏛", name: "Medicare's final demand", what: "Related payments, the procurement share, the estimate" },
+    { k: "medicaid", day: 3, icon: "🏥", name: "Medicaid's recovery formula", what: "Related claims, the deemed fees, half of what remains, the cap" },
     { k: "prorata", day: 4, icon: "➗", name: "A pro-rata reduction", what: "The procurement share, the ask, a counter" },
     { k: "net", day: 4, icon: "📊", name: "The Net Sheet", what: "The fee, the client's net, a new offer" },
     { k: "trust", day: 5, icon: "🏦", name: "Final sheet and trust", what: "Costs, bills and liens, the net, the trust ledger" }];
@@ -1160,14 +1212,15 @@ window.CS_PRACTICE = {
 
   /* 🎲 A mixed review: questions from the Knowledge Checks the trainee has taken, across days, in a new mix (not graded). Up to
      half are the ones still to get right on those checks (their last graded attempt's misses, less what's been put right in a
-     🎯 practice round); the rest come from each check in turn. A miss answered right here is ticked off on its own check, as a
-     practice round does, so 🔁 Go over what you missed counts it; a question reported (🚩) goes against its own check. */
+     🎯 practice round); then as many 🗓 second looks, misses put right a day or more ago; the rest come from each check in turn.
+     A miss answered right here is ticked off on its own check, as a practice round does, so 🔁 Go over what you missed counts it;
+     a second look right again is kept, and one missed goes back on the list; a question reported (🚩) goes against its own check. */
   function mixPool(){
     const S = window.state, all = !S || S.isAdmin, out = [];
     (course().days || []).forEach((d) => d.modules.forEach((m0) => {
       const sim = m0.kind === "practice" ? sims()[m0.sim] : null; if(!sim || !isCheck(sim)) return;
       const prev = saved(m0.id); if(!all && !prev) return;
-      out.push({ id: m0.id, day: d.day, each: steps(sim), miss: prev ? leftIx(sim, missedIx(sim, null, prev), prev) : [] });
+      out.push({ id: m0.id, day: d.day, each: steps(sim), miss: prev ? leftIx(sim, missedIx(sim, null, prev), prev) : [], due: dueIx(sim, prev) });
     }));
     return out;
   }
@@ -1175,10 +1228,11 @@ window.CS_PRACTICE = {
     const pool = mixPool(); if(!pool.length) return null;
     const shuffle = (a) => { a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
     const out = [], seen = new Set(), half = Math.ceil(MIX_N / 2);
-    const add = (c, k) => { seen.add(c.id + "#" + k); out.push(Object.assign({}, c.each[k].st, { from: c.id, fromK: k, fromDay: c.day, miss: c.miss.includes(k) })); };
+    const add = (c, k) => { seen.add(c.id + "#" + k); out.push(Object.assign({}, c.each[k].st, { from: c.id, fromK: k, fromDay: c.day, miss: c.miss.includes(k), look: c.due.includes(k) })); };
     // (round robin: one from each check in turn, first from what's still to get right, then from the rest)
     const deal = (lists, cap) => { for(let more = true; more && out.length < cap;){ more = false; lists.forEach((l, i) => { while(l.length && seen.has(pool[i].id + "#" + l[0])) l.shift(); if(out.length < cap && l.length){ add(pool[i], l.shift()); more = true; } }); } };
     deal(pool.map((c) => shuffle(c.miss)), half);
+    deal(pool.map((c) => shuffle(c.due)), Math.min(MIX_N, out.length + half));   // (🗓 then up to as many second looks)
     deal(pool.map((c) => shuffle(c.each.map((x) => x.i))), MIX_N);
     return { title: "🎲 Mixed review of your Knowledge Checks", intro: "", scenarios: [{ title: "Mixed review", brief: [], steps: shuffle(out) }] };
   }
@@ -1187,10 +1241,11 @@ window.CS_PRACTICE = {
     intro(m){
       const sim = this.sim;
       if(!sim) return kcSheet(m, `<div class="px-kc-intro px-mx-none"><p>🎲 The mixed review draws on the Knowledge Checks you've taken. Take Day 1's Knowledge Check first, then come back here.</p></div>`);
-      const all = steps(sim), miss = all.filter((x) => x.st.miss).length, days = [...new Set(all.map((x) => x.st.fromDay))].sort((a, b) => a - b);
+      const all = steps(sim), miss = all.filter((x) => x.st.miss).length, look = all.filter((x) => x.st.look).length, days = [...new Set(all.map((x) => x.st.fromDay))].sort((a, b) => a - b);
+      const has = [miss ? `the ${miss === 1 ? "one" : miss} you've still to get right` : "", look ? `${look === 1 ? "one" : look} for a second look` : ""].filter(Boolean).join(" and ");
       return kcSheet(m, `<div class="px-kc-row"><b>🎲 Mixed review</b><span><span class="px-kc-count">0 of ${all.length} answered</span><span class="px-pill px-pill-drill">${this.pill}</span></span></div>
-        <div class="px-kc-intro"><p>${all.length} questions from ${days.length === 1 ? `Day ${days[0]}'s Knowledge Check` : `your Knowledge Checks for ${days.map((d) => `Day ${d}`).join(", ").replace(/, (?=[^,]*$)/, " and ")}`}, in a new mix${miss ? `, with the ${miss === 1 ? "one" : miss} you've still to get right` : ""}.</p>
-        <p class="px-meta">Not graded: your check results stay as they are.${miss ? " Each one you'd missed and now get right is ticked off in 🔁 Go over what you missed." : ""}</p>
+        <div class="px-kc-intro"><p>${all.length} questions from ${days.length === 1 ? `Day ${days[0]}'s Knowledge Check` : `your Knowledge Checks for ${days.map((d) => `Day ${d}`).join(", ").replace(/, (?=[^,]*$)/, " and ")}`}, in a new mix${has ? `, with ${has}` : ""}.</p>
+        <p class="px-meta">Not graded: your check results stay as they are.${miss ? " Each one you'd missed and now get right is ticked off in 🔁 Go over what you missed." : ""}${look ? " 🗓 A second look is a miss you put right a day or more ago: get it right again and it's kept; miss it and it goes back on your list." : ""}</p>
         <button class="btn btn-primary" type="button" onclick="CSPractice.start('${MIX}')">Start the mixed review →</button>${KEYS_TIP}</div>`);
     },
     done(m, sim, r){
@@ -1199,8 +1254,10 @@ window.CS_PRACTICE = {
       const per = days.map((d) => { const js = all.map((x, j) => x.st.fromDay === d ? j : -1).filter((j) => j >= 0), ok = js.filter((j) => rightIn(r, j)).length;
         return `<div class="px-rv ${ok === js.length ? "ok" : "bad"}"><span>Day ${d}'s Knowledge Check</span><b>${ok}/${js.length}</b></div>`; }).join("");
       const ls = new Map(); all.forEach((x, j) => { const st = x.st, t = r.got[j] && !rightIn(r, j) && st.src && !ls.has(st.src) ? taughtOf(st, { day: st.fromDay }) : null; if(t) ls.set(st.src, Object.assign({ src: st.src }, t)); });
-      const prog = !was ? "" : fixed ? `<p class="px-done-prog">✓ <b>${fixed} of ${was}</b> you'd missed on a check ${fixed === 1 ? "is" : "are"} now right: ticked off in 🔁 Go over what you missed</p>`
-        : `<p class="px-done-prog">The ${was === 1 ? "one" : was} you'd missed on a check ${was === 1 ? "is" : "are"} still to get right: the review shows why.</p>`;
+      const looks = all.filter((x) => x.st.look).length, keptN = all.filter((x, j) => x.st.look && rightIn(r, j)).length;
+      const prog = (!was ? "" : fixed ? `<p class="px-done-prog">✓ <b>${fixed} of ${was}</b> you'd missed on a check ${fixed === 1 ? "is" : "are"} now right: ticked off in 🔁 Go over what you missed</p>`
+        : `<p class="px-done-prog">The ${was === 1 ? "one" : was} you'd missed on a check ${was === 1 ? "is" : "are"} still to get right: the review shows why.</p>`)
+        + (!looks ? "" : `<p class="px-done-prog px-done-look">🗓 <b>${keptN} of ${looks}</b> second look${looks === 1 ? "" : "s"} right again${keptN ? ": kept" : ""}${looks - keptN ? ` · ${looks - keptN === 1 ? "one goes" : `${looks - keptN} go`} back on your list to get right` : ""}</p>`);
       return kcSheet(m, `<div class="px-kc-row"><b>🎲 Mixed review</b><span><span class="px-kc-count">${all.length} of ${all.length} answered</span><span class="px-pill px-pill-drill">${this.pill}</span></span></div>
         <div class="px-done"><h3>🎲 Mixed review: ${right} of ${all.length} right</h3>${prog}<div class="px-review">${per}</div><p>Not graded: your Knowledge Check results stay as they are.</p>
         ${lessonsHtml([...ls.values()], "📖 The lessons behind what you missed")}
@@ -1208,7 +1265,8 @@ window.CS_PRACTICE = {
     },
     save(p, r){
       const all = plan(this.sim, r), o = p.mix && typeof p.mix === "object" ? p.mix : {};
-      p.mix = { runs: (Number(o.runs) || 0) + 1, at: new Date().toISOString(), last: [all.filter((x, j) => rightIn(r, j)).length, all.length], fixed: (Number(o.fixed) || 0) + all.filter((x, j) => x.st.miss && rightIn(r, j)).length };
+      p.mix = { runs: (Number(o.runs) || 0) + 1, at: new Date().toISOString(), last: [all.filter((x, j) => rightIn(r, j)).length, all.length], fixed: (Number(o.fixed) || 0) + all.filter((x, j) => x.st.miss && rightIn(r, j)).length,
+        looks: (Number(o.looks) || 0) + all.filter((x) => x.st.look).length, kept: (Number(o.kept) || 0) + all.filter((x, j) => x.st.look && rightIn(r, j)).length };
     } };
   // 🪟 The window both are played in, over the Practice page (one window, kept outside the redrawn page; Back closes it)
   function win(id){
@@ -1299,7 +1357,7 @@ window.CS_PRACTICE = {
     announce(m, r, el);
     if(innerWidth < 1000 || innerHeight < 480){ const after = el.querySelector(".px-next, .px-done") || el.querySelector(".px-step"); if(after && after.scrollIntoView) after.scrollIntoView({ block: "nearest" }); }
   }
-  function record(id, st, earned){ const r = run(id); r.got[r.at] = [earned, worth(st)]; r.ans = Array.isArray(r.ans) ? r.ans : []; r.ans[r.at] = r.raw != null ? { v: r.input, raw: r.raw } : { v: r.input }; r.answered = true; if(r.drill) markPracticed(id, st, earned >= worth(st)); else if(st.from && st.miss){ markPracticed(st.from, st, earned >= worth(st)); if(typeof window.saveProgress === "function") window.saveProgress(); } if(st.issues){ r.newDoc = true; if(window.toast) window.toast("📄 New document in your case file: " + st.issues.title); } keep(id); }
+  function record(id, st, earned){ const r = run(id); r.got[r.at] = [earned, worth(st)]; r.ans = Array.isArray(r.ans) ? r.ans : []; r.ans[r.at] = r.raw != null ? { v: r.input, raw: r.raw } : { v: r.input }; r.answered = true; if(r.drill) markPracticed(id, st, earned >= worth(st)); else if(st.from && (st.miss || st.look)){ markPracticed(st.from, st, earned >= worth(st)); if(typeof window.saveProgress === "function") window.saveProgress(); } if(st.issues){ r.newDoc = true; if(window.toast) window.toast("📄 New document in your case file: " + st.issues.title); } keep(id); }
   function current(id){ const m = mod(id), sim = simOf(m), r = run(id); return plan(sim, r)[r.at].st; }
   function finish(id){
     const m = mod(id), r = run(id), s = scoreOf(r), st = window.state;
@@ -1486,6 +1544,10 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
 .px-kc-parts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:${K("8px")} 0 0;}
 .px-kc-part{border-radius:9999px;padding:${K("3px")} ${K("12px")};font-weight:800;font-size:${K("14.5px")};background:#F1F5F9;color:#1E293B;}
 .px-kc-part b{font-weight:900;} .px-kc-part.ok{background:#E3F3EA;color:#0E5A3A;} .px-kc-part.bad{background:#FBE4E1;color:#8A1C12;}
+button.px-kc-part{border:1.5px solid transparent;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;line-height:1.3;}
+button.px-kc-part:hover,button.px-kc-part:focus-visible{border-color:currentColor;}
+.px-kc-go{border-left:1.5px solid currentColor;padding-left:8px;margin-left:2px;font-weight:900;white-space:nowrap;}
+.px-kc-last{margin:${K("4px")} 0 ${K("12px")};align-items:center;} .px-kc-lab{font-weight:800;color:#1A2238;font-size:${K("14.5px")};}
 .px-rvw-dlg{width:min(940px, 94vw);max-height:88vh;border:0;border-radius:16px;padding:0;box-shadow:0 24px 64px rgba(15,23,42,.35);text-align:left;color:#1E293B;}
 .px-rvw-dlg::backdrop{background:rgba(15,23,42,.55);}
 .px-rvw-h{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:#1E2340;color:#fff;font-size:19px;font-weight:900;}
@@ -1557,7 +1619,7 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
 .pxr-what{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:16.5px;color:#1E2340;}
 .pxr-what .px-pill{font-size:12px;}
 .pxr-n{font-size:15.5px;font-weight:700;color:#1A2238;}
-.pxr-ok{color:#15803D;}
+.pxr-ok{color:#15803D;} .pxr-look{color:#3730A3;}
 .pxr-go{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;}
 .pxr-go .btn{min-height:0;padding:7px 14px;font-size:15px;font-weight:900;}
 .pxr .px-go{margin-top:14px;}
@@ -1640,6 +1702,11 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
     // (the ones already right in an earlier practice round sit it out, unless every one has been, or all is asked: then every question missed)
     drill(id, all){ const sim = simOf(mod(id)), prev = saved(id), r0 = run(id), miss = r0.drill && prev ? missedIx(sim, null, prev) : missedIx(sim, r0, prev), left = leftIx(sim, miss, prev), ix = all || !left.length ? miss : left; if(!ix.length) return;
       runs[id] = { at: 0, got: [], answered: false, input: null, started: true, ord: ix, drill: true }; keep(id); redraw(id); },
+    // 🎯 One part of a Knowledge Check, practised: every question in it, in a new order (from the part chips on the result card).
+    // Not graded, like any practice round: a miss got right here is ticked off, and the check's result stays as it is.
+    part(id, si){ const sim = simOf(mod(id)); si = Number(si); if(!sim || !isCheck(sim) || !Number.isInteger(si) || !sim.scenarios[si]) return;
+      const ix = steps(sim).filter((x) => x.si === si).map((x) => x.i); for(let a = ix.length - 1; a > 0; a--){ const b = Math.floor(Math.random() * (a + 1)); [ix[a], ix[b]] = [ix[b], ix[a]]; }
+      runs[id] = { at: 0, got: [], answered: false, input: null, started: true, ord: ix, drill: true, part: si }; keep(id); redraw(id); },
     // 📖 A lesson ("deck#n" or "guide:<module id>#<section>") in a window beside the page (one window, kept outside the redrawn page)
     lesson(src, day){ const t = taughtOf({ src }, { day }); if(!t || typeof document === "undefined") return;
       let d = document.getElementById("px-lesson");
@@ -1677,7 +1744,7 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
         const m = Object.assign({ day: d.day }, m0), sim = simOf(m), prev = saved(m.id); if(!sim || !prev) return;
         const miss = missedIx(sim, null, prev); if(!miss.length) return;
         const left = leftIx(sim, miss, prev), r = runs[m.id] || kept(m.id), busy = !!(r && r.started && !r.drill && (r.at > 0 || r.answered) && r.at < plan(sim, r).length);
-        rows.push({ d, m, sim, prev, miss, left, busy });
+        rows.push({ d, m, sim, prev, miss, left, busy, due: isCheck(sim) ? dueIx(sim, prev) : [] });
         lessonsOf(m, sim, left).forEach((l) => { if(!lessons.has(l.src)) lessons.set(l.src, l); });
       }));
       if(!rows.length) return "";
@@ -1688,14 +1755,19 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
           : x.left.length ? `<button class="btn btn-sm btn-primary" type="button" onclick="CSPractice.practise('${x.m.id}')">🎯 Practice the ${x.left.length}</button>`
           : `<button class="btn btn-sm btn-primary" type="button" onclick="CSPractice.open('${x.m.id}')">↻ ${kc ? "Take the check again" : "Run it again"}</button>`;
         return `<li class="pxr-row" data-id="${E(x.m.id)}"><div class="pxr-what"><b>Day ${x.d.day} · ${E(kc ? "Knowledge Check" : x.m.title)}</b>${pill}</div>
-          <div class="pxr-n">${x.miss.length} missed on your last ${kc ? "attempt" : "run"}${got ? ` · <span class="pxr-ok">✓ ${got} now right in practice</span>` : ""}</div>
+          <div class="pxr-n">${x.miss.length} missed on your last ${kc ? "attempt" : "run"}${got ? ` · <span class="pxr-ok">✓ ${got} now right in practice</span>` : ""}${x.due.length ? ` · <span class="pxr-look">🗓 ${x.due.length} ready for a second look</span>` : ""}</div>
           <div class="pxr-go">${lastReviewHtml(x.m, x.sim, x.prev, "📋 Review")}${go}</div></li>`; };
       // (one line on the page, which keeps to one screen: the list opens in a window over it, as the review and the lessons do)
-      const sum = n ? `${n} question${n === 1 ? "" : "s"} still to get right · ${rows.length} activit${rows.length === 1 ? "y" : "ies"}` : "✓ Every miss is now right in practice: take them again to raise your scores";
+      // (🗓 and the second looks ready: misses put right a day or more ago, for the 🎲 mixed review)
+      const looks = rows.reduce((a, x) => a + x.due.length, 0), look = looks ? `🗓 ${looks} ready for a second look` : "";
+      const sum = n ? `${n} question${n === 1 ? "" : "s"} still to get right · ${rows.length} activit${rows.length === 1 ? "y" : "ies"}${look ? " · " + look : ""}`
+        : look ? `✓ Every miss is now right in practice · ${look}` : "✓ Every miss is now right in practice: take them again to raise your scores";
       return `<div class="pxr"><button type="button" class="pxr-strip" aria-haspopup="dialog" onclick="CSPractice.hub()"><b>🔁 Go over what you missed</b><span class="pxr-sum">${sum}</span><span class="pxr-open">Open <span aria-hidden="true">↗</span></span></button>
         <dialog class="px-rvw-dlg pxr-dlg" id="px-hub" aria-label="Go over what you missed" onclick="if(event.target === this) this.close()"><div class="px-rvw-h"><b>🔁 Go over what you missed <small>· ${sum}</small></b><button class="btn btn-sm px-rvw-x" type="button" onclick="this.closest('dialog').close()">✕ Close</button></div>
-        <div class="pxr-b">${mixPool().length ? `<p class="pxr-mix"><button class="btn btn-sm btn-primary" type="button" onclick="CSPractice.mix(true)">🎲 Mixed review</button><span>${MIX_N} questions from the Knowledge Checks you've taken, across days, the ones still to get right first: each one you get right is ticked off here too.</span></p>` : ""}<ol class="pxr-list">${rows.map(row).join("")}</ol>${lessonsHtml([...lessons.values()], "📖 The lessons behind what's still to get right")}</div></dialog></div>`;
+        <div class="pxr-b">${mixPool().length ? `<p class="pxr-mix"><button class="btn btn-sm btn-primary" type="button" onclick="CSPractice.mix(true)">🎲 Mixed review</button><span>${MIX_N} questions from the Knowledge Checks you've taken, across days, the ones still to get right first${looks ? ", then your 🗓 second looks" : ""}: each one you get right is ticked off here too.</span></p>` : ""}<ol class="pxr-list">${rows.map(row).join("")}</ol>${lessonsHtml([...lessons.values()], "📖 The lessons behind what's still to get right")}</div></dialog></div>`;
     },
+    // 🗓 How many second looks are ready across the checks taken (misses put right a day or more ago)
+    looks(){ const S = window.state; return !S || S.isAdmin || !S.progress ? 0 : mixPool().reduce((a, c) => a + c.due.length, 0); },
     // 🧮 Number drills in their window: drills() picks up a round under way, or the drills; drills("") the drills; drills(kind | "any") a new round
     drills(k){
       const v = VIRT[DRILL], r = runs[DRILL];
