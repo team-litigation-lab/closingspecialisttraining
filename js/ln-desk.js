@@ -424,6 +424,11 @@ function rowFor(cells, p){
   for(let i = 1; i <= n; i++) if(low(cells[sec + i + "p"]).includes(k)) return { k: sec, i };
   return null;
 }
+// an agreed amount (the answer to a Reduction Request) typed in the payee's Agreed reduction cell; a waiver is an explicit 0
+function agreedOnSheet(w, p){
+  const r = rowFor(w.sheet.cells, p), v = r ? w.sheet.cells[r.k + r.i + "red"] : null, a = w.got.approved[p.id];
+  return a != null && v != null && String(v).trim() !== "" && Math.abs(num(v) - a) < 0.005;
+}
 function checkSheet(stage){
   const c = CASE(), w = W(), cells = w.sheet.cells, o = sheetCalc(cells), x = expected(c, w, stage);
   const items = [
@@ -1059,7 +1064,7 @@ function bindSheet(){
 window.LNDesk = {
   // 🧰 for the Practice Lab's hands-on jobs (js/cs-jobs.js): the trainee's own work on their case, read-only
   // (a reply that came in before its flags were kept, in an older record, still counts: arrived() is idempotent)
-  job: () => { const c = CASE(), w = W(); arrived(w); return { c, w, docs: docs(c, w), outdated: outdated(c), reducible: c.payees.filter(reducible), rrIssues: (p) => rrValid(c, w, p), csIssues: () => csIssues(c, w), refusal: REFUSAL }; },
+  job: () => { const c = CASE(), w = W(); arrived(w); return { c, w, docs: docs(c, w), outdated: outdated(c), reducible: c.payees.filter(reducible), rrIssues: (p) => rrValid(c, w, p), csIssues: () => csIssues(c, w), agreed: (p) => agreedOnSheet(w, p), nonMed, refusal: REFUSAL }; },
   view, tasks, cases: CASES, caseOf: () => CASE(), gov: (c) => gvOf(c || CASE()),
   // 🎖 the VA and TRICARE on a case: who the client is to each (null where it doesn't apply), and the letters' contacts
   govPlans: (c) => govOf(c || CASE()), hiOf: (c) => hiOf(c || CASE()), expected: (stage) => expected(CASE(), W(), stage),
