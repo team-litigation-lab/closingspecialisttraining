@@ -681,9 +681,10 @@ window.CS_PRACTICE = {
     const from = cap((/from ([^,:·"]+)/i.exec(l0) || /^([^:·,']+?)(?:'s|:| ·)/.exec(l0) || ["", d.title])[1].trim());
     // (a header that already shows the paper's whole name isn't repeated on the first line: "Name:", "Name, dated …:" or "Name · " is left off it,
     // and a figure left on its own is labelled from the name: "Final lien letter, X: $1.00" reads "Final lien: $1.00", "Case costs: $1.00" "Total: $1.00")
-    const rest = d.raw ? l0.slice(d.raw.length).replace(/^(,\s*dated \d{2}\/\d{2}\/\d{4})?\s*(:|·)\s*/i, "") : "", name = d.raw.split(",")[0].replace(/\s+(letter|ledger)$/i, "").trim();
-    const lines = d.raw && (d.kind === "form" || /^(letter|ledger|fax)$/.test(d.kind) && from.toLowerCase() === d.title.toLowerCase())
-      ? [/^[−–-]?\$\d/.test(rest) ? `${name.toLowerCase() === d.raw.trim().toLowerCase() ? "Total" : cap(name)}: ${rest}` : cap(rest)].filter((l) => l.trim()).concat(d.lines.slice(1)) : d.lines;
+    // (a paper a step issues has no raw name: it is drawn as written)
+    const raw = d.raw || "", rest = raw ? l0.slice(raw.length).replace(/^(,\s*dated \d{2}\/\d{2}\/\d{4})?\s*(:|·)\s*/i, "") : "", name = raw.split(",")[0].replace(/\s+(letter|ledger)$/i, "").trim();
+    const lines = raw && (d.kind === "form" || /^(letter|ledger|fax)$/.test(d.kind) && from.toLowerCase() === d.title.toLowerCase())
+      ? [/^[−–-]?\$\d/.test(rest) ? `${name.toLowerCase() === raw.trim().toLowerCase() ? "Total" : cap(name)}: ${rest}` : cap(rest)].filter((l) => l.trim()).concat(d.lines.slice(1)) : d.lines;
     const body = lines.map(fileLine).join("");
     // (an email shows its sender once: the body is the message itself, and a subject that only repeats the sender isn't shown)
     if(d.kind === "email"){
