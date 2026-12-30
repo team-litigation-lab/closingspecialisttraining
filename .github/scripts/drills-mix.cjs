@@ -2,14 +2,19 @@
 //   1) the figures: every drill over 300 seeds, against the papers its case file shows (the ledger's charges and credits, the PIP
 //      log, the plan's itemization, Medicare's conditional payments, Medicaid's claims, the settlement, the costs and the letters):
 //      each answer, the math its feedback shows, papers that run by date, Medicare's Final Demand as MediTrak works it, Medicaid's
-//      formula with its cap (both ways in the 300), and a seed that draws the same case again
+//      formula with its cap (both ways in the 300), and a seed that draws the same case again; 🧲 the liens drill: each paper an
+//      item with its own figure, the liens picked, why each is or isn't one, the one that's subrogation and the lien log's total;
+//      🔎 every case has slips (the figures a common mistake gives), each named, off the answer and off each other, as are every
+//      sim's and Knowledge Check's (and a trainee's own Day 3 portals, scaled with their figures)
 //   2) a new trainee's Practice page: 🧮 Number drills and 🎲 Mixed review in its Any day row, on one screen; the drills open in a
 //      window: Day 1's open, the rest locked until their day; the mixed review asks for a Knowledge Check first
 //   3) a round: two cases with their papers in the case file and 📖 the slide that teaches each sum; a figure left empty is said in
 //      the step; a wrong one shows the math; the result card counts what's right in each case, the review shows the math, the
-//      lessons behind the misses open over the window (Escape closes only them), and New figures deals a new round
+//      lessons behind the misses open over the window (Escape closes only them), and New figures deals a new round; a figure
+//      that's a common mistake says so (🔎) in the step and in the review
 //   4) progress.drills keeps the rounds and what's right in each drill, after a reload too; each drill opens on its day, and the
-//      slide each sum links to is taught that day
+//      slide each sum links to is taught that day; 🧲 number keys tick the liens drill's papers, each then says why it is or
+//      isn't a lien, and a wrong figure that's no common mistake gets no 🔎
 //   5) 🎲 after Day 1's and Day 2's checks, with misses: ten questions from those checks only, the misses still to get right
 //      first, each tagged with its day; keys answer in the window (a number picks, Enter goes on), not under a window over it;
 //      a miss answered right is ticked off on its own check, so 🔁 Go over what you missed has none left when the window
@@ -52,12 +57,17 @@ const D = 'cs-drills', M = 'cs-mix';
   const fig = await p.evaluate(() => {
     const $ = (t) => Number(String(t).replace(/[$,]/g, '')), c2 = (x) => Math.round(x * 100) / 100, amts = (t) => (String(t).match(/−?\$[\d,]+\.\d\d/g) || []).map((x) => $(x.replace('−', '')));
     const dd = (l) => { const [m, x, y] = l.slice(0, 10).split('/'); return Date.UTC(+y, +m - 1, +x); }, money = (v) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    let n = 0; const bad = [], ok = (c, msg) => { n++; if (!c && bad.length < 20) bad.push(msg); }, capped = [0, 0], errs = {};
+    let n = 0; const bad = [], ok = (c, msg) => { n++; if (!c && bad.length < 20) bad.push(msg); }, capped = [0, 0], errs = {}, lasts = {};
+    // 🔎 a step's slips: [the figure a common mistake gives, what it is], each named, off the answer and off each other
+    const slipsOk = (s) => !s.slips || (Array.isArray(s.slips) && s.slips.every(([v, t], i) => isFinite(v) && Math.abs(v - s.answer) > s.tol && typeof t === 'string' && t.length > 10 && s.slips.every(([u], j) => j === i || Math.abs(u - v) > s.tol)));
     for (const { k } of CSPractice.kinds()) for (let i = 1; i <= 300; i++) {
       const seed = (i * 2654435761) >>> 0, sc = CSPractice.drillCase(k, seed), b = sc.brief, a = sc.steps.map((s) => s.answer), tag = `${k}@${seed}`;
       ok(JSON.stringify(CSPractice.drillCase(k, seed)) === JSON.stringify(sc), tag + ': the same seed draws the same case');
+      ok(sc.steps.some((s) => s.t === 'number' && s.slips && s.slips.length), tag + ': 🔎 a common mistake named in the case');
       sc.steps.forEach((s, j) => { if (s.t === 'choice') return ok(s.options.length >= 3 && s.options.filter((o) => o.ok).length === 1 && s.options.every((o) => o.a && o.fb), `${tag} step ${j + 1}: one right answer, every answer with its feedback`);
+        if (s.t === 'pick') return ok(s.items.length >= 4 && s.items.some((x) => x.ok) && s.items.some((x) => !x.ok) && s.items.every((x) => x.a && x.short && x.why) && s.fb, `${tag} step ${j + 1}: right and wrong items, each with why`);
         ok(s.t === 'number' && isFinite(s.answer) && s.answer > 0 && c2(s.answer) === s.answer, `${tag} step ${j + 1}: an answer in cents (${s.answer})`);
+        ok(slipsOk(s), `${tag} step ${j + 1}: each slip named, off the answer and off the others: ${JSON.stringify(s.slips)}`);
         ok(s.fb.includes(s.unit === '%' ? s.answer.toFixed(2) + '%' : money(s.answer)), `${tag} step ${j + 1}: its feedback shows the answer: ${s.fb}`); });
       if (k === 'square') { const iB = b.findIndex((l) => /^Balance due/.test(l)), iL = b.findIndex((l) => /^PIP payment log/.test(l)), led = b.slice(2, iB), log = b.slice(iL + 1);
         ok(led.every((l, j) => /^\d\d\/\d\d\/\d{4} · /.test(l) && (!j || dd(led[j - 1]) <= dd(l))) && dd(led[led.length - 1]) < dd(/dated (\S+):/.exec(b[1])[1]), tag + ': the ledger runs by date, dated after it');
@@ -100,6 +110,21 @@ const D = 'cs-drills', M = 'cs-mix';
       if (k === 'trust') { const [S, fee] = amts(b[0]), iL = b.findIndex((l) => /^Final lien letter/.test(l)), costs = b.slice(2, iL).map((l) => amts(l)[0]), L = amts(b[iL])[0], P1 = amts(b[iL + 1])[0], P2 = amts(b[iL + 2])[0];
         ok(fee === c2(S / 3), tag + ': the fee'); ok(a[0] === c2(costs.reduce((x, y) => x + y, 0)), tag + ': the costs'); ok(a[1] === c2(L + P1 + P2), tag + ': the bills and liens');
         ok(a[2] === c2(S - fee - a[0] - a[1]) && a[2] > 0, tag + ': the net'); ok(a[3] === P2 && c2(S - fee - a[0] - L - P1 - a[2]) === P2, tag + ': what the trust ledger holds'); }
+      // 🧲 the liens drill: each paper an item with its own figure; liens are the notices, letters of protection and payoffs
+      if (k === 'liens') { const today = /^Today: (\S+)$/.exec(b[1]), papers = [];
+        b.slice(2).forEach((l) => { if (/^· /.test(l)) papers[papers.length - 1].lines.push(l); else papers.push({ lines: [l] }); });
+        papers.forEach((x) => { const m = /^(?:Email from |[^,]+, )(.+?), dated (\S+):/.exec(x.lines[0]); x.who = m && m[1]; x.on = m && m[2]; x.v = amts(x.lines.join(' '))[0]; x.lien = /^(Notice of lien|Letter of protection|Payoff letter),/.test(x.lines[0]); });
+        const [pk, sub, log, last] = sc.steps, mine = (x) => pk.items.filter((it) => x.who.startsWith(it.short) && it.a.endsWith(' · ' + money(x.v)));
+        ok(/^Client: John Doe · /.test(b[0]) && today && papers.length === 6 && papers.every((x) => x.who && x.v > 0 && dd(x.on) < dd(today[1])), tag + ': six papers, each from someone, with a figure, dated before today');
+        ok(papers.every((x, j) => !j || dd(papers[j - 1].on) <= dd(x.on)), tag + ': the papers run by date');
+        ok(pk.items.length === 6 && papers.every((x) => { const it = mine(x); return it.length === 1 && it[0].ok === x.lien && /^A (lien|debt): /.test(it[0].why) && it[0].why.startsWith(x.lien ? 'A lien' : 'A debt'); }), tag + ': an item for each paper, a lien if its paper is one, and why');
+        const subs = papers.filter((x) => /paid for John's accident care/.test(x.lines[0])), right = sub.options.filter((o) => o.ok);
+        ok(subs.length === 1 && subs[0].lien && right.length === 1 && subs[0].who.startsWith(right[0].a.split(' · ')[0]) && sub.options.length === papers.filter((x) => x.lien).length, tag + ': the subrogation lien is the payer\'s, among the liens');
+        const L = c2(papers.filter((x) => x.lien).reduce((t, x) => t + x.v, 0)), all = c2(papers.reduce((t, x) => t + x.v, 0));
+        ok(log.answer === L && log.slips.some(([v]) => v === all), tag + ': the lien log is the liens\' total, and all six papers is a slip');
+        lasts[last.src] = (lasts[last.src] || 0) + 1;
+        ok({ 'liens-key#2': () => /asks to be paid out of John's settlement/.test(last.q), 'lv-essentials#32': () => papers.some((x) => /^Letter of protection/.test(x.lines[0]) && last.q.includes(money(x.v))),
+          'liens-key#21': () => !papers.some((x) => /Child Support/.test(x.who)) && /child support/.test(last.q), 'liens-key#30': () => !papers.some((x) => /changed firms/.test(x.lines[0])) && /another lawyer/.test(last.q) }[last.src](), tag + ': the last question fits the file: ' + last.src); }
       // 🔍 the Closing Statement: every line against its paper, exactly one off (the one the papers set up), the fix and the net
       if (k === 'closing') { const S = amts(b.find((l) => /^Settlement release/.test(l)))[0], third = /fee 33⅓% of/.test(b.find((l) => /^Retainer/.test(l))), fee = c2(third ? S / 3 : S * 0.4);
         const iC = b.findIndex((l) => /^Case costs ledger/.test(l)), iN = b.findIndex((l) => /^CMS note/.test(l)), C = c2(b.slice(iC + 1, iN).reduce((x, l) => x + amts(l)[0], 0)), V = amts(b[iN])[0];
@@ -117,6 +142,12 @@ const D = 'cs-drills', M = 'cs-mix';
     }
     ok(['fee', 'costs', 'lien', 'old', 'typo'].every((x) => errs[x] > 30), 'every kind of Closing Statement error comes up: ' + JSON.stringify(errs));
     ok(capped[0] > 30 && capped[1] > 30, `Medicaid's half and its cap each come up (${capped[0]} half, ${capped[1]} capped)`);
+    ok(['liens-key#2', 'lv-essentials#32', 'liens-key#21', 'liens-key#30'].every((x) => lasts[x] > 15), '🧲 every kind of last question comes up: ' + JSON.stringify(lasts));
+    // 🔎 every sim's and Knowledge Check's number steps: slips named, off the answer and off each other (and the portals' with a trainee's own figures)
+    const S = CSPractice.sims(); let nSlips = 0;
+    Object.entries(S).forEach(([id, sim]) => (sim && sim.scenarios || []).forEach((sc, i) => (sc.steps || []).forEach((s, j) => { if (s.t !== 'number') return; nSlips += (s.slips || []).length; ok(slipsOk(s), `${id} #${i + 1} step ${j + 1}: its slips: ${JSON.stringify(s.slips)}`); })));
+    ok(nSlips >= 25, `slips across the sims and checks (${nSlips})`);
+    const dm = S.demandStep({ related: 9000, fees: 10000, costs: 1500, settlement: 30000 }); ok(slipsOk(dm) && dm.slips.length === 3 && dm.slips[0][0] === 9000, 'the Final Demand\'s slips: ' + JSON.stringify(dm.slips));
     return { n, bad };
   });
   console.log(`figures: ${fig.n} checks`); assert.deepEqual(fig.bad, [], 'every drill\'s figures add up');
@@ -132,7 +163,7 @@ const D = 'cs-drills', M = 'cs-mix';
   await p.click('.pxd-chip:has-text("Number drills")'); await p.waitForSelector('#px-win[open] .px-dr-grid');
   const kinds = await p.$$eval('#px-win .px-dr-k', (b) => b.map((x) => ({ k: x.dataset.k, on: !x.disabled, note: x.querySelector('small').textContent })));
   console.log('a new trainee\'s drills:', JSON.stringify(kinds));
-  assert.deepEqual(kinds.filter((x) => x.on).map((x) => x.k), ['square', 'any'], 'only Day 1\'s drill (and Any) are open');
+  assert.deepEqual(kinds.filter((x) => x.on).map((x) => x.k), ['square', 'liens', 'any'], 'only Day 1\'s drills (and Any) are open');
   assert.ok(kinds.filter((x) => !x.on).every((x) => /^🔒 Opens on Day [2-5]$/.test(x.note)), 'each locked one says the day it opens');
   if (SHOTS) await p.screenshot({ path: SHOTS + 'r5-drills.png' });
 
@@ -144,11 +175,13 @@ const D = 'cs-drills', M = 'cs-mix';
   const brief0 = await p.textContent(`#px-${D} .px-brief`);
   await p.click(`#px-${D} button:has-text("Check")`); await p.waitForSelector(`#px-${D} .px-hint`);
   assert.match(await p.textContent(`#px-${D} .px-hint`), /Enter a number/, 'a figure left empty is said in the step (a toast would sit under the window)');
-  const look = [];
+  const look = []; let slip = null;
   for (let k = 0; ; k++) { const w = await where(D); if (w.at >= w.n) break;
     look.push(await p.textContent(`#px-${D} .px-look .btn`));
-    await p.fill(`#px-${D}-n`, String(k === 1 ? w.step.answer + 50 : w.step.answer)); await p.click(`#px-${D} button:has-text("Check")`);
-    if (k === 1) { const fb = await p.textContent(`#px-${D} .px-fb`); assert.ok(fb.includes(w.step.fb), 'a wrong figure shows the math: ' + fb); if (SHOTS) await p.screenshot({ path: SHOTS + 'r5-drill-wrong.png' }); }
+    if (k === 1) { assert.ok(w.step.slips && w.step.slips.length, 'the balance names its common mistakes'); slip = w.step.slips[0]; }
+    await p.fill(`#px-${D}-n`, String(k === 1 ? slip[0] : w.step.answer)); await p.click(`#px-${D} button:has-text("Check")`);
+    if (k === 1) { const fb = await p.textContent(`#px-${D} .px-fb`); assert.ok(fb.includes(w.step.fb), 'a wrong figure shows the math: ' + fb);
+      assert.ok(fb.includes('🔎 ' + slip[1]), '🔎 a common mistake is named: ' + fb); if (SHOTS) await p.screenshot({ path: SHOTS + 'r5-drill-wrong.png' }); }
     await p.click(`#px-${D} .px-next button`); }
   assert.ok(look.every((t) => /See the slide.*Day 1 · /.test(t.replace(/\s+/g, ' '))), '📖 each sum\'s slide, a Day 1 lesson: ' + JSON.stringify(look.slice(0, 2)));
   await p.waitForSelector(`#px-${D} .px-dr-done`);
@@ -157,7 +190,7 @@ const D = 'cs-drills', M = 'cs-mix';
   if (SHOTS) await p.screenshot({ path: SHOTS + 'r5-drill-done.png' });
   await p.click(`#px-${D} .px-rvw-open`); await p.waitForSelector(`#px-rvw-${D}[open]`);
   const rv = await p.$$eval(`#px-rvw-${D} .px-rvw-list > li`, (x) => x.map((y) => y.textContent.replace(/\s+/g, ' ')));
-  assert.equal(rv.length, 1); assert.match(rv[0], /You answered: \$[\d,]+\.\d\d/); assert.match(rv[0], / = \$[\d,]+\.\d\d/); assert.ok(!/Something wrong with this question/.test(rv[0]), 'no report form: the figures are drawn fresh');
+  assert.equal(rv.length, 1); assert.match(rv[0], /You answered: \$[\d,]+\.\d\d/); assert.match(rv[0], / = \$[\d,]+\.\d\d/); assert.ok(rv[0].includes('🔎 ' + slip[1]), '🔎 and in the review'); assert.ok(!/Something wrong with this question/.test(rv[0]), 'no report form: the figures are drawn fresh');
   await p.keyboard.press('Escape'); await p.waitForTimeout(200);
   assert.equal((await win()).open, true, 'Escape closes the review, not the window');
   await p.click(`#px-${D} .px-go-b`); await p.waitForSelector('#px-lesson[open]'); await p.waitForTimeout(500);
@@ -182,6 +215,7 @@ const D = 'cs-drills', M = 'cs-mix';
     for (;;) { const w = await where(D); if (w.at >= w.n) break;
       assert.match((await p.textContent(`#px-${D} .px-look .btn`)).replace(/\s+/g, ' '), new RegExp(`See the (slide|guide).*Day ${x.day} · `), `${x.k}: its lessons are taught on Day ${x.day}`);
       if (w.step.t === 'choice') await p.locator(`#px-${D} .px-opt[data-i="${w.step.options.findIndex((o) => o.ok)}"]`).click();
+      else if (w.step.t === 'pick') { for (const [i, it] of w.step.items.entries()) if (it.ok) await p.check(`#px-${D}-p${i}`); await p.click(`#px-${D} button:has-text("Check")`); }
       else { await p.fill(`#px-${D}-n`, String(w.step.answer)); await p.click(`#px-${D} button:has-text("Check")`); }
       await p.click(`#px-${D} .px-next button`); }
     assert.match(await p.textContent(`#px-${D} .px-dr-done h3`), /: (\d+) of \1 right$/, x.k + ': all right');
@@ -189,6 +223,26 @@ const D = 'cs-drills', M = 'cs-mix';
   const saved2 = await p.evaluate(() => state.progress.drills);
   console.log('progress.drills:', JSON.stringify(saved2));
   assert.equal(saved2.runs, 1 + all.length); assert.ok(all.every((x) => Array.isArray(saved2.types[x.k]) && saved2.types[x.k][1] >= 6), 'each drill counted');
+  // 🧲 number keys tick the papers; each then says why it is or isn't a lien; a wrong figure that's no common mistake gets no 🔎
+  await p.evaluate(() => CSPractice.drills('liens')); await p.waitForSelector(`#px-${D} .px-picks`);
+  const items = (await where(D)).step.items, flip = items.map((x, i) => !!x.ok !== (i === 0));
+  assert.equal(await p.$$eval(`#px-${D} .px-paper`, (x) => x.length), items.length, 'a paper in the case file for each item');
+  await p.evaluate(() => document.activeElement && document.activeElement.blur && document.activeElement.blur());
+  for (const [i, on] of flip.entries()) if (on) await p.keyboard.press(String(i + 1));
+  assert.deepEqual(await p.$$eval(`#px-${D} .px-pick input`, (b) => b.map((x) => x.checked)), flip, '⌨️ a number ticks its paper');
+  await p.keyboard.press('Enter'); await p.waitForSelector(`#px-${D} .px-next button`);
+  assert.deepEqual(await p.$$eval(`#px-${D} ul.px-picks .px-why`, (x) => x.map((y) => y.textContent)), items.map((x) => x.why), 'each paper says why it is or isn\'t a lien');
+  assert.match(await p.textContent(`#px-${D} ul.px-picks li:first-child`), /^✗/, 'the one flipped is marked wrong');
+  if (SHOTS) await p.screenshot({ path: SHOTS + 'r8-liens.png' });
+  await p.click(`#px-${D} .px-next button`);
+  for (;;) { const w = await where(D); if (w.at >= w.n) break; const st = w.step;
+    if (st.t === 'number' && w.at === 2) { let v = st.answer + 1000; while (st.slips.some(([u]) => Math.abs(u - v) <= 0.02)) v += 7;
+      await p.fill(`#px-${D}-n`, String(v)); await p.click(`#px-${D} button:has-text("Check")`);
+      const fb = await p.textContent(`#px-${D} .px-fb`); assert.ok(fb.includes(st.fb) && !fb.includes('🔎'), 'no 🔎 for a figure that\'s no common mistake: ' + fb);
+      await p.click(`#px-${D} .px-next button`); continue; }
+    await answer(D, false); }
+  assert.equal(await p.textContent(`#px-${D} .px-dr-done h3`), '🧮 Number drills: 6 of 8 right');
+  assert.deepEqual(await p.evaluate(() => state.progress.drills.types.liens), [14, 16], 'kept with the liens drill');
   await p.keyboard.press('Escape'); await p.waitForTimeout(300);
 
   // 🎲 5) the mixed review: Day 1's and Day 2's checks taken, with misses
@@ -294,18 +348,19 @@ const D = 'cs-drills', M = 'cs-mix';
   await a.evaluate((b) => LSHAdmin.batch(b), BATCH); await a.waitForSelector('.eash-kc-dr');
   const card = await a.evaluate(() => { const c = document.querySelector('.eash-kc-dr'); return { stats: [...c.querySelectorAll('.eash-kc-stats > span')].map((s) => s.textContent), rows: [...c.querySelectorAll('.eash-kc-drl li')].map((l) => ({ k: l.dataset.k, t: l.textContent.replace(/\s+/g, ' ').trim() })) }; });
   console.log('trainer sees:', JSON.stringify(card));
-  assert.deepEqual(card.stats, ['Drilled 1 of 1', `Drill rounds ${1 + all.length}`, 'Mixed reviews 2 by 1', 'Misses put right in a mix 5', 'Second looks kept 4 of 5']);
+  assert.deepEqual(card.stats, ['Drilled 1 of 1', `Drill rounds ${2 + all.length}`, 'Mixed reviews 2 by 1', 'Misses put right in a mix 5', 'Second looks kept 4 of 5']);
   const sq = card.rows.find((r) => r.k === 'square'); assert.match(sq.t, /^\d+% 🧾 Square a lien ledger Day 1 lesson · \d+ of \d+ right · 1 trainee$/);
   assert.match(card.rows.find((r) => r.k === 'medicare').t, /^100% 🏛 Medicare's final demand Day 3 lesson · 6 of 6 right · 1 trainee$/);
   assert.match(card.rows.find((r) => r.k === 'medicaid').t, /^100% 🏥 Medicaid's recovery formula Day 3 lesson · 8 of 8 right · 1 trainee$/);
   assert.match(card.rows.find((r) => r.k === 'closing').t, /^100% 🔍 Check the Closing Statement Day 5 lesson · 8 of 8 right · 1 trainee$/);
+  assert.match(card.rows.find((r) => r.k === 'liens').t, /^88% 🧲 Liens or debts\? Day 1 lesson · 14 of 16 right · 1 trainee$/);
   assert.equal(card.rows.length, all.length, 'each drill has its row');
   await a.evaluate(() => document.querySelector('.eash-kc-dr').scrollIntoView({ block: 'center' })); if (SHOTS) await a.screenshot({ path: SHOTS + 'r5-admin.png' });
   const id = await a.evaluate((last) => (state.admin.rows.find((r) => String(r.name || '').includes(last)) || {}).id, LAST);
   await a.evaluate((id) => showAnswers(id), id); await a.waitForTimeout(800);
   const lines = await a.evaluate(() => [...document.querySelectorAll('.topic-list > li')].map((x) => x.textContent.replace(/\s+/g, ' ')).filter((t) => /^(🧮|🎲)/.test(t)));
   console.log('answers tab:', JSON.stringify(lines));
-  assert.match(lines[0] || '', new RegExp(`^🧮 Number drills \\(not graded\\): ${1 + all.length} rounds · last round \\d+ of \\d+ right · Square a lien ledger: \\d+ of \\d+ right`));
+  assert.match(lines[0] || '', new RegExp(`^🧮 Number drills \\(not graded\\): ${2 + all.length} rounds · last round 6 of 8 right · Square a lien ledger: \\d+ of \\d+ right · Liens or debts\\? 14 of 16 right`));
   assert.equal(lines[1], '🎲 Mixed reviews (not graded): 2 · last round 9 of 10 right · 5 of their check misses put right · 🗓 4 of 5 second looks kept');
   assert.deepEqual(errors, [], 'no page errors');
   await browser.close(); console.log('OK');

@@ -7,7 +7,8 @@
 //   4) a simulation (Day 5's closing call, on the trainee's own case): a step missed in each scenario, then its practice
 //      round, where each step keeps its scenario's case file and call as they were; and every simulation's lesson links resolve
 //   4b) a desk job's review that comes back late (the trainee is in a simulation by then) leaves the answer being typed there
-//   5) the trainer: 📊 Checks & Simulations (every question-by-question simulation too, with the answer given) and ✍️ Answers
+//   5) the trainer: 📊 Checks & Simulations (every question-by-question simulation too, with the answer given; 📉 a check's share
+//      right by part, on the last attempts) and ✍️ Answers
 const { chromium } = require('playwright');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
@@ -174,11 +175,13 @@ const LAST = 'Rnd' + Math.random().toString(36).slice(2, 7), BATCH = 'B' + Strin
   await a.evaluate(() => LSHAdmin.go('score'));
   await a.click('.eash-sub-b:has-text("Checks & Simulations")'); await a.waitForTimeout(300);
   await a.evaluate((b) => LSHAdmin.batch(b), BATCH); await a.waitForSelector('.eash-kc');
-  const cards = await a.evaluate(() => [...document.querySelectorAll('.eash-kc')].map((c) => ({ h: c.querySelector('h4').textContent, stats: [...c.querySelectorAll('.eash-kc-stats > span')].map((s) => s.textContent), miss: [...c.querySelectorAll('.eash-kc-miss li')].map((l) => l.textContent), gave: [...c.querySelectorAll('.eash-kc-gave')].map((g) => g.textContent) })));
+  const cards = await a.evaluate(() => [...document.querySelectorAll('.eash-kc')].map((c) => ({ h: c.querySelector('h4').textContent, stats: [...c.querySelectorAll('.eash-kc-stats > span')].map((s) => s.textContent), parts: [...c.querySelectorAll('.eash-kc-parts > span')].map((s) => s.textContent), miss: [...c.querySelectorAll('.eash-kc-miss li')].map((l) => l.textContent), gave: [...c.querySelectorAll('.eash-kc-gave')].map((g) => g.textContent) })));
   console.log('admin cards:', cards.length, JSON.stringify(cards.filter((c) => c.miss.length), null, 1).slice(0, 1500));
   const kcCard = cards.find((c) => /^✍️ Day \d · Knowledge Check/.test(c.h) && c.miss.length), simCard = cards.find((c) => c.h.startsWith('🎯') && c.miss.length);
   assert.ok(kcCard && simCard, 'the check and the simulation both show');
   assert.ok(kcCard.gave.length === WRONG.length && kcCard.gave.every((g) => /^Answered: “.+”$/.test(g)), 'the answer the one trainee gave');
+  assert.deepEqual(kcCard.parts, parts.map((x, si) => `${x.title} ${Math.round(100 * (sizes[si] - WRONG.filter((i) => partOfIx(i) === si).length) / sizes[si])}%`), '📉 the share right in each part, on the last attempt');
+  assert.ok(cards.filter((c) => c.h.startsWith('🎯')).every((c) => !c.parts.length), 'a simulation has no by-part line');
   const nSims = await a.evaluate(() => COURSE.days.flatMap((d) => d.modules.filter((m) => m.kind === 'practice' && !/knowledge check/i.test(m.title || '') && !CSJobs.has(m))).length);
   assert.equal(cards.filter((c) => c.h.startsWith('🎯')).length, nSims, 'every question-by-question simulation has its card (desk jobs are scored apart)');
   assert.equal(cards.filter((c) => c.h.startsWith('✍️')).length, 5, 'and each day\'s Knowledge Check');
