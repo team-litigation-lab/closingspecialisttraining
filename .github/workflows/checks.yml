@@ -64,6 +64,7 @@ jobs:
           node .github/scripts/kc-save.cjs http://localhost:8787/
           node .github/scripts/practice-rounds.cjs http://localhost:8787/
           node .github/scripts/review-hub.cjs http://localhost:8787/
+          node .github/scripts/not-sure.cjs http://localhost:8787/
           node .github/scripts/drills-mix.cjs http://localhost:8787/
           node .github/scripts/notes-scenes.cjs http://localhost:8787/
           node .github/scripts/batch-sheet.cjs http://localhost:8787/

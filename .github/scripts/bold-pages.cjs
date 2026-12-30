@@ -99,6 +99,9 @@ const SCAN = () => {
         const w = await p.evaluate((id) => CSPractice.where(id), KC); if (!w || w.at >= w.n) break;
         const box = `#px-${KC}`, st = w.step;
         if (await p.$(`${box} .px-next button`)) { await p.click(`${box} .px-next button`); continue; }   // (answered already: on to the next)
+        // 🤔 the first question marked not sure, then answered right: the mark on its bar, and later the result card, the review and the hub
+        if (!k && st.t === 'choice' && await p.$(`${box} .px-unsure`)) { await p.click(`${box} .px-unsure`); await look(p, 'Trainee › 🤔 a question marked not sure');
+          await p.locator(`${box} .px-opt[data-i="${st.options.findIndex((o) => o.ok)}"]`).click(); await look(p, 'Trainee › 🤔 marked not sure, answered right'); await p.click(`${box} .px-next button`); continue; }
         if (st.t === 'number') { await p.fill(`#px-${KC}-n`, '1'); await p.locator(`${box} button`, { hasText: 'Check' }).first().click(); }
         else if (st.t === 'fields') { for (const [i] of st.fields.entries()) await p.fill(`#px-${KC}-f${i}`, 'x'); await p.locator(`${box} button`, { hasText: 'Check' }).first().click(); }
         else if (st.t === 'pick') { await p.check(`#px-${KC}-p0`); await p.locator(`${box} button`, { hasText: 'Check' }).first().click(); }
@@ -143,6 +146,8 @@ const SCAN = () => {
       // 🔁 Go over what you missed, with 📉 the weakest parts of the checks taken
       await run(p, 'Trainee › 🔁 Go over what you missed', () => { goto('practice'); setTimeout(() => CSPractice.hub(), 300); }, 900);
       await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close()));
+      // 🤔 the round of the ones right but not sure of, from the hub
+      await run(p, 'Trainee › 🤔 the ones not sure of, practised', (id) => CSPractice.practiseDoubts(id), 900, KC);
       await run(p, 'Trainee › 🎲 Mixed review', () => CSPractice.mix(true));
       if (await p.$('#px-cs-mix .px-kc-intro .btn-primary')) { await p.click('#px-cs-mix .px-kc-intro .btn-primary'); await look(p, 'Trainee › 🎲 a mixed question'); }
       await p.evaluate(() => { const d = document.getElementById('px-win'); if (d && d.open) d.close(); });
