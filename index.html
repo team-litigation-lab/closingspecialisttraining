@@ -634,7 +634,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/lsh-session.js?v=2"></script>   <!-- 🔓 a trainee is never signed out for being idle, a trainer after 8 hours with no activity (before the page reads its tokens) -->
 <script src="/js/lsh-tool-links.js?v=2026.12.22sim"></script>   <!-- 🔑 CaseWorX opens signed in: every link to it carries a fresh ticket, as in the CM course -->
 <script src="/js/cs-decks.js?v=2026.12.29q5m-notes"></script>
-<script src="/js/cs-practice.js?v=2026.12.30round9"></script>
+<script src="/js/cs-practice.js?v=2026.12.30round10"></script>
 <script src="/js/hs-practice.js?v=2026.12.30papers2"></script>
 <script src="/js/lv-practice.js?v=2026.12.30papers2"></script>
 <script src="/js/portal-practice.js?v=2026.12.30round8"></script>
@@ -645,7 +645,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/cs-scorecard.js?v=2026.12.22pg2"></script>
 <script src="/js/cs-course.js?v=2026.12.29q4"></script>
 <script src="/js/lsh-scorecard.js?v=2026.12.29dark"></script>   <!-- 🏅 the standard LSH Scorecard (the same file in every linear course) -->
-<script src="/js/lsh-admin-shell.js?v=2026.12.30round9"></script>   <!-- 🛡 Admin in the EA / PA sections -->
+<script src="/js/lsh-admin-shell.js?v=2026.12.30round10"></script>   <!-- 🛡 Admin in the EA / PA sections -->
 <script src="/js/cs-tracking.js?v=2026.12.29dark"></script>   <!-- 📋 Batch Sheet · 📈 Weekly Progress & Ranking -->
 <script src="/js/cs-scorecard-setup.js?v=2026.12.22qa"></script>
 <script src="/js/ln-desk-cases.js?v=2026.12.28qa3"></script>
@@ -921,7 +921,7 @@ main.main-cp, main.main-wide{max-width:none !important;padding-left:24px !import
    repo) expects of an engine: state, render(), goto(), authStatus(), logout(), setAdminToken(),
    setTraineeToken(), submitLogin() and resumeWhereLeftOff().
    ============================================================ */
-const APP_BUILD = "2026.12.30-round9";
+const APP_BUILD = "2026.12.30-round10";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/js/lsh-logo-dark.png";
 const COURSE = window.LN_COURSE;
@@ -2150,17 +2150,19 @@ function answersHtml(id){
     // or 0 missed]): a miss marked so says it, and the ones right but not sure of are listed)
     const uns = (Array.isArray(x.unsure) ? x.unsure : []).filter((y) => Array.isArray(y) && typeof y[1] === "string").slice(0, 60), lucky = uns.filter((y) => y[2] === 1);
     const unsureOn = (q) => uns.some((y) => y[1] === q && !y[2]) ? `<small class="ad-gave">🤔 Marked not sure</small>` : "";
-    return `<li><b>Day ${m.day} · ${esc(m.title)}</b>: best ${num(x.best)}/100, last ${num(x.last)}/100 · ${runs} run${runs === 1 ? "" : "s"}${miss.length ? `<details class="ad-missed"><summary>📋 Missed on the last attempt: ${miss.length}</summary><ol>${miss.map((y) => `<li>${esc(y[1])}${typeof y[2] === "string" && y[2].trim() ? `<small class="ad-gave">Answered: ${esc(y[2].trim().replace(/\s*\n\s*/g, " · "))}</small>` : ""}${unsureOn(y[1])}${noteOn(y[1])}</li>`).join("")}</ol></details>` : x.missed ? " · ✅ none missed on the last attempt" : ""}${lucky.length ? `<details class="ad-missed ad-unsure"><summary>🤔 Right, but not sure: ${lucky.length}</summary><ol>${lucky.map((y) => `<li>${esc(y[1])}${noteOn(y[1])}</li>`).join("")}</ol></details>` : ""}${others.length ? `<details class="ad-missed ad-notes"><summary>📝 Their notes on other questions: ${others.length}</summary><ol>${others.map(([q, v]) => `<li>${esc(q)}<small class="ad-note">📝 ${esc(v.t.trim().slice(0, 300))}</small></li>`).join("")}</ol></details>` : ""}</li>`; }).join("") + drillsLine(p, num);
+    // (📈 a Knowledge Check's scores, attempt by attempt: practice[<module id>].hist, [score, when], the last ten)
+    const hist = (Array.isArray(x.hist) ? x.hist : []).filter((y) => Array.isArray(y) && Number.isFinite(Number(y[0]))).slice(-10);
+    return `<li><b>Day ${m.day} · ${esc(m.title)}</b>: best ${num(x.best)}/100, last ${num(x.last)}/100 · ${runs} run${runs === 1 ? "" : "s"}${hist.length > 1 ? ` · 📈 ${hist.map((y) => num(y[0])).join(" → ")}` : ""}${miss.length ? `<details class="ad-missed"><summary>📋 Missed on the last attempt: ${miss.length}</summary><ol>${miss.map((y) => `<li>${esc(y[1])}${typeof y[2] === "string" && y[2].trim() ? `<small class="ad-gave">Answered: ${esc(y[2].trim().replace(/\s*\n\s*/g, " · "))}</small>` : ""}${unsureOn(y[1])}${noteOn(y[1])}</li>`).join("")}</ol></details>` : x.missed ? " · ✅ none missed on the last attempt" : ""}${lucky.length ? `<details class="ad-missed ad-unsure"><summary>🤔 Right, but not sure: ${lucky.length}</summary><ol>${lucky.map((y) => `<li>${esc(y[1])}${noteOn(y[1])}</li>`).join("")}</ol></details>` : ""}${others.length ? `<details class="ad-missed ad-notes"><summary>📝 Their notes on other questions: ${others.length}</summary><ol>${others.map(([q, v]) => `<li>${esc(q)}<small class="ad-note">📝 ${esc(v.t.trim().slice(0, 300))}</small></li>`).join("")}</ol></details>` : ""}</li>`; }).join("") + drillsLine(p, num);
   return (prac ? `<h3 style="margin:4px 0 8px;color:var(--navy)">🎯 Practice sessions & simulations</h3><ul class="topic-list">${prac}</ul>` : "") + QUESTION_MODULES.map((m) => `<h3 style="margin:4px 0 8px;color:var(--navy)">Day ${m.day} · ${esc(m.title)}${p && p.answerGrades && p.answerGrades[m.id] ? ` · 🏅 ${num(p.answerGrades[m.id].score)}/100` : ""}</h3><ol class="topic-list">${m.questions.map((q, j) => `<li><b>${q.core ? "★ " : ""}${esc(q.q)}</b><div class="ans">${esc((answersOf(m.id, p)[j] || "").trim() || "(no answer)")}</div></li>`).join("")}</ol>`).join("");
 }
 // 🧮 Number drills and 🎲 mixed reviews (js/cs-practice.js, not graded: progress:<id> drills and mix): rounds, the last round, what's right in each
 // calculation, and the 🗓 second looks kept (misses put right a day or more before, got right again)
 function drillsLine(p, num){
   const ok = (x) => x && typeof x === "object" && num(x.runs) > 0, dr = ok((p || {}).drills) ? p.drills : null, mx = ok((p || {}).mix) ? p.mix : null;
-  const last = (x) => Array.isArray(x.last) ? ` · last round ${num(x.last[0])} of ${num(x.last[1])} right` : "", n = (v, w) => `${num(v)} ${w}${num(v) === 1 ? "" : "s"}`;
+  const last = (x) => Array.isArray(x.last) ? ` · last round ${num(x.last[0])} of ${num(x.last[1])} right${num(x.last[2]) > 0 ? ` (💡 ${num(x.last[2])} with a hint)` : ""}` : "", n = (v, w) => `${num(v)} ${w}${num(v) === 1 ? "" : "s"}`;
   const kinds = window.CSPractice && CSPractice.kinds ? CSPractice.kinds() : [], t = dr && dr.types && typeof dr.types === "object" ? dr.types : {};
-  return (dr ? `<li><b>🧮 Number drills</b> (not graded): ${n(dr.runs, "round")}${last(dr)}${kinds.filter((k) => Array.isArray(t[k.k])).map((k) => ` · ${esc(k.name)}${/\?$/.test(k.name) ? "" : ":"} ${num(t[k.k][0])} of ${num(t[k.k][1])} right`).join("")}</li>` : "")
-    + (mx ? `<li><b>🎲 Mixed reviews</b> (not graded): ${num(mx.runs)}${last(mx)} · ${num(mx.fixed)} of their check misses put right${num(mx.looks) > 0 ? ` · 🗓 ${num(mx.kept)} of ${num(mx.looks)} second looks kept` : ""}</li>` : "");
+  return (dr ? `<li><b>🧮 Number drills</b> (not graded): ${n(dr.runs, "round")}${last(dr)}${num(dr.hints) > 0 ? ` · 💡 ${n(dr.hints, "hint")} opened in all` : ""}${kinds.filter((k) => Array.isArray(t[k.k])).map((k) => ` · ${esc(k.name)}${/\?$/.test(k.name) ? "" : ":"} ${num(t[k.k][0])} of ${num(t[k.k][1])} right${num(t[k.k][2]) > 0 ? ` (💡 ${num(t[k.k][2])} with a hint)` : ""}`).join("")}</li>` : "")
+    + (mx ? `<li><b>🎲 Mixed reviews</b> (not graded): ${num(mx.runs)}${last(mx)} · ${num(mx.fixed)} of their check misses put right${num(mx.doubts) > 0 ? ` · 🤔 ${num(mx.doubtsRight)} of ${num(mx.doubts)} they weren't sure of got right` : ""}${num(mx.looks) > 0 ? ` · 🗓 ${num(mx.kept)} of ${num(mx.looks)} second looks kept` : ""}</li>` : "");
 }
 function showAnswers(id){ openTrainee(id, "answers"); }
 async function assignCase(id, caseId){
