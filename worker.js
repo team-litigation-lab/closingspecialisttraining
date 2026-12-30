@@ -385,6 +385,7 @@ async function readPortalTicket(env, ticket, why = {}) {
 // Like readToken, for a trainee's renewal by name + batch (and with PREVIOUS_SESSION_SECRET, below). A token that has
 // run out isn't renewed: that is 30 days without opening the course (TRAINEE_SESSION_HOURS), and the trainee comes back in from the
 // Portal. (It was kept 60 days after it ran out, so a trainee was never signed out.)
+const ADMIN_TRIES = 5, ADMIN_LOCK_MINS = 15;
 const TOKEN_GRACE_MS = 0;
 async function readTraineeTokenGrace(env, request) {
   const h = request.headers.get("Authorization") || "";
@@ -654,8 +655,18 @@ export default {
         if (!secure) return json({ error: "not-configured" }, 501);
         const { passphrase } = await bodyOf(request);
         await new Promise((r) => setTimeout(r, 400)); // slow down guessing
+        // 🔒 ADMIN_TRIES wrong passwords from one address in ADMIN_LOCK_MINS shut the password sign-in there for the rest of
+        // that time (adminfail:<address>), the right password included (QA crawl 2026-12-29). A trainer signed in on the
+        // Portal still opens this program as a trainer (/api/auth/portal).
+        const failKey = `adminfail:${(request.headers.get("CF-Connecting-IP") || "local").slice(0, 64)}`;
+        const fails = Number(await kv.get(failKey)) || 0;
+        if (fails >= ADMIN_TRIES) return json({ error: `Too many wrong passwords. Try again in ${ADMIN_LOCK_MINS} minutes, or open this program from the LSH Training Portal.`, code: "admin-locked" }, 429);
         const given = normPass(passphrase), want = normPass(adminPass(env));
-        if (!given || !want || !safeEqual(given, want)) return json({ error: "Incorrect password" }, 401);
+        if (!given || !want || !safeEqual(given, want)) {
+          try { await kv.put(failKey, String(fails + 1), { expirationTtl: ADMIN_LOCK_MINS * 60 }); } catch (e) {}
+          return json({ error: "Incorrect password" }, 401);
+        }
+        if (fails) try { await kv.delete(failKey); } catch (e) {}
         return json({ token: await makeToken(env, "a", "admin", SESSION_IDLE_HOURS) });
       }
       // The trainee's session for a name + batch: their record id (new or legacy form) and token.

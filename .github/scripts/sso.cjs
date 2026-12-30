@@ -268,5 +268,19 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
     store.delete(`cs:aiuse:${day}:jane-doe--b100926`);
   }
 
+  // 🔒 five wrong admin passwords from one address shut the password sign-in there for 15 minutes (QA crawl 2026-12-29)
+  {
+    const post = async (body, h) => { const r = await worker.fetch(new Request('http://x/api/auth/admin', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, h), body: JSON.stringify(body) }), base); return { status: r.status, j: await r.json() }; };
+    const ip = { 'CF-Connecting-IP': '203.0.113.9' };
+    for (let i = 0; i < 5; i++) assert.equal((await post({ passphrase: 'guess' + i }, ip)).status, 401);
+    const q = await post({ passphrase: 'admin-pass' }, ip);
+    assert.equal(q.status, 429, 'locked after five wrong passwords, the right one included'); assert.equal(q.j.code, 'admin-locked');
+    assert.equal((await post({ passphrase: 'admin-pass' }, { 'CF-Connecting-IP': '198.51.100.4' })).status, 200, 'another address still signs in');
+    const ip2 = { 'CF-Connecting-IP': '203.0.113.10' };
+    for (let i = 0; i < 4; i++) await post({ passphrase: 'x' }, ip2);
+    assert.equal((await post({ passphrase: 'admin-pass' }, ip2)).status, 200);
+    for (let i = 0; i < 4; i++) await post({ passphrase: 'x' }, ip2);
+    assert.equal((await post({ passphrase: 'admin-pass' }, ip2)).status, 200, 'a right password starts the count again');
+  }
   console.log('OK: single sign-on and storage rules hold.');
 })().catch((e) => { console.error(e); process.exit(1); });
