@@ -1282,8 +1282,9 @@ window.CS_PRACTICE = {
       const dated = T.at(pend.n + T.int(12, 35)), A = sumOf(paid.map((x) => x.paid)), L = sumOf(led.map((x) => x.v)), fixed = c2(L - u.paid + miss.paid);
       const why = before ? "it's before the accident" : "it isn't John's accident care";
       return { title: `John Doe · ${plan}'s lien and the bills`, brief: [`Client: John Doe · Date of loss: ${T.at(0)} · Injuries: neck and low back`,
-          `Meds tab, John Doe's medical bills: what each provider billed, and what ${plan} paid`,
-          ...bills.map((x) => `${x.at} · ${x.who}: ${x.what} · billed ${money(x.billed)} · ${x === pend ? `sent to ${plan} ${sent}, not processed yet` : `paid ${money(x.paid)}`}`),
+          `Meds tab, John Doe's medical bills: what each provider billed, and on the right, what ${plan} paid`,
+          // (three columns, as the ledger has, so a row fits beside the other paper: what was billed goes with the care)
+          ...bills.map((x) => `${x.at} · ${x.who}: ${x.what} (billed ${money(x.billed)}) · ${x === pend ? `sent to ${plan} ${sent}, not processed yet` : money(x.paid)}`),
           `${plan}'s subrogation lien ledger, dated ${dated}: the claims it paid for John`, ...led.map((x) => `${x.at} · ${x.s} · ${money(x.v)}`)],
         steps: [num(`Per the Meds tab, what has ${plan} paid for John's accident care?`, A, "hs-essentials#38",
             `${plus(paid.map((x) => x.paid))} = ${money(A)}. The lien is what ${plan} paid, usually a discounted amount, not what the providers billed; the ${pend.who} bill isn't paid yet.`,

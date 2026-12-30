@@ -130,10 +130,12 @@ const D = 'cs-drills', M = 'cs-mix';
       // 🔗 the lien against the bills: the Meds tab (billed, and paid or still processing) and the plan's ledger; what the plan paid,
       // the one paid bill missing from the ledger, the one still processing, and the lien put right (the claim that isn't the accident
       // care off, the missing one on, a prescription for the injuries kept)
-      if (k === 'match') { const dol = /^Client: John Doe · Date of loss: (\S+) · /.exec(b[0])[1], plan = /and what (.+) paid$/.exec(b[1])[1], iL = b.findIndex((l) => l.startsWith(plan + "'s subrogation lien ledger, dated "));
-        const meds = b.slice(2, iL).map((l) => { const c = l.split(' · '); return { at: c[0], s: c[1], billed: amts(c[2])[0], paid: /^paid /.test(c[3]) ? amts(c[3])[0] : null, sent: /^sent to (.+) (\S+), not processed yet$/.exec(c[3]) }; });
-        const led = b.slice(iL + 1).map((l) => { const c = l.split(' · '); return { at: c[0], s: c[1], v: amts(c[2])[0] }; }), dated = /dated (\S+):/.exec(b[iL])[1];
+      if (k === 'match') { const dol = /^Client: John Doe · Date of loss: (\S+) · /.exec(b[0])[1], plan = /, and on the right, what (.+) paid$/.exec(b[1])[1], iL = b.findIndex((l) => l.startsWith(plan + "'s subrogation lien ledger, dated "));
+        const meds = b.slice(2, iL).map((l) => { const c = l.split(' · '), w = /^(.+) \(billed (\$[\d,.]+)\)$/.exec(c[1]) || [];
+          return { n: c.length, at: c[0], s: w[1], billed: amts(w[2] || '')[0], paid: /^\$[\d,.]+$/.test(c[2]) ? amts(c[2])[0] : null, sent: /^sent to (.+) (\S+), not processed yet$/.exec(c[2]) }; });
+        const led = b.slice(iL + 1).map((l) => { const c = l.split(' · '); return { n: c.length, at: c[0], s: c[1], v: amts(c[2])[0] }; }), dated = /dated (\S+):/.exec(b[iL])[1];
         ok(b[1].startsWith("Meds tab, John Doe's medical bills: ") && iL === 2 + meds.length && meds.length >= 4 && led.length >= 3, tag + ': the Meds tab, then the ledger');
+        ok(meds.every((x) => x.n === 3 && x.s) && led.every((x) => x.n === 3), tag + ': three columns a row, so each fits beside the other paper');
         ok(meds.every((x, j) => (!j || dd(meds[j - 1].at) <= dd(x.at)) && dd(x.at) >= dd(dol) && x.billed > 0 && (x.paid === null) === !!x.sent), tag + ': the Meds tab runs by date, from the date of loss');
         const pend = meds.filter((x) => x.sent); ok(pend.length === 1 && pend[0] === meds[meds.length - 1] && pend[0].sent[1] === plan && dd(pend[0].sent[2]) > dd(pend[0].at), tag + ': the last bill still processing, sent after its date of service');
         ok(meds.filter((x) => dd(x.at) === dd(dol)).length >= 3 && meds[0].s === 'Metro General Hospital: emergency department' && /^Bayside Emergency Physicians: ER physician$/.test(meds[1].s), tag + ': the ER, its physician and more on the date of loss');
