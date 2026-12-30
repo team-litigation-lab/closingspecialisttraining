@@ -1716,7 +1716,7 @@ window.CS_PRACTICE = {
 .px-kc-task .px-unsure-tag{margin-left:auto;background:#E8B84B;color:#1A2238;border-radius:9999px;padding:1px 12px;font-size:${K("13px")};font-weight:800;}
 .px-unsure-sum{background:#FEF7E6;border:1px solid #E8B84B;border-radius:10px;padding:${K("6px")} 12px;color:#1A2238;font-weight:700;margin:0;}
 .px-rvw-unsure{display:inline-block;background:#FEF3C7;color:#1A2238;border-radius:9999px;padding:1px 10px;font-size:13px;font-weight:800;margin-bottom:4px;}
-.px-kc-task{background:#1A2238;color:#fff;border-radius:8px;padding:${K("6px")} 14px;font-weight:800;font-size:${K("14.5px")};display:flex;align-items:center;gap:8px;}
+.px-kc-task{background:#1A2238;color:#fff;border-radius:8px;padding:${K("6px")} 14px;font-weight:800;font-size:${K("14.5px")};display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
 .px-kc-task small{color:#CBD5E1;font-weight:700;} .px-sq{width:10px;height:10px;background:#3B82F6;border-radius:2px;display:inline-block;}
 .px-kcsheet .px-work-kc .px-card{box-shadow:none;border:0;padding:0;}
 .px-kcsheet .px-q{color:#1A2238;}
