@@ -4,6 +4,8 @@
 //      each answer, the math its feedback shows, papers that run by date, Medicare's Final Demand as MediTrak works it, Medicaid's
 //      formula with its cap (both ways in the 300), and a seed that draws the same case again; 🧲 the liens drill: each paper an
 //      item with its own figure, the liens picked, why each is or isn't one, the one that's subrogation and the lien log's total;
+//      🔗 the lien against the bills: what the plan paid (not what was billed), the paid bill missing from its ledger, the one
+//      still processing, and the lien put right (a prescription for the injuries kept, both ways in the 300);
 //      🔎 every case has slips (the figures a common mistake gives), each named, off the answer and off each other, as are every
 //      sim's and Knowledge Check's (and a trainee's own Day 3 portals, scaled with their figures)
 //   2) a new trainee's Practice page: 🧮 Number drills and 🎲 Mixed review in its Any day row, on one screen; the drills open in a
@@ -57,7 +59,7 @@ const D = 'cs-drills', M = 'cs-mix';
   const fig = await p.evaluate(() => {
     const $ = (t) => Number(String(t).replace(/[$,]/g, '')), c2 = (x) => Math.round(x * 100) / 100, amts = (t) => (String(t).match(/−?\$[\d,]+\.\d\d/g) || []).map((x) => $(x.replace('−', '')));
     const dd = (l) => { const [m, x, y] = l.slice(0, 10).split('/'); return Date.UTC(+y, +m - 1, +x); }, money = (v) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    let n = 0; const bad = [], ok = (c, msg) => { n++; if (!c && bad.length < 20) bad.push(msg); }, capped = [0, 0], errs = {}, lasts = {};
+    let n = 0; const bad = [], ok = (c, msg) => { n++; if (!c && bad.length < 20) bad.push(msg); }, capped = [0, 0], errs = {}, lasts = {}, mt = { rx: 0, before: 0 };
     // 🔎 a step's slips: [the figure a common mistake gives, what it is], each named, off the answer and off each other
     const slipsOk = (s) => !s.slips || (Array.isArray(s.slips) && s.slips.every(([v, t], i) => isFinite(v) && Math.abs(v - s.answer) > s.tol && typeof t === 'string' && t.length > 10 && s.slips.every(([u], j) => j === i || Math.abs(u - v) > s.tol)));
     for (const { k } of CSPractice.kinds()) for (let i = 1; i <= 300; i++) {
@@ -125,6 +127,32 @@ const D = 'cs-drills', M = 'cs-mix';
         lasts[last.src] = (lasts[last.src] || 0) + 1;
         ok({ 'liens-key#2': () => /asks to be paid out of John's settlement/.test(last.q), 'lv-essentials#32': () => papers.some((x) => /^Letter of protection/.test(x.lines[0]) && last.q.includes(money(x.v))),
           'liens-key#21': () => !papers.some((x) => /Child Support/.test(x.who)) && /child support/.test(last.q), 'liens-key#30': () => !papers.some((x) => /changed firms/.test(x.lines[0])) && /another lawyer/.test(last.q) }[last.src](), tag + ': the last question fits the file: ' + last.src); }
+      // 🔗 the lien against the bills: the Meds tab (billed, and paid or still processing) and the plan's ledger; what the plan paid,
+      // the one paid bill missing from the ledger, the one still processing, and the lien put right (the claim that isn't the accident
+      // care off, the missing one on, a prescription for the injuries kept)
+      if (k === 'match') { const dol = /^Client: John Doe · Date of loss: (\S+) · /.exec(b[0])[1], plan = /and what (.+) paid$/.exec(b[1])[1], iL = b.findIndex((l) => l.startsWith(plan + "'s subrogation lien ledger, dated "));
+        const meds = b.slice(2, iL).map((l) => { const c = l.split(' · '); return { at: c[0], s: c[1], billed: amts(c[2])[0], paid: /^paid /.test(c[3]) ? amts(c[3])[0] : null, sent: /^sent to (.+) (\S+), not processed yet$/.exec(c[3]) }; });
+        const led = b.slice(iL + 1).map((l) => { const c = l.split(' · '); return { at: c[0], s: c[1], v: amts(c[2])[0] }; }), dated = /dated (\S+):/.exec(b[iL])[1];
+        ok(b[1].startsWith("Meds tab, John Doe's medical bills: ") && iL === 2 + meds.length && meds.length >= 4 && led.length >= 3, tag + ': the Meds tab, then the ledger');
+        ok(meds.every((x, j) => (!j || dd(meds[j - 1].at) <= dd(x.at)) && dd(x.at) >= dd(dol) && x.billed > 0 && (x.paid === null) === !!x.sent), tag + ': the Meds tab runs by date, from the date of loss');
+        const pend = meds.filter((x) => x.sent); ok(pend.length === 1 && pend[0] === meds[meds.length - 1] && pend[0].sent[1] === plan && dd(pend[0].sent[2]) > dd(pend[0].at), tag + ': the last bill still processing, sent after its date of service');
+        ok(meds.filter((x) => dd(x.at) === dd(dol)).length >= 3 && meds[0].s === 'Metro General Hospital: emergency department' && /^Bayside Emergency Physicians: ER physician$/.test(meds[1].s), tag + ': the ER, its physician and more on the date of loss');
+        ok(meds.every((x) => x.paid === null || (x.paid >= c2(x.billed * 0.35) && x.paid <= c2(x.billed * 0.7))), tag + ': paid, a discount on what was billed');
+        ok(led.every((x, j) => (!j || dd(led[j - 1].at) <= dd(x.at)) && dd(x.at) < dd(dated)) && dd(pend[0].sent[2]) < dd(dated), tag + ': the ledger runs by date, dated after it all');
+        const paid = meds.filter((x) => x.paid !== null), on = paid.filter((x) => led.some((y) => y.s === x.s && y.at === x.at && y.v === x.paid)), miss = paid.filter((x) => !led.some((y) => y.s === x.s));
+        ok(miss.length === 1 && on.length === paid.length - 1, tag + ': one paid bill off the ledger, the rest on it at what was paid');
+        const extra = led.filter((y) => !meds.some((x) => x.s === y.s)), un = extra.filter((y) => /: (routine eye exam|skin rash|annual physical|flu shot|dental cleaning)$/.test(y.s)), rx = extra.filter((y) => /^Harbor Pharmacy: prescription, /.test(y.s));
+        ok(un.length === 1 && rx.length <= 1 && extra.length === 1 + rx.length && (!rx.length || dd(rx[0].at) >= dd(dol)), tag + ': one claim that isn\'t the accident care, and maybe a prescription for the injuries');
+        ok(a[0] === c2(paid.reduce((x, y) => x + y.paid, 0)), tag + ': what the plan paid, from the Meds tab');
+        const s2 = sc.steps[1], right = s2.options.find((o) => o.ok);
+        ok(s2.asListed && s2.options.length === meds.length && right.a === `${miss[0].s} (${miss[0].at})` && /send an Abundance Letter with the medical bill/.test(right.fb), tag + ': the paid bill missing from the lien: an Abundance Letter');
+        ok(sc.steps[2].q.startsWith(pend[0].s.split(':')[0] + ' billed ' + plan + ' correctly') && sc.steps[2].q.includes(pend[0].sent[2]) && /^Allow more time/.test(sc.steps[2].options.find((o) => o.ok).a), tag + ': the bill still processing: more time');
+        const L = c2(led.reduce((x, y) => x + y.v, 0)), before = dd(un[0].at) < dd(dol);
+        ok(a[3] === c2(L - un[0].v + miss[0].paid) && a[3] === c2(a[0] + (rx.length ? rx[0].v : 0)), tag + ': the lien put right, a prescription for the injuries kept');
+        ok(sc.steps[3].fb.includes(before ? "it's before the accident" : "it isn't John's accident care") && /it stays/.test(sc.steps[3].fb) === !!rx.length, tag + ': why it comes off, and the prescription stays');
+        ok(sc.steps[0].slips.some(([v]) => v === c2(meds.reduce((x, y) => x + y.billed, 0))) && sc.steps[3].slips.some(([v]) => v === L), tag + ': 🔎 what was billed, and the lien as asserted');
+        ok(['hs-essentials#38', 'hs-essentials#39', 'hs-essentials#39', 'hs-essentials#40'].every((x, j) => sc.steps[j].src === x), tag + ': each step names its slide');
+        mt.rx += rx.length; mt.before += before ? 1 : 0; }
       // 🔍 the Closing Statement: every line against its paper, exactly one off (the one the papers set up), the fix and the net
       if (k === 'closing') { const S = amts(b.find((l) => /^Settlement release/.test(l)))[0], third = /fee 33⅓% of/.test(b.find((l) => /^Retainer/.test(l))), fee = c2(third ? S / 3 : S * 0.4);
         const iC = b.findIndex((l) => /^Case costs ledger/.test(l)), iN = b.findIndex((l) => /^CMS note/.test(l)), C = c2(b.slice(iC + 1, iN).reduce((x, l) => x + amts(l)[0], 0)), V = amts(b[iN])[0];
@@ -143,6 +171,7 @@ const D = 'cs-drills', M = 'cs-mix';
     ok(['fee', 'costs', 'lien', 'old', 'typo'].every((x) => errs[x] > 30), 'every kind of Closing Statement error comes up: ' + JSON.stringify(errs));
     ok(capped[0] > 30 && capped[1] > 30, `Medicaid's half and its cap each come up (${capped[0]} half, ${capped[1]} capped)`);
     ok(['liens-key#2', 'lv-essentials#32', 'liens-key#21', 'liens-key#30'].every((x) => lasts[x] > 15), '🧲 every kind of last question comes up: ' + JSON.stringify(lasts));
+    ok(mt.rx > 60 && mt.rx < 240 && mt.before > 60 && mt.before < 240, '🔗 a prescription kept, and a claim from before the accident, each come up both ways: ' + JSON.stringify(mt));
     // 🔎 every sim's and Knowledge Check's number steps: slips named, off the answer and off each other (and the portals' with a trainee's own figures)
     const S = CSPractice.sims(); let nSlips = 0;
     Object.entries(S).forEach(([id, sim]) => (sim && sim.scenarios || []).forEach((sc, i) => (sc.steps || []).forEach((s, j) => { if (s.t !== 'number') return; nSlips += (s.slips || []).length; ok(slipsOk(s), `${id} #${i + 1} step ${j + 1}: its slips: ${JSON.stringify(s.slips)}`); })));
@@ -354,6 +383,7 @@ const D = 'cs-drills', M = 'cs-mix';
   assert.match(card.rows.find((r) => r.k === 'medicaid').t, /^100% 🏥 Medicaid's recovery formula Day 3 lesson · 8 of 8 right · 1 trainee$/);
   assert.match(card.rows.find((r) => r.k === 'closing').t, /^100% 🔍 Check the Closing Statement Day 5 lesson · 8 of 8 right · 1 trainee$/);
   assert.match(card.rows.find((r) => r.k === 'liens').t, /^88% 🧲 Liens or debts\? Day 1 lesson · 14 of 16 right · 1 trainee$/);
+  assert.match(card.rows.find((r) => r.k === 'match').t, /^100% 🔗 Match the lien to the bills Day 2 lesson · 8 of 8 right · 1 trainee$/);
   assert.equal(card.rows.length, all.length, 'each drill has its row');
   await a.evaluate(() => document.querySelector('.eash-kc-dr').scrollIntoView({ block: 'center' })); if (SHOTS) await a.screenshot({ path: SHOTS + 'r5-admin.png' });
   const id = await a.evaluate((last) => (state.admin.rows.find((r) => String(r.name || '').includes(last)) || {}).id, LAST);

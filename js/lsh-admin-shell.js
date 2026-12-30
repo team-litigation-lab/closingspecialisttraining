@@ -204,6 +204,15 @@ function kcsHtml(k){
     const wrong = (q, c) => { const g = [...(gave.get(q) || new Map())].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
       return !g ? "" : g[1] >= 2 ? `<small class="eash-kc-gave">Wrong answer given most (${g[1]}): “${E(g[0])}”</small>` : c === 1 ? `<small class="eash-kc-gave">Answered: “${E(g[0])}”</small>` : ""; };
     const rate = recs.length ? Math.round(100 * passed / recs.length) : null;
+    // 🤔 on a check, the attempts since the not-sure mark came in (practice[<module id>].unsure, kept even when empty): a miss not
+    // marked was a wrong answer the trainee was sure of (a misunderstanding to clear up, not a guess), and the questions most
+    // often got right but marked not sure are where the batch is guessing
+    const dRecs = kc ? seen.filter((x) => Array.isArray(x.unsure)) : [], marked = (x, q) => x.unsure.some((y) => Array.isArray(y) && y[1] === q);
+    const sure = (q) => { const ms = dRecs.filter((x) => x.missed.some((y) => Array.isArray(y) && typeof y[1] === "string" && y[1].slice(0, 200) === q)), n = ms.filter((x) => !marked(x, q)).length;
+      return n ? `<small class="eash-kc-sure" title="Of the trainees who missed it, those who didn't mark it 🤔 not sure: a misunderstanding to clear up, not a guess (counted from attempts since the 🤔 mark came in)">⚠ Sure of a wrong answer: ${n} of the ${ms.length} who missed it</small>` : ""; };
+    const lucky = new Map(); dRecs.forEach((x) => { new Set(x.unsure.filter((y) => Array.isArray(y) && y[2] === 1 && typeof y[1] === "string" && y[1]).map((y) => y[1].slice(0, 200))).forEach((q) => lucky.set(q, (lucky.get(q) || 0) + 1)); });
+    const luckyList = lucky.size ? `<p class="eash-kc-h">🤔 Right, but not sure, on the last attempt</p><ol class="eash-kc-miss eash-kc-doubt">${[...lucky].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 3)
+      .map(([q, c]) => `<li><b title="Trainees who got it right but marked it not sure">${c} of ${dRecs.length}</b> ${E(q)}</li>`).join("")}</ol>` : "";
     // 📉 by part: what share of each part of a check the batch got right on their last attempts (js/cs-practice.js partsOf),
     // so a part the whole batch is weak on stands out
     const P = window.CSPractice, byPart = kc && sim && sim.scenarios.length > 1 && P && P.partsOf && seen.length ? sim.scenarios.map((sc, si) => {
@@ -219,8 +228,8 @@ function kcsHtml(k){
       .map(([q, e]) => `<li><b>${e.length} report${e.length === 1 ? "" : "s"}</b> ${E(q)}${e.map((x) => `<small class="eash-kc-gave">${E(x.who)}${x.at ? ` (${E(x.at)})` : ""}: ${E(why(x.why))}${x.note ? ` · “${E(x.note)}”` : ""}</small>`).join("")}</li>`).join("")}</ol>` : "";
     return `<article class="eash-kc${kc ? "" : " eash-kc-sim"}"><h4>${kc ? "✍️" : "🎯"} Day ${m.day} · ${E(m.title)}${nq ? ` <small>${nq} ${kc ? "questions" : "steps"} · ${pass} to pass</small>` : ""}</h4>
       <div class="eash-kc-stats"><span>Taken <b>${recs.length}</b> of ${list.length}</span><span class="${tone(rate)}">${kc ? "Passed" : "Scored 80+"} <b>${passed}</b>${fin(rate) ? ` (${rate}%)` : ""}</span><span class="${tone(best)}">Average best <b>${fin(best) ? best : "—"}</b></span></div>${parts}
-      ${top.length ? `<p class="eash-kc-h">Most missed on the last attempt</p><ol class="eash-kc-miss">${top.map(([q, c]) => `<li><b title="Trainees who missed it on their last attempt">${c} of ${seen.length}</b> ${E(q)}${wrong(q, c)}</li>`).join("")}</ol>`
-        : `<p class="eash-kc-none">${!recs.length ? "Not taken yet." : seen.length ? `✅ No ${kc ? "question" : "step"} missed on the trainees' last attempts.` : `The most-missed ${kc ? "questions" : "steps"} fill in from each trainee's next attempt.`}</p>`}${repList}
+      ${top.length ? `<p class="eash-kc-h">Most missed on the last attempt</p><ol class="eash-kc-miss">${top.map(([q, c]) => `<li><b title="Trainees who missed it on their last attempt">${c} of ${seen.length}</b> ${E(q)}${wrong(q, c)}${sure(q)}</li>`).join("")}</ol>`
+        : `<p class="eash-kc-none">${!recs.length ? "Not taken yet." : seen.length ? `✅ No ${kc ? "question" : "step"} missed on the trainees' last attempts.` : `The most-missed ${kc ? "questions" : "steps"} fill in from each trainee's next attempt.`}</p>`}${luckyList}${repList}
     </article>`; }).join("")}${drillsHtml(list)}</div>`;
 }
 // 🧮 Number drills and 🎲 mixed reviews (js/cs-practice.js, not graded): who practised, how often, and what's right in each
@@ -356,6 +365,8 @@ const st = document.createElement("style"); st.id = "lsh-admin-shell"; st.textCo
 .eash-kc-miss li b{display:inline-block;margin-right:6px;border-radius:999px;padding:2px 9px;font-size:12.5px;font-weight:800;background:#FCE8E6;color:#A50E0E;white-space:nowrap;}
 .eash-kc-none{margin:12px 0 0;font-size:14px;font-weight:700;color:#1A2238;}
 .eash-kc-gave{display:block;margin-top:3px;font-size:13.5px;font-weight:700;color:#7A4B00;}
+.eash-kc-sure{display:block;margin-top:3px;font-size:13.5px;font-weight:800;color:#A50E0E;}
+.eash-kc-doubt li b{background:#FEF3C7;color:#1A2238;}
 .eash-kc-sim{background:#FCFCFE;}
 @media (max-width:560px){ .eash-kcs{grid-template-columns:1fr;} }
 .eash-amc-banner .eash-sub{max-width:90ch;font-size:14px;line-height:1.5;color:#D9DDEA;margin:4px 0 0;}
