@@ -9,7 +9,8 @@
 //     only an answer that came back counts; a spent day stops a new call and a debrief (not a call already going);
 //   · the fallback: Claude down → the gateway answers; Claude declined → no gateway, 422 ai-refused; a scoreless answer is
 //     asked again once;
-//   · /api/ai-review's quota (aiuse) is never touched.
+//   · /api/ai-review's quota (aiuse) is never touched;
+//   · a burst of requests at once: one AI request at a time for each trainee (429 ai-busy for the rest), so the limits hold.
 // Usage: node .github/scripts/ai-call.cjs
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
@@ -38,6 +39,10 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
       if (claude === 'down') return j({ type: 'error', error: { type: 'overloaded_error', message: 'Overloaded' } }, 529);
       if (claude === 'refuse') return j({ id: 'm', type: 'message', model: body.model, stop_reason: 'refusal', content: [] });
       if (claude === 'empty') return j({ id: 'm', type: 'message', model: body.model, stop_reason: 'end_turn', content: [{ type: 'text', text: '{}' }] });
+      // (an AI writing review, for the burst check at the end: an item per e-mail the Worker labelled)
+      if (/You grade the written work/.test(body.system || '')) { await new Promise((r) => setTimeout(r, 30));
+        const labels = [...String(body.messages[0].content).matchAll(/<email label="(E-mail \d+)">/g)].map((m) => m[1]);
+        return j({ id: 'm', type: 'message', model: body.model, stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify({ summary: 's', items: labels.map((label) => ({ label, score: 70, good: 'g', fix: 'f' })) }) }] }); }
       const isTurn = body.output_config.format.schema.required.includes('say');
       // the debrief: every skill (In writing scored 14, kept to 10; HIPAA not applicable), and an overall 100 the Worker ignores
       const ans = isTurn ? { say: '"Billing, this is Denise. Patient name and date of birth?"', hangup: false }
@@ -382,5 +387,24 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
   r = await call(env, '/api/ai-call', turn([]), me.token); assert.equal(r.status, 403);
   // the writing review's quota is untouched
   assert.equal([...store.keys()].filter((k) => /^cs:aiuse:/.test(k)).length, 0);
+
+  // 🚦 a burst: many requests at once, from a page or a script, can't slip past the day's limits (QA crawl 2026-12-29: the
+  // count was read by all of them before any added one). One AI request at a time for each trainee and endpoint: the
+  // rest are turned away (429 ai-busy) and nothing is counted for them; the next request after it goes through as usual.
+  const burst = await signIn(env, 'Bo', 'Burst'); const bid = decodeURIComponent(burst.token.split('.')[1]);
+  const rs = await Promise.all(Array.from({ length: 10 }, () => call(env, '/api/ai-call', turn([]), burst.token)));
+  assert.equal(rs.filter((x) => x.status === 200).length, 1, 'a burst of opening lines: one is answered');
+  assert.ok(rs.filter((x) => x.status !== 200).every((x) => x.status === 429 && x.j.code === 'ai-busy'), 'the rest: ai-busy');
+  assert.equal(Number(store.get(`cs:aicallturn:${day()}:${bid}`)), 1, 'one line counted');
+  assert.equal([...store.keys()].filter((k) => k.startsWith('cs:aibusy:')).length, 0, 'the hold is cleared once the answer is sent');
+  assert.equal((await call(env, '/api/ai-call', turn([]), burst.token)).status, 200, 'the next request after it is answered');
+  const job = { sim: 'x', title: 'Reduction request', ask: 'Ask for a reduction.', facts: 'Client John Doe.', figures: '', pieces: [{ label: 'To the provider', text: 'Please reduce the balance for John Doe, DOL 01/02/2026.' }] };
+  const rv = await Promise.all(Array.from({ length: 10 }, () => call(env, '/api/ai-review', job, burst.token)));
+  assert.equal(rv.filter((x) => x.status === 200).length, 1, 'a burst of AI writing reviews: one is reviewed');
+  assert.ok(rv.filter((x) => x.status !== 200).every((x) => x.status === 429 && x.j.code === 'ai-busy'), 'the rest: ai-busy');
+  assert.equal(Number(store.get(`cs:aiuse:${day()}:${bid}`)), 1, 'one review counted');
+  // (a live call and a review don't wait for each other: each has its own hold)
+  const pair = await Promise.all([call(env, '/api/ai-call', turn([]), burst.token), call(env, '/api/ai-review', job, burst.token)]);
+  assert.deepEqual(pair.map((x) => x.status), [200, 200], 'a line and a review at once are both answered');
   console.log('OK: /api/ai-call signs in, sends Claude the call as /api/ai-review does (its own schema), falls back to the gateway (not on a refusal), and counts only answers: lines apart from calls, a debrief as one call.');
 })().catch((e) => { console.error(e); process.exit(1); });

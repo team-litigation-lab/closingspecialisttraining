@@ -318,7 +318,6 @@ main.main-wide{max-width:1600px;}
 .slide-nav:hover,.slide-nav:focus-visible{background:rgba(31,36,64,.85);outline:none;}
 .slide-nav:disabled{opacity:.25;cursor:default;}
 .slide-nav.prev{left:8px;} .slide-nav.next{right:8px;}
-.slide-text{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;}
 /* 🎯 a practice session or simulation (kind "practice", js/cs-practice.js), played on the stage */
 .stage-module:has(.px-box) .stage-body{overflow-y:auto;}
 .px-box{display:flex;flex-direction:column;gap:10px;color:var(--ink);}
@@ -632,7 +631,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <link rel="stylesheet" href="/css/cs-player.css?v=2026.12.29dark">
 <link rel="stylesheet" href="/css/lsh-nexus.css?v=2026.12.29dark">
 <script src="/js/portal-gate.js?v=2026.12.29bold"></script>
-<script src="/js/lsh-session.js?v=1"></script>   <!-- 🔓 signed in until 8 hours with no activity (before the page reads its tokens) -->
+<script src="/js/lsh-session.js?v=2"></script>   <!-- 🔓 a trainee is never signed out for being idle, a trainer after 8 hours with no activity (before the page reads its tokens) -->
 <script src="/js/lsh-tool-links.js?v=2026.12.22sim"></script>   <!-- 🔑 CaseWorX opens signed in: every link to it carries a fresh ticket, as in the CM course -->
 <script src="/js/cs-decks.js?v=2026.12.29q5m-notes"></script>
 <script src="/js/cs-practice.js?v=2026.12.30papers2"></script>
@@ -641,7 +640,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/portal-practice.js?v=2026.12.30papers2"></script>
 <script src="/js/call-practice.js?v=2026.12.29r3"></script>
 <script src="/js/cs-checks.js?v=2026.12.29q5m"></script>
-<script src="/js/cs-presenter.js?v=2026.12.29dark"></script>
+<script src="/js/cs-presenter.js?v=2026.12.29open"></script>
 <script src="/js/cs-videos.js?v=2026.11.27k"></script>
 <script src="/js/cs-scorecard.js?v=2026.12.22pg2"></script>
 <script src="/js/cs-course.js?v=2026.12.29q4"></script>
@@ -2088,12 +2087,6 @@ function slideGo(id, delta){
   const d = dayByNum(state.dayNum), steps = d ? stepsOf(d) : [], j = (state.step || 0) + delta, t = steps[j];
   if(!t || t.type !== "module" || t.module.id !== id) return false;
   stepTo(j); return true;
-}
-// (the full deck it comes from, a handout PDF behind the sign-in, is linked for a trainer only)
-function slideText(id){
-  const m = moduleById(id), deck = m && deckOf(m); if(!deck) return;
-  const sl = deck.slides[slideAt(m)];
-  overlay(`<div class="mh-day">📝 Slide ${sl.n} of ${deck.slides.length}${sl.section ? " · " + esc(sl.section) : ""}</div><div class="mh-title">${esc(sl.title)}</div>`, (sl.text.length ? `<ul class="slide-text">${sl.text.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : `<p>This slide is a picture with no text of its own.</p>`) + (sl.from ? `<p style="margin-top:10px;font-size:13px">From <b>${esc(sl.from)}</b>${sl.handout && state.isAdmin ? ` · <a class="viewer-link" data-kind="doc" data-title="${esc(sl.from)}" href="${esc(sl.handout)}">open the full deck ↗</a>` : ""}</p>` : ""));
 }
 function curSlidesModule(){ const d = dayByNum(state.dayNum), s = d && stepsOf(d)[state.step || 0]; return s && s.type === "module" && s.module.kind === "slides" ? s.module : null; }
 
