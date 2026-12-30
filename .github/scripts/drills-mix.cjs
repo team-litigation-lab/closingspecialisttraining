@@ -52,11 +52,12 @@ const D = 'cs-drills', M = 'cs-mix';
   const fig = await p.evaluate(() => {
     const $ = (t) => Number(String(t).replace(/[$,]/g, '')), c2 = (x) => Math.round(x * 100) / 100, amts = (t) => (String(t).match(/−?\$[\d,]+\.\d\d/g) || []).map((x) => $(x.replace('−', '')));
     const dd = (l) => { const [m, x, y] = l.slice(0, 10).split('/'); return Date.UTC(+y, +m - 1, +x); }, money = (v) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    let n = 0; const bad = [], ok = (c, msg) => { n++; if (!c && bad.length < 20) bad.push(msg); }, capped = [0, 0];
+    let n = 0; const bad = [], ok = (c, msg) => { n++; if (!c && bad.length < 20) bad.push(msg); }, capped = [0, 0], errs = {};
     for (const { k } of CSPractice.kinds()) for (let i = 1; i <= 300; i++) {
       const seed = (i * 2654435761) >>> 0, sc = CSPractice.drillCase(k, seed), b = sc.brief, a = sc.steps.map((s) => s.answer), tag = `${k}@${seed}`;
       ok(JSON.stringify(CSPractice.drillCase(k, seed)) === JSON.stringify(sc), tag + ': the same seed draws the same case');
-      sc.steps.forEach((s, j) => { ok(s.t === 'number' && isFinite(s.answer) && s.answer > 0 && c2(s.answer) === s.answer, `${tag} step ${j + 1}: an answer in cents (${s.answer})`);
+      sc.steps.forEach((s, j) => { if (s.t === 'choice') return ok(s.options.length >= 3 && s.options.filter((o) => o.ok).length === 1 && s.options.every((o) => o.a && o.fb), `${tag} step ${j + 1}: one right answer, every answer with its feedback`);
+        ok(s.t === 'number' && isFinite(s.answer) && s.answer > 0 && c2(s.answer) === s.answer, `${tag} step ${j + 1}: an answer in cents (${s.answer})`);
         ok(s.fb.includes(s.unit === '%' ? s.answer.toFixed(2) + '%' : money(s.answer)), `${tag} step ${j + 1}: its feedback shows the answer: ${s.fb}`); });
       if (k === 'square') { const iB = b.findIndex((l) => /^Balance due/.test(l)), iL = b.findIndex((l) => /^PIP payment log/.test(l)), led = b.slice(2, iB), log = b.slice(iL + 1);
         ok(led.every((l, j) => /^\d\d\/\d\d\/\d{4} · /.test(l) && (!j || dd(led[j - 1]) <= dd(l))) && dd(led[led.length - 1]) < dd(/dated (\S+):/.exec(b[1])[1]), tag + ': the ledger runs by date, dated after it');
@@ -99,7 +100,22 @@ const D = 'cs-drills', M = 'cs-mix';
       if (k === 'trust') { const [S, fee] = amts(b[0]), iL = b.findIndex((l) => /^Final lien letter/.test(l)), costs = b.slice(2, iL).map((l) => amts(l)[0]), L = amts(b[iL])[0], P1 = amts(b[iL + 1])[0], P2 = amts(b[iL + 2])[0];
         ok(fee === c2(S / 3), tag + ': the fee'); ok(a[0] === c2(costs.reduce((x, y) => x + y, 0)), tag + ': the costs'); ok(a[1] === c2(L + P1 + P2), tag + ': the bills and liens');
         ok(a[2] === c2(S - fee - a[0] - a[1]) && a[2] > 0, tag + ': the net'); ok(a[3] === P2 && c2(S - fee - a[0] - L - P1 - a[2]) === P2, tag + ': what the trust ledger holds'); }
+      // 🔍 the Closing Statement: every line against its paper, exactly one off (the one the papers set up), the fix and the net
+      if (k === 'closing') { const S = amts(b.find((l) => /^Settlement release/.test(l)))[0], third = /fee 33⅓% of/.test(b.find((l) => /^Retainer/.test(l))), fee = c2(third ? S / 3 : S * 0.4);
+        const iC = b.findIndex((l) => /^Case costs ledger/.test(l)), iN = b.findIndex((l) => /^CMS note/.test(l)), C = c2(b.slice(iC + 1, iN).reduce((x, l) => x + amts(l)[0], 0)), V = amts(b[iN])[0];
+        const L = amts(b.find((l) => /^Final lien letter/.test(l)))[0], B0 = amts(b.find((l) => /^Bill, /.test(l)))[0], B1 = amts(b.find((l) => /^Updated bill, /.test(l)))[0], P2 = amts(b.find((l) => /^Payoff letter, /.test(l)))[0];
+        const iS = b.findIndex((l) => /^Closing Statement/.test(l)), rows = b.slice(iS + 1).map((l) => l.replace(/^· /, '').split(' · ')), of = (r) => amts(r[1])[0], iL = rows.findIndex((r) => /, final lien$/.test(r[0]));
+        const dFee = of(rows.find((r) => r[0] === 'Attorney fee')), dCosts = rows.filter((r) => /^Case cost, /.test(r[0])).map(of), dC = c2(dCosts.reduce((x, y) => x + y, 0)), dL = of(rows[iL]), dP1 = of(rows[iL + 1]), dP2 = of(rows[iL + 2]), dNet = of(rows[rows.length - 1]);
+        const off = { fee: dFee !== fee, costs: dC !== C, lien: dL !== L, old: dP1 !== B1, typo: dP2 !== P2 }, err = Object.keys(off).filter((x) => off[x]), net = c2(S - fee - C - L - B1 - P2);
+        ok(err.length === 1, tag + ': exactly one line off its paper: ' + err); errs[err[0]] = (errs[err[0]] || 0) + 1;
+        ok(of(rows[0]) === S && rows[rows.length - 1][0] === "John Doe's net" && c2(S - dFee - dC - dL - dP1 - dP2) === dNet, tag + ': the statement adds up from its own lines');
+        ok({ fee: dFee === c2(third ? S * 0.4 : S / 3), costs: dCosts.length === 4, lien: dL === V && V !== L, old: dP1 === B0 && B1 < B0, typo: money(dP2).length === money(P2).length && [...money(dP2)].sort().join('') === [...money(P2)].sort().join('') }[err[0]], tag + ': the error is the one the papers set up (' + err + ')');
+        const q1 = sc.steps[0], right = q1.options.filter((o) => o.ok);
+        ok(q1.asListed && q1.options.length === 7 && right.length === 1 && /^Right\. /.test(right[0].fb) && q1.options.filter((o) => !o.ok).every((o) => /^That line matches its paper|^The net adds up/.test(o.fb)), tag + ': seven lines in the statement\'s order, one wrong, the rest matching their papers');
+        ok(a[1] === { fee, costs: C, lien: L, old: B1, typo: P2 }[err[0]] && a[2] === net && net > 0 && sc.steps[2].fb.includes(money(dNet)), tag + ': the right figure, and John\'s net beside the draft\'s');
+        ok(/signed by John Doe/.test(b[iS]) === /John signed this Closing Statement/.test(sc.steps[3].q) && sc.steps.every((x) => /^closing-key#\d+$/.test(x.src)), tag + ': signed or not, the last question knows; each step names its slide'); }
     }
+    ok(['fee', 'costs', 'lien', 'old', 'typo'].every((x) => errs[x] > 30), 'every kind of Closing Statement error comes up: ' + JSON.stringify(errs));
     ok(capped[0] > 30 && capped[1] > 30, `Medicaid's half and its cap each come up (${capped[0]} half, ${capped[1]} capped)`);
     return { n, bad };
   });
@@ -165,7 +181,9 @@ const D = 'cs-drills', M = 'cs-mix';
     await p.evaluate((k) => CSPractice.drills(k), x.k); await p.waitForSelector(`#px-${D} .px-q`);
     for (;;) { const w = await where(D); if (w.at >= w.n) break;
       assert.match((await p.textContent(`#px-${D} .px-look .btn`)).replace(/\s+/g, ' '), new RegExp(`See the (slide|guide).*Day ${x.day} · `), `${x.k}: its lessons are taught on Day ${x.day}`);
-      await p.fill(`#px-${D}-n`, String(w.step.answer)); await p.click(`#px-${D} button:has-text("Check")`); await p.click(`#px-${D} .px-next button`); }
+      if (w.step.t === 'choice') await p.locator(`#px-${D} .px-opt[data-i="${w.step.options.findIndex((o) => o.ok)}"]`).click();
+      else { await p.fill(`#px-${D}-n`, String(w.step.answer)); await p.click(`#px-${D} button:has-text("Check")`); }
+      await p.click(`#px-${D} .px-next button`); }
     assert.match(await p.textContent(`#px-${D} .px-dr-done h3`), /: (\d+) of \1 right$/, x.k + ': all right');
   }
   const saved2 = await p.evaluate(() => state.progress.drills);
@@ -280,6 +298,7 @@ const D = 'cs-drills', M = 'cs-mix';
   const sq = card.rows.find((r) => r.k === 'square'); assert.match(sq.t, /^\d+% 🧾 Square a lien ledger Day 1 lesson · \d+ of \d+ right · 1 trainee$/);
   assert.match(card.rows.find((r) => r.k === 'medicare').t, /^100% 🏛 Medicare's final demand Day 3 lesson · 6 of 6 right · 1 trainee$/);
   assert.match(card.rows.find((r) => r.k === 'medicaid').t, /^100% 🏥 Medicaid's recovery formula Day 3 lesson · 8 of 8 right · 1 trainee$/);
+  assert.match(card.rows.find((r) => r.k === 'closing').t, /^100% 🔍 Check the Closing Statement Day 5 lesson · 8 of 8 right · 1 trainee$/);
   assert.equal(card.rows.length, all.length, 'each drill has its row');
   await a.evaluate(() => document.querySelector('.eash-kc-dr').scrollIntoView({ block: 'center' })); if (SHOTS) await a.screenshot({ path: SHOTS + 'r5-admin.png' });
   const id = await a.evaluate((last) => (state.admin.rows.find((r) => String(r.name || '').includes(last)) || {}).id, LAST);

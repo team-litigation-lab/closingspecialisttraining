@@ -473,6 +473,9 @@ html body .topbar .nav .nav-dd-m button:hover,html body .topbar .nav .nav-dd-m a
 .lab-side .la-all{font-size:clamp(14px, min(0.9vw, 1.9vh), 16px) !important;}
 /* a simulation's start card: the small print stays readable */
 .lab-split .lab-stage .px-card.px-intro .px-meta{font-size:max(15px, calc(var(--px-k, 1) * 17px)) !important;font-weight:800;}
+/* …and its 🎯 last run by scenario and its review and practice buttons: never below a laptop's readable size */
+.lab-split .lab-stage .px-card.px-intro .px-kc-part,.lab-split .lab-stage .px-card.px-intro .px-kc-lab{font-size:max(14px, calc(var(--px-k, 1) * 15px)) !important;}
+.lab-split .lab-stage .px-card.px-intro .px-intro-go .btn{font-size:max(15px, calc(var(--px-k, 1) * 16px));}
 /* the Knowledge Check's start card: wider, with big, bold type (it still scales with the lab's fitter, --px-k) */
 .lab-split .lab-stage .px-kcsheet:has(.px-kc-intro){max-width:1240px;gap:calc(var(--px-k, 1) * 16px);}
 .lab-split .lab-stage .px-kcsheet:has(.px-kc-intro) .px-kc-hero{padding:calc(var(--px-k, 1) * 20px) calc(var(--px-k, 1) * 30px);}

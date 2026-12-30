@@ -170,7 +170,7 @@ main{flex:1;max-width:1400px;margin:0 auto;padding:24px 20px 40px;width:100%;}
 .topic-list{margin:0;padding-left:22px;font-size:14px;}
 .topic-list li{padding:6px 0;border-bottom:1px solid var(--line);}
 .topic-list li span{font-size:12px;color:var(--ink-soft);font-weight:700;margin-left:4px;}
-.ad-missed{margin-top:4px;font-size:13px;}.ad-gave{display:block;color:#8A1C12;font-weight:700;}.ad-missed summary{cursor:pointer;font-weight:700;color:var(--navy);}.ad-missed ol{margin:4px 0 0;padding-left:20px;}.ad-missed li{border:0 !important;padding:2px 0 !important;}
+.ad-missed{margin-top:4px;font-size:13px;}.ad-gave{display:block;color:#8A1C12;font-weight:700;}.ad-note{display:block;color:#312E81;font-weight:700;}.ad-missed summary{cursor:pointer;font-weight:700;color:var(--navy);}.ad-missed ol{margin:4px 0 0;padding-left:20px;}.ad-missed li{border:0 !important;padding:2px 0 !important;}
 .map-list{list-style:none;padding:0;}
 .map-list button{width:100%;text-align:left;border:0;background:none;padding:6px 8px;border-radius:8px;font-size:14px;color:var(--ink);}
 .map-list button.on{background:rgba(219,132,55,.16);}
@@ -634,7 +634,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 <script src="/js/lsh-session.js?v=2"></script>   <!-- 🔓 a trainee is never signed out for being idle, a trainer after 8 hours with no activity (before the page reads its tokens) -->
 <script src="/js/lsh-tool-links.js?v=2026.12.22sim"></script>   <!-- 🔑 CaseWorX opens signed in: every link to it carries a fresh ticket, as in the CM course -->
 <script src="/js/cs-decks.js?v=2026.12.29q5m-notes"></script>
-<script src="/js/cs-practice.js?v=2026.12.30round6"></script>
+<script src="/js/cs-practice.js?v=2026.12.30round7"></script>
 <script src="/js/hs-practice.js?v=2026.12.30papers2"></script>
 <script src="/js/lv-practice.js?v=2026.12.30papers2"></script>
 <script src="/js/portal-practice.js?v=2026.12.30papers2"></script>
@@ -921,7 +921,7 @@ main.main-cp, main.main-wide{max-width:none !important;padding-left:24px !import
    repo) expects of an engine: state, render(), goto(), authStatus(), logout(), setAdminToken(),
    setTraineeToken(), submitLogin() and resumeWhereLeftOff().
    ============================================================ */
-const APP_BUILD = "2026.12.30-round6";
+const APP_BUILD = "2026.12.30-round7";
 const PORTAL_HOME = "https://cm-training-activity.pages.dev/";
 const LOGO_FULL_SRC = "/js/lsh-logo-dark.png";
 const COURSE = window.LN_COURSE;
@@ -2141,7 +2141,12 @@ function answersHtml(id){
     // (📋 a Knowledge Check's or simulation's questions missed on the last attempt, by their words, with the answer given where the record has it:
     // the trainee's page wrote them, so they're escaped)
     const miss = (Array.isArray(x.missed) ? x.missed : []).filter((y) => Array.isArray(y) && typeof y[1] === "string").slice(0, 60);
-    return `<li><b>Day ${m.day} · ${esc(m.title)}</b>: best ${num(x.best)}/100, last ${num(x.last)}/100 · ${runs} run${runs === 1 ? "" : "s"}${miss.length ? `<details class="ad-missed"><summary>📋 Missed on the last attempt: ${miss.length}</summary><ol>${miss.map((y) => `<li>${esc(y[1])}${typeof y[2] === "string" && y[2].trim() ? `<small class="ad-gave">Answered: ${esc(y[2].trim().replace(/\s*\n\s*/g, " · "))}</small>` : ""}</li>`).join("")}</ol></details>` : x.missed ? " · ✅ none missed on the last attempt" : ""}</li>`; }).join("") + drillsLine(p, num);
+    // (📝 the trainee's own notes on questions (practice[<module id>].notes, by the question's words): beside the miss each is on,
+    // the rest (on questions put right since) in a list of their own)
+    const notes = x.notes && typeof x.notes === "object" && !Array.isArray(x.notes) ? Object.entries(x.notes).filter(([q, v]) => q && v && typeof v.t === "string" && v.t.trim()).slice(0, 100) : [];
+    const noteOn = (q) => { const v = notes.find(([k]) => k === q); return v ? `<small class="ad-note">📝 Their note: ${esc(v[1].t.trim().slice(0, 300))}</small>` : ""; };
+    const others = notes.filter(([q]) => !miss.some((y) => y[1] === q));
+    return `<li><b>Day ${m.day} · ${esc(m.title)}</b>: best ${num(x.best)}/100, last ${num(x.last)}/100 · ${runs} run${runs === 1 ? "" : "s"}${miss.length ? `<details class="ad-missed"><summary>📋 Missed on the last attempt: ${miss.length}</summary><ol>${miss.map((y) => `<li>${esc(y[1])}${typeof y[2] === "string" && y[2].trim() ? `<small class="ad-gave">Answered: ${esc(y[2].trim().replace(/\s*\n\s*/g, " · "))}</small>` : ""}${noteOn(y[1])}</li>`).join("")}</ol></details>` : x.missed ? " · ✅ none missed on the last attempt" : ""}${others.length ? `<details class="ad-missed ad-notes"><summary>📝 Their notes on other questions: ${others.length}</summary><ol>${others.map(([q, v]) => `<li>${esc(q)}<small class="ad-note">📝 ${esc(v.t.trim().slice(0, 300))}</small></li>`).join("")}</ol></details>` : ""}</li>`; }).join("") + drillsLine(p, num);
   return (prac ? `<h3 style="margin:4px 0 8px;color:var(--navy)">🎯 Practice sessions & simulations</h3><ul class="topic-list">${prac}</ul>` : "") + QUESTION_MODULES.map((m) => `<h3 style="margin:4px 0 8px;color:var(--navy)">Day ${m.day} · ${esc(m.title)}${p && p.answerGrades && p.answerGrades[m.id] ? ` · 🏅 ${num(p.answerGrades[m.id].score)}/100` : ""}</h3><ol class="topic-list">${m.questions.map((q, j) => `<li><b>${q.core ? "★ " : ""}${esc(q.q)}</b><div class="ans">${esc((answersOf(m.id, p)[j] || "").trim() || "(no answer)")}</div></li>`).join("")}</ol>`).join("");
 }
 // 🧮 Number drills and 🎲 mixed reviews (js/cs-practice.js, not graded: progress:<id> drills and mix): rounds, the last round, what's right in each
@@ -2331,7 +2336,7 @@ function render(){
 <!-- 🛡 no copying, printing or screenshot shortcuts for a trainee, and a watermark with their name (a trainer or admin is unrestricted, 👁 Switch View too; the same file in every LSH course) -->
 <script src="/js/lsh-no-copy.js?v=2026.12.29-print"></script>
 <script src="/js/lsh-no-copy-wire.js?v=1"></script>
-<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.29dark">
+<link rel="stylesheet" href="/css/cs-academy.css?v=2026.12.30round7">
 <link rel="stylesheet" href="/css/cs-fit.css?v=2026.12.22nav">
 <link rel="stylesheet" href="/css/cs-calls.css?v=2026.12.29dark">
 <script src="/js/lsh-fit-text.js?v=2026.12.17"></script>
