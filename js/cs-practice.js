@@ -735,9 +735,16 @@ window.CS_PRACTICE = {
   // each a chip that runs that scenario's steps again, in order, with its case file (not graded).
   function lastParts(m, sim, prev){
     if(!prev || !Array.isArray(prev.missed) || sim.scenarios.length < 2) return "";
-    const each = steps(sim), miss = new Set(missedIx(sim, null, prev)), pass = PASS(), kc = isCheck(sim);
-    return `<p class="px-kc-parts px-kc-last"><span class="px-kc-lab">Your last ${kc ? "attempt, by part" : "run, by scenario"}:</span>${sim.scenarios.map((sc, si) => { const ix = each.filter((x) => x.si === si), ok = ix.filter((x) => !miss.has(x.i)).length, pc = ix.length ? Math.round(100 * ok / ix.length) : 0;
-      return `<button type="button" class="px-kc-part ${pc >= pass ? "ok" : "bad"}" data-si="${si}" title="${ok} of ${ix.length} right on your last ${kc ? "attempt. Practice every question in this part" : "run. Practice every step of this scenario, in order"}, not graded" onclick="CSPractice.part('${m.id}', ${si})">${E(sc.title)} <b>${ok}/${ix.length}</b> <span class="px-kc-go">🎯 Practice</span></button>`; }).join("")}</p>`;
+    const pass = PASS(), kc = isCheck(sim);
+    return `<p class="px-kc-parts px-kc-last"><span class="px-kc-lab">Your last ${kc ? "attempt, by part" : "run, by scenario"}:</span>${partsOf(sim, prev).map(({ si, title, ok, n, pc }) =>
+      `<button type="button" class="px-kc-part ${pc >= pass ? "ok" : "bad"}" data-si="${si}" title="${ok} of ${n} right on your last ${kc ? "attempt. Practice every question in this part" : "run. Practice every step of this scenario, in order"}, not graded" onclick="CSPractice.part('${m.id}', ${si})">${E(title)} <b>${ok}/${n}</b> <span class="px-kc-go">🎯 Practice</span></button>`).join("")}</p>`;
+  }
+  // (a last attempt by part: each part's questions, how many were right and the share, from practice[<module id>].missed; for
+  // the intro's chips above, 📉 the weakest parts in 🔁 Go over what you missed, and the trainer's 📊 by part)
+  function partsOf(sim, prev){
+    const each = steps(sim), miss = new Set(missedIx(sim, null, prev));
+    return sim.scenarios.map((sc, si) => { const ix = each.filter((x) => x.si === si), ok = ix.filter((x) => !miss.has(x.i)).length;
+      return { si, title: sc.title, ok, n: ix.length, pc: ix.length ? Math.round(100 * ok / ix.length) : 0 }; });
   }
   function html(m){
     const v = VIRT[m.id];
@@ -796,9 +803,9 @@ window.CS_PRACTICE = {
   function stepHtml(m, r, st){
     const id = m.id, done = r.answered;
     if(st.t === "pick"){
-      if(done) return `<ul class="px-picks">${st.items.map((x, i) => { const ok = !!x.ok === !!r.input[i]; return `<li class="${ok ? "ok" : "bad"}">${ok ? "✅" : "✗"} ${r.input[i] ? "☑" : "☐"} ${E(x.a)}${ok ? "" : ` <span class="px-should">(${x.ok ? "should be selected" : "should be left out"})</span>`}</li>`; }).join("")}</ul>
+      if(done) return `<ul class="px-picks">${st.items.map((x, i) => { const ok = !!x.ok === !!r.input[i]; return `<li class="${ok ? "ok" : "bad"}">${ok ? "✅" : "✗"} ${r.input[i] ? "☑" : "☐"} ${E(x.short || x.a)}${ok || x.why ? "" : ` <span class="px-should">(${x.ok ? "should be selected" : "should be left out"})</span>`}${x.why ? `<small class="px-why">${E(x.why)}</small>` : ""}</li>`; }).join("")}</ul>
         <div class="px-fb ${st.items.every((x, i) => !!x.ok === !!r.input[i]) ? "ok" : "bad"}">${E(st.fb || "")}</div>${nextBtn(id, st)}`;
-      return `<div class="px-picks" role="group" aria-label="Select all that apply">${st.items.map((x, i) => `<label class="px-pick"><input type="checkbox" id="px-${id}-p${i}"> <span>${E(x.a)}</span></label>`).join("")}</div>
+      return `<div class="px-picks" role="group" aria-label="Select all that apply">${st.items.map((x, i) => `<label class="px-pick"${i < 9 ? ` data-k="${i + 1}"` : ""}><input type="checkbox" id="px-${id}-p${i}"> <span>${E(x.a)}</span></label>`).join("")}</div>
         <button class="btn btn-primary" type="button" onclick="CSPractice.checkPick('${id}')">Check</button>`;
     }
     if(st.t === "choice"){
@@ -816,10 +823,10 @@ window.CS_PRACTICE = {
         ${done ? nextBtn(id, st) : `<button class="btn btn-primary" type="button" onclick="CSPractice.checkFields('${id}')">Check</button>`}`;
     }
     if(st.t === "number"){
-      const ok = done && Math.abs(r.input - st.answer) <= st.tol;
+      const ok = done && Math.abs(r.input - st.answer) <= st.tol, sl = done && !ok ? slipOf(st, r.input) : "";
       return `<label class="field px-num"><span>${st.unit === "$" ? "Amount ($)" : st.unit === "%" ? "Percent (%)" : "Answer"} · 🧮 type the figure or the math</span><input id="px-${id}-n" inputmode="decimal" placeholder="e.g. 4200 + 850 + 6150" ${done ? `value="${E(r.raw != null ? r.raw : r.input)}" disabled` : `oninput="CSPractice.preview('${id}')" onkeydown="if(event.key==='Enter')CSPractice.checkNumber('${id}')"`} autocomplete="off"></label>
         <div class="px-calc" id="px-${id}-calc">${done && r.raw != null && String(r.raw) !== String(r.input) ? "= " + E(fmt(st, r.input)) : ""}</div>
-        ${done ? `<div class="px-fb ${ok ? "ok" : "bad"}">${ok ? "✅ " : `✗ The answer is ${E(fmt(st, st.answer))}. `}${E(st.fb)}</div>${nextBtn(id, st)}` : `<button class="btn btn-primary" type="button" onclick="CSPractice.checkNumber('${id}')">Check</button>`}`;
+        ${done ? `<div class="px-fb ${ok ? "ok" : "bad"}">${ok ? "✅ " : `✗ The answer is ${E(fmt(st, st.answer))}. `}${sl ? `<b class="px-slip">🔎 ${E(sl)}</b>` : ""}${E(st.fb)}</div>${nextBtn(id, st)}` : `<button class="btn btn-primary" type="button" onclick="CSPractice.checkNumber('${id}')">Check</button>`}`;
     }
     if(st.t === "order"){
       const perm = shuffled(r, st.items.length), picked = r.pick || [];
@@ -913,13 +920,27 @@ window.CS_PRACTICE = {
   }
   const noteFor = (m, st) => noteHtml(noteId(m, st), qKey(st));
   const noRight = (t) => String(t || "").replace(/^Right[.!:,]?\s*/, "");
+  // 🔎 Slips: a number step can list the figures a common mistake gives (slips: [[the figure, what it is]]). An answer that is one
+  // of them is still wrong, and the feedback names the mistake before the math ("That's the fee alone: add the case costs."), in
+  // the step, the review and the last attempt's review. slip() keeps only figures more than twice the step's tolerance from the
+  // answer and from each other, so a figure points to one mistake; slipOf() finds the one an answer is, within the tolerance.
+  function slip(st, list){
+    const room = 2 * st.tol + 0.005, seen = [];
+    st.slips = (list || []).map((x) => [Math.round(x[0] * 100) / 100, x[1]]).filter(([v, t]) => { if(!t || !isFinite(v) || Math.abs(v - st.answer) <= room || seen.some((y) => Math.abs(y - v) <= room)) return false; seen.push(v); return true; });
+    return st;
+  }
+  const slipOf = (st, v) => { if(!st || st.t !== "number" || !Array.isArray(st.slips) || typeof v !== "number" || !isFinite(v) || Math.abs(v - st.answer) <= st.tol) return "";
+    const s = st.slips.find((x) => Math.abs(v - x[0]) <= st.tol); return s ? s[1] : ""; };
+  // (the figure an answer kept in the record ends with: "4200 + 850 = $5,050.00", "$5,050.00", "12.50%")
+  const saidNum = (t) => { const g = /(-?[\d,]*\.?\d+)%?$/.exec(String(t || "").trim().replace(/\$/g, "").replace(/−/g, "-")); return g ? Number(g[1].replace(/,/g, "")) : NaN; };
+  const slipMine = (st, v) => { const s = slipOf(st, v); return s ? { fb: "🔎 " + s } : null; };
   function gave(st, a){
     const v = a ? a.v : null; if(v == null) return "";
     if(st.t === "choice") return st.options[v] ? st.options[v].a : "";
     if(st.t === "number") return (a.raw != null && tidy(a.raw) !== String(v) ? tidy(a.raw) + " = " : "") + fmt(st, v);
     if(st.t === "fields") return st.fields.map((f, i) => `${f.label}: ${tidy((v || [])[i]) || "(blank)"}`).join(" · ");
     if(st.t === "order") return "\n" + (Array.isArray(v) ? v : []).map((x, n) => `${n + 1}. ${st.items[x]}`).join("\n");
-    if(st.t === "pick") return st.items.filter((x, i) => (v || [])[i]).map((x) => x.a).join(" · ") || "(none picked)";
+    if(st.t === "pick") return st.items.filter((x, i) => (v || [])[i]).map((x) => x.short || x.a).join("; ") || "(none picked)";   // an item can hold " · " itself
     return "";
   }
   function rightOf(st){
@@ -927,7 +948,7 @@ window.CS_PRACTICE = {
     if(st.t === "number") return fmt(st, st.answer);
     if(st.t === "fields") return st.fields.map((f) => `${f.label}: ${f.answer}`).join(" · ");
     if(st.t === "order") return "Right order:\n" + st.items.map((x, n) => `${n + 1}. ${x}`).join("\n");
-    if(st.t === "pick") return "Right picks: " + st.items.filter((x) => x.ok).map((x) => x.a).join(" · ");
+    if(st.t === "pick") return "Right picks: " + st.items.filter((x) => x.ok).map((x) => x.short || x.a).join("; ");
     return "";
   }
   // 📖 Where a Knowledge Check question is taught (its src, js/cs-checks.js): "deck#n" is a lesson slide, shown as its picture with
@@ -977,7 +998,7 @@ window.CS_PRACTICE = {
   function reviewHtml(m, sim, r){
     const all = plan(sim, r), miss = all.map((x, j) => [x, j]).filter(([x, j]) => r.got[j] && r.got[j][0] < r.got[j][1]);
     if(!miss.length) return "";
-    const items = miss.map(([x, j]) => { const st = x.st, a = (r.ans || [])[j]; return missItem(m, st, a ? gave(st, a) : "", st.t === "choice" && a && st.options[a.v] ? st.options[a.v] : null, x.i); }).join("");
+    const items = miss.map(([x, j]) => { const st = x.st, a = (r.ans || [])[j]; return missItem(m, st, a ? gave(st, a) : "", st.t === "choice" && a && st.options[a.v] ? st.options[a.v] : st.t === "number" && a ? slipMine(st, a.v) : null, x.i); }).join("");
     return reviewDlg(m, `Review the ${miss.length} you missed`, `📋 Review: the ${miss.length} you missed <small>· ${all.length - miss.length} of ${all.length} right</small>`, items);
   }
   // 📋 The last graded attempt's misses, from the trainee's record (practice[<module id>].missed: [index, words, the answer given]), so the
@@ -986,7 +1007,7 @@ window.CS_PRACTICE = {
     const each = steps(sim), seen = new Set(), items = [], done = doneSet(prev);
     ((prev || {}).missed || []).forEach((x) => { if(!Array.isArray(x)) return; const k = each[x[0]] && qKey(each[x[0]].st) === x[1] ? x[0] : each.findIndex((y) => qKey(y.st) === x[1]);
       if(k < 0 || seen.has(k)) return; seen.add(k); const st = each[k].st, said = typeof x[2] === "string" ? x[2] : "";
-      items.push(missItem(m, st, said, st.t === "choice" && said ? st.options.find((o) => tidy(o.a) === tidy(said)) : null, k, done.has(qKey(st)))); });
+      items.push(missItem(m, st, said, st.t === "choice" && said ? st.options.find((o) => tidy(o.a) === tidy(said)) : st.t === "number" && said ? slipMine(st, saidNum(said)) : null, k, done.has(qKey(st)))); });
     const nd = [...seen].filter((k) => done.has(qKey(each[k].st))).length;
     return items.length ? reviewDlg(m, label || `Review the ${items.length} you missed last time`, `📋 Your last attempt: the ${items.length} you missed <small>· scored ${Number(prev.last) || 0}/100${nd ? ` · ✓ ${nd} now right in practice` : ""}</small>`, items.join("")) : "";
   }
@@ -1051,12 +1072,14 @@ window.CS_PRACTICE = {
       ${goHtml(m, sim, missedIx(sim, r), s >= pass)}<div class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${drillBtn(m, nMiss)}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Try again</button></div></div>`;
   }
 
-  /* 🧮 Number drills: the sums the job asks for, on fresh figures every round (not graded). Each drill is the calculation a
-     lesson teaches, and opens on that lesson's day: squaring a Final Lien Ledger (Day 1), auditing a health plan's lien (Day 2),
-     Medicare's Final Demand and Medicaid's recovery formula (Day 3), a pro-rata reduction and the Net Sheet (Day 4), the final
-     sheet and the trust ledger, and 🔍 checking a Closing Statement line by line (Day 5). A round is two cases, each
-     with its papers in the case file beside the questions; the review shows the math, and 📖 the slide that teaches it. The
+  /* 🧮 Number drills: the sums and checks the job asks for, on fresh figures every round (not graded). Each drill is what a
+     lesson teaches, and opens on that lesson's day: squaring a Final Lien Ledger and 🧲 sorting a file's liens from its debts
+     (Day 1), auditing a health plan's lien (Day 2), Medicare's Final Demand and Medicaid's recovery formula (Day 3), a pro-rata
+     reduction and the Net Sheet (Day 4), the final sheet and the trust ledger, and 🔍 checking a Closing Statement line by line
+     (Day 5). A round is two cases, each with its papers in the case file beside the questions; the review shows the math, and
+     📖 the slide that teaches it. The
      figures come from a seed (drillCase(kind, seed)), so a case can be drawn again; the check plays them against their math.
+     A wrong figure that's a common mistake (a step's 🔎 slips: the fee alone, a line left out, the draft's own figure) is named.
      What a trainee got right, by drill, is kept on their account (progress:<id> drills), for their trainer's 📊 view. */
   const c2 = (x) => Math.round(x * 100) / 100;
   const sumOf = (a) => c2(a.reduce((x, y) => x + y, 0));
@@ -1076,7 +1099,7 @@ window.CS_PRACTICE = {
     ["Riverside Orthopedics", ["New patient consult", "Bracing", "Knee injection", "Follow-up visit", "Referral visit"]],
     ["Metro Imaging", ["X-ray, lumbar", "CT head", "MRI lumbar spine", "MRI cervical spine"]]];
   const PLANS = ["Global Health Blue-Shield", "Peach State Health Plan"];
-  const num = (q, answer, src, fb, x) => Object.assign({ t: "number", unit: "$", tol: 0.01, q, answer: c2(answer), src, fb }, x || {});
+  const num = (q, answer, src, fb, x) => { const st = Object.assign({ t: "number", unit: "$", tol: 0.01, q, answer: c2(answer), src, fb }, x || {}); return st.slips ? slip(st, st.slips) : st; };
   const CASE = {
     // 🧾 Day 1 · lv-essentials#19: the Final Lien Ledger's charges, credits and balance, and a balance line that's off
     square(T){
@@ -1095,9 +1118,86 @@ window.CS_PRACTICE = {
           `PIP payment log, John Doe's auto carrier:`, ...pip.map((p, i) => `${pipAt[i]} · Paid ${prov} · ${money(p)}`)],
         steps: [num(`Add up the charges on ${prov}'s Final Lien Ledger. What do they come to?`, total, "lv-essentials#19", `${plus(ch.map((x) => x.v))} = ${money(total)} in charges.`),
           num(`Work the balance yourself: the charges, less every PIP payment in the PIP log and the contractual adjustment. What should it be?`, bal, "lv-essentials#19",
-            `${money(total)} − ${pip.map((p) => money(p) + " PIP").join(" − ")} − ${money(adj)} adjustment = ${money(bal)}.`),
+            `${money(total)} − ${pip.map((p) => money(p) + " PIP").join(" − ")} − ${money(adj)} adjustment = ${money(bal)}.`, { slips: [[shown, "That's the ledger's own Balance due: work the balance from the charges, the PIP log and the adjustment yourself."],
+              [total - sumOf(pip), "That leaves out the contractual adjustment."], [total - adj, "That leaves out the PIP payments."],
+              ...pip.map((p, i) => [total - sumOf(pip) + p - adj, `That leaves out the ${pipAt[i]} PIP payment of ${money(p)}.`]), [total, "That's the charges alone: take off the PIP payments and the adjustment."]] }),
           num(`The ledger's Balance due says ${money(shown)}. How far off is it?`, off, "lv-essentials#19",
-            `${money(shown)} − ${money(bal)} = ${money(off)}: ${two ? `the ${pipAt[1]} PIP payment of ${money(pip[1])} in the PIP log isn't posted on the ledger` : `its Balance due leaves out the ${money(adj)} contractual adjustment it lists`}. Raise the ${money(off)} discrepancy with ${prov}, and ask for a corrected, signed and dated ledger.`)] };
+            `${money(shown)} − ${money(bal)} = ${money(off)}: ${two ? `the ${pipAt[1]} PIP payment of ${money(pip[1])} in the PIP log isn't posted on the ledger` : `its Balance due leaves out the ${money(adj)} contractual adjustment it lists`}. Raise the ${money(off)} discrepancy with ${prov}, and ask for a corrected, signed and dated ledger.`,
+            { slips: [[-off, `That's the gap the wrong way round: the ledger's Balance due is ${money(off)} too high.`], [bal, "That's the right balance: the gap is the ledger's figure less it."], [shown, "That's the ledger's own figure: the gap is it less the right balance."]] })] };
+    },
+    // 🧲 Day 1 · liens-key#2, #4, #21 and #30, lv-essentials#32: the papers in John's file, sorted as the lessons teach. A lien is a
+    // claim on the settlement, paid out of it before John is (liens-key#2): his health plan or Medicaid (the one that's subrogation,
+    // a payer getting back what it paid for his injury bills: liens-key#3, #4), a provider treating on a letter of protection, a
+    // pre-settlement funder, a child support agency or a prior attorney. A debt is his own, tied to no asset: a card, a loan, a bill,
+    // back rent. Then the lien log's total, as asserted, and one thing that comes up next: a creditor asking to be paid out of the
+    // settlement, a funder's notice for services already on the log, or child support or a prior attorney mentioned at intake with
+    // nothing in the file yet.
+    liens(T){
+      const base = T.int(120, 200), medicaid = T.int(1, 10) <= 3, plan = medicaid ? "State Medicaid" : T.one(PLANS), prov = T.one(PROVS)[0];
+      const funder = T.one(["Northgate Case Funding", "Lakeshore Plaintiff Funding"]), firm = T.one(["Marsh & Kent Law Group", "Delgado Injury Law, PLLC"]), of = (x) => /s$/.test(x) ? x + "'" : x + "'s";
+      const and = (a) => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+      // (each claim: who it's from, what it's for (as the pick and the questions name it), the amount, its paper as filed, and why it is a lien or a debt;
+      // a lien's role names it in the subrogation question without saying who paid what)
+      const LIEN = {
+        sub: { who: plan, role: medicaid ? "John's Medicaid coverage" : "John's health plan", what: "the accident care it paid for", v: T.cents(900, 8500), why: medicaid ? "A lien: Medicaid paid for his accident care, and the law has it repaid out of the settlement." : "A lien: his health plan paid his accident bills, and its terms have it repaid out of the settlement.",
+          paper: (d, v) => [`Notice of lien, ${medicaid ? "State Medicaid TPL Unit" : plan}, dated ${d}: ${medicaid ? "Medicaid" : plan} paid for John's accident care, and claims it back out of his settlement`, `· Paid to date: ${money(v)}`] },
+        lop: { who: prov, role: "treating John on a letter of protection", what: "treating John on a letter of protection", v: T.cents(1200, 7800), why: "A lien: treating on a letter of protection, it's paid out of the settlement.",
+          paper: (d, v) => [`Letter of protection, ${prov}, dated ${d}: ${prov} treats John on a lien, paid out of his settlement`, `· Balance to date: ${money(v)}`] },
+        fund: { who: funder, role: "pre-settlement funding", what: "an advance while John's case is pending", v: T.cents(1500, 9000), why: "A lien: it's repaid out of the settlement (non-recourse: nothing if the case is lost).",
+          paper: (d, v) => [`Payoff letter, ${funder}, dated ${d}: pre-settlement funding, advanced to John while his case is pending (non-recourse)`, `· Payoff: ${money(v)}`] },
+        cs: { who: "County Child Support Services", role: "past-due child support", what: "past-due child support", v: T.cents(800, 9000), why: "A lien: a statutory lien that can attach to the settlement.",
+          paper: (d, v) => [`Notice of lien, County Child Support Services, dated ${d}: past-due child support John owes, a lien on any settlement he receives`, `· Past due: ${money(v)}`] },
+        pa: { who: firm, role: "John's prior attorney", what: "its work on the case before John changed firms", v: T.cents(600, 4500), why: "A lien: a prior attorney can claim one for its work on the case.",
+          paper: (d, v) => [`Notice of lien, ${firm}, dated ${d}: John's attorney on this case until he changed firms, for its fee and costs`, `· Claimed: ${money(v)}`] } };
+      const DEBT = {
+        card: { who: "Bayview Bank Visa", what: "John's card balance", v: T.cents(400, 6000), why: "A debt: tied to no asset, it stays between John and the bank.",
+          paper: (d, v) => [`Card statement, Bayview Bank Visa, dated ${d}: John's credit card`, `· Balance: ${money(v)}`] },
+        loan: { who: "Riverbend Credit Union", what: "John's personal loan", v: T.cents(1500, 12000), why: "A debt: tied to no asset, John pays it from his own money.",
+          paper: (d, v) => [`Loan statement, Riverbend Credit Union, dated ${d}: John's personal loan`, `· Balance: ${money(v)}`] },
+        power: { who: "Tri-County Electric", what: "John's overdue electric bill", v: T.cents(80, 600), why: "A debt: a bill John owes, tied to no asset.",
+          paper: (d, v) => [`Past-due notice, Tri-County Electric, dated ${d}: John's electric bill`, `· Past due: ${money(v)}`] },
+        phone: { who: "Apex Recovery Services", what: "a collections account for John's old phone", v: T.cents(120, 900), why: "A debt: in collections, but still John's own, not a claim on the settlement.",
+          paper: (d, v) => [`Collection letter, Apex Recovery Services, dated ${d}: John's old cell phone account`, `· Amount due: ${money(v)}`] },
+        rent: { who: "Elm Street Apartments", what: "John's back rent", v: T.amt(600, 3200, 25), why: "A debt: back rent is between John and his landlord.",
+          paper: (d, v) => [`Email from Elm Street Apartments, dated ${d}: "John, your rent is behind. Please pay the ${money(v)} you owe."`] } };
+      const lienKeys = ["sub"].concat(T.mix(["lop", "fund", "cs", "pa"]).slice(0, T.int(2, 3))), debtKeys = T.mix(Object.keys(DEBT)).slice(0, 6 - lienKeys.length);
+      // (the file runs by date: the liens' papers from a few weeks after the accident on, the debts' statements in the last two months)
+      const liens = lienKeys.map((k) => Object.assign({ k, lien: true, n: T.int(15, base - 10) }, LIEN[k])), debts = debtKeys.map((k) => Object.assign({ k, lien: false, n: T.int(base - 60, base - 1) }, DEBT[k]));
+      const all = liens.concat(debts), total = sumOf(liens.map((x) => x.v)), names = (a) => and(a.map((x) => x.who));
+      const not = { lop: `${prov} is owed for treating John on a lien, but it paid no bills as an insurer: a lien, not subrogation.`, fund: `${funder} advanced John money; it paid no bills as an insurer: a lien, not subrogation.`,
+        cs: "The agency collects the support John owes; it paid no bills as an insurer: a lien, not subrogation.", pa: `${firm} is owed for its work on the case; it paid no bills as an insurer: a lien, not subrogation.` };
+      const debt = T.one(debts), has = (k) => lienKeys.includes(k), next = T.one(["owe"].concat(has("lop") ? ["dup"] : [], has("cs") ? [] : ["cs"], has("pa") ? [] : ["pa"]));
+      const last = {
+        owe: { t: "choice", src: "liens-key#2", q: `${debt.who} gets in touch about ${debt.what} (${money(debt.v)}), and asks to be paid out of John's settlement. What do you tell them?`, options: [
+          { a: "It's John's own debt, not a lien on his settlement: nothing is held back or paid for it out of the settlement. Note it in CMS", ok: true, fb: `Right. A debt is tied to no asset: it stays between John and ${debt.who}, and John pays it from his own money.` },
+          { a: `Add it to the lien log, and hold ${money(debt.v)} back for it`, fb: `Only liens are held back and paid out of the settlement. A debt stays between John and ${debt.who}.` },
+          { a: "That it will be paid once the settlement clears", fb: "Only liens are paid out of the settlement, before John is. A debt is John's to pay, from his own money." },
+          { a: "Ask them for a reduction, as you would a lien", fb: `There's no lien to reduce: the debt stays between John and ${debt.who}.` }] },
+        dup: { t: "choice", src: "lv-essentials#32", q: `A week later, Harbor Medical Funding, LLC writes: it bought ${of(prov)} invoices for John's care, and holds that lien now: ${money(LIEN.lop.v)}, for the same dates of service. ${of(prov)} balance is on your lien log. What do you do?`, options: [
+          { a: `Verify with ${prov} who holds the lien now, and log those services once, under one lienholder`, ok: true, fb: "Right. The same bill can be sold more than once: check with the original provider which party holds the right to be paid, so the same services are paid once." },
+          { a: "Log both: each one sent its own lien", fb: "Same services, same dates: a duplicate lien. Only one lienholder is paid for them: verify with the original provider which one." },
+          { a: `Swap ${prov} for Harbor Medical Funding on the log, as its letter says`, fb: "Not before you've verified it with the original provider: a bill can be sold more than once, or a notice can be wrong." },
+          { a: "Pay whichever sends its payoff letter first", fb: "The valid lienholder is paid, whoever writes first: verify with the original provider which one it is." }] },
+        cs: { t: "choice", src: "liens-key#21", q: "On the intake call, John says he's behind on child support. No notice of lien is in the file. What do you do?", options: [
+          { a: "Check with the child support agency whether it has a lien, and add it to the lien log if it does", ok: true, fb: "Right. Child support can attach to the settlement: ask at intake, check with the agency, and watch for a notice of lien." },
+          { a: "Nothing for now: with no notice of lien in the file, there's no lien", fb: "A lien can exist before its notice reaches you: check with the agency, and watch for the notice." },
+          { a: "Treat it as John's own debt, like a card balance", fb: "Unlike a card balance, past-due child support is a statutory lien that can attach to a settlement." },
+          { a: "Hold back what John thinks he owes", fb: "Hold on the agency's written figure, not an estimate: first find out whether there's a lien, and for how much." }] },
+        pa: { t: "choice", src: "liens-key#30", q: "On the intake call, John mentions another lawyer worked on this case before he came to the firm. Nothing from that firm is in the file. What do you do?", options: [
+          { a: "Contact the former attorney to ask whether it claims a lien for its work on the case", ok: true, fb: "Right. A prior attorney can have a lien on the settlement for its work: ask the client, review the file, and contact the former attorney." },
+          { a: "Nothing: John let them go, so they're owed nothing", fb: "A prior attorney can claim a lien for its work on the case, even after the client changes firms." },
+          { a: "Wait for that firm to send a notice of lien", fb: "Don't wait: contact the former attorney now, so any lien is found before the settlement is paid out." }] } }[next];
+      return { title: `John Doe · the papers in his file, DOL ${T.at(0)}`, brief: [`Client: John Doe · BI claim, auto accident · DOL ${T.at(0)}`, `Today: ${T.at(base)}`, ...all.slice().sort((a, b) => a.n - b.n).flatMap((x) => x.paper(T.at(x.n), x.v))],
+        steps: [{ t: "pick", src: "liens-key#2", q: "Sort the papers in John's file: which of these are liens on his settlement? Select every one.",
+            items: T.mix(all).map((x) => ({ a: `${x.who} · ${x.what} · ${money(x.v)}`, short: x.who, ok: x.lien, why: x.why })),
+            fb: `${liens.length} liens, each paid out of the settlement before John is, and ${debts.length} debts of his own, tied to no asset.` },
+          { t: "choice", src: "liens-key#4", q: "Which of John's liens is subrogation: a payer getting back what it paid for his injury bills?",
+            options: liens.map((x) => ({ a: `${x.who} · ${x.role}`, ok: x.k === "sub", fb: x.k === "sub" ? `Right. ${medicaid ? "Medicaid" : plan} paid John's injury bills, and its lien is how it gets that back: subrogation. The other liens are owed money, but paid no bills as an insurer.` : not[x.k] })) },
+          num("Start the lien log: what do John's liens come to, as asserted?", total, "liens-key#2", `${plus(liens.map((x) => x.v))} = ${money(total)}: ${names(liens)}. The debts aren't liens, so they aren't on the log.`,
+            { slips: [[sumOf(all.map((x) => x.v)), `That counts John's debts too: ${names(debts)} aren't liens on the settlement.`],
+              ...debts.map((x) => [total + x.v, `That counts ${x.who} (${money(x.v)}): a debt of John's, not a lien.`]),
+              ...liens.map((x) => [total - x.v, `That leaves out ${x.who} (${money(x.v)}): a lien on the settlement too.`])] }),
+          last] };
     },
     // 🩺 Day 2 · hs-essentials#40: the health plan's itemization, what's unrelated to the accident, and the corrected lien
     audit(T){
@@ -1112,9 +1212,11 @@ window.CS_PRACTICE = {
       return { title: `John Doe · ${plan}'s lien`, brief: [`Client: John Doe · Date of loss: ${T.at(0)} · Injuries: neck and low back`, `${plan}'s itemization, dated ${dated}, asserts a lien for these dates of service:`, ...lines.map((x) => `${x.at} · ${x.s} · ${money(x.v)}`)],
         steps: [num(`Add up ${plan}'s itemization. What does the lien come to, as asserted?`, total, "hs-essentials#40", `${plus(lines.map((x) => x.v))} = ${money(total)}.`),
           num(`Audit it against the date of loss, ${T.at(0)}, and John's injuries. What should ${plan}'s corrected lien be?`, fixed, "hs-essentials#40",
-            `The ${pre.at} ${pre.s.toLowerCase()} (${money(pre.v)}) ${before ? "is before the accident" : "has nothing to do with John's neck and back"}, so it's unrelated. ${money(total)} − ${money(pre.v)} = ${money(fixed)}. Send a Request for Removal, and get the corrected lien in writing.`),
+            `The ${pre.at} ${pre.s.toLowerCase()} (${money(pre.v)}) ${before ? "is before the accident" : "has nothing to do with John's neck and back"}, so it's unrelated. ${money(total)} − ${money(pre.v)} = ${money(fixed)}. Send a Request for Removal, and get the corrected lien in writing.`,
+            { slips: [[total, `That's the lien as asserted: take off the ${pre.at} ${pre.s.toLowerCase()} (${money(pre.v)}), ${before ? "from before the accident" : "unrelated to John's neck and back"}.`]] }),
           num(`${plan}'s corrected ledger takes off the ${pre.s.toLowerCase()} and adds a ${add.s.toLowerCase()} claim of ${money(add.v)} (${add.at}). What is the lien now?`, fixed + add.v, "hs-essentials#40",
-            `${money(fixed)} + ${money(add.v)} = ${money(fixed + add.v)}. Save the corrected ledger and update the lien amount.`)] };
+            `${money(fixed)} + ${money(add.v)} = ${money(fixed + add.v)}. Save the corrected ledger and update the lien amount.`,
+            { slips: [[total + add.v, `That keeps the ${pre.s.toLowerCase()} the corrected ledger takes off.`], [fixed, `That leaves out the new ${add.s.toLowerCase()} claim of ${money(add.v)}.`], [total, "That's the lien as first asserted, before the corrected ledger."]] })] };
     },
     // 🏛 Day 3 · erisa-key#23 and the Medicaid guide's "Medicaid vs. Medicare": Medicare's related conditional payments after the
     // dispute, the procurement share, and the Final Demand estimate, worked as MediTrak's (js/portal-practice.js: CS_PRACTICE.demandStep)
@@ -1131,9 +1233,11 @@ window.CS_PRACTICE = {
       return { title: `John Doe · Medicare's Final Demand`, brief: [`Client: John Doe · DOL ${T.at(0)} · Injuries: neck and back`, `Conditional Payment Letter, Medicare, dated ${cpl}: total conditional payments ${money(total)}`,
           ...lines.map((x) => `${x.at} · ${x.who}: ${x.what} · ${money(x.v)}`), `Settlement release: total settlement ${money(S)}`, `Retainer: attorney fee 33⅓% · ${money(fee)}`, `Case costs ledger: records, filing fees and postage · ${money(costs)}`],
         steps: [num(`Dispute what's unrelated to the accident. After the dispute, what are Medicare's related conditional payments?`, related, "erisa-key#23",
-            `The ${pre.at} ${pre.what} was before the accident, and the ${off.at} ${off.what} has nothing to do with John's neck and back. ${plus(care.map((x) => x.v))} = ${money(related)} (${money(total)} − ${money(pre.v)} − ${money(off.v)}).`),
+            `The ${pre.at} ${pre.what} was before the accident, and the ${off.at} ${off.what} has nothing to do with John's neck and back. ${plus(care.map((x) => x.v))} = ${money(related)} (${money(total)} − ${money(pre.v)} − ${money(off.v)}).`,
+            { slips: [[total, `That's every conditional payment: dispute the ${pre.at} ${pre.what} and the ${off.at} ${off.what}.`], [total - pre.v, `That still counts the ${off.at} ${off.what}, unrelated to John's neck and back.`], [total - off.v, `That still counts the ${pre.at} ${pre.what}, from before the accident.`]] }),
           num(`What share of the settlement went to procurement costs, the attorney fee plus the case costs? Answer as a percentage, to two decimals.`, bp / 100, guide,
-            `(${money(fee)} + ${money(costs)}) ÷ ${money(S)} = ${(bp / 100).toFixed(2)}%.`, { unit: "%", tol: 0.02 }),
+            `(${money(fee)} + ${money(costs)}) ÷ ${money(S)} = ${(bp / 100).toFixed(2)}%.`, { unit: "%", tol: 0.02,
+              slips: [[Math.round(fee / S * 10000) / 100, "That's the attorney fee alone: add the case costs."], [bp / 10000, "That's the share as a decimal: as a percentage, multiply by 100."]] }),
           demand ? Object.assign(demand({ related, fees: fee, costs, settlement: S }), { src: guide })
             : num(`Before the letter arrives, estimate the Final Demand. Medicare takes off its share of the procurement costs: related payments × (1 − (fees + costs) ÷ settlement).`, Math.round(Math.round(related * 100) * (10000 - bp) / 10000) / 100, guide,
               `${money(related)} × (1 − ${(bp / 10000).toFixed(4)}) = ${money(Math.round(Math.round(related * 100) * (10000 - bp) / 10000) / 100)}.`, { tol: c2(Math.max(0.5, related * 0.0001)) })] };
@@ -1156,11 +1260,15 @@ window.CS_PRACTICE = {
           ...lines.map((x) => `${x.at} · ${x.who}: ${x.what} · ${money(x.v)}`), `Settlement release: total settlement ${money(S)}`, `Case costs ledger: taxable costs · ${money(costs)}`,
           "State recovery statute, Florida-style formula:", "· Attorney fees are deemed 25% of the recovery.", "· After the fees and taxable costs, Medicaid recovers half of what remains, but never more than it paid."],
         steps: [num(`Dispute the claim that isn't related to the accident. After the dispute, what has Medicaid paid for John's accident care?`, R, "guide:d3-medicaid-guide#The Medicaid lien, step by step",
-            `The ${off.at} ${off.what} ${before ? "was before the accident" : "has nothing to do with the accident"}. ${plus(care.map((x) => x.v))} = ${money(R)} (${money(total)} − ${money(off.v)}).`),
-          num(`Work the formula. Step 1: the deemed attorney fees.`, fee, guide, `The formula deems the fees 25% of the recovery: 25% of ${money(S)} = ${money(fee)}.`),
-          num(`Step 2: Medicaid's half of what remains after the deemed fees and the taxable costs.`, half, guide, `${money(S)} − ${money(fee)} − ${money(costs)} = ${money(left)}. Half of it: ${money(half)}.`),
+            `The ${off.at} ${off.what} ${before ? "was before the accident" : "has nothing to do with the accident"}. ${plus(care.map((x) => x.v))} = ${money(R)} (${money(total)} − ${money(off.v)}).`,
+            { slips: [[total, `That's every claim paid: dispute the ${off.at} ${off.what}, ${before ? "from before the accident" : "unrelated to the accident"}.`]] }),
+          num(`Work the formula. Step 1: the deemed attorney fees.`, fee, guide, `The formula deems the fees 25% of the recovery: 25% of ${money(S)} = ${money(fee)}.`,
+            { slips: [[S / 3, "That's 33⅓%: the formula deems the fees 25% of the recovery, whatever the retainer says."], [S * 0.4, "That's 40%: the formula deems the fees 25% of the recovery, whatever the retainer says."]] }),
+          num(`Step 2: Medicaid's half of what remains after the deemed fees and the taxable costs.`, half, guide, `${money(S)} − ${money(fee)} − ${money(costs)} = ${money(left)}. Half of it: ${money(half)}.`,
+            { slips: [[left, "That's what remains: Medicaid recovers half of it."], [(S - fee) / 2, "That leaves the taxable costs in: take them off before halving."], [(S - costs) / 2, "That leaves the deemed fees in: take them off before halving."], [S / 2, "That's half the settlement: take off the deemed fees and the taxable costs first."]] }),
           num(`What does Medicaid recover?`, owed, guide, owed < half ? `Its half, ${money(half)}, is more than it paid for the accident, ${money(R)}: Medicaid recovers ${money(R)}, never more than it paid.`
-            : `The lesser of its half, ${money(half)}, and what it paid for the accident, ${money(R)}: Medicaid recovers ${money(half)}.`)] };
+            : `The lesser of its half, ${money(half)}, and what it paid for the accident, ${money(R)}: Medicaid recovers ${money(half)}.`,
+            { slips: [owed < half ? [half, `That's its half, but Medicaid never recovers more than it paid for the accident: ${money(R)}.`] : [R, `That's what it paid: it recovers the lesser of that and its half, ${money(half)}.`]] })] };
     },
     // ➗ Day 4 · settlement-key#26: the procurement share, the pro-rata ask, and a percentage counter (reductions-key#7)
     prorata(T){
@@ -1168,9 +1276,12 @@ window.CS_PRACTICE = {
       const net = c2(S - fee - costs), share = Math.round((fee + costs) / S * 10000) / 100, ask = c2(B * net / S), cut = c2(B * (1 - pc / 100));
       return { title: `John Doe · ${prov}'s reduction`, brief: [`Client: John Doe · BI settlement: ${money(S)} · Fee (33⅓%): ${money(fee)}`, `Case costs: ${money(costs)}`, `Balance letter, ${prov}: ${money(B)} for John Doe's treatment, asked in full`],
         steps: [num(`What share of the settlement goes to procurement costs, the fee plus the case costs? Answer as a percentage, to two decimals.`, share, "settlement-key#26",
-            `(${money(fee)} + ${money(costs)}) ÷ ${money(S)} = ${share.toFixed(2)}%.`, { unit: "%", tol: 0.02 }),
-          num(`What payoff do you ask ${prov} for, pro rata?`, ask, "settlement-key#26", `${money(S)} − ${money(fee)} − ${money(costs)} = ${money(net)}. ${money(B)} × ${money(net)} ÷ ${money(S)} = ${money(ask)}: the ask, with the math in writing.`, { tol: 0.5 }),
-          num(`${prov} won't go pro rata, but offers a ${pc}% reduction of its ${money(B)} instead. What would the bill be?`, cut, "reductions-key#7", `${money(B)} × (1 − ${pc / 100}) = ${money(cut)}. Get the agreed figure in writing before it goes on the final sheet.`)] };
+            `(${money(fee)} + ${money(costs)}) ÷ ${money(S)} = ${share.toFixed(2)}%.`, { unit: "%", tol: 0.02,
+              slips: [[Math.round(fee / S * 10000) / 100, "That's the attorney fee alone: add the case costs."], [share / 100, "That's the share as a decimal: as a percentage, multiply by 100."]] }),
+          num(`What payoff do you ask ${prov} for, pro rata?`, ask, "settlement-key#26", `${money(S)} − ${money(fee)} − ${money(costs)} = ${money(net)}. ${money(B)} × ${money(net)} ÷ ${money(S)} = ${money(ask)}: the ask, with the math in writing.`, { tol: 0.5,
+            slips: [[B - ask, "That's the reduction, not the payoff: the ask is the bill less it."], [B, "That's the bill in full: the pro-rata ask takes off the procurement share."], [B * (S - fee) / S, "That leaves the case costs out of the procurement share."]] }),
+          num(`${prov} won't go pro rata, but offers a ${pc}% reduction of its ${money(B)} instead. What would the bill be?`, cut, "reductions-key#7", `${money(B)} × (1 − ${pc / 100}) = ${money(cut)}. Get the agreed figure in writing before it goes on the final sheet.`,
+            { slips: [[B * pc / 100, `That's the ${pc}% taken off: the bill is what's left.`]] })] };
     },
     // 📊 Day 4 · settlement-key#35: the Net Sheet: the fee, the client's net, and the net at a new offer
     net(T){
@@ -1178,10 +1289,15 @@ window.CS_PRACTICE = {
       const fee = c2(S / 3), fee2 = c2(S2 / 3), n1 = c2(S - fee - costs - lien - pay), n2 = c2(S2 - fee2 - costs - lien - pay);
       return { title: `John Doe · the offer: ${money(S)}`, brief: [`Client: John Doe · BI claim · Fee agreement: 33⅓%`, `Email from the adjuster: "We can offer ${money(S)} to settle John Doe's bodily injury claim."`,
           `Figures for the Net Sheet, John Doe's case:`, `Case costs · ${money(costs)}`, `Agreed health lien · ${money(lien)}`, `Agreed provider payoffs · ${money(pay)}`],
-        steps: [num(`Start the Net Sheet: what is the attorney fee at ${money(S)}?`, fee, "settlement-key#35", `${money(S)} × 33⅓% = ${money(fee)}.`),
-          num(`What would John net at ${money(S)}?`, n1, "settlement-key#35", `${money(S)} − ${money(fee)} − ${money(costs)} − ${money(lien)} − ${money(pay)} = ${money(n1)}.`),
+        steps: [num(`Start the Net Sheet: what is the attorney fee at ${money(S)}?`, fee, "settlement-key#35", `${money(S)} × 33⅓% = ${money(fee)}.`,
+            { slips: [[S * 0.33, "That's 33%: the fee is 33⅓%, a third. Divide by 3."], [S * 0.4, "That's 40%: the fee agreement here is 33⅓%."]] }),
+          num(`What would John net at ${money(S)}?`, n1, "settlement-key#35", `${money(S)} − ${money(fee)} − ${money(costs)} − ${money(lien)} − ${money(pay)} = ${money(n1)}.`,
+            { slips: [[S - costs - lien - pay, "That leaves out the attorney fee."], [S - fee - lien - pay, "That leaves out the case costs."], [S - fee - costs - pay, "That leaves out the agreed health lien."],
+              [S - fee - costs - lien, "That leaves out the agreed provider payoffs."], [S - fee, "That takes off only the fee: the costs, the lien and the payoffs come off too."]] }),
           num(`The attorney counters, and the adjuster comes back at ${money(S2)}. Prepare the Net Sheet at the new figure: what would John net?`, n2, "settlement-key#35",
-            `Fee: ${money(S2)} × 33⅓% = ${money(fee2)}. ${money(S2)} − ${money(fee2)} − ${money(costs)} − ${money(lien)} − ${money(pay)} = ${money(n2)}.`)] };
+            `Fee: ${money(S2)} × 33⅓% = ${money(fee2)}. ${money(S2)} − ${money(fee2)} − ${money(costs)} − ${money(lien)} − ${money(pay)} = ${money(n2)}.`,
+            { slips: [[S2 - fee - costs - lien - pay, `That keeps the fee at the first offer's ${money(fee)}: at ${money(S2)} it's ${money(fee2)}.`], [n1, `That's the net at the first offer, ${money(S)}.`], [S2 - costs - lien - pay, "That leaves out the attorney fee."],
+              [S2 - fee2 - lien - pay, "That leaves out the case costs."], [S2 - fee2 - costs - pay, "That leaves out the agreed health lien."], [S2 - fee2 - costs - lien, "That leaves out the agreed provider payoffs."]] })] };
     },
     // 🏦 Day 5 · closing-key#5, #7 and #16: the final sheet's costs, bills and liens, the client's net, and what the trust ledger holds
     trust(T){
@@ -1194,10 +1310,13 @@ window.CS_PRACTICE = {
           ...cost.map((x) => `${x[0][0].toUpperCase() + x[0].slice(1)} · ${money(x[1])}`), `Final lien letter, ${plan}: ${money(L)}`, `Payoff letter, ${p1}: ${money(P1)}`,
           `Email from ${p2}: "We agree to reduce John Doe's balance to ${money(P2)}. Our final payoff letter will follow."`],
         steps: [num(`What are the case costs for the Net Sheet?`, C, "closing-key#5", `${plus(cost.map((x) => x[1]))} = ${money(C)}. Itemize each cost on the Closing Statement too.`),
-          num(`What do the medical bills and liens come to, at the agreed amounts?`, bills, "closing-key#5", `${plus([L, P1, P2])} = ${money(bills)}.`),
-          num(`What is John's net on the final Net Sheet?`, net, "closing-key#7", `${money(S)} − ${money(fee)} − ${money(C)} − ${money(bills)} = ${money(net)}.`),
+          num(`What do the medical bills and liens come to, at the agreed amounts?`, bills, "closing-key#5", `${plus([L, P1, P2])} = ${money(bills)}.`,
+            { slips: [[L + P1, `That leaves out ${p2}: its reduction is agreed by email, so it goes on at ${money(P2)}.`], [P1 + P2, `That leaves out ${plan}'s final lien.`], [L + P2, `That leaves out the payoff to ${p1}.`], [L + P1 + P2 + C, "That adds in the case costs: just the bills and liens here."]] }),
+          num(`What is John's net on the final Net Sheet?`, net, "closing-key#7", `${money(S)} − ${money(fee)} − ${money(C)} − ${money(bills)} = ${money(net)}.`,
+            { slips: [[S - fee - C - L - P1, `That leaves out the ${money(P2)} agreed with ${p2}.`], [S - C - bills, "That leaves out the attorney fee."], [S - fee - bills, "That leaves out the case costs."]] }),
           num(`The funds clear in trust and John signs. Accounting pays the fee, the costs, ${plan}, ${p1} and John's net, but ${p2}'s final payoff letter hasn't arrived. What does the trust ledger show for John's case?`, P2, "closing-key#16",
-            `${money(S)} − ${money(fee)} − ${money(C)} − ${money(L)} − ${money(P1)} − ${money(net)} = ${money(P2)}: ${p2}'s amount, held until its payoff letter arrives.`)] };
+            `${money(S)} − ${money(fee)} − ${money(C)} − ${money(L)} − ${money(P1)} − ${money(net)} = ${money(P2)}: ${p2}'s amount, held until its payoff letter arrives.`,
+            { slips: [[0, `Not all of it goes out: the ${money(P2)} for ${p2} stays in trust until its payoff letter arrives.`]] })] };
     },
     // 🔍 Day 5 · closing-key#5, #7 and #9: a Closing Statement checked against the file, line by line, as the lessons teach: the
     // gross from the release, the fee from the retainer's percentage, the costs from the cost ledger, the lien from its final
@@ -1230,11 +1349,11 @@ window.CS_PRACTICE = {
       const fine = { fee: `That line matches its paper: ${pct} of ${money(S)}, as the retainer says, is ${money(fee)}.`, costs: `That line matches its paper: the cost ledger comes to ${money(C)}, each cost once.`,
         lien: `That line matches its paper: ${of(plan)} final lien letter says ${money(L)}.`, old: `That line matches its paper: ${of(p1)} updated bill, dated ${newAt}, says ${money(B1)}.`, typo: `That line matches its paper: ${of(p2)} payoff letter says ${money(P2)}.` };
       const opt = (k, a) => ({ a, ok: k === err, fb: k === err ? right[k] : fine[k] });
-      const fix = { fee: [`The attorney fee: what should that line say?`, fee, "closing-key#5", `${money(S)} × ${pct} = ${money(fee)}: the retainer's percentage of the gross recovery.`],
-        costs: [`The case costs: what should they come to?`, C, "closing-key#5", `${plus(cost.map((x) => x[1]))} = ${money(C)}: each cost once, as the cost ledger has it.`],
-        lien: [`${of(plan)} lien: what should that line say?`, L, "closing-key#4", `${money(L)}, the final lien letter's figure. No payoff letter, no payment: a figure given by phone isn't a payoff.`],
-        old: [`${p1}: what should that line say?`, B1, "closing-key#3", `${money(B1)}, the current balance on ${of(p1)} updated bill, dated ${newAt}.`],
-        typo: [`${p2}: what should that line say?`, P2, "closing-key#5", `${money(P2)}, as ${of(p2)} payoff letter says, to the cent.`] }[err];
+      const fix = { fee: [`The attorney fee: what should that line say?`, fee, "closing-key#5", `${money(S)} × ${pct} = ${money(fee)}: the retainer's percentage of the gross recovery.`, [wrongFee, `That's the draft's figure, ${wrongPct} of the gross: the retainer says ${pct}.`]],
+        costs: [`The case costs: what should they come to?`, C, "closing-key#5", `${plus(cost.map((x) => x[1]))} = ${money(C)}: each cost once, as the cost ledger has it.`, [DC, `That's the draft's total, with the ${cost[dup][0].toLowerCase()} cost counted twice.`]],
+        lien: [`${of(plan)} lien: what should that line say?`, L, "closing-key#4", `${money(L)}, the final lien letter's figure. No payoff letter, no payment: a figure given by phone isn't a payoff.`, [V, "That's the figure the rep gave by phone: a verbal figure isn't a payoff."]],
+        old: [`${p1}: what should that line say?`, B1, "closing-key#3", `${money(B1)}, the current balance on ${of(p1)} updated bill, dated ${newAt}.`, [B0, `That's the balance on the old ${oldAt} bill: the updated bill has the current one.`]],
+        typo: [`${p2}: what should that line say?`, P2, "closing-key#5", `${money(P2)}, as ${of(p2)} payoff letter says, to the cent.`, [typo, "That's the draft's figure, with two digits swapped."]] }[err];
       const next = signed
         ? { t: "choice", q: `John signed this Closing Statement on ${at}, before the error was found. What happens now?`, src: "closing-key#7", options: [
             { a: "Tell the attorney, then prepare a new Closing Statement with the right figure for John to sign; nothing is paid until he has", ok: true, fb: "Right. Any change after the client signs means a new Closing Statement, signed again, and a figure that changes after signing goes to the attorney." },
@@ -1254,12 +1373,15 @@ window.CS_PRACTICE = {
             { a: `Gross settlement · ${money(S)}`, fb: `That line matches its paper: the release says ${money(S)}.` }, opt("fee", `Attorney fee · ${money(D.fee)}`), opt("costs", `Case costs (${D.cost.length} lines) · ${money(DC)}`),
             opt("lien", `${plan}, final lien · ${money(D.lien)}`), opt("old", `${p1} · ${money(D.p1)}`), opt("typo", `${p2} · ${money(D.p2)}`),
             { a: `John Doe's net · ${money(Dnet)}`, fb: `The net adds up from the draft's own lines: the error is in a line above it.` }] },
-          num(fix[0], fix[1], fix[2], fix[3]),
-          num(`With that line put right, what is John's net?`, net, "closing-key#7", `${money(S)} − ${money(fee)} − ${money(C)} − ${money(L)} − ${money(B1)} − ${money(P2)} = ${money(net)}. The draft said ${money(Dnet)}.`),
+          num(fix[0], fix[1], fix[2], fix[3], { slips: [fix[4]] }),
+          num(`With that line put right, what is John's net?`, net, "closing-key#7", `${money(S)} − ${money(fee)} − ${money(C)} − ${money(L)} − ${money(B1)} − ${money(P2)} = ${money(net)}. The draft said ${money(Dnet)}.`,
+            { slips: [[Dnet, "That's the draft's net: work it with the line put right."], [S - C - L - B1 - P2, "That leaves out the attorney fee."], [S - fee - L - B1 - P2, "That leaves out the case costs."],
+              [S - fee - C - B1 - P2, `That leaves out ${of(plan)} lien.`], [S - fee - C - L - P2, `That leaves out ${p1}.`], [S - fee - C - L - B1, `That leaves out ${p2}.`]] }),
           next] };
     }
   };
   const KINDS = [{ k: "square", day: 1, icon: "🧾", name: "Square a lien ledger", what: "Charges, PIP payments, adjustments: the balance" },
+    { k: "liens", day: 1, icon: "🧲", name: "Liens or debts?", what: "Which papers are liens, the one that's subrogation, the lien log" },
     { k: "audit", day: 2, icon: "🩺", name: "Audit a health plan's lien", what: "The itemization, what's unrelated, the corrected lien" },
     { k: "medicare", day: 3, icon: "🏛", name: "Medicare's final demand", what: "Related payments, the procurement share, the estimate" },
     { k: "medicaid", day: 3, icon: "🏥", name: "Medicaid's recovery formula", what: "Related claims, the deemed fees, half of what remains, the cap" },
@@ -1278,7 +1400,7 @@ window.CS_PRACTICE = {
     intro(m){
       const S = window.state, t = (S && S.progress && S.progress.drills && S.progress.drills.types) || {}, open = KINDS.filter(kindOpen);
       return `<div class="px-card px-intro px-dr"><h3>🧮 Number drills</h3>
-        <p>The sums the job asks for, on fresh figures every round: two cases of the drill you pick, each with its papers in the case file beside the questions. The review shows the math, and 📖 the slide that teaches it. Not graded: nothing here changes a score.</p>
+        <p>The sums and checks the job asks for, on fresh figures every round: two cases of the drill you pick, each with its papers in the case file beside the questions. The review shows the math, and 📖 the slide that teaches it. Not graded: nothing here changes a score.</p>
         <div class="px-dr-grid">${KINDS.map((x) => { const ok = kindOpen(x), g = Array.isArray(t[x.k]) ? t[x.k] : null;
           return `<button type="button" class="px-dr-k" data-k="${x.k}"${ok ? ` onclick="CSPractice.drills('${x.k}')"` : ` disabled aria-disabled="true"`}><b>${x.icon} ${E(x.name)}</b><span>${E(x.what)}</span><small>${ok ? `Day ${x.day} lesson${g && g[1] ? ` · ${g[0]} of ${g[1]} right so far` : ""}` : `🔒 Opens on Day ${x.day}`}</small></button>`; }).join("")}
           <button type="button" class="px-dr-k px-dr-any" data-k="any"${open.length ? ` onclick="CSPractice.drills('any')"` : " disabled"}><b>🎲 Any</b><span>Two cases from different drills you've opened</span><small>${open.length} of ${KINDS.length} open</small></button></div>${KEYS_TIP}</div>`;
@@ -1423,7 +1545,7 @@ window.CS_PRACTICE = {
     if(x && r.said !== r.at){ r.said = r.at;
       const st = x.st, g = r.got[r.at] || [0, 1], ok = g[0] >= g[1], fb = spoken(st.t === "choice" ? (st.options[r.input] || {}).fb : st.fb);
       const rt = st.t === "order" ? "The right order: " + st.items.map((y, n) => `${n + 1}. ${y}`).join(", ")
-        : st.t === "pick" ? "The right picks: " + st.items.filter((y) => y.ok).map((y) => y.a).join(", ")
+        : st.t === "pick" ? "The right picks: " + st.items.filter((y) => y.ok).map((y) => y.short || y.a).join("; ")
         : st.t === "number" ? "The answer is " + fmt(st, st.answer)
         : st.t === "fields" ? "The right answers: " + st.fields.map((f) => `${f.label}: ${f.answer}`).join(", ")
         : "The right answer: " + rightOf(st);
@@ -1622,6 +1744,8 @@ window.CS_PRACTICE = {
 .px-pick{display:flex !important;gap:8px;align-items:center;background:#fff;border:1.5px solid #C9D2E3;border-radius:10px;padding:${K("6px")} ${K("10px")} !important;min-height:0 !important;height:auto !important;cursor:pointer;font-weight:700;font-size:${K("15px")};text-align:left;}
 .px-pick input{width:18px !important;height:18px !important;min-height:0 !important;margin:0 !important;padding:0 !important;flex:none;}
 ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K("15px")};} ul.px-picks li.ok{background:#E3F3EA;color:#0E5A3A;} ul.px-picks li.bad{background:#FBE4E1;color:#8A1C12;}
+ul.px-picks li .px-why{display:block;margin-top:2px;font-size:max(13px, .9em);font-weight:700;color:#1A2238;}
+.px-slip{display:block;margin-bottom:2px;font-weight:900;}
 @media (max-width:700px){.px-site-b{flex-direction:column;}.px-site-nav{flex-direction:row;flex-wrap:wrap;min-width:0;border-right:0;}}
 .px-desk{background:#F4F6FB;border-radius:10px;padding:8px 14px;border-left:5px solid #B22234;text-align:left;}
 .px-review{display:flex;flex-direction:column;gap:6px;max-width:720px;margin:0 auto 12px;}
@@ -1671,9 +1795,9 @@ button.px-kc-part:hover,button.px-kc-part:focus-visible{border-color:currentColo
 .px-look-b{padding:12px 16px 16px;overflow:auto;max-height:calc(88vh - 70px);}
 .px-look-b img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #E2E8F0;background:#fff;}
 /* ⌨️ an open question's answers show their key */
-.px-opt[data-k]::before{content:attr(data-k);display:inline-flex;align-items:center;justify-content:center;min-width:1.55em;height:1.55em;margin-right:.55em;border-radius:6px;background:#EEF2FF;color:#3730A3;font-weight:900;font-size:.8em;vertical-align:.08em;}
+.px-opt[data-k]::before,.px-pick[data-k]::before{content:attr(data-k);display:inline-flex;align-items:center;justify-content:center;min-width:1.55em;height:1.55em;margin-right:.55em;border-radius:6px;background:#EEF2FF;color:#3730A3;font-weight:900;font-size:.8em;vertical-align:.08em;}
 .px-keys-tip{margin-top:${K("12px")} !important;}
-@media (hover: none), (pointer: coarse){ .px-opt[data-k]::before, .px-keys-tip{display:none;} }
+@media (hover: none), (pointer: coarse){ .px-opt[data-k]::before, .px-pick[data-k]::before, .px-keys-tip{display:none;} }
 .px-rvw-guide ul{margin:4px 0;padding-left:22px;}
 .px-rvw-guide table{width:100%;border-collapse:collapse;}
 .px-rvw-guide th, .px-rvw-guide td{padding:7px 8px;border-top:1px solid #E2E8F0;text-align:left;vertical-align:top;font-size:16px;line-height:1.4;}
@@ -1728,6 +1852,7 @@ button.px-kc-part:hover,button.px-kc-part:focus-visible{border-color:currentColo
 @media (max-width:800px){ .pxr-row{grid-template-columns:minmax(0, 1fr);} .pxr-go{justify-content:flex-start;} }
 .pxr-mix{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 12px;padding:10px 12px;border:1.5px dashed #B6762B;border-radius:10px;background:#FFFBF5;font-size:15.5px;font-weight:700;color:#1A2238;}
 .pxr-mix .btn{min-height:0;padding:7px 14px;font-size:15px;font-weight:900;}
+.pxr-weak{border-color:#B42318;background:#FFF8F7;} .pxr-weak .px-kc-part{font-size:15px;}
 /* 🧮 / 🎲 the practice window over the Practice page: the step fits its body as it fits a day's stage */
 .px-win-dlg{width:min(1240px, 96vw);height:min(860px, 92vh);max-height:92vh;overflow:hidden;}
 .px-win-dlg[open]{display:flex;flex-direction:column;}
@@ -1764,11 +1889,11 @@ button.px-kc-part:hover,button.px-kc-part:focus-visible{border-color:currentColo
   if(typeof document !== "undefined" && document.addEventListener) document.addEventListener("keydown", (e) => {
     if(e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.defaultPrevented) return;
     const t = e.target, tag = (t && t.tagName) || "";
-    if(/INPUT|TEXTAREA|SELECT/.test(tag) || (t && t.isContentEditable) || document.getElementById("overlay")) return;
+    if((/INPUT|TEXTAREA|SELECT/.test(tag) && !(t.type === "checkbox" && t.closest && t.closest(".px-picks"))) || (t && t.isContentEditable) || document.getElementById("overlay")) return;
     // (a window over the page takes the keys only when it is the practice window (🧮 / 🎲), with nothing open over it)
     const open = [...document.querySelectorAll("dialog[open]")];
     const box = open.length ? (open.length === 1 && open[0].id === "px-win" ? open[0].querySelector(".px-box") : null) : [...document.querySelectorAll(".px-box")].find((b) => b.offsetParent !== null); if(!box) return;
-    if(/^[1-9]$/.test(e.key)){ const o = box.querySelector(`.px-opt[data-k="${e.key}"]:not([disabled])`); if(o){ e.preventDefault(); o.click(); } return; }
+    if(/^[1-9]$/.test(e.key)){ const o = box.querySelector(`.px-opt[data-k="${e.key}"]:not([disabled])`) || box.querySelector(`.px-pick[data-k="${e.key}"] input:not([disabled])`); if(o){ e.preventDefault(); o.click(); } return; }
     if(e.key === "Enter" && !/BUTTON|A|SUMMARY/.test(tag)){ const b = box.querySelector(".px-next .btn") || box.querySelector(".px-picks + .btn"); if(b){ e.preventDefault(); b.click(); } }
   });
   // 📝 My notes: every note the trainee has written, by day and activity, each with its question, the right answer, 📖 where
@@ -1791,7 +1916,7 @@ button.px-kc-part:hover,button.px-kc-part:focus-visible{border-color:currentColo
   window.CSPractice = {
     brief,
     doc(id, i){ const r = run(id); r.doc = i; const el = document.getElementById("px-" + id); if(!el) return; el.querySelectorAll(".px-paper").forEach((x) => { x.hidden = i >= 0 && Number(x.dataset.i) !== i; }); const pp = el.querySelector(".px-papers"); if(pp) pp.classList.toggle("px-spread", i < 0); el.querySelectorAll(".px-tray button").forEach((b, j) => { b.classList.toggle("on", j === i + 1); b.setAttribute("aria-selected", String(j === i + 1)); }); fit(el); },
-    sims: () => sims(), steps: (sim) => steps(sim), fieldOk, evalNum, fit,
+    sims: () => sims(), steps: (sim) => steps(sim), partsOf: (sim, prev) => partsOf(sim, prev), fieldOk, evalNum, fit,
     html: (m) => { setTimeout(() => fit(document.getElementById("px-" + m.id)), 0); return `<div class="px-box" id="px-${m.id}">${html(m)}</div>`; },
     start(id){ const r = run(id), sim = simOf(mod(id)); r.started = true; if(isCheck(sim) && saved(id) && !r.ord && !r.at) r.ord = deal(sim); keep(id); redraw(id); },
     choose(id, i){ const st = current(id), r = run(id); if(r.answered) return; r.input = i; record(id, st, st.options[i].ok ? 1 : 0); redraw(id); },
@@ -1852,6 +1977,10 @@ button.px-kc-part:hover,button.px-kc-part:focus-visible{border-color:currentColo
     practise(id){ const r = run(id), m = mod(id), sim = m && simOf(m); if(!sim) return;
       if(!(r.started && !r.drill && (r.at > 0 || r.answered) && r.at < plan(sim, r).length)) window.CSPractice.drill(id);
       window.CSPractice.open(id); },
+    // 📉 One part of a check, from the hub's weakest parts: practised (every question in it, in a new order), unless a retake is under way
+    practisePart(id, si){ const r = run(id), m = mod(id), sim = m && simOf(m); if(!sim) return;
+      if(!(r.started && !r.drill && (r.at > 0 || r.answered) && r.at < plan(sim, r).length)) window.CSPractice.part(id, si);
+      window.CSPractice.open(id); },
     open(id){ const h = document.getElementById("px-hub"); if(h && h.open) h.close(); if(window.openModule) window.openModule(window.dayOfModule ? window.dayOfModule(id) : 0, id); },
     // 🔁 The Practice page's "Go over what you missed": every Knowledge Check and question-by-question simulation whose last graded
     // attempt left questions missed, in day order, with how many are now right in practice, the review and the practice round a
@@ -1868,6 +1997,12 @@ button.px-kc-part:hover,button.px-kc-part:focus-visible{border-color:currentColo
         lessonsOf(m, sim, left).forEach((l) => { if(!lessons.has(l.src)) lessons.set(l.src, l); });
       }));
       const notes = myNotes();   // (📝 the trainee's notes, in a window of their own: still there once nothing is missed)
+      // 📉 the weakest parts across the checks taken: each part of a Knowledge Check under the pass mark on its last attempt,
+      // weakest first (four at most), each a chip that practises that part, or opens the check on a retake under way
+      const weak = rows.filter((x) => isCheck(x.sim) && x.sim.scenarios.length > 1).flatMap((x) => partsOf(x.sim, x.prev).map((y) => Object.assign({ x }, y)))
+        .filter((y) => y.n && y.pc < pass).sort((a, b) => a.pc - b.pc || a.x.d.day - b.x.d.day || a.si - b.si).slice(0, 4);
+      const weakHtml = weak.length ? `<p class="pxr-mix pxr-weak"><span>📉 Your weakest parts, on your last attempts:</span>${weak.map((y) =>
+        `<button type="button" class="px-kc-part bad" data-id="${E(y.x.m.id)}" data-si="${y.si}" title="${y.ok} of ${y.n} right on your last attempt at Day ${y.x.d.day}'s Knowledge Check. Practice every question in this part, not graded" onclick="CSPractice.practisePart('${y.x.m.id}', ${y.si})">Day ${y.x.d.day} · ${E(y.title)} <b>${y.ok}/${y.n}</b> <span class="px-kc-go">🎯 Practice</span></button>`).join("")}</p>` : "";
       if(!rows.length && !notes.n) return "";
       const n = rows.reduce((a, x) => a + x.left.length, 0);
       const row = (x) => { const kc = isCheck(x.sim), got = x.miss.length - x.left.length, best = Number(x.prev.best) || 0;
@@ -1886,7 +2021,7 @@ button.px-kc-part:hover,button.px-kc-part:focus-visible{border-color:currentColo
         : look ? `✓ Every miss is now right in practice · ${look}` : "✓ Every miss is now right in practice: take them again to raise your scores";
       return `<div class="pxr"><button type="button" class="pxr-strip" aria-haspopup="dialog" onclick="CSPractice.hub()"><b>🔁 Go over what you missed</b><span class="pxr-sum">${sum}</span><span class="pxr-open">Open <span aria-hidden="true">↗</span></span></button>
         <dialog class="px-rvw-dlg pxr-dlg" id="px-hub" aria-label="Go over what you missed" onclick="if(event.target === this) this.close()"><div class="px-rvw-h"><b>🔁 Go over what you missed <small>· ${sum}</small></b><button class="btn btn-sm px-rvw-x" type="button" onclick="this.closest('dialog').close()">✕ Close</button></div>
-        <div class="pxr-b">${mixPool().length ? `<p class="pxr-mix"><button class="btn btn-sm btn-primary" type="button" onclick="CSPractice.mix(true)">🎲 Mixed review</button><span>${MIX_N} questions from the Knowledge Checks you've taken, across days, the ones still to get right first${looks ? ", then your 🗓 second looks" : ""}: each one you get right is ticked off here too.</span></p>` : ""}${notes.n ? `<p class="pxr-mix pxr-notes"><button class="btn btn-sm btn-ghost" type="button" onclick="CSPractice.notes()">📝 My notes (${notes.n})</button><span>What you wrote on the questions you missed, in your own words, with each question and its answer.</span></p>` : ""}${rows.length ? `<ol class="pxr-list">${rows.map(row).join("")}</ol>` : ""}${lessonsHtml([...lessons.values()], "📖 The lessons behind what's still to get right")}</div></dialog>${notes.html}</div>`;
+        <div class="pxr-b">${mixPool().length ? `<p class="pxr-mix"><button class="btn btn-sm btn-primary" type="button" onclick="CSPractice.mix(true)">🎲 Mixed review</button><span>${MIX_N} questions from the Knowledge Checks you've taken, across days, the ones still to get right first${looks ? ", then your 🗓 second looks" : ""}: each one you get right is ticked off here too.</span></p>` : ""}${notes.n ? `<p class="pxr-mix pxr-notes"><button class="btn btn-sm btn-ghost" type="button" onclick="CSPractice.notes()">📝 My notes (${notes.n})</button><span>What you wrote on the questions you missed, in your own words, with each question and its answer.</span></p>` : ""}${weakHtml}${rows.length ? `<ol class="pxr-list">${rows.map(row).join("")}</ol>` : ""}${lessonsHtml([...lessons.values()], "📖 The lessons behind what's still to get right")}</div></dialog>${notes.html}</div>`;
     },
     // 🗓 How many second looks are ready across the checks taken (misses put right a day or more ago)
     looks(){ const S = window.state; return !S || S.isAdmin || !S.progress ? 0 : mixPool().reduce((a, c) => a + c.due.length, 0); },

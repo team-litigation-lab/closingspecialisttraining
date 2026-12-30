@@ -23,8 +23,12 @@
   function demandStep(f){
     const bp = Math.round((f.fees + f.costs) / f.settlement * 10000), pct = bp / 100, share = bp / 10000;
     // (in whole cents and basis points, so a half cent rounds up as on paper)
-    const answer = Math.round(Math.round(f.related * 100) * (10000 - bp) / 10000) / 100, exact = r2(f.related * (1 - (f.fees + f.costs) / f.settlement));
-    return { t: "number", page: "Final Demand", calc: f, unit: "$", answer, tol: r2(Math.max(0.5, f.related * 0.0001)),
+    const answer = Math.round(Math.round(f.related * 100) * (10000 - bp) / 10000) / 100, exact = r2(f.related * (1 - (f.fees + f.costs) / f.settlement)), tol = r2(Math.max(0.5, f.related * 0.0001));
+    // (🔎 slips, as js/cs-practice.js names them: the related payments before the reduction, Medicare's share itself, the share without the costs)
+    const room = 2 * tol + 0.005, seen = [], slips = [[f.related, "That's the related payments before the reduction: Medicare takes off its share of the procurement costs."],
+      [r2(f.related * share), "That's Medicare's share of the procurement costs: take it off the related payments."], [r2(f.related * (1 - f.fees / f.settlement)), "That leaves the case costs out of the procurement share."]]
+      .filter(([v]) => { if(Math.abs(v - answer) <= room || seen.some((y) => Math.abs(y - v) <= room)) return false; seen.push(v); return true; });
+    return { t: "number", page: "Final Demand", calc: f, unit: "$", answer, tol, slips,
       q: "Before the letter arrives, estimate the Final Demand. Medicare takes off its share of the procurement costs: related payments × (1 − (fees + costs) ÷ settlement).",
       fb: `(${usd(f.fees)} + ${usd(f.costs)}) ÷ ${usd(f.settlement)} = ${pct.toFixed(2)}%. ${usd(f.related)} × (1 − ${share.toFixed(4)}) = ${usd(answer)}.` +
         (exact !== answer ? " Medicare works it with the unrounded share, so its letter can be off from yours by that rounding alone (cents, not dollars): that still matches." : "") + " Check the letter against your figure." };
@@ -100,7 +104,8 @@
             { a: "Nothing: Medicare removes unrelated claims by itself", fb: "It doesn't. Unless you dispute them with support, they stay in the amount Medicare recovers." }
           ] },
           { t: "number", issues: { title: "Dispute decision letter", kind: "letter", lines: ["Medicare recovery contractor: Dispute decision letter · dated 08/28/2026", "Medicare case ID 20261005-0042117", "Removed as unrelated: 01/10/2026 Valley Endocrinology $1,180.00 · 05/22/2026 Clear Vision Eye Care $620.00", "Updated conditional payments: $8,150.00. Submit the settlement information when the case settles."] }, page: "Conditional Payments", screen: ["Dispute decided 08/28/2026: Valley Endocrinology and Clear Vision Eye Care claims removed"],
-            q: "After the dispute, what are Medicare's related conditional payments?", answer: 8150, tol: 0.01, unit: "$", fb: "$2,400.00 + $1,650.00 + $3,100.00 + $1,000.00 = $8,150.00 ($9,950.00 − $1,180.00 − $620.00)." }
+            q: "After the dispute, what are Medicare's related conditional payments?", answer: 8150, tol: 0.01, unit: "$",
+            slips: [[9950, "That's every conditional payment: dispute the Valley Endocrinology and Clear Vision Eye Care claims."], [8770, "That still counts the Clear Vision Eye Care eye exam, unrelated to the accident."], [9330, "That still counts the Valley Endocrinology claim, from before the accident."]], fb: "$2,400.00 + $1,650.00 + $3,100.00 + $1,000.00 = $8,150.00 ($9,950.00 − $1,180.00 − $620.00)." }
         ]
       },
       {
@@ -245,7 +250,8 @@
             { a: "02/02/2026 · Valley Dermatology · $410.00", ok: true },
             { a: "05/12/2026 · Valley Pharmacy flu shot · $45.00", ok: true }
           ], fb: "The skin check was before the accident and the flu shot isn't accident care. Only accident-related charges belong on the lien." },
-          { t: "number", issues: { title: "Updated itemized lien", kind: "ledger", lines: ["Summit Benefit Administrators: Updated itemized lien · claim SBA-SUB-77341 · dated 10/12/2026", "03/14/2026 · Riverton General · emergency room · $3,200.00", "04/09/2026 · Riverton Imaging · MRI · $1,900.00", "04/2026 to 06/2026 · Riverton PT · physical therapy · $2,600.00", "Removed on dispute: Valley Dermatology $410.00 · Valley Pharmacy $45.00", "Lien total: $7,700.00"] }, page: "Itemized Lien", q: "After the dispute, what is the related lien?", answer: 7700, tol: 0.01, unit: "$", fb: "$3,200.00 + $1,900.00 + $2,600.00 = $7,700.00 ($8,155.00 − $410.00 − $45.00)." },
+          { t: "number", issues: { title: "Updated itemized lien", kind: "ledger", lines: ["Summit Benefit Administrators: Updated itemized lien · claim SBA-SUB-77341 · dated 10/12/2026", "03/14/2026 · Riverton General · emergency room · $3,200.00", "04/09/2026 · Riverton Imaging · MRI · $1,900.00", "04/2026 to 06/2026 · Riverton PT · physical therapy · $2,600.00", "Removed on dispute: Valley Dermatology $410.00 · Valley Pharmacy $45.00", "Lien total: $7,700.00"] }, page: "Itemized Lien", q: "After the dispute, what is the related lien?", answer: 7700, tol: 0.01, unit: "$",
+            slips: [[8155, "That's the lien as first itemized: take off the Valley Dermatology and Valley Pharmacy charges."], [7745, "That still counts the Valley Pharmacy flu shot, which isn't accident care."], [8110, "That still counts the Valley Dermatology skin check, from before the accident."]], fb: "$3,200.00 + $1,900.00 + $2,600.00 = $7,700.00 ($8,155.00 − $410.00 − $45.00)." },
           { t: "pick", page: "Reduction Request", src: "erisa-key#18", q: "The plan document has no clause that overrides the common fund rule. Which grounds belong in your reduction request? Select all that apply.", items: [
             { a: "A pro-rata share of the procurement costs: the fees and costs it took to recover the money", ok: true },
             { a: "Limited policy limits and hardship: $60,000.00 was all the coverage there was, and John wasn't made whole", ok: true },
@@ -310,7 +316,8 @@
             { a: "Valley Pharmacy · asthma inhalers (12/2025) · $480.00", ok: true },
             { a: "Valley Dental · cleaning (02/2026) · $320.00", ok: true }
           ], fb: "The inhalers and the cleaning were before the accident and aren't accident care. Dispute them with the records." },
-          { t: "number", issues: { title: "Revised claims statement", kind: "letter", lines: ["State Medicaid TPL Unit: Revised claims statement · Medicaid ID 9904417231 · dated 10/30/2026", "Removed as unrelated: Valley Pharmacy $480.00 · Valley Dental $320.00", "Accident-related payments: $47,400.00. Report the settlement to receive the state's final lien amount."] }, page: "Claims History", q: "After the dispute, what are Medicaid's accident-related payments?", answer: 47400, tol: 0.01, unit: "$", fb: "$39,800.00 + $7,600.00 = $47,400.00 ($48,200.00 − $480.00 − $320.00)." }
+          { t: "number", issues: { title: "Revised claims statement", kind: "letter", lines: ["State Medicaid TPL Unit: Revised claims statement · Medicaid ID 9904417231 · dated 10/30/2026", "Removed as unrelated: Valley Pharmacy $480.00 · Valley Dental $320.00", "Accident-related payments: $47,400.00. Report the settlement to receive the state's final lien amount."] }, page: "Claims History", q: "After the dispute, what are Medicaid's accident-related payments?", answer: 47400, tol: 0.01, unit: "$",
+            slips: [[48200, "That's every claim paid: dispute the Valley Pharmacy and Valley Dental claims."], [47720, "That still counts the Valley Dental cleaning, from before the accident."], [47880, "That still counts the Valley Pharmacy inhalers, from before the accident."]], fb: "$39,800.00 + $7,600.00 = $47,400.00 ($48,200.00 − $480.00 − $320.00)." }
         ]
       },
       {
@@ -331,9 +338,12 @@
             { label: "Total recovery", re: "^\\$?\\s?90,?000(\\.00)?$", answer: "$90,000.00" },
             { label: "Taxable costs", re: "^\\$?\\s?1,?500(\\.00)?$", answer: "$1,500.00" }
           ] },
-          { t: "number", page: "Lien Calculator", src: "guide:d3-medicaid-guide#State formulas: examples", q: "Step 1 of the formula: the deemed attorney fees (25% of the recovery).", answer: 22500, tol: 0.01, unit: "$", fb: "$90,000.00 × 25% = $22,500.00. The formula uses 25% whatever the real fee is." },
-          { t: "number", page: "Lien Calculator", src: "guide:d3-medicaid-guide#State formulas: examples", q: "Step 2: what remains after the deemed fees and the taxable costs?", answer: 66000, tol: 0.01, unit: "$", fb: "$90,000.00 − $22,500.00 − $1,500.00 = $66,000.00." },
-          { t: "number", page: "Lien Calculator", src: "guide:d3-medicaid-guide#State formulas: examples", q: "Step 3: Medicaid's half of what remains.", answer: 33000, tol: 0.01, unit: "$", fb: "$66,000.00 ÷ 2 = $33,000.00." },
+          { t: "number", page: "Lien Calculator", src: "guide:d3-medicaid-guide#State formulas: examples", q: "Step 1 of the formula: the deemed attorney fees (25% of the recovery).", answer: 22500, tol: 0.01, unit: "$",
+            slips: [[30000, "That's 33⅓%: the formula deems the fees 25% of the recovery, whatever the retainer says."], [36000, "That's 40%: the formula deems the fees 25% of the recovery, whatever the retainer says."]], fb: "$90,000.00 × 25% = $22,500.00. The formula uses 25% whatever the real fee is." },
+          { t: "number", page: "Lien Calculator", src: "guide:d3-medicaid-guide#State formulas: examples", q: "Step 2: what remains after the deemed fees and the taxable costs?", answer: 66000, tol: 0.01, unit: "$",
+            slips: [[67500, "That leaves the taxable costs in: take them off too."], [88500, "That leaves the deemed fees in: take them off too."], [33000, "That's half of what remains: this step is what remains, before halving."]], fb: "$90,000.00 − $22,500.00 − $1,500.00 = $66,000.00." },
+          { t: "number", page: "Lien Calculator", src: "guide:d3-medicaid-guide#State formulas: examples", q: "Step 3: Medicaid's half of what remains.", answer: 33000, tol: 0.01, unit: "$",
+            slips: [[66000, "That's what remains: Medicaid's share is half of it."], [47400, "That's what Medicaid paid: this step is its half of what remains."], [45000, "That's half the whole recovery: halve what remains after the deemed fees and the costs."]], fb: "$66,000.00 ÷ 2 = $33,000.00." },
           { t: "choice", issues: { title: "Final lien letter", kind: "letter", lines: ["State Medicaid TPL Unit: Final lien letter · Medicaid ID 9904417231 · dated 11/02/2026", "Recovery $90,000.00 · deemed attorney fees (25%) $22,500.00 · taxable costs $1,500.00 · remaining $66,000.00", "The state's recovery is the lesser of half the remainder ($33,000.00) and its payments ($47,400.00): amount due $33,000.00.", "Pay within 60 days with the Medicaid ID on the check."] }, page: "Lien Calculator", src: "guide:d3-medicaid-guide#State formulas: examples", q: "What does Medicaid recover?", options: [
             { a: "$33,000.00: the formula's half, because it's less than the $47,400.00 Medicaid paid", ok: true, fb: "Right. Medicaid takes the lesser of the formula amount and what it actually paid." },
             { a: "$47,400.00: everything Medicaid paid", fb: "The formula caps it: half of what remains, $33,000.00, is less." },
@@ -405,7 +415,7 @@
       const was = b.scenarios[si].steps[i];
       // (the Final Demand estimate: worked again from this case's own figures, the answer and its feedback together)
       if(st.t === "number" && was.calc) Object.assign(st, P.demandStep(Object.fromEntries(Object.entries(was.calc).map(([key, v]) => [key, r2(v * k)]))));
-      else if(st.t === "number" && st.unit === "$"){ st.answer = r2(was.answer * k); st.tol = Math.max(was.tol, 0.05); }
+      else if(st.t === "number" && st.unit === "$"){ st.answer = r2(was.answer * k); st.tol = Math.max(was.tol, 0.05); if(Array.isArray(was.slips)) st.slips = was.slips.map((x, j) => [r2(x[0] * k), st.slips[j][1]]); }
       if(st.t === "fields") st.fields.forEach((f, j) => { const a0 = was.fields[j].answer;
         if(/^\d{2}\/\d{2}\/\d{4}$/.test(a0)){ const [m, d, y] = f.answer.split("/"); f.re = `^0?${+m}/0?${+d}/(20)?${y.slice(2)}$`; }
         else if(/^\$[\d,]+\.\d{2}$/.test(a0)){ const [i2, c2] = f.answer.slice(1).split("."); f.re = `^\\$?\\s?${i2.split(",").join(",?")}${c2 === "00" ? "(\\.00)?" : "\\." + c2}$`; }

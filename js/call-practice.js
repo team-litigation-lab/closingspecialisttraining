@@ -14,6 +14,8 @@
 (function () {
   const P = window.CS_PRACTICE = window.CS_PRACTICE || {};
   const r2 = (n) => Math.round(n * 100) / 100;
+  // 🔎 slips (js/cs-practice.js): the figures a common mistake gives, kept only where they differ from the answer and from each other
+  const slips = (answer, tol, list) => { const room = 2 * tol + 0.005, seen = []; return list.map((x) => [r2(x[0]), x[1]]).filter(([v]) => { if(Math.abs(v - answer) <= room || seen.some((y) => Math.abs(y - v) <= room)) return false; seen.push(v); return true; }); };
   const money = (n) => (Number(n) < 0 ? "-$" : "$") + Math.abs(Number(n) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const SIGN = { name: "LSH SignDesk™", brand: "SIGNDESK", tag: "Send, sign and track documents · LSH training replica",
     url: "https://signdesk.lsh-training.example", color: "#0F5C4D",
@@ -98,6 +100,7 @@
            { a: "Ask them to come in to the office instead", fb: "A call is fine once you've verified them. The client is entitled to have it explained." },
            { a: "Email the statement again and end the call", fb: "They asked for a walk-through. Verify them, then go through it line by line." }]) },
       { t: "number", who, via: "call", line: "Okay. So first, what did my case settle for in total?", q: "What is the total gross settlement?", answer: d.gross, tol: 0.5, unit: "$",
+        slips: slips(d.gross, 0.5, (c.settlements || []).length > 1 ? c.settlements.map((s) => [s.amount, `That's the ${s.type} settlement alone: add every settlement together.`]) : []),
         fb: `Every settlement (${(c.settlements || []).map((s) => s.type).join(" and ")}) added together: ${money(d.gross)}. Everything else comes out of this figure.` },
       { t: "choice", who, via: "call", line: `And the attorney fee, ${money(d.fee)}? That seems like a lot.`, src: "closing-key#5", q: "How do you explain the fee?", options: opts(k++, { a: `It's the ${pct} of the gross settlement in the contingency fee agreement ${he} signed: the firm is paid only because the case recovered money`, ok: true, fb: "Right. Point to the signed retainer: the percentage and what it's taken from." },
           [{ a: "It's what the attorney charges by the hour on this case", fb: "Personal injury fees are contingent: a percentage in the signed agreement, not hourly." },
@@ -113,6 +116,8 @@
            { a: `They're paid first because they're ${x.p.lien ? "the biggest bill" : "a doctor"}`, fb: "The order isn't the reason. Explain why the settlement owes them and how the figure was confirmed." },
            { a: "Tell them not to worry about it, it's all standard", fb: "The client has a right to understand every line before signing. Explain it." }]) })),
       { t: "number", who, via: "call", line: "So after all that, what do I actually get?", q: "What is the client's total net settlement?", answer: d.net, tol: 0.5, unit: "$",
+        slips: slips(d.net, 0.5, [[d.gross - d.fee - d.costs, "That leaves out the bills and liens."], [d.gross - d.costs - d.rows.reduce((s, x) => s + x.want, 0), "That leaves out the attorney fee."],
+          [d.gross - d.fee - d.rows.reduce((s, x) => s + x.want, 0), "That leaves out the costs."], [d.gross - d.fee - d.costs - d.rows.reduce((s, x) => s + x.bal, 0), "That takes the bills off at their balances: each comes off at what it's paid, after any reduction."]]),
         fb: `The gross, less the fee, the costs and every bill and lien: ${money(d.gross)} − ${money(d.fee)} − ${money(d.costs)} − ${money(r2(d.rows.reduce((s, x) => s + x.want, 0)))} = ${money(d.net)}.` },
       { t: "choice", who, via: "call", line: "Great. Can I pick up my check today and sign then?", src: "closing-key#14", q: "What do you tell them?", options: opts(k++, { a: "Not yet: the closing statement has to be signed first, and the settlement funds must clear the trust account before any check is written. Then we pay the bills and liens and issue your check", ok: true, fb: "Right. Signed closing statement and cleared funds first, then disbursement." },
           [{ a: "Yes, come in and we'll write the check now", fb: "Never disburse before the statement is signed and the funds have cleared trust." },

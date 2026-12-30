@@ -130,6 +130,19 @@ const SCAN = () => {
       // 🔍 the Closing Statement drill: the statement among its papers, a line picked wrong
       await run(p, 'Trainee › 🔍 the Closing Statement drill', () => CSPractice.drills('closing'));
       { const w = await p.evaluate(() => CSPractice.where('cs-drills')); if (w && w.step && w.step.t === 'choice') { await p.locator(`#px-cs-drills .px-opt[data-i="${w.step.options.findIndex((o) => !o.ok)}"]`).click(); await look(p, 'Trainee › 🔍 a Closing Statement line picked wrong'); } }
+      // 🧲 the liens drill: its papers sorted (one wrong), each saying why; then 🔎 a figure that's a common mistake, named
+      await run(p, 'Trainee › 🧲 the liens drill', () => CSPractice.drills('liens'));
+      { const w = await p.evaluate(() => CSPractice.where('cs-drills'));
+        if (w && w.step && w.step.t === 'pick') { for (const [i, x] of w.step.items.entries()) if (!!x.ok !== (i === 0)) await p.check(`#px-cs-drills-p${i}`);
+          await p.locator('#px-cs-drills button', { hasText: 'Check' }).first().click(); await look(p, 'Trainee › 🧲 the papers sorted, each saying why');
+          await p.click('#px-cs-drills .px-next button'); const w2 = await p.evaluate(() => CSPractice.where('cs-drills'));
+          await p.locator(`#px-cs-drills .px-opt[data-i="${w2.step.options.findIndex((o) => o.ok)}"]`).click(); await p.click('#px-cs-drills .px-next button');
+          const w3 = await p.evaluate(() => CSPractice.where('cs-drills'));
+          if (w3.step.slips && w3.step.slips.length) { await p.fill('#px-cs-drills-n', String(w3.step.slips[0][0])); await p.locator('#px-cs-drills button', { hasText: 'Check' }).first().click(); await look(p, 'Trainee › 🔎 a common mistake named'); } } }
+      await p.evaluate(() => { const d = document.getElementById('px-win'); if (d && d.open) d.close(); });
+      // 🔁 Go over what you missed, with 📉 the weakest parts of the checks taken
+      await run(p, 'Trainee › 🔁 Go over what you missed', () => { goto('practice'); setTimeout(() => CSPractice.hub(), 300); }, 900);
+      await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close()));
       await run(p, 'Trainee › 🎲 Mixed review', () => CSPractice.mix(true));
       if (await p.$('#px-cs-mix .px-kc-intro .btn-primary')) { await p.click('#px-cs-mix .px-kc-intro .btn-primary'); await look(p, 'Trainee › 🎲 a mixed question'); }
       await p.evaluate(() => { const d = document.getElementById('px-win'); if (d && d.open) d.close(); });

@@ -8,6 +8,8 @@
 //      opened from there; it isn't in a day's steps
 //   5) 🚩 a question reported from the review stays reported after a reload
 //   6) a graded retake starts the ticks over (the check leaves the list once nothing is missed)
+//   6b) 📉 the weakest parts across the checks: each part under the pass mark on its last attempt, weakest first, across days;
+//      a chip practises its part (every question in it), or opens the check on a retake under way
 //   7) the trainer sees the report under 📊 Checks & Simulations: who sent it, what's wrong and their note
 const { chromium } = require('playwright');
 const crypto = require('node:crypto');
@@ -161,6 +163,32 @@ const LAST = 'Hub' + Math.random().toString(36).slice(2, 7), BATCH = 'B' + Strin
   await open(KC); await p.click(`#px-${KC} .px-kc-intro button.btn-primary`); await finishRound(KC, () => false);
   const retook = await rec(KC); assert.deepEqual([retook.runs, retook.missed.length, retook.practiced, retook.fixedAt, retook.looked], [2, 0, undefined, undefined, undefined], 'a graded retake starts over (its ticks and 🗓 second looks too)');
   await practicePage(); pn = await panel(); assert.deepEqual(pn.rows.map((r) => r.id), [SIM], 'the check leaves the list once nothing is missed');
+  assert.equal(await p.evaluate(() => document.querySelectorAll('#px-hub .pxr-weak').length), 0, 'no weak part with no check missed');
+
+  // 📉 6b) Day 2's and Day 3's checks, each with a part under the pass mark (and one above it)
+  const WEAK = { 'd2-check': [2, 20, 21], 'd3-check': [0, 10, 11, 12] }, weakWant = [];
+  for (const [kc, wrong] of Object.entries(WEAK)) {
+    const day = await open(kc); await p.click(`#px-${kc} .px-kc-intro button.btn-primary`); await finishRound(kc, (n) => wrong.includes(n));
+    const kp = await p.evaluate((id) => CS_PRACTICE[moduleById(id).sim].scenarios.map((sc) => ({ title: sc.title, n: sc.steps.length })), kc);
+    const partOf = (i) => { let n = i; for (const [si, x] of kp.entries()) { if (n < x.n) return si; n -= x.n; } return -1; };   // (a first attempt asks them as written)
+    kp.forEach((x, si) => { const ok = x.n - wrong.filter((i) => partOf(i) === si).length, pc = Math.round(100 * ok / x.n); if (pc < 80) weakWant.push({ id: kc, si, day, pc, t: `Day ${day} · ${x.title} ${ok}/${x.n} 🎯 Practice` }); }); }
+  weakWant.sort((a, b) => a.pc - b.pc || a.day - b.day || a.si - b.si);
+  await practicePage(); await p.click('.pxr-strip'); await p.waitForSelector('#px-hub[open]');
+  const weakGot = await p.$$eval('#px-hub .pxr-weak button.px-kc-part', (b) => b.map((x) => ({ id: x.dataset.id, si: +x.dataset.si, t: x.textContent.replace(/\s+/g, ' ').trim() })));
+  console.log('weakest parts:', JSON.stringify(weakGot));
+  assert.equal(weakWant.length, 2, 'a part under the pass mark in each check');
+  assert.deepEqual(weakGot, weakWant.map(({ id, si, t }) => ({ id, si, t })), '📉 each part under the pass mark, weakest first, across days');
+  if (SHOTS) await p.screenshot({ path: SHOTS + 'r8-weakest.png' });
+  await p.click(`#px-hub .pxr-weak button.px-kc-part[data-id="${weakWant[0].id}"]`); await p.waitForSelector(`#px-${weakWant[0].id} .px-q`);
+  assert.equal(await p.evaluate(() => { const h = document.getElementById('px-hub'); return !!(h && h.open); }), false, 'the list closes as the part opens');
+  const pr = await where(weakWant[0].id), size = (await p.evaluate((id) => CS_PRACTICE[moduleById(id).sim].scenarios.map((sc) => sc.steps.length), weakWant[0].id))[weakWant[0].si];
+  assert.deepEqual([pr.drill, pr.at, pr.n], [true, 0, size], 'its part, every question in it, not graded');
+  assert.match(await p.textContent(`#px-${weakWant[0].id} .px-pill-drill`), /^🎯 .+ · not graded$/);
+  // (a retake under way is never replaced: the chip opens the check on it)
+  await open(weakWant[1].id); await p.evaluate((id) => CSPractice.reset(id), weakWant[1].id); await p.waitForSelector(`#px-${weakWant[1].id} .px-q`); await answer(weakWant[1].id, false);   // (↻ Take the whole check again, from its result card)
+  await practicePage(); await p.click('.pxr-strip'); await p.waitForSelector('#px-hub[open]');
+  await p.click(`#px-hub .pxr-weak button.px-kc-part[data-id="${weakWant[1].id}"]`); await p.waitForSelector(`#px-${weakWant[1].id} .px-q`);
+  const rt = await where(weakWant[1].id); assert.deepEqual([rt.drill, rt.at], [false, 1], 'the retake under way, where it was');
 
   // 👩‍🏫 7) the trainer: the report under 📊 Checks & Simulations
   const a = await (await browser.newContext({ viewport: { width: 1366, height: 900 } })).newPage();
