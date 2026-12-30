@@ -80,4 +80,6 @@ jobs:
           node .github/scripts/no-copy.cjs http://localhost:8787/
           node .github/scripts/handouts-lock.cjs http://localhost:8787/
           node .github/scripts/notes-lock.cjs http://localhost:8787/
+          node .github/scripts/staff-lab.cjs http://localhost:8787/ "SETTLEMENTS CLOSING" 1 d1-lv-session
+          node .github/scripts/staff-lab.cjs http://localhost:8787/ "SETTLEMENTS CLOSING" 5 d3-closing-session
           node .github/scripts/ai-review.cjs
