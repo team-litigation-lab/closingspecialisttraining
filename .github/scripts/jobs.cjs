@@ -56,12 +56,21 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
       const g2 = LNDesk.grade('day2').items, g3 = LNDesk.grade('day3').items;
       const item = (g, re) => { const i = g.find((t) => re.test(t.label)); return Math.round((i.got / i.max) * 1000) / 1000; };
       out.align = {
-        final: [at('negotiation', 1), at('disbursement', 0), item(g3, /final Net Sheet/)],
+        final: [at('disbursement', 0), item(g3, /final Net Sheet/)],
       };
       // the release round-trip, the reduction answers, the client
       w.got.releaseSent = true; w.got.exec = true;
       out.settle = sc('settlement'); out.align.release = [at('settlement', 1), item(LNDesk.grade('day2').items, /Release\(s\) sent/)];
       x.reducible.forEach((q, i) => { if (i % 2 === 0) { w.got.answered[q.id] = true; w.got.approved[q.id] = 100; } });
+      // 📊 the agreed amounts on the Net Sheet: nothing until typed, a wrong figure earns nothing, a waiver is an explicit 0
+      if (by('negotiation')) {
+        const put = (v) => { w.sheet.cells = {}; let m = 0, n = 0; x.reducible.forEach((q) => { const non = !!nonRow(q), k = non ? 'N' + (++n) : 'M' + (++m); w.sheet.cells[k + 'p'] = q.name; w.sheet.cells[k + 'red'] = v(q); }); };
+        const nonRow = (q) => x.nonMed(q);
+        const ap = Object.assign({}, w.got.approved); x.reducible.forEach((q, i) => { w.got.approved[q.id] = i ? 100 : 0; });
+        out.agreed = [at('negotiation', 1)]; put(() => '7'); out.agreed.push(at('negotiation', 1)); put(() => ''); out.agreed.push(at('negotiation', 1));
+        put((q) => String(w.got.approved[q.id])); out.agreed.push(at('negotiation', 1));
+        w.got.approved = ap; w.sheet.cells = {};
+      }
       const g3b = LNDesk.grade('day3').items;
       out.align.answered = [at('negotiation', 0), at('hs5-sim', 1), item(g3b, /Reduction Requests sent and answered/)];
       w.got.clientSent = true;
@@ -91,6 +100,7 @@ const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(c
     if (r.lv1AfterMail) assert.deepEqual(r.lv1AfterMail, [1, 0.8], `${id}: every lien holder reached; the one e-mail that bounced costs routing points`);
     // each job step reads the same share as the Lien Desk's own grade line
     for (const [k, v0] of Object.entries(r.align)) { const v = v0.filter((n) => n != null); if (v.length < 2) continue; assert.ok(Math.max(...v) - Math.min(...v) < 0.01, `${id}: ${k} agrees with the Lien Desk's grader (${v.join(' / ')})`); }   // (the desk rounds points to 0.1)
+    if (r.agreed) assert.deepEqual(r.agreed, [0, 0, 0, 1], `${id}: each agreed amount recorded on the Net Sheet`);
     if (r.settle != null) assert.equal(r.settle, 100, `${id}: the release round-trip, done`);
     if (r.disbSigned) { assert.deepEqual(r.disbSigned, [1, 1], `${id}: sent and signed`); assert.equal(r.disbSent, 1); }
     if (r.acct) assert.deepEqual(r.acct, [0, 0.5, 1], `${id}: the disbursement worked with Accounting before the file closes`);

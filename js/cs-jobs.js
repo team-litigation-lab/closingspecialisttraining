@@ -131,11 +131,12 @@
       ] },
     "negotiation": { title: "Negotiate the Reductions", when: "Day 4",
       ask: (c) => `Follow up on ${name(c)}'s reduction requests and bring the numbers up to date.`,
-      todo: ["In ✉️ Email, open each provider's answer to your Reduction Request.", "Approved: note the agreed amount. Counter-offer: reply to accept it or counter, with your reason. Rejected: reply asking for their best figure.", "Follow up until every request has an answer.", "In the 📊 Net Sheet, enter each agreed amount, then press ✓ Check final sheet until it ties out."],
-      output: "An answer on every Reduction Request, and a final Net Sheet with the agreed amounts.",
+      todo: ["In ✉️ Email, open each provider's answer to your Reduction Request.", "Approved: note the agreed amount. Counter-offer: reply to accept it or counter, with your reason. Rejected: reply asking for their best figure.", "Follow up until every request has an answer.", "In the 📊 Net Sheet, enter each agreed amount in the Agreed reduction column as it comes in (0 for a waiver). You finish and check the final sheet on Day 5."],
+      output: "An answer on every Reduction Request, with each agreed amount recorded.",
       steps: [
-        { go: "mail", w: 50, t: "Get an answer on every Reduction Request (reply to counter-offers)", got: (x) => share(x.reducible, (p) => x.w.got.approved[p.id] != null) },
-        { go: "sheet", w: 50, t: "The agreed amounts on the final Net Sheet, and it ties out", got: (x) => ck(x, "final") }
+        // (the final Net Sheet isn't graded here: it needs Day 5's updated bills and payoffs, and Day 5's disbursement job grades it)
+        { go: "mail", w: 60, t: "Get an answer on every Reduction Request (reply to counter-offers)", got: (x) => share(x.reducible, (p) => x.w.got.approved[p.id] != null) },
+        { go: "sheet", w: 40, t: "Enter each agreed amount in the Net Sheet's Agreed reduction column (0 for a waiver)", got: (x) => share(x.reducible, x.agreed) }
       ] },
     "disbursement": { title: "Closing and Disbursement", when: "Day 5",
       ask: (c) => `Close ${name(c)}'s file so we can disburse.`,

@@ -76,7 +76,7 @@ Every day has a scored practice session, played on the stage as one of the day's
 |---|---|---|
 | 1 | **Practice Session: LV Request Drill** (after the LV Guide, before the recorded demo) | Three cases: types the file name, subject line, Notes and Tasks entries (checked against the naming rules, NPIM included), then the demo rules |
 | 2 | **Simulation: Health Subrogation** | Works Global Health Blue-Shield's Notice of Lien to the final payoff (Abundance Letter, Removal Request, cost-benefit, a counter offer), orders the nine-step HI Subro workflow, sorts six plans' documents (ERISA self-funded, fully insured, Medicare, Medicaid, a recovery vendor, the VA), then audits Peach State's itemization |
-| 3 | **Simulation: Reduction Call with a Provider** (before the Case Activity) | Works the pro-rata figures (35.93%, $4,100.27), then a branching call with Tammy Greer at Riverton Spine & Rehab, within the Net Sheet's max offer, to a written payoff |
+| 3 | **Simulation: Reduction Call with a Provider** (after the Reduction Requests go out) | Works the pro-rata figures (35.93%, $4,100.27), then a branching call with Tammy Greer at Riverton Spine & Rehab, within the Net Sheet's max offer, to a written payoff |
 | 4 | **Simulation: Settlement Negotiation** | Handles a $40,000.00 offer within the role (the decision is the attorney's), works the client's net ($20,359.92), orders the settlement steps, handles settlement resistance and an indemnity clause in the release |
 | 5 | **Simulation: Closing & Disbursement** (before the Case Activity) | Orders the closing steps, reconciles the trust ledger to $0.00, and stops the disbursement mistakes: uncleared funds, a closing statement that doesn't match the payoff, a missing payoff letter |
 
