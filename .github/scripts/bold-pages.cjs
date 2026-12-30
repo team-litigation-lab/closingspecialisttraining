@@ -95,12 +95,13 @@ const SCAN = () => {
       const KC = await p.evaluate(() => stepMods(dayByNum(1)).find((m) => IS_KC(m)).id);
       await p.evaluate((id) => openModule(dayOfModule(id), id), KC); await p.waitForSelector(`#px-${KC}`);
       const go = await p.$(`#px-${KC} .px-kc-intro button.btn-primary`); if (go) await go.click();
+      let marked = false;   // (the walk above has answered the first question already: the first one still to answer is marked)
       for (let k = 0; k < 80; k++) {
         const w = await p.evaluate((id) => CSPractice.where(id), KC); if (!w || w.at >= w.n) break;
         const box = `#px-${KC}`, st = w.step;
         if (await p.$(`${box} .px-next button`)) { await p.click(`${box} .px-next button`); continue; }   // (answered already: on to the next)
-        // 🤔 the first question marked not sure, then answered right: the mark on its bar, and later the result card, the review and the hub
-        if (!k && st.t === 'choice' && await p.$(`${box} .px-unsure`)) { await p.click(`${box} .px-unsure`); await look(p, 'Trainee › 🤔 a question marked not sure');
+        // 🤔 the first question still to answer marked not sure, then answered right: the mark on its bar, and later the result card, the review and the hub
+        if (!marked && st.t === 'choice' && await p.$(`${box} .px-unsure`)) { marked = true; await p.click(`${box} .px-unsure`); await look(p, 'Trainee › 🤔 a question marked not sure');
           await p.locator(`${box} .px-opt[data-i="${st.options.findIndex((o) => o.ok)}"]`).click(); await look(p, 'Trainee › 🤔 marked not sure, answered right'); await p.click(`${box} .px-next button`); continue; }
         if (st.t === 'number') { await p.fill(`#px-${KC}-n`, '1'); await p.locator(`${box} button`, { hasText: 'Check' }).first().click(); }
         else if (st.t === 'fields') { for (const [i] of st.fields.entries()) await p.fill(`#px-${KC}-f${i}`, 'x'); await p.locator(`${box} button`, { hasText: 'Check' }).first().click(); }
@@ -126,6 +127,7 @@ const SCAN = () => {
       await run(p, 'Trainee › 🧮 Number drills', "goto('practice');CSPractice.drills('')");
       await run(p, 'Trainee › 🧮 a drill case', () => CSPractice.drills('trust'));
       for (let k = 0; k < 12; k++) { const w = await p.evaluate(() => CSPractice.where('cs-drills')); if (!w || w.at >= w.n) break;
+        if (!k && await p.$('#px-cs-drills .px-clue-b')) { await p.click('#px-cs-drills .px-clue-b'); await look(p, 'Trainee › 💡 a drill step\'s hint'); }   // (💡 its hint, opened)
         await p.fill('#px-cs-drills-n', String(k ? w.step.answer : w.step.answer + 1)); await p.locator('#px-cs-drills button', { hasText: 'Check' }).first().click();
         if (!k) await look(p, 'Trainee › 🧮 a drill figure missed');
         await p.click('#px-cs-drills .px-next button'); }
@@ -150,7 +152,20 @@ const SCAN = () => {
       await run(p, 'Trainee › 🤔 the ones not sure of, practised', (id) => CSPractice.practiseDoubts(id), 900, KC);
       await run(p, 'Trainee › 🎲 Mixed review', () => CSPractice.mix(true));
       if (await p.$('#px-cs-mix .px-kc-intro .btn-primary')) { await p.click('#px-cs-mix .px-kc-intro .btn-primary'); await look(p, 'Trainee › 🎲 a mixed question'); }
+      // (🤔 the one marked not sure, dealt after the misses: its bar says so)
+      for (let k = 0; k < 10; k++) { const w = await p.evaluate(() => CSPractice.where('cs-mix')); if (!w || w.at >= w.n || !w.step) break;
+        if (w.step.doubt) { await look(p, 'Trainee › 🎲 a 🤔 one in the mix'); break; }
+        if (w.step.t !== 'choice') break; await p.locator('#px-cs-mix .px-opt[data-i="0"]').click(); await p.click('#px-cs-mix .px-next button'); }
       await p.evaluate(() => { const d = document.getElementById('px-win'); if (d && d.open) d.close(); });
+      // 📈 the check taken again: the result card shows the scores, attempt by attempt
+      await run(p, 'Trainee › 📈 a check taken again', (id) => { openModule(dayOfModule(id), id); CSPractice.reset(id);
+        for (;;) { const w = CSPractice.where(id); if (w.at >= w.n) break; const st = w.step;
+          if (st.t === 'choice') CSPractice.choose(id, st.options.findIndex((o) => o.ok));
+          else if (st.t === 'number') { document.getElementById(`px-${id}-n`).value = String(st.answer); CSPractice.checkNumber(id); }
+          else if (st.t === 'pick') { st.items.forEach((x, i) => { document.getElementById(`px-${id}-p${i}`).checked = !!x.ok; }); CSPractice.checkPick(id); }
+          else if (st.t === 'fields') { st.fields.forEach((f, i) => { document.getElementById(`px-${id}-f${i}`).value = f.answer; }); CSPractice.checkFields(id); }
+          else if (st.t === 'order') st.items.forEach((_, i) => CSPractice.pick(id, i));
+          CSPractice.next(id); } }, 900, KC);
       await run(p, 'Trainee › Scorecard', () => goto('scorecard'), 900);
       await run(p, 'Trainee › Live Calls', () => goto('calls', 'hub'));
       for (const id of await p.evaluate(() => (window.CSCalls ? CSCalls.CATS.map((c) => c.id) : [])))

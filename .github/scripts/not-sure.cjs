@@ -5,11 +5,13 @@
 //   2) the result: practice[<id>].unsure keeps the questions marked, right (1) or missed (0); the result card counts the ones right
 //      but not sure of, the review lists them after the misses, and a practice round of them is a click away
 //   3) 🔁 Go over what you missed: a chip for the check's ones not sure of, and the count in its line
+//   3b) 🎲 the mixed review deals it after the misses, its bar says so; missed there, it stays on the list (and the chip with it)
 //   4) that round: just those questions, not graded, with no 🤔 on its bar; each one right is ticked off: after a reload the intro
 //      offers them all again, the review marks them right in practice, and the hub's chip has gone
+//   4b) 🎲 got right in a mixed review, one not sure of is ticked off there too
 //   5) 🤔 is on graded Knowledge Checks only: not on a practice round of misses, a simulation, a drill or a mixed review
-//   6) the trainer: 📊 a miss not marked is one the trainee was sure of; the ones right but not sure of are listed; ✍️ Answers
-//      marks the miss that was marked and lists the ones right but not sure of
+//   6) the trainer: 📊 a miss not marked is one the trainee was sure of; the ones right but not sure of are listed, and the mixed
+//      reviews' 🤔 ones got right; ✍️ Answers marks the miss that was marked and lists the ones right but not sure of
 const { chromium } = require('playwright');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
@@ -18,7 +20,11 @@ const SHOTS = process.env.SHOTS || '';   // a folder for screenshots, when set
 const b64u = (b) => Buffer.from(b).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const ticket = (t) => { const p = b64u(JSON.stringify(t)); return `${p}.${b64u(crypto.createHmac('sha256', 'portal-sso:ci-portal').update(p).digest())}`; };
 const KC = 'd2-check', SIM = 'd3-medicare-portal';
-const LAST = 'Unsure' + Math.random().toString(36).slice(2, 7), BATCH = 'B' + String(Math.floor(Math.random() * 12) + 1).padStart(2, '0') + String(Math.floor(Math.random() * 28) + 1).padStart(2, '0') + '26';
+// (a batch of its own: a 29th, 30th or 31st, days the other checks' random batches (1–28) and the fixed ones never use, so no
+// other check's trainee lands in it and its trainer counts stay its own)
+const LAST = 'Unsure' + Math.random().toString(36).slice(2, 7), BATCH = (() => { const ok = [];
+  for (let m = 1; m <= 12; m++) for (const d of [29, 30, 31]) if (d <= new Date(2026, m, 0).getDate()) ok.push('B' + String(m).padStart(2, '0') + d + '26');
+  return ok[Math.floor(Math.random() * ok.length)]; })();
 const tidy = (t) => String(t || '').replace(/\s+/g, ' ').trim();
 (async () => {
   const browser = await chromium.launch();
@@ -101,6 +107,26 @@ const tidy = (t) => String(t || '').replace(/\s+/g, ' ').trim();
   assert.deepEqual(chips, [{ id: KC, t: 'Day 2 · 1 question 🤔 Practice' }]);
   if (SHOTS) await p.screenshot({ path: SHOTS + 'r9-hub.png' });
 
+  // 🎲 3b) the mixed review: the 2 misses, then the one not sure of, said on its bar; missed there, it stays on the list
+  assert.match(await p.textContent('#px-hub .pxr-b > .pxr-mix'), /the ones still to get right first, then the 🤔 ones you weren't sure of:/, 'the hub\'s 🎲 line says so');
+  await p.click('#px-hub .pxr-mix .btn:has-text("Mixed review")'); await p.waitForSelector('#px-win[open] #px-cs-mix .px-kc-intro');
+  assert.equal(tidy(await p.textContent('#px-cs-mix .px-kc-intro p')), '10 questions from Day 2\'s Knowledge Check, in a new mix, with the 2 you\'ve still to get right and one you weren\'t sure of.');
+  assert.match(await p.textContent('#px-cs-mix .px-kc-intro .px-meta'), /🤔 Each one you weren't sure of is ticked off once you get it right here\./);
+  await p.click('#px-cs-mix .px-kc-intro .btn-primary'); await p.waitForSelector('#px-cs-mix .px-kc-task');
+  const dealt = { miss: 0, doubt: [] };
+  for (;;) { const w = await where('cs-mix'); if (w.at >= w.n) break; const st = w.step;
+    if (st.doubt) { dealt.doubt.push(tidy(st.q)); assert.match(await p.textContent('#px-cs-mix .px-kc-task'), /· 🤔 Not sure last time$/, 'its bar says so');
+      assert.equal(await p.$$eval('#px-cs-mix .px-unsure', (x) => x.length), 0, 'and has no 🤔 Not sure? of its own'); if (SHOTS) await p.screenshot({ path: SHOTS + 'r10-mix-doubt.png' }); }
+    if (st.miss) dealt.miss++;
+    await answer('cs-mix', !!(st.doubt || st.miss)); await next('cs-mix'); }
+  assert.deepEqual([dealt.miss, dealt.doubt], [2, [tidy(q0)]], 'the 2 misses and the one not sure of');
+  assert.equal(tidy(await p.textContent('#px-cs-mix .px-done-doubt')), '🤔 0 of 1 you weren\'t sure of are right this time · one stays on your list to practice');
+  const mx0 = await p.evaluate(() => state.progress.mix); assert.deepEqual([mx0.doubts, mx0.doubtsRight], [1, 0], 'progress.mix counts it');
+  assert.ok(!((await rec(KC)).practiced || []).includes(tidy(q0).slice(0, 200)), 'missed in the mix: still to practice');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  await practicePage(); await p.click('.pxr-strip'); await p.waitForSelector('#px-hub[open] .pxr-doubt');
+  assert.deepEqual(await p.$$eval('#px-hub .pxr-doubt .px-kc-part', (b) => b.map((x) => x.textContent.replace(/\s+/g, ' ').trim())), ['Day 2 · 1 question 🤔 Practice'], 'its chip stays');
+
   // 🎯 4) the round of the ones not sure of, from the hub's chip
   await p.click('#px-hub .pxr-doubt .px-kc-part'); await p.waitForSelector(`#px-${KC} .px-kc-task`);
   let w = await where(KC); assert.deepEqual([w.drill, w.at, w.n, tidy(w.step.q)], [true, 0, 1, tidy(q0)], 'just the one not sure of');
@@ -128,8 +154,17 @@ const tidy = (t) => String(t || '').replace(/\s+/g, ' ').trim();
   await practicePage(); await p.evaluate(() => CSPractice.drills('match')); await p.waitForSelector('#px-win[open] .px-q');
   assert.equal(await p.$$eval('#px-win .px-unsure', (x) => x.length), 0, 'not on a drill');
   await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+  // 🎲 4b) and not on a mixed review, where one not sure of, got right, is ticked off (set back as still to practise first, as
+  // it was before the round in 4)
+  await p.evaluate(([id, q]) => { const r = state.progress.practice[id]; state.progress.practice = Object.assign({}, state.progress.practice, { [id]: Object.assign({}, r, { practiced: (r.practiced || []).filter((x) => x !== q) }) }); }, [KC, tidy(q0).slice(0, 200)]);
   await p.evaluate(() => CSPractice.mix(true)); await p.waitForSelector('#px-win[open] .px-kc-intro .btn-primary'); await p.click('#px-win .px-kc-intro .btn-primary'); await p.waitForSelector('#px-win .px-kc-task');
   assert.equal(await p.$$eval('#px-win .px-unsure', (x) => x.length), 0, 'not on a mixed review');
+  let again = 0;
+  for (;;) { const w = await where('cs-mix'); if (w.at >= w.n) break; if (w.step.doubt) again++; await answer('cs-mix', false); await next('cs-mix'); }
+  assert.equal(again, 1, 'dealt again');
+  assert.equal(tidy(await p.textContent('#px-cs-mix .px-done-doubt')), '🤔 1 of 1 you weren\'t sure of is right this time: ticked off');
+  assert.ok((await rec(KC)).practiced.includes(tidy(q0).slice(0, 200)), 'got right in the mix: ticked off');
+  const mx1 = await p.evaluate(() => state.progress.mix); assert.deepEqual([mx1.doubts, mx1.doubtsRight], [2, 1]);
   await p.keyboard.press('Escape'); await p.waitForTimeout(1500);   // (saved a moment later)
 
   // 📊 6) the trainer
@@ -147,6 +182,8 @@ const tidy = (t) => String(t || '').replace(/\s+/g, ' ').trim();
   assert.match(line(q2) || '', /⚠ Sure of a wrong answer: 1 of the 1 who missed it$/, 'a miss not marked: sure of a wrong answer');
   assert.doesNotMatch(line(q1) || 'missing', /Sure of a wrong answer/, 'a miss marked not sure: a guess');
   assert.deepEqual(card.doubt, ['1 of 1 ' + tidy(q0)], 'the ones right but not sure of');
+  const mixStat = await a.evaluate(() => [...document.querySelectorAll('.eash-kc-dr .eash-kc-stats > span')].map((s) => s.textContent).find((t) => /^🤔/.test(t)) || '');
+  assert.equal(mixStat, '🤔 Not-sure ones right in a mix 1 of 2', '📊 the mixed reviews\' ones not sure of, got right');
   await a.evaluate(() => [...document.querySelectorAll('.eash-kc')].find((x) => /^✍️ Day 2 · /.test(x.querySelector('h4').textContent)).scrollIntoView({ block: 'center' }));
   if (SHOTS) await a.screenshot({ path: SHOTS + 'r9-admin.png' });
   const id = await a.evaluate((last) => (state.admin.rows.find((r) => String(r.name || '').includes(last)) || {}).id, LAST);
@@ -156,6 +193,8 @@ const tidy = (t) => String(t || '').replace(/\s+/g, ' ').trim();
   console.log('answers tab:', JSON.stringify(ans).slice(0, 500));
   assert.equal(ans.missed.length, 2); assert.ok(ans.missed[0].includes('🤔 Marked not sure') && !ans.missed[1].includes('🤔'), 'the miss that was marked says so');
   assert.equal(ans.sum, '🤔 Right, but not sure: 1'); assert.deepEqual(ans.unsure, [tidy(q0)]);
+  const mixLine = await a.evaluate(() => ([...document.querySelectorAll('.topic-list > li')].map((x) => x.textContent.replace(/\s+/g, ' ').trim()).find((t) => /^🎲/.test(t))) || '');
+  assert.match(mixLine, / · 🤔 1 of 2 they weren't sure of got right/, '✍️ Answers: the mixed reviews\' ones not sure of: ' + mixLine);
   assert.deepEqual(errors, [], 'no page errors');
   await browser.close(); console.log('OK');
 })().catch((e) => { console.error(e); process.exit(1); });

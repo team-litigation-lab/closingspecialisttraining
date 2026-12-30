@@ -6,12 +6,14 @@
 //      item with its own figure, the liens picked, why each is or isn't one, the one that's subrogation and the lien log's total;
 //      🔗 the lien against the bills: what the plan paid (not what was billed), the paid bill missing from its ledger, the one
 //      still processing, and the lien put right (a prescription for the injuries kept, both ways in the 300);
+//      💡 every step has a hint, the method and never the answer (no figure in it, no answer's words);
 //      🔎 every case has slips (the figures a common mistake gives), each named, off the answer and off each other, as are every
 //      sim's and Knowledge Check's (and a trainee's own Day 3 portals, scaled with their figures)
 //   2) a new trainee's Practice page: 🧮 Number drills and 🎲 Mixed review in its Any day row, on one screen; the drills open in a
 //      window: Day 1's open, the rest locked until their day; the mixed review asks for a Knowledge Check first
-//   3) a round: two cases with their papers in the case file and 📖 the slide that teaches each sum; a figure left empty is said in
-//      the step; a wrong one shows the math; the result card counts what's right in each case, the review shows the math, the
+//   3) a round: two cases with their papers in the case file and 📖 the slide that teaches each sum; 💡 a step's hint opens in
+//      place (what's typed stays, it's said aloud, the round counts it and the review marks a miss made with it); a figure left
+//      empty is said in the step; a wrong one shows the math; the result card counts what's right in each case, the review shows the math, the
 //      lessons behind the misses open over the window (Escape closes only them), and New figures deals a new round; a figure
 //      that's a common mistake says so (🔎) in the step and in the review
 //   4) progress.drills keeps the rounds and what's right in each drill, after a reload too; each drill opens on its day, and the
@@ -66,6 +68,9 @@ const D = 'cs-drills', M = 'cs-mix';
       const seed = (i * 2654435761) >>> 0, sc = CSPractice.drillCase(k, seed), b = sc.brief, a = sc.steps.map((s) => s.answer), tag = `${k}@${seed}`;
       ok(JSON.stringify(CSPractice.drillCase(k, seed)) === JSON.stringify(sc), tag + ': the same seed draws the same case');
       ok(sc.steps.some((s) => s.t === 'number' && s.slips && s.slips.length), tag + ': 🔎 a common mistake named in the case');
+      // 💡 every step's hint: the method, never the answer (no figure in it, and no answer's words)
+      sc.steps.forEach((s, j) => ok(typeof s.hint === 'string' && s.hint.length > 20 && !/\$\s?\d/.test(s.hint) && !(s.t === 'number' && s.hint.includes(String(s.answer)))
+        && !(s.t === 'choice' && s.options.some((o) => s.hint.includes(o.a))) && !(s.t === 'pick' && s.items.some((x) => s.hint.includes(x.a) || s.hint.includes(x.short))), `${tag} step ${j + 1}: 💡 a hint, with no answer in it: ${s.hint}`));
       sc.steps.forEach((s, j) => { if (s.t === 'choice') return ok(s.options.length >= 3 && s.options.filter((o) => o.ok).length === 1 && s.options.every((o) => o.a && o.fb), `${tag} step ${j + 1}: one right answer, every answer with its feedback`);
         if (s.t === 'pick') return ok(s.items.length >= 4 && s.items.some((x) => x.ok) && s.items.some((x) => !x.ok) && s.items.every((x) => x.a && x.short && x.why) && s.fb, `${tag} step ${j + 1}: right and wrong items, each with why`);
         ok(s.t === 'number' && isFinite(s.answer) && s.answer > 0 && c2(s.answer) === s.answer, `${tag} step ${j + 1}: an answer in cents (${s.answer})`);
@@ -209,19 +214,26 @@ const D = 'cs-drills', M = 'cs-mix';
   const look = []; let slip = null;
   for (let k = 0; ; k++) { const w = await where(D); if (w.at >= w.n) break;
     look.push(await p.textContent(`#px-${D} .px-look .btn`));
-    if (k === 1) { assert.ok(w.step.slips && w.step.slips.length, 'the balance names its common mistakes'); slip = w.step.slips[0]; }
+    if (k === 1) { assert.ok(w.step.slips && w.step.slips.length, 'the balance names its common mistakes'); slip = w.step.slips[0];
+      // 💡 its hint, opened once something's typed: in place, what's typed stays, the figure's in focus again, and it's said
+      await p.fill(`#px-${D}-n`, '12'); await p.click(`#px-${D} .px-look .px-clue-b`);
+      assert.equal((await p.textContent(`#px-${D} .px-clue`)).trim(), '💡 Hint: ' + w.step.hint, 'the hint, under 📖');
+      assert.equal(await p.inputValue(`#px-${D}-n`), '12', 'what was typed stays'); assert.equal(await p.evaluate(() => document.activeElement.id), `px-${D}-n`, 'the figure is in focus again');
+      assert.equal(await p.$$eval(`#px-${D} .px-clue-b`, (x) => x.length), 0, 'opened, the button goes');
+      await p.waitForFunction((h) => ((document.getElementById('px-live') || {}).textContent || '') === 'Hint: ' + h, w.step.hint);
+      if (SHOTS) await p.screenshot({ path: SHOTS + 'r10-hint.png' }); }
     await p.fill(`#px-${D}-n`, String(k === 1 ? slip[0] : w.step.answer)); await p.click(`#px-${D} button:has-text("Check")`);
-    if (k === 1) { const fb = await p.textContent(`#px-${D} .px-fb`); assert.ok(fb.includes(w.step.fb), 'a wrong figure shows the math: ' + fb);
+    if (k === 1) { const fb = await p.textContent(`#px-${D} .px-fb`); assert.ok(fb.includes(w.step.fb), 'a wrong figure shows the math: ' + fb); assert.equal(await p.$$eval(`#px-${D} .px-clue`, (x) => x.length), 1, 'answered, the hint stays with the step');
       assert.ok(fb.includes('🔎 ' + slip[1]), '🔎 a common mistake is named: ' + fb); if (SHOTS) await p.screenshot({ path: SHOTS + 'r5-drill-wrong.png' }); }
     await p.click(`#px-${D} .px-next button`); }
   assert.ok(look.every((t) => /See the slide.*Day 1 · /.test(t.replace(/\s+/g, ' '))), '📖 each sum\'s slide, a Day 1 lesson: ' + JSON.stringify(look.slice(0, 2)));
   await p.waitForSelector(`#px-${D} .px-dr-done`);
-  assert.equal(await p.textContent(`#px-${D} .px-dr-done h3`), '🧮 Number drills: 5 of 6 right');
+  assert.equal(await p.textContent(`#px-${D} .px-dr-done h3`), '🧮 Number drills: 5 of 6 right · 💡 1 with a hint');
   assert.deepEqual(await p.$$eval(`#px-${D} .px-rv b`, (x) => x.map((y) => y.textContent)), ['2/3', '3/3'], 'what\'s right in each case');
   if (SHOTS) await p.screenshot({ path: SHOTS + 'r5-drill-done.png' });
   await p.click(`#px-${D} .px-rvw-open`); await p.waitForSelector(`#px-rvw-${D}[open]`);
   const rv = await p.$$eval(`#px-rvw-${D} .px-rvw-list > li`, (x) => x.map((y) => y.textContent.replace(/\s+/g, ' ')));
-  assert.equal(rv.length, 1); assert.match(rv[0], /You answered: \$[\d,]+\.\d\d/); assert.match(rv[0], / = \$[\d,]+\.\d\d/); assert.ok(rv[0].includes('🔎 ' + slip[1]), '🔎 and in the review'); assert.ok(!/Something wrong with this question/.test(rv[0]), 'no report form: the figures are drawn fresh');
+  assert.equal(rv.length, 1); assert.ok(rv[0].trim().startsWith('💡 With the hint'), 'the miss says the hint was open'); assert.match(rv[0], /You answered: \$[\d,]+\.\d\d/); assert.match(rv[0], / = \$[\d,]+\.\d\d/); assert.ok(rv[0].includes('🔎 ' + slip[1]), '🔎 and in the review'); assert.ok(!/Something wrong with this question/.test(rv[0]), 'no report form: the figures are drawn fresh');
   await p.keyboard.press('Escape'); await p.waitForTimeout(200);
   assert.equal((await win()).open, true, 'Escape closes the review, not the window');
   await p.click(`#px-${D} .px-go-b`); await p.waitForSelector('#px-lesson[open]'); await p.waitForTimeout(500);
@@ -234,9 +246,9 @@ const D = 'cs-drills', M = 'cs-mix';
 
   // 💾 4) progress.drills, after a reload; every drill opens on its day, its slides taught that day
   const saved1 = await p.evaluate(() => state.progress.drills);
-  assert.equal(saved1.runs, 1); assert.deepEqual(saved1.last, [5, 6]); assert.deepEqual(saved1.types, { square: [5, 6] });
+  assert.equal(saved1.runs, 1); assert.deepEqual(saved1.last, [5, 6, 1]); assert.deepEqual(saved1.types, { square: [5, 6, 1] }); assert.equal(saved1.hints, 1, '💡 the hints opened, in all');
   await p.waitForTimeout(1500); await p.reload(); await p.waitForSelector('#app main'); await p.waitForFunction(() => window.state && state.progress && state.progress.drills);
-  assert.deepEqual(await p.evaluate(() => state.progress.drills.types), { square: [5, 6] }, 'kept on the account');
+  assert.deepEqual(await p.evaluate(() => state.progress.drills.types), { square: [5, 6, 1] }, 'kept on the account');
   await p.evaluate(() => { COURSE.days.forEach((d) => { state.trainee.dayProgress[d.day] = Object.assign({}, state.trainee.dayProgress[d.day], { opened: true }); }); saveTrainee(); });
   await practicePage(); await p.click('.pxd-chip:has-text("Number drills")'); await p.waitForSelector('#px-win[open] .px-dr-grid');
   assert.match(await p.textContent('#px-win .px-dr-k[data-k="square"] small'), /5 of 6 right so far/);
@@ -379,8 +391,8 @@ const D = 'cs-drills', M = 'cs-mix';
   await a.evaluate((b) => LSHAdmin.batch(b), BATCH); await a.waitForSelector('.eash-kc-dr');
   const card = await a.evaluate(() => { const c = document.querySelector('.eash-kc-dr'); return { stats: [...c.querySelectorAll('.eash-kc-stats > span')].map((s) => s.textContent), rows: [...c.querySelectorAll('.eash-kc-drl li')].map((l) => ({ k: l.dataset.k, t: l.textContent.replace(/\s+/g, ' ').trim() })) }; });
   console.log('trainer sees:', JSON.stringify(card));
-  assert.deepEqual(card.stats, ['Drilled 1 of 1', `Drill rounds ${2 + all.length}`, 'Mixed reviews 2 by 1', 'Misses put right in a mix 5', 'Second looks kept 4 of 5']);
-  const sq = card.rows.find((r) => r.k === 'square'); assert.match(sq.t, /^\d+% 🧾 Square a lien ledger Day 1 lesson · \d+ of \d+ right · 1 trainee$/);
+  assert.deepEqual(card.stats, ['Drilled 1 of 1', `Drill rounds ${2 + all.length}`, '💡 Hints opened 1', 'Mixed reviews 2 by 1', 'Misses put right in a mix 5', 'Second looks kept 4 of 5']);
+  const sq = card.rows.find((r) => r.k === 'square'); assert.match(sq.t, /^\d+% 🧾 Square a lien ledger Day 1 lesson · \d+ of \d+ right · 💡 1 with a hint · 1 trainee$/);
   assert.match(card.rows.find((r) => r.k === 'medicare').t, /^100% 🏛 Medicare's final demand Day 3 lesson · 6 of 6 right · 1 trainee$/);
   assert.match(card.rows.find((r) => r.k === 'medicaid').t, /^100% 🏥 Medicaid's recovery formula Day 3 lesson · 8 of 8 right · 1 trainee$/);
   assert.match(card.rows.find((r) => r.k === 'closing').t, /^100% 🔍 Check the Closing Statement Day 5 lesson · 8 of 8 right · 1 trainee$/);
@@ -392,7 +404,7 @@ const D = 'cs-drills', M = 'cs-mix';
   await a.evaluate((id) => showAnswers(id), id); await a.waitForTimeout(800);
   const lines = await a.evaluate(() => [...document.querySelectorAll('.topic-list > li')].map((x) => x.textContent.replace(/\s+/g, ' ')).filter((t) => /^(🧮|🎲)/.test(t)));
   console.log('answers tab:', JSON.stringify(lines));
-  assert.match(lines[0] || '', new RegExp(`^🧮 Number drills \\(not graded\\): ${2 + all.length} rounds · last round 6 of 8 right · Square a lien ledger: \\d+ of \\d+ right · Liens or debts\\? 14 of 16 right`));
+  assert.match(lines[0] || '', new RegExp(`^🧮 Number drills \\(not graded\\): ${2 + all.length} rounds · last round 6 of 8 right · 💡 1 hint opened in all · Square a lien ledger: \\d+ of \\d+ right \\(💡 1 with a hint\\) · Liens or debts\\? 14 of 16 right`));
   assert.equal(lines[1], '🎲 Mixed reviews (not graded): 2 · last round 9 of 10 right · 5 of their check misses put right · 🗓 4 of 5 second looks kept');
   assert.deepEqual(errors, [], 'no page errors');
   await browser.close(); console.log('OK');
