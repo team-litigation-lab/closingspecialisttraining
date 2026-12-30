@@ -1132,12 +1132,13 @@ Object.assign(window.CS_PRACTICE, {
       {
         title: "A TRICARE lien",
         brief: ["Client: John Doe · Date of loss: 05/18/2026",
-          "John's wife is on active duty; John is covered as a dependent on TRICARE Select",
-          "The TRICARE Subrogation Contractor itemizes $5,531.00:",
-          "05/18/2026 Harborline Medical Center ER · $3,980.00",
-          "06/02/2026 Orthopedic follow-up · $1,240.00",
-          "05/19/2026 Pharmacy, pain medication · $96.00",
-          "03/02/2026 Routine dental cleaning · $215.00"],
+          "CMS note, health insurance: John's wife is on active duty; John is covered as a dependent on TRICARE Select.",
+          "Itemization, TRICARE Subrogation Contractor:",
+          "05/18/2026 · Harborline Medical Center ER · $3,980.00",
+          "06/02/2026 · Orthopedic follow-up · $1,240.00",
+          "05/19/2026 · Pharmacy, pain medication · $96.00",
+          "03/02/2026 · Routine dental cleaning · $215.00",
+          "Total · $5,531.00"],
         steps: [
           { t: "choice", who: "TRICARE Subrogation Contractor", line: "We need John to complete our injury questionnaire and keep us updated on the case.", q: "How do you respond?", options: [
             { a: "Decline: John doesn't have to help them", fb: "Beneficiaries must provide information and cooperate with TRICARE's efforts." },
@@ -1163,9 +1164,16 @@ Object.assign(window.CS_PRACTICE, {
       {
         title: "Pinecrest: from plan documents to the reduction",
         brief: ["Client: John Doe · Health insurance card: Pinecrest HMO, through his job at Tallgrass Freight",
-          "Pinecrest's letter asserts a $9,000.00 lien and quotes \"the plan's terms\".",
-          "The SPD, when it arrives: a fully insured group policy issued by Pinecrest HMO. The attorney confirms Nevada law governs the reduction, and Nevada applies the common fund doctrine.",
-          "Settlement: $50,000.00 · Attorney fee 35% ($17,500.00) · Case costs $2,500.00"],
+          "Lien letter, Pinecrest HMO:",
+          "· Lien asserted: $9,000.00",
+          "· Basis: quotes \"the plan's terms\"",
+          "Summary Plan Description, Pinecrest HMO:",
+          "· When it arrives, it shows: a fully insured group policy issued by Pinecrest HMO",
+          "CMS note, the reduction: The attorney confirms Nevada law governs the reduction, and Nevada applies the common fund doctrine.",
+          "Figures for the Net Sheet, John Doe's case:",
+          "Settlement · $50,000.00",
+          "· Attorney fee 35% · $17,500.00",
+          "Case costs · $2,500.00"],
         steps: [
           { t: "choice", q: "The card looks like a standard HMO card. What do you do first with Pinecrest's letter?", options: [
             { a: "Request the plan documents (the SPD) before negotiating", ok: true, fb: "Right. ERISA cards resemble standard HMO cards (US Airways v. McCutchen): the documents tell you what kind of plan it is and what its terms say." },
@@ -1193,9 +1201,10 @@ Object.assign(window.CS_PRACTICE, {
       {
         title: "PIP, UIM and Clearwater",
         brief: ["Another file. Client: John Doe · Total medical expenses: $16,500.00",
-          "John's PIP ($10,000.00 limit) paid first and is exhausted; his health plan, Clearwater Health, covered the rest",
-          "The at-fault driver's limits have been tendered and submitted, and John has a UIM claim on his own policy",
-          "Clearwater asserts a subrogation lien for what it paid."],
+          "CMS note, PIP and health plan: John's PIP ($10,000.00 limit) paid first and is exhausted; his health plan, Clearwater Health, covered the rest.",
+          "CMS note, liability: The at-fault driver's limits have been tendered and submitted, and John has a UIM claim on his own policy.",
+          "Lien letter, Clearwater Health:",
+          "· Asserts: a subrogation lien for what it paid"],
         steps: [
           { t: "number", q: "Under coordination of benefits, how much could Clearwater have paid without the two policies paying more than the total medical expenses?", answer: 6500, tol: 0.01, unit: "$", fb: "$16,500.00 − $10,000.00 = $6,500.00. PIP usually pays first; health insurance may cover the remaining costs, and neither pays more than the total." },
           { t: "choice", q: "You want PIP waived. What do you send, and to whom?", options: [

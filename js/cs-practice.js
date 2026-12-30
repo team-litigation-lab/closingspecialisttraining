@@ -22,10 +22,12 @@ window.CS_PRACTICE = {
       {
         title: "John Doe · Riverside Orthopedics",
         brief: ["Client: John Doe · DOB 04/18/1985 · DOL 06/03/2026 · Claim No. AC-552871 · Case No. 26-0418",
-          "Meds tab: Riverside Orthopedics, treating on a lien",
-          "Dates of service: 06/10/2026 – 09/22/2026 · Amount billed to date: $7,850.00",
-          "Riverside's billing office takes requests by e-mail: billing@riversideortho.example",
-          "Today: 11/26/2026"],
+          "Today: 11/26/2026",
+          "Meds tab, Riverside Orthopedics:",
+          "· Status: treating on a lien",
+          "· Dates of service: 06/10/2026 – 09/22/2026",
+          "· Amount billed to date: $7,850.00",
+          "· Requests by e-mail: billing@riversideortho.example"],
         steps: [
           { t: "choice", q: "You open John's file in the CMS to start the request. Where do you build the letter?", options: [
             { a: "Meds tab → Medical LOR & Lien Balance Verification → Lien BV for Provider and Lien Holder → the \"Lien BV v2 – Provider and Lien Holder (Date)\" template", ok: true, fb: "Right. Start from Riverside's entry in the Meds tab and use the Lien BV v2 template, so every request looks the same and nothing is left out." },
@@ -59,8 +61,10 @@ window.CS_PRACTICE = {
       {
         title: "John Doe · Coastal Pain Center (NPIM)",
         brief: ["Client: John Doe · DOL 06/03/2026",
-          "Lien holder: Coastal Pain Center, an NPIM provider · Treating doctor: Dr. Alvarez",
-          "Today: 11/26/2026"],
+          "Today: 11/26/2026",
+          "Meds tab, Coastal Pain Center:",
+          "· Lien holder: Coastal Pain Center, an NPIM provider",
+          "· Treating doctor: Dr. Alvarez"],
         steps: [
           { t: "fields", q: "Name the file. Remember the NPIM rule.", fields: [
             { label: "File name", re: "^med - coastal pain center ?\\(npim dr\\.? alvarez\\) - lien balance verification 11\\.26\\.2026 \\([a-z][a-z .'-]*\\)$", answer: "MED - Coastal Pain Center(NPIM Dr. Alvarez) - Lien Balance Verification 11.26.2026 (your first name)" }
@@ -90,10 +94,18 @@ window.CS_PRACTICE = {
       },
       {
         title: "John Doe · Two liens for one MRI",
-        brief: ["Two lien letters are on John's file for the same service:",
-          "Metro Imaging · DOS 07/15/2026 · MRI lumbar spine · Invoice #4471 · $2,400.00",
-          "RDG Holdings, LLC · \"Assignee of Metro Imaging\" · DOS 07/15/2026 · Invoice #4471 · $2,400.00",
-          "Today: 11/26/2026"],
+        brief: ["Client: John Doe",
+          "Today: 11/26/2026",
+          "Lien letter, Metro Imaging:",
+          "· Service: MRI lumbar spine",
+          "· DOS: 07/15/2026",
+          "· Invoice: #4471",
+          "· Amount: $2,400.00",
+          "Lien letter, RDG Holdings, LLC:",
+          "· Signs as: \"Assignee of Metro Imaging\"",
+          "· DOS: 07/15/2026",
+          "· Invoice: #4471",
+          "· Amount: $2,400.00"],
         steps: [
           { t: "number", q: "If both letters were paid as written, how much would leave John's settlement for this one MRI?", answer: 4800, tol: 0.01, unit: "$", fb: "$2,400.00 × 2 = $4,800.00: John would pay the same $2,400.00 bill twice. Only one lien holder is valid for one set of services." },
           { t: "choice", q: "What do you do first?", options: [
@@ -128,10 +140,10 @@ window.CS_PRACTICE = {
       {
         title: "Global Health Blue-Shield: Notice of Lien to final payoff",
         brief: ["Client: John Doe · Date of loss: 02/14/2026",
-          "Global Health Blue-Shield's Subrogation Dept. asserts a First-Priority Lien for DOS 02/14/2026 – 05/30/2026:",
-          "02/14/2026 Metro General ER · Emergency trauma care · $4,200.00",
-          "03/10/2026 Metropolis Radiology · MRI lumbar/cervical · $850.00",
-          "05/12/2026 Metro Surgical Ctr · Microdiscectomy (facility) · $6,150.00",
+          "Notice of Lien, Global Health Blue-Shield Subrogation Dept.: First-Priority Lien for DOS 02/14/2026 – 05/30/2026",
+          "02/14/2026 · Metro General ER · Emergency trauma care · $4,200.00",
+          "03/10/2026 · Metropolis Radiology · MRI lumbar/cervical · $850.00",
+          "05/12/2026 · Metro Surgical Ctr · Microdiscectomy (facility) · $6,150.00",
           "\"Do not issue settlement proceeds without a final payoff letter from this office.\""],
         steps: [
           { t: "number", q: "Check the plan's total. What does the lien come to?", answer: 11200, tol: 0.01, unit: "$", fb: "$4,200.00 + $850.00 + $6,150.00 = $11,200.00. It matches the notice's total, so save it in the health insurance tab and update the lien amount." },
@@ -171,10 +183,18 @@ window.CS_PRACTICE = {
       {
         title: "Peach State Health Plan: set up and audit",
         brief: ["New file. Client: John Doe · Date of loss: 03/14/2026",
-          "Intake MVA questionnaire: taken by ambulance to the ER · HI card: Peach State Health Plan, fully insured group policy GRP-41208",
-          "Six weeks later, Peach State's itemization claims $2,070.00:",
-          "03/14/2026 Emergency department · $1,240.00 · 03/28/2026 Orthopedic visit · $410.00",
-          "01/09/2026 Annual physical · $210.00 · 04/11/2026 Physical therapy · $210.00"],
+          "Intake MVA questionnaire, John Doe:",
+          "· Transported to the hospital: by ambulance to the ER",
+          "HI card, John Doe:",
+          "· Plan: Peach State Health Plan",
+          "· Coverage: fully insured group policy GRP-41208",
+          "Itemization, Peach State Health Plan:",
+          "· Received: six weeks after the file opened",
+          "03/14/2026 · Emergency department · $1,240.00",
+          "03/28/2026 · Orthopedic visit · $410.00",
+          "01/09/2026 · Annual physical · $210.00",
+          "04/11/2026 · Physical therapy · $210.00",
+          "Total claimed · $2,070.00"],
         steps: [
           { t: "order", q: "Put Peach State's setup in order, from the new case to the final lien.", items: [
             "Check the intake for the MVA questionnaire",
@@ -210,8 +230,7 @@ window.CS_PRACTICE = {
     scenarios: [
       {
         title: "The VA and TRICARE letters",
-        brief: ["Two more of John Doe's files:",
-          "File D · Intake: John was taken to the VA Medical Center after the accident and followed up at a VA clinic. No lien letter is on file yet.",
+        brief: ["File D · Intake: John was taken to the VA Medical Center after the accident and followed up at a VA clinic. No lien letter is on file yet.",
           "File E · John's spouse is active duty; John is covered by TRICARE. A TRICARE contractor letter asks for a completed DD Form 2527 (Statement of Personal Injury: Possible Third Party Liability)."],
         steps: [
           { t: "choice", q: "File D: John was treated at a VA facility, and there is no lien letter yet. What do you do?", options: [
@@ -253,10 +272,19 @@ window.CS_PRACTICE = {
     scenarios: [
       {
         title: "Square the bill and run the numbers",
-        brief: ["Client: John Doe · DOL 05/02/2026 · Gross settlement: $25,000.00",
-          "Attorney fee (33⅓%): $8,333.33 · Case costs: $650.00 · Other agreed lien (health plan): $2,100.00",
-          "Riverton Spine & Rehab ledger: charges $9,850.00 · PIP payment 08/14/2026 $2,000.00 · adjustment $450.00 · balance $7,400.00",
-          "PIP log, Riverton: 08/14/2026 $2,000.00 · 10/15/2026 $1,000.00"],
+        brief: ["Client: John Doe · DOL 05/02/2026 · Gross settlement: $25,000.00 · Fee agreement: 33⅓%",
+          "Figures for the Net Sheet, John Doe's case:",
+          "Attorney fee · $8,333.33",
+          "Case costs · $650.00",
+          "Agreed health plan lien · $2,100.00",
+          "Ledger, Riverton Spine & Rehab:",
+          "Charges · $9,850.00",
+          "08/14/2026 · PIP payment · −$2,000.00",
+          "Adjustment · −$450.00",
+          "Balance · $7,400.00",
+          "PIP log, Riverton Spine & Rehab:",
+          "08/14/2026 · PIP payment · $2,000.00",
+          "10/15/2026 · PIP payment · $1,000.00"],
         steps: [
           { t: "number", q: "Square Riverton's bill with the PIP log (charges − PIP − other payments − adjustments). What does John owe Riverton?", answer: 6400, tol: 0.01, unit: "$", fb: "$9,850.00 − $3,000.00 PIP − $0.00 − $450.00 = $6,400.00. The PIP log shows a second payment Riverton hasn't posted." },
           { t: "choice", q: "Riverton's ledger says $7,400.00. What do you do?", options: [
@@ -270,7 +298,10 @@ window.CS_PRACTICE = {
       },
       {
         title: "The call: Tammy Greer, Riverton Spine & Rehab",
-        brief: ["You're calling Riverton's billing office about John Doe's balance of $6,400.00.", "The max offer the attorney approved on the Net Sheet for Riverton is $4,600.00."],
+        brief: ["Client: John Doe · DOL 05/02/2026 · Gross settlement: $25,000.00",
+          "Net Sheet, approved by the attorney:",
+          "Riverton Spine & Rehab balance · $6,400.00",
+          "Max offer to Riverton · $4,600.00"],
         steps: [
           { t: "choice", who: "Tammy Greer", line: "Riverton Spine & Rehab billing, this is Tammy.", q: "How do you open?", options: [
             { a: "Give your name and firm, John Doe's full name and DOL, and say you're calling about a reduction of the balance on a settled case", ok: true, fb: "Right. Identify the client and DOL first, so she can find the account, then say why you're calling." },
@@ -305,9 +336,10 @@ window.CS_PRACTICE = {
       },
       {
         title: "The payoff letter",
-        brief: ["Riverton Spine & Rehab, letter dated 11/24/2026:",
+        brief: ["Client: John Doe · DOL 05/02/2026 · Gross settlement: $25,000.00",
+          "Payoff letter, Riverton Spine & Rehab, dated 11/24/2026:",
           "\"Riverton Spine & Rehab agrees to accept $4,500.00 as payment in full for services to John Doe, DOL 05/02/2026, provided payment is received within 30 days of the date of this letter.\"",
-          "Lakeside Chiropractic, John's other provider, has refused any reduction on its $1,200.00 bill, by phone, after your written request, and on supervisor review."],
+          "CMS note, Lakeside Chiropractic: Lakeside, John's other provider, has refused any reduction on its $1,200.00 bill, by phone, after your written request, and on supervisor review."],
         steps: [
           { t: "number", q: "By what percentage did you reduce Riverton's squared balance? (to two decimals)", answer: 29.69, tol: 0.02, unit: "%", fb: "($6,400.00 − $4,500.00) ÷ $6,400.00 = 29.69%: $1,900.00 more for John." },
           { t: "number", q: "Update the Net Sheet: settlement $25,000.00, fee $8,333.33, costs $650.00, health plan $2,100.00, Riverton $4,500.00, Lakeside $1,200.00. What is John's net?", answer: 8216.67, tol: 0.01, unit: "$", fb: "$25,000.00 − $8,333.33 − $650.00 − $2,100.00 − $4,500.00 − $1,200.00 = $8,216.67." },
@@ -605,8 +637,9 @@ window.CS_PRACTICE = {
     return `<div class="px-ch px-ch-${v}"><div class="px-ch-h">${head}</div><div class="px-say">${v === "call" ? "“" + E(st.line) + "”" : E(st.line)}</div></div>`;
   }
   // The case file: each brief line as it reads on the document (a "Name: value" line, a ledger line split at " · ", a quote).
+  // (a line that opens with "· " carries on the paper above it: the "· " isn't drawn)
   function fileLine(b){
-    const t = String(b);
+    const t = String(b).replace(/^·\s+/, "");
     if(/^["“]/.test(t)) return `<div class="px-dl px-dq">${E(t)}</div>`;
     const kv = /^([A-Z][A-Za-z'’ /&().-]{1,38}):\s+(.+)$/.exec(t);
     if(kv && !/ · /.test(kv[1])) return `<div class="px-dl px-kv"><span>${E(kv[1])}</span><b>${E(kv[2])}</b></div>`;
@@ -615,15 +648,14 @@ window.CS_PRACTICE = {
   }
   // 📂 The case file as documents: a scenario's brief, read line by line, becomes the papers on the trainee's desk
   // (a fax, an email, a letter or notice, a ledger, a release, an intake form, a CMS note), each drawn as it looks at work.
-  const DATE = /\b\d{2}\/\d{2}\/\d{4}\b/;
   function docKind(t){
     if(/^cms note\b/i.test(t)) return "note";   // ("CMS note, <subject>: …" is a CMS note whatever it mentions, shown without the label)
     if(/\bfax/i.test(t)) return "fax";
     if(/e-?mail|inbox|subject:/i.test(t)) return "email";
     if(/releas(e|or)|indemnif|hold harmless/i.test(t)) return "release";
     if(/ledger|\blog\b|eob|itemi[sz]ation|cost|statement|bill\b|net sheet|closing statement|gross settlement|payoff letters|asserts|lien for dos/i.test(t)) return "ledger";
-    if(/letter|notice|payoff|demand|agrees/i.test(t)) return "letter";
-    if(/questionnaire|intake|hi card|meds tab|form\b/i.test(t)) return "form";
+    if(/letter|notice|payoff|demand|agrees|statute|plan description/i.test(t)) return "letter";
+    if(/questionnaire|intake|hi card|insurance card|meds tab|\btab\b|form\b|\bw-2\b|retainer/i.test(t)) return "form";
     if(/call|phone|voicemail/i.test(t)) return "call";
     return "note";
   }
@@ -632,27 +664,36 @@ window.CS_PRACTICE = {
     const head = [], docs = [];
     sc.brief.forEach((b) => {
       const t = String(b);
-      if(/^(new file\.\s*)?client:|^today:/i.test(t) || (/^client\b/i.test(t) && !docs.length)) return head.push(t);
-      const cont = docs.length && (/^\d{2}\/\d{2}\/\d{4}\s/.test(t) || /^["“…]/.test(t) || /^[A-Z][\w &'.-]+\s·\s.*\$/.test(t) && docs[docs.length - 1].kind === "ledger");
+      if(/^((new|another) file\.\s*)?client:|^today:/i.test(t) || (/^client\b/i.test(t) && !docs.length)) return head.push(t);
+      const cont = docs.length && (/^·\s/.test(t) || /^\d{2}\/\d{2}\/\d{4}\s/.test(t) || /^["“…]/.test(t) || /^[A-Z][\w &'.-]+\s·\s.*\$/.test(t) && docs[docs.length - 1].kind === "ledger");
       if(cont) return docs[docs.length - 1].lines.push(t);
-      const kind = docKind(t), m = /^(.{3,70}?)(:|\s·\s|,\s(?=dated))/.exec(t);
-      docs.push({ kind, title: (m && !/^\d{2}\/\d{2}\/\d{4}$/.test(m[1].trim()) ? m[1] : t.slice(0, 48) + (t.length > 48 ? "…" : "")).replace(/^(fax|email|e-mail|letter|notice) from /i, "").replace(/^\w/, (c) => c.toUpperCase()), lines: [t] });
+      const kind = docKind(t), m = /^(.{3,70}?)(:|\s·\s|,\s(?=dated))/.exec(t), named = m && !/^\d{2}\/\d{2}\/\d{4}$/.test(m[1].trim());
+      // (raw: the name as the first line spells it, so a header that shows it can leave it off that line)
+      docs.push({ kind, raw: named ? m[1] : "", title: (named ? m[1] : t.slice(0, 48) + (t.length > 48 ? "…" : "")).replace(/^(fax|email|e-mail|letter|notice) from /i, "").replace(/^\w/, (c) => c.toUpperCase()), lines: [t] });
     });
     return { head, docs };
   }
+  const cap = (s) => String(s).replace(/^\w/, (c) => c.toUpperCase());
   function paper(d){
-    const [ic, label] = KIND[d.kind], date = (d.lines.join(" ").match(DATE) || [""])[0];
-    const from = (/from ([^,:·"]+)/i.exec(d.lines[0]) || /^([^:·,']+?)(?:'s|:| ·)/.exec(d.lines[0]) || ["", d.title])[1].trim();
-    const body = d.lines.map(fileLine).join("");
+    const [ic, label] = KIND[d.kind], l0 = d.lines[0];
+    // (the paper's own date: "dated" or "issued" on its first line, or the date that line opens with; never a date the paper only mentions)
+    const own = /\b(?:dated|issued) (\d{2}\/\d{2}\/\d{4})\b/i.exec(l0) || /^(?:cms note[^:]*:\s*)?(\d{2}\/\d{2}\/\d{4})\b/i.exec(l0), date = own ? own[1] : "";
+    const from = cap((/from ([^,:·"]+)/i.exec(l0) || /^([^:·,']+?)(?:'s|:| ·)/.exec(l0) || ["", d.title])[1].trim());
+    // (a header that already shows the paper's whole name isn't repeated on the first line: "Name:", "Name, dated …:" or "Name · " is left off it,
+    // and a figure left on its own is labelled from the name: "Final lien letter, X: $1.00" reads "Final lien: $1.00", "Case costs: $1.00" "Total: $1.00")
+    const rest = d.raw ? l0.slice(d.raw.length).replace(/^(,\s*dated \d{2}\/\d{2}\/\d{4})?\s*(:|·)\s*/i, "") : "", name = d.raw.split(",")[0].replace(/\s+(letter|ledger)$/i, "").trim();
+    const lines = d.raw && (d.kind === "form" || /^(letter|ledger|fax)$/.test(d.kind) && from.toLowerCase() === d.title.toLowerCase())
+      ? [/^[−–-]?\$\d/.test(rest) ? `${name.toLowerCase() === d.raw.trim().toLowerCase() ? "Total" : cap(name)}: ${rest}` : cap(rest)].filter((l) => l.trim()).concat(d.lines.slice(1)) : d.lines;
+    const body = lines.map(fileLine).join("");
     // (an email shows its sender once: the body is the message itself, and a subject that only repeats the sender isn't shown)
     if(d.kind === "email"){
-      const msg = d.lines.map((l, i) => i ? l : l.replace(/^e-?mail from [^:"]+:\s*/i, "").replace(/^["“]([^"”]*)["”]$/, "$1")).filter((l) => l.trim()), who = from.charAt(0).toUpperCase() + from.slice(1);
-      return `<div class="pp pp-email"><div class="pp-mailh"><b>${E(who)}</b><span>${E(date || "Today")}</span>${d.title.toLowerCase() === from.toLowerCase() ? "" : `<div class="pp-subj">${E(d.title)}</div>`}<small>to me ▾</small></div><div class="pp-b">${msg.map(fileLine).join("")}</div></div>`;
+      const msg = d.lines.map((l, i) => i ? l : l.replace(/^e-?mail from [^:"]+:\s*/i, "").replace(/^["“]([^"”]*)["”]$/, "$1")).filter((l) => l.trim());
+      return `<div class="pp pp-email"><div class="pp-mailh"><b>${E(from)}</b><span>${E(date || "Today")}</span>${d.title.toLowerCase() === from.toLowerCase() ? "" : `<div class="pp-subj">${E(d.title)}</div>`}<small>to me ▾</small></div><div class="pp-b">${msg.map(fileLine).join("")}</div></div>`;
     }
     if(d.kind === "fax") return `<div class="pp pp-fax"><div class="pp-faxh"><b>FAX TRANSMITTAL</b><span>From: ${E(from)}</span><span>Date: ${E(date || "—")}</span><span>Pages: 1 of 1</span></div><div class="pp-b">${body}</div></div>`;
     if(d.kind === "release") return `<div class="pp pp-release"><div class="pp-rh">SETTLEMENT AND RELEASE AGREEMENT</div><div class="pp-b">${body}</div><div class="pp-sig"><span>Releasor</span><span>Date</span></div></div>`;
     if(d.kind === "form") return `<div class="pp pp-form"><div class="pp-fh">${E(d.title)}</div><div class="pp-b">${body}</div></div>`;
-    if(d.kind === "note" || d.kind === "call") return `<div class="pp pp-note"><div class="pp-nh">🗂 CMS · Notes · ${E(date || "today")}</div><div class="pp-b">${d.lines.map((l, i) => i ? l : l.replace(/^cms note[^:]*:\s*/i, "")).map(fileLine).join("")}</div></div>`;
+    if(d.kind === "note" || d.kind === "call") return `<div class="pp pp-note"><div class="pp-nh">🗂 CMS · Notes · ${E(date || "today")}</div><div class="pp-b">${d.lines.map((l, i) => i ? l : cap(l.replace(/^cms note[^:]*:\s*/i, ""))).map(fileLine).join("")}</div></div>`;
     return `<div class="pp pp-letter"><div class="pp-lh"><b>${E(from)}</b><span>${E(date)}</span></div><div class="pp-b">${body}</div></div>`;
   }
   function trayHtml(id, sc, r, issued){

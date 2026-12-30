@@ -35,7 +35,7 @@ const cents = (s) => Number(String(s).replace(/[$,]/g, ''));
       const st = steps.find((s) => s.t === 'number' && /estimate the Final Demand/.test(s.q));
       const brief = sim.scenarios.flatMap((s) => s.brief || []).join('\n');
       const amt = (re) => { const m = re.exec(brief); assert.ok(m, `${label}: ${re} in the brief`); return cents(m[1]); };
-      const related = amt(/after the dispute (\$[\d,]+\.\d\d)/), gross = amt(/total settlement (\$[\d,]+\.\d\d)/), fee = amt(/attorney fee [^$]*(\$[\d,]+\.\d\d)/), costs = amt(/postage · (\$[\d,]+\.\d\d)/);
+      const related = amt(/after the dispute:? (\$[\d,]+\.\d\d)/i), gross = amt(/total settlement:? (\$[\d,]+\.\d\d)/i), fee = amt(/attorney fee[^$]*(\$[\d,]+\.\d\d)/i), costs = amt(/postage · (\$[\d,]+\.\d\d)/);
       const share = Math.round((fee + costs) / gross * 10000) / 10000;
       const taught = Math.round(related * (1 - share) * 100) / 100;
       const letter = cents(/amount due (\$[\d,]+\.\d\d)/.exec(JSON.stringify(steps))[1]);

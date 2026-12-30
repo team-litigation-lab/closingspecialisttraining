@@ -54,9 +54,17 @@
         title: "Report the case and dispute the Conditional Payment Letter",
         brief: [
           "Client: John Doe · DOB 04/22/1958 · Medicare Beneficiary Identifier (MBI) 1EG4-TE5-MK72 · Date of injury 03/14/2026 · rear-end collision",
-          "Proof of Representation form: signed by John Doe on 04/02/2026, authorizing LSH Law Firm to act for him with Medicare on this injury",
-          "Treatment ledger: Riverton General ER 03/14/2026 · Riverton Imaging MRI 04/09/2026 · Riverton PT 04/2026 to 06/2026 · Riverton Orthopedics follow-ups",
-          "Intake questionnaire: John has had type 2 diabetes for years, treated by Valley Endocrinology. Nothing about his eyes was hurt in the crash."
+          "Proof of Representation form, John Doe:",
+          "· Signed: by John Doe on 04/02/2026",
+          "· Authorizes: LSH Law Firm to act for him with Medicare on this injury",
+          "Treatment ledger, John Doe:",
+          "03/14/2026 · Riverton General ER",
+          "04/09/2026 · Riverton Imaging MRI",
+          "· 04/2026 to 06/2026 · Riverton PT",
+          "· Riverton Orthopedics follow-ups",
+          "Intake questionnaire, John Doe:",
+          "· Medical history: John has had type 2 diabetes for years, treated by Valley Endocrinology.",
+          "· Injuries: Nothing about his eyes was hurt in the crash."
         ],
         steps: [
           { t: "fields", issues: { title: "Case acknowledgment letter", kind: "letter", lines: ["Medicare recovery contractor: Case acknowledgment letter · dated 10/05/2026", "Beneficiary: John Doe · MBI 1EG4-TE5-MK72 · date of injury 03/14/2026", "Medicare case ID: 20261005-0042117", "We have opened a recovery case. Upload a Proof of Representation so we can share conditional payment information with your firm."] }, page: "Report a Case", src: "erisa-key#23", q: "Report John's injury case so the recovery contractor opens a Medicare recovery case. Enter what the file shows.", fields: [
@@ -99,9 +107,12 @@
         title: "Submit the settlement, check the Final Demand, pay it",
         brief: [
           "Client: John Doe · Medicare case ID 20261005-0042117 · related conditional payments after the dispute $8,150.00",
-          "Settlement release: executed 09/15/2026 · total settlement $60,000.00",
-          "Retainer: attorney fee 33⅓% · $20,000.00",
-          "Case costs ledger: records, filing fees and postage · $1,500.00"
+          "Release executed: 09/15/2026",
+          "· Total settlement: $60,000.00",
+          "Retainer agreement, John Doe:",
+          "· Attorney fee: 33⅓% · $20,000.00",
+          "Case costs ledger, John Doe's case:",
+          "· Records, filing fees and postage · $1,500.00"
         ],
         steps: [
           { t: "fields", issues: { title: "Final Demand letter", kind: "letter", lines: ["Medicare recovery contractor: Final Demand letter · dated 10/01/2026", "Medicare case ID 20261005-0042117 · beneficiary John Doe", "Total conditional payments $8,150.00 · procurement costs reduction $2,920.42 · amount due $5,229.58", "Payment is due within 60 days of the date of this letter. Interest is charged from the date of this letter on any amount not paid within 60 days.", "Make the check payable to Medicare and write the Medicare case ID on it."] }, page: "Settlement", src: "hs-essentials#48", q: "Submit the settlement information so Medicare issues its Final Demand.", fields: [
@@ -149,8 +160,13 @@
         site: FILINGS,
         brief: [
           "Client: John Doe · DOL 03/14/2026 · employed by Hartwell Logistics, Inc.",
-          "Health insurance card: Hartwell Logistics Employee Health Plan · Group 77120 · Administered by Summit Benefit Administrators",
-          "Employer details from the W-2: Hartwell Logistics, Inc. · EIN 58-2210947"
+          "Health insurance card, John Doe:",
+          "· Plan: Hartwell Logistics Employee Health Plan",
+          "· Group: 77120",
+          "· Administered by: Summit Benefit Administrators",
+          "W-2, John Doe:",
+          "· Employer: Hartwell Logistics, Inc.",
+          "· Employer EIN: 58-2210947"
         ],
         steps: [
           { t: "fields", issues: { title: "Form 5500 filing list", kind: "ledger", lines: ["Form 5500 filings: Hartwell Logistics, Inc. · EIN 58-2210947 · plan year 2025", "Plan 501 · Hartwell Logistics Employee Health Plan · filed 07/28/2026", "Plan 001 · Hartwell Logistics 401(k) Savings Plan · filed 07/28/2026"] }, page: "Search Filings", q: "Search for John's employer's plan filings.", fields: [
@@ -188,10 +204,16 @@
         site: TPA,
         brief: [
           "Client: John Doe · member ID MBR-448210 · DOL 03/14/2026 · Hartwell Logistics Employee Health Plan (self-funded)",
-          "Letter of Representation: signed by John Doe 04/02/2026",
-          "HIPAA Authorization: signed by John Doe 04/02/2026",
-          "Settlement release: executed 09/15/2026 · total settlement $60,000.00 (the at-fault driver's policy limits) · attorney fee $20,000.00 · costs $1,500.00",
-          "Attorney's note, 10/02/2026: you may accept up to $6,000.00 on the Summit lien. Anything over that comes to me."
+          "Letter of Representation, John Doe:",
+          "· Signed: by John Doe on 04/02/2026",
+          "HIPAA Authorization form, John Doe:",
+          "· Signed: by John Doe on 04/02/2026",
+          "Release executed: 09/15/2026",
+          "· Total settlement: $60,000.00, the at-fault driver's policy limits",
+          "Figures for the Net Sheet, John Doe's case:",
+          "Attorney fee · $20,000.00",
+          "Case costs · $1,500.00",
+          "CMS note, Summit lien, dated 10/02/2026: From the attorney: you may accept up to $6,000.00 on the Summit lien. Anything over that comes to me."
         ],
         steps: [
           { t: "fields", issues: { title: "Claim acknowledgment", kind: "letter", lines: ["Summit Benefit Administrators: Claim acknowledgment · dated 10/05/2026", "Member: John Doe · MBR-448210 · date of loss 03/14/2026 · claim SBA-SUB-77341", "Upload a Letter of Representation and a HIPAA authorization to discuss this claim."] }, page: "Open a Claim", q: "Open John's subrogation claim on the portal.", fields: [
@@ -257,9 +279,14 @@
         title: "Find the case and dispute the claims history",
         brief: [
           "Client: John Doe · Medicaid ID 9904417231 · DOL 03/14/2026 · hit by a car as a pedestrian",
-          "Notice of Lien: State Medicaid Third Party Liability Unit · dated 05/01/2026 · lien asserted $48,200.00",
-          "Treatment ledger: Riverton General trauma surgery and inpatient stay 03/14/2026 to 03/22/2026 · Riverton Rehab inpatient rehabilitation 04/2026",
-          "Intake questionnaire: John has asthma (inhalers since childhood). His last dental cleaning was in February."
+          "Notice of Lien, State Medicaid Third Party Liability Unit, dated 05/01/2026:",
+          "· Lien asserted: $48,200.00",
+          "Treatment ledger, John Doe:",
+          "03/14/2026 to 03/22/2026 · Riverton General · Trauma surgery and inpatient stay",
+          "· 04/2026 · Riverton Rehab · Inpatient rehabilitation",
+          "Intake questionnaire, John Doe:",
+          "· Medical history: John has asthma (inhalers since childhood).",
+          "· Dental: His last dental cleaning was in February."
         ],
         steps: [
           { t: "fields", issues: { title: "Claims history printout", kind: "ledger", lines: ["State Medicaid TPL Unit: Claims history printout · recipient John Doe · Medicaid ID 9904417231 · dated 10/26/2026", "03/14/2026 to 03/22/2026 · Riverton General · trauma surgery and inpatient stay · $39,800.00", "04/2026 · Riverton Rehab · inpatient rehabilitation · $7,600.00", "12/2025 · Valley Pharmacy · asthma inhaler refills · $480.00", "02/2026 · Valley Dental · dental cleaning · $320.00", "Total paid: $48,200.00"] }, page: "Case Search", q: "Find John's recovery case on the portal.", fields: [
@@ -290,9 +317,13 @@
         title: "Report the settlement and work the formula",
         brief: [
           "Client: John Doe · Medicaid ID 9904417231 · Medicaid's related payments after the dispute $47,400.00",
-          "Settlement release: executed 10/20/2026 · total settlement $90,000.00 (the at-fault driver's policy limits)",
-          "Case costs ledger: taxable costs $1,500.00",
-          "State recovery statute (Florida-style formula): attorney fees are deemed 25% of the recovery. After the fees and taxable costs, Medicaid recovers half of what remains, but never more than it paid."
+          "Release executed: 10/20/2026",
+          "· Total settlement: $90,000.00, the at-fault driver's policy limits",
+          "Case costs ledger, John Doe's case:",
+          "Taxable costs · $1,500.00",
+          "State recovery statute, Florida-style formula:",
+          "· Attorney fees are deemed 25% of the recovery.",
+          "· After the fees and taxable costs, Medicaid recovers half of what remains, but never more than it paid."
         ],
         steps: [
           { t: "fields", page: "Settlement", src: "guide:d3-medicaid-guide#The Medicaid lien, step by step", q: "Report the settlement to the state.", fields: [
