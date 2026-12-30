@@ -427,22 +427,26 @@ function rowFor(cells, p){
 function checkSheet(stage){
   const c = CASE(), w = W(), cells = w.sheet.cells, o = sheetCalc(cells), x = expected(c, w, stage);
   const items = [
-    { what: "Settlement amount", got: o.gross, want: x.gross, why: `${c.settlements.map((s) => `${s.type} ${money(s.amount)}`).join(" + ")}. PIP is not recovery.` },
-    { what: "Attorney fees", got: o.fee, want: x.fee, why: `${c.fee.pct} of the settlement. ${c.fee.why} For one-third, type 33⅓% or 1/3 (33.33% gives a different figure).` },
+    // (why: where to look; full: the worked answer, shown only with "Show me (no credit)", as in Lien Negotiator's desk)
+    { what: "Settlement amount", got: o.gross, want: x.gross, why: "Every settlement on file (the offer and release letters), added up. PIP is not recovery.", full: `${c.settlements.map((s) => `${s.type} ${money(s.amount)}`).join(" + ")}. PIP is not recovery.` },
+    { what: "Attorney fees", got: o.fee, want: x.fee, why: "The fee tier in the retainer on file, and whether a lawsuit was filed. For one-third, type 33⅓% or 1/3 (33.33% gives a different figure).", full: `${c.fee.pct} of the settlement. ${c.fee.why} For one-third, type 33⅓% or 1/3 (33.33% gives a different figure).` },
     { what: "Total expenses", got: o.exp, want: x.costs, why: "Every cost on the Case Cost Ledger." }
   ];
   x.rows.forEach((y) => {
     const r = rowFor(cells, y.p);
     const got = !r ? 0 : stage === "initial" ? (r.k === "M" ? o["M" + r.i + "bal"] : num(cells["N" + r.i + "bal"])) : num(cells[r.k + r.i + "red"]);
     if(!r && y.want === 0) return;
-    items.push({ what: `${y.p.name}${stage === "initial" ? " · balance owed" : " · agreed reduction"}`, got, want: y.want, missing: !r,
+    items.push({ what: `${y.p.name}${stage === "initial" ? " · balance owed" : " · agreed reduction"}`, payee: true, got, want: y.want, missing: !r,
       why: stage === "initial" ? (y.p.lien ? "The lien or payoff on the letter on file." : y.p.onFile && y.p.onFile.reconcile ? "Total charges less the PIP payments on the PIP log (the provider's ledger hasn't posted them all) and any adjustments." : "Total charges less the payments and adjustments on the bill on file.")
         : (y.want === 0 ? "$0.00: waived, or nothing is owed." : reducible(y.p) && w.got.approved[y.p.id] != null ? (formulaLien(y.p) ? (/medicare/i.test(y.p.type) ? "Medicare's Final Demand: its procurement-cost formula, not a negotiation." : "The statute's figure: the lien's share of the fees and costs.") : "The amount the payee agreed to in writing (its reply).") : y.p.reduce && y.p.reduce.policy === "contract" ? "The updated payoff: funding companies don't reduce." : y.p.reduce && y.p.reduce.policy === "statute" ? "A statutory lien: paid in full." : "Its current balance (no reduction agreed).") });
   });
   items.push({ what: stage === "initial" ? "Total balances owed (medical + non-medical)" : "Total agreed (medical + non-medical)", got: stage === "initial" ? r2(o.medBal + o.nonBal) : r2(o.medRed + o.nonRed), want: x.total, why: "The sum of the rows." });
   items.push({ what: x.netLabel, got: stage === "initial" ? o.netBefore : o.net, want: x.net, why: "Settlement – fees – expenses – medical – non-medical." });
-  items.forEach((i) => { i.ok = !i.missing && Math.abs(i.got - i.want) < 0.005; });
-  w.checks[stage] = { at: new Date().toISOString(), passed: items.filter((i) => i.ok).length, total: items.length, ok: items.every((i) => i.ok) };
+  // 🔎 "Show me (no credit)": a line whose figure the trainee asked to see still ties out on the sheet, but earns no credit in
+  // the grade (passed counts only the lines they got themselves). A Check never shows a figure (or a payee's name) on its own.
+  const rv = w.reveal || {};
+  items.forEach((i) => { i.ok = !i.missing && Math.abs(i.got - i.want) < 0.005; i.revealed = !!rv[stage + "|" + i.what]; });
+  w.checks[stage] = { at: new Date().toISOString(), passed: items.filter((i) => i.ok && !i.revealed).length, total: items.length, ok: items.every((i) => i.ok), revealed: items.filter((i) => i.revealed).length };
   save();
   return items;
 }
@@ -948,7 +952,17 @@ function vSheet(c, w){
   const cells = w.sheet.cells, o = sheetCalc(cells);
   const inp = (k, cls, ph) => `<input class="ld-in ${cls || ""}" data-k="${k}" value="${E(cells[k] != null ? cells[k] : "")}"${ph ? ` placeholder="${E(ph)}"` : ""}>`;
   const out = (k) => `<output data-o="${k}">${money(o[k])}</output>`;
-  const res = (stage) => { const r = UI.checks[stage]; return r ? `<div class="ld-check"><b>${r.every((i) => i.ok) ? "✓ Your sheet ties out" : `${r.filter((i) => i.ok).length} of ${r.length} tie out`}</b><ul>${r.map((i) => `<li class="${i.ok ? "ok" : "miss"}">${i.ok ? "✓" : "✗"} ${E(i.what)}: ${i.ok ? money(i.want) : i.missing ? `no row for it (put the name in the Provider / Entity column)` : `${money(i.got)}, the file says ${money(i.want)}`}${i.ok ? "" : ` <small>${E(i.why)}</small>`}</li>`).join("")}</ul></div>` : (w.checks[stage] ? `<p class="ld-muted">Last check (${stage}): ${w.checks[stage].passed}/${w.checks[stage].total}</p>` : ""); };
+  // A line that doesn't tie out says so and why (where to look), never the figure: the figure, and a missing payee's name, show
+  // only after "Show me (no credit)", and that line then earns nothing in the grade (checkSheet).
+  const reveal = (stage, i) => `<button class="btn btn-sm btn-ghost" onclick="LNDesk.reveal('${stage}','${E(String(i.what).replace(/'/g, ""))}')">Show me (no credit)</button>`;
+  const line = (stage, i) => {
+    const label = i.payee && i.missing && !i.revealed ? "A payee on the file" : i.what;
+    const body = i.ok ? money(i.want) + (i.revealed ? " <small>(shown: no credit)</small>" : "")
+      : i.revealed ? (i.missing ? `no row for it: the file says ${money(i.want)} (put the name in the Provider / Entity column)` : `${money(i.got)}: the file says ${money(i.want)}`)
+      : i.missing ? `has no row on your sheet: check every bill, lien letter and payoff on file` : `${money(i.got)} doesn't tie out`;
+    return `<li class="${i.ok ? "ok" : "miss"}">${i.ok ? "✓" : "✗"} ${E(label)}: ${body}${i.ok ? "" : ` <small>${E(i.revealed && i.full ? i.full : i.why)}</small>${i.revealed ? "" : " " + reveal(stage, i)}`}</li>`;
+  };
+  const res = (stage) => { const r = UI.checks[stage]; return r ? `<div class="ld-check"><b>${r.every((i) => i.ok) ? "✓ Your sheet ties out" : `${r.filter((i) => i.ok).length} of ${r.length} tie out`}</b><ul>${r.map((i) => line(stage, i)).join("")}</ul></div>` : (w.checks[stage] ? `<p class="ld-muted">Last check (${stage}): ${w.checks[stage].passed}/${w.checks[stage].total}</p>` : ""); };
   const med = Array.from({ length: MED_ROWS() }, (_, j) => j + 1), non = Array.from({ length: NON_ROWS }, (_, j) => j + 1);
   // 📊 Laid out like Google Sheets: a menu bar, a formula bar, lettered columns, numbered rows and a tab per sheet.
   // Each row is a list of cells [html, span, class]; a cell's address (A1…) follows from the spans.
@@ -1115,6 +1129,7 @@ window.LNDesk = {
   },
   saveDraft(){ save(); window.render(); window.toast("Draft saved."); },
   check(stage){ UI.checks[stage] = checkSheet(stage); window.render(); },
+  reveal(stage, what){ const w = W(); w.reveal = Object.assign({}, w.reveal || {}); const it = (UI.checks[stage] || []).find((i) => String(i.what).replace(/'/g, "") === what); if(!it) return; w.reveal[stage + "|" + it.what] = true; UI.checks[stage] = checkSheet(stage); window.render(); },
   // the trainer's view of one trainee's desk (Admin)
   summary(rec, progRec){ const d = (progRec || {}).desk; if(!d || !d.cases) return null; const id = d.caseId, w = d.cases[id]; if(!w) return null;
     return { caseId: id, emails: (w.mail || []).length, initial: w.checks.initial, final: w.checks.final, signed: !!(w.got || {}).signed, exec: !!(w.got || {}).exec, grade: w.grade || null }; }
