@@ -218,14 +218,15 @@ function kcsHtml(k){
     </article>`; }).join("")}${drillsHtml(list)}</div>`;
 }
 // 🧮 Number drills and 🎲 mixed reviews (js/cs-practice.js, not graded): who practised, how often, and what's right in each
-// calculation across the batch (progress:<id> drills: { runs, types: { <drill>: [right, tried] } } and mix: { runs, fixed })
+// calculation across the batch (progress:<id> drills: { runs, types: { <drill>: [right, tried] } } and mix: { runs, fixed, looks, kept }:
+// 🗓 the second looks, misses put right a day or more before, dealt and got right again)
 function drillsHtml(list){
   const kinds = window.CSPractice && window.CSPractice.kinds ? window.CSPractice.kinds() : [];
   if(!kinds.length) return "";
   const P = (r) => (S().progress || {})[r.id] || {}, ok = (x) => x && typeof x === "object" && fin(Number(x.runs)) && Number(x.runs) > 0;
   const dr = list.map((r) => P(r).drills).filter(ok), mx = list.map((r) => P(r).mix).filter(ok), tot = (a, f) => a.reduce((n, x) => n + (fin(Number(x[f])) ? Number(x[f]) : 0), 0);
   return `<article class="eash-kc eash-kc-dr"><h4>🧮 Number drills &amp; 🎲 mixed reviews <small>fresh figures, and questions across days · not graded</small></h4>
-    <div class="eash-kc-stats"><span>Drilled <b>${dr.length}</b> of ${list.length}</span><span>Drill rounds <b>${tot(dr, "runs")}</b></span><span>Mixed reviews <b>${tot(mx, "runs")}</b> by ${mx.length}</span><span>Misses put right in a mix <b>${tot(mx, "fixed")}</b></span></div>
+    <div class="eash-kc-stats"><span>Drilled <b>${dr.length}</b> of ${list.length}</span><span>Drill rounds <b>${tot(dr, "runs")}</b></span><span>Mixed reviews <b>${tot(mx, "runs")}</b> by ${mx.length}</span><span>Misses put right in a mix <b>${tot(mx, "fixed")}</b></span><span>Second looks kept <b>${tot(mx, "kept")}</b>${tot(mx, "looks") ? ` of ${tot(mx, "looks")}` : ""}</span></div>
     <p class="eash-kc-h">Right, by calculation (every round in the batch)</p><ol class="eash-kc-miss eash-kc-drl">${kinds.map((x) => {
       const g = dr.map((d) => (d.types || {})[x.k]).filter((t) => Array.isArray(t) && fin(t[0]) && fin(t[1]) && t[1] > 0), right = g.reduce((a, t) => a + t[0], 0), n = g.reduce((a, t) => a + t[1], 0), pc = n ? Math.round(100 * right / n) : null;
       return `<li data-k="${E(x.k)}"><span class="eash-drl-pc ${tone(pc)}">${fin(pc) ? pc + "%" : "—"}</span> ${E(x.icon + " " + x.name)} <small class="eash-kc-gave">Day ${x.day} lesson · ${n ? `${right} of ${n} right · ${g.length} trainee${g.length === 1 ? "" : "s"}` : "not drilled yet"}</small></li>`; }).join("")}</ol></article>`;

@@ -2,6 +2,8 @@
 //   1) a Knowledge Check answered partly by keys (an answer's number, then Enter); each miss keeps the answer given
 //   2) its practice round: the questions missed, ungraded, each with its lesson a click away (📖 See the slide / guide)
 //   3) after a reload: the pill gives the best score, and 📋 Review the N you missed last time shows the answers given
+//   3b) 🎯 a part: the result card's part chips and the intro's (the last attempt by part) each practise their part: every
+//      question in it, in a new order, not graded; a reload keeps the round, and its result card offers the part again
 //   4) a simulation (Day 5's closing call, on the trainee's own case): a step missed in each scenario, then its practice
 //      round, where each step keeps its scenario's case file and call as they were; and every simulation's lesson links resolve
 //   4b) a desk job's review that comes back late (the trainee is in a simulation by then) leaves the answer being typed there
@@ -53,6 +55,11 @@ const LAST = 'Rnd' + Math.random().toString(36).slice(2, 7), BATCH = 'B' + Strin
   console.log('record:', rec.best, rec.missed.map((x) => x.length).join(','), JSON.stringify(rec.missed[0]));
   assert.equal(rec.missed.length, WRONG.length); assert.ok(rec.missed.every((x) => x.length === 3 && typeof x[2] === 'string' && x[2].length), 'each miss keeps the answer given');
   assert.match(await p.textContent(`#px-${KC} .px-done-go`), new RegExp(`Practice the ${WRONG.length} you missed`));
+  // (each part on the result card is a chip that practises it)
+  const parts = await p.evaluate((id) => { const m = COURSE.days.flatMap((d) => d.modules).find((x) => x.id === id); return CSPractice.sims()[m.sim].scenarios.map((sc) => ({ title: sc.title, qs: sc.steps.map((st) => st.q) })); }, KC);
+  const chips = await p.$$eval(`#px-${KC} .px-done .px-kc-parts button.px-kc-part`, (b) => b.map((x) => ({ si: +x.dataset.si, t: x.textContent.replace(/\s+/g, ' ').trim(), click: x.getAttribute('onclick') })));
+  console.log('result card parts:', JSON.stringify(chips));
+  assert.equal(chips.length, parts.length, 'a chip for each part'); assert.ok(chips.every((c, i) => c.si === i && c.t.startsWith(parts[i].title) && /🎯 Practice$/.test(c.t) && c.click.includes(`CSPractice.part('${KC}', ${i})`)), 'each practises its part');
   // 🎯 2) its practice round: the lesson under each question (a click opens it), answered by keys
   await p.click(`#px-${KC} button:has-text("Practice the")`);
   let looked = 0;
@@ -77,6 +84,30 @@ const LAST = 'Rnd' + Math.random().toString(36).slice(2, 7), BATCH = 'B' + Strin
   assert.equal(last.length, WRONG.length); assert.ok(last.every((x) => /^✗ You answered: ./.test(x.you)), 'each shows the answer given');
   assert.deepEqual(last.map((x) => x.q), missed.map((st) => st.q).sort((a, b) => 0) && last.map((x) => x.q), 'the questions');
   if (SHOTS) await p.screenshot({ path: SHOTS + 'r3-last-review.png' }); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+
+  // 🎯 3b) a part: the intro gives the last attempt by part (its questions right), and each chip practises its part
+  const sizes = parts.map((x) => x.qs.length), partOfIx = (i) => { let n = i; for (const [si, z] of sizes.entries()) { if (n < z) return si; n -= z; } return -1; };
+  const want = parts.map((x, si) => `${x.title} ${sizes[si] - WRONG.filter((i) => partOfIx(i) === si).length}/${sizes[si]} 🎯 Practice`);
+  const introParts = await p.$$eval(`#px-${KC} .px-kc-last button.px-kc-part`, (b) => b.map((x) => x.textContent.replace(/\s+/g, ' ').trim()));
+  console.log('the intro\'s parts:', JSON.stringify(introParts)); assert.deepEqual(introParts, want, 'the last attempt, by part (a first attempt asks them as written)');
+  assert.match(await p.textContent(`#px-${KC} .px-kc-last .px-kc-lab`), /^Your last attempt, by part:$/);
+  const weak = parts.map((x, si) => [WRONG.filter((i) => partOfIx(i) === si).length, si]).sort((a, b) => b[0] - a[0])[0][1];
+  if (SHOTS) await p.screenshot({ path: SHOTS + 'r6-kc-intro-parts.png' });
+  await p.click(`#px-${KC} .px-kc-last button.px-kc-part[data-si="${weak}"]`); await p.waitForSelector(`#px-${KC} .px-q`);
+  const pr0 = await where(KC); assert.equal(pr0.n, sizes[weak], 'every question in the part'); assert.ok(pr0.drill, 'a practice round');
+  assert.equal(await p.textContent(`#px-${KC} .px-pill-drill`), `🎯 ${parts[weak].title} · not graded`);
+  const asked = [];
+  for (let j = 0; j < 3; j++) { asked.push((await where(KC)).step.q); await answer(KC, false); }
+  await p.waitForTimeout(1500); await p.reload(); await p.waitForSelector('#app main'); await p.waitForFunction(() => window.state && state.progress && state.progress.practice); await open(KC);
+  assert.equal((await where(KC)).at, 3, 'a reload keeps the part round where it was'); assert.equal(await p.textContent(`#px-${KC} .px-pill-drill`), `🎯 ${parts[weak].title} · not graded`);
+  for (;;) { const w = await where(KC); if (w.at >= w.n) break; asked.push(w.step.q); await answer(KC, false); }
+  assert.deepEqual(asked.slice().sort(), parts[weak].qs.slice().sort(), 'the part\'s questions, each once');
+  assert.notDeepEqual(asked, parts[weak].qs, 'in a new order');
+  assert.equal(await p.textContent(`#px-${KC} .px-done h3`), `🎯 ${parts[weak].title}: ${sizes[weak]} of ${sizes[weak]} right`);
+  assert.match(await p.textContent(`#px-${KC} .px-done-go`), new RegExp(`🎯 ${parts[weak].title} again`));
+  const rec2 = await p.evaluate((id) => state.progress.practice[id], KC); assert.equal(rec2.runs, 1, 'not graded'); assert.equal(rec2.best, rec.best);
+  if (SHOTS) await p.screenshot({ path: SHOTS + 'r6-part-done.png' });
+  assert.match(await p.getAttribute(`#px-${KC} .px-done-go button:has-text("${parts[weak].title} again")`, 'onclick'), new RegExp(`CSPractice\\.part\\('${KC}', ${weak}\\)`), 'the part again');
 
   // 🎯 4) a simulation: one step missed in each scenario (after its first), then its practice round
   await openSim(SIM);

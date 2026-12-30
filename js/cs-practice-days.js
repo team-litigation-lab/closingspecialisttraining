@@ -66,10 +66,12 @@
   window.viewPracticeLab = function(){
     if(window.CSJobs) CSJobs.sync();
     const ds = days(), n = current(), d = ds.find((x) => x.day === n), desk = HAS_DESK();
+    // (🗓 the 🎲 chip says when second looks are ready: misses put right a day or more ago)
+    const looks = window.CSPractice && CSPractice.looks ? CSPractice.looks() : 0;
     // (✉️ Email with ✍️ Drafts and the 📁 Case File tab: no Drafting Tool, Case File or Case Profile chip, as on the Practice Lab's 🧰 Your tools)
     const anyDay = (desk ? [["✉️", "Email", "goto('desk');LNDesk.tab('mail')", withMail(true, true)], ["📊", "Net Sheet", "goto('desk');LNDesk.tab('sheet')"]] : [])
       // 🧮 the job's sums on fresh figures, 🎲 questions from the checks taken, across days (js/cs-practice.js: each in a window, not graded)
-      .concat(window.CSPractice && CSPractice.drills ? [["🧮", "Number drills", "CSPractice.drills()", "fresh figures"], ["🎲", "Mixed review", "CSPractice.mix()", "your checks"]] : []);
+      .concat(window.CSPractice && CSPractice.drills ? [["🧮", "Number drills", "CSPractice.drills()", "fresh figures"], ["🎲", "Mixed review", "CSPractice.mix()", looks ? `🗓 ${looks} second look${looks === 1 ? "" : "s"}` : "your checks"]] : []);
     const tabs = ds.map((x) => { const ms = labMods(x), done = ms.filter((m) => labStatus(m).cls === "st-done").length;
       return `<button type="button" class="pxd-tab${x.day === n ? " on" : ""}${locked(x) ? " pxd-locked" : ""}" role="tab" aria-selected="${x.day === n}" onclick="CSLabDay.pick(${x.day})"><b>${locked(x) ? "🔒 " : ""}Day ${x.day}</b><small>${esc(x.title)}</small><i>${state.isAdmin && !state.traineeView ? `${ms.length} activit${ms.length === 1 ? "y" : "ies"}` : `${done} / ${ms.length} done`}</i></button>`; }).join("");
     const mods = d ? labMods(d) : [], tools = d && !locked(d) ? toolsOf(d) : [];

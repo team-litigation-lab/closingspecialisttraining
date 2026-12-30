@@ -93,6 +93,7 @@ const LAST = 'Hub' + Math.random().toString(36).slice(2, 7), BATCH = 'B' + Strin
   assert.equal((await where(KC)).n, 4, 'all again: every question missed');
   await finishRound(KC, () => false);
   const kcNow = await rec(KC); assert.deepEqual([kcNow.practiced.length, kcNow.runs, kcNow.best], [4, 1, kcRec.best], 'practice rounds are not graded');
+  assert.deepEqual(Object.keys(kcNow.fixedAt || {}).sort(), kcNow.practiced.slice().sort(), '🗓 each miss put right has the day it was put right, for its second look');
 
   // 📋 3) after a reload: the intro and the last attempt's review tick off what's now right in practice
   await p.reload(); await p.waitForSelector('#app main'); await p.waitForFunction(() => window.state && state.progress && state.progress.practice); await open(KC);
@@ -158,7 +159,7 @@ const LAST = 'Hub' + Math.random().toString(36).slice(2, 7), BATCH = 'B' + Strin
   console.log('after reload:', JSON.stringify(kept)); assert.deepEqual(kept.sent, [`🚩 Reported to your trainer: The question is unclear · “${NOTE}”`]); assert.equal(kept.forms, SW.length - 1);
   await p.keyboard.press('Escape'); await p.waitForTimeout(200);
   await open(KC); await p.click(`#px-${KC} .px-kc-intro button.btn-primary`); await finishRound(KC, () => false);
-  const retook = await rec(KC); assert.deepEqual([retook.runs, retook.missed.length, retook.practiced], [2, 0, undefined], 'a graded retake starts over');
+  const retook = await rec(KC); assert.deepEqual([retook.runs, retook.missed.length, retook.practiced, retook.fixedAt, retook.looked], [2, 0, undefined, undefined, undefined], 'a graded retake starts over (its ticks and 🗓 second looks too)');
   await practicePage(); pn = await panel(); assert.deepEqual(pn.rows.map((r) => r.id), [SIM], 'the check leaves the list once nothing is missed');
 
   // 👩‍🏫 7) the trainer: the report under 📊 Checks & Simulations
