@@ -162,6 +162,7 @@ button.kpi{cursor:pointer;} button.kpi:hover{border-color:var(--ac-amber);}
 .player .stage-banner,.player .stage-chiprow{display:none !important;}
 /* View 2: ACTIVITY & TASK SEQUENCE (35%) beside TODAY'S FOCUS (65%) */
 .stage-agenda .ag{grid-template-columns:minmax(0,35fr) minmax(0,65fr) !important;}
+@media (max-width:900px){ .stage-agenda .ag{grid-template-columns:minmax(0,1fr) !important;} }
 .stage-agenda .ag-seq{background:var(--ac-navy2) !important;}
 .stage-agenda .ag-n{color:var(--ac-amber) !important;font-weight:800 !important;}
 .stage-agenda .ag-tag-a{background:var(--ac-amber) !important;color:var(--ac-navy) !important;}

@@ -48,9 +48,11 @@ const IS_LAB = (m) => m.kind === "practice" && !IS_KC(m);
 const dpOf = (d, rec) => ((rec || {}).dayProgress || {})[d.day] || ((rec || {}).dayProgress || {})[String(d.day)] || {};
 function kcPassed(m, prog){ const x = ((prog || {}).practice || {})[m.id]; return !!x && isNum(x.best) && x.best >= PASS; }
 function labIn(m, prog){ const x = ((prog || {}).practice || {})[m.id]; if(!x) return false; return jobOf(m) || x.job ? !!x.submitted : (x.runs || 0) >= 1 || isNum(x.best); }
+// (a staff Practice Lab session added after they finished the day isn't asked of them: js/lsh-staff-demos.js)
+const before = (m, dp) => !!(m.since && dp.done && dp.doneAt && String(dp.doneAt) < m.since);
 // what is still to do before the day is complete: the Knowledge Checks not passed and the Practice Lab activities not handed in
 function leftOf(d, rec, prog){
-  return { lessons: !dpOf(d, rec).done, kcs: d.modules.filter((m) => IS_KC(m) && !kcPassed(m, prog)), labs: d.modules.filter((m) => IS_LAB(m) && !labIn(m, prog)) };
+  return { lessons: !dpOf(d, rec).done, kcs: d.modules.filter((m) => IS_KC(m) && !kcPassed(m, prog)), labs: d.modules.filter((m) => IS_LAB(m) && !labIn(m, prog) && !before(m, dpOf(d, rec))) };
 }
 function dayDone(d, rec, prog){ const l = leftOf(d, rec, prog); return !l.lessons && !l.kcs.length && !l.labs.length; }
 
@@ -61,6 +63,7 @@ function piecesOf(d, rec, prog){
   const out = [];
   d.modules.forEach((m) => {
     const x = px[m.id], j = m.kind === "practice" && jobOf(m);
+    if(!x && before(m, dp)) return;
     if(j) out.push({ kind: "practice", label: "Hands-on job", title: j.title, score: jobScore(m, x), extra: x && x.submitted ? `submitted ${x.runs || 1}×` : "not submitted" });
     else if(m.kind === "practice") out.push({ kind: "practice", label: "Practice", title: (x && x.title) || m.title, score: x ? x.best : null, extra: x ? `${x.runs} run${x.runs === 1 ? "" : "s"}, last ${x.last}` : "" });
     if(m.kind === "lab") out.push({ kind: "case", label: "Case work", title: m.title, score: deskOf(dp), extra: "Lien Desk, automated grader" });
