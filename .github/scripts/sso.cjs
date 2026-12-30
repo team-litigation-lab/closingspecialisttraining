@@ -19,6 +19,8 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
     list: async ({ prefix = '' } = {}) => ({ keys: [...store.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })), list_complete: true }) };
   const ASSETS = { fetch: async () => new Response('<html>APP_BUILD = "test"</html>', { headers: { 'Content-Type': 'text/html' } }) };
   const base = { LSH_KV: KV, ASSETS, MASTER_ADMIN_PASSWORD: 'admin-pass', PORTAL_SSO_SECRET: SECRET };
+  // 📄 a handout PDF (worker.js /handouts/*) asked for with a session's token: its status
+  const handout = async (tok) => (await worker.fetch(new Request('http://x/handouts/std-closing.pdf', { headers: tok ? { Authorization: 'Bearer ' + tok } : {} }), base)).status;
   const call = async (env, p, body, tok) => {
     const r = await worker.fetch(new Request('http://x' + p, { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, tok ? { Authorization: 'Bearer ' + tok } : {}), body: JSON.stringify(body || {}) }), env);
     return { status: r.status, j: await r.json() };
@@ -78,37 +80,37 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
   r = await call(base, '/api/storage/get', { key: 'release:jane-doe--b100926' }, tTok); assert.equal(r.status, 200);
   r = await call(base, '/api/checkin', { training: 'Settlement and Liens Specialist Training' }, tTok);
   assert.equal(r.j.ok, true);
-  // 🔓 signed in until 8 hours with no activity (worker.js SESSION_IDLE_HOURS, js/lsh-session.js): a trainee's and a
-  // trainer's sign-in lasts 8 hours and a page in use renews it, so 7 hours away is still signed in and 9 hours away isn't
-  // (a trainee's name + batch can't bring it back either). It was 12 hours for a trainer, however busy, and 30 days for a trainee.
+  // 🔓 a trainee is never signed out for being idle, a trainer after 8 hours with no activity (worker.js sessionHours,
+  // js/lsh-session.js): a trainee's sign-in lasts 30 days and a trainer's 8 hours, and a page in use renews it, so it still works an
+  // hour before that and not an hour after (a trainee's name + batch can't bring it back either).
   {
     const realNow = Date.now, later = (h) => { Date.now = () => realNow() + h * 3600e3; };
     const tIn = await call(base, '/api/auth/portal', { ticket: ticket({ first: 'Ida', last: 'Idle', b: 'B100926', exp: exp() }) });
     const aIn = await call(base, '/api/auth/admin', { passphrase: 'admin-pass' });
     assert.ok(tIn.j.token && aIn.j.token, 'signed in');
     try {
-      for (const [who, t0, renewBy] of [['a trainee', tIn.j.token, true], ['a trainer', aIn.j.token, false]]) {
+      for (const [who, t0, renewBy, h] of [['a trainee', tIn.j.token, true, 30 * 24], ['a trainer', aIn.j.token, false, 8]]) {
         const left = Number(t0.split('.')[2]) - realNow();
-        assert.ok(Math.abs(left - 8 * 3600e3) < 60e3, `${who}'s sign-in lasts 8 hours from the last activity (it lasts ${(left / 3600e3).toFixed(1)} h)`);
-        later(7);
+        assert.ok(Math.abs(left - h * 3600e3) < 60e3, `${who}'s sign-in lasts ${h} hours from the last activity (it lasts ${(left / 3600e3).toFixed(1)} h)`);
+        later(h - 1);
         const r7 = await call(base, '/api/auth/refresh', {}, t0);
-        assert.equal(r7.status, 200, `${who} 7 hours idle is still signed in`); assert.ok(r7.j.token, `${who}'s sign-in is renewed`);
-        if (renewBy) assert.equal((await call(base, '/api/auth/trainee', { name: 'Ida Idle', batch: 'B100926' }, t0)).status, 200, `${who} 7 hours idle still renews by name + batch`);
-        later(7 + 7);
-        assert.equal((await call(base, '/api/auth/refresh', {}, r7.j.token)).status, 200, `${who}'s renewed sign-in lasts 8 hours from the renewal`);
-        later(9);
-        assert.equal((await call(base, '/api/auth/refresh', {}, t0)).status, 401, `${who} 9 hours idle is signed out`);
-        assert.equal((await call(base, '/api/storage/get', { key: 'trainee:ida-idle--b100926' }, t0)).status, 401, `${who} 9 hours idle gets nothing`);
+        assert.equal(r7.status, 200, `${who} ${h - 1} hours idle is still signed in`); assert.ok(r7.j.token, `${who}'s sign-in is renewed`);
+        if (renewBy) assert.equal((await call(base, '/api/auth/trainee', { name: 'Ida Idle', batch: 'B100926' }, t0)).status, 200, `${who} ${h - 1} hours idle still renews by name + batch`);
+        later(h - 1 + h - 1);
+        assert.equal((await call(base, '/api/auth/refresh', {}, r7.j.token)).status, 200, `${who}'s renewed sign-in lasts ${h} hours from the renewal`);
+        later(h + 1);
+        assert.equal((await call(base, '/api/auth/refresh', {}, t0)).status, 401, `${who} ${h + 1} hours idle is signed out`);
+        assert.equal((await call(base, '/api/storage/get', { key: 'trainee:ida-idle--b100926' }, t0)).status, 401, `${who} ${h + 1} hours idle gets nothing`);
         if (renewBy) {
           const n9 = await call(base, '/api/auth/trainee', { name: 'Ida Idle', batch: 'B100926' }, t0);
-          assert.equal(n9.status, 403, `${who} 9 hours idle can't renew by name + batch`); assert.equal(n9.j.error, 'portal-required');
+          assert.equal(n9.status, 403, `${who} ${h + 1} hours idle can't renew by name + batch`); assert.equal(n9.j.error, 'portal-required');
         }
         Date.now = realNow;
       }
     } finally { Date.now = realNow; }
   }
   // 🔓 the page's side (js/lsh-session.js, in <head>): a stored sign-in that has run out (9 hours idle) is dropped before
-  // the page reads it, one 7 hours idle is kept and renewed, and a hidden tab asks nothing
+  // the page reads it, one still good is kept and renewed, and a hidden tab asks nothing
   {
     const vm = require('node:vm'), fs = require('node:fs');
     const mkStore = (o) => { const m = new Map(Object.entries(o)); return { get length() { return m.size; }, key: (i) => [...m.keys()][i], getItem: (k) => m.has(k) ? m.get(k) : null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), m }; };
@@ -122,14 +124,16 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
     vm.runInContext(fs.readFileSync(path.join(process.cwd(), 'js/lsh-session.js'), 'utf8'), sb);
     const f = ((m) => assert.fail(m));
     if (ls.getItem('a') !== null || ss.getItem('old') !== null) f('a stored sign-in that has run out (9 hours idle) should be dropped when the page opens');
-    if (ls.getItem('t') !== t7 || ls.getItem('other') !== 'kept') f('a stored sign-in 7 hours idle (and anything else stored) should be kept');
+    if (ls.getItem('t') !== t7 || ls.getItem('other') !== 'kept') f('a stored sign-in still good (and anything else stored) should be kept');
     sb.state = { authToken: t7, adminToken: '' }; sb.setTraineeToken = (t) => { set.push(t); sb.state.authToken = t; }; sb.setAdminToken = () => {};
     vis = 'hidden'; await sb.lshSessionRenew();
     if (asked.length) f('a tab in the background should ask nothing');
     vis = 'visible'; await sb.lshSessionRenew();
     if (asked.length !== 1 || asked[0][0] !== '/api/auth/refresh' || asked[0][1] !== 'Bearer ' + t7 || set[0] !== 'renewed') f(`a sign-in in use should be renewed: ${JSON.stringify({ asked, set })}`);
-    sb.state.authToken = tok('t', 8); await sb.lshSessionRenew();
+    sb.state.authToken = tok('t', 30 * 24); sb.state.adminToken = tok('a', 8); await sb.lshSessionRenew();
     if (asked.length !== 1) f('a sign-in renewed in the last 10 minutes should not be renewed again');
+    sb.state.adminToken = '';
+    for (const h of [8, 30 * 24 - 1]) { sb.state.authToken = tok('t', h); asked.length = 0; await sb.lshSessionRenew(); if (asked.length !== 1) f(`a trainee's sign-in with ${h} hours left (30 days when fresh) should be renewed`); }
     if (typeof interval !== 'function') f('the renewal should run on a timer');
   }
 
@@ -206,6 +210,7 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
       q = await call(base, p, body, bTok);
       assert.equal(q.status, 403, `${p} for a blocked trainee`); assert.equal(q.j.code, 'access-offboarded', p);
     }
+    assert.equal(await handout(bTok), 403, 'a blocked trainee gets no handout PDF');
     q = await call(base, '/api/storage/list', { prefix: '' }, aTok);
     assert.ok(!q.j.keys.some((k) => k.endsWith('bo-blocked--b100926')), 'a blocked trainee leaves every list: ' + q.j.keys.join(' '));
     assert.ok(q.j.keys.includes('trainee:jane-doe--b100926'), 'everyone else stays listed');
@@ -236,11 +241,13 @@ const ticket = (t, secret = SECRET) => { const p = b64u(JSON.stringify(t)); retu
     for (const [p, b] of [['/api/storage/get', { key: 'progress:pia-protect--b100926' }], ['/api/storage/get-many', { keys: [key] }], ['/api/storage/get', { key: 'settings:course' }], ['/api/auth/refresh', {}], ['/api/checkin', {}]]) {
       q = await call(base, p, b, pTok); assert.equal(q.status, 403, `${p} ${JSON.stringify(b)}: a removed trainee is refused`); assert.equal(q.j.code, 'access-paused');
     }
+    assert.equal(await handout(pTok), 403, 'a removed trainee gets no handout PDF');
     store.set('cs:' + key, JSON.stringify(Object.assign(cur(), { archived: false, rejected: true })));
     q = await call(base, '/api/auth/refresh', {}, pTok); assert.equal(q.status, 403, 'a rejected trainee\'s session isn\'t renewed');
     q = await call(base, '/api/auth/trainee', { name: 'Pia Protect', batch: 'B100926' }, pTok); assert.equal(q.status, 403, 'nor by name + batch'); assert.equal(q.j.code, 'access-paused');
     const back = cur(); delete back.archived; delete back.rejected; store.set('cs:' + key, JSON.stringify(back));
     q = await call(base, '/api/storage/get', { key: 'progress:pia-protect--b100926' }, pTok); assert.equal(q.status, 200, 'Restore access lets them back in');
+    assert.equal(await handout(pTok), 200, 'and to the handouts');
     q = await call(base, '/api/auth/refresh', {}, pTok); assert.equal(q.status, 200);
     store.set('cs:' + key, JSON.stringify(Object.assign(cur(), { archived: true })));
     for (const p of ['/api/auth/portal', '/api/auth/admin', '/api/auth/trainee', '/api/checkin', '/api/storage/get', '/api/storage/set', '/api/ai-review']) {
