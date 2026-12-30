@@ -22,3 +22,5 @@ decks/canva/icons
 # the presenter's speaker notes: worker.js serves them to a trainer only (/api/deck-notes); js/cs-decks.js has none
 decks/*/notes.json
 decks/deck-notes.mjs
+# the repository's own ignore list (served to anyone before; QA crawl 2026-12-29)
+.gitignore
