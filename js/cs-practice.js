@@ -731,12 +731,13 @@ window.CS_PRACTICE = {
   }
   const sitesOf = (sim) => [sim.site, ...sim.scenarios.map((x) => x.site)].filter((x, i, a) => x && a.indexOf(x) === i);
   // 🎯 On a check's intro, once it's been taken: the last attempt by part (its questions right), each part a chip that practises
-  // it, as on the result card (every question in the part, in a new order, not graded)
+  // it, as on the result card (every question in the part, in a new order, not graded). A simulation's: its last run by scenario,
+  // each a chip that runs that scenario's steps again, in order, with its case file (not graded).
   function lastParts(m, sim, prev){
     if(!prev || !Array.isArray(prev.missed) || sim.scenarios.length < 2) return "";
-    const each = steps(sim), miss = new Set(missedIx(sim, null, prev)), pass = PASS();
-    return `<p class="px-kc-parts px-kc-last"><span class="px-kc-lab">Your last attempt, by part:</span>${sim.scenarios.map((sc, si) => { const ix = each.filter((x) => x.si === si), ok = ix.filter((x) => !miss.has(x.i)).length, pc = ix.length ? Math.round(100 * ok / ix.length) : 0;
-      return `<button type="button" class="px-kc-part ${pc >= pass ? "ok" : "bad"}" data-si="${si}" title="${ok} of ${ix.length} right on your last attempt. Practice every question in this part, not graded" onclick="CSPractice.part('${m.id}', ${si})">${E(sc.title)} <b>${ok}/${ix.length}</b> <span class="px-kc-go">🎯 Practice</span></button>`; }).join("")}</p>`;
+    const each = steps(sim), miss = new Set(missedIx(sim, null, prev)), pass = PASS(), kc = isCheck(sim);
+    return `<p class="px-kc-parts px-kc-last"><span class="px-kc-lab">Your last ${kc ? "attempt, by part" : "run, by scenario"}:</span>${sim.scenarios.map((sc, si) => { const ix = each.filter((x) => x.si === si), ok = ix.filter((x) => !miss.has(x.i)).length, pc = ix.length ? Math.round(100 * ok / ix.length) : 0;
+      return `<button type="button" class="px-kc-part ${pc >= pass ? "ok" : "bad"}" data-si="${si}" title="${ok} of ${ix.length} right on your last ${kc ? "attempt. Practice every question in this part" : "run. Practice every step of this scenario, in order"}, not graded" onclick="CSPractice.part('${m.id}', ${si})">${E(sc.title)} <b>${ok}/${ix.length}</b> <span class="px-kc-go">🎯 Practice</span></button>`; }).join("")}</p>`;
   }
   function html(m){
     const v = VIRT[m.id];
@@ -752,8 +753,8 @@ window.CS_PRACTICE = {
     if(r.at === 0 && !r.started) return `<div class="px-card px-intro"><h3>${icon(sim)} ${E(sim.title)}</h3>
       ${kc ? "" : sitesOf(sim).length ? `<p class="px-desk">🌐 You're the <b>${E(role())}</b> on the file, working on ${sitesOf(sim).map((x) => `<b>${E(x.name)}</b>`).join(" and ")}: LSH's training replicas of the real portals, with the case file beside you. Each document you request is issued into your case file as you go. Nothing you enter leaves this page.</p>` : `<p class="px-desk">🗂 You're the <b>${E(role())}</b> on the file. Each scenario lands on your desk as it would at work: read the case file, take the call or the email, run the numbers, write the entries, and decide within your authority.</p>`}
       <p>${E(sim.intro)}</p>
-      <p class="px-meta">${kc ? `${all.filter((x) => !x.st.proc).length} questions + ${all.filter((x) => x.st.proc).length} process questions` : `${sim.scenarios.length} scenario${sim.scenarios.length === 1 ? "" : "s"} · ${all.length} step${all.length === 1 ? "" : "s"}`} · scored out of 100${prev ? ` · your best so far: <b>${prev.best}</b>` : ""}</p>
-      <button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">${prev ? "Run the simulation again" : "Start the simulation"} →</button>${lastReviewHtml(m, sim, prev)}${drillBtn(m, missedIx(sim, r, prev).length, true, leftIx(sim, missedIx(sim, r, prev), prev).length)}${KEYS_TIP}</div>`;
+      <p class="px-meta">${kc ? `${all.filter((x) => !x.st.proc).length} questions + ${all.filter((x) => x.st.proc).length} process questions` : `${sim.scenarios.length} scenario${sim.scenarios.length === 1 ? "" : "s"} · ${all.length} step${all.length === 1 ? "" : "s"}`} · scored out of 100${prev ? ` · your best so far: <b>${prev.best}</b>` : ""}</p>${kc ? "" : lastParts(m, sim, prev)}
+      <div class="px-intro-go"><button class="btn btn-primary" type="button" onclick="CSPractice.start('${m.id}')">${prev ? "Run the simulation again" : "Start the simulation"} →</button>${lastReviewHtml(m, sim, prev)}${drillBtn(m, missedIx(sim, r, prev).length, true, leftIx(sim, missedIx(sim, r, prev), prev).length)}</div>${KEYS_TIP}</div>`;
     const cur = all[r.at], sc = sim.scenarios[cur.si], st = cur.st;
     const app = kc ? null : appOf(st), site = kc ? null : sc.site || sim.site;
     const phone = kc || site ? null : sc.phone;
@@ -764,7 +765,7 @@ window.CS_PRACTICE = {
     if(kc) return kcSheet(m, `<div class="px-kc-row"><b>${E(kcName(m))}</b><span><span class="px-kc-count">${r.at + (r.answered ? 1 : 0)} of ${all.length} answered</span>${v || r.drill ? `<span class="px-pill px-pill-drill">${v ? v.pill : partOf(sim, r) ? `🎯 ${E(partOf(sim, r))} · not graded` : "🎯 Practice round · not graded"}</span>` : `<span class="px-pill px-pill-on">In progress</span><span class="px-kc-count">Score so far: ${scoreOf(r)}</span>`}</span></div>
       <div class="px-kc-task"><span class="px-sq"></span>${st.proc ? "🧭 Process question" : "Question"} ${r.at + 1} <small>of ${all.length}</small>${st.fromDay ? ` <small class="px-from">· from Day ${Number(st.fromDay)}'s Knowledge Check</small>` : ""}${st.look ? ` <small class="px-from px-from-look">· 🗓 Second look</small>` : ""}</div>
       <div class="px-work px-work-kc">${task}</div>`);
-    return `<div class="px-head"><span class="mono">${v ? `${v.icon} Case` : "🎯 Scenario"} ${cur.si + 1} of ${sim.scenarios.length} ${dots(sim, r)} ${r.drill ? "Practice step" : "Step"} ${r.at + 1} of ${all.length}</span>${v || r.drill ? `<span class="px-pill px-pill-drill">${v ? v.pill : "🎯 Practice round · not graded"}</span>` : `<span class="mono">Score so far: ${scoreOf(r)}</span>`}</div>
+    return `<div class="px-head"><span class="mono">${v ? `${v.icon} Case` : "🎯 Scenario"} ${cur.si + 1} of ${sim.scenarios.length} ${dots(sim, r)} ${r.drill ? "Practice step" : "Step"} ${r.at + 1} of ${all.length}</span>${v || r.drill ? `<span class="px-pill px-pill-drill">${v ? v.pill : partOf(sim, r) ? `🎯 ${E(partOf(sim, r))} · not graded` : "🎯 Practice round · not graded"}</span>` : `<span class="mono">Score so far: ${scoreOf(r)}</span>`}</div>
       <div class="px-work${site ? " px-work-site" : ""}"><section class="px-file" aria-label="Case file"><div class="px-file-h">📂 Case file · <b>${E(sc.title)}</b></div>
         <div class="px-doc px-brief">${trayHtml(m.id, sc, r, steps(sim).filter((x) => x.st.issues && (x.i < cur.i || (x.i === cur.i && r.answered))).map((x) => x.st.issues))}</div></section>${task}</div>`;
   }
@@ -796,32 +797,33 @@ window.CS_PRACTICE = {
     const id = m.id, done = r.answered;
     if(st.t === "pick"){
       if(done) return `<ul class="px-picks">${st.items.map((x, i) => { const ok = !!x.ok === !!r.input[i]; return `<li class="${ok ? "ok" : "bad"}">${ok ? "✅" : "✗"} ${r.input[i] ? "☑" : "☐"} ${E(x.a)}${ok ? "" : ` <span class="px-should">(${x.ok ? "should be selected" : "should be left out"})</span>`}</li>`; }).join("")}</ul>
-        <div class="px-fb ${st.items.every((x, i) => !!x.ok === !!r.input[i]) ? "ok" : "bad"}">${E(st.fb || "")}</div>${nextBtn(id)}`;
+        <div class="px-fb ${st.items.every((x, i) => !!x.ok === !!r.input[i]) ? "ok" : "bad"}">${E(st.fb || "")}</div>${nextBtn(id, st)}`;
       return `<div class="px-picks" role="group" aria-label="Select all that apply">${st.items.map((x, i) => `<label class="px-pick"><input type="checkbox" id="px-${id}-p${i}"> <span>${E(x.a)}</span></label>`).join("")}</div>
         <button class="btn btn-primary" type="button" onclick="CSPractice.checkPick('${id}')">Check</button>`;
     }
     if(st.t === "choice"){
-      return `<div class="px-opts" role="group" aria-label="Answers">${mixed(r, st.options.length).map((i, n) => { const o = st.options[i];
+      // (asListed: the options in their own order, as the lines of a paper read)
+      return `<div class="px-opts" role="group" aria-label="Answers">${(st.asListed ? [...st.options.keys()] : mixed(r, st.options.length)).map((i, n) => { const o = st.options[i];
         const cls = !done ? "" : o.ok ? " ok" : r.input === i ? " bad" : "";
         return `<button class="px-opt${cls}" type="button" data-i="${i}"${!done && n < 9 ? ` data-k="${n + 1}"` : ""} ${done ? "disabled" : `onclick="CSPractice.choose('${id}', ${i})"`}>${E(o.a)}</button>`; }).join("")}</div>
-        ${done ? `<div class="px-fb ${st.options[r.input].ok ? "ok" : "bad"}">${st.options[r.input].ok ? "✅ " : "✗ "}${E(st.options[r.input].fb)}</div>${nextBtn(id)}` : ""}`;
+        ${done ? `<div class="px-fb ${st.options[r.input].ok ? "ok" : "bad"}">${st.options[r.input].ok ? "✅ " : "✗ "}${E(st.options[r.input].fb)}</div>${nextBtn(id, st)}` : ""}`;
     }
     if(st.t === "fields"){
       return `<div class="px-fields">${st.fields.map((f, i) => {
         const v = done ? r.input[i] : "", ok = done && fieldOk(f, v);
         return `<label class="field"><span>${E(f.label)}</span><input id="px-${id}-f${i}" ${done ? `value="${E(v)}" disabled` : ""} spellcheck="false" autocomplete="off"></label>
           ${done ? `<div class="px-fb ${ok ? "ok" : "bad"}">${ok ? "✅ Right." : "✗ Expected: <span class=\"mono\">" + E(f.answer) + "</span>"}</div>` : ""}`; }).join("")}</div>
-        ${done ? nextBtn(id) : `<button class="btn btn-primary" type="button" onclick="CSPractice.checkFields('${id}')">Check</button>`}`;
+        ${done ? nextBtn(id, st) : `<button class="btn btn-primary" type="button" onclick="CSPractice.checkFields('${id}')">Check</button>`}`;
     }
     if(st.t === "number"){
       const ok = done && Math.abs(r.input - st.answer) <= st.tol;
       return `<label class="field px-num"><span>${st.unit === "$" ? "Amount ($)" : st.unit === "%" ? "Percent (%)" : "Answer"} · 🧮 type the figure or the math</span><input id="px-${id}-n" inputmode="decimal" placeholder="e.g. 4200 + 850 + 6150" ${done ? `value="${E(r.raw != null ? r.raw : r.input)}" disabled` : `oninput="CSPractice.preview('${id}')" onkeydown="if(event.key==='Enter')CSPractice.checkNumber('${id}')"`} autocomplete="off"></label>
         <div class="px-calc" id="px-${id}-calc">${done && r.raw != null && String(r.raw) !== String(r.input) ? "= " + E(fmt(st, r.input)) : ""}</div>
-        ${done ? `<div class="px-fb ${ok ? "ok" : "bad"}">${ok ? "✅ " : `✗ The answer is ${E(fmt(st, st.answer))}. `}${E(st.fb)}</div>${nextBtn(id)}` : `<button class="btn btn-primary" type="button" onclick="CSPractice.checkNumber('${id}')">Check</button>`}`;
+        ${done ? `<div class="px-fb ${ok ? "ok" : "bad"}">${ok ? "✅ " : `✗ The answer is ${E(fmt(st, st.answer))}. `}${E(st.fb)}</div>${nextBtn(id, st)}` : `<button class="btn btn-primary" type="button" onclick="CSPractice.checkNumber('${id}')">Check</button>`}`;
     }
     if(st.t === "order"){
       const perm = shuffled(r, st.items.length), picked = r.pick || [];
-      if(done) return `<ol class="px-order">${st.items.map((t, i) => { const ok = r.input[i] === i; return `<li class="${ok ? "ok" : "bad"}">${ok ? "✅" : "✗"} ${E(st.items[r.input[i]])}${ok ? "" : ` <span class="px-should">(should be: ${E(t)})</span>`}</li>`; }).join("")}</ol>${nextBtn(id)}`;
+      if(done) return `<ol class="px-order">${st.items.map((t, i) => { const ok = r.input[i] === i; return `<li class="${ok ? "ok" : "bad"}">${ok ? "✅" : "✗"} ${E(st.items[r.input[i]])}${ok ? "" : ` <span class="px-should">(should be: ${E(t)})</span>`}</li>`; }).join("")}</ol>${nextBtn(id, st)}`;
       return `<p class="px-meta">Click the steps in the order you'd do them.${picked.length ? ` <button class="btn btn-sm btn-ghost" type="button" onclick="CSPractice.unpick('${id}')">↶ Undo</button>` : ""}</p>
         ${picked.length ? `<ol class="px-order">${picked.map((i) => `<li>${E(st.items[i])}</li>`).join("")}</ol>` : ""}
         <div class="px-opts px-opts-order">${perm.filter((i) => !picked.includes(i)).map((i) => `<button class="px-opt" type="button" onclick="CSPractice.pick('${id}', ${i})">${E(st.items[i])}</button>`).join("")}</div>`;
@@ -829,7 +831,11 @@ window.CS_PRACTICE = {
     return "";
   }
   function fieldOk(f, v){ try{ return new RegExp(f.re, "i").test(tidy(v).replace(/\s*-\s*/g, " - ")); }catch(e){ return false; } }
-  function nextBtn(id){ return `<div class="px-next"><button class="btn btn-primary" type="button" onclick="CSPractice.next('${id}')">Next →</button></div>`; }
+  // (in a 🎯 practice round or the 🎲 mixed review, a question answered: its 📝 note, when it has one or was missed, above Next)
+  function nextBtn(id, st){
+    const r = st ? run(id) : null, nid = r && r.answered && (r.drill || (VIRT[id] && id === MIX)) ? noteId({ id }, st) : "", g = nid ? r.got[r.at] || [0, 1] : null, q = nid ? qKey(st) : "";
+    const note = nid && (noteOf(nid, q) || g[0] < g[1]) ? noteHtml(nid, q) : "";
+    return `${note}<div class="px-next"><button class="btn btn-primary" type="button" onclick="CSPractice.next('${id}')">Next →</button></div>`; }
   // A figure as typed: a number, or the math (+ − × ÷, brackets; 12% is 0.12 unless the answer is itself a percent).
   function evalNum(raw, unit){
     let t = String(raw || "").replace(/[$,\s]/g, "").replace(/[×x]/g, "*").replace(/÷/g, "/").replace(/[−–]/g, "-");
@@ -889,6 +895,23 @@ window.CS_PRACTICE = {
       <textarea maxlength="300" rows="2" aria-label="What you noticed (optional)" placeholder="What did you notice? (optional)"></textarea>
       <p class="px-rep-err" role="alert" hidden></p><button class="btn btn-primary" type="button" onclick="CSPractice.report(this)">🚩 Send to my trainer</button></div></details>`;
   }
+  // 📝 A trainee's own note on a question they missed: in their words, what to remember next time (practice[<module id>].notes,
+  // by the question's words: { t, at }). Written from the review or after answering in a practice round, it comes back with the
+  // question's feedback when it's asked again, and 📝 My notes (🔁 Go over what you missed) lists them all. A graded retake
+  // keeps them. Only the trainee and their trainer (✍️ Answers) see them. (🎲 on its own check; 🧮 a drill's figures are drawn
+  // fresh: nothing to note against.)
+  const NOTE_MAX = 300;
+  const noteId = (m, st) => VIRT[m.id] ? (m.id === MIX && st.from) || "" : m.id;
+  const notesOf = (id) => { const p = saved(id); return p && p.notes && typeof p.notes === "object" && !Array.isArray(p.notes) ? p.notes : {}; };
+  const noteOf = (id, q) => { const n = notesOf(id)[q]; return n && typeof n.t === "string" ? n.t : ""; };
+  function noteHtml(id, q){
+    const S = window.state; if(!id || !q || !S || S.isAdmin || !S.progress || !saved(id)) return "";
+    const t = noteOf(id, q);
+    return `<details class="px-note${t ? " px-note-has" : ""}"><summary>${t ? `📝 <b>Your note:</b> ${E(t)} <span class="px-note-ed">Edit</span>` : "📝 Add a note: in your own words, what to remember next time"}</summary>
+      <div class="px-note-b" data-id="${E(id)}" data-q="${E(q)}"><textarea maxlength="${NOTE_MAX}" rows="2" aria-label="Your note on this question" placeholder="What tripped you up, and the rule that answers it">${E(t)}</textarea>
+      <p class="px-note-go"><button class="btn btn-sm btn-primary" type="button" onclick="CSPractice.note(this)">📝 Save note</button><small>Only you and your trainer see your notes.</small></p></div></details>`;
+  }
+  const noteFor = (m, st) => noteHtml(noteId(m, st), qKey(st));
   const noRight = (t) => String(t || "").replace(/^Right[.!:,]?\s*/, "");
   function gave(st, a){
     const v = a ? a.v : null; if(v == null) return "";
@@ -947,7 +970,7 @@ window.CS_PRACTICE = {
     const why = st.t === "choice" ? noRight((st.options.find((o) => o.ok) || {}).fb) : st.fb || "";
     return `<li>${done ? `<span class="px-rvw-done">✓ Right in practice</span>` : ""}${st.who ? `<span class="px-rvw-who">${E(st.who)}${st.line ? ` · “${E(st.line)}”` : ""}</span>` : ""}<p class="px-rvw-q">${E(st.q)}</p>
         ${said ? `<p class="px-rvw-you">✗ You answered: ${E(said)}${mine && mine.fb ? `<small>${E(mine.fb)}</small>` : ""}</p>` : ""}
-        <p class="px-rvw-ok">✅ ${E(rightOf(st))}${why ? `<small>${E(why)}</small>` : ""}</p>${taughtHtml(st, m)}${repHtml(m, st, k)}</li>`;
+        <p class="px-rvw-ok">✅ ${E(rightOf(st))}${why ? `<small>${E(why)}</small>` : ""}</p>${taughtHtml(st, m)}${noteFor(m, st)}${repHtml(m, st, k)}</li>`;
   }
   const reviewDlg = (m, label, head, items) => `<button class="btn btn-ghost px-rvw-open" type="button" onclick="CSPractice.review('${m.id}')">${/^📋/.test(label) ? "" : "📋 "}${label}</button>
       <dialog class="px-rvw-dlg" id="px-rvw-${m.id}" aria-label="Review the questions you missed" onclick="if(event.target === this) this.close()"><div class="px-rvw-h"><b>${head}</b><button class="btn btn-sm px-rvw-x" type="button" onclick="this.closest('dialog').close()">✕ Close</button></div><ol class="px-rvw-list">${items}</ol></dialog>`;
@@ -989,8 +1012,10 @@ window.CS_PRACTICE = {
   const partOf = (sim, r) => r && r.drill && Number.isInteger(r.part) && sim && sim.scenarios[r.part] ? sim.scenarios[r.part].title : "";
   function doneHtml(m, sim, r){
     const s = scoreOf(r), prev = saved(m.id), all = plan(sim, r), pass = PASS(), nMiss = missedIx(sim, r).length;
+    // (a simulation's score by scenario; with two or more, each one practises its scenario: every step, in order, not graded)
     const per = isCheck(sim) ? "" : `<div class="px-review">${sim.scenarios.map((sc, si) => { const g = all.map((x, i) => [x, r.got[i]]).filter(([x, g]) => x.si === si && g); const e = g.reduce((a, [, x]) => a + x[0], 0), w = g.reduce((a, [, x]) => a + x[1], 0); const p = w ? Math.round(100 * e / w) : 0;
-      return `<div class="px-rv ${p >= 80 ? "ok" : "bad"}"><span>${E(sc.title)}</span><b>${p}</b></div>`; }).join("")}</div>`;
+      return sim.scenarios.length > 1 && !r.drill ? `<button type="button" class="px-rv px-rv-go ${p >= 80 ? "ok" : "bad"}" data-si="${si}" title="Practice every step of this scenario, in order, not graded" onclick="CSPractice.part('${m.id}', ${si})"><span>${E(sc.title)}</span><b>${p}</b><span class="px-kc-go">🎯 Practice</span></button>`
+        : `<div class="px-rv ${p >= 80 ? "ok" : "bad"}"><span>${E(sc.title)}</span><b>${p}</b></div>`; }).join("")}</div>`;
     // (a 🎯 practice round: how many of the last graded attempt's misses are now right in practice, and the next round: what's left)
     const gm = r.drill && prev ? missedIx(sim, null, prev) : [], left = gm.length ? leftIx(sim, gm, prev) : [];
     const prog = (kc) => { const got = gm.length - left.length, last = `you missed on your last ${kc ? "attempt" : "run"}`; if(!got) return "";
@@ -1004,9 +1029,11 @@ window.CS_PRACTICE = {
       <div class="px-done"><h3>🎯 ${pt ? E(pt) : "Practice round"}: ${right} of ${all.length} right</h3>${prog(true)}<p>Not graded: your Knowledge Check result stays as it was${prev ? ` (best <b>${prev.best}</b>/100)` : ""}. ${next(true)}</p>
       <div class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${more}${again}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Take the whole check again</button></div></div>`); }
     // (passed: the best score counts, so a lower retake still passes once the best has)
-    if(r.drill){ const right = all.filter((x, j) => r.got[j] && r.got[j][0] >= r.got[j][1]).length;
-      return `<div class="px-card px-done"><h3>🎯 Practice round: ${right} of ${all.length} right</h3>${prog(false)}<p>Not graded: your simulation score stays as it was${prev ? ` (best <b>${prev.best}</b>/100)` : ""}. ${next(false)}</p>
-      <div class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${again}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Run the whole simulation again</button></div></div>`; }
+    if(r.drill){ const right = all.filter((x, j) => r.got[j] && r.got[j][0] >= r.got[j][1]).length, pt = partOf(sim, r);
+      // (a 🎯 scenario round: every step of one scenario, in order; the misses still to get right can be practised after it)
+      const more = pt ? `<button class="btn btn-ghost" type="button" onclick="CSPractice.part('${m.id}', ${Number(r.part)})">🎯 ${E(pt)} again</button>` : "";
+      return `<div class="px-card px-done"><h3>🎯 ${pt ? E(pt) : "Practice round"}: ${right} of ${all.length} right</h3>${prog(false)}<p>Not graded: your simulation score stays as it was${prev ? ` (best <b>${prev.best}</b>/100)` : ""}. ${next(false)}</p>
+      <div class="px-done-go">${dayBtn(m)}${reviewHtml(m, sim, r)}${more}${again}<button class="btn btn-ghost" type="button" onclick="CSPractice.reset('${m.id}')">↻ Run the whole simulation again</button></div></div>`; }
     const passed = (prev ? prev.best : s) >= pass;
     // (each part of the check: its questions right, the same count as "X of Y right", and its share of the points, in green
     // when that share reaches the pass mark, as the score counts them: so a check not passed always shows the part to go over)
@@ -1026,7 +1053,8 @@ window.CS_PRACTICE = {
 
   /* 🧮 Number drills: the sums the job asks for, on fresh figures every round (not graded). Each drill is the calculation a
      lesson teaches, and opens on that lesson's day: squaring a Final Lien Ledger (Day 1), auditing a health plan's lien (Day 2),
-     a pro-rata reduction and the Net Sheet (Day 4), the final sheet and the trust ledger (Day 5). A round is two cases, each
+     Medicare's Final Demand and Medicaid's recovery formula (Day 3), a pro-rata reduction and the Net Sheet (Day 4), the final
+     sheet and the trust ledger, and 🔍 checking a Closing Statement line by line (Day 5). A round is two cases, each
      with its papers in the case file beside the questions; the review shows the math, and 📖 the slide that teaches it. The
      figures come from a seed (drillCase(kind, seed)), so a case can be drawn again; the check plays them against their math.
      What a trainee got right, by drill, is kept on their account (progress:<id> drills), for their trainer's 📊 view. */
@@ -1170,6 +1198,65 @@ window.CS_PRACTICE = {
           num(`What is John's net on the final Net Sheet?`, net, "closing-key#7", `${money(S)} − ${money(fee)} − ${money(C)} − ${money(bills)} = ${money(net)}.`),
           num(`The funds clear in trust and John signs. Accounting pays the fee, the costs, ${plan}, ${p1} and John's net, but ${p2}'s final payoff letter hasn't arrived. What does the trust ledger show for John's case?`, P2, "closing-key#16",
             `${money(S)} − ${money(fee)} − ${money(C)} − ${money(L)} − ${money(P1)} − ${money(net)} = ${money(P2)}: ${p2}'s amount, held until its payoff letter arrives.`)] };
+    },
+    // 🔍 Day 5 · closing-key#5, #7 and #9: a Closing Statement checked against the file, line by line, as the lessons teach: the
+    // gross from the release, the fee from the retainer's percentage, the costs from the cost ledger, the lien from its final
+    // letter, each bill at its current balance and each payoff as its letter says. One line is wrong, one of the slide's common
+    // errors: a bill at its old balance, a phone figure for a lien, a cost on twice, the fee off the retainer, a payoff mistyped.
+    // The trainee finds it, puts it right, works John's net, and says what happens next: a draft is put right before John signs;
+    // a statement he has signed is done again, with the attorney told (closing-key#6, #7 and #22).
+    closing(T){
+      const S = T.amt(30000, 90000, 500), third = T.int(0, 2) > 0, pct = third ? "33⅓%" : "40%", fee = c2(third ? S / 3 : S * 0.4), wrongPct = third ? "40%" : "33⅓%", wrongFee = c2(third ? S * 0.4 : S / 3);
+      const plan = T.one(PLANS), [p1, p2] = T.mix(PROVS.map((x) => x[0])).slice(0, 2), of = (x) => /s$/.test(x) ? x + "'" : x + "'s";
+      const cost = T.mix([["Medical records", T.cents(80, 420)], ["Police report", T.one([10, 15, 25])], ["Filing fee", T.one([150, 225, 350])], ["Postage", T.cents(8, 40)]]).slice(0, 3), C = sumOf(cost.map((x) => x[1]));
+      const L = T.cents(600, 4000), V = c2(L + (T.int(0, 1) ? 1 : -1) * T.amt(L * 0.08, L * 0.25, 5));   // (the plan's final lien letter, and the figure its rep gave by phone)
+      const B0 = T.cents(1800, 6500), B1 = c2(B0 - T.amt(B0 * 0.12, B0 * 0.35, 5));   // (the provider's bill on file, and its current balance on the updated bill)
+      // (a payoff mistyped: two neighbouring digits of its dollars swapped, never to a leading zero)
+      let P2 = T.cents(600, 3200), swaps = [];
+      for(let tries = 0; ; tries++){ const d = String(Math.floor(P2)); swaps = [...d.slice(0, -1)].map((x, i) => i).filter((i) => d[i] !== d[i + 1] && !(i === 0 && d[1] === "0")); if(swaps.length || tries > 5) break; P2 = c2(P2 + 1.11); }
+      const err = T.one(["fee", "costs", "lien", "old", "typo"]), signed = T.int(0, 1) === 1;
+      const typo = (() => { const d = String(Math.floor(P2)), i = swaps.length ? T.one(swaps) : -1; if(i < 0) return c2(P2 + 9); const s = d.slice(0, i) + d[i + 1] + d[i] + d.slice(i + 2); return c2(+s + (P2 - Math.floor(P2))); })();
+      const dup = T.int(0, cost.length - 1);
+      // (the dates: the statement's, and every paper it draws on before it; a payoff good for 30 days, still good)
+      const base = T.int(210, 270), at = T.at(base), newAt = T.at(base - T.int(2, 12)), oldAt = T.at(base - T.int(60, 120)), lienN = base - T.int(1, 6), lienAt = T.at(lienN), callAt = T.at(lienN - T.int(2, 8)), payAt = T.at(base - T.int(2, 20));
+      // (the draft: right but for the one line)
+      const D = { fee: err === "fee" ? wrongFee : fee, cost: err === "costs" ? cost.slice(0, dup + 1).concat([cost[dup]], cost.slice(dup + 1)) : cost, lien: err === "lien" ? V : L, p1: err === "old" ? B0 : B1, p2: err === "typo" ? typo : P2 };
+      const DC = sumOf(D.cost.map((x) => x[1])), Dnet = c2(S - D.fee - DC - D.lien - D.p1 - D.p2), net = c2(S - fee - C - L - B1 - P2);
+      const right = { fee: `Right. The retainer's fee is ${pct} of the gross recovery: ${money(S)} × ${pct} = ${money(fee)}. The draft took ${wrongPct} (${money(wrongFee)}).`,
+        costs: `Right. The ${cost[dup][0].toLowerCase()} cost (${money(cost[dup][1])}) is on the draft twice. The cost ledger comes to ${money(C)}.`,
+        lien: `Right. ${money(V)} is the figure ${of(plan)} rep gave by phone. A verbal figure isn't a payoff: the final lien letter says ${money(L)}.`,
+        old: `Right. ${money(B0)} is the balance on ${of(p1)} ${oldAt} bill. Its updated bill, dated ${newAt}, puts the current balance at ${money(B1)}: every bill goes on at its current balance.`,
+        typo: `Right. ${of(p2)} payoff letter says ${money(P2)}; the draft has ${money(typo)}. Every figure matches its paper to the cent.` };
+      const fine = { fee: `That line matches its paper: ${pct} of ${money(S)}, as the retainer says, is ${money(fee)}.`, costs: `That line matches its paper: the cost ledger comes to ${money(C)}, each cost once.`,
+        lien: `That line matches its paper: ${of(plan)} final lien letter says ${money(L)}.`, old: `That line matches its paper: ${of(p1)} updated bill, dated ${newAt}, says ${money(B1)}.`, typo: `That line matches its paper: ${of(p2)} payoff letter says ${money(P2)}.` };
+      const opt = (k, a) => ({ a, ok: k === err, fb: k === err ? right[k] : fine[k] });
+      const fix = { fee: [`The attorney fee: what should that line say?`, fee, "closing-key#5", `${money(S)} × ${pct} = ${money(fee)}: the retainer's percentage of the gross recovery.`],
+        costs: [`The case costs: what should they come to?`, C, "closing-key#5", `${plus(cost.map((x) => x[1]))} = ${money(C)}: each cost once, as the cost ledger has it.`],
+        lien: [`${of(plan)} lien: what should that line say?`, L, "closing-key#4", `${money(L)}, the final lien letter's figure. No payoff letter, no payment: a figure given by phone isn't a payoff.`],
+        old: [`${p1}: what should that line say?`, B1, "closing-key#3", `${money(B1)}, the current balance on ${of(p1)} updated bill, dated ${newAt}.`],
+        typo: [`${p2}: what should that line say?`, P2, "closing-key#5", `${money(P2)}, as ${of(p2)} payoff letter says, to the cent.`] }[err];
+      const next = signed
+        ? { t: "choice", q: `John signed this Closing Statement on ${at}, before the error was found. What happens now?`, src: "closing-key#7", options: [
+            { a: "Tell the attorney, then prepare a new Closing Statement with the right figure for John to sign; nothing is paid until he has", ok: true, fb: "Right. Any change after the client signs means a new Closing Statement, signed again, and a figure that changes after signing goes to the attorney." },
+            { a: "Correct the figure on the signed copy and send it to Accounting", fb: "A signed statement isn't changed by hand: any change after John signs means a new Closing Statement, signed again." },
+            { a: "Disburse as signed: John has already agreed to it", fb: "Every line must match its paper. Stop, tell the attorney, and prepare a new statement for John to sign." },
+            { a: "Pay the right figure, and explain the change to John in the closing letter", fb: "Accounting pays as on the signed Closing Statement. John signs the new figures before any money goes out." }] }
+        : { t: "choice", q: `The draft hasn't gone to John yet. What happens now?`, src: "closing-key#6", options: [
+            { a: "Correct the line, check every line against its paper again, then send it to John to review and sign", ok: true, fb: "Right. The statement goes to John once every line matches its paper, and he signs it before any money goes out." },
+            { a: "Send it to John as it is, and fix the figure at disbursement", fb: "Put it right first: any change after John signs means a new Closing Statement, signed again." },
+            { a: "Leave the line, and note the right figure in CMS for Accounting", fb: "Accounting pays as on the Closing Statement, so the statement itself has to be right." }] };
+      return { title: `John Doe · the ${signed ? "signed" : "draft"} Closing Statement`, brief: [`Client: John Doe · BI settlement`, `Today: ${signed ? T.at(base + T.int(1, 3)) : at}`, `Settlement release: total settlement ${money(S)}`, `Retainer: attorney fee ${pct} of the gross recovery`,
+          `Case costs ledger, John Doe's case:`, ...cost.map((x) => `${x[0]} · ${money(x[1])}`), `CMS note, ${of(plan)} lien: On ${callAt}, ${of(plan)} rep put the lien at about ${money(V)} by phone. The final lien letter will follow.`,
+          `Final lien letter, ${plan}, dated ${lienAt}: ${money(L)}`, `Bill, ${p1}, dated ${oldAt}: balance ${money(B0)}`, `Updated bill, ${p1}, dated ${newAt}: current balance ${money(B1)}`, `Payoff letter, ${p2}, dated ${payAt}: ${money(P2)}, good for 30 days`,
+          `Closing Statement${signed ? ", signed by John Doe" : " (draft)"}, dated ${at}:`, `· Gross settlement · ${money(S)}`, `· Attorney fee · −${money(D.fee)}`, ...D.cost.map((x) => `· Case cost, ${x[0].toLowerCase()} · −${money(x[1])}`),
+          `· ${plan}, final lien · −${money(D.lien)}`, `· ${p1} · −${money(D.p1)}`, `· ${p2} · −${money(D.p2)}`, `· John Doe's net · ${money(Dnet)}`],
+        steps: [{ t: "choice", asListed: true, q: `Check the ${signed ? "signed" : "draft"} Closing Statement against the papers in the file, line by line. Which line is wrong?`, src: "closing-key#5", options: [
+            { a: `Gross settlement · ${money(S)}`, fb: `That line matches its paper: the release says ${money(S)}.` }, opt("fee", `Attorney fee · ${money(D.fee)}`), opt("costs", `Case costs (${D.cost.length} lines) · ${money(DC)}`),
+            opt("lien", `${plan}, final lien · ${money(D.lien)}`), opt("old", `${p1} · ${money(D.p1)}`), opt("typo", `${p2} · ${money(D.p2)}`),
+            { a: `John Doe's net · ${money(Dnet)}`, fb: `The net adds up from the draft's own lines: the error is in a line above it.` }] },
+          num(fix[0], fix[1], fix[2], fix[3]),
+          num(`With that line put right, what is John's net?`, net, "closing-key#7", `${money(S)} − ${money(fee)} − ${money(C)} − ${money(L)} − ${money(B1)} − ${money(P2)} = ${money(net)}. The draft said ${money(Dnet)}.`),
+          next] };
     }
   };
   const KINDS = [{ k: "square", day: 1, icon: "🧾", name: "Square a lien ledger", what: "Charges, PIP payments, adjustments: the balance" },
@@ -1178,7 +1265,8 @@ window.CS_PRACTICE = {
     { k: "medicaid", day: 3, icon: "🏥", name: "Medicaid's recovery formula", what: "Related claims, the deemed fees, half of what remains, the cap" },
     { k: "prorata", day: 4, icon: "➗", name: "A pro-rata reduction", what: "The procurement share, the ask, a counter" },
     { k: "net", day: 4, icon: "📊", name: "The Net Sheet", what: "The fee, the client's net, a new offer" },
-    { k: "trust", day: 5, icon: "🏦", name: "Final sheet and trust", what: "Costs, bills and liens, the net, the trust ledger" }];
+    { k: "trust", day: 5, icon: "🏦", name: "Final sheet and trust", what: "Costs, bills and liens, the net, the trust ledger" },
+    { k: "closing", day: 5, icon: "🔍", name: "Check the Closing Statement", what: "Each line against its paper, the error, the net" }];
   function drillCase(k, seed){ const x = KINDS.find((y) => y.k === k); if(!x) return null; return Object.assign(CASE[k](dice(rng(seed))), { kind: k, seed: seed >>> 0 }); }
   // (a drill opens on the day its lesson is taught: a trainee's day not locked; a trainer opens every one)
   const kindOpen = (x) => !(window.dayLocked && window.dayLocked(x.day));
@@ -1371,7 +1459,8 @@ window.CS_PRACTICE = {
     // 📊 Checks & Simulations, a 🎯 practice round, and 📋 the trainee's review of their last attempt)
     const missed = plan(simOf(m), r).map((x, j) => [x, r.got[j], (r.ans || [])[j]]).filter(([x, g]) => g && g[0] < g[1])
       .map(([x, g, a]) => { const said = a ? String(gave(x.st, a)).trim().slice(0, 300) : ""; return said ? [x.i, qKey(x.st), said] : [x.i, qKey(x.st)]; });
-    st.progress.practice[id] = { best: Math.max(p.best || 0, s), last: s, runs: (p.runs || 0) + 1, at: new Date().toISOString(), sim: m.sim, missed };
+    // (📝 the trainee's own notes stay: a retake starts the ticks and second looks over, not what they wrote)
+    st.progress.practice[id] = Object.assign({ best: Math.max(p.best || 0, s), last: s, runs: (p.runs || 0) + 1, at: new Date().toISOString(), sim: m.sim, missed }, p.notes && typeof p.notes === "object" && Object.keys(p.notes).length ? { notes: p.notes } : {});
     if(st.progress.inProgress && st.progress.inProgress[id]){ st.progress.inProgress = Object.assign({}, st.progress.inProgress); delete st.progress.inProgress[id]; }   // (graded: no run in progress)
     window.saveProgress(true);   // (a result is saved at once, not a moment later: a reload or Sign out right after keeps it)
   }
@@ -1473,6 +1562,7 @@ window.CS_PRACTICE = {
 .px-next{display:flex;justify-content:center;margin-top:${K("8px")};}
 .px-step > .btn-primary{align-self:center;margin-top:${K("8px")};}
 .px-box .btn{font-size:${K("16px")};font-weight:800;padding:${K("9px")} 22px;}
+.px-intro-go{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:${K("8px")} 10px;margin-top:${K("4px")};}   /* (a simulation's start card: start, review and practice on one row) */
 .px-intro,.px-done{text-align:center;max-width:1000px;width:100%;margin:auto;}
 .px-intro h3,.px-done h3{margin:0 0 8px;font-size:${K("clamp(22px, calc(1.3vw + 8px), 32px)")} !important;font-weight:900;color:#1E2340;}
 .px-intro p,.px-done p{font-size:${K("clamp(16px, calc(.55vw + 10px), 20px)")};font-weight:700;margin:0 0 10px;}
@@ -1537,6 +1627,8 @@ ul.px-picks li{padding:6px 12px;border-radius:10px;font-weight:700;font-size:${K
 .px-review{display:flex;flex-direction:column;gap:6px;max-width:720px;margin:0 auto 12px;}
 .px-rv{display:flex;justify-content:space-between;gap:12px;padding:6px 14px;border-radius:10px;font-weight:800;font-size:${K("17px")};}
 .px-rv.ok{background:#E3F3EA;color:#0E5A3A;} .px-rv.bad{background:#FBE4E1;color:#8A1C12;}
+button.px-rv{border:1.5px solid transparent;font-family:inherit;cursor:pointer;align-items:center;text-align:left;width:100%;line-height:1.3;} button.px-rv span:first-child{flex:1;}
+button.px-rv:hover, button.px-rv:focus-visible{border-color:currentColor;outline:none;}
 .px-pill-drill{background:#E0E7FF;color:#3730A3;}
 .px-pass{display:inline-block;border-radius:9999px;padding:${K("4px")} ${K("14px")};font-weight:900 !important;font-size:${K("15px")} !important;}
 .px-pass.ok{background:#DCFCE7;color:#15803D;} .px-pass.bad{background:#FBE4E1;color:#8A1C12;}
@@ -1548,7 +1640,8 @@ button.px-kc-part{border:1.5px solid transparent;font-family:inherit;cursor:poin
 button.px-kc-part:hover,button.px-kc-part:focus-visible{border-color:currentColor;}
 .px-kc-go{border-left:1.5px solid currentColor;padding-left:8px;margin-left:2px;font-weight:900;white-space:nowrap;}
 .px-kc-last{margin:${K("4px")} 0 ${K("12px")};align-items:center;} .px-kc-lab{font-weight:800;color:#1A2238;font-size:${K("14.5px")};}
-.px-rvw-dlg{width:min(940px, 94vw);max-height:88vh;border:0;border-radius:16px;padding:0;box-shadow:0 24px 64px rgba(15,23,42,.35);text-align:left;color:#1E293B;}
+/* (a window keeps full-size type, however small the card it opened from was fitted) */
+.px-rvw-dlg{--px-k:1;width:min(940px, 94vw);max-height:88vh;border:0;border-radius:16px;padding:0;box-shadow:0 24px 64px rgba(15,23,42,.35);text-align:left;color:#1E293B;}
 .px-rvw-dlg::backdrop{background:rgba(15,23,42,.55);}
 .px-rvw-h{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;background:#1E2340;color:#fff;font-size:19px;font-weight:900;}
 .px-rvw-h small{font-weight:700;color:#CBD5E1;font-size:15px;}
@@ -1588,6 +1681,15 @@ button.px-kc-part:hover,button.px-kc-part:focus-visible{border-color:currentColo
 .px-rvw-guide th{width:30%;font-weight:900;color:#1E2340;} .px-rvw-guide td{font-weight:700;color:#1E293B;}
 /* ✓ a miss now right in practice, 🚩 a report, 📖 the lessons behind the misses */
 .px-rvw-done{display:inline-block;margin-bottom:4px;padding:2px 10px;border-radius:999px;background:#DCFCE7;color:#15803D;font-size:14px;font-weight:900;}
+/* 📝 a note on a question missed: the note itself on the line, to open and edit; in a step, under the feedback, as wide */
+.px-note{margin:${K("8px")} auto 0;max-width:900px;width:100%;box-sizing:border-box;border:1.5px solid #C7D2FE;border-radius:10px;background:#EEF2FF;text-align:left;}
+.px-note > summary{cursor:pointer;padding:${K("8px")} ${K("14px")};font-weight:800;font-size:${K("15.5px")};color:#1A2238;line-height:1.4;}
+.px-note > summary b{font-weight:900;color:#312E81;} .px-note-ed{margin-left:6px;font-size:${K("13.5px")};font-weight:800;color:#3730A3;text-decoration:underline;}
+.px-note[open] > summary{border-bottom:1px solid #C7D2FE;} .px-note[open] .px-note-ed{display:none;}
+.px-note-b{padding:${K("8px")} ${K("12px")};display:grid;gap:6px;}
+.px-note-b textarea{width:100%;box-sizing:border-box;font:inherit;font-size:${K("15px")};font-weight:600;padding:6px 8px;border:1px solid #A5B4FC;border-radius:8px;resize:vertical;color:#1A2238;background:#fff;}
+.px-note-go{margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;} .px-note-go .btn{min-height:0;padding:7px 16px;font-size:15px;font-weight:900;} .px-note-go small{font-size:${K("13.5px")};font-weight:700;color:#1A2238;}
+.px-notes-h{margin:14px 0 6px;font-size:17px;font-weight:900;color:#1A2238;} .pxr-notes{margin-top:-4px;}
 .px-rep{margin:8px 0 0;}
 .px-rep > summary{cursor:pointer;display:inline-block;font-size:15px;font-weight:800;color:#8A1C12;}
 .px-rep-b{margin-top:6px;padding:10px 12px;border:1px solid #F3C4BE;border-radius:10px;background:#FFF7F6;display:grid;gap:6px;}
@@ -1669,6 +1771,23 @@ button.px-kc-part:hover,button.px-kc-part:focus-visible{border-color:currentColo
     if(/^[1-9]$/.test(e.key)){ const o = box.querySelector(`.px-opt[data-k="${e.key}"]:not([disabled])`); if(o){ e.preventDefault(); o.click(); } return; }
     if(e.key === "Enter" && !/BUTTON|A|SUMMARY/.test(tag)){ const b = box.querySelector(".px-next .btn") || box.querySelector(".px-picks + .btn"); if(b){ e.preventDefault(); b.click(); } }
   });
+  // 📝 My notes: every note the trainee has written, by day and activity, each with its question, the right answer, 📖 where
+  // it's taught, and the note itself to edit (a note on a question since reworded or removed is left out)
+  function myNotes(){
+    const S = window.state; if(!S || S.isAdmin || !S.progress) return { n: 0, html: "" };
+    const groups = [];
+    (course().days || []).forEach((d) => d.modules.forEach((m0) => {
+      if(m0.kind !== "practice") return; const notes = notesOf(m0.id), qs = Object.keys(notes).filter((q) => noteOf(m0.id, q)); if(!qs.length) return;
+      const m = Object.assign({ day: d.day }, m0), sim = simOf(m); if(!sim) return;
+      const each = steps(sim), items = qs.map((q) => each.find((x) => qKey(x.st) === q)).filter(Boolean).sort((a, b) => a.i - b.i);
+      if(items.length) groups.push({ d, m, sim, items });
+    }));
+    const n = groups.reduce((a, g) => a + g.items.length, 0); if(!n) return { n, html: "" };
+    const item = (m, st) => `<li>${st.who ? `<span class="px-rvw-who">${E(st.who)}${st.line ? ` · “${E(st.line)}”` : ""}</span>` : ""}<p class="px-rvw-q">${E(st.q)}</p>
+      <p class="px-rvw-ok">✅ ${E(rightOf(st))}</p>${taughtHtml(st, m)}${noteHtml(m.id, qKey(st))}</li>`;
+    return { n, html: `<dialog class="px-rvw-dlg px-notes-dlg" id="px-notes" aria-label="My notes" onclick="if(event.target === this) this.close()"><div class="px-rvw-h"><b>📝 My notes <small>· ${n} note${n === 1 ? "" : "s"}, in your own words</small></b><button class="btn btn-sm px-rvw-x" type="button" onclick="this.closest('dialog').close()">✕ Close</button></div>
+      <div class="pxr-b">${groups.map((g) => `<h4 class="px-notes-h">Day ${g.d.day} · ${E(isCheck(g.sim) ? "Knowledge Check" : g.m.title)}</h4><ol class="px-rvw-list">${g.items.map((x) => item(g.m, x.st)).join("")}</ol>`).join("")}</div></dialog>` };
+  }
   window.CSPractice = {
     brief,
     doc(id, i){ const r = run(id); r.doc = i; const el = document.getElementById("px-" + id); if(!el) return; el.querySelectorAll(".px-paper").forEach((x) => { x.hidden = i >= 0 && Number(x.dataset.i) !== i; }); const pp = el.querySelector(".px-papers"); if(pp) pp.classList.toggle("px-spread", i < 0); el.querySelectorAll(".px-tray button").forEach((b, j) => { b.classList.toggle("on", j === i + 1); b.setAttribute("aria-selected", String(j === i + 1)); }); fit(el); },
@@ -1704,8 +1823,9 @@ button.px-kc-part:hover,button.px-kc-part:focus-visible{border-color:currentColo
       runs[id] = { at: 0, got: [], answered: false, input: null, started: true, ord: ix, drill: true }; keep(id); redraw(id); },
     // 🎯 One part of a Knowledge Check, practised: every question in it, in a new order (from the part chips on the result card).
     // Not graded, like any practice round: a miss got right here is ticked off, and the check's result stays as it is.
-    part(id, si){ const sim = simOf(mod(id)); si = Number(si); if(!sim || !isCheck(sim) || !Number.isInteger(si) || !sim.scenarios[si]) return;
-      const ix = steps(sim).filter((x) => x.si === si).map((x) => x.i); for(let a = ix.length - 1; a > 0; a--){ const b = Math.floor(Math.random() * (a + 1)); [ix[a], ix[b]] = [ix[b], ix[a]]; }
+    // (🎯 a check's part, in a new order; a simulation's scenario, in its own order, since its steps build on each other)
+    part(id, si){ const sim = simOf(mod(id)); si = Number(si); if(!sim || VIRT[id] || !Number.isInteger(si) || !sim.scenarios[si]) return;
+      const ix = steps(sim).filter((x) => x.si === si).map((x) => x.i); if(isCheck(sim)) for(let a = ix.length - 1; a > 0; a--){ const b = Math.floor(Math.random() * (a + 1)); [ix[a], ix[b]] = [ix[b], ix[a]]; }
       runs[id] = { at: 0, got: [], answered: false, input: null, started: true, ord: ix, drill: true, part: si }; keep(id); redraw(id); },
     // 📖 A lesson ("deck#n" or "guide:<module id>#<section>") in a window beside the page (one window, kept outside the redrawn page)
     lesson(src, day){ const t = taughtOf({ src }, { day }); if(!t || typeof document === "undefined") return;
@@ -1747,7 +1867,8 @@ button.px-kc-part:hover,button.px-kc-part:focus-visible{border-color:currentColo
         rows.push({ d, m, sim, prev, miss, left, busy, due: isCheck(sim) ? dueIx(sim, prev) : [] });
         lessonsOf(m, sim, left).forEach((l) => { if(!lessons.has(l.src)) lessons.set(l.src, l); });
       }));
-      if(!rows.length) return "";
+      const notes = myNotes();   // (📝 the trainee's notes, in a window of their own: still there once nothing is missed)
+      if(!rows.length && !notes.n) return "";
       const n = rows.reduce((a, x) => a + x.left.length, 0);
       const row = (x) => { const kc = isCheck(x.sim), got = x.miss.length - x.left.length, best = Number(x.prev.best) || 0;
         const pill = kc ? (best >= pass ? `<span class="px-pill px-pill-done">✅ Passed · best ${best}</span>` : `<span class="px-pill">Not passed yet · best ${best}</span>`) : `<span class="px-pill">Best ${best}/100</span>`;
@@ -1760,14 +1881,30 @@ button.px-kc-part:hover,button.px-kc-part:focus-visible{border-color:currentColo
       // (one line on the page, which keeps to one screen: the list opens in a window over it, as the review and the lessons do)
       // (🗓 and the second looks ready: misses put right a day or more ago, for the 🎲 mixed review)
       const looks = rows.reduce((a, x) => a + x.due.length, 0), look = looks ? `🗓 ${looks} ready for a second look` : "";
-      const sum = n ? `${n} question${n === 1 ? "" : "s"} still to get right · ${rows.length} activit${rows.length === 1 ? "y" : "ies"}${look ? " · " + look : ""}`
+      const sum = !rows.length ? `✓ Nothing missed on your last attempts · 📝 ${notes.n} note${notes.n === 1 ? "" : "s"}`
+        : n ? `${n} question${n === 1 ? "" : "s"} still to get right · ${rows.length} activit${rows.length === 1 ? "y" : "ies"}${look ? " · " + look : ""}`
         : look ? `✓ Every miss is now right in practice · ${look}` : "✓ Every miss is now right in practice: take them again to raise your scores";
       return `<div class="pxr"><button type="button" class="pxr-strip" aria-haspopup="dialog" onclick="CSPractice.hub()"><b>🔁 Go over what you missed</b><span class="pxr-sum">${sum}</span><span class="pxr-open">Open <span aria-hidden="true">↗</span></span></button>
         <dialog class="px-rvw-dlg pxr-dlg" id="px-hub" aria-label="Go over what you missed" onclick="if(event.target === this) this.close()"><div class="px-rvw-h"><b>🔁 Go over what you missed <small>· ${sum}</small></b><button class="btn btn-sm px-rvw-x" type="button" onclick="this.closest('dialog').close()">✕ Close</button></div>
-        <div class="pxr-b">${mixPool().length ? `<p class="pxr-mix"><button class="btn btn-sm btn-primary" type="button" onclick="CSPractice.mix(true)">🎲 Mixed review</button><span>${MIX_N} questions from the Knowledge Checks you've taken, across days, the ones still to get right first${looks ? ", then your 🗓 second looks" : ""}: each one you get right is ticked off here too.</span></p>` : ""}<ol class="pxr-list">${rows.map(row).join("")}</ol>${lessonsHtml([...lessons.values()], "📖 The lessons behind what's still to get right")}</div></dialog></div>`;
+        <div class="pxr-b">${mixPool().length ? `<p class="pxr-mix"><button class="btn btn-sm btn-primary" type="button" onclick="CSPractice.mix(true)">🎲 Mixed review</button><span>${MIX_N} questions from the Knowledge Checks you've taken, across days, the ones still to get right first${looks ? ", then your 🗓 second looks" : ""}: each one you get right is ticked off here too.</span></p>` : ""}${notes.n ? `<p class="pxr-mix pxr-notes"><button class="btn btn-sm btn-ghost" type="button" onclick="CSPractice.notes()">📝 My notes (${notes.n})</button><span>What you wrote on the questions you missed, in your own words, with each question and its answer.</span></p>` : ""}${rows.length ? `<ol class="pxr-list">${rows.map(row).join("")}</ol>` : ""}${lessonsHtml([...lessons.values()], "📖 The lessons behind what's still to get right")}</div></dialog>${notes.html}</div>`;
     },
     // 🗓 How many second looks are ready across the checks taken (misses put right a day or more ago)
     looks(){ const S = window.state; return !S || S.isAdmin || !S.progress ? 0 : mixPool().reduce((a, c) => a + c.due.length, 0); },
+    // 📝 A note saved (or, left empty, removed) from any note box: on the trainee's record at once, and every box for that
+    // question on the page shows it (the review, the step, 📝 My notes)
+    note(btn){
+      const b = btn && btn.closest(".px-note-b"), S = window.state; if(!b || !S || S.isAdmin || !S.progress) return;
+      const id = b.dataset.id, q = b.dataset.q, p = saved(id); if(!p || !q) return;
+      const t = String((b.querySelector("textarea") || {}).value || "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, NOTE_MAX);
+      const notes = Object.assign({}, notesOf(id)); if(t) notes[q] = { t, at: new Date().toISOString() }; else delete notes[q];
+      S.progress.practice = Object.assign({}, S.progress.practice, { [id]: Object.assign({}, p, { notes }) });
+      if(typeof window.saveProgress === "function") window.saveProgress();
+      document.querySelectorAll(".px-note-b").forEach((x) => { if(x.dataset.id === id && x.dataset.q === q){ const d = x.closest(".px-note"); if(d) d.outerHTML = noteHtml(id, q); } });
+      if(window.toast) window.toast(t ? "📝 Note saved" : "📝 Note removed");
+    },
+    notes(){ const d = document.getElementById("px-notes"); if(d && !d.open) d.showModal(); },
+    // (how many notes the trainee has written, across the activities: for a test, or a page that counts them)
+    noteCount(){ return myNotes().n; },
     // 🧮 Number drills in their window: drills() picks up a round under way, or the drills; drills("") the drills; drills(kind | "any") a new round
     drills(k){
       const v = VIRT[DRILL], r = runs[DRILL];

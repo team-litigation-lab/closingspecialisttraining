@@ -65,6 +65,7 @@ jobs:
           node .github/scripts/practice-rounds.cjs http://localhost:8787/
           node .github/scripts/review-hub.cjs http://localhost:8787/
           node .github/scripts/drills-mix.cjs http://localhost:8787/
+          node .github/scripts/notes-scenes.cjs http://localhost:8787/
           node .github/scripts/batch-sheet.cjs http://localhost:8787/
           node .github/scripts/scorecard-key.cjs http://localhost:8787/
           node .github/scripts/job-scope.cjs http://localhost:8787/

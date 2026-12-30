@@ -109,6 +109,13 @@ const SCAN = () => {
       await look(p, `Trainee › ${KC} result card`);
       const rv = p.locator(`#px-${KC} button`, { hasText: /Review|answers/i }).first();
       if (await rv.count()) { await rv.click().catch(() => {}); await look(p, `Trainee › ${KC} answer review`); }
+      // 📝 a note on a miss, being written and saved from the review, then 📝 My notes in the 🔁 window over the Practice page
+      const nb = p.locator(`#px-rvw-${KC} .px-note`).first();
+      if (await nb.count()) { await nb.locator('summary').click(); await nb.locator('textarea').fill('Check the date of loss first.'); await look(p, 'Trainee › 📝 a note being written');
+        await nb.locator('button', { hasText: 'Save note' }).click(); await look(p, 'Trainee › 📝 a note saved');
+        await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close()));
+        await run(p, 'Trainee › 📝 My notes', () => { goto('practice'); setTimeout(() => CSPractice.notes(), 300); }, 900);
+        await p.evaluate(() => document.querySelectorAll('dialog[open]').forEach((d) => d.close())); }
 
       for (const [label, code] of await p.evaluate(() => COURSE.days.filter((d) => labMods(d).length).flatMap((d) => [['Practice › Day ' + d.day, `goto('practice');CSLabDay.pick(${d.day})`]].concat(labMods(d).map((m) => ['Practice Lab › ' + m.id, `goto('lab','${m.id}')`])))))
         await run(p, `Trainee › ${label}`, code);
@@ -120,6 +127,9 @@ const SCAN = () => {
         if (!k) await look(p, 'Trainee › 🧮 a drill figure missed');
         await p.click('#px-cs-drills .px-next button'); }
       await look(p, 'Trainee › 🧮 a drill result');
+      // 🔍 the Closing Statement drill: the statement among its papers, a line picked wrong
+      await run(p, 'Trainee › 🔍 the Closing Statement drill', () => CSPractice.drills('closing'));
+      { const w = await p.evaluate(() => CSPractice.where('cs-drills')); if (w && w.step && w.step.t === 'choice') { await p.locator(`#px-cs-drills .px-opt[data-i="${w.step.options.findIndex((o) => !o.ok)}"]`).click(); await look(p, 'Trainee › 🔍 a Closing Statement line picked wrong'); } }
       await run(p, 'Trainee › 🎲 Mixed review', () => CSPractice.mix(true));
       if (await p.$('#px-cs-mix .px-kc-intro .btn-primary')) { await p.click('#px-cs-mix .px-kc-intro .btn-primary'); await look(p, 'Trainee › 🎲 a mixed question'); }
       await p.evaluate(() => { const d = document.getElementById('px-win'); if (d && d.open) d.close(); });
